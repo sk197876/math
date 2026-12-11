@@ -1,0 +1,81 @@
+{
+  "item": "4.2.26 (the measure ||T||^nu and splitting modulo nu)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b), for M^nu and N^nu (checkpoint 4.2.26c), for the limits on the sublevel sets (p. 427) and the approximation of the boundary (p. 429) (checkpoint 4.2.26d), for the weak convergence of the Daniell integrals ||R_i|| to a Daniell integral ||T||^nu (p. 427) (checkpoint 4.2.26e), and for the rest of the measure ||T||^nu on p. 427 except the inclusion spt^nu(T) c spt ||T||^nu, and splitting modulo nu on pp. 428-429 (this checkpoint); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); still open: the inclusion spt^nu(T) c spt ||T||^nu (p. 427), slicing modulo nu with its mass integral (p. 429), and the rest of the item to p. 432",
+  "scope": "Federer 4.2.26, pp. 427-429 (to line 14 of p. 429). For an open U in R^n, a nonnegative integer nu, compact sets K (and C with K c Int C where the construction of p. 427 is used), T in F_m(U) with spt T c Int K and M^nu(T) < oo, and an approximating sequence R_i of T relative to K (nu_approximating_sequence). Proved: the limit ||T||^nu of the Daniell integrals ||R_i|| does not depend on the approximating sequence, on K, or on the representative of the congruence class of T modulo nu (federer_4_2_26_weak_variation_unique, by interleaving fast subsequences); ||T||^nu(f) <= M^nu(T) for f in K(U) with f <= 1, with equality for some f with 0 <= f <= 1 (federer_4_2_26_weak_variation_total); spt ||T||^nu c spt^nu(T) (federer_4_2_26_weak_variation_support); the Radon measure of a Daniell integral on K(X) (compact_daniell_radon_measure, 2.5.14), the Radon measure of ||T||^nu with total mass M^nu(T), independent of the choices (federer_4_2_26_variation_measure_total, federer_4_2_26_variation_measure_unique), and the canonical measure ||Y||^nu of every Y in F_m(U) with M^nu(Y) < oo (nu_variation); M^nu(T) = M^nu(S_r) + M^nu(T - S_r) for every F^nu_C limit S_r of R_i restricted E_r (nu_sublevel_complement_mass); ||T_1 + T_2||^nu <= ||T_1||^nu + ||T_2||^nu on every subset of U (federer_4_2_26_variation_measure_subadditive) and ||-Y||^nu = ||Y||^nu (nu_weak_variation_measure_negate); the definition of 'A splits T modulo nu' (nu_split_witness, nu_splits), M^nu(X - X') = 0 and congruence for two currents X, X' satisfying the conditions (federer_4_2_26_split_unique), invariance under congruence of T (federer_4_2_26_split_congruence), and a representative nu_split_part of (T)^nu restricted A (federer_4_2_26_split_part); for every r with ||T||^nu u^-1{r} = 0 and every F^nu_C limit S of R_i restricted E_r, the splitting conditions for E_r and S = (T)^nu restricted E_r mod nu (federer_4_2_26_sublevel_split, federer_4_2_26_sublevel_split_part); L^1 almost all r in ]a,b[ belong to Delta = Gamma restricted {r: ||T||^nu u^-1{r} = 0} (nu_sublevel_delta, federer_4_2_26_sublevel_delta); E_t splits T for every t and every Lipschitzian u on R^n (federer_4_2_26_sublevel_splits); every relatively closed subset of U splits T (federer_4_2_26_closed_splits); the finite-union step (federer_4_2_26_split_union), the class of sets splitting every T is closed under complements and finite unions (federer_4_2_26_split_class_algebra) and is a Borel family (federer_4_2_26_split_class_borel), and every Borel subset of U splits T (federer_4_2_26_borel_splits), through the equivalence 'A splits T iff A is ||T||^nu measurable' (nu_split_measurable, nu_measurable_splits).",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuVariationUnique",
+    "FlatChainsModNuVariationTotal",
+    "FlatChainsModNuVariationSupport",
+    "FlatChainsModNuVariationMeasure",
+    "FlatChainsModNuSublevelComplement",
+    "FlatChainsModNuSublevelSum",
+    "FlatChainsModNuVariationProfileSum",
+    "FlatChainsModNuVariationSubadditive",
+    "FlatChainsModNuVariationNegate",
+    "FlatChainsModNuSplit",
+    "FlatChainsModNuSplitVanish",
+    "FlatChainsModNuSublevelLevels",
+    "FlatChainsModNuSublevelVanish",
+    "FlatChainsModNuSublevelSplit",
+    "FlatChainsModNuSublevelDelta",
+    "FlatChainsModNuSplitAlgebra",
+    "FlatChainsModNuSplitDifference",
+    "FlatChainsModNuSplitLimit",
+    "FlatChainsModNuSplitCauchy",
+    "FlatChainsModNuSublevelSplits",
+    "FlatChainsModNuClosedSplits",
+    "FlatChainsModNuMeasurableSplits"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuVariationSupport",
+    "FlatChainsModNuMeasurableSplits"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuVariationUnique.federer_4_2_26_weak_variation_unique",
+    "Federer.FlatChainsModNuVariationTotal.federer_4_2_26_weak_variation_total",
+    "Federer.FlatChainsModNuVariationSupport.federer_4_2_26_weak_variation_support",
+    "Federer.FlatChainsModNuVariationMeasure.federer_4_2_26_variation_measure_total",
+    "Federer.FlatChainsModNuVariationMeasure.federer_4_2_26_variation_measure_unique",
+    "Federer.FlatChainsModNuVariationSubadditive.federer_4_2_26_variation_measure_subadditive",
+    "Federer.FlatChainsModNuSplit.federer_4_2_26_split_unique",
+    "Federer.FlatChainsModNuSplit.federer_4_2_26_split_congruence",
+    "Federer.FlatChainsModNuSplit.federer_4_2_26_split_part",
+    "Federer.FlatChainsModNuSublevelSplit.federer_4_2_26_sublevel_split",
+    "Federer.FlatChainsModNuSublevelSplit.federer_4_2_26_sublevel_split_part",
+    "Federer.FlatChainsModNuSublevelDelta.federer_4_2_26_sublevel_delta",
+    "Federer.FlatChainsModNuSplitAlgebra.federer_4_2_26_split_union",
+    "Federer.FlatChainsModNuSplitAlgebra.federer_4_2_26_split_class_algebra",
+    "Federer.FlatChainsModNuSublevelSplits.federer_4_2_26_sublevel_splits",
+    "Federer.FlatChainsModNuClosedSplits.federer_4_2_26_closed_splits",
+    "Federer.FlatChainsModNuMeasurableSplits.federer_4_2_26_split_class_borel",
+    "Federer.FlatChainsModNuMeasurableSplits.federer_4_2_26_borel_splits"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 22,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf FlatChainsModNuVariationSupport reaches FlatChainsModNuVariationUnique and FlatChainsModNuVariationTotal; the leaf FlatChainsModNuMeasurableSplits reaches every other new module except FlatChainsModNuVariationSupport (21 modules with itself). Together the two leaves reach all 22."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 22,
+      "affected_modules": 22,
+      "entries": 37358,
+      "old_entries": 37340,
+      "audited": 18,
+      "audited_old": 0,
+      "audited_new": 18,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

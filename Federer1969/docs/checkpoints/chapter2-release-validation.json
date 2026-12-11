@@ -1,0 +1,41 @@
+{
+  "stages": [
+    {
+      "name": "prepare-reuse",
+      "exit_code": 0
+    },
+    {
+      "name": "chapter2-rebuild",
+      "exit_code": 0
+    },
+    {
+      "name": "full-recursive-kernel-check",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-full-assumptions-audit",
+      "exit_code": 0
+    }
+  ],
+  "closed_queries": 1065,
+  "permitted_axioms": [
+    "boolp.constructive_indefinite_description",
+    "boolp.functional_extensionality_dep",
+    "boolp.propositional_extensionality"
+  ],
+  "previous_results_preserved": 10432,
+  "warnings": 0,
+  "kernel_roots": [
+    "Federer.GrassmannSpaces",
+    "Federer.TensorFamily",
+    "Federer.MeasureTheory",
+    "FedererTests.Examples",
+    "FedererTests.GradedExamples",
+    "FedererTests.SignedExamples",
+    "FedererTests.ExteriorExamples",
+    "FedererTests.MeasureExamples",
+    "FedererTests.CoveringExamples",
+    "FedererTests.DerivationExamples",
+    "FedererTests.CaratheodoryExamples"
+  ]
+}

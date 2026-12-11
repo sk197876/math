@@ -1,0 +1,87 @@
+{
+  "item": "4.3.8, pp. 444-445: the (m-n) vectorfield zeta of the statement, conclusion (2) (the slices <H^m ^ xi, F, y>) and conclusion (3) (norm, simplicity and associated vectorsubspace of zeta(x)); with conclusion (1) of checkpoint 4.3.8a, item 4.3.8 is complete",
+  "status": "complete: the vectorfield zeta (SliceRectifiableZeta), conclusion (3) (SliceRectifiableZetaThree, with SliceRectifiableZetaNorm, SliceRectifiableZetaSimple and SliceRectifiableZetaKernel) and conclusion (2) (SliceRectifiableTwoEndpoint) in this checkpoint; conclusion (1) in checkpoint 4.3.8a. Item 4.3.8 is complete.",
+  "scope": "Federer 4.3.8, pp. 444-445, under the hypotheses of 4.3.8 (those of 4.1.30 on U, K, xi and W; F : U -> R^n locally Lipschitzian; f = F|W; m >= n). Representation: R^nu is R^N and m = k + n, as in 4.3.8a; H^m ^ xi is a current T with is_current_rectifiable_source xi T, and ap Df(x) is represented by slice_rectifiable_differential xi F x (4.3.8a). zeta (p. 444): ap J_n f(x) is slice_rectifiable_jacobian, a number J with has_measure_approximate_jacobian (H^m restricted W) m n f x J (3.2.20, 3.2.22) chosen by xget, 0 where there is none, unique by partial_exterior_norm_unique; slice_rectifiable_zeta x = J(x)^-1 (exterior_reindex of) xi(x) restricted (/\\^n ap Df(x))^* Omega on slice_rectifiable_zeta_locus (x in W, xi(x) simple, Tan^m(H^m restricted W, x) the space associated with xi(x), 0 < J(x)) and 0 elsewhere; xi(x) and zeta(x) are kept as multivectors of R^N (Federer identifies them with multivectors of Tan); zeta is defined on all of R^N and vanishes outside W. (3) (pp. 444-445): whenever zeta(x) != 0, |zeta(x)| = |xi(x)| (federer_4_3_8_3_norm), zeta(x) is simple for 0 < k = m-n (federer_4_3_8_3_simple), and v is in the space associated with zeta(x) iff v is in the space associated with xi(x) and ap Df(x) v = 0 (federer_4_3_8_3_kernel; with the approximate tangent cone in place of the space associated with xi(x), federer_4_3_8_3_kernel_tangent); together federer_4_3_8_3 (0 < k) and, in every degree with 'simple' read as 'a nonzero multiple of a simple (m-n)-vector', federer_4_3_8_3_scaled (federer_4_3_8_3_scaled_simple). These theorems have no hypothesis on xi or F: zeta(x) != 0 forces the first case of the definition (slice_rectifiable_zeta_nonzero_locus). Divergence (degree zero): the library's simplicity is literal; in degree zero only the empty product 1 is simple (1.6, SimpleZeroDegree.v); for m = n, zeta(x) = +-c is a nonzero scalar, so the literal 'simple' is proved for 0 < k only, and the scaled reading mirrors scaled_simple_covector of 1.6.3. Reading of ker ap Df(x): Tan^m(H^m restricted W, x) intersected with {v : ap Df(x) v = 0}, which is {v : v in the space associated with xi(x) and ap Df(x) v = 0} where zeta(x) != 0. Proof of (3) as Federer's computation without the base adapted to the kernel: xi(x) = c xi_1 (simple_orthonormal_factor), xi_1 = (/\\_m h) eta for an orthogonal map h of R^m onto the space associated with xi(x) (simple_unit_orthogonal_frame_lift); the norm by 3.2.22 in isometric coordinates and 1.7.11 (partial_exterior_isometric_chart_norm, embedded_top_contraction_norm; slice_rectifiable_contraction_norm); simplicity by the naturality of the interior multiplication and D^n of the simple nonzero n-covector omega = (/\\^n (L o h))^* Omega (D_upper_simple_nonzero, simple_covector_pullback; slice_rectifiable_contraction_simple); the kernel by D_upper_associated_annihilator and indexed_product_associated (slice_rectifiable_pullback_annihilator, slice_rectifiable_map_associated, slice_rectifiable_contraction_kernel), the degree m-n = 0 included (slice_rectifiable_scaled_product). (2) (p. 444): <H^m ^ xi, F, y> = (H^(m-n) restricted f^-1{y}) ^ zeta for L^n almost all y, with the right side read through 4.1.7 as the current whose value on every psi in D^(m-n)(U) is the H^(m-n) integral of <zeta_y, psi>, zeta_y = zeta on F^-1{y} and 0 elsewhere (slice_rectifiable_fibre_field; F^-1{y} may replace f^-1{y} = W n F^-1{y} because zeta = 0 off W). federer_4_3_8_2: for L^n almost all y, is_current_rectifiable_source (slice_rectifiable_fibre_field y) (map_slice ... T ... y) in degree k. No hypothesis is added. Supplied proof details: lines 1-4 of Federer's computation for every bounded Baire function Phi in place of 1_E (4.3.2 (1), federer_4_3_2_1; 4.3.8 (1), federer_4_3_8_1 with phi = Phi ^ Omega; slice_rectifiable_two_jacobian_integral); the integrand identity xi(x) restricted (/\\^n ap Df(x))^* Omega = ap J_n f(x) zeta(x) for H^m almost all x in W, both sides 0 where ap J_n f(x) = 0 (slice_rectifiable_contraction_jacobian, slice_rectifiable_two_jacobian_almost); the coarea formula 3.2.22 for f with mu = n and target Z an open 1-tube about a closed ball containing F(K) (slice_rectifiable_two_coarea); H^m measurability of ap J_n f extended by 0 (slice_rectifiable_two_jacobian_measurable) and of the coarea weight via the Borel inverse inv0 (slice_rectifiable_inverse_borel, slice_rectifiable_two_weight_measurable); summability via |<zeta, psi>| <= ||xi|| F_K(psi) and (3) (slice_rectifiable_two_pairing_bound, slice_rectifiable_two_weight_summable); the a.e. identification of the coarea integrands, H^n = L^n, fibre integrals real for L^n almost all y (2.4.4) (slice_rectifiable_two_fibre_coarea, slice_rectifiable_two_fibre_almost, slice_rectifiable_two_test_fibre); 'whence' through closed balls and 2.9.8 (slice_rectifiable_two_ball_unique, slice_rectifiable_two_test_almost); one L^n null set for all psi: a compact J containing K with T in F_(m,J)(U), 4.3.2 (4) (federer_4_3_2_4), current_flat_dual_finite_bound, a countable F_J-dense family of test forms (map_slice_test_flat_dense), the H^(m-n) summability of ||zeta_y|| for L^n almost all y (measurability and summability of ||zeta||, ap J_n f <= C H^m almost everywhere on W; slice_rectifiable_two_mass_measurable, slice_rectifiable_two_jacobian_bound, slice_rectifiable_two_mass_fibre) and dominated convergence (slice_rectifiable_two_test_limit).",
+  "modules_in_dependency_order": [
+    "SliceRectifiableKernelAlgebra",
+    "SliceRectifiableZeta",
+    "SliceRectifiableZetaNorm",
+    "SliceRectifiableZetaSimple",
+    "SliceRectifiableZetaKernel",
+    "SliceRectifiableZetaThree",
+    "SliceRectifiableTwoIntegrand",
+    "SliceRectifiableTwoAlmost",
+    "SliceRectifiableTwoChain",
+    "SliceRectifiableTwoBall",
+    "SliceRectifiableTwoTest",
+    "SliceRectifiableTwoCoarea",
+    "SliceRectifiableTwoMeasurable",
+    "SliceRectifiableTwoSummable",
+    "SliceRectifiableTwoFibre",
+    "SliceRectifiableTwoFibreCoarea",
+    "SliceRectifiableTwoFibreAlmost",
+    "SliceRectifiableTwoMass",
+    "SliceRectifiableTwoMassGraph",
+    "SliceRectifiableTwoMassCoarea",
+    "SliceRectifiableTwoMassFibre",
+    "SliceRectifiableTwoLimit",
+    "SliceRectifiableTwoEndpoint"
+  ],
+  "leaf_modules": [
+    "SliceRectifiableZetaThree",
+    "SliceRectifiableTwoEndpoint"
+  ],
+  "endpoints": [
+    "Federer.SliceRectifiableTwoEndpoint.federer_4_3_8_2",
+    "Federer.SliceRectifiableZetaThree.federer_4_3_8_3",
+    "Federer.SliceRectifiableZetaThree.federer_4_3_8_3_scaled",
+    "Federer.SliceRectifiableZetaThree.federer_4_3_8_3_scaled_simple",
+    "Federer.SliceRectifiableZetaNorm.federer_4_3_8_3_norm",
+    "Federer.SliceRectifiableZetaSimple.federer_4_3_8_3_simple",
+    "Federer.SliceRectifiableZetaKernel.federer_4_3_8_3_kernel",
+    "Federer.SliceRectifiableZetaKernel.federer_4_3_8_3_kernel_tangent",
+    "Federer.SliceRectifiableZeta.slice_rectifiable_jacobian",
+    "Federer.SliceRectifiableZeta.slice_rectifiable_zeta",
+    "Federer.SliceRectifiableTwoFibre.slice_rectifiable_fibre_field",
+    "Federer.SliceRectifiableZetaNorm.slice_rectifiable_contraction_norm",
+    "Federer.SliceRectifiableZetaKernel.slice_rectifiable_contraction_kernel",
+    "Federer.SliceRectifiableTwoIntegrand.slice_rectifiable_contraction_jacobian",
+    "Federer.SliceRectifiableTwoChain.slice_rectifiable_two_jacobian_integral",
+    "Federer.SliceRectifiableTwoBall.slice_rectifiable_two_ball_unique",
+    "Federer.SliceRectifiableTwoTest.slice_rectifiable_two_test_almost",
+    "Federer.SliceRectifiableTwoCoarea.slice_rectifiable_two_coarea",
+    "Federer.SliceRectifiableTwoMeasurable.slice_rectifiable_two_jacobian_measurable",
+    "Federer.SliceRectifiableTwoFibreCoarea.slice_rectifiable_two_fibre_coarea",
+    "Federer.SliceRectifiableTwoFibreAlmost.slice_rectifiable_two_test_fibre",
+    "Federer.SliceRectifiableTwoMassFibre.slice_rectifiable_two_mass_fibre",
+    "Federer.SliceRectifiableTwoLimit.slice_rectifiable_two_test_limit"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 23,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SliceRectifiableTwoEndpoint reaches 19 of the other new modules through its imports (all except SliceRectifiableKernelAlgebra, SliceRectifiableZetaKernel and SliceRectifiableZetaThree); the leaf SliceRectifiableZetaThree reaches SliceRectifiableKernelAlgebra, SliceRectifiableZeta, SliceRectifiableZetaNorm, SliceRectifiableZetaSimple and SliceRectifiableZetaKernel. Together the two leaves cover all 23 modules. The Makefile check target lists both leaves."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 23,
+      "affected_modules": 23,
+      "entries": 37429,
+      "old_entries": 37406,
+      "audited": 23,
+      "audited_old": 0,
+      "audited_new": 23,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

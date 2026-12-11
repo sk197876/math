@@ -1,0 +1,43 @@
+{
+  "item": "2.10.19",
+  "scope": "All five original metric-density estimates in every nonnegative real degree, with actual Gamma normalization and original hypotheses",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 12,
+    "affected_modules": 12,
+    "entries": 27880,
+    "old_entries": 27849,
+    "audited": 31,
+    "audited_old": 0,
+    "audited_new": 31,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 11,
+  "new_regressions": 2,
+  "source_route": [
+    "reuse the existing real-degree ball quotient and lower density from 3.3.21",
+    "reuse positive-radius limit laws and real-power small enlargement for zero-radius estimates",
+    "apply the existing local Caratheodory comparison and good-set nullity to the actual real-degree cost",
+    "generalize empty-generator equivalence to any nonnegative set cost",
+    "transfer public geometric laws of the sealed degree-one spherical enlargement to every real power gauge",
+    "apply existing weak-enlargement open comparison, off-set density and restricted-density theorems"
+  ],
+  "coverage_qualification": "Every original hypothesis is retained. Degrees and diameters may be zero. Cutoffs and measure values may be infinite. The common density is partial. No original arithmetic or quotient is changed. Explicit user deferrals remain."
+}

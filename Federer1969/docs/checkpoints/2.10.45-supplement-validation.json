@@ -1,0 +1,49 @@
+{
+  "item": "2.10.45",
+  "scope": "Original Euclidean-factor Hausdorff product theorem in every nonnegative real section degree, exact printed coefficients and all original endpoints",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 26,
+    "affected_modules": 26,
+    "entries": 27987,
+    "old_entries": 27938,
+    "audited": 49,
+    "audited_old": 0,
+    "audited_new": 49,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 25,
+  "new_regressions": 2,
+  "source_route": [
+    "reuse the actual normalized real-power measures and Gamma coefficients",
+    "register both real-degree Hausdorff section and product lower inequalities of 2.10.27 as prerequisites",
+    "reuse the original sealed cube grids and counts with real-power diameter costs",
+    "reuse real-power continuity for positive meshes approaching diameter-zero generators",
+    "reuse the actual Borel slice measure, product translations, Haar uniqueness and measurable completion",
+    "reuse original finite Cantor-power covers and the existing critical-product probability lower bound to obtain finite positive mass in every real degree",
+    "use that actual test set to prove the coefficient interval nonempty even for a null prescribed factor",
+    "cancel powers of two to recover the exact printed Gamma-defined alpha ratio"
+  ],
+  "coverage_qualification": "Keep natural Euclidean dimension m and every real k>=0. The product metric has the original squared-distance law. V remains arbitrary with finite H^k mass; U may have infinite Lebesgue mass. Both zero degrees and zero masses remain. Both real-degree Hausdorff inequalities of 2.10.27 are registered prerequisites, but its spherical extension and Ward counterexample remain pending. No printed source correction is added by this supplement. Explicit omissions remain.",
+  "initial_registered_compilation": {
+    "status": "passed",
+    "qualification": "All 26 new sources compiled normally. The Makefile was then changed only to add the independent RealHausdorffProductLowerBound kernel-check root. Every proof source stayed unchanged. The final registered build, complete recursive two-root check, and dependency audit all passed on identical final inputs and fixed HEAD."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "item": "4.2.25(g), p. 423",
+  "status": "Validated",
+  "scope": "An indecomposable integral current of top degree is a Lebesgue measurable characteristic current with either orientation of the fixed Euclidean current. This includes degree zero.",
+  "modules_in_dependency_order": [
+    "IndecomposableTopSign",
+    "IndecomposableZeroTop",
+    "IndecomposableTopIntegerDensity",
+    "IndecomposableTopLayer",
+    "IndecomposableTopLayerIntegral",
+    "IndecomposableTopLayerMass",
+    "IndecomposableTopUnitInterval",
+    "IndecomposableTopBoundaryMass",
+    "IndecomposableTopNegateDensity",
+    "IndecomposableTopTheorem"
+  ],
+  "leaf_modules": [
+    "IndecomposableTopTheorem"
+  ],
+  "endpoints": [
+    "Federer.IndecomposableTopTheorem.federer_4_2_25_g",
+    "Federer.IndecomposableZeroTop.federer_4_2_25_g_zero",
+    "Federer.IndecomposableTopBoundaryMass.indecomposable_top_boundary_mass_split"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 10,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 10,
+      "affected_modules": 10,
+      "entries": 37482,
+      "old_entries": 37479,
+      "audited": 3,
+      "audited_old": 0,
+      "audited_new": 3,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The leaf module recursively covers all new sources. The F and NU compile locks were held throughout validation. The normal mass split uses the signed and variation identities of 4.5.9(13)."
+}

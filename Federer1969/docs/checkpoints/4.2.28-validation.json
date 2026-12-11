@@ -1,0 +1,92 @@
+{
+  "item": "4.2.28, analytic chains and compact blocks on pp. 433–434",
+  "status": "Validated",
+  "scope": "The real analytic-chain subgroup and boundary, canonical block orientations, local finite sums of signed compact blocks, local rectifiability, exact compact generation and integrality.",
+  "modules_in_dependency_order": [
+    "AnalyticChainUP",
+    "AnalyticChainGroup",
+    "AnalyticChainOrientationAlgebra",
+    "AnalyticChainOrientationField",
+    "AnalyticChainBlockOrientation",
+    "AnalyticChainBlockEquations",
+    "AnalyticChainBlockTranslation",
+    "AnalyticChainBlockGermIntersection",
+    "AnalyticChainBlockGerm",
+    "AnalyticChainBlockCurrentGeometry",
+    "AnalyticChainBlockCurrent",
+    "AnalyticChainBlockZero",
+    "AnalyticChainBlockCutGeometry",
+    "AnalyticChainBlockCutAction",
+    "AnalyticChainBlockCut",
+    "AnalyticChainBlockZeroCut",
+    "AnalyticChainLocalSupportNull",
+    "AnalyticChainStratumGermNull",
+    "AnalyticChainStratumCalculus",
+    "AnalyticChainLocalSupportHull",
+    "AnalyticChainLocalStrata",
+    "AnalyticChainLocalRegularPieces",
+    "AnalyticChainLocalBallBlocks",
+    "AnalyticChainLocalIntegerCoefficient",
+    "AnalyticChainLocalComparison",
+    "AnalyticChainCompactBlockUP",
+    "AnalyticChainLocalRegularBlocks",
+    "AnalyticChainLocalStratumAssembly",
+    "AnalyticChainLocalDecomposition",
+    "AnalyticChainLocalZeroSupport",
+    "AnalyticChainLocalZeroCoefficient",
+    "AnalyticChainCompactBlockGroup",
+    "AnalyticChainLocalBlockGroup",
+    "AnalyticChainSuperlevelCutLinear",
+    "AnalyticChainCutLocalSupport",
+    "AnalyticChainFinitePasting",
+    "AnalyticChainSphereCutRegularity",
+    "AnalyticChainCompactBlockCutGroup",
+    "AnalyticChainCompactGeneration"
+  ],
+  "leaf_modules": [
+    "AnalyticChainCompactGeneration"
+  ],
+  "endpoints": [
+    "Federer.AnalyticChainUP.federer_4_2_28_boundary",
+    "Federer.AnalyticChainGroup.federer_4_2_28_subgroup",
+    "Federer.AnalyticChainLocalDecomposition.federer_4_2_28_local_decomposition_positive",
+    "Federer.AnalyticChainLocalZeroCoefficient.federer_4_2_28_local_decomposition_zero",
+    "Federer.AnalyticChainLocalBlockGroup.federer_4_2_28_locally_rectifiable",
+    "Federer.AnalyticChainCompactGeneration.federer_4_2_28_compact_generation",
+    "Federer.AnalyticChainCompactGeneration.federer_4_2_28_compact_integral",
+    "Federer.AnalyticChainUP.is_analytic_chain",
+    "Federer.AnalyticChainBlockOrientation.analytic_block_orienting",
+    "Federer.AnalyticChainBlockCurrent.analytic_block_compact_orientation_current",
+    "Federer.AnalyticChainBlockZero.analytic_zero_block_compact_orientation_current",
+    "Federer.AnalyticChainBlockCut.analytic_block_positive_cut_current",
+    "Federer.AnalyticChainCompactBlockCutGroup.analytic_chain_compact_block_positive_cut"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 39,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 39,
+      "affected_modules": 39,
+      "entries": 37524,
+      "old_entries": 37511,
+      "audited": 13,
+      "audited_old": 0,
+      "audited_new": 13,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The listed kernel leaves together cover all newly registered modules."
+}

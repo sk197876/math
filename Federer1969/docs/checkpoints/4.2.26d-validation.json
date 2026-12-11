@@ -1,0 +1,51 @@
+{
+  "item": "4.2.26 (limits on sublevel sets and approximation of the boundary)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b), for M^nu (pp. 426-427) and N^nu (p. 429) (checkpoint 4.2.26c), and for the limits on the sublevel sets of an approximating sequence (p. 427) and the approximation of the boundary (p. 429) (this checkpoint); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); still open: the rest of the measure ||T||^nu (weak limits of Daniell integrals, independence of choices, ||T||^nu(U) = M^nu(T), spt ||T||^nu = spt^nu(T)), the splitting (T)^nu restricted A of p. 428, slicing modulo nu with its mass integral (p. 429), and the rest of the item to p. 432",
+  "scope": "Federer 4.2.26, pp. 427 and 429. For an open U in R^n, a nonnegative integer nu, compact sets K and C with K c Int C, T in F_m(U) with spt T c Int K, a sequence R_i in I_(m,K)(U), a Lipschitzian u on U and E_r = {x: u(x) <= r}: Gamma = nu_sublevel_gamma, the set of r for which the partial sums of sum F^nu_C[(R_(i+1) - R_i) restricted E_r] are bounded. Proved: if a < b and the partial sums of sum F^nu_K(R_(i+1) - R_i) are bounded, then L^1 almost all r in ]a,b[ belong to Gamma (nu_sublevel_gamma_ae, from the upper-integral estimate with the bound [b - a + Lip(u)] F^nu_K(R_(i+1) - R_i)); a sequence in F_(m,E)(U) with bounded partial sums of consecutive F^nu_E distances has an F^nu_E limit in F_(m,E)(U) (nu_flat_series_limit, by the completeness of p. 424); if M^nu(T) < oo, F^nu_K(R_i - T) -> 0 and eventually M(R_i) <= M^nu(T) + epsilon, then every F^nu_C limit S in F_(m,C)(U) of R_i restricted E_r has M^nu(S) < oo and M(R_i restricted E_r) -> M^nu(S), stated by eventual bounds on both sides (nu_sublevel_mass_limit); the combination, with Federer's hypothesis in the form a < u(x) < b for x in K (unused) and a < b: a.e. on ]a,b[ in Gamma, and for r in Gamma some S_r in F_(m,C)(U) with F^nu_C(S_r - R_i restricted E_r) -> 0, M^nu(S_r) < oo and M(R_i restricted E_r) -> M^nu(S_r) (federer_4_2_26_sublevel_limits). The approximating sequences of p. 426 are the predicate nu_approximating_sequence; a subsequence R_(phi(k)) with phi nondecreasing and phi(k) >= k is again one (nu_approximating_subsequence); for T in F_(j+1)(U) with spt T c Int K there exist approximating sequences R_i of T and Q_i of boundary T, along one common subsequence, with the partial sums of sum F^nu_K(Q_i - boundary R_i) at most 1 (federer_4_2_26_boundary_approximation); the hypothesis N^nu(T) < oo is not needed.",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuSublevelLimit",
+    "FlatChainsModNuBoundaryApprox"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuSublevelLimit",
+    "FlatChainsModNuBoundaryApprox"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuSublevelLimit.nu_sublevel_gamma",
+    "Federer.FlatChainsModNuSublevelLimit.nu_sublevel_gamma_ae",
+    "Federer.FlatChainsModNuSublevelLimit.nu_sublevel_mass_limit",
+    "Federer.FlatChainsModNuSublevelLimit.federer_4_2_26_sublevel_limits",
+    "Federer.FlatChainsModNuBoundaryApprox.nu_approximating_sequence",
+    "Federer.FlatChainsModNuBoundaryApprox.nu_approximating_subsequence",
+    "Federer.FlatChainsModNuBoundaryApprox.federer_4_2_26_boundary_approximation"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 2,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The two new modules are independent of each other; both are leaves."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 2,
+      "affected_modules": 2,
+      "entries": 37306,
+      "old_entries": 37299,
+      "audited": 7,
+      "audited_old": 0,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 20 short names shared with registered modules are Local Notations of the new modules). None of the 35 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules; no Construction module is imported. The audit shows only the boolp axioms. Three divergence rows record the conventions. One new error, added to federer-errors.tex: on p. 429, last line, the estimate for slices modulo nu prints ||T||^nu{x: a < x < b}; read ||T||^nu{x: a < u(x) < b}. The display is not yet formalised; the evidence is the surrounding argument on the sublevel sets E_r, whose first part on p. 427 is formalised here. The header comment of FlatChainsModNuSublevelLimit.v says that the hypothesis on a and b is used in the proof, whereas federer_4_2_26_sublevel_limits does not use it; the sources were registered unchanged and the documentation states the actual use."
+}

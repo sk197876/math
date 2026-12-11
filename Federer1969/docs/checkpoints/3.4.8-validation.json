@@ -1,0 +1,54 @@
+{
+  "item_code": "348",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 660,
+        "affected_modules": 660,
+        "entries": 26201,
+        "old_entries": 25030,
+        "audited": 1171,
+        "audited_old": 0,
+        "audited_new": 1171,
+        "unresolved_names": 0,
+        "closed": 170,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.AnalyticStratificationExamples"
+  ],
+  "query_correction": "Remove the two unavailable private packed_exists/selected helper queries hidden by AnalyticReductionLociSignature. Every public declaration remains queried; public values and laws include the actual implementation dependencies. No mathematical proof source changed. Repeat all registered validation stages on the final inputs.",
+  "mathematical_scope": "Definitions (1)-(4) and all twelve numbered conclusions (5)-(16), including both published corrections, the original prime model, corrected stratification, compact-component forward obligation of 3.4.5, literal finite growth supremum and all four dimension assertions.",
+  "actual_regressions": [
+    "analytic_stratification_zero_ambient_regression",
+    "analytic_stratification_crossing_regression",
+    "analytic_relative_open_point_regression"
+  ],
+  "registered_theories": 659,
+  "regression_files": 1,
+  "source_corrections": [
+    "Published covector-space correction at p.326 line3.",
+    "Complete published earlier-disjointness, closure and smaller analytic boundary replacement at p.327 line24."
+  ],
+  "proof_adaptations": [
+    "Project Hilbert, Rees, Artin-Rees, Nakayama and Krull arguments; actual finite-jet and Hadamard connection to analytic ideal closedness.",
+    "Project integral quotient tower, finite fraction extension, separable primitive element theorem and actual original denominator representatives.",
+    "Compact polynomial fibres, actual local inverse branches and original projection-component homeomorphisms.",
+    "Strong dimension induction retains strata inside the original representative; actual critical-variety and orthogonal transport connections reuse earlier project results.",
+    "Finite-mass exhaustion before 3.2.27, simultaneous right-Haar selection and the literal all-subset growth supremum."
+  ]
+}

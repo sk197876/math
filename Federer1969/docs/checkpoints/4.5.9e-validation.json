@@ -1,0 +1,50 @@
+{
+  "item": "4.5.9(30) absolute continuity and function approximation, and (31) additive constant",
+  "status": "Validated",
+  "scope": "Covers the equivalence of (30)(I) and (II), the final density step towards (I), the function-integral limit in (30)(VI), and uniqueness and the compact-support and integer-value conclusions for the constant in (31) assuming remainder integrability. The gradient claims of (30), existence, the sharp inequality, and the integer-current mass inequality of (31) remain outside this checkpoint.",
+  "modules_in_dependency_order": [
+    "SubgraphSobolevAbsoluteContinuity",
+    "SubgraphSobolevSmoothApproximation",
+    "SubgraphSobolevConstant"
+  ],
+  "leaf_modules": [
+    "SubgraphSobolevAbsoluteContinuity",
+    "SubgraphSobolevSmoothApproximation",
+    "SubgraphSobolevConstant"
+  ],
+  "endpoints": [
+    "Federer.SubgraphSobolevAbsoluteContinuity.federer_4_5_9_30_i_ii",
+    "Federer.SubgraphSobolevAbsoluteContinuity.subgraph_sobolev_lebesgue_boundary_absolute",
+    "Federer.SubgraphSobolevSmoothApproximation.subgraph_sobolev_smooth_local_lone_approximation",
+    "Federer.SubgraphSobolevConstant.federer_4_5_9_31_constant_unique",
+    "Federer.SubgraphSobolevConstant.federer_4_5_9_31_compact_constant",
+    "Federer.SubgraphSobolevConstant.federer_4_5_9_31_integer_constant"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 3,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 3,
+      "affected_modules": 3,
+      "entries": 37560,
+      "old_entries": 37554,
+      "audited": 6,
+      "audited_old": 0,
+      "audited_new": 6,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  }
+}

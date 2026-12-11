@@ -1,0 +1,40 @@
+{
+  "item": "5.2.14",
+  "status": "partial",
+  "scope": "Federer 5.2.14 proved from the property of 5.2.13 (federer_5_2_13_property, a hypothesis of federer_5_2_14_of_5_2_13): for 0 < c <= M and 0 < delta < 1 there are epsilon > 0 and Gamma with (R-r)^(m/2+delta) h_delta[Df|B(b,r)] <= Gamma (|Df|_{b,R} + R^(m/2+delta) h_delta(Omega)). With 5.2.6 for class-one weak solutions with bounded differential (elliptic_class_one_weak_harmonic) and 5.2.5 for the differential in Hom(R^m,R^(n-m)) (harmonic_gradient_holder_bound). Pending: 5.2.13.",
+  "endpoints": [
+    "Federer.Federer5214.federer_5_2_14_of_5_2_13",
+    "Federer.Federer5214Step.federer_5_2_14_step",
+    "Federer.FrozenSystemStatements.federer_5_2_13_property",
+    "Federer.FrozenSystemStatements.federer_5_2_14_conclusion",
+    "Federer.ClassOneWeakHarmonic.elliptic_class_one_weak_harmonic",
+    "Federer.HarmonicGradientHolderHom.harmonic_gradient_holder_bound"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 14
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 14,
+      "affected_modules": 14,
+      "entries": 36792,
+      "old_entries": 36786,
+      "audited": 6,
+      "audited_old": 0,
+      "audited_new": 6,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    },
+    "note": "The two Definitions federer_5_2_13_property and federer_5_2_14_conclusion are audited as well."
+  }
+}

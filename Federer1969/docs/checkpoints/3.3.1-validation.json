@@ -1,0 +1,68 @@
+{
+  "item_code": "331",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 20,
+        "affected_modules": 20,
+        "entries": 21897,
+        "old_entries": 21855,
+        "audited": 42,
+        "audited_old": 0,
+        "audited_new": 42,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureConeExamples"
+  ],
+  "theories": [
+    "EuclideanGrassmannProbabilityUP",
+    "EuclideanGrassmannProbabilityConstruction",
+    "EuclideanGrassmannProbabilitySealed",
+    "EuclideanGrassmannProbability",
+    "StructureConeUP",
+    "StructureConeConstruction",
+    "StructureConeSealed",
+    "StructureCone",
+    "StructureConeBasic",
+    "StructureProjectionKernelUP",
+    "StructureProjectionKernelConstruction",
+    "StructureProjectionKernelSealed",
+    "StructureProjectionKernel",
+    "StructureProjectionDistance",
+    "StructureProjectionCone",
+    "HomogeneousEquivariantContinuous",
+    "StructureKernelEquivariance",
+    "StructureKernelTopology",
+    "StructureKernelProbability"
+  ],
+  "scope": "All mathematical assertions of Federer 3.3.1, p. 287: standing closed-measurable outer measure, exact cones, actual kernel distance and projection formula, continuous open kernel map and its all-set image identity for independently specified invariant probabilities.",
+  "mathematical_statements": [
+    "Cones, kernel planes and Grassmann probabilities have independent specifications, proved existence and uniqueness, and opaque sealed public objects.",
+    "Actual adjoint isometry and the actual residual x-p*p(x) prove both distance infimum laws; no distance identity is an extra premise.",
+    "Kernel equivariance for the original actions and continuous open onto homogeneous orbits prove both topology assertions.",
+    "The original projection probability pushes to the independently specified Grassmann probability on every set. Haar measures, group operations and a base projection remain local.",
+    "Every natural m<=n, zero ambient dimension and infinite radius are retained. The inverse-aperture definition also has proved supporting laws outside the printed positive parameter range."
+  ],
+  "regressions": [
+    "Actual projection R^1 to R^0: one belongs at infinite radius and is excluded at radius one, with aperture one half.",
+    "Actual identity projection of R^1: one is outside the cone at every radius with aperture one half.",
+    "Actual zero ambient space: every cone is empty at every radius and aperture."
+  ]
+}

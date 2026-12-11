@@ -1,0 +1,91 @@
+\begin{miniremark}
+    \label{mr:transcription}
+    In the notation of~\cite{Kolasinski2026}, the proposition~\ref{@hsys_theorem_4_7_statement@}
+    reads as follows; the theorem~\ref{@hsys_theorem_4_7@} asserts it for every field of real
+    numbers \rc{R} and every natural number~$n$. Let $U = \oball 01 \subseteq \R^n$, let $e_1,
+    \ldots, e_n$ and $e_1, \ldots, e_{n+1}$ be the standard bases of $\R^n$ and~$\R^{n+1}$, and,
+    for functions $v : \R^n \to \R^{n+1}$ and $\uD v : \R^n \to \Hom(\R^n,\R^{n+1})$, let
+    \begin{displaymath}
+        v_j(x) = v(x) \bullet e_j \,, \quad \uD_i v_j(x) = \uD v(x)(e_i) \bullet e_j
+        \quad \text{for $x \in \R^n$, $i = 1, \ldots, n$ and $j = 1, \ldots, n+1$} \,.
+    \end{displaymath}
+    Suppose $n \ge 2$, $0 \le h$, $H : \R^{n+1} \to \R$ is a~Borel function with $|H(y)| \le h$
+    for $y \in \R^{n+1}$, and $u : \R^n \to \R^{n+1}$ and $\uD u : \R^n \to \Hom(\R^n,\R^{n+1})$
+    are functions such that $u_j \in W^{1,n}(U)$ with the weak derivatives $\uD_i u_j$
+    of~\cite[(7.16)]{Gilbarg2001} for $j = 1, \ldots, n+1$ and $i = 1, \ldots, n$. Suppose
+    further that, whenever $\psi : \R^n \to \R^{n+1}$ and $\uD\psi : \R^n \to
+    \Hom(\R^n,\R^{n+1})$ are functions with $\psi_j \in W^{1,n}_0(U)$ and the weak derivatives
+    $\uD_i \psi_j$ for all $i$ and~$j$, and $|\psi(x)| \le C$ for $\LM^n$ almost all $x \in U$
+    for some real number~$C$, there is a~real number~$a$ with
+    \begin{equation}
+        \label{eq:transcription:hsys}
+        \textint{U}{} |\uD u|^{n-2} \uD u \bullet \uD\psi \ud \LM^n = a
+        = \textint{U}{} H(u(x)) \, \J(\uD u(x)) \bullet \psi(x) \ud \LM^n x \,,
+    \end{equation}
+    both integrals existing in the sense of~\cite[2.4.2]{Federer1969}. Suppose finally $0 \le
+    R_0$, $n^{n/2} \le \kappa$, and
+    \begin{displaymath}
+        |\uD u(x)|^n \le \kappa |\J(\uD u(x))|
+        \quad \text{for $\LM^n$ almost all $x \in U$ with $|u(x)| > R_0$} \,.
+    \end{displaymath}
+    Then, whenever $0 < \rho < 1$, there is a~real number~$C$ with $|u(x)| \le C$ for $\LM^n$
+    almost all $x \in \oball 0\rho$. Here $W^{1,n}(U)$ and $W^{1,n}_0(U)$ are the spaces
+    of~\cite[section~7.5]{Gilbarg2001}, the space $L^n(U)$ of~\cite{Gilbarg2001} being
+    $\Lp{n}(\LM^n \restrict U)$ of~\cite[2.4.12]{Federer1969}; the inner product $A \bullet B$,
+    the norm $|A|$ and the map~$\J$ are those of~\cite[2.1]{Kolasinski2026}.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{mr:comparison}
+    The statement of~\cite[4.7]{Kolasinski2026} is quoted at the beginning of this account. The
+    Rocq statement differs from it in the following respects.
+
+    The standing hypothesis $n \ge 2$ of~\cite[2.1]{Kolasinski2026} is the premise
+    \rc{(2 <= n)\%N}. The numbers $h$, $R_0$ and~$\kappa$ are real numbers, so that the
+    conditions $h < \infty$, $R_0 < \infty$ and $\kappa < \infty$ hold by their type; the
+    number $n^{n/2}$ is written $(\sqrt{n})^n$.
+
+    A~map $u \in W^{1,n}(U,\R^{n+1})$ is given by two functions on~$\R^n$: $u$ itself and its
+    weak differential $\uD u$. Membership in $W^{1,n}(U,\R^{n+1})$ is that of the coordinate
+    functions in $W^{1,n}(U)$, as in~\cite[section~7.5]{Gilbarg2001}; the same holds for the
+    test maps~$\psi$ and $W^{1,n}_0(U,\R^{n+1})$. The membership of~$\psi$ in
+    $\Lp{\infty}(U,\R^{n+1})$ is the existence of an~essential bound, `hsys_essentially_bounded`;
+    the measurability of~$\psi$ follows from $\psi_j \in W^{1,n}_0(U)$. The Jacobian $\J u(x)$
+    of~\cite[2.3]{Kolasinski2026} is $\J(\uD u(x))$, computed from the given weak differential.
+
+    The identity~\cite[2.4(1)]{Kolasinski2026} is stated as the existence of a~real number~$a$
+    equal to both integrals. Hence the definition `hsys_weak_solution` requires both integrands
+    to be $\LM^n \restrict U$ summable for every test map~$\psi$. In~\cite[2.4]{Kolasinski2026}
+    this summability is not stated; it follows from Hölder's inequality
+    and~\cite[2.5(1)]{Kolasinski2026}, since $|\psi|$ is essentially bounded and $|\uD u|^n$ and
+    $|\uD\psi|^n$ are summable.
+
+    The conclusion $u \in \Lp{\infty}(\oball 0\rho,\R^{n+1})$ is the existence of an~essential
+    bound of~$u$ on $\oball 0\rho$; the measurability of~$u$ follows from $u_j \in W^{1,n}(U)$.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{mr:encoding}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The functions $u$, $\uD u$, $\psi$ and $\uD\psi$ are total functions on~$\R^n$, and the
+    function $H$ is a~total function on~$\R^{n+1}$. The hypotheses and the conclusion use the
+    values of $u$, $\uD u$, $\psi$ and $\uD\psi$ only at points of~$U$: through the measure
+    $\LM^n \restrict U$, through integrals over~$U$, through test functions with compact support
+    in~$U$, and through statements about $\LM^n$ almost all points of subsets of~$U$. The
+    development proves that weak solutions and the conclusion are preserved when $u$ and $\uD u$
+    are changed on a~set of $\LM^n$ measure zero: \rc{hsys\_weak\_solution\_almost\_equal} and
+    \rc{hsys\_essentially\_bounded\_almost\_equal} of \rc{HsysBorelRepresentatives.v}.
+
+    The space $\R^n$ is `R_n` of the DGPR account, the functions on the finite type
+    \rc{'I\_n} with the Euclidean inner product, and $\LM^n$ is
+    `euclidean_lebesgue_measure`. The norm $|\uD u(x)|$ is $(A \bullet A)^{1/2}$ for the inner
+    product $A \bullet B = \trace(A^* \circ B)$ of~\cite[1.7.9]{Federer1969}, `hsys_hom_norm`;
+    the map~$\J$ is built from the exterior algebra of the Federer library and the Hodge star
+    of~\cite[1.7.8]{Federer1969}, the space $\extpower 1 \R^{n+1}$ being identified with
+    $\R^{n+1}$ as in~\cite[1.3.1]{Federer1969}.
+
+    The spaces $\Lp{p}$ are those of~\cite[2.4.12]{Federer1969}: a~member is measurable, its
+    norm is finite, and the set where it does not vanish is countably measurable; for the
+    finite measure $\LM^n \restrict U$ the last condition holds for every measurable function.
+\end{miniremark}

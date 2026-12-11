@@ -1,0 +1,47 @@
+{
+  "item_code": "3410",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 81,
+        "affected_modules": 81,
+        "entries": 26342,
+        "old_entries": 26215,
+        "audited": 127,
+        "audited_old": 0,
+        "audited_new": 127,
+        "unresolved_names": 0,
+        "closed": 5,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.AnalyticSetGeometryExamples"
+  ],
+  "mathematical_scope": "Every original assertion of3.4.10,pp337-338: attained original global dimension, opaque regular part, both compact Hausdorff mass bounds, smaller-dimensional analytic manifold cover with literal compact finite incidence, and the actual cited nonanalytic singular-part counterexample.",
+  "registered_theories": 80,
+  "actual_regressions": [
+    "analytic_whole_plane_compact_mass_regression",
+    "analytic_zero_ambient_regular_regression",
+    "analytic_nonanalytic_singular_surface_regression"
+  ],
+  "additional_numbered_theorem_hypotheses": false,
+  "proof_adaptations": [
+    "Expand compact/local assembly using existing finite-growth representatives, corrected strata, actual translations and the 3.1.13 ball refinement.",
+    "Prove the exact cited polynomial surface counterexample through a genuine implicit analytic sheet, original negative-root uniqueness, actual curve tangents and the existing analytic identity theorem.",
+    "Handle dimension zero by the empty singular part, without using a negative Hausdorff degree."
+  ]
+}

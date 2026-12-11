@@ -1,0 +1,67 @@
+{
+  "item_code": "3317",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 17,
+        "affected_modules": 17,
+        "entries": 22449,
+        "old_entries": 22416,
+        "audited": 33,
+        "audited_old": 0,
+        "audited_new": 33,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureSmallConeExamples"
+  ],
+  "theories": [
+    "StructureSmallConeCriterionUP",
+    "StructureInfiniteConeBorel",
+    "StructureRegularisedConeDensities",
+    "StructureConeBoundTests",
+    "StructureSmallConeLocalTests",
+    "StructureNearbyProjectionCones",
+    "RationalApertureRefinement",
+    "StructureRationalConeTests",
+    "CenteredRatioOneLocalMass",
+    "MetricDensityOneFiniteUpperBound",
+    "MetricDensityOneUpperAgreement",
+    "EuclideanFiniteMeasureDensityOne",
+    "StructurePureDensityTestNull",
+    "StructureCountablePureTestsNull",
+    "StructureSmallConeRectifiability",
+    "PointMassUpperLineDensity"
+  ],
+  "scope": "Complete Federer 3.3.17, pp. 300–301: original small-cone-density rectifiability criterion, exact aperture power, countable tests and exact upper-density equality.",
+  "mathematical_statements": [
+    "Original standing closed-measurable outer measure, original arbitrary E of finite outer mass, and the exact almost-everywhere original cone inequality imply original (phi,m) rectifiability. The coefficient is c=1/(2*84^m) times s^m. All natural 0<=m<=n and infinite original upper densities remain.",
+    "Actual finite Borel regularisation retains original phi(E), all original Borel test values, domination on every original subset and pointwise original upper density. Original infinite cones are actual countable unions of open finite cones and hence Borel.",
+    "Actual strict conical upper density gives positive finite uniform all-radius cone bounds. Actual polynomial continuity and rational density choose rational aperture, mass bound and cutoff. The actual inherited Hom projection metric and the proved 1.7.9 evaluation bound give the required original cone inclusion at every radius.",
+    "Actual whole-space 3.2.14 supplies a local Borel countably rectifiable part. Every original test remainder is pure. Actual 3.3.6 bounds its upper density. The actual finite Euclidean centered-ball Vitali context and 2.9.11 give relative density one on arbitrary original subsets, without their measurability.",
+    "Prove exact equality of the original upper densities at relative density-one points, including infinity: finite numerator upper bounds transfer by genuine local mass comparisons and error squeeze; domination treats the infinite case. This includes the printed subsidiary density equation.",
+    "The exact reciprocal coefficient contradicts each original strict test inequality almost everywhere on its pure remainder. Four actual countable null unions and original-source domination prove the original remainder null, without claiming nullity of a nonmeasurable hull difference."
+  ],
+  "regressions": [
+    "Actual positive R^0 Hausdorff atom of mass one: verify the original criterion and apply the complete theorem.",
+    "Actual positive open unit line interval of Hausdorff mass one: actual positive restricted density and identity cone give the criterion and full rectifiability.",
+    "Actual original nonmeasurable positive finite-mass line source from 2.2.4: verify the criterion and preserve the original set in the complete conclusion.",
+    "Actual positive unit point mass in the plane at degree one: original upper density is infinity, the original cone excludes its vertex, and the complete theorem applies in genuine codimension one."
+  ]
+}

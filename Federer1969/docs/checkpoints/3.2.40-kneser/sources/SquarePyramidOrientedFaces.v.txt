@@ -1,0 +1,99 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: all four lateral pyramid faces
+    have a uniform Lipschitz bound in physical source coordinates.
+    Signed slopes and an interchange of the horizontal coordinates
+    retain every face; no orthogonal symmetry is assumed. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane RealMetricBackground MetricCartesianProductUP
+  EuclideanScalarTripleGeometry LipschitzUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [euclidean_scalar_triple_base_swap_distance]: supporting
+    actual coordinate symmetry between the pyramid faces in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. This is proved from
+    the existing Euclidean squared-distance identity. *)
+Lemma euclidean_scalar_triple_base_swap_distance (R : realType)
+    (t x y u v w : R) :
+  mdist (euclidean_scalar_triple t y x) (euclidean_scalar_triple u w v)=
+    mdist (euclidean_scalar_triple t x y) (euclidean_scalar_triple u v w).
+Proof.
+have hA := @euclidean_scalar_triple_squared_distance R t y x u w v.
+have hB := @euclidean_scalar_triple_squared_distance R t x y u v w.
+have hAP := mdist_ge0 (euclidean_scalar_triple t y x) (euclidean_scalar_triple u w v).
+have hBP := mdist_ge0 (euclidean_scalar_triple t x y) (euclidean_scalar_triple u v w).
+nra.
+Qed.
+
+(** Source for [signed_pyramid_face_distance_bound]: supporting
+    physical-distance estimate for either signed face slope in
+    Federer 3.2.40, p. 276; Kneser (1955), p. 387. The signed
+    slope has absolute value at most one; the height translation cancels. *)
+Lemma signed_pyramid_face_distance_bound (R : realType) (a b h q : R)
+    (x y : inner_metric_space (@euclidean_inner_productP R 2)) :
+  `|q|<=1 ->
+  mdist (euclidean_scalar_triple (h-euclidean_real_plane_first x)
+    (a+q*euclidean_real_plane_first x) (b+euclidean_real_plane_second x))
+    (euclidean_scalar_triple (h-euclidean_real_plane_first y)
+    (a+q*euclidean_real_plane_first y) (b+euclidean_real_plane_second y))<=3*mdist x y.
+Proof.
+move=> hq.
+have hFirst := (metric_product_first_nonexpanding
+  (@euclidean_real_plane_is_metric_product R)).2 x y Logic.I Logic.I.
+have hSecond := (metric_product_second_nonexpanding
+  (@euclidean_real_plane_is_metric_product R)).2 x y Logic.I Logic.I.
+rewrite !mul1r !real_line_metric_distanceE in hFirst hSecond.
+have hBound := @euclidean_scalar_triple_distance_sum_bound R
+  (h-euclidean_real_plane_first x) (a+q*euclidean_real_plane_first x)
+  (b+euclidean_real_plane_second x)
+  (h-euclidean_real_plane_first y) (a+q*euclidean_real_plane_first y)
+  (b+euclidean_real_plane_second y).
+have ht : (h-euclidean_real_plane_first x)-(h-euclidean_real_plane_first y)=
+    -(euclidean_real_plane_first x-euclidean_real_plane_first y) by ring.
+have hx : (a+q*euclidean_real_plane_first x)-(a+q*euclidean_real_plane_first y)=
+    q*(euclidean_real_plane_first x-euclidean_real_plane_first y) by ring.
+have hy : (b+euclidean_real_plane_second x)-(b+euclidean_real_plane_second y)=
+    euclidean_real_plane_second x-euclidean_real_plane_second y by ring.
+rewrite ht hx hy normrN normrM in hBound.
+have hAbs := normr_ge0 (euclidean_real_plane_first x-euclidean_real_plane_first y).
+have hScaled := ler_wpM2r hAbs hq; rewrite mul1r in hScaled.
+lra.
+Qed.
+
+(** Source for [oriented_square_pyramid_face_map]: supporting actual
+    parametrizations of all four lateral faces in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. For the square pyramid use
+    slope q=d/h or -d/h; the boolean interchanges the two base axes. *)
+Definition oriented_square_pyramid_face_map (R : realType) (a b h q : R)
+    (swap : bool) (x : inner_metric_space (@euclidean_inner_productP R 2)) :
+    inner_metric_space (@euclidean_inner_productP R 3) :=
+  if swap then euclidean_scalar_triple (h-euclidean_real_plane_first x)
+    (a+euclidean_real_plane_second x) (b+q*euclidean_real_plane_first x)
+  else euclidean_scalar_triple (h-euclidean_real_plane_first x)
+    (a+q*euclidean_real_plane_first x) (b+euclidean_real_plane_second x).
+
+(** Source for [oriented_square_pyramid_face_lipschitz]: supporting
+    simultaneous bounds for every actual lateral face in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. Both signs and both
+    horizontal coordinate choices have the same uniform bound three. *)
+Theorem oriented_square_pyramid_face_lipschitz (R : realType)
+    (a b h q : R) (swap : bool) :
+  `|q|<=1 -> is_metric_lipschitz_bound setT
+    (oriented_square_pyramid_face_map a b h q swap) 3.
+Proof.
+move=> hq; split; first exact: ler0n.
+move=> x y _ _; rewrite /oriented_square_pyramid_face_map; case: swap.
+- rewrite (@euclidean_scalar_triple_base_swap_distance R
+    (h-euclidean_real_plane_first x) (b+q*euclidean_real_plane_first x)
+    (a+euclidean_real_plane_second x)
+    (h-euclidean_real_plane_first y) (b+q*euclidean_real_plane_first y)
+    (a+euclidean_real_plane_second y)).
+  exact: signed_pyramid_face_distance_bound hq.
+- exact: signed_pyramid_face_distance_bound hq.
+Qed.

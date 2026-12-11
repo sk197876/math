@@ -1,0 +1,69 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: original coordinates of the
+    three-dimensional pyramid faces. These supporting identities use
+    the existing block and scalar pairing laws, retaining height first
+    and the two base coordinates in their original order. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanBlockCoordinates EuclideanOneCoordinate EuclideanRealPlane
+  EuclideanPhysicalRectangleArea MetricCartesianProductUP EuclideanScalarTripleGeometry.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Local Open Scope ring_scope.
+
+(** Source for [euclidean_scalar_triple_height_coordinate]: supporting
+    actual height coordinate of the triangular surface in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma euclidean_scalar_triple_height_coordinate (R : realType) (t x y : R) :
+  euclidean_scalar_triple t x y ord0=t.
+Proof.
+have he : lshift 2 (ord0 : 'I_1)=(ord0 : 'I_3).
+  apply: val_inj; by [].
+rewrite -he /euclidean_scalar_triple euclidean_block_join_left.
+change (euclidean_one_project (euclidean_one_embed t)=t).
+exact: euclidean_one_embedK.
+Qed.
+
+(** Source for [euclidean_scalar_triple_first_base_coordinate]: supporting
+    first original base coordinate of the pyramid faces in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma euclidean_scalar_triple_first_base_coordinate (R : realType) (t x y : R) :
+  euclidean_scalar_triple t x y (lift ord0 ord0)=x.
+Proof.
+have he : rshift 1 (ord0 : 'I_2)=lift (ord0 : 'I_3) (ord0 : 'I_2).
+  apply: val_inj; by [].
+rewrite -he /euclidean_scalar_triple euclidean_block_join_right
+  -euclidean_real_plane_first_coordinate.
+exact: (metric_product_first_pair (@euclidean_real_plane_is_metric_product R)).
+Qed.
+
+(** Source for [euclidean_scalar_triple_second_base_coordinate]: supporting
+    second original base coordinate of the pyramid faces in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma euclidean_scalar_triple_second_base_coordinate (R : realType) (t x y : R) :
+  euclidean_scalar_triple t x y ord_max=y.
+Proof.
+have he : rshift 1 (ord_max : 'I_2)=(ord_max : 'I_3).
+  apply: val_inj; by [].
+rewrite -he /euclidean_scalar_triple euclidean_block_join_right
+  -euclidean_real_plane_second_coordinate.
+exact: (metric_product_second_pair (@euclidean_real_plane_is_metric_product R)).
+Qed.
+
+(** Source for [euclidean_three_coordinates_ext]: supporting exact
+    equality of the affine face maps in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Equality of all three original
+    scalar coordinates gives equality of the actual Euclidean points. *)
+Lemma euclidean_three_coordinates_ext (R : realType) (x y : R_n R 3) :
+  x ord0=y ord0 -> x (lift ord0 ord0)=y (lift ord0 ord0) ->
+  x ord_max=y ord_max -> x=y.
+Proof.
+move=> h0 h1 h2; apply/ffunP=> i.
+case: (unliftP (ord0 : 'I_3) i)=> [j ->|->]; last exact h0.
+case: (unliftP (ord0 : 'I_2) j)=> [k ->|->]; last exact h1.
+have he : lift (ord0 : 'I_3) (lift (ord0 : 'I_2) k)=(ord_max : 'I_3).
+  apply: val_inj; by rewrite (ord1 k).
+by rewrite he.
+Qed.

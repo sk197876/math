@@ -1,0 +1,47 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: every one of the four lateral
+    pyramid faces has area bounded by a constant times base half-width
+    times height. Physical source rectangles and the already proved
+    Hausdorff Lipschitz-image theorem give the needed uniform bound. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals constructive_ereal topology ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane EuclideanPhysicalRectangleArea SquarePyramidOrientedFaces
+  HausdorffMeasure HausdorffLipschitzImages MeasureUP MeasureBasic.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [oriented_square_pyramid_face_area_bound]: supporting
+    summable area of all lateral faces in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. For either coordinate orientation and
+    any signed slope of absolute value at most one, the actual image
+    of any subset of the physical rectangle has H^2 mass at most
+    eighteen times d times h. No measurability premise is required. *)
+Theorem oriented_square_pyramid_face_area_bound (R : realType)
+    (a b d h q : R) (swap : bool)
+    (D : set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  0<=d -> 0<=h -> `|q|<=1 ->
+  D `<=` [set x | 0<=euclidean_real_plane_first x<=h /\
+    -d<=euclidean_real_plane_second x<=d] ->
+  (@hausdorff_measure R (inner_metric_space (@euclidean_inner_productP R 3)) 2
+    (oriented_square_pyramid_face_map a b h q swap @` D)<=(18*d*h)%:E)%E.
+Proof.
+move=> hd hh hq hD.
+pose X := inner_metric_space (@euclidean_inner_productP R 2).
+pose Y := inner_metric_space (@euclidean_inner_productP R 3).
+have hLip := @oriented_square_pyramid_face_lipschitz R a b h q swap hq.
+have hImage := @hausdorff_lipschitz_image_bound R [the metricType R of X]
+  [the metricType R of Y] (oriented_square_pyramid_face_map a b h q swap) 3 2 hLip D.
+have hSource := @measure_mono R X (@hausdorff_measure R [the metricType R of X] 2)
+  (@hausdorff_measure_is_measure R [the metricType R of X] 2) D _ hD.
+rewrite (@euclidean_physical_rectangle_area R h d hh hd) in hSource.
+have hNine : (0<=((3:R)^+2)%:E)%E by rewrite lee_fin; exact: exprn_ge0 _ (ler0n R 3).
+have hScaled := lee_wpmul2l hNine hSource.
+have hResult := le_trans hImage hScaled.
+have hCoefficient : (3:R)^+2*(2*d*h)= (18*d*h) by ring.
+by rewrite -EFinM hCoefficient in hResult.
+Qed.

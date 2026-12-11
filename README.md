@@ -1,18 +1,21 @@
 # Rocq formalisations in geometric measure theory
 
-This repository holds Rocq formalisations of works in geometric measure
-theory. Each work has its own subproject folder.
+These libraries formalise results in geometric measure theory and elliptic partial differential equations. The H-system theorem uses the anisotropic Michael–Simon inequality to prove local boundedness of weak solutions whose distortion is bounded where the solution is large.
 
-| Folder | Source | State |
-| --- | --- | --- |
-| [federer1969/](federer1969/README.md) | H. Federer, *Geometric Measure Theory*, Springer, 1969 | Chapters 1–3 and §4.1.1–4.1.27 released |
-| [allard1972/](allard1972/README.md) | W. K. Allard, “On the first variation of a varifold”, *Ann. of Math. (2)* 95 (1972), 417–491 | blueprint written; Rocq: 2.2–2.4(1), 3.1, 3.2(1), 3.5 and 3.5(1)(b) |
-| [DPDRG2018/](DPDRG2018/README.md) | G. De Philippis, A. De Rosa and F. Ghiraldin, “Rectifiability of varifolds with locally bounded first variation with respect to anisotropic surface energies”, *Comm. Pure Appl. Math.* 71 (2018), 1123–1148 | blueprint written; Rocq: Appendix A (Lemmas A.1, A.2) |
-| [DPGPR2026/](DPGPR2026/README.md) | G. De Philippis, L. Gennaioli, A. Pigati and F. Rindler, “Scale-invariant bounds on thin sets for measures satisfying a first-order PDE and the anisotropic Michael–Simon inequality”, arXiv:2609.34573 (2026) | blueprint written; Rocq: Theorem 1.1 for rectifiable sets and Theorem 1.6 (anisotropic Michael–Simon inequality) |
+| Library | Source and coverage |
+| --- | --- |
+| [Federer1969](Federer1969/README.md) | Herbert Federer, *Geometric Measure Theory*. The [section guides](Federer1969/docs/toc.md) record the scope, corrections and omissions for each item. |
+| [Allard1972](Allard1972/README.md) | William K. Allard, *On the first variation of a varifold*. |
+| [DPDRG2018](DPDRG2018/README.md) | De Philippis, De Rosa and Ghiraldin, *Rectifiability of varifolds with locally bounded first variation with respect to anisotropic surface energies*, Appendix A. |
+| [DPGPR2026](DPGPR2026/README.md) | De Philippis, Gennaioli, Pigati and Rindler, Theorem 1.1 for rectifiable sets and Theorem 1.6, the anisotropic Michael–Simon inequality. |
+| [GT2001](GT2001/README.md) | Gilbarg and Trudinger, *Elliptic Partial Differential Equations of Second Order*. |
+| [Giusti2003](Giusti2003/README.md) | Enrico Giusti, *Direct Methods in the Calculus of Variations*. |
+| [Hajlasz2000](Hajlasz2000/README.md) | Piotr Hajłasz, *Sobolev mappings, co-area formula and related topics*, Theorem 12. |
+| [Giaquinta1998](Giaquinta1998/README.md) | Giaquinta, Modica and Souček, *Cartesian Currents in the Calculus of Variations*, volume II, chapter 2, section 4.3, Lemma 1. |
+| [Kolasinski2026hsys](Kolasinski2026hsys/README.md) | Sławomir Kolasiński, *Regularity for H-systems of bounded distortion*, Theorem 4.7. |
 
-The Federer library (logical name `Federer`) is the common foundation;
-the later subprojects build on it. Each subproject keeps its own sources,
-documentation and tools, and its own instructions in its folder.
+The statement accounts explain the Rocq declarations used by [the anisotropic Michael–Simon inequality](DPGPR2026/blueprint/dgpr_theorem_1_6_statement.pdf) and [the H-system theorem](Kolasinski2026hsys/blueprint/hsys_theorem_4_7_statement.pdf). Open either project's `atlas/index.html` in a browser to explore its dependencies offline.
 
-The [public snapshot record](federer1969/PUBLIC_SNAPSHOT.json) gives the source
-revision, validation records, and export checks.
+## Building the libraries
+
+Use GNU Make, Python 3.11 or later and Rocq 9.1 with the [listed MathComp and companion packages](Federer1969/docs/toolchain.txt) available in the active environment. From the repository root, run `make` to compile all nine libraries, or name a project to build it and its prerequisites. For example, `make DPGPR2026` builds the anisotropic Michael–Simon inequality. After building, `make -C Kolasinski2026hsys check` checks the H-system library with the Rocq kernel and `make -C Kolasinski2026hsys audit` prints its theorem assumptions.

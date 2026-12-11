@@ -1,0 +1,92 @@
+{
+  "item": "4.5.6 Gauss–Green carrier and phase density, pp. 478–479",
+  "status": "Validated",
+  "scope": "Statements (1) and (3). For a measurable characteristic set with integration-representable boundary, the actual boundary is locally rectifiable and its variation equals Hausdorff measure restricted to the exterior-normal set. At Hausdorff almost every point in the complement, the boundary variation density and at least one of the two phase densities vanish. The proof gives the original relation of 4.5.5 and uses the tangent theorem of 4.3.17.",
+  "modules_in_dependency_order": [
+    "CurrentTangentLocallyRectifiableDensity",
+    "GaussGreenExteriorNormal",
+    "GaussGreenDilationConeDensity",
+    "GaussGreenExteriorNormalUniqueness",
+    "GaussGreenHalfBallDensity",
+    "GaussGreenHalfBallPhaseDensity",
+    "SubgraphCoreRelativePerimeter",
+    "GaussGreenMixedDensity",
+    "SubgraphCorePositiveDensityNull",
+    "GaussGreenReducedCarrier",
+    "GaussGreenUnitDensityCarrier",
+    "GaussGreenCharacteristicCarrier",
+    "GaussGreenCharacteristicLocalRectifiability",
+    "GaussGreenCompactTangentOrientation",
+    "GaussGreenLocallyRectifiableOrientation",
+    "CurrentTangentWeakLimit",
+    "GaussGreenBallCutWeakLimit",
+    "GaussGreenCharacteristicRepresentation",
+    "GaussGreenClosedBallCutBound",
+    "GaussGreenGermRestriction",
+    "GaussGreenLocalNormalCompactPlateau",
+    "GaussGreenShellVolumeBound",
+    "GaussGreenCharacteristicBallCut",
+    "GaussGreenCharacteristicDilation",
+    "GaussGreenCharacteristicBlowup",
+    "GaussGreenCharacteristicLimitSets",
+    "GaussGreenCharacteristicCompactness",
+    "GaussGreenTranslatedVariation",
+    "GaussGreenVariationRescaleBound",
+    "GaussGreenRescaledVariation",
+    "GaussGreenBlowupCompactness",
+    "GaussGreenPhaseErrorComparison",
+    "GaussGreenBlowupPhaseLimit",
+    "GaussGreenUnitJump",
+    "GaussGreenCharacteristicJumpAction",
+    "GaussGreenBlowupModelJump",
+    "GaussGreenBlowupPhaseTransport",
+    "GaussGreenPhaseLimitNormal",
+    "GaussGreenTangentPlaneCoordinates",
+    "GaussGreenFrameLocalSets",
+    "GaussGreenOpenDensityGerm",
+    "GaussGreenLinearPullbackTest",
+    "GaussGreenLinearDensityImage",
+    "GaussGreenOrthogonalHalfBox",
+    "GaussGreenTangentHalfspaceModel",
+    "GaussGreenTangentPointNormal",
+    "GaussGreenZeroTangentOrientation",
+    "GaussGreenCharacteristicTheorem",
+    "GaussGreenCharacteristicDegreeTransport"
+  ],
+  "leaf_modules": [
+    "GaussGreenCharacteristicDegreeTransport"
+  ],
+  "endpoints": [
+    "Federer.GaussGreenCharacteristicTheorem.federer_4_5_6_1_3",
+    "Federer.GaussGreenCharacteristicLocalRectifiability.gauss_green_characteristic_boundary_locally_rectifiable",
+    "Federer.GaussGreenExteriorNormal.gauss_green_exterior_normal_nested",
+    "Federer.GaussGreenExteriorNormal.gauss_green_exterior_normal_complement"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 49,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 49,
+      "affected_modules": 49,
+      "entries": 37548,
+      "old_entries": 37544,
+      "audited": 4,
+      "audited_old": 0,
+      "audited_new": 4,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "item": "3.2.45-continuity",
+  "scope": "The complete continuity assertion of Federer 3.2.45, p. 279, for the original Q_t(A) on the full extended exponent interval and arbitrary A. The full mixed-volume and Gillespie assertions remain pending.",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 42,
+    "affected_modules": 42,
+    "entries": 28284,
+    "old_entries": 28215,
+    "audited": 69,
+    "audited_old": 0,
+    "audited_new": 69,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 41,
+  "new_regressions": 2,
+  "source_route": [
+    "Reuse scalar image-length subadditivity and the existing Fubini theorem on actual compact linear images to prove every-row volume subadditivity.",
+    "Reuse polar projection factorization, normal Jacobians and exterior Hadamard bounds to obtain a relative projection-volume modulus uniform over all compact convex bodies.",
+    "Use independent normalized-profile laws before existence. Compactness and full probability support give a common positive ball-mass floor; the existing superlevel-root theorem gives a uniform finite-p lower factor.",
+    "Reuse the original open/closed convex construction equality. Compare bounded generators at finite cutoffs, then use positive natural-root limits, normalized measure monotonicity and the existing extended contraction squeeze at infinity.",
+    "Reuse the existing logarithmic norm convexity and corrected reciprocal secant for a symmetric exp(C|p-q|) comparison at finite exponents, with separate zero-supremum branches.",
+    "Reuse full scalar norm continuity for projection-beta convergence. Positive normalization, a multiplicative extended-real sandwich and existing countable-base topology give the full extended-exponent continuity theorem."
+  ],
+  "coverage_qualification": "This closes exponent continuity in 3.2.45, including arbitrary target sets, degree zero as a supporting extension, one and infinity, and zero or infinite masses. The printed quantitative estimate remains refuted. Full mixed-volume section comparisons, the sharp Q_infinity <= Q_1 refinement and Gillespie section/product theorems remain pending. Explicit user deferrals are preserved."
+}

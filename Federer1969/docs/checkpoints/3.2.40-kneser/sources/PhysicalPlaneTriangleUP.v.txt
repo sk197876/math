@@ -1,0 +1,33 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: physical triangular source
+    for each narrow lateral face. Independent vertex and coordinate
+    laws precede proofs that this set is a nondegenerate closed triangle.
+    No globally selected source triangle is introduced. *)
+From mathcomp Require Import all_boot all_order all_algebra reals classical_sets.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [is_physical_plane_triangle_vertices]: supporting
+    original three source vertices for the face parametrizations in
+    Federer 3.2.40, p. 276; Kneser (1955), p. 387. They are
+    the apex parameter (0,0) and two endpoints (h,-d),(h,d). *)
+Definition is_physical_plane_triangle_vertices (R : realType) (h d : R)
+    (v : 'I_3 -> R_n R 2) : Prop :=
+  [/\ v ord0=euclidean_real_plane_pair 0 0,
+      v (lift ord0 ord0)=euclidean_real_plane_pair h (-d) &
+      v ord_max=euclidean_real_plane_pair h d].
+
+(** Source for [is_physical_plane_triangle]: supporting independent
+    source-coordinate laws for the actual faces in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Physical height coordinate t
+    lies between zero and h, and the transverse coordinate s has
+    absolute value at most dt/h. Hull and independence are conclusions. *)
+Definition is_physical_plane_triangle (R : realType) (h d : R)
+    (W : set (inner_metric_space (@euclidean_inner_productP R 2))) : Prop :=
+  forall x, W x <-> 0<=euclidean_real_plane_first x<=h /\
+    `|euclidean_real_plane_second x|<=(d/h)*euclidean_real_plane_first x.

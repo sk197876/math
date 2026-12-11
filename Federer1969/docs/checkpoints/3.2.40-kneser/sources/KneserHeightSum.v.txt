@@ -1,0 +1,42 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: choose sufficiently narrow
+    pyramid bases to make the total surface area finite. The per-level
+    lateral area budget is the level height; these dyadic heights have
+    uniformly bounded finite sums, proved directly by telescoping. *)
+From mathcomp Require Import all_boot all_order all_algebra reals lra ring.
+From Federer Require Import KneserHeightSequence.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+
+(** Source for [kneser_height_prefix_sum]: supporting actual finite
+    area-budget sums in Federer 3.2.40, p. 276; Kneser (1955),
+    p. 387. The original height laws give the exact telescoping
+    identity, including the empty prefix. *)
+Lemma kneser_height_prefix_sum (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall N,
+  (\sum_(j<N) h j)= (2*(h 0%N-h N)).
+Proof.
+move=> hh; elim=> [|N ih].
+- by rewrite big_ord0 subrr mulr0.
+- rewrite big_ord_recr ih hh.2.
+  change ((2:R)*(h 0%N-h N)+h N= (2*(h 0%N-h N/2))).
+  have hTwo : (2:R)!=0 by rewrite pnatr_eq0.
+  have hDouble : (2:R)*(h N/2)=h N by rewrite mulrC divfK.
+  rewrite !mulrBr hDouble; ring.
+Qed.
+
+(** Source for [kneser_height_prefix_bound]: supporting finite
+    total lateral area in Federer 3.2.40, p. 276; Kneser (1955),
+    p. 387. Every finite initial sum of the original heights is
+    at most one quarter. No convergence or summability premise is added. *)
+Lemma kneser_height_prefix_bound (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall N, (\sum_(j<N) h j)<=(1/4:R).
+Proof.
+move=> hh N; rewrite (kneser_height_prefix_sum hh N).
+have hp := kneser_height_positive hh N.
+have hInitial : 2*h 0%N=(1/4:R) by rewrite hh.1; field.
+rewrite mulrBr hInitial; lra.
+Qed.

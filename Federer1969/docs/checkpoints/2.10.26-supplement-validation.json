@@ -1,0 +1,42 @@
+{
+  "item": "2.10.26",
+  "scope": "Both original fibre measurability conclusions for all nonnegative real degrees and an arbitrary metric target",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 10,
+    "affected_modules": 10,
+    "entries": 27938,
+    "old_entries": 27919,
+    "audited": 19,
+    "audited_old": 0,
+    "audited_new": 19,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 9,
+  "new_regressions": 2,
+  "source_route": [
+    "reuse the real-power open-cover equality and finite compact subcovers",
+    "reuse the original compact fibre sublevel formula and rational-ray measurability criterion",
+    "apply the real-power ambient/subspace equality to the actual normalized Hausdorff measures",
+    "reuse compact image null-fibre reduction and compact source ball exhaustion",
+    "reuse the original increasing compact inner approximation and complete-measure null modification"
+  ],
+  "coverage_qualification": "Both degrees range over all nonnegative real numbers with the actual Gamma normalization. The target remains an arbitrary metric space; no fibre finiteness or target completeness/properness is added. Compact-source sublevels work at every finite real threshold. Historical questions and commentary are not asserted as solved. Explicit user omissions remain."
+}

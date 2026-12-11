@@ -1,0 +1,47 @@
+{
+  "item": "4.1.21",
+  "status": "passed",
+  "scope": "Both original corollaries of4.1.21 on printed p378: a flat positive-degree support avoids any original B whose support complement is relatively closed and whose intersection with the support is I_1^m-null; the original finite-mass flat current variation vanishes on every original I_1^m-null E. B and E are arbitrary subsets of the original open domain. Actual compact restriction, scalar cutoff, Borel-hull and Radon reduction laws retain every original hypothesis.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 8,
+    "affected_modules": 8,
+    "entries": 33751,
+    "old_entries": 33738,
+    "audited": 13,
+    "audited_old": 0,
+    "audited_new": 13,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 33738,
+  "new_theories": 7,
+  "kernel_consumers": [
+    "FedererTests.FlatCurrentNullCorollaryExamples"
+  ],
+  "coverage_qualification": [
+    "Both original assertions on printed p378, all eight source groups and13 independently reviewed principal declarations retain their original hypotheses.",
+    "In the first corollary B is any subset of U. Only the actual support difference spt(T) minus B is relatively closed. No measurability, openness, closedness or finite-mass premise is added for B or T.",
+    "A genuine compact scalar cutoff isolates each point in B. Its contraction is flat with support contained in B intersect spt(T), so the actual preceding integral-geometric null-support theorem applies.",
+    "The second corollary retains the original finite mass hypothesis. Every integration-representation witness is allowed; the principal facade derives such a witness internally from finite mass.",
+    "The original set E is arbitrary. A Borel null hull is derived using integral-geometric Borel regularity before Radon compact inner regularity is applied to its measurable pullback. E itself need not be Borel.",
+    "Compact measurable restrictions remain flat and have compact support in that same set. Their exact original variation and mass are the restricted variation and its total, with no additional finite-mass premise in the supporting identities.",
+    "Positive degree remains explicit. Above the ambient dimension the preceding actual current-space zero theorem supplies the conclusion; the original integral-geometric measure domain is not enlarged.",
+    "Three actual-space endpoint assertions cover B=U, the empty varying set and positive-degree currents on the zero-dimensional ambient space. No degree-zero null-support assertion is inserted."
+  ]
+}

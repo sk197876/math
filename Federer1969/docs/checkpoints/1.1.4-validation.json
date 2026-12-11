@@ -1,0 +1,47 @@
+{
+  "item_code": "11401",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 3,
+        "affected_modules": 5,
+        "entries": 20549,
+        "old_entries": 20530,
+        "audited": 96,
+        "audited_old": 77,
+        "audited_new": 19,
+        "unresolved_names": 0,
+        "closed": 5,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "federer_item": "1.1.4",
+  "theories": [
+    "HomTensorGeneral",
+    "HomTensorInfinite"
+  ],
+  "regressions": [
+    "tensor_Hom_infinite_source_inverse_regression",
+    "tensor_Hom_zero_target_regression",
+    "tensor_Hom_both_infinite_regression",
+    "tensor_Hom_identity_missing_regression"
+  ],
+  "scope": [
+    "Actual original Phi is injective for arbitrary source and target.",
+    "The finite-target inverse is linear, two-sided and basis independent; the earlier finite-source inverse remains.",
+    "Phi is surjective iff at least one original factor has a finite basis.",
+    "Two actual infinite-dimensional original spaces have a proved map outside the image; no infinite ambient basis is assumed."
+  ]
+}

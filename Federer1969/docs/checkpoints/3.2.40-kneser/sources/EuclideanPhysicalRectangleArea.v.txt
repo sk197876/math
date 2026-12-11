@@ -1,0 +1,76 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: finite area of narrow pyramid
+    faces. The physical source rectangle has side lengths h and 2d.
+    This supporting calculation uses the proved actual Hausdorff/Lebesgue
+    agreement of 2.10.35, p. 197, and the box law of 2.7.16. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals constructive_ereal topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanBlockCoordinates EuclideanOneCoordinate EuclideanRealPlane
+  EuclideanHausdorffLebesgue EuclideanLebesgueBoxes EuclideanLebesgueDimensions
+  HausdorffMeasure.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [euclidean_real_plane_first_coordinate]: supporting
+    identification of the first physical source coordinate in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. The existing block
+    projection is the original coordinate at ord0. *)
+Lemma euclidean_real_plane_first_coordinate (R : realType)
+    (x : inner_metric_space (@euclidean_inner_productP R 2)) :
+  euclidean_real_plane_first x=x ord0.
+Proof.
+rewrite /euclidean_real_plane_first /euclidean_one_project
+  /euclidean_block_split ffunE.
+congr (x _); apply: val_inj; by [].
+Qed.
+
+(** Source for [euclidean_real_plane_second_coordinate]: supporting
+    identification of the second physical source coordinate in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma euclidean_real_plane_second_coordinate (R : realType)
+    (x : inner_metric_space (@euclidean_inner_productP R 2)) :
+  euclidean_real_plane_second x=x ord_max.
+Proof.
+rewrite /euclidean_real_plane_second /euclidean_one_project
+  /euclidean_block_split ffunE.
+congr (x _); apply: val_inj; by [].
+Qed.
+
+(** Source for [euclidean_physical_rectangle_area]: supporting exact
+    source-area computation for the pyramid faces in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Degenerate rectangles have
+    zero actual H^2 mass. No area formula is assumed. *)
+Lemma euclidean_physical_rectangle_area (R : realType) (h d : R) :
+  0<=h -> 0<=d ->
+  @hausdorff_measure R (inner_metric_space (@euclidean_inner_productP R 2)) 2
+    [set x | 0<=euclidean_real_plane_first x<=h /\
+      -d<=euclidean_real_plane_second x<=d] = (2*d*h)%:E.
+Proof.
+move=> hh hd.
+pose a (i : 'I_2) : R := if i==ord0 then 0 else -d.
+pose b (i : 'I_2) : R := if i==ord0 then h else d.
+have hab i : a i<=b i.
+  rewrite /a /b; case: (i==ord0); lra.
+have hEqual : [set x : inner_metric_space (@euclidean_inner_productP R 2) |
+    0<=euclidean_real_plane_first x<=h /\ -d<=euclidean_real_plane_second x<=d] =
+    [set x | forall i, a i<=x i<=b i].
+  have hLast : lift (ord0 : 'I_2) (ord0 : 'I_1)=(ord_max : 'I_2).
+    apply: val_inj; by [].
+  apply/seteqP; split=> x /=.
+  - rewrite euclidean_real_plane_first_coordinate euclidean_real_plane_second_coordinate.
+    move=> [hx hy] i; case: (unliftP ord0 i)=> [j ->|->].
+    + rewrite /a /b lift_eqF (ord1 j) hLast; exact hy.
+    + by rewrite /a /b eqxx.
+  - move=> hx; rewrite euclidean_real_plane_first_coordinate euclidean_real_plane_second_coordinate.
+    split.
+    + by have := hx ord0; rewrite /a /b eqxx.
+    + by have := hx ord_max; rewrite /a /b /=.
+rewrite hEqual (euclidean_hausdorff_spherical_lebesgue _).1.
+rewrite (@euclidean_closed_box R 2 a b hab) !big_ord_recl big_ord0 /a /b /=.
+congr (_%:E); ring.
+Qed.

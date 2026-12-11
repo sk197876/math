@@ -1,0 +1,45 @@
+{
+  "item": "4.1.1",
+  "scope": "All mathematical assertions in Federer 4.1.1, printed pp. 343–346, with the corrected nonembedding hypothesis and the published distinction between final and locally convex test topologies. Qualified usually-not sentences remain source observations. Later 4.1.2–4.1.34 are not certified.",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 233,
+    "affected_modules": 233,
+    "entries": 28722,
+    "old_entries": 28430,
+    "audited": 292,
+    "audited_old": 0,
+    "audited_new": 292,
+    "unresolved_names": 0,
+    "closed": 5,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 232,
+  "coverage_qualification": [
+    "Add nonzero source to the nonembedding assertion. The actual R^0/R^1 Banach counterexample passes.",
+    "Retain the literal final test topology; prove its actual continuous real dual equals that of the coarser locally convex topology. No equality of topologies or joint vector continuity of the final topology is asserted.",
+    "The source phrases usually not a homeomorphic embedding and usually not surjective have no stated universal hypotheses; retain them as qualified prose.",
+    "All 4.1.2–4.1.34 in-book assertions remain required. Pure historical remarks and external pointers are excluded by user scope."
+  ],
+  "regressions": [
+    "FedererTests.DistributionExamples.distribution_degree_zero_regression",
+    "FedererTests.DistributionExamples.empty_domain_test_space_regression",
+    "Federer.ZeroDimensionalTestTopologyCounterexample.zero_dimensional_test_topology_counterexample",
+    "Federer.NoncompactDistributionSupportExample.noncompact_distribution_support_example"
+  ]
+}

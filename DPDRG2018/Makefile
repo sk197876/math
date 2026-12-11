@@ -4,9 +4,10 @@
 COQMAKEFILE ?= rocq makefile
 COQC ?= rocq compile
 COQCHK ?= rocqchk
-BUILD_DIR ?= /opt/rocq/DPDRG2018-build
+BUILD_ROOT ?= $(abspath ../_build)
+BUILD_DIR ?= $(BUILD_ROOT)/DPDRG2018
 BUILD_DIR := $(abspath $(BUILD_DIR))
-BUILD_UMASK ?= 0002
+BUILD_UMASK ?= 0022
 SOURCES := $(filter %.v,$(shell cat _CoqProject))
 LOADPATH := $(shell grep -E '^-(Q|R) ' _CoqProject)
 WARNINGS = -notation-overridden,-ambiguous-paths,-redundant-canonical-projection,-notation-incompatible-prefix

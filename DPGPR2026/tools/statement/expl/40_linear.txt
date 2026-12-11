@@ -1,0 +1,1913 @@
+
+@@ ctx Federer.EuclideanInnerProduct :: 1
+> Section Euclidean.
+The section~\rc{Euclidean} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realFieldType.
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+
+@@ Federer.EuclideanInnerProduct :: euclidean_inner_product
+> Definition euclidean_inner_product
+The Euclidean inner product $x \bullet y = \textsum{i=1}{n} x_i y_i$ of~$\R^n$
+\cite[1.7.1]{Federer1969}. The field~`R` and the number~$n$ are fixed by the section, and `E` is
+the local abbreviation of `R_n R n`.
+
+> (x y : E) : R := \sum_i x i * y i.
+For $x, y \in \R^n$ the value is the sum over the index set `'I_n` of the products of the
+coordinates. The members of~$\R^n$ are functions on `'I_n`, and `x i` is the coordinate of~$x$
+of index~$i$.
+
+@@ Federer.EuclideanInnerProduct :: euclidean_inner_productP
+> Theorem euclidean_inner_productP : is_inner_product euclidean_inner_product.
+The Euclidean inner product satisfies `is_inner_product`. This proof is the abbreviation `hBn`
+of the other files; it is an~argument of every object depending on the inner product.
+
+@@ Federer.GrassmannAbbreviations :: R_n
+> Definition R_n
+The vector space~$\R^n$ of all functions on the set `'I_n` of the natural numbers below~$n$ with
+values in the field~`R`, with pointwise operations.
+
+> (R : realFieldType) n : lmodType R :=
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp, and $n$ is a~natural number. The value is
+a~vector space over~`R`.
+
+> GRing.Lmodule.clone R {ffun 'I_n -> R^o} _.
+The underlying type is \rc{\{ffun 'I\_n -> R\^{}o\}}, the type of functions on `'I_n` with values
+in~`R`. The clause \rc{GRing.Lmodule.clone} selects its structure of a~vector space.
+
+@@ Federer.HilbertFormCompactness :: inner_norm_real_norm
+> Lemma inner_norm_real_norm
+The norm of an~inner product satisfies `is_real_norm`. This proof is the abbreviation `hNn` of
+the other files.
+
+> (R : rcfType)
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (hB : is_inner_product B) :
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> is_real_norm (inner_norm hB).
+The conclusion states that the norm $[ x \mapsto B(x,x)^{1/2} ]$, which is `inner_norm hB`, is
+a~norm in the sense of `is_real_norm`.
+
+@@ ctx Federer.Hom :: 1
+> Section HomSpace.
+The section~\rc{HomSpace} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Local Notation F := (GRing.Lmodule.clone K (V -> W) _).
+The abbreviation `F` stands for the vector space of all functions $V \to W$, with pointwise
+operations; the clause \rc{GRing.Lmodule.clone} selects its structure of a~vector space over~`K`.
+
+
+@@ ctx Federer.Hom :: 2
+> End HomSpace.
+The section~\rc{HomSpace} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section HomComposition.
+The section~\rc{HomComposition} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables U V W : lmodType K.
+The types `U`, `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+
+@@ Federer.Hom :: hom_pred
+> Definition hom_pred
+The truth value of the proposition that a~function $f : V \to W$ is linear. The vector spaces $V$
+and~$W$ over the field~$K$ are fixed by the section.
+
+> (f : V -> W) := `[< linear f >].
+The function~$f$ maps~$V$ into~$W$. The value is the truth value of the proposition `linear f`;
+`linear` is the predicate of MathComp.
+
+@@ Federer.Hom :: Hom
+> Record Hom := HomMap {
+> hom_fun : V -> W;
+> hom_proof : hom_pred hom_fun
+> }.
+The space $\Hom(V,W)$ of linear maps: a~member consists of a~function `hom_fun` and a~proof that
+it is linear. A~member is applied to a~vector through `hom_fun`, which Rocq inserts
+automatically. Two members with the same function are equal.
+
+@@ Federer.Hom :: hom_rect
+> Definition hom_rect
+The elimination principle of the record `Hom`, needed for the next declaration.
+
+> (P : Hom -> Type)
+The family~$P$ assigns a~type to every member of `Hom`.
+
+> (h : forall f hf, P (@HomMap f hf))
+The function~$h$ assigns to every function~$f$ and every proof `hf` that $f$ is linear a~member
+of the type $P$ at `HomMap f hf`.
+
+> (z : Hom) : P z :=
+For a~member~$z$ of `Hom` the value is a~member of $P(z)$.
+
+> match z as z' return P z' with @HomMap f hf => h f hf end.
+The definition is by cases on the form of~$z$: a~member `HomMap f hf` is sent to `h f hf`.
+
+@@ Federer.Hom :: HB.instance@50
+> HB.instance Definition _ := [isSub for hom_fun by hom_rect].
+The type `Hom` is registered as the subtype of the functions satisfying `hom_pred`.
+
+@@ Federer.Hom :: HB.instance@51
+> HB.instance Definition _ := [Choice of Hom by <:].
+The type `Hom` inherits a~choice structure from the type of functions.
+
+@@ Federer.Hom :: hom_closed
+> Lemma hom_closed : GRing.submod_closed (fun f : F => `[< linear f >]).
+The linear maps form a~submodule of the vector space of all functions $V \to W$.
+
+@@ Federer.Hom :: HB.instance@68
+> HB.instance Definition _ := GRing.SubChoice_isSubLmodule.Build
+> K F (fun f : F => `[< linear f >]) Hom hom_closed.
+The vector space structure of $\Hom(V,W)$: the operations are those of the space of functions,
+that is, pointwise addition and multiplication by scalars.
+
+@@ Federer.Hom :: hom_linear
+> Lemma hom_linear
+The function of a~member of `Hom` is linear.
+
+> (f : Hom) :
+The map~$f$ is a~member of $\Hom(V,W)$.
+
+> linear (hom_fun f).
+The conclusion states that the function `hom_fun f` of~$f$ is linear in the sense of MathComp.
+
+@@ Federer.Hom :: HB.instance@78
+> HB.instance Definition _
+The function `hom_fun f` is registered as a~linear map of MathComp.
+
+> (f : Hom) := GRing.isLinear.Build K V W *:%R
+For a~member~$f$ of `Hom` the factory `GRing.isLinear.Build` registers a~linear map of~$V$
+into~$W$ over~$K$, linear with respect to the multiplication by scalars \rc{*:\%R}.
+
+> (hom_fun f) (hom_linear f).
+The registered function is `hom_fun f`, and the proof of its linearity is `hom_linear f`.
+
+@@ Federer.Hom :: hom_of_linear
+> Definition hom_of_linear
+The member of `Hom` given by a~linear map of MathComp.
+
+> (f : {linear V -> W}) : Hom :=
+The argument~$f$ belongs to the type \rc{\{linear V -> W\}} of functions with a~registered proof
+of linearity, and the value is a~member of $\Hom(V,W)$.
+
+> @HomMap f (introT (asboolP _) (linearP f)).
+The constructor `HomMap` pairs the function~$f$ with the proof of `hom_pred f` obtained from the
+proof `linearP f` of its linearity by `introT` and `asboolP`.
+
+@@ Federer.Hom :: hom_as_linear
+> Definition hom_as_linear
+The linear map of MathComp given by a~member of `Hom`.
+
+> (f : Hom) : {linear V -> W} :=
+For a~member~$f$ of $\Hom(V,W)$ the value belongs to the type \rc{\{linear V -> W\}}.
+
+> GRing.Linear.clone _ _ _ _ (hom_fun f) _.
+The clause \rc{GRing.Linear.clone} retrieves the structure of a~linear map registered for the
+function `hom_fun f`.
+
+@@ Federer.Hom :: hom_comp
+> Definition hom_comp
+The composition $f \circ g$ of linear maps. The vector spaces $U$, $V$ and~$W$ over the
+field~$K$ are fixed by the section.
+
+> (f : Hom V W)
+The map~$f$ is a~member of $\Hom(V,W)$.
+
+> (g : Hom U V) : Hom U W :=
+The map~$g$ is a~member of $\Hom(U,V)$, and the value is a~member of $\Hom(U,W)$.
+
+> hom_of_linear (linear_comp (hom_as_linear f) (hom_as_linear g)).
+The maps are converted into linear maps of MathComp by `hom_as_linear`, composed by
+`linear_comp`, and the composition is converted back by `hom_of_linear`.
+
+@@ ctx Federer.InnerNorm :: 1
+> Section Norm.
+The section~\rc{Norm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Local Notation N := (inner_norm hB).
+The abbreviation `N` stands for the norm $|x| = B(x,x)^{1/2}$ of the inner product~`B`, given by
+`inner_norm`.
+
+
+@@ Federer.InnerNorm :: inner_norm
+> Definition inner_norm
+The norm $|x| = ( x \bullet x )^{1/2}$ of an~inner product~\cite[1.7.1]{Federer1969}, as the
+member `norm` of the sealed module `InnerNorm`.
+
+> (R : rcfType)
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (hB : is_inner_product B) := @InnerNorm.norm R V B hB.
+The argument `hB` is a~proof that $B$ is an~inner product. The value is the member `norm` of
+`InnerNorm` applied to all four arguments.
+
+@@ Federer.InnerNorm :: inner_normZ
+> Lemma inner_normZ a x : N (a *: x) = `|a| * N x.
+The norm satisfies $|a x| = |a| \, |x|$.
+
+@@ Federer.InnerNorm :: inner_normN
+> Lemma inner_normN x : N (-x) = N x.
+The norm satisfies $|-x| = |x|$.
+
+@@ ctx Federer.FiniteCoordinates :: 1
+> Section Coordinates.
+The section~\rc{Coordinates} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+
+@@ ctx Federer.FiniteCoordinates :: 2
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+
+@@ Federer.FiniteCoordinates :: coordinate_space
+> Definition coordinate_space n : lmodType K :=
+> GRing.Lmodule.clone K {ffun 'I_n -> K^o} _.
+The space $K^n$ of functions on `'I_n` with values in a~field~$K$; for $K = \R$ it is `R_n`.
+
+@@ Federer.FiniteCoordinates :: coordinate_basis
+> Definition coordinate_basis n
+The standard basis vector of index~$i$ of~$K^n$; the field~$K$ is fixed by the section, and $n$
+is a~natural number.
+
+> (i : 'I_n) : coordinate_space n :=
+The index~$i$ is a~natural number below~$n$, and the value is a~member of~$K^n$.
+
+> [ffun j => if j == i then 1 else 0].
+The coordinate of index~$j$ is $1$ if $j = i$ and $0$ otherwise.
+
+@@ Federer.FiniteCoordinates :: coordinate_basisP
+> Lemma coordinate_basisP n : is_basis (@coordinate_basis n).
+The standard basis vectors form a~basis in the sense of `is_basis`. This proof is the
+abbreviation `hbn` of the other files.
+
+@@ Federer.FiniteCoordinates :: coordinate_head
+> Definition coordinate_head
+The first coordinate of a~member of~$K^{n+1}$.
+
+> (v : coordinate_space n.+1) : K^o := v ord0.
+For $v \in K^{n+1}$ the value is the coordinate of~$v$ of index~$0$, written `ord0`; it is
+regarded as a~member of `K^o`, the field~$K$ as a~vector space over itself.
+
+@@ Federer.FiniteCoordinates :: coordinate_tail
+> Definition coordinate_tail
+The member of~$K^n$ consisting of the coordinates of a~member of~$K^{n+1}$ other than the first.
+
+> (v : coordinate_space n.+1) : coordinate_space n :=
+For $v \in K^{n+1}$ the value is a~member of~$K^n$.
+
+> [ffun i => v (lift ord0 i)].
+Its coordinate of index~$i$ is the coordinate of~$v$ of index $i + 1$, which is
+\rc{lift ord0 i}.
+
+@@ ctx Federer.HomInner :: 1
+> Section Interface.
+The section~\rc{Interface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variables V W : lmodType R.
+The types `V` and~`W` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : W -> W -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`W`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable e : 'I_n -> V.
+The family~`e` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis he : is_basis e.
+The proof~`he` certifies that the family~`e` is a~basis, in the sense of `is_basis`.
+
+
+@@ Federer.HomInner :: hom_inner
+> Definition hom_inner := @HomInner.product R V W B C hB hC n e he.
+The inner product $f \bullet g$ of $\Hom(V,W)$ of~\cite[1.7.9]{Federer1969}, as the member
+`product` of the sealed module `HomInner`. The basis `e` of~$V$ is an~argument.
+
+@@ Federer.HomInner :: hom_inner_productP
+> Theorem hom_inner_productP : is_inner_product hom_inner.
+The product `hom_inner` is an~inner product.
+
+@@ Federer.HomInner :: hom_norm
+> Definition hom_norm := inner_norm hom_inner_productP.
+The norm $|f| = ( f \bullet f )^{1/2}$ of $\Hom(V,W)$. It differs from the operator norm $\|f\|$.
+
+@@ Federer.InnerNormSealed :: InnerNormSig
+> Module Type InnerNormSig.
+The signature of the sealed module `InnerNorm`.
+
+> Parameter norm : forall (R : rcfType) (V : lmodType R)
+> (B : V -> V -> R), is_inner_product B -> V -> R.
+The parameter `norm` assigns a~function $V \to R$ to every real closed field~`R`, vector space~$V$
+over~`R`, function $B : V \times V \to R$ and proof that $B$ is an~inner product.
+
+> Parameter laws : forall (R : rcfType) (V : lmodType R)
+> (B : V -> V -> R) (hB : is_inner_product B),
+> is_inner_norm B (@norm R V B hB).
+> End InnerNormSig.
+The law states that `norm` satisfies `is_inner_norm` for~$B$, which determines it. Line~9 ends the
+signature.
+
+@@ Federer.InnerProductUP :: is_inner_product
+> Record is_inner_product
+An~inner product on a~real vector space~\cite[1.7.1]{Federer1969}: a~symmetric bilinear function
+$B : V \times V \to \R$ with $B(x,x) > 0$ if and only if $x \ne 0$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R) : Prop := {
+The function~$B$ maps pairs of members of~$V$ into~`R`; the record is a~proposition.
+
+> inner_bilinear : @bilinear R V V R^o B;
+The field `inner_bilinear` states that $B$ is bilinear, with values in `R^o`, the field~`R`
+regarded as a~vector space over itself.
+
+> inner_symmetric : forall x y, B x y = B y x;
+The field `inner_symmetric` states that $B(x,y) = B(y,x)$ for $x, y \in V$.
+
+> inner_positive : forall x, (0 < B x x) = (x != 0)
+> }.
+The field `inner_positive` states that $B(x,x) > 0$ if and only if $x \ne 0$, for $x \in V$. It is
+an~equality of truth values.
+
+@@ Federer.LinearRankAtLeast :: linear_rank_at_least
+> Definition linear_rank_at_least
+The proposition `linear_rank_at_least L v` states that $\dim \im L \ge v$.
+
+> (K : fieldType)
+The type~`K` is a~field.
+
+> (X Y : lmodType K)
+The types $X$ and~$Y$ are vector spaces over~$K$.
+
+> (L : Hom X Y) v :=
+The map~$L$ is a~member of $\Hom(X,Y)$, and $v$ is a~natural number.
+
+> exists e : 'I_v->X, finite_independent (fun i=>L (e i)).
+There is a~family of vectors $e_1, \ldots, e_v$ of~$X$, indexed by `'I_v`, whose images $L(e_1),
+\ldots, L(e_v)$ are linearly independent in the sense of `finite_independent`.
+
+@@ Federer.RealNormUP :: is_real_seminorm
+> Record is_real_seminorm
+A~seminorm: $N(x) \ge 0$, $N(a x) = |a| N(x)$, and $N(x + y) \le N(x) + N(y)$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (N : V -> R) : Prop := {
+The function~$N$ maps~$V$ into~`R`; the record is a~proposition.
+
+> real_seminorm_nonnegative : forall x, 0 <= N x;
+The first field states that $N(x) \ge 0$ for $x \in V$.
+
+> real_seminorm_scale : forall a x, N (a *: x) = `|a| * N x;
+The second field states that $N(a x) = |a| N(x)$ for $a \in R$ and $x \in V$.
+
+> real_seminorm_triangle : forall x y, N (x+y) <= N x + N y
+> }.
+The third field states that $N(x + y) \le N(x) + N(y)$ for $x, y \in V$.
+
+@@ Federer.RealNormUP :: is_real_norm
+> Definition is_real_norm
+A~norm: a~seminorm~$N$ such that $N(x) = 0$ implies $x = 0$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (N : V -> R) : Prop :=
+The function~$N$ maps~$V$ into~`R`; the value is a~proposition.
+
+> is_real_seminorm N /\ forall x, N x = 0 -> x=0.
+The function~$N$ is a~seminorm in the sense of `is_real_seminorm`, and $N(x) = 0$ implies $x = 0$
+for $x \in V$.
+
+@@ Federer.RealNormUP :: scalar_absolute_value_norm
+> Lemma scalar_absolute_value_norm
+The absolute value is a~norm on~$\R$. This proof is the abbreviation `hN1` of the other files.
+
+> (R : realFieldType) :
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> @is_real_norm R R^o (fun x : R => `|x|).
+The conclusion states that the function $[ x \mapsto |x| ]$ is a~norm on `R^o`, the field~`R`
+regarded as a~vector space over itself.
+
+@@ Federer.ConvexHull :: convex_hull
+> Definition convex_hull
+The convex hull of a~subset of a~real vector space, as the member `value` of the sealed module
+`ConvexHull`.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (A : set V) :=
+The set~$A$ is a~subset of~$V$.
+
+> @ConvexHull.value R V A.
+The value is the member `value` of `ConvexHull` applied to `R`, $V$ and~$A$.
+
+@@ ctx Federer.FiniteIndependence :: 1
+> Section Independence.
+The section~\rc{Independence} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable I : finType.
+The type~`I` is a~finite type, a~structure `finType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ Federer.FiniteIndependence :: finite_independent
+> Definition finite_independent
+The finite family $e$ is linearly independent. The field~$K$, the finite type~$I$ and the vector
+space~$V$ over~$K$ are fixed by the section.
+
+> (e : I -> V) :=
+The family~$e$ consists of members~$e_i$ of~$V$ indexed by $i \in I$.
+
+> forall c : I -> K, \sum_i c i *: e i = 0 -> forall i, c i = 0.
+For every family~$c$ of scalars indexed by~$I$, the equation $\textsum{i}{} c_i e_i = 0$ implies
+$c_i = 0$ for every~$i$.
+
+@@ ctx Federer.InnerNormInequalities :: 1
+> Section Inequalities.
+The section~\rc{Inequalities} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Local Notation N := (inner_norm hB).
+The abbreviation `N` stands for the norm $|x| = B(x,x)^{1/2}$ of the inner product~`B`, given by
+`inner_norm`.
+
+
+@@ Federer.InnerNormInequalities :: inner_norm_triangle
+> Theorem inner_norm_triangle x y : N (x+y) <= N x + N y.
+The norm of an~inner product satisfies $|x + y| \le |x| + |y|$.
+
+@@ Federer.InnerNormUP :: is_inner_norm
+> Record is_inner_norm
+The function~$N$ is the norm of the inner product~$B$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (N : V -> R) : Prop := {
+The function~$N$ maps~$V$ into~`R`; the record is a~proposition.
+
+> inner_norm_nonnegative_law : forall x, 0 <= N x;
+The first field states that $N(x) \ge 0$ for $x \in V$.
+
+> inner_norm_square_law : forall x, N x ^+ 2 = B x x
+> }.
+The second field states that $N(x)^2 = B(x,x)$ for $x \in V$.
+
+@@ ctx Federer.LinearBasis :: 1
+> Section Basis.
+The section~\rc{Basis} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable I : choiceType.
+The type~`I` is a~type with a~choice function, given by the structure `choiceType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable e : I -> V.
+The family~`e` consists of members of~`V` indexed by~`I`.
+
+> Local Notation F := (GRing.Lmodule.clone K (free_vector K I) _).
+The abbreviation `F` stands for the vector space `free_vector K I` of the functions $I \to K$
+vanishing outside a~finite set, the vector space with the basis~$I$.
+
+
+@@ ctx Federer.LinearBasis :: 2
+> Variable hb : is_basis.
+The proof~`hb` certifies that the family~`e` is a~basis. Inside the section, `is_basis` stands for
+the proposition `is_basis e`.
+
+
+@@ Federer.LinearBasis :: basis_synthesis
+> Definition basis_synthesis : {linear F -> V} :=
+> GRing.Linear.clone _ _ _ _ (free_extend e) _.
+The linear map of the space~`F` of finitely supported functions on the index set~$I$ into~$V$
+sending a~function~$c$ to $\textsum{i}{} c(i) e_i$.
+
+@@ Federer.LinearBasis :: is_basis
+> Definition is_basis : Prop := exists c : {linear V -> F},
+> cancel basis_synthesis c /\ cancel c basis_synthesis.
+The family~$e$ is a~basis of~$V$: the map `basis_synthesis` has a~linear inverse. The expression
+`cancel f g` states that $g(f(x)) = x$ for every~$x$.
+
+@@ Federer.LinearBasis :: basis_coordinates
+> Definition basis_coordinates : {linear V -> F} :=
+> sval (constructive_indefinite_description hb).
+The inverse of `basis_synthesis`, assigning to a~vector its coordinates in the basis~$e$. It is
+obtained from the existential statement `is_basis` by the axiom of choice
+`constructive_indefinite_description`; the inverse is unique.
+
+@@ Federer.LinearSubspaceRepresentationSealed :: LinearSubspaceRepresentationSignature
+> Module Type LinearSubspaceRepresentationSignature.
+The signature of a~sealed module turning a~linear subspace~$S$ of~$V$ into a~vector space
+`space` with a~linear map `inclusion` into~$V$.
+
+> Parameter space:forall (K:fieldType) (V:lmodType K),subspace V->lmodType K.
+The parameter `space` assigns a~vector space over~$K$ to every field~$K$, vector space~$V$
+over~$K$ and subspace~$S$ of~$V$.
+
+> Parameter inclusion:forall (K:fieldType) (V:lmodType K) (S:subspace V),
+> Hom (@space K V S) V.
+The parameter `inclusion` assigns to the same data a~linear map of `space` into~$V$.
+
+> Parameter laws:forall (K:fieldType) (V:lmodType K) (S:subspace V),
+> is_linear_subspace_representation S (@inclusion K V S).
+> End LinearSubspaceRepresentationSignature.
+The law states that the pair satisfies `is_linear_subspace_representation` for~$S$; this
+determines the pair up to a~linear isomorphism commuting with the inclusions. Line~10 ends the
+signature.
+
+@@ ctx Federer.Adjoint :: 1
+> Section Interface.
+The section~\rc{Interface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variables V U : lmodType R.
+The types `V` and~`U` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : U -> U -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`U`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Variable f : {linear V -> U}.
+The map~`f` is a~linear map of~`V` into~`U`, a~member of the type \rc{\{linear V -> U\}} of
+MathComp.
+
+
+@@ Federer.Adjoint :: inner_adjoint
+> Definition inner_adjoint : {linear U -> V} := @Adjoint.map R V U B C hB hC n b hb f.
+The adjoint $\transpose{f} : U \to V$ of a~linear map $f : V \to U$ between inner product
+spaces~\cite[1.7.4]{Federer1969}, as the member `map` of the sealed module `Adjoint`.
+
+@@ Federer.ContinuousMultilinearSealed :: ContinuousMultilinearSignature
+> Module Type ContinuousMultilinearSignature.
+The signature of the sealed module `ContinuousMultilinear`. For normed spaces $X$ and~$Y$ and
+a~nonnegative integer~$k$ it declares a~vector space `space`, an~evaluation map and a~function
+`norm`, which form a~model of the space of continuous $k$~linear maps of~$X$ into~$Y$ with its
+norm~\cite[3.1.11]{Federer1969}.
+
+> Parameter space : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R), is_real_norm NX -> is_real_norm NY -> lmodType R.
+The parameter `space` assigns a~vector space over~`R` to every field~`R` of real numbers
+(`realType`), natural number~$k$, vector spaces $X$ and~$Y$ over~`R`, functions `NX` and `NY` on
+$X$ and~$Y$, and proofs that these functions are norms.
+
+> Parameter evaluation : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R) (hNX : is_real_norm NX) (hNY : is_real_norm NY),
+> {ffun 'I_k->X}->Hom (@space R k X Y NX NY hNX hNY) Y.
+The parameter `evaluation` assigns, for the same data, to every $u \in X^k$, a~function on `'I_k`
+with values in~$X$, a~linear map of `space` into~$Y$.
+
+> Parameter norm : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R) (hNX : is_real_norm NX) (hNY : is_real_norm NY),
+> @space R k X Y NX NY hNX hNY->R.
+The parameter `norm` is, for the same data, a~function on `space` with values in~`R`.
+
+> Parameter laws : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R) (hNX : is_real_norm NX) (hNY : is_real_norm NY),
+> is_continuous_multilinear_space NX NY
+> (@evaluation R k X Y NX NY hNX hNY) (@norm R k X Y NX NY hNX hNY).
+> End ContinuousMultilinearSignature.
+The law states that `evaluation` and `norm` satisfy `is_continuous_multilinear_space` for the
+norms `NX` and `NY`. Line~18 ends the signature.
+
+@@ Federer.ConvexHullSealed :: ConvexHullSignature
+> Module Type ConvexHullSignature.
+The signature of the sealed module `ConvexHull`.
+
+> Parameter value : forall (R : realFieldType) (V : lmodType R), set V -> set V.
+The parameter `value` assigns to every ordered field~`R`, vector space~$V$ over~`R` and subset
+of~$V$ a~subset of~$V$.
+
+> Parameter laws : forall (R : realFieldType) (V : lmodType R) (A : set V),
+> is_convex_hull A (@value R V A).
+> End ConvexHullSignature.
+The law states that `value` satisfies `is_convex_hull` for every subset~$A$ of~$V$, which
+determines it. Line~7 ends the signature.
+
+@@ ctx Federer.FreeVector :: 1
+> Section FreeVector.
+The section~\rc{FreeVector} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable A : choiceType.
+The type~`A` is a~type with a~choice function, given by the structure `choiceType` of MathComp.
+
+
+@@ ctx Federer.FreeVector :: 2
+> Section Extension.
+The section~\rc{Extension} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable Z : lmodType K.
+The type~`Z` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable h : A -> Z.
+The function~`h` assigns a~vector of~`Z` to every member of~`A`; the section extends it to the
+linear map `free_extend` on `free_vector`.
+
+
+@@ Federer.FreeVector :: free_vector
+> Definition free_vector := {fsfun A -> K with 0}.
+The type of functions $A \to K$ vanishing outside a~finite set; it is the vector space with the
+basis~$A$. The type \rc{\{fsfun A -> K with 0\}} is that of MathComp.
+
+@@ Federer.FreeVector :: HB.instance@29
+> HB.instance Definition _ := Choice.copy free_vector {fsfun A -> K with 0}.
+The type inherits a~choice structure.
+
+@@ Federer.FreeVector :: free_zero
+> Definition free_zero : free_vector := [fsfun with 0].
+The zero function.
+
+@@ Federer.FreeVector :: free_opp
+> Definition free_opp
+The function $[ x \mapsto -f(x) ]$.
+
+> (f : free_vector) : free_vector :=
+The function~$f$ and the value are functions $A \to K$ vanishing outside a~finite set.
+
+> [fsfun x in finsupp f => - f x | 0].
+The value is $-f(x)$ at the points~$x$ of the support `finsupp f` of~$f$ and $0$ elsewhere.
+
+@@ Federer.FreeVector :: free_add
+> Definition free_add
+The function $[ x \mapsto f(x) + g(x) ]$.
+
+> (f g : free_vector) : free_vector :=
+The functions $f$, $g$ and the value are functions $A \to K$ vanishing outside a~finite set.
+
+> [fsfun x in finsupp f `|` finsupp g => f x + g x | 0].
+The value is $f(x) + g(x)$ at the points~$x$ of the union of the supports of $f$ and~$g$, and $0$
+elsewhere.
+
+@@ Federer.FreeVector :: free_scale
+> Definition free_scale
+The function $[ x \mapsto a f(x) ]$.
+
+> (a : K)
+The scalar~$a$ belongs to the field~$K$.
+
+> (f : free_vector) : free_vector :=
+The function~$f$ and the value are functions $A \to K$ vanishing outside a~finite set.
+
+> [fsfun x in finsupp f => a * f x | 0].
+The value is $a f(x)$ at the points~$x$ of the support of~$f$ and $0$ elsewhere.
+
+@@ Federer.FreeVector :: free_addA
+> Lemma free_addA : associative free_add.
+Addition is associative.
+
+@@ Federer.FreeVector :: free_addC
+> Lemma free_addC : commutative free_add.
+Addition is commutative.
+
+@@ Federer.FreeVector :: free_add0
+> Lemma free_add0 : left_id free_zero free_add.
+The zero function is a~left neutral element of addition.
+
+@@ Federer.FreeVector :: free_addN
+> Lemma free_addN : left_inverse free_zero free_opp free_add.
+The function $-f$ is a~left inverse of~$f$ for addition.
+
+@@ Federer.FreeVector :: HB.instance@130
+> HB.instance Definition _ := GRing.isNmodule.Build free_vector
+> free_addA free_addC free_add0.
+The structure of a~commutative monoid on `free_vector`.
+
+@@ Federer.FreeVector :: HB.instance@132
+> HB.instance Definition _ := GRing.Nmodule_isZmodule.Build free_vector free_addN.
+The structure of a~commutative group on `free_vector`.
+
+@@ Federer.FreeVector :: free_scaleA
+> Lemma free_scaleA a b f :
+> free_scale a (free_scale b f) = free_scale (a * b) f.
+Multiplication by scalars is associative.
+
+@@ Federer.FreeVector :: free_scale1
+> Lemma free_scale1 : left_id 1 free_scale.
+Multiplication by~$1$ is the identity.
+
+@@ Federer.FreeVector :: free_scaleDr
+> Lemma free_scaleDr a : {morph free_scale a : f g / f + g}.
+Multiplication by a~scalar is additive in the vector.
+
+@@ Federer.FreeVector :: free_scaleDl
+> Lemma free_scaleDl f : {morph free_scale^~ f : a b / a + b}.
+Multiplication by scalars is additive in the scalar.
+
+@@ Federer.FreeVector :: HB.instance@164
+> HB.instance Definition _ := GRing.Zmodule_isLmodule.Build K free_vector
+> free_scaleA free_scale1 free_scaleDr free_scaleDl.
+The structure of a~vector space on `free_vector`.
+
+@@ Federer.FreeVector :: free_eval
+> Definition free_eval x
+The value of~$f$ at~$x$, for $x \in A$.
+
+> (f : free_vector) : K^o := f x.
+For a~function $f : A \to K$ vanishing outside a~finite set the value is $f(x)$, a~member of
+`K^o`, the field~$K$ regarded as a~vector space over itself.
+
+@@ Federer.FreeVector :: free_eval_linear
+> Lemma free_eval_linear x : linear (free_eval x).
+Evaluation at~$x$ is linear.
+
+@@ Federer.FreeVector :: HB.instance@180
+> HB.instance Definition _ x := GRing.isLinear.Build K free_vector K^o
+> *:%R (free_eval x) (free_eval_linear x).
+Evaluation at~$x$ is registered as a~linear map.
+
+@@ Federer.FreeVector :: delta
+> Definition delta
+The function with the value~$1$ at~$a$ and $0$ elsewhere.
+
+> (a : A) : free_vector := [fsfun x in [fset a] => 1 | 0].
+For $a \in A$ the value is the function vanishing outside the finite set $\{ a \}$, written
+\rc{[fset a]}, with the value~$1$ at~$a$.
+
+@@ Federer.FreeVector :: free_extend
+> Definition free_extend
+For a~function $h : A \to Z$ into a~vector space this is the map $[ f \mapsto \textsum{x}{} f(x)
+h(x) ]$. The vector space~$Z$ and the function~$h$ are fixed by the section.
+
+> (f : free_vector) :=
+The function~$f$ maps~$A$ into~$K$ and vanishes outside a~finite set.
+
+> \sum_(x <- finsupp f) f x *: h x.
+The value is the sum of the vectors $f(x) h(x)$; the sum extends over the finite support of~$f$.
+
+@@ Federer.FreeVector :: free_extend_linear
+> Lemma free_extend_linear : linear free_extend.
+The map `free_extend` is linear.
+
+@@ Federer.FreeVector :: HB.instance@279
+> HB.instance Definition _ := GRing.isLinear.Build K free_vector Z
+> *:%R free_extend free_extend_linear.
+The map `free_extend` is registered as a~linear map.
+
+@@ Federer.HomInnerSealed :: HomInnerSig
+> Module Type HomInnerSig.
+The signature of the sealed module `HomInner`.
+
+> Parameter product : forall (R : rcfType) (V W : lmodType R)
+> (B : V -> V -> R) (C : W -> W -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (e : 'I_n -> V) (he : is_basis e),
+> Hom V W -> Hom V W -> R.
+The parameter `product` assigns a~function on pairs of members of $\Hom(V,W)$ with values in~`R`
+to every real closed field~`R`, vector spaces $V$ and~$W$ over~`R`, inner products $B$ and~$C$
+of $V$ and~$W$ with their proofs `hB` and `hC`, natural number~$n$, and basis~$e$ of~$V$
+indexed by `'I_n` with its proof `he`.
+
+> Parameter laws : forall (R : rcfType) (V W : lmodType R)
+> (B : V -> V -> R) (C : W -> W -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (e : 'I_n -> V) (he : is_basis e),
+> is_hom_inner_product hB hC he (@product R V W B C hB hC n e he).
+> End HomInnerSig.
+The law states that `product` satisfies `is_hom_inner_product`, which determines it. Line~14 ends
+the signature.
+
+@@ Federer.LinearSubspaceRepresentationUP :: is_linear_subspace_representation
+> Record is_linear_subspace_representation
+The linear map `inc` of~$W$ into~$V$ is injective, and its image is the subspace~$S$.
+
+> (K:fieldType)
+The type~`K` is a~field.
+
+> (V W:lmodType K)
+The types $V$ and~$W$ are vector spaces over~$K$.
+
+> (S:subspace V)
+The set~$S$ is a~linear subspace of~$V$ in the sense of `subspace`.
+
+> (inc:Hom W V) : Prop := {
+The map `inc` is a~member of $\Hom(W,V)$; the record is a~proposition.
+
+> subspace_representation_injective : injective inc;
+The first field states that `inc` is injective.
+
+> subspace_representation_member : forall w,S (inc w);
+The second field states that $\mathrm{inc}(w) \in S$ for $w \in W$.
+
+> subspace_representation_full : forall v,S v -> exists w,inc w=v
+> }.
+The third field states that every $v \in S$ equals $\mathrm{inc}(w)$ for some $w \in W$.
+
+@@ ctx Federer.ModuleQuotient :: 1
+> Section Subspace.
+The section~\rc{Subspace} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable M : lmodType K.
+The type~`M` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ ctx Federer.ModuleQuotient :: 2
+> End Subspace.
+The section~\rc{Subspace} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section Quotient.
+The section~\rc{Quotient} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable M : lmodType K.
+The type~`M` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable S : subspace M.
+The subspace~`S` is a~linear subspace of~`M`, in the sense of `subspace`.
+
+
+@@ Federer.ModuleQuotient :: subspace
+> Record subspace : Type := Subspace {
+> subspace_mem :> M -> Prop;
+> subspace_zero : subspace_mem 0;
+> subspace_add : forall x y, subspace_mem x -> subspace_mem y -> subspace_mem (x + y);
+> subspace_scale : forall a x, subspace_mem x -> subspace_mem (a *: x)
+> }.
+A~linear subspace of a~vector space~$M$: a~predicate on~$M$ which holds for~$0$ and is preserved
+by addition and by multiplication by scalars. The mark \rc{:>} declares that a~subspace may be
+used as a~predicate.
+
+@@ Federer.ModuleQuotient :: quotient_rel
+> Definition quotient_rel
+The relation $x - y \in S$, as a~truth value. The vector space~$M$ and its subspace~$S$ are fixed
+by the section.
+
+> (x y : M) := `[< S (x - y) >].
+For $x, y \in M$ the value is the truth value of the proposition \rc{S (x - y)}, which reads $x -
+y \in S$.
+
+@@ Federer.ModuleQuotient :: module_quotient
+> Definition module_quotient := {eq_quot quotient_rel}.
+The quotient $M / S$ as a~type: the quotient of~$M$ by the relation `quotient_rel`, formed with
+the quotients of MathComp.
+
+@@ Federer.ModuleQuotient :: quotient_projection
+> Definition quotient_projection
+The canonical map of~$M$ onto $M / S$.
+
+> (x : M) : module_quotient := \pi_module_quotient x.
+For $x \in M$ the value is the class of~$x$ in the quotient `module_quotient`, which is $M / S$.
+
+@@ Federer.AdjointSealed :: AdjointSig
+> Module Type AdjointSig.
+The signature of the sealed module `Adjoint`.
+
+> Parameter map : forall (R : rcfType) (V U : lmodType R)
+> (B : V -> V -> R) (C : U -> U -> R),
+> is_inner_product B -> is_inner_product C ->
+> forall n (b : 'I_n -> V), is_basis b -> {linear V -> U} -> {linear U -> V}.
+The parameter `map` assigns a~linear map of~$U$ into~$V$ to every real closed field~`R`, vector
+spaces $V$ and~$U$ over~`R`, functions $B$ and~$C$ with proofs that they are inner products,
+natural number~$n$, basis~$b$ of~$V$ indexed by `'I_n` with its proof, and linear map of~$V$
+into~$U$.
+
+> Parameter laws : forall (R : rcfType) (V U : lmodType R)
+> (B : V -> V -> R) (C : U -> U -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (b : 'I_n -> V) (hb : is_basis b) (f : {linear V -> U}),
+> is_adjoint B C f (@map R V U B C hB hC n b hb f).
+> End AdjointSig.
+The law states that `map` satisfies `is_adjoint`, which determines it. Line~13 ends the
+signature.
+
+@@ Federer.ContinuousMultilinearUP :: norm_bounded_multilinear
+> Definition norm_bounded_multilinear
+The function~$f$ on~$X^k$ is a~bounded multilinear map.
+
+> (R : realType) k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$ is a~natural number.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; below, $|x|$ denotes its value at $x \in X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; below, $|y|$ denotes its value at $y \in Y$.
+
+> (f : {ffun 'I_k->X}->Y) :=
+The function~$f$ maps $X^k$, the functions on `'I_k` with values in~$X$, into~$Y$.
+
+> multilinear f /\ exists C : R, 0<=C /\
+> forall u, NY (f u)<=C*\prod_(i<k) NX (u i).
+The function~$f$ is multilinear, and $|f(u)| \le C \, |u_1| \cdots |u_k|$ for some $0 \le C <
+\infty$ and all~$u$.
+
+@@ Federer.ContinuousMultilinearUP :: is_multilinear_operator_norm
+> Record is_multilinear_operator_norm
+The number~$c$ is the norm of the $k$~linear map~$f$: the least $0 \le c < \infty$ with $|f(u)|
+\le c \, |u_1| \cdots |u_k|$ for all~$u$.
+
+> (R : realType) k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$ is a~natural number.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; below, $|x|$ denotes its value at $x \in X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; below, $|y|$ denotes its value at $y \in Y$.
+
+> (f : {ffun 'I_k->X}->Y)
+The function~$f$ maps $X^k$, the functions on `'I_k` with values in~$X$, into~$Y$.
+
+> (c : R) : Prop := {
+The number~$c$ is a~real number; the record is a~proposition.
+
+> multilinear_operator_nonnegative : 0<=c;
+The first field states that $c \ge 0$.
+
+> multilinear_operator_bound : forall u, NY (f u)<=c*\prod_(i<k) NX (u i);
+The second field states that $|f(u)| \le c \, |u_1| \cdots |u_k|$ for $u \in X^k$.
+
+> multilinear_operator_least : forall C : R, 0<=C ->
+> (forall u, NY (f u)<=C*\prod_(i<k) NX (u i)) -> c<=C
+> }.
+The third field states that $c \le C$ whenever $0 \le C$ and $|f(u)| \le C \, |u_1| \cdots |u_k|$
+for $u \in X^k$.
+
+@@ Federer.ContinuousMultilinearUP :: is_continuous_multilinear_space
+> Record is_continuous_multilinear_space
+The space~$Z$ with its evaluation map and the function `ZN` is a~model of the space of
+continuous $k$~linear maps of~$X$ into~$Y$.
+
+> (R : realType) k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$ is a~natural number.
+
+> (X Y Z : lmodType R)
+The types $X$, $Y$ and~$Z$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; below, $|x|$ denotes its value at $x \in X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; below, $|y|$ denotes its value at $y \in Y$.
+
+> (evaluation : {ffun 'I_k->X}->Hom Z Y)
+The evaluation map assigns to every $u \in X^k$ a~linear map of~$Z$ into~$Y$; its value at
+$z \in Z$ is the value at~$u$ of the function represented by~$z$.
+
+> (ZN : Z->R) : Prop := {
+The function `ZN` maps~$Z$ into~`R`; the record is a~proposition.
+
+> continuous_multilinear_extensional : forall z w,
+> (forall u, evaluation u z=evaluation u w) -> z=w;
+The first field states that members with the same values are equal.
+
+> continuous_multilinear_evaluation : forall z,
+> multilinear (fun u=>evaluation u z);
+The second field states that every member~$z$ evaluates to a~multilinear function on~$X^k$.
+
+> continuous_multilinear_surjective : forall f,
+> norm_bounded_multilinear NX NY f -> exists z, forall u, evaluation u z=f u;
+The third field states that every bounded multilinear function, in the sense of
+`norm_bounded_multilinear`, is the evaluation of some member.
+
+> continuous_multilinear_norm_laws : forall z,
+> is_multilinear_operator_norm NX NY (fun u=>evaluation u z) (ZN z)
+> }.
+The fourth field states that `ZN z` is the norm of the function represented by~$z$, in the sense
+of `is_multilinear_operator_norm`.
+
+@@ Federer.ConvexHullUP :: is_convex_hull
+> Record is_convex_hull
+The set is the convex hull of~$A$: a~convex set containing~$A$ and contained in every convex set
+containing~$A$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (S C : set V) : Prop := {
+The sets $S$ and~$C$ are subsets of~$V$; the record is a~proposition stating that $C$ is the
+convex hull of~$S$.
+
+> convex_hull_includes_law : S `<=` C;
+The first field states that $S \subset C$.
+
+> convex_hull_convex_law : is_inner_convex C;
+The second field states that $C$ is convex in the sense of `is_inner_convex`.
+
+> convex_hull_least_law : forall D, S `<=` D -> is_inner_convex D -> C `<=` D
+> }.
+The third field states that $C \subset D$ for every convex set~$D$ with $S \subset D$.
+
+@@ ctx Federer.HomInnerUP :: 1
+> Section Specification.
+The section~\rc{Specification} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variables V W : lmodType R.
+The types `V` and~`W` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : W -> W -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`W`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable e : 'I_n -> V.
+The family~`e` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis he : is_basis e.
+The proof~`he` certifies that the family~`e` is a~basis, in the sense of `is_basis`.
+
+
+@@ Federer.HomInnerUP :: is_hom_inner_product
+> Record is_hom_inner_product
+The function~$D$ is the inner product of $\Hom(V,W)$ of~\cite[1.7.9]{Federer1969}. The section
+fixes a~real closed field~`R`, vector spaces $V$ and~$W$ over~`R` with inner products $B$
+and~$C$ and their proofs `hB` and `hC`, and a~basis~$e$ of~$V$ indexed by `'I_n` with its proof
+`he`. For an~orthonormal basis $e_1, \ldots, e_n$ of~$V$ the condition reads $f \bullet g =
+\textsum{i=1}{n} f(e_i) \bullet g(e_i) = \trace ( \transpose{f} \circ g )$.
+
+> (D : Hom V W -> Hom V W -> R) : Prop := {
+The function~$D$ maps pairs of members of $\Hom(V,W)$ into~`R`; the record is a~proposition.
+
+> hom_inner_laws : is_inner_product D;
+The first field states that $D$ is an~inner product.
+
+> hom_inner_tensor : forall f g,
+> D f g = tensor_inner (inner_dual_productP hB he) hC
+> (@Gamma R V W (Finite.clone 'I_n _) e he f) (@Gamma R V W (Finite.clone 'I_n _) e he g)
+> }.
+The second field states that $D(f,g)$ equals the inner product `tensor_inner` of the tensors
+corresponding to $f$ and~$g$ under the linear isomorphism `Gamma` of $\Hom(V,W)$ onto
+$\aforms{1} V \otimes W$. The inner product of $\aforms{1} V \otimes W$ is formed from the inner
+product of covectors, certified by `inner_dual_productP hB he`, and from~$C$. The index type
+`'I_n` of the basis enters `Gamma` as a~finite type through `Finite.clone`.
+
+@@ Federer.NumericalSum :: numerical_sum
+> Definition numerical_sum
+The sum $\textsum{x \in A}{} f(x)$ of a~function with values in the extended real
+numbers~\cite[2.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The index type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (A : set I)
+The set~$A$ is a~subset of~$I$.
+
+> (f : I -> \bar R) :=
+The function~$f$ maps~$I$ into the extended real numbers.
+
+> extended_subtract
+> (nonnegative_sum A (fun x => extended_positive_part (f x)))
+> (nonnegative_sum A (fun x => extended_negative_part (f x))).
+The value is the difference, by `extended_subtract`, of the sums `nonnegative_sum` over~$A$ of the
+positive and the negative parts of~$f$. Both sums are nonnegative; hence the difference is
+undefined, that is \rc{None}, exactly when both sums equal~$\infty$. The theorem
+\rc{numerical\_sum\_defined} of the same file proves this equivalence in Rocq.
+
+@@ Federer.AdjointUP :: is_adjoint
+> Definition is_adjoint
+The map~$g$ is the adjoint of~$f$ with respect to $B$ and~$C$.
+
+> (R : fieldType)
+The type~`R` is a~field.
+
+> (V U : lmodType R)
+The types $V$ and~$U$ are vector spaces over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (C : U -> U -> R)
+The function~$C$ maps pairs of members of~$U$ into~`R`.
+
+> (f : {linear V -> U})
+The map~$f$ is a~linear map of~$V$ into~$U$.
+
+> (g : {linear U -> V}) :=
+The map~$g$ is a~linear map of~$U$ into~$V$.
+
+> forall x y, B x (g y) = C (f x) y.
+The condition is $B(x,g(y)) = C(f(x),y)$ for $x \in V$ and $y \in U$.
+
+@@ ctx Federer.GrassmannSubspaces :: 1
+> Section Grassmann.
+The section~\rc{Grassmann} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+
+@@ Federer.GrassmannSubspaces :: grassmann_pred
+> Definition grassmann_pred
+The subspace~$S$ has a~basis with $m$ members. The field~$K$, the vector space~$V$ over~$K$ and
+the natural number~$m$ are fixed by the section.
+
+> (S : subspace V) :=
+The set~$S$ is a~linear subspace of~$V$ in the sense of `subspace`.
+
+> exists e : 'I_m -> subspace_space S, is_basis e.
+Some family~$e$ of members of the vector space `subspace_space S`, indexed by `'I_m`, is a~basis
+of that space in the sense of `is_basis`.
+
+@@ Federer.GrassmannSubspaces :: G
+> Record G := GrassmannSubspace {
+> grassmann_val : subspace V;
+> grassmann_proof : grassmann_pred grassmann_val
+> }.
+The set $\grass{V}{m}$ of $m$~dimensional linear subspaces of~$V$~\cite[1.6.2]{Federer1969}:
+a~member consists of a~subspace and a~proof that it has a~basis with $m$ members.
+
+@@ Federer.InnerConvex :: is_inner_convex
+> Definition is_inner_convex
+The set~$C$ is convex.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (C : set V) : Prop :=
+The set~$C$ is a~subset of~$V$; the value is a~proposition.
+
+> forall x y, C x -> C y -> forall t : R, 0 <= t -> t <= 1 ->
+> C ((1-t) *: x + t *: y).
+The condition is $( 1 - t ) x + t y \in C$ whenever $x, y \in C$ and $0 \le t \le 1$.
+
+@@ ctx Federer.InnerDual :: 1
+> Section Dual.
+The section~\rc{Dual} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable e : 'I_n -> V.
+The family~`e` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis he : is_basis e.
+The proof~`he` certifies that the family~`e` is a~basis, in the sense of `is_basis`.
+
+> Local Notation F := (A_m V R^o 1).
+The abbreviation `F` stands for the space $\aforms{1} V$ of alternating $1$~forms on~`V` with values
+in~`R`, that is, of covectors of~`V`. The type `R^o` is the field~`R` regarded as a~vector space
+over itself.
+
+
+@@ Federer.InnerDual :: inner_dual_product
+> Definition inner_dual_product : F -> F -> R := @InnerDual.product R V B hB n e he.
+The inner product of the space $\aforms{1} V$ of covectors induced by an~inner product
+of~$V$~\cite[1.7.2]{Federer1969}, as the member `product` of the sealed module `InnerDual`. The
+type `A_m V R^o 1` is the space of alternating $1$~forms.
+
+@@ Federer.InnerDual :: inner_dual_productP
+> Theorem inner_dual_productP : is_inner_product inner_dual_product.
+The product `inner_dual_product` is an~inner product.
+
+@@ ctx Federer.FamilyUpdate :: 1
+> Section FamilyUpdate.
+The section~\rc{FamilyUpdate} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+> Variable V : 'I_m -> Type.
+The family~`V` assigns a~type $V_i$ to every member~$i$ of `'I_m`, the set of the natural numbers
+below~$m$.
+
+
+@@ Federer.FamilyUpdate :: family_with
+> Definition family_with
+The family~$x$ with its member of index~$i$ replaced by~$v$. The natural number~$m$ and the
+types~$V_i$ for $i$ in `'I_m` are fixed by the section.
+
+> (x : {dffun forall i, V i})
+The family~$x$ consists of members $x_i \in V_i$ for $i$ in `'I_m`.
+
+> (i : 'I_m)
+The index~$i$ is a~natural number below~$m$.
+
+> (v : V i) :
+The member~$v$ belongs to~$V_i$.
+
+> {dffun forall i, V i} :=
+The value is a~family of the same type as~$x$.
+
+> [ffun j => dfwith x v j].
+Its member of index~$j$ is that of `dfwith x v`, the replacement of the member of index~$i$
+of~$x$ by~$v$ in MathComp.
+
+@@ Federer.MultilinearSuccessorArguments :: multilinear_arguments_cast
+> Definition multilinear_arguments_cast
+A~family of~$m$ members regarded as a~family of~$n$ members when $m = n$.
+
+> (T : Type) m n
+The type~$T$ is arbitrary, and $m$ and~$n$ are natural numbers.
+
+> (h : m=n)
+The argument~$h$ is a~proof that $m = n$.
+
+> (u : {ffun 'I_m->T}) : {ffun 'I_n->T} :=
+The family~$u$ is a~function on `'I_m` with values in~$T$, and the value is a~function on `'I_n`.
+
+> [ffun i=>u (cast_ord (esym h) i)].
+Its member of index~$i$ is the member of~$u$ of the same index, which `cast_ord` turns into
+a~member of `'I_m` by the proof \rc{esym h} of $n = m$.
+
+@@ Federer.MultilinearSuccessorArguments :: multilinear_successor_arguments
+> Definition multilinear_successor_arguments
+The family $(u_1, \ldots, u_k, x)$ obtained by appending~$x$ to $(u_1, \ldots, u_k)$.
+
+> (T : Type) k
+The type~$T$ is arbitrary, and $k$ is a~natural number.
+
+> (u : {ffun 'I_k->T})
+The family~$u$ is a~function on `'I_k` with values in~$T$.
+
+> (x : T) : {ffun 'I_k.+1->T} :=
+The member~$x$ belongs to~$T$, and the value is a~function on `'I_k.+1`, the natural numbers
+below $k + 1$.
+
+> multilinear_arguments_cast (addn1 k)
+> (multilinear_arguments_join u [ffun i : 'I_1=>x]).
+The family~$u$ is joined by `multilinear_arguments_join` with the family of one member~$x$; the
+result, indexed by `'I_(k+1)`, is reindexed by `multilinear_arguments_cast` with the proof
+`addn1 k` of the equality of $k + 1$ and the successor of~$k$.
+
+@@ Federer.EuclideanRectangularAdjoint :: euclidean_rectangular_adjoint
+> Definition euclidean_rectangular_adjoint
+The adjoint $\transpose{L} \in \Hom(\R^n,\R^m)$ of $L \in \Hom(\R^m,\R^n)$ with respect to the
+Euclidean inner products, as a~member of `Hom`.
+
+> (R:realType) m n
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$n$ are natural numbers.
+
+> (L:Hom (R_n R m) (R_n R n)):Hom (R_n R n) (R_n R m):=
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$, and the value is a~member of $\Hom(\R^n,\R^m)$.
+
+> hom_of_linear (@inner_adjoint R (R_n R m) (R_n R n)
+> (@euclidean_inner_product R m) (@euclidean_inner_product R n)
+> (@euclidean_inner_productP R m) (@euclidean_inner_productP R n)
+> m (@coordinate_basis R m) (@coordinate_basisP R m) (hom_as_linear L)).
+The value is `inner_adjoint` applied to the linear map `hom_as_linear L`, with the Euclidean inner
+products of $\R^m$ and~$\R^n$ and their proofs `euclidean_inner_productP`, and with the standard
+basis `coordinate_basis` of~$\R^m$ and its proof `coordinate_basisP`. The adjoint is converted
+into a~member of `Hom` by `hom_of_linear`.
+
+@@ ctx Federer.FiniteDualDimension :: 1
+> Section FiniteDual.
+The section~\rc{FiniteDual} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable I : finType.
+The type~`I` is a~finite type, a~structure `finType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable e : I -> V.
+The family~`e` consists of members of~`V` indexed by~`I`.
+
+> Hypothesis he : is_basis e.
+The proof~`he` certifies that the family~`e` is a~basis, in the sense of `is_basis`.
+
+
+@@ Federer.FiniteDualDimension :: dual_basis
+> Definition dual_basis
+The member of index~$i$ of the dual basis: the covector assigning to a~vector its coordinate of
+index~$i$ in the basis~$e$. The field~$K$, the finite type~$I$, the vector space~$V$ and its
+basis~$e$ indexed by~$I$, with the proof `he`, are fixed by the section.
+
+> (i : I) : Hom V K^o :=
+For $i \in I$ the value is a~linear map of~$V$ into `K^o`, the field~$K$ regarded as a~vector
+space over itself.
+
+> hom_of_linear (linear_comp (GRing.Linear.clone _ _ _ _ (free_eval i) _) (basis_coordinates he)).
+The map is the composition of `basis_coordinates he`, which assigns to a~vector its coordinates
+in the basis~$e$, with the evaluation `free_eval i` at~$i$, regarded as a~linear map by
+\rc{GRing.Linear.clone}. The composition is converted into a~member of `Hom` by `hom_of_linear`.
+
+@@ Federer.InnerDualSealed :: InnerDualSig
+> Module Type InnerDualSig.
+The signature of the sealed module `InnerDual`.
+
+> Parameter product : forall (R : rcfType) (V : lmodType R)
+> (B : V -> V -> R), is_inner_product B ->
+> forall n (e : 'I_n -> V), is_basis e -> A_m V R^o 1 -> A_m V R^o 1 -> R.
+The parameter `product` assigns a~function on pairs of covectors with values in~`R` to every real
+closed field~`R`, vector space~$V$ over~`R`, function~$B$ with a~proof that it is an~inner
+product, natural number~$n$, and basis~$e$ of~$V$ indexed by `'I_n` with its proof. The
+covectors form the space `A_m V R^o 1` of alternating $1$~forms.
+
+> Parameter laws : forall (R : rcfType) (V : lmodType R)
+> (B : V -> V -> R) (hB : is_inner_product B)
+> n (e : 'I_n -> V) (he : is_basis e),
+> is_dual_inner_product hB (@product R V B hB n e he).
+> End InnerDualSig.
+The law states that `product` satisfies `is_dual_inner_product`, which determines it when $V$ has
+finite dimension. Line~11 ends the signature.
+
+@@ Federer.MultilinearArguments :: multilinear_arguments_join
+> Definition multilinear_arguments_join
+The concatenation $(u_1, \ldots, u_m, v_1, \ldots, v_n)$ of two families.
+
+> (T : Type) m n
+The type~$T$ is arbitrary, and $m$ and~$n$ are natural numbers.
+
+> (u : {ffun 'I_m->T})
+The family~$u$ is a~function on `'I_m` with values in~$T$.
+
+> (v : {ffun 'I_n->T}) : {ffun 'I_(m+n)->T} :=
+The family~$v$ is a~function on `'I_n` with values in~$T$, and the value is a~function on
+`'I_(m+n)`.
+
+> [ffun i=>concatenate_family u v i].
+Its member of index~$i$ is that of `concatenate_family u v`.
+
+@@ ctx Federer.SubspaceCarrier :: 1
+> Section Carrier.
+The section~\rc{Carrier} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable S : subspace V.
+The subspace~`S` is a~linear subspace of~`V`, in the sense of `subspace`.
+
+
+@@ Federer.SubspaceCarrier :: subspace_pred
+> Definition subspace_pred
+The truth value of the proposition $v \in S$. The field~$K$, the vector space~$V$ over~$K$ and
+the subspace~$S$ of~$V$ are fixed by the section.
+
+> (v : V) := `[< S v >].
+For $v \in V$ the value is the truth value of the proposition `S v`, which reads $v \in S$.
+
+@@ Federer.SubspaceCarrier :: subspace_space
+> Record subspace_space := SubspaceVector {
+> subspace_val : V;
+> subspace_proof : subspace_pred subspace_val
+> }.
+A~linear subspace~$S$ of~$V$ as a~type: a~member consists of a~vector and a~proof that it
+belongs to~$S$.
+
+@@ ctx Federer.EuclideanCoordinateSplit :: 1
+> Section Splitting.
+The section~\rc{Splitting} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation E k := (inner_metric_space (@euclidean_inner_productP R k)).
+The abbreviation `E k` stands for~$\R^k$ as a~metric space, with the Euclidean distance, for every
+natural number~$k$.
+
+
+@@ Federer.EuclideanCoordinateSplit :: euclidean_split
+> Definition euclidean_split
+The identification of~$\R^{n+1}$ with $\R^n \times \R$. The field~`R` and the number~$n$ are
+fixed by the section, and the local notation `E k` is~$\R^k$ regarded as a~metric space by
+`inner_metric_space`.
+
+> (x : E n.+1) : E n * R :=
+For $x \in \R^{n+1}$ the value is a~pair of a~member of~$\R^n$ and a~real number.
+
+> (coordinate_tail x, coordinate_head x).
+The pair consists of the remaining coordinates `coordinate_tail x` and the first coordinate
+`coordinate_head x` of~$x$.
+
+@@ Federer.EuclideanOneCoordinate :: euclidean_one_embed
+> Definition euclidean_one_embed
+The identification of~$\R$ with~$\R^1$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (t : R) :
+The number~$t$ belongs to~`R`.
+
+> inner_metric_space (@euclidean_inner_productP R 1) := [ffun _ => t].
+The value is the member of~$\R^1$, regarded as a~metric space by `inner_metric_space`, whose only
+coordinate is~$t$.
+
+@@ Federer.InnerDualUP :: is_dual_inner_product
+> Record is_dual_inner_product
+The function~$D$ is the inner product on the covectors induced by the inner product~$B$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (hB : is_inner_product B)
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> (D : A_m V R^o 1 -> A_m V R^o 1 -> R) : Prop := {
+The function~$D$ maps pairs of covectors, members of the space `A_m V R^o 1` of alternating
+$1$~forms, into~`R`; the record is a~proposition.
+
+> dual_inner_product_laws : is_inner_product D;
+The first field states that $D$ is an~inner product on the covectors.
+
+> dual_inner_product_polarity : forall x y,
+> D (inner_polarity hB x) (inner_polarity hB y) = B x y
+> }.
+The second field states that the polarity $\beta$ of `inner_polarity` satisfies
+$D(\beta(x),\beta(y)) = B(x,y)$ for $x, y \in V$.
+
+@@ ctx Federer.EuclideanLinearMaps :: 1
+> Section LinearMaps.
+The section~\rc{LinearMaps} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+
+@@ Federer.EuclideanLinearMaps :: euclidean_two_nonzero
+> Lemma euclidean_two_nonzero : (1 + 1 : R) != 0.
+In a~field of real numbers $1 + 1 \ne 0$.
+
+@@ ctx Federer.InnerPolarity :: 1
+> Section Polarity.
+The section~\rc{Polarity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realFieldType.
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Local Notation F := (A_m V R^o 1).
+The abbreviation `F` stands for the space $\aforms{1} V$ of alternating $1$~forms on~`V` with values
+in~`R`, that is, of covectors of~`V`. The type `R^o` is the field~`R` regarded as a~vector space
+over itself.
+
+
+@@ Federer.InnerPolarity :: inner_polarity
+> Definition inner_polarity : {linear V -> F} :=
+> GRing.Linear.clone _ _ _ _ (bilinear_polarity (inner_bilinear hB)) _.
+The polarity $\beta : V \to \aforms{1} V$ of an~inner product, $\beta(y) = [ x \mapsto x \bullet
+y ]$~\cite[1.7.1]{Federer1969}, as a~linear map.
+
+@@ ctx Federer.BilinearPolarity :: 1
+> Section Correspondence.
+The section~\rc{Correspondence} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Local Notation F := (A_m V K^o 1).
+The abbreviation `F` stands for the space $\aforms{1}(V,K)$ of alternating $1$~forms on~`V` with
+values in~`K`. The type `K^o` is the field~`K` regarded as a~vector space over itself.
+
+> Variable B : V -> V -> K.
+The function~`B` assigns a~member of~`K` to every pair of members of~`V`.
+
+
+@@ Federer.BilinearPolarity :: bilinear_slice
+> Definition bilinear_slice y
+The function $[ x \mapsto B(x,y) ]$, for $y \in V$. The field~$K$, the vector space~$V$ over~$K$
+and the bilinear function~$B$ are fixed by the section.
+
+> (x : V) : K^o := B x y.
+For $x \in V$ the value is $B(x,y)$, a~member of `K^o`, the field~$K$ regarded as a~vector space
+over itself.
+
+@@ Federer.BilinearPolarity :: bilinear_polarity
+> Definition bilinear_polarity y : F :=
+> one_form (hom_of_linear (GRing.Linear.clone _ _ _ _ (bilinear_slice y) _)).
+The function $[ x \mapsto B(x,y) ]$ as a~member of the space of alternating $1$~forms.
+
+@@ Federer.FiniteOrdinalBasis :: finite_ordinal_basis
+> Lemma finite_ordinal_basis
+A~basis indexed by a~finite type~$I$ gives a~basis indexed by the natural numbers below the
+number of members of~$I$.
+
+> (R : fieldType)
+The type~`R` is a~field.
+
+> (I : finType)
+The type~$I$ is finite.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (e : I -> V)
+The family~$e$ consists of members of~$V$ indexed by~$I$.
+
+> (he : is_basis e) :
+The hypothesis `he` states that $e$ is a~basis of~$V$.
+
+> is_basis (fun i : 'I_#|I| => e (enum_val i)).
+The conclusion states that the family $[ i \mapsto e(\mathrm{enum\_val}(i)) ]$ indexed by the
+natural numbers~$i$ below the number `#|I|` of members of~$I$ is a~basis; here `enum_val i`
+is the member of~$I$ of index~$i$ in the enumeration of~$I$.
+
+@@ ctx Federer.OperatorNorm :: 1
+> Section Norm.
+The section~\rc{Norm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables V U : lmodType R.
+The types `V` and~`U` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : U -> U -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`U`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Variable f : {linear V -> U}.
+The map~`f` is a~linear map of~`V` into~`U`, a~member of the type \rc{\{linear V -> U\}} of
+MathComp.
+
+
+@@ Federer.OperatorNorm :: linear_operator_norm
+> Definition linear_operator_norm := @OperatorNorm.value R V U B C hB hC n b hb f.
+The operator norm $\|f\| = \sup \{ |f(x)| : |x| \le 1 \}$ of a~linear map between inner product
+spaces~\cite[1.7.6]{Federer1969}, as the member `value` of the sealed module `OperatorNorm`.
+
+@@ Federer.OperatorNormSealed :: OperatorNormSig
+> Module Type OperatorNormSig.
+The signature of the sealed module `OperatorNorm`.
+
+> Parameter value : forall (R : realType) (V U : lmodType R)
+> (B : V -> V -> R) (C : U -> U -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (b : 'I_n -> V) (hb : is_basis b) (f : {linear V -> U}), R.
+The parameter `value` assigns a~member of~`R` to every field~`R` of real numbers, vector spaces
+$V$ and~$U$ over~`R`, inner products $B$ and~$C$ of $V$ and~$U$ with their proofs, natural
+number~$n$, basis~$b$ of~$V$ indexed by `'I_n` with its proof, and linear map~$f$ of~$V$
+into~$U$.
+
+> Parameter laws : forall (R : realType) (V U : lmodType R)
+> (B : V -> V -> R) (C : U -> U -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (b : 'I_n -> V) (hb : is_basis b) (f : {linear V -> U}),
+> is_operator_norm hB hC f (@value R V U B C hB hC n b hb f).
+> End OperatorNormSig.
+The law states that `value` satisfies `is_operator_norm`, which determines it. Line~13 ends the
+signature.
+
+@@ ctx Federer.LinearGroupSealed :: 1
+> Section Interface.
+The section~\rc{Interface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Local Notation GL := (set_type (linear_group hB hb)).
+The abbreviation `GL` stands for the set `linear_group hB hb` of linear automorphisms of~`V` as
+a~type, formed by `set_type`: a~member consists of a~member of $\Hom(V,V)$ and a~proof that it
+belongs to the set.
+
+
+@@ Federer.LinearGroupSealed :: LinearGroupOperationsSignature
+> Module Type LinearGroupOperationsSignature.
+> Parameter mul : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b),
+> set_type (linear_group hB hb) -> set_type (linear_group hB hb) -> set_type (linear_group hB hb).
+> Parameter inv : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b),
+> set_type (linear_group hB hb) -> set_type (linear_group hB hb).
+> Parameter unit : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b), set_type (linear_group hB hb).
+> Parameter laws : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b),
+> is_linear_group_structure (@mul R V B hB n b hb) (@inv R V B hB n b hb) (@unit R V B hB n b hb).
+> End LinearGroupOperationsSignature.
+The signature of the sealed module `LinearGroupOperations`, declaring a~multiplication, an
+inversion and a~unit on the type of members of `linear_group`, and the law
+`is_linear_group_structure`.
+
+@@ Federer.LinearGroupSealed :: linear_group_inv
+> Definition linear_group_inv : GL -> GL := @LinearGroupOperations.inv R V B hB n b hb.
+The inversion of the linear group.
+
+@@ Federer.OperatorNormUP :: is_operator_norm
+> Record is_operator_norm
+The number~$L$ is the operator norm of~$f$.
+
+> (R : rcfType)
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> (V U : lmodType R)
+The types $V$ and~$U$ are vector spaces over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (C : U -> U -> R)
+The function~$C$ maps pairs of members of~$U$ into~`R`.
+
+> (hB : is_inner_product B)
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> (hC : is_inner_product C)
+The hypothesis `hC` states that $C$ is an~inner product.
+
+> (f : {linear V -> U})
+The map~$f$ is a~linear map of~$V$ into~$U$.
+
+> (L : R) : Prop := {
+The number~$L$ belongs to~`R`; the record is a~proposition.
+
+> operator_norm_unit_bound : forall x, inner_norm hB x <= 1 -> inner_norm hC (f x) <= L;
+The first field states that $|f(x)| \le L$ whenever $|x| \le 1$; the norms are those of $B$
+and~$C$, given by `inner_norm`.
+
+> operator_norm_attained : exists x, inner_norm hB x <= 1 /\ inner_norm hC (f x) = L
+> }.
+The second field states that $|f(x)| = L$ for some~$x$ with $|x| \le 1$.
+
+@@ ctx Federer.LinearGroupTopology :: 1
+> Section LinearGroup.
+The section~\rc{LinearGroup} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Local Notation H := (inner_metric_space (hom_inner_productP hB hB hb)).
+The abbreviation `H` stands for $\Hom(V,V)$ as a~metric space, with the distance $|f - g|$ given by
+the inner product $f \bullet g$ of `hom_inner` for the basis~`b`.
+
+
+@@ ctx Federer.LinearGroupTopology :: 2
+> Local Notation GL := (set_type linear_group).
+The abbreviation `GL` stands for the set `linear_group` of linear automorphisms of~`V` as a~type,
+formed by `set_type`: a~member consists of a~member of $\Hom(V,V)$ and a~proof that it belongs to
+the set.
+
+
+@@ Federer.LinearGroupTopology :: hom_identity
+> Definition hom_identity : Hom V V := hom_of_linear (linear_id V).
+The identity map of~$V$ as a~member of `Hom`.
+
+@@ Federer.LinearGroupTopology :: linear_group
+> Definition linear_group : set H := [set f | injective (f : Hom V V)].
+The set of injective members of $\Hom(V,V)$. Since $V$ has the finite basis~`b`, these are the
+linear automorphisms of~$V$.
+
+@@ Federer.LinearGroupTopology :: is_linear_group_structure
+> Record is_linear_group_structure
+The laws of the operations of the linear group. The type `GL` is the local notation for the set
+`linear_group` of automorphisms of~$V$ regarded as a~type, and `set_val` gives the underlying
+member of $\Hom(V,V)$.
+
+> (mul : GL -> GL -> GL)
+The multiplication `mul` is a~binary operation on `GL`.
+
+> (inv : GL -> GL)
+The inversion `inv` is a~function of `GL` into itself.
+
+> (e : GL) : Prop := {
+The unit~$e$ is a~member of `GL`; the record is a~proposition.
+
+> linear_group_mulE : forall a c, set_val (mul a c) = hom_comp (set_val a : Hom V V) (set_val c);
+The first field states that the multiplication is the composition: $\mathrm{mul}(a,c) = a \circ c$.
+
+> linear_group_invE : forall a, hom_comp (set_val (inv a) : Hom V V) (set_val a) = hom_identity;
+The second field states that $a^{-1} \circ a = \id{V}$, where $a^{-1}$ is $\mathrm{inv}(a)$.
+
+> linear_group_unitE : set_val e = hom_identity
+> }.
+The third field states that the unit is the identity map `hom_identity`.

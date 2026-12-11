@@ -1,0 +1,72 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: each small closed pyramid base
+    lies strictly inside its original dense-grid cell. This supporting
+    geometry keeps every base and cell boundary and uses the existing
+    square-pyramid and finite-grid laws. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EqualCoordinateCubeGridUP EqualGridCellCenters SquarePyramidHeightUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [square_pyramid_base_coordinate_bounds]: supporting
+    exact closed square base in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. The maximum gauge describes precisely
+    the two original coordinate bounds, including all boundary points. *)
+Lemma square_pyramid_base_coordinate_bounds (R : realType)
+    (p x : R_n R 2) (d : R) :
+  square_pyramid_radius p x<=d <-> forall i, `|x i-p i|<=d.
+Proof.
+have hLast : lift (ord0 : 'I_2) (ord0 : 'I_1)=(ord_max : 'I_2).
+  apply: val_inj; by [].
+rewrite /square_pyramid_radius ge_max; split.
+- move=> /andP[h0 h1] i; case: (unliftP ord0 i)=> [j ->|->].
+  + by rewrite (ord1 j) hLast.
+  + exact h0.
+- move=> hAll; apply/andP; split; exact: hAll.
+Qed.
+
+(** Source for [grid_center_small_box_strict_margins]: supporting
+    strict containment of the small bases in their grid cells in
+    Federer 3.2.40, p. 276; Kneser (1955), p. 387. Half-width
+    d less than half a cell side leaves a positive margin on every face. *)
+Lemma grid_center_small_box_strict_margins (R : realType) n k
+    (a : R_n R n) (w d : R)
+    (p : coordinate_cube_grid_indices n k -> R_n R n) :
+  is_equal_grid_cell_centers a w p -> 2*d<w ->
+  forall (s : coordinate_cube_grid_indices n k) (x : R_n R n),
+  (forall i, `|x i-p s i|<=d) -> forall i,
+  a i+(s i)%:R*w<x i<a i+((s i).+1)%:R*w.
+Proof.
+move=> hp hd s x hx i.
+have hBounds := hx i; rewrite ler_norml hp in hBounds.
+move: hBounds=> /andP[hLow hHigh].
+have hSucc : (((s i).+1)%:R : R)=(s i)%:R+1 by rewrite -addn1 natrD.
+rewrite hSucc mulrDl mul1r.
+have hHalf : w/2+w/2=w by field.
+apply/andP; split; lra.
+Qed.
+
+(** Source for [grid_center_small_box_in_cell]: supporting original
+    cell membership of all closed pyramid bases in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Strict coordinate margins
+    imply the existing independently specified closed-cell laws. *)
+Lemma grid_center_small_box_in_cell (R : realType) n k
+    (a : R_n R n) (w d : R)
+    (Q : coordinate_cube_grid_indices n k ->
+      set (inner_metric_space (@euclidean_inner_productP R n)))
+    (p : coordinate_cube_grid_indices n k -> R_n R n) :
+  is_equal_coordinate_cube_grid k a w Q -> is_equal_grid_cell_centers a w p ->
+  2*d<w -> forall (s : coordinate_cube_grid_indices n k) (x : R_n R n),
+  (forall i, `|x i-p s i|<=d) -> Q s x.
+Proof.
+move=> hQ hp hd s x hx; apply: (hQ.2.2 s x).2=> i.
+have /andP[hLow hHigh] := grid_center_small_box_strict_margins hp hd hx i.
+apply/andP; split; exact: ltW.
+Qed.
+

@@ -1,0 +1,33 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.23",
+  "theory_modules": 28,
+  "public_exports": 28,
+  "regressions": 2,
+  "regression_support_lemmas": 2,
+  "scope": "The whole theorem of Federer 3.2.23, p. 260: genuinely m-rectifiable Borel W and finite (H^mu,mu)-rectifiable Borel Z have a finite (H^(m+mu),m+mu)-rectifiable Cartesian product. Under the usual Euclidean block identification its entire restricted Hausdorff measure equals the product of the factor restrictions on every test subset, not only rectangles. All natural dimensions are retained, including multipoint zero-dimensional factors, with no dimension inequality or bound by ambient dimension.",
+  "audit": {
+    "changed_modules": 30,
+    "affected_modules": 30,
+    "entries": 18981,
+    "old_entries": 18916,
+    "audited": 184,
+    "audited_old": 119,
+    "audited_new": 65,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Actual componentwise differentials and multiplicative exterior norms for orthogonal source words prove the exact product Jacobian. Exact Borel representatives, Rademacher, null cylinders, injective area and Fubini prove Borel chart-rectangle masses. Compact 3.2.18 charts refine the printed 3.2.4 decomposition. Borel rectangle extremality and finite complements identify local whole measures in place of the printed final Daniell-functional uniqueness appeal. Both omitted products are null using genuine first-factor rectifiability; countable local agreement after arbitrary restriction glues the full measures. No ambient Radon property, new selected witness, private construction, external dependency or project axiom is assumed.",
+  "coverage_qualification": "Items 3.2.24–3.2.49 remain pending; this record does not certify them."
+}

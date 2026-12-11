@@ -1,0 +1,62 @@
+{
+  "item_code": "3315",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 13,
+        "affected_modules": 13,
+        "entries": 22383,
+        "old_entries": 22357,
+        "audited": 26,
+        "audited_old": 0,
+        "audited_new": 26,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructurePositiveDensityExamples"
+  ],
+  "theories": [
+    "StructureFiniteSourceRegularisation",
+    "PolynomialStrictNeighbourhood",
+    "MetricDensityCutoffOpen",
+    "PositiveRadiusReciprocalCutoffs",
+    "MetricUpperDensityBorel",
+    "FiniteUpperDensityHausdorffBound",
+    "StructureDensityStrata",
+    "StructureDensityProjectionConditions",
+    "StructureDensityRectifiableParts",
+    "PureUnrectifiableCountableUnions",
+    "StructurePositiveDensityDecomposition",
+    "FiniteHausdorffPositiveUpperDensity"
+  ],
+  "scope": "Complete Federer 3.3.15, p. 299: the original finite-mass W with positive upper restricted density almost everywhere admits a measurable countably (phi,m) rectifiable part and original projected-null pure remainder.",
+  "mathematical_statements": [
+    "Original arbitrary W, finite original phi(W), standing measure of closed sets, every natural 0<=m<=n. No measurability of W, finite whole-space phi mass, finite upper density or supplied structure conclusion is added.",
+    "Actual sealed Borel regularisation of phi restricted to original W is finite on the whole space and Radon. Original Borel values, domination on every original subset and EVERY-POINT original upper-density equality are proved. The auxiliary regularisation remains local.",
+    "Actual upper metric density has Borel strict level sets: a positive enlargement of a closed ball proves openness of the actual cutoff-supremum strict superlevels; a cofinal reciprocal-cutoff and strict-margin countable formula retains all original radii and infinite values.",
+    "Actual 2.10.19(3), open approximation of the finite regularisation and H<=spherical give H^m(B)<=i*psi(B) for EVERY original B in the density stratum. All finite-Hausdorff-mass and both all-projection conditions of actual 3.3.12 are derived.",
+    "Actual 3.3.12 gives contained Borel countably rectifiable parts of every original Borel density stratum. The original density-zero exceptional F is phi-null. The actual Q=F union the countable parts is phi-measurable and countably (phi,m) rectifiable. No finite phi(Q) is claimed.",
+    "Domination only on original subsets inside W transfers purity to the original phi. Actual countable pure unions and a common projection almost-everywhere domain give purity and projected-image nullity of ORIGINAL W minus Q. No nonmeasurable hull difference is declared null."
+  ],
+  "regressions": [
+    "Actual positive R^0 unit atom with Hausdorff mass one and the complete numbered conclusion, keeping both zero dimensions.",
+    "Actual open unit line interval of Hausdorff mass one and the complete numbered conclusion under the original ambient measure.",
+    "Actual original nonmeasurable positive finite-mass line source from 2.2.4. Actual 2.10.19(2) verifies the positive-density premise on the unchanged original source and the complete new theorem applies."
+  ]
+}

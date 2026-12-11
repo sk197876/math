@@ -1,0 +1,37 @@
+{
+  "item": "5.2.9",
+  "status": "passed",
+  "scope": "Federer 5.2.9 in full: for -1 < lambda, phi(s) = |s|^lambda (alpha + beta log|s|) and T of class infinity on R^m - {0} with values in a Banach space, a map K of class infinity on R^m - {0} with K(x) = int_{S^(m-1)} phi(x.u) T(u) dH^(m-1) u; K essentially homogeneous of degree lambda if beta = 0 or lambda is an even integer; both also for finite-dimensional V.",
+  "endpoints": [
+    "Federer.SphereIntegralKernel.federer_5_2_9",
+    "Federer.SphereIntegralHomogeneous.federer_5_2_9_homogeneous",
+    "Federer.SphereIntegralFinite.federer_5_2_9_finite",
+    "Federer.SphereIntegralFinite.federer_5_2_9_homogeneous_finite"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 12
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 12,
+      "affected_modules": 12,
+      "entries": 36786,
+      "old_entries": 36782,
+      "audited": 4,
+      "audited_old": 0,
+      "audited_new": 4,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.22",
+  "theory_modules": 98,
+  "public_exports": 98,
+  "regressions": 4,
+  "regression_support_lemmas": 7,
+  "scope": "The whole three-conclusion rectifiable coarea theorem of Federer 3.2.22, pp. 258–260: exact tangent image or zero intrinsic mu-Jacobian almost everywhere on W; finite-mass (H^(m-mu),m-mu) rectifiable and measurable actual fibres almost everywhere on Z; weighted coarea for every extended-real integrable weight on exactly W. The source and target have precisely the printed finite-mass rectifiability and measurability hypotheses, m>=mu, and the Lipschitz partial map has exactly domain W and image in Z. No added rank, derivative-field, finite-fibre, intrinsic-Jacobian-measurability, ambient Radon or summability premise.",
+  "audit": {
+    "changed_modules": 100,
+    "affected_modules": 100,
+    "entries": 18916,
+    "old_entries": 18775,
+    "audited": 256,
+    "audited_old": 115,
+    "audited_new": 141,
+    "unresolved_names": 0,
+    "closed": 4,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Extend the actual partial exterior-word comparison to every degree on regular source planes. Prove exact coordinate factorization on compact chart-pair parameter sets using full density and actual-differential uniqueness. Null target parameters force deficient rank or the exact tangent image. Prove intrinsic-Jacobian measurability by exact Borel coordinate representatives, opaque disjoint gluing and countably many distortion approximations. Establish finite fibre mass independently by the rough 2.10.25 estimate, and rectifiability/measurability by coordinate fibres and null remainders. Two injective area transformations and ordinary coarea, including the equal-dimension area/counting boundary, prove the local lambda^(2mu+2m) bounds. Corrected countable source/fibre sums and an extended-real power squeeze give the sharp identity on every measurable A subset W while retaining the original W Jacobian. Supported nonnegative characteristic expansion and an almost-everywhere bounded-density comparison prove the signed weighted identity without replacing integrability by summability. Restore the exact original f and g graphs, actual inner-integral domains and the outer Z cutoff.",
+  "erratum_correction": "Erratum p. 5, book p. 258 lines 20/22 and p. 259 lines 3/4: add source remainder R=W minus source-chart union, distinct from target remainder Q, and retain its H^(m-mu)-null fibres almost everywhere.",
+  "coverage_qualification": "The numbered theorem retains exactly the printed extended-real weights; a real-valued specialization is also provided. The p. 260 outer-measure typo is corrected to H^mu as in p. 258. All natural-dimension boundaries and actual partial domains are retained. Items 3.2.23–3.2.49 remain pending; this record does not certify them."
+}

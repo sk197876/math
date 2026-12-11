@@ -1,0 +1,36 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.34",
+  "theory_modules": 10,
+  "public_exports": 10,
+  "regressions": 2,
+  "scope": "Whole Federer 3.2.34, p. 271: arbitrary nonempty closed subsets of every positive-dimensional Euclidean space, actual uniquely specified distance, all 0<=a<b, strip volume equal to the scalar integral of whole original H^(n-1) level masses. Retain unbounded and nonconvex sources, infinite values, a=0 and the n=1 counting-measure boundary.",
+  "proof_route": "Local compact-ball nearest points and independent distance inequalities prove exact nearest-segment increments. Actual positive-ray differential quotients and the global contraction bound give actual exterior degree-one Jacobian one. Rademacher, strip openness and non-strict coarea give the integral; actual constant integration, almost agreement, exact whole-level/empty-fibre graphs and the scalar pushforward identification give the printed formula.",
+  "zero_lower_endpoint_retained": true,
+  "positive_mass_boundary_regression": true,
+  "unbounded_nonconvex_boundary_regression": true,
+  "audit": {
+    "changed_modules": 12,
+    "affected_modules": 12,
+    "entries": 19889,
+    "old_entries": 19870,
+    "audited": 162,
+    "audited_old": 143,
+    "audited_new": 19,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "no_new_source_correction": true,
+  "coverage_qualification": "Positive n is the printed scope of H^(n-1). Keep the 3.2.27/29 corrections and deferred 2.10.46. Items 3.2.35--3.2.49 remain pending; no open problem is assumed."
+}

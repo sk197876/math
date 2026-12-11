@@ -1,0 +1,46 @@
+{
+  "item": "4.1.29",
+  "status": "passed",
+  "scope": "Lipschitz and locally Lipschitz neighbourhood retracts, the compact index of rectifiable currents, the compact nowhere dense counterexample, separability in the flat metric for a fixed compact index, and separation by a closed local Lipschitz neighbourhood retract. The separation argument applies the Whitney extension theorem of 3.1.14 at order n to constant jets on the closed set and on the complement of the open set.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 43,
+    "affected_modules": 43,
+    "entries": 35013,
+    "old_entries": 34913,
+    "audited": 100,
+    "audited_old": 0,
+    "audited_new": 100,
+    "unresolved_names": 0,
+    "closed": 1,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 34913,
+  "new_theories": 43,
+  "kernel_consumers": [
+    "Federer.CompactEmptyInteriorRectifiableExample",
+    "Federer.CurrentFlatNeighbourhoodRetract",
+    "Federer.EuclideanRetractSeparation",
+    "Federer.FlatCurrentNeighbourhoodRetractSeparability",
+    "Federer.LipschitzRetractCompactNeighbourhood",
+    "Federer.MetricImageCountableApproximation",
+    "Federer.RectifiableNeighbourhoodRetract"
+  ],
+  "coverage_qualification": [
+    "The references to further examples and future statements are outside this item."
+  ]
+}

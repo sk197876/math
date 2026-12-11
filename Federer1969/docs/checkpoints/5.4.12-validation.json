@@ -1,0 +1,46 @@
+{
+  "item": "5.4.12, local osculating Cartan frames, and 3.1.21, the product with an unrestricted factor",
+  "status": "Validated",
+  "scope": "Local smooth and finite-class osculating Cartan frames with their ordered tangent and normal fields, the associated normal coordinate isometries, and the tangent cone of a Cartesian product with an unrestricted Euclidean factor.",
+  "modules_in_dependency_order": [
+    "SubmanifoldCartanChartFields",
+    "SubmanifoldCartanReferencePlane",
+    "SubmanifoldCartanSeedOperators",
+    "SubmanifoldCartanGramSchmidt",
+    "SubmanifoldCartanOrthogonalFrames",
+    "SubmanifoldOsculatingCartanFrame",
+    "SubmanifoldCartanFrameFields",
+    "SubmanifoldCartanNormalCoordinates",
+    "SubmanifoldOsculatingNormalCoordinates",
+    "SubmanifoldSmoothCartanFrame",
+    "SubmanifoldSmoothOsculatingCartanFrame",
+    "SubmanifoldSmoothCartanFrameFields",
+    "EuclideanProductTangent"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 13,
+      "affected_modules": 13,
+      "entries": 37604,
+      "old_entries": 37583,
+      "audited": 21,
+      "audited_old": 0,
+      "audited_new": 21,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  }
+}

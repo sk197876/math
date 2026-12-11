@@ -1,0 +1,36 @@
+{
+  "item": "5.2.12",
+  "status": "passed",
+  "scope": "Federer 5.2.12 in full: the extension Omega of omega from B(b,rho) with spt Omega in B(b,3 rho/2), h_delta(Omega) <= 9 h_delta(omega) and |Omega| <= 2^m |omega|_{b,rho}, for a normed vectorspace V; restated with the square norms of 5.2.1 for an inner product space and for Hom(R^m,R^k) as used in 5.2.13.",
+  "endpoints": [
+    "Federer.RadialHolderExtensionTheorem.federer_5_2_12",
+    "Federer.RadialHolderExtensionInner.federer_5_2_12_inner",
+    "Federer.RadialHolderExtensionInner.federer_5_2_12_hom"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 4
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 4,
+      "affected_modules": 4,
+      "entries": 36778,
+      "old_entries": 36775,
+      "audited": 3,
+      "audited_old": 0,
+      "audited_new": 3,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

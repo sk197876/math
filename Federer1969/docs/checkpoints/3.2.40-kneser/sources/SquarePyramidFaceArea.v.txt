@@ -1,0 +1,46 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: choose narrow enough pyramid
+    bases to make total surface area finite. This supporting bound
+    retains the actual face map and physical source set, using only
+    the previously proved Hausdorff Lipschitz-image bound. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals constructive_ereal topology ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane EuclideanPhysicalRectangleArea SquarePyramidFaceLipschitz
+  HausdorffMeasure HausdorffLipschitzImages MeasureUP MeasureBasic.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [square_pyramid_positive_face_area_bound]: supporting
+    summable area estimate for the narrow lateral faces in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. The constant eighteen
+    suffices: the physical rectangle has area 2dh and the face map
+    has Lipschitz bound three. No measurability of the source subset
+    is required and no finite-area premise is assumed. *)
+Theorem square_pyramid_positive_face_area_bound (R : realType) (a b d h : R)
+    (D : set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  0<=d -> 0<h -> d<=h ->
+  D `<=` [set x | 0<=euclidean_real_plane_first x<=h /\
+    -d<=euclidean_real_plane_second x<=d] ->
+  (@hausdorff_measure R (inner_metric_space (@euclidean_inner_productP R 3)) 2
+    (square_pyramid_positive_face_map a b d h @` D)<=(18*d*h)%:E)%E.
+Proof.
+move=> hd hh hdh hD.
+pose X := inner_metric_space (@euclidean_inner_productP R 2).
+pose Y := inner_metric_space (@euclidean_inner_productP R 3).
+have hLip := @square_pyramid_positive_face_lipschitz R a b d h hd hh hdh.
+have hImage := @hausdorff_lipschitz_image_bound R [the metricType R of X]
+  [the metricType R of Y] (square_pyramid_positive_face_map a b d h) 3 2 hLip D.
+have hSource := @measure_mono R X (@hausdorff_measure R [the metricType R of X] 2)
+  (@hausdorff_measure_is_measure R [the metricType R of X] 2) D _ hD.
+rewrite (@euclidean_physical_rectangle_area R h d (ltW hh) hd) in hSource.
+have hNine : (0<=((3:R)^+2)%:E)%E by rewrite lee_fin; exact: exprn_ge0 _ (ler0n R 3).
+have hScaled := lee_wpmul2l hNine hSource.
+have hResult := le_trans hImage hScaled.
+have hCoefficient : (3:R)^+2*(2*d*h)= (18*d*h) by ring.
+by rewrite -EFinM hCoefficient in hResult.
+Qed.

@@ -1,0 +1,1840 @@
+
+@@ Federer.TensorInnerUP :: is_tensor_inner_product
+> Record is_tensor_inner_product
+The function~$D$ is the inner product of $V \otimes W$ induced by $B$ and~$C$.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (V W : lmodType R)
+The types $V$ and~$W$ are vector spaces over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (C : W -> W -> R)
+The function~$C$ maps pairs of members of~$W$ into~`R`.
+
+> (D : tensor_space V W -> tensor_space V W -> R) : Prop := {
+The function~$D$ maps pairs of members of $V \otimes W$ into~`R`; the record is a~proposition.
+
+> tensor_inner_laws : is_inner_product D;
+The first field states that $D$ is an~inner product of $V \otimes W$.
+
+> tensor_inner_pure : forall v w v' w',
+> D (tensor_inj v w) (tensor_inj v' w') = B v v' * C w w'
+> }.
+The second field states that $( v \otimes w ) \bullet ( v' \otimes w' ) = ( v \bullet v' ) ( w
+\bullet w' )$ for $v, v' \in V$ and $w, w' \in W$, where the inner products on the right are $B$
+and~$C$.
+
+@@ ctx Federer.TensorSealed :: 1
+> Section Binary.
+The section~\rc{Binary} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+
+@@ Federer.TensorSealed :: tensor_family
+> Definition tensor_family
+The tensor product of a~finite family of vector spaces, as constructed in
+\rc{TensorFamilyConstruction.v}.
+
+> (K : fieldType)
+The type~`K` is a~field.
+
+> (m : nat)
+The number~$m$ of factors is a~natural number.
+
+> (V : 'I_m -> lmodType K) :
+The family~$V$ assigns a~vector space~$V_i$ over~$K$ to every index~$i$ in `'I_m`.
+
+> lmodType K :=
+The value is a~vector space over~$K$.
+
+> GRing.Lmodule.clone K (family_tensor_space V) _.
+It is the space `family_tensor_space V` with its structure of a~vector space, retrieved by
+\rc{GRing.Lmodule.clone}.
+
+@@ Federer.TensorSealed :: tensor_family_mul
+> Definition tensor_family_mul
+The tensor $x_1 \otimes \cdots \otimes x_m$ of a~family of vectors.
+
+> (K : fieldType)
+The type~`K` is a~field.
+
+> (m : nat)
+The number~$m$ of factors is a~natural number.
+
+> (V : 'I_m -> lmodType K) :
+The family~$V$ assigns a~vector space~$V_i$ over~$K$ to every index~$i$ in `'I_m`.
+
+> {dffun forall i, V i} -> tensor_family V :=
+The value is a~function of the families $(x_i)$ with $x_i \in V_i$ into `tensor_family V`.
+
+> @family_tensor_inj K m V.
+It is the function `family_tensor_inj` of the construction.
+
+@@ Federer.TensorSealed :: tensor
+> Definition tensor : lmodType K := tensor_family (pair_family V W).
+The tensor product of two spaces: the tensor product of the family $(V,W)$ indexed by `'I_2`.
+
+@@ Federer.TensorSealed :: tensor_mul
+> Definition tensor_mul
+The tensor $v \otimes w$ in that space. The field~$K$ and the vector spaces $V$ and~$W$ over~$K$
+are fixed by the section.
+
+> (v : V)
+The vector~$v$ belongs to~$V$.
+
+> (w : W) : tensor :=
+The vector~$w$ belongs to~$W$, and the value is a~member of the space `tensor`, which is $V
+\otimes W$.
+
+> tensor_family_mul (pair_family V W) (family_pair v w).
+It is `tensor_family_mul` for the family $(V,W)$ of `pair_family`, evaluated at the pair $(v,w)$
+of `family_pair`.
+
+@@ ctx Federer.AlternatingZero :: 1
+> Section DegreeZero.
+The section~\rc{DegreeZero} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+
+@@ Federer.AlternatingZero :: zero_form_multilinear
+> Lemma zero_form_multilinear
+A~function on the empty tuple is $0$~linear. The field~$K$ and the vector spaces $V$ and~$W$
+over~$K$ are fixed by the section.
+
+> (w : W) :
+The vector~$w$ belongs to~$W$.
+
+> @m_linear K V W 0 (fun _ => w).
+The conclusion states that the constant function with the value~$w$ on the $0$~tuples of members
+of~$V$ is $0$~linear in the sense of `m_linear`.
+
+@@ Federer.AlternatingZero :: zero_form_alternating
+> Lemma zero_form_alternating
+A~function on the empty tuple is alternating.
+
+> (w : W) :
+The vector~$w$ belongs to~$W$.
+
+> @alternating K V W 0 (fun _ => w).
+The conclusion states that the constant function with the value~$w$ on the $0$~tuples of members
+of~$V$ is alternating in the sense of `alternating`.
+
+@@ Federer.AlternatingZero :: zero_form
+> Definition zero_form
+The alternating $0$~form with the value~$w$.
+
+> (w : W) : A_m V W 0 :=
+For $w \in W$ the value is an~alternating $0$~form on~$V$ with values in~$W$.
+
+> @AlternatingForm K V W 0 (fun _ => w)
+> (introT (asboolP _) (conj (zero_form_multilinear w) (zero_form_alternating w))).
+The constructor `AlternatingForm` pairs the constant function with the value~$w$ with the proof,
+assembled in line~4 from `zero_form_multilinear w` and `zero_form_alternating w`, that it is
+$0$~linear and alternating.
+
+@@ Federer.ConcatenatedFamilies :: concatenate_family
+> Definition concatenate_family
+The concatenation of two finite families, indexed by `'I_(m+n)`.
+
+> (T : Type) m n
+The type~$T$ is arbitrary, and $m$ and~$n$ are natural numbers.
+
+> (e : 'I_m -> T)
+The family~$e$ consists of $m$ members of~$T$, indexed by `'I_m`.
+
+> (f : 'I_n -> T)
+The family~$f$ consists of $n$ members of~$T$, indexed by `'I_n`.
+
+> (i : 'I_(m+n)) := match split i with inl j => e j | inr j => f j end.
+For a~natural number~$i$ below $m + n$ the function `split` decides whether $i < m$: in that case
+the value is~$e_i$; otherwise $i = m + j$ for some~$j$ below~$n$, and the value is~$f_j$.
+
+@@ ctx Federer.DiagonalTensor :: 1
+> Section DiagonalTensor.
+The section~\rc{DiagonalTensor} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : algebra K.
+The variables `A` and~`B` are algebras over~`K` in the sense of `algebra`.
+
+> Variables (GA : grading A) (GB : grading B).
+The variables `GA` and~`GB` are gradings of~`A` and~`B` in the sense of `grading`.
+
+> Local Notation T := (algebra_tensor A B).
+The abbreviation `T` stands for the tensor product $A \otimes B$ of the algebras `A` and~`B`, with the multiplication characterised by $( a \otimes b ) ( c \otimes d ) = a c \otimes b d$ for $a, c \in A$ and $b, d \in B$.
+
+
+@@ ctx Federer.DiagonalTensor :: 2
+> End DiagonalTensor.
+The section~\rc{DiagonalTensor} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section DiagonalProjections.
+The section~\rc{DiagonalProjections} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : algebra K.
+The variables `A` and~`B` are algebras over~`K` in the sense of `algebra`.
+
+> Variables (GA : grading A) (GB : grading B).
+The variables `GA` and~`GB` are gradings of~`A` and~`B` in the sense of `grading`.
+
+> Local Notation T := (algebra_tensor A B).
+The abbreviation `T` stands for the tensor product $A \otimes B$ of the algebras `A` and~`B`, with the multiplication characterised by $( a \otimes b ) ( c \otimes d ) = a c \otimes b d$ for $a, c \in A$ and $b, d \in B$.
+
+
+@@ Federer.DiagonalTensor :: diagonal_tensor
+> Inductive diagonal_tensor : T -> Prop :=
+The inductively defined predicate on $A \otimes B$ selecting the linear subspace spanned by the
+tensors $a \otimes b$ with $a$ and~$b$ homogeneous of the same degree. The section fixes algebras
+$A$ and~$B$ over the field~$K$ with gradings `GA` and `GB`, and `T` stands for the algebra $A
+\otimes B$. The predicate holds exactly for the tensors obtained by the rules of lines 2--5.
+
+> | diagonal_zero : diagonal_tensor 0
+The predicate holds for~$0$.
+
+> | diagonal_add x y : diagonal_tensor x -> diagonal_tensor y -> diagonal_tensor (x+y)
+If it holds for $x$ and~$y$, it holds for $x + y$.
+
+> | diagonal_scale c x : diagonal_tensor x -> diagonal_tensor (c *: x)
+If it holds for~$x$, it holds for every scalar multiple $c x$.
+
+> | diagonal_pure m a b : homogeneous GA m a -> homogeneous GB m b -> diagonal_tensor (tensor_inj a b).
+It holds for the generators $a \otimes b$ with $a$ and~$b$ homogeneous of the same degree~$m$.
+
+@@ Federer.DiagonalTensor :: diagonal_product
+> Lemma diagonal_product x y :
+The product of two diagonal tensors is a~diagonal tensor. The lemma is stated in a~section
+assuming that the multiplications of $A$ and~$B$ respect the gradings. The tensors $x$ and~$y$
+belong to $A \otimes B$.
+
+> diagonal_tensor x ->
+The first hypothesis states that $x$ is a~diagonal tensor.
+
+> diagonal_tensor y ->
+The second hypothesis states that $y$ is a~diagonal tensor.
+
+> diagonal_tensor (alg_mul T x y).
+The conclusion states that the product of $x$ and~$y$ in the algebra $A \otimes B$ is a~diagonal
+tensor.
+
+@@ Federer.DiagonalTensor :: diagonal_projection
+> Definition diagonal_projection m : {linear T -> T} := tensor_map (grade GA m) (grade GB m).
+The linear map $\mathrm{grade}_m \otimes \mathrm{grade}_m$ of $A \otimes B$.
+
+@@ Federer.DiagonalTensor :: diagonal_projection_closed
+> Lemma diagonal_projection_closed m x : diagonal_tensor GA GB (diagonal_projection m x).
+The image of every tensor under that map is a~diagonal tensor.
+
+@@ Federer.EuclideanLinearJacobian :: euclidean_linear_jacobian
+> Definition euclidean_linear_jacobian
+The number $\| \extpower{k} L \|$ for $L \in \Hom(\R^m,\R^n)$ of~\cite[3.2.1]{Federer1969}.
+
+> (R:realType) m n k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$, $n$ and~$k$ are natural numbers.
+
+> (L:Hom (R_n R m) (R_n R n)):R :=
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$, and the value is a~real number.
+
+> exterior_operator_norm (euclidean_two_nonzero R)
+> (@euclidean_inner_productP R m) (@euclidean_inner_productP R n)
+> (@coordinate_basisP R m) (hom_as_linear L) k.
+The value is the operator norm `exterior_operator_norm` of the map of $\extpower{k} \R^m$ into
+$\extpower{k} \R^n$ induced by~$L$, with respect to the Euclidean inner products. The arguments
+are the proof `euclidean_two_nonzero R` of $1 + 1 \ne 0$, the proofs that the Euclidean inner
+products are inner products, the proof that the standard basis of~$\R^m$ is a~basis, the linear
+map `hom_as_linear L` and the degree~$k$.
+
+@@ ctx Federer.ExteriorDiagonal :: 1
+> Section Diagonal.
+The section~\rc{Diagonal} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Hypothesis h2 : (1 + 1 : K) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`K`, that is, the characteristic of~`K` is not~$2$.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Local Notation E := (exterior_unital V).
+The abbreviation `E` stands for the exterior algebra $\extpower{*} V$ with its grading, as a~graded algebra with unit.
+
+> Local Notation T := (unital_graded_tensor E E true).
+The abbreviation `T` stands for $\extpower{*} V \otimes \extpower{*} V$ as a~graded algebra with unit, graded by total degree. By the argument \rc{true} its multiplication satisfies $( a \otimes b ) ( c \otimes d ) = (-1)^{pq} a c \otimes b d$ for homogeneous $b$ and~$c$ of degrees $q$ and~$p$.
+
+
+@@ Federer.ExteriorDiagonal :: Psi
+> Definition Psi : algebra_map (exterior_algebra V) T := alpha h2 (linear_id V) (linear_id V).
+The diagonal map $\Psi : \extpower{*} V \to \extpower{*} V \otimes \extpower{*} V$
+of~\cite[1.3.3]{Federer1969}: the homomorphism into the anticommutative tensor square with $\Psi(v)
+= v \otimes 1 + 1 \otimes v$. It is `alpha` for two copies of the identity map of~$V$.
+
+@@ Federer.ExteriorDiagonal :: Psi_graded
+> Lemma Psi_graded : preserves_grading (exterior_grading V) (unital_grading T) Psi.
+The diagonal map preserves degrees.
+
+@@ ctx Federer.GradedConvolution :: 1
+> Section HomogeneousConvolution.
+The section~\rc{HomogeneousConvolution} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables X W : lmodType K.
+The types `X` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable G : grading X.
+The variable~`G` is a~grading of~`X` in the sense of `grading`.
+
+> Variable mu : W -> W -> W.
+The function~`mu` assigns a~member of~`W` to every pair of members of~`W`.
+
+> Hypothesis hmu : bilinear mu.
+The proof~`hmu` certifies that~`mu` is bilinear, in the sense of `bilinear`.
+
+> Variable D : {linear X -> tensor_space X X}.
+The map~`D` is a~linear map of~`X` into $X \otimes X$, the map~$D$ in the convolution $\mu \circ ( a \otimes b ) \circ D$ of $a, b \in \Hom(X,W)$.
+
+
+@@ Federer.GradedConvolution :: convolution_finite
+> Lemma convolution_finite
+The convolution of two maps vanishing in large degrees vanishes in large degrees. The section
+fixes a~vector space~$X$ with a~grading~$G$, a~vector space~$W$ with a~bilinear
+multiplication~$\mu$, and a~linear map $D : X \to X \otimes X$; it assumes that $D$ preserves
+the gradings.
+
+> (a b : Hom_finite W G) :
+The maps $a$ and~$b$ belong to `Hom_finite W G`, the linear maps of~$X$ into~$W$ vanishing on all
+homogeneous members of sufficiently large degree.
+
+> hom_finite_pred G (convolution hmu D a b).
+The conclusion states that the convolution of $a$ and~$b$ satisfies `hom_finite_pred`.
+
+@@ Federer.GradedConvolution :: finite_convolution
+> Definition finite_convolution
+The convolution of two members of `Hom_finite` as a~member of `Hom_finite`.
+
+> (a b : Hom_finite W G) : Hom_finite W G :=
+The maps $a$ and~$b$ and the value belong to `Hom_finite W G`.
+
+> @FiniteHom K X W G (convolution hmu D a b) (convolution_finite a b).
+The constructor `FiniteHom` pairs the convolution of $a$ and~$b$ with the proof
+`convolution_finite a b` that it vanishes in large degrees.
+
+@@ ctx Federer.HomogeneousHom :: 1
+> Section HomogeneousMaps.
+The section~\rc{HomogeneousMaps} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable G : grading V.
+The variable~`G` is a~grading of~`V` in the sense of `grading`.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+
+@@ Federer.HomogeneousHom :: hom_degree
+> Definition hom_degree
+The linear map~$f$ on a~graded space vanishes on all homogeneous members of degree other
+than~$m$. The field~$K$, the vector spaces $V$ and~$W$, the grading~$G$ of~$V$ and the degree~$m$
+are fixed by the section.
+
+> (f : Hom V W) : Prop :=
+The map~$f$ is a~member of $\Hom(V,W)$; the value is a~proposition.
+
+> forall n x, n != m -> homogeneous G n x -> f x = 0.
+The condition is $f(x) = 0$ whenever $x$ is homogeneous of degree~$n$ and $n \ne m$.
+
+@@ Federer.HomogeneousHom :: hom_degree_pred
+> Definition hom_degree_pred f := `[< hom_degree f >].
+The truth value of that proposition.
+
+@@ Federer.HomogeneousHom :: Hom_m
+> Record Hom_m := HomogeneousHom {
+> hom_m_val : Hom V W;
+> hom_m_proof : hom_degree_pred hom_m_val
+> }.
+The space of linear maps of a~graded space~$V$ into~$W$ vanishing on all homogeneous members of
+degree other than~$m$.
+
+@@ Federer.HomogeneousHom :: homogeneous_restrict
+> Definition homogeneous_restrict
+The restriction of such a~map to the component of degree~$m$.
+
+> (f : Hom_m) : Hom (graded_component G m) W :=
+The map~$f$ belongs to `Hom_m`, and the value is a~linear map of the component
+`graded_component G m` of degree~$m$ into~$W$.
+
+> hom_of_linear (linear_comp (hom_as_linear f)
+> (GRing.Linear.clone _ _ _ _ (@component_val K V G m) _)).
+It is the composition of~$f$ with the inclusion `component_val` of the component into~$V$,
+regarded as a~linear map by \rc{GRing.Linear.clone}.
+
+@@ Federer.HomogeneousHom :: homogeneous_extend_degree
+> Lemma homogeneous_extend_degree
+A~linear map on the component of degree~$m$, composed with the projection onto that component,
+vanishes on homogeneous members of other degrees.
+
+> (f : Hom (graded_component G m) W) :
+The map~$f$ is a~linear map of the component of degree~$m$ into~$W$.
+
+> hom_degree (hom_of_linear (linear_comp (hom_as_linear f)
+> (GRing.Linear.clone _ _ _ _ (component G m) _))).
+The conclusion states that the composition of~$f$ with the projection `component G m` satisfies
+`hom_degree`.
+
+@@ Federer.HomogeneousHom :: homogeneous_extend
+> Definition homogeneous_extend
+The extension of a~linear map on the component of degree~$m$ to the whole space, by zero on the
+other components.
+
+> (f : Hom (graded_component G m) W) : Hom_m :=
+The map~$f$ is a~linear map of the component of degree~$m$ into~$W$, and the value belongs to
+`Hom_m`.
+
+> @HomogeneousHom
+> (hom_of_linear (linear_comp (hom_as_linear f)
+> (GRing.Linear.clone _ _ _ _ (component G m) _)))
+> (introT (asboolP _) (homogeneous_extend_degree f)).
+The constructor `HomogeneousHom` pairs the composition of~$f$ with the projection
+`component G m`, in lines 4--5, with the proof `homogeneous_extend_degree f` that it vanishes on
+the homogeneous members of degree other than~$m$.
+
+@@ ctx Federer.TensorAlgebraUP :: 1
+> Section Predicate.
+The section~\rc{Predicate} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable A : algebra K.
+The variable~`A` is an~algebra over~`K` in the sense of `algebra`.
+
+> Variable iota : {linear V -> A}.
+The map~`iota` is a~linear map of~`V` into the algebra~`A`.
+
+
+@@ Federer.TensorAlgebraUP :: algebra_power
+> Definition algebra_power m
+The product $\iota(x_1) \cdots \iota(x_m)$ in an~algebra, for a~linear map~$\iota$ of~$V$ into
+the algebra. The field~$K$, the vector space~$V$, the algebra~$A$, the linear map~$\iota$ and
+a~grading~$G$ of~$A$ are fixed by the section.
+
+> (x : {dffun forall i : 'I_m, power_family V m i}) : A :=
+For a~member~$x$ of~$V^m$ the value belongs to~$A$.
+
+> word_eval iota (power_seq x).
+It is the product `word_eval iota` at the sequence `power_seq x` of the members of~$x$.
+
+@@ ctx Federer.TensorFamilyBinary :: 1
+> Section PairFamily.
+The section~\rc{PairFamily} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+
+@@ Federer.TensorFamilyBinary :: pair_component
+> Definition pair_component
+The space $V$ or~$W$, selected by a~truth value. The field~$K$ and the vector spaces $V$ and~$W$
+over~$K$ are fixed by the section.
+
+> (b : bool) : lmodType K := if b then V else W.
+For a~truth value~$b$ the value is~$V$ if $b$ is true and $W$ otherwise.
+
+@@ Federer.TensorFamilyBinary :: pair_family
+> Definition pair_family
+The family $(V,W)$ of two spaces indexed by `'I_2`.
+
+> (i : 'I_2) : lmodType K := pair_component (val i == 0%N).
+For $i$ in `'I_2` the value is~$V$ if $i = 0$ and $W$ otherwise.
+
+@@ Federer.TensorFamilyBinary :: family_pair
+> Definition family_pair
+The pair $(v,w)$ as a~member of the product of that family.
+
+> (v : V)
+The vector~$v$ belongs to~$V$.
+
+> (w : W) : {dffun forall i, pair_family i} :=
+The vector~$w$ belongs to~$W$, and the value is a~family with its member of index~$i$ in the
+space of index~$i$ of `pair_family`.
+
+> [ffun i => if val i == 0%N as b return pair_component b then v else w].
+The member of index~$i$ is~$v$ if $i = 0$ and $w$ otherwise; the clause \rc{as b return
+pair\_component b} states that it belongs to the corresponding space.
+
+@@ ctx Federer.AlternatingExtension :: 1
+> Section Extension.
+The section~\rc{Extension} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+> Local Notation E := (exterior_space V).
+The abbreviation `E` stands for the underlying vector space of the exterior algebra $\extpower{*} V$.
+
+> Local Notation G := (exterior_grading V).
+The abbreviation `G` stands for the grading of $\extpower{*} V$ by degree: its component of degree~$j$ is $\extpower{j} V$ for every natural number~$j$.
+
+> Local Notation A := (A_m V W m).
+The abbreviation `A` stands for the space $\aforms{m}(V,W)$ of $m$~linear alternating functions on~$V^m$ with values in~$W$.
+
+
+@@ Federer.AlternatingExtension :: form_extension
+> Definition form_extension
+The linear map of the exterior algebra into~$W$ corresponding to an~alternating $m$~form~$f$. The
+section fixes the field~$K$, the vector spaces $V$ and~$W$ and the degree~$m$; the local
+notations `E`, `G` and `A` stand for $\extpower{*} V$, its grading, and the space of alternating
+$m$~forms on~$V$ with values in~$W$.
+
+> (f : A) : {linear E -> W} :=
+For an~alternating $m$~form~$f$ the value is a~linear map of $\extpower{*} V$ into~$W$.
+
+> exterior_word_extension (form_words_multilinear f) (@form_words_alternating K V W m f).
+It is `exterior_word_extension` of the function `form_words f` on finite sequences, with the
+proofs that this function is linear in each member and vanishes on sequences with a~repeated
+member. It sends $v_1 \wedge \cdots \wedge v_m$ to $f(v_1, \ldots, v_m)$ and vanishes on the
+components of other degrees.
+
+@@ Federer.AlternatingExtension :: form_extension_degree
+> Lemma form_extension_degree
+The map `form_extension f` vanishes on homogeneous members of degree other than~$m$.
+
+> (f : A) n x :
+The form~$f$ is an~alternating $m$~form, $n$ is a~natural number, and $x \in \extpower{*} V$.
+
+> n != m ->
+The first hypothesis states that $n \ne m$.
+
+> homogeneous G n x ->
+The second hypothesis states that $x$ is homogeneous of degree~$n$.
+
+> form_extension f x = 0.
+The conclusion states that `form_extension f` vanishes at~$x$.
+
+@@ Federer.AlternatingExtension :: form_homogeneous
+> Definition form_homogeneous
+The map `form_extension f` as a~member of `Hom_m`.
+
+> (f : A) : Hom_m W G m :=
+For an~alternating $m$~form~$f$ the value belongs to `Hom_m W G m`, the linear maps of
+$\extpower{*} V$ into~$W$ vanishing on the homogeneous members of degree other than~$m$.
+
+> @HomogeneousHom K E W G m (hom_of_linear (form_extension f))
+> (introT (asboolP _) (@form_extension_degree f)).
+The constructor `HomogeneousHom` pairs `form_extension f`, as a~member of `Hom`, with the proof
+`form_extension_degree` of that property.
+
+@@ ctx Federer.AlternatingWords :: 1
+> Section WordExtension.
+The section~\rc{WordExtension} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+
+@@ Federer.AlternatingWords :: tuple_words
+> Definition tuple_words
+A~function on $m$~tuples extended to all finite sequences by zero on the sequences of other
+lengths. The field~$K$, the vector spaces $V$ and~$W$ and the number~$m$ are fixed by the
+section.
+
+> (f : m.-tuple V -> W)
+The function~$f$ maps the $m$~tuples of members of~$V$ into~$W$.
+
+> (s : seq V) : W :=
+For a~finite sequence~$s$ of members of~$V$ the value belongs to~$W$.
+
+> if insub s : option (m.-tuple V) is Some t then f t else 0.
+If $s$ has length~$m$, then `insub` turns it into an~$m$~tuple~$t$ and the value is $f(t)$;
+otherwise the value is~$0$.
+
+@@ Federer.AlternatingWords :: form_words
+> Definition form_words
+The function on finite sequences given by an~alternating $m$~form.
+
+> (f : A_m V W m) := tuple_words f.
+For an~alternating $m$~form~$f$ the value is `tuple_words` of the function of~$f$.
+
+@@ Federer.AlternatingWords :: form_words_multilinear
+> Lemma form_words_multilinear
+That function is linear in each member of the sequence.
+
+> (f : A_m V W m) :
+The form~$f$ is an~alternating $m$~form on~$V$ with values in~$W$.
+
+> multilinear_words (form_words f).
+The conclusion states that `form_words f` satisfies `multilinear_words`.
+
+@@ Federer.AlternatingWords :: form_words_alternating
+> Lemma form_words_alternating
+That function vanishes on sequences with a~repeated member.
+
+> (f : A_m V W m) s :
+The form~$f$ is an~alternating $m$~form on~$V$ with values in~$W$, and $s$ is a~finite sequence
+of members of~$V$.
+
+> ~~ uniq s ->
+The hypothesis states that the members of~$s$ are not distinct.
+
+> form_words f s = 0.
+The conclusion states that `form_words f` vanishes at~$s$.
+
+@@ Federer.AlternatingWords :: form_of_words
+> Definition form_of_words
+The alternating $m$~form given by a~function~$\beta$ on finite sequences which is linear in
+each member and vanishes on sequences with a~repeated member. The definition is given by a~proof
+script.
+
+> (beta : seq V -> W)
+The function~$\beta$ maps the finite sequences of members of~$V$ into~$W$.
+
+> (hb : multilinear_words beta)
+The hypothesis `hb` states that $\beta$ is linear in each member of the sequence.
+
+> (ha : forall s, ~~ uniq s -> beta s = 0) : A_m V W m.
+The hypothesis `ha` states that $\beta(s) = 0$ whenever the members of~$s$ are not distinct. The
+value is an~alternating $m$~form on~$V$ with values in~$W$.
+
+> Proof.
+> apply: (@AlternatingForm K V W m (fun t => beta t)); apply/asboolP; split.
+The script applies the constructor `AlternatingForm` to the restriction $[ t \mapsto \beta(t) ]$
+of~$\beta$ to $m$~tuples. It remains to prove that this function is $m$~linear and alternating.
+
+> - move=> s t h; exact: hb s t.
+The first property follows from~`hb`.
+
+> - move=> t ht; exact: ha ht.
+> Defined.
+The second property follows from~`ha`. The definition is closed with \rc{Defined}.
+
+@@ ctx Federer.Convolution :: 1
+> Section CoefficientProduct.
+The section~\rc{CoefficientProduct} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables X Y W : lmodType K.
+The types `X`, `Y` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable mu : W -> W -> W.
+The function~`mu` assigns a~member of~`W` to every pair of members of~`W`.
+
+
+@@ ctx Federer.Convolution :: 2
+> End CoefficientProduct.
+The section~\rc{CoefficientProduct} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section Convolution.
+The section~\rc{Convolution} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables X W : lmodType K.
+The types `X` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable mu : W -> W -> W.
+The function~`mu` assigns a~member of~`W` to every pair of members of~`W`.
+
+> Hypothesis hmu : bilinear mu.
+The proof~`hmu` certifies that~`mu` is bilinear, in the sense of `bilinear`.
+
+> Variable D : {linear X -> tensor_space X X}.
+The map~`D` is a~linear map of~`X` into $X \otimes X$, the map~$D$ in the convolution $\mu \circ ( a \otimes b ) \circ D$ of $a, b \in \Hom(X,W)$.
+
+
+@@ Federer.Convolution :: paired_tensor_bilinear
+> Lemma paired_tensor_bilinear
+The function $[ (x,y) \mapsto \mu ( a(x) , b(y) ) ]$ is bilinear. The section fixes vector spaces
+$X$, $Y$ and~$W$ over the field~$K$, a~multiplication~$\mu$ of~$W$ and the proof `hmu` that it
+is bilinear.
+
+> (a : Hom X W)
+The map~$a$ is a~member of $\Hom(X,W)$.
+
+> (b : Hom Y W) :
+The map~$b$ is a~member of $\Hom(Y,W)$.
+
+> bilinear (fun x y => mu (a x) (b y)).
+The conclusion states that $[ (x,y) \mapsto \mu ( a(x) , b(y) ) ]$ is bilinear.
+
+@@ Federer.Convolution :: paired_tensor
+> Definition paired_tensor
+The linear map $X \otimes Y \to W$ sending $x \otimes y$ to $\mu ( a(x) , b(y) )$.
+
+> (a : Hom X W)
+The map~$a$ is a~member of $\Hom(X,W)$.
+
+> (b : Hom Y W) : {linear tensor_space X Y -> W} :=
+The map~$b$ is a~member of $\Hom(Y,W)$, and the value is a~linear map of $X \otimes Y$ into~$W$.
+
+> tensor_lift (paired_tensor_bilinear a b).
+It is the map `tensor_lift` induced by the bilinear function $[ (x,y) \mapsto \mu ( a(x) , b(y)
+) ]$, whose bilinearity is `paired_tensor_bilinear a b`.
+
+@@ Federer.Convolution :: convolution
+> Definition convolution
+The linear map $\mu \circ ( a \otimes b ) \circ D$ for $a, b \in \Hom(X,W)$ and a~linear map $D :
+X \to X \otimes X$~\cite[1.4.2]{Federer1969}. The section fixes vector spaces $X$ and~$W$ over
+the field~$K$, a~multiplication~$\mu$ of~$W$ with the proof `hmu` that it is bilinear, and the
+linear map~$D$.
+
+> (a b : Hom X W) : Hom X W :=
+The maps $a$ and~$b$ and the value are members of $\Hom(X,W)$.
+
+> hom_of_linear (linear_comp (paired_tensor hmu a b) D).
+It is the composition of~$D$ with the map `paired_tensor hmu a b`, which sends $x \otimes y$ to
+$\mu ( a(x) , b(y) )$, converted into a~member of `Hom` by `hom_of_linear`.
+
+@@ ctx Federer.ExteriorDirectSum :: 1
+> Section Alpha.
+The section~\rc{Alpha} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V P Q : lmodType K.
+The types `V`, `P` and~`Q` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variables (f : {linear V -> P}) (g : {linear V -> Q}).
+The maps `f` and~`g` are linear maps of~`V` into~`P` and into~`Q`; the section constructs the homomorphism of $\extpower{*} V$ into $\extpower{*} P \otimes \extpower{*} Q$ extending $[ v \mapsto f(v) \otimes 1 + 1 \otimes g(v) ]$.
+
+> Local Notation EP := (exterior_unital P).
+The abbreviation `EP` stands for the exterior algebra $\extpower{*} P$ with its grading, as a~graded algebra with unit.
+
+> Local Notation EQ := (exterior_unital Q).
+The abbreviation `EQ` stands for the exterior algebra $\extpower{*} Q$ with its grading, as a~graded algebra with unit.
+
+> Local Notation T := (unital_graded_tensor EP EQ true).
+The abbreviation `T` stands for $\extpower{*} P \otimes \extpower{*} Q$ as a~graded algebra with unit, graded by total degree. By the argument \rc{true} its multiplication satisfies $( a \otimes b ) ( c \otimes d ) = (-1)^{pq} a c \otimes b d$ for homogeneous $b$ and~$c$ of degrees $q$ and~$p$.
+
+
+@@ Federer.ExteriorDirectSum :: exterior_unital
+> Definition exterior_unital
+The exterior algebra with its grading, as a~graded algebra with unit.
+
+> (K : fieldType)
+The type~`K` is a~field.
+
+> (V : lmodType K) : unital_graded_algebra K :=
+The type~`V` is a~vector space over~$K$, and the value is a~member of `unital_graded_algebra K`.
+
+> @UnitalGradedAlgebra K (exterior_algebra V) (exterior_grading V) (@wedge_graded K V).
+The constructor `UnitalGradedAlgebra` takes the algebra `exterior_algebra V`, its grading
+`exterior_grading V`, and the proof `wedge_graded` that the exterior product respects the
+grading.
+
+@@ Federer.ExteriorDirectSum :: alpha_generator
+> Definition alpha_generator v : T :=
+> tensor_inj (exterior_generator (f v)) (exterior_unit Q) +
+> tensor_inj (exterior_unit P) (exterior_generator (g v)).
+For linear maps $f : V \to P$ and $g : V \to Q$ this is the map $[ v \mapsto f(v) \otimes 1 + 1
+\otimes g(v) ]$ of~$V$ into $\extpower{*} P \otimes \extpower{*} Q$.
+
+@@ Federer.ExteriorDirectSum :: alpha_generator_linear
+> Lemma alpha_generator_linear : linear alpha_generator.
+That map is linear.
+
+@@ Federer.ExteriorDirectSum :: HB.instance@71
+> HB.instance Definition _ := GRing.isLinear.Build K V T *:%R alpha_generator alpha_generator_linear.
+That map is registered as a~linear map.
+
+@@ Federer.ExteriorDirectSum :: alpha_generator_square
+> Lemma alpha_generator_square v : alg_mul T (alpha_generator v) (alpha_generator v) = 0.
+The square of `alpha_generator v` in the anticommutative tensor product is~$0$.
+
+@@ Federer.ExteriorDirectSum :: alpha
+> Definition alpha : algebra_map (exterior_algebra V) T :=
+> exterior_algebra_extension alpha_generator_square.
+The homomorphism of $\extpower{*} V$ into the anticommutative tensor product $\extpower{*} P
+\otimes \extpower{*} Q$ extending `alpha_generator`~\cite[1.3.2]{Federer1969}.
+
+@@ ctx Federer.ExteriorOperatorNorm :: 1
+> Section ExteriorNorm.
+The section~\rc{ExteriorNorm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Hypothesis h2 : (1+1 : R) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`R`, that is, the characteristic of~`R` is not~$2$.
+
+> Variables V U : lmodType R.
+The types `V` and~`U` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : U -> U -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`U`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of $n$ members of~`V`, indexed by `'I_n`.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Variable f : {linear V -> U}.
+The map~`f` is a~linear map of~`V` into~`U`; the norm of the section is that of the induced map $\extpower{m} f$.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+> Local Notation hE := (@exterior_inner_productP R h2 V B hB m).
+The abbreviation `hE` stands for the proof `exterior_inner_productP` that the form `exterior_inner_form` induced by~`B` is an~inner product of $\extpower{m} V$.
+
+> Local Notation hF := (@exterior_inner_productP R h2 U C hC m).
+The abbreviation `hF` stands for the proof `exterior_inner_productP` that the form `exterior_inner_form` induced by~`C` is an~inner product of $\extpower{m} U$.
+
+
+@@ Federer.ExteriorOperatorNorm :: exterior_operator_norm
+> Definition exterior_operator_norm := linear_operator_norm hE hF
+> (finite_ordinal_basis (@finite_e_lambda_basis R n V b hb h2 m))
+> (exterior_power_map f m).
+The norm $\| \extpower{m} f \|$ of~\cite[1.7.6]{Federer1969}: the operator norm of the map
+$\extpower{m} f : \extpower{m} V \to \extpower{m} U$ induced by a~linear map~$f$ between inner
+product spaces, with respect to the inner products `exterior_inner_form` of the two spaces of
+$m$~vectors. The basis of $\extpower{m} V$ is an~argument required by the operator norm.
+
+@@ ctx Federer.HomogeneousSum :: 1
+> Section HomogeneousSum.
+The section~\rc{HomogeneousSum} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable G : grading V.
+The variable~`G` is a~grading of~`V` in the sense of `grading`.
+
+> Local Notation S := (Hom_finite W G).
+The abbreviation `S` stands for the space `Hom_finite W G` of the linear maps of~`V` into~`W` vanishing on all homogeneous members of sufficiently large degree.
+
+
+@@ Federer.HomogeneousSum :: hom_m_bounded
+> Lemma hom_m_bounded m
+A~map vanishing outside degree~$m$ vanishes in degrees at least $m + 1$. The field~$K$, the vector
+spaces $V$ and~$W$ and the grading~$G$ of~$V$ are fixed by the section.
+
+> (f : Hom_m W G m) :
+The map~$f$ belongs to `Hom_m W G m`, the linear maps of~$V$ into~$W$ vanishing on the
+homogeneous members of degree other than~$m$.
+
+> hom_bounded G f m.+1.
+The conclusion states that `hom_bounded` holds for~$f$ and the bound $m + 1$.
+
+@@ Federer.HomogeneousSum :: homogeneous_include
+> Definition homogeneous_include m
+The inclusion of `Hom_m` into `Hom_finite`. The local notation `S` stands for `Hom_finite W G`.
+
+> (f : Hom_m W G m) : S :=
+The map~$f$ belongs to `Hom_m W G m`, and the value to `Hom_finite W G`.
+
+> @FiniteHom K V W G f
+> (introT (asboolP _) (ex_intro _ m.+1 (hom_m_bounded f))).
+The constructor `FiniteHom` pairs~$f$ with the proof of `hom_finite_pred` given by the bound $m +
+1$ and `hom_m_bounded f`.
+
+@@ Federer.HomogeneousSum :: homogeneous_piece
+> Definition homogeneous_piece m
+The projection of `Hom_finite` onto `Hom_m`.
+
+> (f : S) : Hom_m W G m :=
+The map~$f$ belongs to `Hom_finite W G`, and the value to `Hom_m W G m`.
+
+> @HomogeneousHom K V W G m (hom_projection G m f)
+> (introT (asboolP _) (@hom_projection_degree K V W G m f)).
+The constructor `HomogeneousHom` pairs the map `hom_projection G m f`, which is $f \circ
+\mathrm{grade}_m$, with the proof `hom_projection_degree` that it vanishes on the homogeneous
+members of degree other than~$m$.
+
+@@ ctx Federer.PowerWords :: 1
+> Section PowerFamily.
+The section~\rc{PowerFamily} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ Federer.PowerWords :: power_family
+> Definition power_family
+The constant family $(V, \ldots, V)$ of $m$ spaces. The field~$K$ and the vector space~$V$
+over~$K$ are fixed by the section.
+
+> (m : nat) : 'I_m -> lmodType K := fun _ => V.
+For a~natural number~$m$ the value assigns the space~$V$ to every index in `'I_m`.
+
+@@ Federer.PowerWords :: power_seq
+> Definition power_seq m
+A~member $(x_1, \ldots, x_m)$ of~$V^m$ as a~sequence.
+
+> (x : {dffun forall i : 'I_m, power_family m i}) : seq V :=
+For a~member~$x$ of~$V^m$, a~family indexed by `'I_m` with all members in~$V$, the value is
+a~finite sequence of members of~$V$.
+
+> [seq (x i : V) | i <- enum 'I_m].
+It is the sequence of the members $x_i$ for $i$ running through the list `enum 'I_m` of the
+natural numbers below~$m$ in increasing order.
+
+@@ ctx Federer.TensorFamilyConstruction :: 1
+> Section Construction.
+The section~\rc{Construction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+> Variable V : 'I_m -> lmodType K.
+The family~`V` assigns a~vector space~$V_i$ over~`K` to every index~$i$ in `'I_m`.
+
+> Local Notation A := (Choice.clone {dffun forall i, V i} _).
+The abbreviation `A` stands for the type of the families $(x_i)$ with $x_i \in V_i$ for $i$ in `'I_m`, with its choice structure retrieved by \rc{Choice.clone}.
+
+> Local Notation F := (free_vector K A).
+The abbreviation `F` stands for the free vector space `free_vector K A` over~`K` with the basis~`A`: the functions on~`A` with values in~`K` vanishing outside a~finite set.
+
+
+@@ Federer.TensorFamilyConstruction :: family_delta
+> Definition family_delta
+The basis vector of the free vector space~`F` corresponding to a~family~$x$ of vectors. The section
+fixes the field~$K$, the number~$m$ and the vector spaces~$V_i$ for $i$ in `'I_m`; the local
+notation `A` stands for the type of the families $(x_i)$ with $x_i \in V_i$, and `F` for the
+vector space `free_vector K A` with the basis~`A`.
+
+> (x : {dffun forall i, V i}) : F := @delta K A x.
+For a~family~$x$ the value is the function `delta x`, with the value~$1$ at~$x$ and $0$
+elsewhere.
+
+@@ Federer.TensorFamilyConstruction :: family_relation
+> Inductive family_relation : F -> Prop :=
+The inductively defined predicate selecting the linear subspace of~`F` spanned by the
+relations of multilinearity~\cite[1.1.1]{Federer1969}. Here $\delta$ is `family_delta`, and
+$\delta ( \ldots, v, \ldots )$ denotes $\delta$ at `family_with x v`, the family~$x$ with its
+member of index~$i$ replaced by~$v$.
+
+> | frel_zero : family_relation 0
+The predicate holds for~$0$.
+
+> | frel_add y z : family_relation y -> family_relation z -> family_relation (y + z)
+If it holds for $y$ and~$z$, it holds for $y + z$.
+
+> | frel_scale a y : family_relation y -> family_relation (a *: y)
+If it holds for~$y$, it holds for every scalar multiple $a y$.
+
+> | frel_component_add x i (v w : V i) :
+> family_relation (family_delta (family_with x (v + w)) -
+> (family_delta (family_with x v) + family_delta (family_with x w)))
+It holds for the vectors $\delta ( \ldots, v + w, \ldots ) - \delta ( \ldots, v, \ldots ) -
+\delta ( \ldots, w, \ldots )$, for every family~$x$, index~$i$ and $v, w \in V_i$.
+
+> | frel_component_scale x i a (v : V i) :
+> family_relation (family_delta (family_with x (a *: v)) -
+> a *: family_delta (family_with x v)).
+It holds for the vectors $\delta ( \ldots, a v, \ldots ) - a \, \delta ( \ldots, v, \ldots )$,
+for every family~$x$, index~$i$, scalar~$a$ and $v \in V_i$.
+
+@@ Federer.TensorFamilyConstruction :: family_subspace
+> Definition family_subspace : subspace F :=
+> @Subspace K F family_relation frel_zero frel_add frel_scale.
+That subspace as a~member of the type `subspace`.
+
+@@ Federer.TensorFamilyConstruction :: family_tensor_space
+> Definition family_tensor_space := module_quotient family_subspace.
+The tensor product of the family: the quotient of~`F` by the subspace of relations.
+
+@@ Federer.TensorFamilyConstruction :: family_tensor_inj
+> Definition family_tensor_inj
+The tensor $x_1 \otimes \cdots \otimes x_m$: the class of the basis vector of~$x$.
+
+> (x : {dffun forall i, V i}) : family_tensor_space :=
+For a~family~$x$ the value belongs to `family_tensor_space`, the quotient of~`F` by the subspace
+of relations.
+
+> quotient_projection family_subspace (family_delta x).
+It is the image of the basis vector `family_delta x` under the canonical map
+`quotient_projection` onto the quotient by `family_subspace`.
+
+@@ ctx Federer.TensorPowers :: 1
+> Section LowDegrees.
+The section~\rc{LowDegrees} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ Federer.TensorPowers :: word_degree_one
+> Definition word_degree_one
+The function on finite sequences sending a~sequence with one member to that member and every
+other sequence to~$0$. The field~$K$ and the vector space~$V$ over~$K$ are fixed by the section.
+
+> (s : seq V) : V :=
+For a~finite sequence~$s$ of members of~$V$ the value belongs to~$V$.
+
+> if s is [:: v] then v else 0.
+If $s$ is the sequence \rc{[:: v]} with the single member~$v$, the value is~$v$; otherwise it
+is~$0$.
+
+@@ Federer.TensorPowers :: word_degree_one_multilinear
+> Lemma word_degree_one_multilinear : multilinear_words word_degree_one.
+That function is linear in each member of the sequence.
+
+@@ ctx Federer.UnitalGradedTensor :: 1
+> Section Tensor.
+The section~\rc{Tensor} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : unital_graded_algebra K.
+The variables `A` and~`B` are graded algebras with unit over~`K` in the sense of `unital_graded_algebra`.
+
+> Variable s : bool.
+The truth value~`s` selects the multiplication of $A \otimes B$: it carries the signs $(-1)^{pq}$ of `koszul` if `s` is true and no signs otherwise.
+
+> Local Notation AG := (unital_graded_view A).
+The abbreviation `AG` stands for~`A` regarded as a~graded algebra in the sense of `graded_algebra`, by `unital_graded_view`.
+
+> Local Notation BG := (unital_graded_view B).
+The abbreviation `BG` stands for~`B` regarded as a~graded algebra in the sense of `graded_algebra`, by `unital_graded_view`.
+
+> Local Notation mu := (@graded_tensor_mul K AG BG s).
+The abbreviation `mu` stands for the multiplication `graded_tensor_mul` of $A \otimes B$ determined by~`s`, for the graded algebras `AG` and~`BG`.
+
+> Local Notation T := (tensor_space A B).
+The abbreviation `T` stands for the vector space $A \otimes B$, the tensor product of the underlying vector spaces of `A` and~`B`.
+
+
+@@ Federer.UnitalGradedTensor :: unital_graded_algebra
+> Record unital_graded_algebra
+An~algebra with a~grading respected by its multiplication.
+
+> (K : fieldType) := UnitalGradedAlgebra {
+The type~`K` is a~field, and `UnitalGradedAlgebra` is the constructor of the record.
+
+> unital_algebra :> algebra K;
+The field `unital_algebra` is the underlying algebra over~$K$; the symbol \rc{:>} lets Rocq use
+a~member of the record wherever an~algebra is expected.
+
+> unital_grading : grading unital_algebra;
+The field `unital_grading` is a~grading of that algebra.
+
+> unital_product_graded : graded_product unital_grading (alg_mul unital_algebra)
+> }.
+The field `unital_product_graded` states that the multiplication respects the grading in the sense
+of `graded_product`.
+
+@@ Federer.UnitalGradedTensor :: unital_graded_view
+> Definition unital_graded_view
+Such an~algebra regarded as a~member of `graded_algebra`.
+
+> (K : fieldType)
+The type~`K` is a~field.
+
+> (A : unital_graded_algebra K) : graded_algebra K :=
+The algebra~$A$ belongs to `unital_graded_algebra K`, and the value to `graded_algebra K`.
+
+> @GradedAlgebra K A (unital_grading A) (alg_mul A) (alg_bilinear A)
+> (@unital_product_graded K A).
+The constructor `GradedAlgebra` takes the underlying space of~$A$, its grading, its
+multiplication, the proof `alg_bilinear A` that the multiplication is bilinear, and the proof
+`unital_product_graded` that it respects the grading.
+
+@@ Federer.UnitalGradedTensor :: unital_tensor_algebra
+> Definition unital_tensor_algebra : algebra K :=
+> @Algebra K T mu (tensor_inj (alg_one A) (alg_one B))
+> (graded_tensor_bilinear AG BG s)
+> (@graded_tensor_associative K AG BG s (@alg_assoc K A) (@alg_assoc K B))
+> (@tensor_unit_left K AG BG s (alg_one A) (alg_one B)
+> (@alg_unitl K A) (@alg_unitl K B) (@alg_unitr K B))
+> (@tensor_unit_right K AG BG s (alg_one A) (alg_one B)
+> (@alg_unitl K A) (@alg_unitr K A) (@alg_unitr K B)).
+The tensor product $A \otimes B$ of two graded algebras with the multiplication
+`graded_tensor_mul`, as an~algebra with the unit $1 \otimes 1$. For `s = true` the multiplication
+is the anticommutative one.
+
+@@ Federer.UnitalGradedTensor :: unital_graded_tensor
+> Definition unital_graded_tensor : unital_graded_algebra K :=
+> @UnitalGradedAlgebra K unital_tensor_algebra
+> (tensor_grading_product (unital_grading A) (unital_grading B))
+> (@graded_tensor_mul_degree K AG BG s).
+That algebra with the grading by total degree.
+
+@@ ctx Federer.WordEvaluation :: 1
+> Section WordEvaluation.
+The section~\rc{WordEvaluation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable X : choiceType.
+The type~`X` is a~type with a~choice function, given by the structure `choiceType` of MathComp.
+
+> Variable A : algebra K.
+The variable~`A` is an~algebra over~`K` in the sense of `algebra`.
+
+> Variable f : X -> A.
+The function~`f` assigns a~member of~`A` to every member of~`X`.
+
+
+@@ ctx Federer.WordEvaluation :: 2
+> End WordEvaluation.
+The section~\rc{WordEvaluation} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section MultilinearWords.
+The section~\rc{MultilinearWords} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable Z : lmodType K.
+The type~`Z` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ Federer.WordEvaluation :: word_eval
+> Fixpoint word_eval
+The product $f(x_1) \cdots f(x_j)$ in an~algebra of the images of the members of a~sequence,
+defined by recursion. The field~$K$, a~type~$X$ with a~choice function, the algebra~$A$ and the
+function $f : X \to A$ are fixed by the section.
+
+> (s : seq X) : A :=
+For a~finite sequence~$s$ of members of~$X$ the value belongs to~$A$.
+
+> if s is x :: t then alg_mul A (f x) (word_eval t) else alg_one A.
+If $s$ consists of a~first member~$x$ followed by a~sequence~$t$, the value is the product of
+$f(x)$ and `word_eval t`; for the empty sequence it is the unit `alg_one A`.
+
+@@ Federer.WordEvaluation :: multilinear_words
+> Definition multilinear_words
+The function~$\beta$ on finite sequences is linear in each member of the sequence. The field~$K$
+and the vector spaces $V$ and~$Z$ over~$K$ are fixed by the section.
+
+> (beta : seq V -> Z) : Prop :=
+The function~$\beta$ maps the finite sequences of members of~$V$ into~$Z$; the value is
+a~proposition.
+
+> forall s t, linear (fun v : V => beta (s ++ v :: t)).
+For all finite sequences $s$ and~$t$ the function $[ v \mapsto \beta(s, v, t) ]$ on~$V$ is
+linear; here $s, v, t$ is the sequence \rc{s ++ v :: t}.
+
+@@ ctx Federer.ExteriorMaps :: 1
+> Section InducedMap.
+The section~\rc{InducedMap} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable f : {linear V -> W}.
+The map~`f` is a~linear map of~`V` into~`W`; the section constructs the maps $\extpower{*} f$ and $\extpower{n} f$ induced by it.
+
+
+@@ Federer.ExteriorMaps :: exterior_generator_map
+> Definition exterior_generator_map : {linear V -> exterior_space W} :=
+> linear_comp (GRing.Linear.clone _ _ _ _ (@exterior_generator K W) _) f.
+For a~linear map $f : V \to W$ this is the map of~$V$ into $\extpower{*} W$ sending~$v$ to the
+generator of~$f(v)$. The name coincides with that of a~member of the sealed module of the
+exterior algebra; here it is a~different object.
+
+@@ Federer.ExteriorMaps :: exterior_generator_map_square
+> Lemma exterior_generator_map_square v :
+> alg_mul (exterior_algebra W) (exterior_generator_map v) (exterior_generator_map v) = 0.
+The square of the generator of $f(v)$ is~$0$.
+
+@@ Federer.ExteriorMaps :: exterior_algebra_map
+> Definition exterior_algebra_map : algebra_map (exterior_algebra V) (exterior_algebra W) :=
+> exterior_algebra_extension exterior_generator_map_square.
+The homomorphism $\extpower{*} f : \extpower{*} V \to \extpower{*} W$ induced by a~linear map~$f$.
+
+@@ Federer.ExteriorMaps :: exterior_algebra_map_graded
+> Lemma exterior_algebra_map_graded :
+> preserves_grading (exterior_grading V) (exterior_grading W) exterior_algebra_map.
+The induced homomorphism preserves degrees.
+
+@@ Federer.ExteriorMaps :: exterior_power_map
+> Definition exterior_power_map n : {linear exterior_power V n -> exterior_power W n} :=
+> GRing.Linear.clone _ _ _ _ (component_map (n := n) exterior_algebra_map_graded) _.
+The map $\extpower{n} f : \extpower{n} V \to \extpower{n} W$ induced by~$f$.
+
+@@ ctx Federer.FiniteExteriorPowers :: 1
+> Section Products.
+The section~\rc{Products} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable I : choiceType.
+The type~`I` is a~type with a~choice function, given by the structure `choiceType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable e : I -> V.
+The family~`e` assigns a~member of~`V` to every member of~`I`.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+
+@@ ctx Federer.FiniteExteriorPowers :: 2
+> End Products.
+The section~\rc{Products} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section BasisCoordinates.
+The section~\rc{BasisCoordinates} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable e : 'I_n -> V.
+The family~`e` consists of $n$ members of~`V`, indexed by `'I_n`.
+
+
+@@ Federer.FiniteExteriorPowers :: e_lambda_homogeneous
+> Lemma e_lambda_homogeneous
+The product $e_{t_1} \wedge \cdots \wedge e_{t_m}$ is homogeneous of degree~$m$. The field~$K$,
+a~type~$I$ with a~choice function, the vector space~$V$, the family $e : I \to V$ and the
+number~$m$ are fixed by the section.
+
+> (t : m.-tuple I) :
+The tuple~$t$ consists of $m$ indices in~$I$.
+
+> homogeneous (exterior_grading V) m (exterior_word [seq e i | i <- t]).
+The conclusion states that `exterior_word` of the sequence $e_{t_1}, \ldots, e_{t_m}$ is
+homogeneous of degree~$m$ for the grading `exterior_grading V`.
+
+@@ Federer.FiniteExteriorPowers :: e_lambda
+> Definition e_lambda
+The $m$~vector $e_{t_1} \wedge \cdots \wedge e_{t_m}$ for an~$m$~tuple~$t$ of indices.
+
+> (t : m.-tuple I) : exterior_power V m :=
+For an~$m$~tuple~$t$ of indices the value belongs to $\extpower{m} V$.
+
+> @Component K (exterior_space V) (exterior_grading V) m
+> (exterior_word [seq e i | i <- t]) (introT eqP (e_lambda_homogeneous t)).
+The constructor `Component` pairs the product `exterior_word` of the sequence $e_{t_1}, \ldots,
+e_{t_m}$ with the proof `e_lambda_homogeneous t` that it is homogeneous of degree~$m$.
+
+@@ Federer.FiniteExteriorPowers :: finite_e_lambda
+> Definition finite_e_lambda m
+The $m$~vector $e_\lambda$ for an~increasing $m$~tuple~$\lambda$ of indices. The section fixes the
+field~$K$, the number~$n$, the vector space~$V$ and its basis~$e$ indexed by `'I_n`.
+
+> (t : Lambda n m) := e_lambda e (val t).
+For $t \in \Lambda(n,m)$ the value is `e_lambda e` at the underlying $m$~tuple `val t`.
+
+@@ Federer.FiniteExteriorPowers :: finite_e_lambda_basis
+> Theorem finite_e_lambda_basis m : is_basis (@finite_e_lambda m).
+The $m$~vectors $e_\lambda$ corresponding to the increasing $m$~tuples~$\lambda$ form a~basis of
+$\extpower{m} V$~\cite[1.3.2]{Federer1969}. The theorem is stated in a~section assuming that $e$
+is a~basis of~$V$.
+
+@@ ctx Federer.GradedTensor :: 1
+> Section TensorHomogeneous.
+The section~\rc{TensorHomogeneous} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : lmodType K.
+The types `A` and~`B` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variables (GA : grading A) (GB : grading B).
+The variables `GA` and~`GB` are gradings of~`A` and~`B` in the sense of `grading`.
+
+
+@@ Federer.GradedTensor :: tensor_grade_fun
+> Definition tensor_grade_fun n
+The component of total degree~$n$ of a~tensor in $A \otimes B$. The section fixes vector spaces
+$A$ and~$B$ over the field~$K$ with gradings `GA` and `GB`.
+
+> (x : tensor_space A B) :=
+The tensor~$x$ belongs to $A \otimes B$.
+
+> \sum_(i < n.+1) tensor_map (grade GA i) (grade GB (n-i)) x.
+The value is the sum of the images of~$x$ under $\mathrm{grade}_i \otimes \mathrm{grade}_{n-i}$,
+formed by `tensor_map`, for $i \le n$.
+
+@@ Federer.GradedTensor :: tensor_grade_linear
+> Lemma tensor_grade_linear n : linear (tensor_grade_fun n).
+That map is linear.
+
+@@ Federer.GradedTensor :: HB.instance@92
+> HB.instance Definition _ n := GRing.isLinear.Build K (tensor_space A B) (tensor_space A B)
+> *:%R (tensor_grade_fun n) (tensor_grade_linear n).
+That map is registered as a~linear map.
+
+@@ Federer.GradedTensor :: tensor_grade
+> Definition tensor_grade n : {linear tensor_space A B -> tensor_space A B} :=
+> GRing.Linear.clone _ _ _ _ (tensor_grade_fun n) _.
+The projection onto the component of total degree~$n$ as a~linear map.
+
+@@ Federer.GradedTensor :: tensor_grade_orthogonal
+> Lemma tensor_grade_orthogonal m n x : tensor_grade m (tensor_grade n x) =
+> if m == n then tensor_grade n x else 0.
+The projections of different total degrees annihilate each other, and each is idempotent.
+
+@@ Federer.GradedTensor :: tensor_grade_finite
+> Lemma tensor_grade_finite x : exists N, x = \sum_(i < N) tensor_grade i x.
+Every tensor is the sum of finitely many of its components.
+
+@@ Federer.GradedTensor :: tensor_grading_product
+> Definition tensor_grading_product : grading (tensor_space A B) :=
+> @Grading K (tensor_space A B) tensor_grade tensor_grade_orthogonal tensor_grade_finite.
+The grading of $A \otimes B$ by total degree~\cite[1.2.2]{Federer1969}.
+
+@@ ctx Federer.GradedTensorProduct :: 1
+> Section Products.
+The section~\rc{Products} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : graded_algebra K.
+The variables `A` and~`B` are graded algebras over~`K` in the sense of `graded_algebra`.
+
+> Variable s : bool.
+The truth value~`s` selects the multiplication of $A \otimes B$: it carries the signs $(-1)^{pq}$ of `koszul` if `s` is true and no signs otherwise.
+
+> Local Notation GA := (algebra_grading A).
+The abbreviation `GA` stands for the grading of the graded algebra~`A`.
+
+> Local Notation GB := (algebra_grading B).
+The abbreviation `GB` stands for the grading of the graded algebra~`B`.
+
+> Local Notation T := (tensor_space A B).
+The abbreviation `T` stands for the vector space $A \otimes B$, the tensor product of the underlying vector spaces of `A` and~`B`.
+
+> Local Notation ma := (@graded_mul K A).
+The abbreviation `ma` stands for the multiplication of~`A`.
+
+> Local Notation mb := (@graded_mul K B).
+The abbreviation `mb` stands for the multiplication of~`B`.
+
+
+@@ Federer.GradedTensorProduct :: product_factor
+> Definition product_factor a c d b : T := tensor_inj (ma a c) (mb b d).
+The tensor $a c \otimes b d$.
+
+@@ Federer.GradedTensorProduct :: product_factor_linear
+> Lemma product_factor_linear a c d : linear (product_factor a c d).
+That tensor is linear in~$b$.
+
+@@ Federer.GradedTensorProduct :: HB.instance@49
+> HB.instance Definition _ a c d := GRing.isLinear.Build K B T *:%R
+> (product_factor a c d) (product_factor_linear a c d).
+The map $[ b \mapsto a c \otimes b d ]$ is registered as a~linear map.
+
+@@ Federer.GradedTensorProduct :: product_component
+> Definition product_component a c d q : {linear B -> T} :=
+> GRing.Linear.clone _ _ _ _ (product_factor a (degree_sign GA s q c) d) _.
+The linear map $[ b \mapsto a \, \varepsilon_q(c) \otimes b d ]$, where $\varepsilon_q$ is the
+map `degree_sign` multiplying the component of degree~$p$ by $(-1)^{pq}$ if `s` is true, and the
+identity otherwise.
+
+@@ Federer.GradedTensorProduct :: product_pure
+> Definition product_pure a b c d := graded_sum GB (product_component a c d) b.
+The product of $a \otimes b$ and $c \otimes d$: the sum over~$q$ of `product_component` applied
+to the component of degree~$q$ of~$b$. For homogeneous $b$ and~$c$ of degrees $q$ and~$p$ it
+equals $(-1)^{pq} a c \otimes b d$ if `s` is true.
+
+@@ Federer.GradedTensorProduct :: product_pure_bilinear_ab
+> Lemma product_pure_bilinear_ab c d : bilinear (fun a b => product_pure a b c d).
+The product is bilinear in $(a,b)$.
+
+@@ Federer.GradedTensorProduct :: product_pure_bilinear_cd
+> Lemma product_pure_bilinear_cd a b : bilinear (product_pure a b).
+The product is bilinear in $(c,d)$.
+
+@@ Federer.GradedTensorProduct :: graded_tensor_mul
+> Definition graded_tensor_mul :=
+> tensor_bilinear_extension product_pure_bilinear_ab product_pure_bilinear_cd.
+The multiplication of the tensor product of two graded algebras~\cite[1.2.2]{Federer1969},
+characterised by
+\begin{displaymath}
+    ( a \otimes b ) ( c \otimes d ) = (-1)^{pq} a c \otimes b d \quad \text{for $b$ of degree~$q$
+    and $c$ of degree~$p$}
+\end{displaymath}
+if `s` is true, and without the sign otherwise.
+
+@@ Federer.GradedTensorProduct :: graded_tensor_bilinear
+> Lemma graded_tensor_bilinear : bilinear graded_tensor_mul.
+The multiplication is bilinear.
+
+@@ Federer.GradedTensorProduct :: graded_tensor_mul_degree
+> Lemma graded_tensor_mul_degree :
+> graded_product (tensor_grading_product GA GB) graded_tensor_mul.
+The multiplication respects the grading by total degree.
+
+@@ Federer.InnerExteriorPositivity :: exterior_inner_productP
+> Theorem exterior_inner_productP
+The form `exterior_inner_form` is an~inner product of $\extpower{m} V$.
+
+> (R : rcfType)
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> (h2 : (1+1 : R) != 0)
+The hypothesis `h2` states that $1 + 1 \ne 0$ in~`R`.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (hB : is_inner_product B) m :
+The hypothesis `hB` states that $B$ is an~inner product, and $m$ is a~natural number.
+
+> is_inner_product (@exterior_inner_form R h2 V B hB m).
+The conclusion states that `exterior_inner_form` for these data and the degree~$m$ is an~inner
+product.
+
+@@ ctx Federer.GradedSums :: 1
+> Section GradedInduction.
+The section~\rc{GradedInduction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable G : grading V.
+The variable~`G` is a~grading of~`V` in the sense of `grading`.
+
+
+@@ ctx Federer.GradedSums :: 2
+> Variable W : lmodType K.
+The type~`W` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable f : nat -> {linear V -> W}.
+The sequence~`f` assigns to every natural number~$i$ a~linear map~$f_i$ of~`V` into~`W`.
+
+
+@@ Federer.GradedSums :: grade_bound_exists
+> Lemma grade_bound_exists x : exists N, x == \sum_(i < N) grade G i x.
+Every vector is the sum of its components of degree below some~$N$.
+
+@@ Federer.GradedSums :: grade_bound
+> Definition grade_bound x := xchoose (grade_bound_exists x).
+Such a~number~$N$, selected by `xchoose`.
+
+@@ Federer.GradedSums :: graded_sum
+> Definition graded_sum x := \sum_(i < grade_bound x) f i (grade G i x).
+For a~sequence of linear maps $f_i : V \to W$ this is the map $[ x \mapsto \textsum{i}{} f_i (
+\mathrm{grade}_i(x) ) ]$; the sum extends over $i < N$ for the number~$N$ of `grade_bound`,
+and the omitted terms vanish.
+
+@@ Federer.GradedSums :: graded_sum_linear
+> Lemma graded_sum_linear : linear graded_sum.
+The map `graded_sum` is linear.
+
+@@ Federer.GradedSums :: HB.instance@157
+> HB.instance Definition _ := GRing.isLinear.Build K V W *:%R graded_sum graded_sum_linear.
+The map `graded_sum` is registered as a~linear map.
+
+@@ ctx Federer.GradedTensorFunctor :: 1
+> Section TensorUnits.
+The section~\rc{TensorUnits} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : graded_algebra K.
+The variables `A` and~`B` are graded algebras over~`K` in the sense of `graded_algebra`.
+
+> Variable s : bool.
+The truth value~`s` selects the multiplication of $A \otimes B$: it carries the signs $(-1)^{pq}$ of `koszul` if `s` is true and no signs otherwise.
+
+> Local Notation mu := (@graded_tensor_mul K A B s).
+The abbreviation `mu` stands for the multiplication `graded_tensor_mul` of $A \otimes B$ determined by~`s`.
+
+> Variables (u : A) (v : B).
+The members `u` and~`v` belong to `A` and~`B`. The section assumes that they are two sided units for the multiplications of `A` and~`B`.
+
+
+@@ Federer.GradedTensorFunctor :: tensor_unit_left
+> Lemma tensor_unit_left : left_id (tensor_inj u v) mu.
+The tensor $u \otimes v$ is a~left unit for the multiplication `graded_tensor_mul`. The section
+assumes that $u$ and~$v$ are two-sided units for the multiplications of~$A$ and of~$B$.
+
+@@ Federer.GradedTensorFunctor :: tensor_unit_right
+> Lemma tensor_unit_right : right_id (tensor_inj u v) mu.
+The same for right units.
+
+@@ ctx Federer.GradedTensorLaws :: 1
+> Section Associativity.
+The section~\rc{Associativity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B : graded_algebra K.
+The variables `A` and~`B` are graded algebras over~`K` in the sense of `graded_algebra`.
+
+> Variable s : bool.
+The truth value~`s` selects the multiplication of $A \otimes B$: it carries the signs $(-1)^{pq}$ of `koszul` if `s` is true and no signs otherwise.
+
+> Local Notation mu := (@graded_tensor_mul K A B s).
+The abbreviation `mu` stands for the multiplication `graded_tensor_mul` of $A \otimes B$ determined by~`s`.
+
+
+@@ Federer.GradedTensorLaws :: graded_tensor_associative
+> Lemma graded_tensor_associative : associative mu.
+The multiplication `graded_tensor_mul` is associative. The section assumes that the
+multiplications of the factors are associative.
+
+@@ ctx Federer.InnerExterior :: 1
+> Section Interface.
+The section~\rc{Interface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realFieldType.
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> Hypothesis h2 : (1+1 : R) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`R`, that is, the characteristic of~`R` is not~$2$.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+
+@@ Federer.InnerExterior :: inner_exterior_extension
+> Definition inner_exterior_extension := @InnerExterior.map R h2 V B hB.
+The homomorphism of algebras $\gamma : \extpower{*} V \to \aforms{*} V$
+of~\cite[1.7.5]{Federer1969} extending the polarity of an~inner product, as the member `map` of
+the sealed module `InnerExterior`.
+
+@@ Federer.InnerExterior :: inner_exterior_form
+> Definition inner_exterior_form m
+The restriction $\gamma_m : \extpower{m} V \to \aforms{m} V$ of~$\gamma$. The section fixes the
+ordered field~`R` with $1 + 1 \ne 0$, the vector space~$V$ and its inner product~$B$ with the
+proof `hB`.
+
+> (x : exterior_power V m) : A_m V R^o m :=
+For $x \in \extpower{m} V$ the value is an~alternating $m$~form on~$V$ with scalar values.
+
+> form_component m (inner_exterior_extension (component_val x)).
+It is the component of degree~$m$, given by `form_component`, of the image of the underlying
+vector of~$x$ under $\gamma$, which is `inner_exterior_extension`.
+
+@@ Federer.InnerExterior :: exterior_inner_form
+> Definition exterior_inner_form m
+The inner product $\xi \bullet \eta = \langle \xi , \gamma_m(\eta) \rangle$ of $\extpower{m} V$
+of~\cite[1.7.5]{Federer1969}.
+
+> (x y : exterior_power V m) : R :=
+For $x, y \in \extpower{m} V$ the value belongs to~`R`.
+
+> pairing x (inner_exterior_form y).
+It is the value `pairing` of the form $\gamma_m(y)$, given by `inner_exterior_form`, on~$x$.
+
+@@ ctx Federer.AlternatingPairing :: 1
+> Section Pairing.
+The section~\rc{Pairing} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables V W : lmodType K.
+The types `V` and~`W` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+> Local Notation P := (exterior_power V m).
+The abbreviation `P` stands for the space $\extpower{m} V$ of $m$~vectors.
+
+> Local Notation A := (A_m V W m).
+The abbreviation `A` stands for the space $\aforms{m}(V,W)$ of $m$~linear alternating functions on~$V^m$ with values in~$W$.
+
+
+@@ Federer.AlternatingPairing :: pairing
+> Definition pairing
+The value $\langle \xi , \phi \rangle$ of an~alternating $m$~form~$\phi$ on an~$m$~vector~$\xi$.
+The section fixes the field~$K$, the vector spaces $V$ and~$W$ and the degree~$m$; the local
+notations `P` and `A` stand for $\extpower{m} V$ and for the space of alternating $m$~forms
+on~$V$ with values in~$W$.
+
+> (x : P)
+The $m$~vector~$x$ belongs to $\extpower{m} V$.
+
+> (f : A) := form_to_hom f x.
+For an~alternating $m$~form~$f$ the value is the corresponding linear map `form_to_hom f` of
+$\extpower{m} V$ into~$W$ evaluated at~$x$.
+
+@@ Federer.ExteriorIndices :: Lambda
+> Definition Lambda n m := {t : m.-tuple 'I_n | sorted ltn (map val t)}.
+The set $\Lambda(n,m)$ of increasing $m$~tuples of natural numbers below~$n$
+\cite[1.3.2]{Federer1969}.
+
+@@ ctx Federer.TensorBilinear :: 1
+> Section DoubleExtension.
+The section~\rc{DoubleExtension} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables A B C D Z : lmodType K.
+The types `A`, `B`, `C`, `D` and~`Z` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+> Variable h : A -> B -> C -> D -> Z.
+The function~`h` assigns a~member $h(a,b,c,d)$ of~`Z` to all $a \in A$, $b \in B$, $c \in C$ and $d \in D$.
+
+> Hypothesis hab : forall c d, bilinear (fun a b => h a b c d).
+The proof~`hab` certifies that $[ (a,b) \mapsto h(a,b,c,d) ]$ is bilinear for all $c \in C$ and $d \in D$, in the sense of `bilinear`.
+
+
+@@ Federer.TensorBilinear :: tensor_extend_left
+> Definition tensor_extend_left c d := tensor_lift (hab c d).
+For a~function~$h$ of four arguments which is bilinear in the first two, this is the linear map
+$A \otimes B \to Z$ sending $a \otimes b$ to $h(a,b,c,d)$.
+
+@@ Federer.TensorBilinear :: tensor_extend_left_bilinear
+> Lemma tensor_extend_left_bilinear x : bilinear (fun c d => tensor_extend_left c d x).
+That map is bilinear in $(c,d)$. The section assumes that $h$ is bilinear in the last two
+arguments.
+
+@@ Federer.TensorBilinear :: tensor_bilinear_extension
+> Definition tensor_bilinear_extension x := tensor_lift (tensor_extend_left_bilinear x).
+The function $( A \otimes B ) \times ( C \otimes D ) \to Z$ sending $( a \otimes b , c \otimes d )$
+to $h(a,b,c,d)$.
+
+@@ Federer.InnerExteriorSealed :: InnerExteriorSig
+> Module Type InnerExteriorSig.
+The signature of the sealed module `InnerExterior`.
+
+> Parameter map : forall (R : realFieldType) (h2 : (1+1 : R) != 0)
+> (V : lmodType R) (B : V -> V -> R), is_inner_product B ->
+> algebra_map (exterior_algebra V)
+> (alternating_unital_algebra h2 V (scalar_algebra R)).
+The parameter `map` assigns to every ordered field~`R` with $1 + 1 \ne 0$, vector space~$V$
+over~`R`, and function~$B$ with a~proof that it is an~inner product, a~homomorphism of algebras
+of the exterior algebra $\extpower{*} V$ into the algebra $\aforms{*} V$ of alternating forms
+with scalar values.
+
+> Parameter laws : forall (R : realFieldType) (h2 : (1+1 : R) != 0)
+> (V : lmodType R) (B : V -> V -> R) (hB : is_inner_product B),
+> is_inner_exterior_extension hB (@map R h2 V B hB).
+> End InnerExteriorSig.
+The law states that `map` satisfies `is_inner_exterior_extension`, which determines it, because
+the generators generate the exterior algebra. Line~11 ends the signature.
+
+@@ Federer.InnerExteriorUP :: is_inner_exterior_extension
+> Record is_inner_exterior_extension
+The homomorphism~$\gamma$ extends the polarity of the inner product~$B$ and preserves degrees.
+
+> (R : realFieldType)
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> (h2 : (1+1 : R) != 0)
+The hypothesis `h2` states that $1 + 1 \ne 0$ in~`R`.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ maps pairs of members of~$V$ into~`R`.
+
+> (hB : is_inner_product B)
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> (gamma : algebra_map (exterior_algebra V)
+> (alternating_unital_algebra h2 V (scalar_algebra R))) : Prop := {
+The map~$\gamma$ is a~homomorphism of algebras of $\extpower{*} V$ into the algebra $\aforms{*}
+V$ of alternating forms with scalar values; the record is a~proposition.
+
+> inner_exterior_extension_generator : forall v,
+> gamma (exterior_generator v) = form_include (inner_polarity hB v);
+The first field states that $\gamma$ sends the generator of each vector~$v$ to the covector
+$\beta(v)$ of `inner_polarity`, included into $\aforms{*} V$ by `form_include`.
+
+> inner_exterior_extension_graded : preserves_grading
+> (exterior_grading V) (A_star_grading V R^o) gamma
+> }.
+The second field states that $\gamma$ preserves degrees in the sense of `preserves_grading`, for
+the grading `exterior_grading V` of $\extpower{*} V$ and the grading `A_star_grading V R^o` of
+$\aforms{*} V$.
+
+@@ ctx Federer.Koszul :: 1
+> Section Signs.
+The section~\rc{Signs} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+
+@@ ctx Federer.Koszul :: 2
+> End Signs.
+The section~\rc{Signs} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section DegreeSigns.
+The section~\rc{DegreeSigns} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable G : grading V.
+The variable~`G` is a~grading of~`V` in the sense of `grading`.
+
+
+@@ Federer.Koszul :: koszul
+> Definition koszul
+The sign $(-1)^{pq}$ if `s` is true, and $1$ otherwise~\cite[1.2.1]{Federer1969}. The field~$K$ is
+fixed by the section.
+
+> (s : bool)
+The argument~`s` is a~truth value.
+
+> (p q : nat) : K := if s then (-1)^+(p*q) else 1.
+For natural numbers $p$ and~$q$ the value is the member $(-1)^{pq}$ of~$K$ if `s` is true, and
+$1$ otherwise.
+
+@@ Federer.Koszul :: scalar_map
+> Definition scalar_map
+Multiplication by the scalar~$a$ as a~linear map. The field~$K$, the vector space~$V$ and its
+grading~$G$ are fixed by the section.
+
+> (a : K) : {linear V -> V} :=
+For $a \in K$ the value is a~linear map of~$V$ into itself.
+
+> GRing.Linear.clone _ _ _ _ ( *:%R a) _.
+It is the function $[ v \mapsto a v ]$, written \rc{( *:\%R a)}, with the structure of a~linear
+map retrieved by \rc{GRing.Linear.clone}.
+
+@@ Federer.Koszul :: degree_sign
+> Definition degree_sign
+The linear map multiplying the component of degree~$p$ of a~vector by the sign `koszul s q p`.
+
+> (s : bool) q :=
+The argument~`s` is a~truth value, and $q$ is a~natural number.
+
+> graded_sum G (fun p => scalar_map (koszul K s q p)).
+The value is `graded_sum` of the maps $f_p$ given by multiplication by `koszul K s q p`; it sends
+a~vector~$x$ to $\textsum{p}{} f_p ( \mathrm{grade}_p(x) )$.
+
+@@ Federer.AlternatingForms :: form_rect
+> Definition form_rect
+The elimination principle of the record `A_m`.
+
+> (P : A_m -> Type)
+The family~$P$ assigns a~type to every member of `A_m`.
+
+> (h : forall f hf, P (@AlternatingForm f hf))
+The function~$h$ assigns to every function~$f$ and every proof `hf` that $f$ is $m$~linear and
+alternating a~member of the type $P$ at `AlternatingForm f hf`.
+
+> (z : A_m) : P z :=
+For a~member~$z$ of `A_m` the value is a~member of $P(z)$.
+
+> match z as z' return P z' with @AlternatingForm f hf => h f hf end.
+The definition is by cases on the form of~$z$: a~member `AlternatingForm f hf` is sent to
+`h f hf`.
+
+@@ Federer.AlternatingForms :: HB.instance@99
+> HB.instance Definition _ := [isSub for form_fun by form_rect].
+The type `A_m` is registered as the subtype of the functions satisfying `form_pred`.
+
+@@ Federer.BoundedHom :: hom_finite_rect
+> Definition hom_finite_rect
+The elimination principle of the record `Hom_finite`.
+
+> (P : Hom_finite -> Type)
+The family~$P$ assigns a~type to every member of `Hom_finite`.
+
+> (h : forall f hf, P (@FiniteHom f hf))
+The function~$h$ assigns to every $f \in \Hom(V,W)$ and every proof `hf` that $f$ vanishes on all
+homogeneous members of sufficiently large degree a~member of the type $P$ at `FiniteHom f hf`.
+
+> (z : Hom_finite) : P z :=
+For a~member~$z$ of `Hom_finite` the value is a~member of $P(z)$.
+
+> match z as z' return P z' with @FiniteHom f hf => h f hf end.
+The definition is by cases on the form of~$z$: a~member `FiniteHom f hf` is sent to `h f hf`.
+
+@@ Federer.BoundedHom :: HB.instance@59
+> HB.instance Definition _ := [isSub for hom_finite_val by hom_finite_rect].
+The type `Hom_finite` is registered as the subtype of the linear maps satisfying
+`hom_finite_pred`.

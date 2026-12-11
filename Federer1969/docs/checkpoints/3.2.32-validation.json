@@ -1,0 +1,33 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.32",
+  "theory_modules": 26,
+  "public_exports": 26,
+  "regressions": 2,
+  "scope": "Whole Federer 3.2.32, pp. 269–270: above exactly the original positive-mass complementary fibres, the original partial approximate differential has image dimension at most mu almost everywhere, and the original intrinsic mu-Jacobian subset integral equals the full target fibre-mass integral. All natural 0<=mu<=m, ambient dimensions, zero Lipschitz bounds, infinite fibres and infinite integral values remain; no extra target, derivative-field or source-preimage measurability premise.",
+  "proof_route": "Actual 3.2.31 thresholds give independent disjoint finite rectifiable Borel target cover laws with null excess and proved local existence. Continuity proves source-piece measurability. Finite measurable restriction regularity, zero omitted density, exact cones and linear representatives prove original differential/Jacobian graph agreement. Both actual 3.2.22 image branches, zero exterior rank in actual source-chart coordinates, original-Jacobian local coarea, nonnegative countable integration and arbitrary null-target Jacobian control prove both conclusions. Exact graph restoration retains the original partial domain.",
+  "audit": {
+    "changed_modules": 28,
+    "affected_modules": 28,
+    "entries": 19708,
+    "old_entries": 19668,
+    "audited": 179,
+    "audited_old": 139,
+    "audited_new": 40,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "no_new_source_correction": true,
+  "coverage_qualification": "Retain the source corrections of 3.2.27 and 3.2.29 and deferred 2.10.46. Items 3.2.33–3.2.49 remain pending; unregistered later drafts are not certified by this release."
+}

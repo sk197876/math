@@ -1,0 +1,57 @@
+{
+  "item": "4.2.25 (a)-(c)",
+  "status": "complete for parts (a)-(c); item 4.2.25 in progress",
+  "scope": "Federer 4.2.25, pp. 420-421, parts (a)-(c). (a) The definition: T in I_m(R^n) is indecomposable if and only if there exists no R in I_m(R^n) with R != 0 != T - R and N(T) = N(R) + N(T - R) (is_indecomposable_current). (b) The observation: if R in I_(m,K)(R^n), K is convex and N(R) < 1, then script-F_K(R) <= c N(R)^((m+1)/m) with c = 9 (2 n^(2m+2))^4 (federer_4_2_25_observation, for m = j + 1 >= 1 and every compact convex K, the empty K included), proved with 4.2.10 applied to the m - 1 dimensional cycle dR with its own constant 2 n^(2m) (indecomposable_observation_arithmetic) and with the fillings moved into K by the nearest point map of K; and its consequence: if T in I_(m,K)(R^n), K is convex and script-F_K(T) > c N(T) eps^(1/m), then no sequence R_i in I_(m,K)(R^n) has T = sum R_i, N(T) = sum N(R_i) and N(R_i) <= eps for all i (federer_4_2_25_consequence, for m >= 1 and every eps >= 0). (c) The decomposition: for every T in I_m(R^n) there exist indecomposable T_i in I_m(R^n) with T = sum T_i and N(T) = sum N(T_i) (federer_4_2_25_decomposition, for every m including m = 0; series as weak limits of partial sums indexed from 0, zero terms allowed), proved by a greedy exhaustion in a closed ball (indecomposable_exhaustion, with the M completeness of 4.1.24, p. 382), a halving lemma (indecomposable_halving) and the consequence of (b) (indecomposable_no_part_zero). All are unconditional. The rest of 4.2.25 (indecomposable 1 dimensional currents, the submanifold currents, the example in R^3, the irreducible members of I_n(R^n) by 4.5.9(13)) is not part of this checkpoint.",
+  "modules_in_dependency_order": [
+    "IndecomposableCurrentStatement",
+    "IndecomposableCurrentNormalMass",
+    "IndecomposableCurrentRetraction",
+    "IndecomposableCurrentArithmetic",
+    "IndecomposableCurrentObservation",
+    "IndecomposableCurrentConsequence",
+    "IndecomposableCurrentExhaustion",
+    "IndecomposableCurrentDecomposition"
+  ],
+  "leaf_modules": [
+    "IndecomposableCurrentDecomposition"
+  ],
+  "endpoints": [
+    "Federer.IndecomposableCurrentStatement.is_indecomposable_current",
+    "Federer.IndecomposableCurrentObservation.federer_4_2_25_observation",
+    "Federer.IndecomposableCurrentConsequence.federer_4_2_25_consequence",
+    "Federer.IndecomposableCurrentDecomposition.federer_4_2_25_decomposition",
+    "Federer.IndecomposableCurrentExhaustion.indecomposable_exhaustion",
+    "Federer.IndecomposableCurrentArithmetic.indecomposable_observation_arithmetic",
+    "Federer.IndecomposableCurrentDecomposition.indecomposable_halving",
+    "Federer.IndecomposableCurrentDecomposition.indecomposable_no_part_zero",
+    "Federer.IndecomposableCurrentExhaustion.indecomposable_integral_limit"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 8,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found from the imports of the new modules, closes over all 8 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 8,
+      "affected_modules": 8,
+      "entries": 37151,
+      "old_entries": 37142,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

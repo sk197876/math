@@ -1,0 +1,46 @@
+{
+  "item_code": "3244",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 2,
+        "affected_modules": 2,
+        "entries": 20816,
+        "old_entries": 20811,
+        "audited": 5,
+        "audited_old": 0,
+        "audited_new": 5,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.RectifiableBoundaryIsoperimetricExamples"
+  ],
+  "federer_item": "3.2.44",
+  "title": "Hausdorff isoperimetry for genuinely rectifiable boundaries",
+  "scope": "Actual Hausdorff boundary mass bounds the printed volume coefficient for arbitrary S with finite closure volume and genuinely codimension-one rectifiable boundary, all n>=2. Positive closure volume also permits n=1.",
+  "proof": "Prove the original topological boundary closed, discharge 3.2.39 to identify its actual lower content with Hausdorff mass, and apply 3.2.43. The printed 4.5.9(31) is only a forward reference.",
+  "regression_scope": "Actual open unit balls in every n>=2 and in the line; genuine boundary rectifiability, finite mass, positive enclosed volume and both line boundary atoms are derived.",
+  "source_qualification": "Inherits only the dimension-one null-volume convention qualification of 3.2.43.",
+  "theories": [
+    "RectifiableBoundaryIsoperimetric"
+  ],
+  "regressions": 2,
+  "whole_numbered_item_complete_with_explicit_qualifications": true,
+  "no_new_project_axiom": true
+}

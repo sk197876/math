@@ -1,0 +1,99 @@
+{
+  "item": "4.2.2 and 4.2.8",
+  "status": "complete",
+  "scope": "Federer 4.2.2, pp. 396-398: u admissible weights, functions and currents; f_{#u}T = lim_{r->0+} f_#(T restricted to U_r) in mass, flat, with M(f_{#u}T) <= ||T||(u^-m) and the corrected Cauchy estimate over {s < u <= r}; dT is u admissible; the u deformation chain H_u(f,g)T with M <= ||T||(|g-f| u^-m); f_{#u}(dT) = d(f_{#u}T); the homotopy formulas for m > 0 and m = 0; normality; rectifiability of f_{#u}T and H_u(f,g)T for rectifiable T (with [0,1] x Q rectifiable for rectifiable Q, current_time_product_rectifiable_law_holds); independence of the weight. Federer 4.2.8, p. 405: mu_e(x) = e x, mu_e# T representable and ||mu_e# T|| = e^m mu_e# ||T|| for T representable by integration.",
+  "modules_in_dependency_order": [
+    "AdmissibleDeformationUP",
+    "AdmissibleDeformationImageMass",
+    "AdmissibleDeformationImage",
+    "AdmissibleDeformationLimit",
+    "AdmissibleDeformationSuperlevel",
+    "AdmissibleDeformationPushforward",
+    "AdmissibleDeformationPushforwardValue",
+    "AdmissibleDeformationSlice",
+    "AdmissibleDeformationSliceRadii",
+    "AdmissibleDeformationBoundary",
+    "AdmissibleDeformationChainImage",
+    "AdmissibleDeformationChainIndependenceDomain",
+    "AdmissibleDeformationChainLimit",
+    "AdmissibleDeformationChainValue",
+    "AdmissibleDeformationIndependenceWeight",
+    "AdmissibleDeformationIndependence",
+    "AdmissibleDeformationChainIndependence",
+    "AdmissibleDeformationRectifiableLocal",
+    "AdmissibleDeformationRectifiableRestriction",
+    "AdmissibleDeformationRectifiableZero",
+    "AdmissibleDeformationRectifiableIndex",
+    "AdmissibleDeformationChainRectifiableReduction",
+    "AdmissibleDeformationRectifiable",
+    "AdmissibleDeformationChainRectifiable",
+    "AdmissibleDeformationCurrentFacts",
+    "AdmissibleDeformationHomotopyImage",
+    "AdmissibleDeformationHomotopy",
+    "AdmissibleDeformationNormalCriterion",
+    "AdmissibleDeformationNormal",
+    "AdmissibleDeformationTimeProductMap",
+    "AdmissibleDeformationTimeProductSmooth",
+    "AdmissibleDeformationTimeProductLimit",
+    "AdmissibleDeformationTimeProductSmoothing",
+    "AdmissibleDeformationTimeProductPushforward",
+    "AdmissibleDeformationTimeProductZeroPoint",
+    "AdmissibleDeformationTimeProductZero",
+    "AdmissibleDeformationTimeSegmentCharacteristic",
+    "AdmissibleDeformationIntervalProductRectifiable",
+    "AdmissibleDeformationChainRectifiableFull",
+    "AdmissibleDeformationEndpoints",
+    "CurrentDilation"
+  ],
+  "leaf_modules": [
+    "AdmissibleDeformationEndpoints",
+    "CurrentDilation"
+  ],
+  "endpoints": [
+    "Federer.AdmissibleDeformationTimeProductPushforward.current_time_product_lipschitz_pushforward",
+    "Federer.AdmissibleDeformationIntervalProductRectifiable.current_time_product_rectifiable_law_holds",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_boundary_admissible",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_pushforward",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_pushforward_independent",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_deformation_chain",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_pushforward_boundary",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_deformation_chain_independent",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_homotopy_formula",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_homotopy_formula_zero",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_normal",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_pushforward_rectifiable",
+    "Federer.AdmissibleDeformationEndpoints.federer_4_2_2_deformation_chain_rectifiable",
+    "Federer.CurrentDilation.federer_4_2_8_representable",
+    "Federer.CurrentDilation.federer_4_2_8_upper",
+    "Federer.CurrentDilation.federer_4_2_8"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 41,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The two leaves, found with rocq dep, close over all 41 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 41,
+      "affected_modules": 41,
+      "entries": 37032,
+      "old_entries": 37016,
+      "audited": 16,
+      "audited_old": 0,
+      "audited_new": 16,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules, and none matches an old unqualified entry of tests/Assumptions.v; the short names shared with registered modules are Local Notation or Let. The audit shows only the boolp axioms. Two errors of the printed proof of 4.2.2 are recorded in docs/references/federer-errors.tex: the Cauchy estimate on p. 397 (Proof errors) and the slice <T,f,r+> for <T,u,r+> on p. 398, line 6 (Misprints)."
+}

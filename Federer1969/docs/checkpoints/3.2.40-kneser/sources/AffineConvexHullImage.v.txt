@@ -1,0 +1,59 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: the lateral faces are actual
+    triangles. This supporting affine transport uses only the
+    least-convex-superset laws of Federer 1.8.1, p. 38. No hull
+    implementation or selected face is unfolded. *)
+From mathcomp Require Import all_boot all_order all_algebra classical_sets.
+From Federer Require Import InnerConvex ConvexHullUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import GRing.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [affine_map_convex_combination]: supporting affine
+    segment identity for the triangle parametrizations in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma affine_map_convex_combination (R : realFieldType) (V W : lmodType R)
+    (L : {linear V -> W}) (b : W) x y t :
+  L ((1-t)*:x+t*:y)+b = (1-t)*:(L x+b)+t*:(L y+b).
+Proof.
+by rewrite linearD !linearZ !scalerDr addrACA -scalerDl subrK scale1r.
+Qed.
+
+(** Source for [affine_map_difference]: supporting edge transport
+    for the triangle parametrizations in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Translations cancel from both edges. *)
+Lemma affine_map_difference (R : realFieldType) (V W : lmodType R)
+    (L : {linear V -> W}) (b : W) x y :
+  (L x+b)-(L y+b)=L (x-y).
+Proof. by rewrite opprD addrACA subrr addr0 linearB. Qed.
+
+(** Source for [affine_convex_hull_image]: supporting exact image
+    of each triangular face in Federer 3.2.40, p. 276, via Kneser
+    (1955), p. 387. Every affine map carries a specified hull onto
+    the hull of the actual image generators. Injectivity is unnecessary
+    for the hull assertion; nondegeneracy is checked separately. *)
+Theorem affine_convex_hull_image (R : realFieldType) (V W : lmodType R)
+    (L : {linear V -> W}) (b : W) (A C : set V) :
+  ConvexHullUP.is_convex_hull A C ->
+  ConvexHullUP.is_convex_hull ((fun x => L x+b) @` A)
+    ((fun x => L x+b) @` C).
+Proof.
+move=> hC; constructor.
+- move=> z [x hx <-]; exists x=> //; exact: (@convex_hull_includes_law R V A C hC x hx).
+- move=> _ _ [x hx <-] [y hy <-] t ht ht1.
+  exists ((1-t)*:x+t*:y).
+  + exact: (@convex_hull_convex_law R V A C hC x y hx hy t ht ht1).
+  + exact: affine_map_convex_combination.
+- move=> D hAD hD z [x hx <-].
+  have hPre : is_inner_convex [set y | D (L y+b)].
+    move=> y w hy hw t ht ht1.
+    change (D (L ((1-t)*:y+t*:w)+b)).
+    rewrite affine_map_convex_combination.
+    exact: (@hD (L y+b) (L w+b) hy hw t ht ht1).
+  have hA : A `<=` [set y | D (L y+b)].
+    move=> y hy; apply: hAD; by exists y.
+  exact: (@convex_hull_least_law R V A C hC [set y | D (L y+b)] hA hPre x hx).
+Qed.

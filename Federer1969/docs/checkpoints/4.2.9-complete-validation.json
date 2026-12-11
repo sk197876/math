@@ -1,0 +1,54 @@
+{
+  "item": "4.2.9 (complete)",
+  "status": "complete, unconditional",
+  "scope": "Federer 4.2.9, conclusions (8) and (9), p. 407: deformation_polyhedral_chain_hypothesis_holds proves deformation_polyhedral_chain_hypothesis (for every current Z of dimension p <= n there is an L^n null set N such that, for every a outside N with cubical_unit_cube a, the deformation chain deformation_chain p a Z = sum_(i=p)^n H(sigma_i o tau_a, sigma_(i+1) o tau_a)Z is an (integral) polyhedral chain whenever Z is one), along the route of p. 407: (a) the translations a for which u_p o tau_a vanishes somewhere on spt Z form an L^n null set, since spt Z lies in finitely many p dimensional affine subspaces; (b) for the other a the weight is bounded below by a positive constant on the compact support, and the admissible deformation chains equal the affine homotopy chains; (c) Z is subdivided along the cells xi(B n {y : y_(p+1) >= c}) translated by -a, and the third proposition of 4.1.32 applies to each piece. federer_4_2_9 m : deformation_theorem_4_2_9_statement h2 n m applies federer_4_2_9_of_polyhedral_chains to this proof, so 4.2.9 is unconditional.",
+  "modules_in_dependency_order": [
+    "DeformationTheoremNull",
+    "DeformationTheoremCompact",
+    "DeformationTheoremPlane",
+    "DeformationTheoremRestriction",
+    "DeformationTheoremCells",
+    "DeformationTheoremPolyhedral"
+  ],
+  "leaf_modules": [
+    "DeformationTheoremPolyhedral"
+  ],
+  "endpoints": [
+    "Federer.DeformationTheoremPolyhedral.deformation_polyhedral_chain_hypothesis_holds",
+    "Federer.DeformationTheoremPolyhedral.federer_4_2_9",
+    "Federer.DeformationTheoremNull.deformation_polyhedral_bad_null",
+    "Federer.DeformationTheoremCompact.deformation_polyhedral_compact",
+    "Federer.DeformationTheoremCompact.deformation_simplex_chain_integral",
+    "Federer.DeformationTheoremRestriction.deformation_polytope_cover",
+    "Federer.DeformationTheoremCells.deformation_cell_plane"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 6,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 6 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 6,
+      "affected_modules": 6,
+      "entries": 37091,
+      "old_entries": 37084,
+      "audited": 7,
+      "audited_old": 0,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules (federer_4_2_9 occurred only in two comments that reserve the name), and none matches an old unqualified entry of tests/Assumptions.v; the short names shared with registered modules are Local Notation. Every Definition, Lemma and Theorem of the new modules carries a Source for comment. The audit shows only the boolp axioms."
+}

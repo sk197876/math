@@ -1,0 +1,96 @@
+{
+  "item": "4.2.26, closure and compactness on pp. 431–432",
+  "status": "Validated",
+  "scope": "A finite modular mass gives an actual balanced rectifiable representative globally. At a compact Lipschitz neighbourhood retract the original metric factor has both closure equalities and its bounded integral normal-mass sets are compact. The global finite-normal-mass characterization and the exact ordinary variation of the balanced representative are included.",
+  "modules_in_dependency_order": [
+    "NuCompactnessCubicalCodes",
+    "NuCompactnessRetraction",
+    "NuCompactnessFlatError",
+    "NuCompactnessDeformationData",
+    "NuCompactnessFiniteNets",
+    "NuCompactnessTotalBounded",
+    "NuCompactnessNormalMass",
+    "NuCompactnessDeformationWitness",
+    "NuCompactnessTheorem",
+    "NuClosureZeroGlobal",
+    "NuClosureInduction",
+    "NuBoundaryDensityBallSlices",
+    "NuBoundaryDensityBallMass",
+    "NuBoundaryDensityRadius",
+    "NuBoundaryDensityClosedSupport",
+    "NuBoundaryDensityRadialFilling",
+    "NuBoundaryDensitySmallFilling",
+    "NuBoundaryDensityCycleFilling",
+    "NuBoundaryDensitySplits",
+    "NuBoundaryDensityLocalReplacement",
+    "NuBoundaryDensityFiniteReplacement",
+    "NuBoundaryDensityThreshold",
+    "NuBoundaryDensityNull",
+    "NuBoundaryDensityChartCover",
+    "NuBoundaryDensityCompactCores",
+    "NuBoundaryDensityDisjointCharts",
+    "NuBoundaryDensityCarrier",
+    "NuBoundaryDensityCarrierTheorem",
+    "NuBoundaryChartPush",
+    "NuBoundaryChartImage",
+    "NuBoundaryChartPushFlatBound",
+    "NuBoundaryChartIntegralLimit",
+    "NuBoundaryChartSmoothLimit",
+    "NuBoundaryChartModularLimit",
+    "NuBoundaryChartFixed",
+    "NuBoundaryChartApproximation",
+    "NuBoundaryChartBallApproximation",
+    "NuBoundaryChartCompactApproximation",
+    "NuBoundaryChartGlobalBase",
+    "NuClosureVariationSupport",
+    "NuClosureRepresentativeIndex",
+    "NuClosureMassLift",
+    "NuBoundaryChartGlobal",
+    "NuBoundaryChartCycle",
+    "NuClosureGlobal",
+    "NuClosureLocal",
+    "NuClosureCompactness",
+    "NuClosureConsequences"
+  ],
+  "leaf_modules": [
+    "NuClosureCompactness",
+    "NuClosureConsequences"
+  ],
+  "endpoints": [
+    "Federer.NuClosureGlobal.federer_4_2_26_finite_mass_rectifiable",
+    "Federer.NuClosureLocal.federer_4_2_26_closure_mass",
+    "Federer.NuClosureLocal.federer_4_2_26_closure_boundary",
+    "Federer.NuClosureCompactness.federer_4_2_26_integral_compactness_unconditional",
+    "Federer.NuClosureConsequences.federer_4_2_26_integral_class_finite_normal_mass",
+    "Federer.NuClosureConsequences.federer_4_2_26_finite_mass_representative",
+    "Federer.NuClosureConsequences.federer_4_2_26_finite_mass_representative_variation"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 48,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 48,
+      "affected_modules": 48,
+      "entries": 37504,
+      "old_entries": 37497,
+      "audited": 7,
+      "audited_old": 0,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The two leaves cover every new source. Induction uses the literal integral-flat decomposition and the p. 429 boundary slices. Finite ball replacements give a countable compact chart carrier. Compact chart projections and a series of balanced differences give a genuine rectifiable lift. The chosen compact is retained by modular support and the retract monomorphism. Finite cubical codes give total boundedness in the original metric factor."
+}

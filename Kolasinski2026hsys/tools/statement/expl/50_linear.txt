@@ -1,0 +1,391 @@
+@@ Federer.EuclideanHomInnerCharts :: euclidean_hom_inner_product
+> Definition euclidean_hom_inner_product
+The inner product $A \bullet B = \trace ( \transpose{A} \circ B )$ of $\Hom(\R^m,\R^n)$
+of~\cite[1.7.9]{Federer1969}, formed with the Euclidean inner products of $\R^m$ and~$\R^n$. With
+$n$ and~$n + 1$ in place of $m$ and~$n$ it is the inner product of~\ref{@hsys_hom_inner@}.
+
+> (R:realType) m n:=
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$n$ are
+natural numbers.
+
+> hom_inner (@euclidean_inner_productP R m) (@euclidean_inner_productP R n)
+> (@coordinate_basisP R m).
+The value is `hom_inner` formed with the proofs `euclidean_inner_productP` that the Euclidean
+inner products of $\R^m$ and~$\R^n$ are inner products, and with the proof `coordinate_basisP`
+that the standard basis $e_1, \ldots, e_m$ of~$\R^m$ is a~basis. Since this basis is
+orthonormal, $A \bullet B = \textsum{i=1}{m} A(e_i) \bullet B(e_i)$ for $A, B \in
+\Hom(\R^m,\R^n)$.
+
+@@ Federer.EuclideanHomInnerCharts :: euclidean_hom_inner_productP
+> Lemma euclidean_hom_inner_productP
+The product `euclidean_hom_inner_product` is an~inner product. For $\Hom(\R^n,\R^{n+1})$ the
+norm `inner_norm` of this proof is the norm $|A| = ( A \bullet A )^{1/2}$
+of~\ref{@hsys_hom_norm@}.
+
+> (R:realType) m n:
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$n$ are
+natural numbers.
+
+> is_inner_product (@euclidean_hom_inner_product R m n).
+The conclusion states that the inner product of $\Hom(\R^m,\R^n)$ satisfies `is_inner_product`.
+
+@@ ctx Federer.ExteriorHomogeneousProducts :: 1
+> Section Products.
+The section~\rc{Products} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ Federer.ExteriorHomogeneousProducts :: exterior_reindex
+> Definition exterior_reindex m n
+The identification of $\extpower{m} V$ with $\extpower{n} V$ for equal natural numbers $m$
+and~$n$. A~member keeps its underlying vector; only its type changes. The field~$K$ and the
+vector space~$V$ are fixed by the section. In~\ref{@hsys_J@} the map identifies
+$\extpower{(n+1)-n} \R^{n+1}$ with $\extpower{1} \R^{n+1}$.
+
+> (h : m=n)
+The proof~`h` certifies that $m = n$.
+
+> (xi : exterior_power V m) : exterior_power V n :=
+For an~$m$~vector $\xi \in \extpower{m} V$ the value belongs to $\extpower{n} V$.
+
+> match h in _ = n return exterior_power V n with erefl => xi end.
+The definition is by cases on the proof~`h`. Its only case \rc{erefl} is that of $n$ equal
+to~$m$, in which $\xi$ itself is the value. Hence the value has the underlying vector of~$\xi$.
+
+@@ ctx Federer.HodgeMaps :: 1
+> Section Hodge.
+The section~\rc{Hodge} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realFieldType.
+The type~`R` is an~ordered field, a~structure `realFieldType` of MathComp.
+
+> Hypothesis h2 : (1+1 : R) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`R`, that is, the characteristic of~`R` is not~$2$.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable E : exterior_power V n.
+The $n$~vector~`E` belongs to $\extpower{n} V$. It takes the place of the $n$~vector~$E$
+of~\cite[1.7.8]{Federer1969}, where $n = \dim V$ and $|E| = 1$; neither condition is assumed
+here.
+
+
+@@ Federer.HodgeMaps :: hodge_vector
+> Definition hodge_vector p
+The Hodge star $\star : \extpower{p} V \to \extpower{n-p} V$ of~\cite[1.7.8]{Federer1969},
+denoted~$*$ there:
+\begin{displaymath}
+    \star \xi = E \restrict \gamma_p(\xi) \quad \text{for $\xi \in \extpower{p} V$} \,,
+\end{displaymath}
+where $\gamma_p : \extpower{p} V \to \aforms{p} V$ is `inner_exterior_form` and $\restrict$ is
+the left interior multiplication `left_interior`. In the notation of~\cite[1.5.2]{Federer1969}
+the map is $D^p \circ \gamma_p$ with $e_\mu = E$. The section fixes the ordered field~`R` with $1
++ 1 \ne 0$, the vector space~$V$ with the inner product~$B$, the number~$n$ and the
+$n$~vector~$E$. In~\ref{@hsys_J@} the map is applied with $V = \R^{n+1}$, the Euclidean inner
+product, $E = e_1 \wedge \cdots \wedge e_{n+1}$ and $p = n$.
+
+> (hp : (p <= n)%N)
+The proof `hp` certifies $p \le n$. The suffix \rc{\%N} marks an~inequality between natural
+numbers.
+
+> (x : exterior_power V p) :
+The $p$~vector~$x$ belongs to $\extpower{p} V$.
+
+> exterior_power V (n-p) := D_upper h2 E hp (inner_exterior_form h2 hB x).
+The value belongs to $\extpower{n-p} V$; because $p \le n$, the difference \rc{n-p} of natural
+numbers is the ordinary difference. The value is $D^p ( \gamma_p(x) ) = E \restrict
+\gamma_p(x)$: the alternating form $\gamma_p(x) \in \aforms{p} V$, given by
+`inner_exterior_form`, is multiplied on the left by~$E$ through `D_upper`.
+
+@@ ctx Federer.DualityMaps :: 1
+> Section DualityMaps.
+The section~\rc{DualityMaps} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Hypothesis h2 : (1+1 : K) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`K`, that is, the characteristic of~`K` is not~$2$.
+
+> Variable e_mu : exterior_power V n.
+The $n$~vector `e_mu` belongs to $\extpower{n} V$. It takes the place of the $n$~vector $e_\mu =
+e_1 \wedge \cdots \wedge e_n$ of~\cite[1.5.2]{Federer1969}, where $e_1, \ldots, e_n$ is a~basis
+of~$V$ and $\mu$ is the identity map of $\{ 1, \ldots, n \}$; no such condition is assumed here.
+
+
+@@ Federer.DualityMaps :: D_upper
+> Definition D_upper p
+The linear map $D^p : \aforms{p} V \to \extpower{n-p} V$ of~\cite[1.5.2]{Federer1969}, the left
+interior multiplication by~$e_\mu$:
+\begin{displaymath}
+    D^p(\phi) = e_\mu \restrict \phi \quad \text{for $\phi \in \aforms{p} V$} \,.
+\end{displaymath}
+The name `D_upper` distinguishes~$D^p$ from~$D_p$. By~\cite[1.5.2]{Federer1969} the map is
+a~linear isomorphism when $e_\mu = e_1 \wedge \cdots \wedge e_n$ for a~basis $e_1, \ldots, e_n$
+of~$V$; the definition applies to every $e_\mu \in \extpower{n} V$. The section fixes the
+field~$K$ with $1 + 1 \ne 0$, the vector space~$V$, the number~$n$ and the $n$~vector $e_\mu$.
+
+> (hp : (p <= n)%N)
+The proof `hp` certifies $p \le n$, an~inequality between natural numbers.
+
+> (phi : A_m V K^o p) : exterior_power V (n-p) :=
+For an~alternating $p$~form $\phi \in \aforms{p} V$ with values in `K^o`, the field~$K$ regarded
+as a~vector space over itself, the value belongs to $\extpower{n-p} V$.
+
+> left_interior h2 hp e_mu phi.
+The value is the left interior product $e_\mu \restrict \phi$ given by `left_interior`.
+
+@@ Federer.ExteriorDeterminant :: Lambda_top_sorted
+> Lemma Lambda_top_sorted n : sorted ltn (map val (ord_tuple n)).
+The $n$~tuple `ord_tuple n` of the members $0, 1, \ldots, n - 1$ of `'I_n` is increasing: after
+`map val` turns its members into natural numbers, each of them is less than the next.
+
+@@ Federer.ExteriorDeterminant :: Lambda_top
+> Definition Lambda_top n : Lambda n n := Sub (ord_tuple n) (Lambda_top_sorted n).
+The only member of $\Lambda(n,n)$~\cite[1.3.2]{Federer1969}, the identity map of $\{ 1, \ldots, n
+\}$, written as the $n$~tuple $(0, 1, \ldots, n - 1)$ of the members of `'I_n`. The constructor
+`Sub` of the subtype `Lambda n n` pairs the tuple `ord_tuple n` with the proof
+`Lambda_top_sorted n` that it is increasing. For a~family~$e$ of vectors indexed by `'I_n` the
+$n$~vector `e_lambda e (val (Lambda_top n))` is $e_1 \wedge \cdots \wedge e_n$, where $e_i$ is
+the member of~$e$ of index $i - 1$; in~\ref{@hsys_top_vector@} and~\ref{@hsys_source_top_vector@} it is formed with the standard
+bases of $\R^{n+1}$ and~$\R^n$.
+
+@@ ctx Federer.LeftInterior :: 1
+> Section LeftInterior.
+The section~\rc{LeftInterior} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Hypothesis h2 : (1+1 : K) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`K`, that is, the characteristic of~`K` is not~$2$.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variables p q : nat.
+The numbers $p$ and~$q$ are natural numbers.
+
+
+@@ Federer.LeftInterior :: left_interior
+> Definition left_interior
+The left interior multiplication $\zeta \restrict \alpha \in \extpower{q-p} V$ of $\zeta \in
+\extpower{q} V$ by $\alpha \in \aforms{p} V$ of~\cite[1.5.1]{Federer1969}, characterised by
+\begin{displaymath}
+    \langle \zeta \restrict \alpha , \beta \rangle = \langle \zeta , \alpha \wedge \beta \rangle
+    \quad \text{for $\beta \in \aforms{q-p} V$} \,.
+\end{displaymath}
+The definition follows Federer's construction through the diagonal map, `left_interior_hom`; the
+characteristic condition is proved in the library as \rc{left\_interior\_characteristic}. The
+section fixes the field~$K$ with $1 + 1 \ne 0$, the vector space~$V$ and the degrees $p$
+and~$q$.
+
+> (_ : (p <= q)%N)
+The unnamed proof certifies $p \le q$, the condition of~\cite[1.5.1]{Federer1969}. The value does
+not depend on it.
+
+> (zeta : exterior_power V q)
+The $q$~vector~$\zeta$ belongs to $\extpower{q} V$.
+
+> (a : A_m V K^o p) :
+The argument~`a` is an~alternating $p$~form~$\alpha$ on~$V$ with values in `K^o`, the field~$K$
+regarded as a~vector space over itself; thus $\alpha \in \aforms{p} V$.
+
+> exterior_power V (q-p) :=
+The value belongs to $\extpower{q-p} V$.
+
+> @Component K (exterior_space V) (exterior_grading V) (q-p)
+> (left_interior_hom h2 (component_val zeta) (form_homogeneous a))
+> (introT eqP (left_interior_degree h2 zeta a)).
+The constructor `Component` of $\extpower{q-p} V$ pairs a~member of $\extpower{*} V$ with a~proof
+that it is homogeneous of degree $q - p$. The member is `left_interior_hom` applied to the
+underlying vector `component_val zeta` of~$\zeta$ and to the linear map `form_homogeneous a`,
+which sends $v_1 \wedge \cdots \wedge v_p$ to $\alpha(v_1, \ldots, v_p)$ and vanishes on the
+homogeneous members of other degrees. The proof is `left_interior_degree h2 zeta a`, converted
+into a~truth value by `introT` and `eqP`.
+
+@@ ctx Federer.LeftInteriorDegree :: 1
+> Section ExteriorDegree.
+The section~\rc{ExteriorDegree} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Hypothesis h2 : (1+1 : K) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`K`, that is, the characteristic of~`K` is not~$2$.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Variables p q : nat.
+The numbers $p$ and~$q$ are natural numbers.
+
+
+@@ Federer.LeftInteriorDegree :: left_interior_degree
+> Theorem left_interior_degree
+The composition `left_interior_hom` maps a~$q$~vector, together with the linear map corresponding
+to an~alternating $p$~form, to a~homogeneous member of degree $q - p$ of $\extpower{*} V$. The
+section fixes the field~$K$ with $1 + 1 \ne 0$, the vector space~$V$ and the natural numbers $p$
+and~$q$; no inequality between them is assumed. If $p > q$, then the difference \rc{q-p} of
+natural numbers is~$0$, and the image is~$0$.
+
+> (zeta : exterior_power V q)
+The $q$~vector~$\zeta$ belongs to $\extpower{q} V$.
+
+> (a : A_m V K^o p) :
+The argument~`a` is an~alternating $p$~form~$\alpha$ on~$V$ with scalar values.
+
+> homogeneous (exterior_grading V) (q-p)
+> (left_interior_hom h2 (component_val zeta) (form_homogeneous a)).
+The conclusion states that `left_interior_hom` of the underlying vector `component_val zeta`
+of~$\zeta$ and of the linear map `form_homogeneous a` corresponding to~$\alpha$ is homogeneous of
+degree $q - p$ for the grading `exterior_grading V` of $\extpower{*} V$.
+
+@@ ctx Federer.LeftInteriorHom :: 1
+> Section LeftInteriorHom.
+The section~\rc{LeftInteriorHom} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Hypothesis h2 : (1+1 : K) != 0.
+The hypothesis~`h2` states that $1 + 1 \ne 0$ in~`K`, that is, the characteristic of~`K` is not~$2$.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+> Local Notation E := (exterior_space V).
+The abbreviation `E` stands for the underlying vector space of the exterior algebra $\extpower{*} V$.
+
+> Local Notation D := (Psi h2 V).
+The abbreviation `D` stands for the diagonal map $\Psi : \extpower{*} V \to \extpower{*} V \otimes \extpower{*} V$ of~\cite[1.3.3]{Federer1969}, given by `Psi`.
+
+
+@@ Federer.LeftInteriorHom :: left_interior_hom
+> Definition left_interior_hom
+The image of~$\zeta$ under the composition
+\begin{displaymath}
+    \extpower{*} V \xrightarrow{\ \Psi\ } \extpower{*} V \otimes \extpower{*} V
+    \xrightarrow{\ h \otimes \id{\extpower{*} V}\ } K \otimes \extpower{*} V \simeq \extpower{*}
+    V
+\end{displaymath}
+of~\cite[1.5.1]{Federer1969}, for a~linear map $h : \extpower{*} V \to K$. If $p \le q$, $\zeta
+\in \extpower{q} V$ and $h$ corresponds to $\alpha \in \aforms{p} V$, then this image is $\zeta
+\restrict \alpha$. The section fixes the field~$K$ with $1 + 1 \ne 0$ and the vector space~$V$;
+the local notations `E` and `D` stand for $\extpower{*} V$ and~$\Psi$.
+
+> (zeta : E)
+The member~$\zeta$ belongs to $\extpower{*} V$.
+
+> (h : Hom E K^o) : E := @contract_tensor K E E h (D zeta).
+For a~linear map $h \in \Hom(\extpower{*} V, K)$, with~$K$ written `K^o`, the value belongs to
+$\extpower{*} V$. It is `contract_tensor h`, the linear map of $\extpower{*} V \otimes
+\extpower{*} V$ into $\extpower{*} V$ sending $x \otimes y$ to $h(x) \, y$, applied to
+$\Psi(\zeta)$.
+
+@@ ctx Federer.ScalarTensorContraction :: 1
+> Section ScalarTensor.
+The section~\rc{ScalarTensor} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variable V : lmodType K.
+The type~`V` is a~vector space over~`K`, a~structure `lmodType` of MathComp.
+
+
+@@ ctx Federer.ScalarTensorContraction :: 2
+> End ScalarTensor.
+The section~\rc{ScalarTensor} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section Contraction.
+The section~\rc{Contraction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable K : fieldType.
+The type~`K` is a~field, a~structure `fieldType` of MathComp.
+
+> Variables X Y : lmodType K.
+The types `X` and~`Y` are vector spaces over~`K`, structures `lmodType` of MathComp.
+
+
+@@ Federer.ScalarTensorContraction :: scalar_action_bilinear
+> Lemma scalar_action_bilinear :
+> @bilinear K (GRing.Lmodule.clone K K^o _) V V (fun a v => a *: v).
+The multiplication by scalars $[ (a,v) \mapsto a v ]$ of~$V$ is a~bilinear function of $K \times
+V$ into~$V$~\cite[1.1.2]{Federer1969}. The first space is `K^o`, the field~$K$ regarded as
+a~vector space over itself, with the structure retrieved by \rc{GRing.Lmodule.clone}. The
+field~$K$ and the vector space~$V$ are fixed by the section.
+
+@@ Federer.ScalarTensorContraction :: scalar_tensor
+> Definition scalar_tensor : {linear tensor_space K^o V -> V} :=
+> tensor_lift scalar_action_bilinear.
+The linear map $K \otimes V \to V$ sending $a \otimes v$ to $a v$, induced by `tensor_lift` from
+the bilinear multiplication by scalars. It is the isomorphism $K \otimes V \simeq V$
+of~\cite[1.1.2]{Federer1969}, with~$K$ in place of~$\R$.
+
+@@ Federer.ScalarTensorContraction :: contract_tensor
+> Definition contract_tensor
+The contraction of the first tensor factor with a~linear map $h : X \to K$: the linear map $X
+\otimes Y \to Y$ sending $x \otimes y$ to $h(x) \, y$. It is the composition of the last two
+arrows of the construction of left interior multiplication in~\cite[1.5.1]{Federer1969}. The
+section fixes the field~$K$ and the vector spaces $X$ and~$Y$.
+
+> (h : Hom X K^o) : {linear tensor_space X Y -> Y} :=
+For a~linear map $h \in \Hom(X,K)$, with~$K$ written `K^o`, the value is a~linear map of $X
+\otimes Y$ into~$Y$.
+
+> linear_comp (scalar_tensor Y) (tensor_map (hom_as_linear h) (linear_id Y)).
+It is the composition, by `linear_comp`, of the map $h \otimes \id{Y} : X \otimes Y \to K \otimes
+Y$ with the map `scalar_tensor Y` of $K \otimes Y$ onto~$Y$. The first map is `tensor_map` of~$h$,
+converted by `hom_as_linear`, and of the identity `linear_id Y`. Thus $x \otimes y$ is sent to
+$h(x) \otimes y$ and then to $h(x) \, y$.
+
+@@ Federer.LinearSubspaceLiftSealed :: LinearSubspaceLiftSignature
+> Module Type LinearSubspaceLiftSignature.
+The signature of the sealed module `LinearSubspaceLift`. It declares the object `map` and one law,
+`evaluation`. The object turns a~linear map $L : E \to V$ with values in a~subspace~$S$ of~$V$
+into a~linear map into a~space~$W$ which represents~$S$ through an~injective linear map $\iota :
+W \to V$ with image~$S$. Since $\iota$ is injective, the law determines `map`. The module serves
+the spaces of test functions of~\cite[4.1.1]{Federer1969}: in~\ref{@test_directional_operator@}
+it turns a~derivative of test functions, given as a~map into the space of smooth functions, into
+a~map of the space of test functions into itself.
+
+> Parameter map:forall (K:fieldType) (E W V:lmodType K)
+> (S:subspace V) (inc:Hom W V),
+> is_linear_subspace_representation S inc ->
+> forall L:Hom E V,(forall x,S (L x))->Hom E W.
+The object `map` takes a~field~$K$, vector spaces $E$, $W$ and~$V$ over~$K$, a~linear
+subspace~$S$ of~$V$ (`subspace`), a~linear map $\iota : W \to V$, written `inc`, with a~proof that
+$\iota$ is injective with image~$S$ (`is_linear_subspace_representation`), and a~linear map $L :
+E \to V$ with a~proof that $L(x) \in S$ for every $x \in E$. It returns a~linear map of~$E$
+into~$W$.
+
+> Parameter evaluation:forall (K:fieldType) (E W V:lmodType K)
+> (S:subspace V) (inc:Hom W V) (hW:is_linear_subspace_representation S inc)
+> (L:Hom E V) (hL:forall x,S (L x)) x,
+> inc (@map K E W V S inc hW L hL x)=L x.
+> End LinearSubspaceLiftSignature.
+The law `evaluation` states, for these data, that $\iota ( M(x) ) = L(x)$ for every $x \in E$,
+where $M$ is the linear map returned by `map`; thus $\iota \circ M = L$. The last line closes the
+signature.

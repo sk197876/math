@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.18",
+  "theory_modules": 17,
+  "public_exports": 17,
+  "regressions": 2,
+  "scope": "The entire lemma of Federer 3.2.18, p. 255: H^m measurable finite-mass (H^m,m) rectifiable W and every lambda>1 admit compact parameter sets with global lambda-Lipschitz maps, disjoint images contained in W, null remainder, injective restrictions, inverse Lipschitz bounds lambda, and actual differentials with both printed norm bounds at every selected parameter point. Includes zero source dimension and empty sequence slots. No supply, source measurability, derivative-field or ambient local-finiteness hypothesis.",
+  "audit": {
+    "changed_modules": 19,
+    "affected_modules": 19,
+    "entries": 18612,
+    "old_entries": 18582,
+    "audited": 135,
+    "audited_old": 105,
+    "audited_new": 30,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Expand the printed combination of 3.2.14, 3.2.4, 3.2.2, 2.10.43 and 2.2.3 by positive compact-image selection and an existing opaque maximal disjoint family. Finite measure gives countability; positive remainder contradicts maximality. Unique active partial enumeration preserves disjointness. Compact target selection precedes Borel preimages; source density and Rademacher prove differential agreement after extension before compact source selection."
+}

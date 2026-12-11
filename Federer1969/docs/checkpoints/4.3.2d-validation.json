@@ -1,0 +1,56 @@
+{
+  "item": "4.3.2 (part (7): the first conclusion)",
+  "status": "in progress: parts (1) to (4) are complete (checkpoints 4.3.2a, 4.3.2b and 4.3.2c); the first conclusion of part (7) is complete (this checkpoint); parts (5) and (6) and the second conclusion of part (7) are open",
+  "scope": "Federer 4.3.2 (7), p. 438, first conclusion, with its proof on p. 440, under the conditions of 4.3.1 (U open in R^N, K c U compact, m = k + n, T in F_(m,K)(U)), for locally Lipschitzian maps G : U -> V and H : V -> R^n, where V is open in R^P: G#[T restricted (H o G)^# phi] = (G#T) restricted H^# phi for every bounded Baire n-form phi on R^n (Phi ^ Omega is such a form). Proved: the case of G of class infinity with H only locally Lipschitzian, through a test form chi of U that agrees with G^# psi near spt T, G#(T restricted G^# psi) = (G#T) restricted psi and H#G# = (H o G)# (slice_contraction_agreement, slice_image_contraction_smooth); (T restricted D^m(W)) restricted f^# phi = (T restricted f^# phi) restricted D^k(W) for an open W containing spt T (slice_open_form_contraction); F_K(T restricted g_i^# phi - T restricted g^# phi) -> 0 for maps g_i with a common Lipschitz constant converging uniformly on K to a Lipschitzian g, the limit of 4.3.1, p. 437, deduced from the estimates of p. 436 (slice_lipschitz_limit); for smooth approximants G_i of G on an open W containing K (4.1.14) and a compact E c V with G(K) c Int E: G_i#(T restricted D^m(W)) -> G#T in F_E and the contractions by H^# phi converge in F_E by the flat continuity of 4.3.1 (slice_approximation_push_limit, slice_approximation_contraction_limit); the approximation step with error currents D_i, F_K(D_i) -> 0, the flat estimate of 4.1.14 and the uniqueness of F_E limits (slice_approximation_push_close, slice_approximation_image_contraction); Kirszbraun's extension 2.10.43 in norm form (slice_kirszbraun_global); the case n > 0 with nested smooth approximants and Kirszbraun extensions of H o G_i and H o G with common constants (slice_image_contraction_positive); the case n = 0, where R^0 is a point (slice_image_contraction_zero); for every n (federer_4_3_2_7_contraction). The flatness of T restricted (H o G)^# phi and of G#T enter as hypotheses, because the library forms G# and the contraction from such proofs.",
+  "modules_in_dependency_order": [
+    "SlicePropertiesSmoothImage",
+    "SlicePropertiesOpenContraction",
+    "SlicePropertiesLipschitzLimit",
+    "SlicePropertiesImageApproximation",
+    "SlicePropertiesImageApproximationLimit",
+    "SlicePropertiesImageContractionPositive",
+    "SlicePropertiesImageContraction"
+  ],
+  "leaf_modules": [
+    "SlicePropertiesImageContraction"
+  ],
+  "endpoints": [
+    "Federer.SlicePropertiesSmoothImage.slice_image_contraction_smooth",
+    "Federer.SlicePropertiesOpenContraction.slice_open_form_contraction",
+    "Federer.SlicePropertiesLipschitzLimit.slice_lipschitz_limit",
+    "Federer.SlicePropertiesImageApproximation.slice_approximation_contraction_limit",
+    "Federer.SlicePropertiesImageApproximationLimit.slice_approximation_image_contraction",
+    "Federer.SlicePropertiesImageContractionPositive.slice_kirszbraun_global",
+    "Federer.SlicePropertiesImageContractionPositive.slice_image_contraction_positive",
+    "Federer.SlicePropertiesImageContraction.federer_4_3_2_7_contraction"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 7,
+    "warnings": "one inconsistent-scopes warning (argument H): SlicePropertiesImageContraction.v line 131, characters 32-33, in a Local Notation; the build has no warning gate"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SlicePropertiesImageContraction imports all 6 other new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 7,
+      "affected_modules": 7,
+      "entries": 37340,
+      "old_entries": 37332,
+      "audited": 8,
+      "audited_old": 0,
+      "audited_new": 8,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 55 short names shared with registered modules are Local Notations of the new modules). None of the 100 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported. The audit shows only the boolp axioms. Four new divergence rows record the statement for every bounded Baire n-form phi in place of Phi ^ Omega (stronger), the flatness hypotheses for T restricted (H o G)^# phi and G#T, the case of class infinity with H only locally Lipschitzian (stronger; needed because H o G_i is only Lipschitzian), and the details of the approximation, including the limit of 4.3.1 for maps with a common Lipschitz constant and the separate case n = 0. No new error: the statement on p. 438 and the proof of the first conclusion of (7) on p. 440 contain no misprint. The scope of federer-errors.tex now includes the first conclusion of part (7) of 4.3.2. The second conclusion of (7), and parts (5) and (6), remain open."
+}

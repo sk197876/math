@@ -1,0 +1,438 @@
+\pdfoutput=1
+
+\documentclass[a4paper,twoside,leqno]{article}
+
+\input{preambule.tex}
+
+\input{macros.tex}
+
+% Local notation of this note.
+\newcommand{\J}{\mathrm{J}}                       % J_n of Federer 3.2.1
+\newcommand{\Lipc}{\operatorname{Lip}}            % Lipschitz constant
+\newcommand{\mean}[3]{{#1}_{#2,#3}}               % ball mean
+\newcommand{\bnorm}[3]{\|#1\|_{#2,#3}}            % L_p norm on a ball
+\newcommand{\Good}{G}
+\setlength{\emergencystretch}{2em}
+
+\date{\today}
+
+\title{Blueprint of a formalisation of the area formula for Sobolev maps of
+    Haj{\l}asz}
+
+\author{Working note}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Haj{\l}asz~\cite[Theorem~12]{Hajlasz2000} proves the area formula for an arbitrary
+representative of a Sobolev map $f \in W^{1,p}(\R^n,\R^m)$, $1 \le p < \infty$, $n \le m$.
+The coordinate functions of $f$ belong to $W^{1,p}(\R^n)$~\cite[p.~235]{Hajlasz2000}. There are
+closed sets $F_1 \subseteq F_2 \subseteq \cdots$ of $\R^n$ such that $f|F_i$ is Lipschitzian for
+every $i$ and $A = \R^n \without \bigcup_{i=1}^\infty F_i$ satisfies $\LM^n(A) = 0$. If $g : \R^n
+\to \R$ is either non-negative and $\LM^n$ measurable, or $\LM^n$ measurable with $g \, \J f$
+$\LM^n$ summable, then
+\begin{equation}
+    \label{eq:intro:area}
+    \textint{}{} g \, \J f \ud \LM^n
+    = \textint{}{} \textsum{x \in f^{-1}[\{y\}] \without A}{} g(x) \ud \HM^n y \,.
+\end{equation}
+Here $\J f(x) = \| \extpower n \weakD f(x) \|$ is the Jacobian of~\cite[3.2.1]{Federer1969} of
+the weak differential $\weakD f(x) \in \Hom(\R^n,\R^m)$; it agrees with $|\J f(x)|$
+of~\cite[(3), p.~229]{Hajlasz2000}. Lemma~3.10 of Kolasi{\'n}ski's manuscript applies this with $p
+= n$ and $m = n+1$. The proof of~\cite[Theorem~12]{Hajlasz2000} rests on the decomposition in the
+first paragraph of the proof of~\cite[Lemma~10]{Hajlasz2000}, on the extension
+lemma~\cite[Lemma~5]{Hajlasz2000}, which is~\cite[2.10.43]{Federer1969}, and on the area formula
+for Lipschitzian maps, which is~\cite[3.2.3, 3.2.5]{Federer1969}.
+
+The decomposition uses the pointwise inequality
+\begin{displaymath}
+    |u(x) - u(y)| \le C |x-y| \bigl( M|\weakD u|(x) + M|\weakD u|(y) \bigr)
+\end{displaymath}
+off an $\LM^n$ null set, which~\cite[p.~236]{Hajlasz2000} quotes from Bojarski and Haj{\l}asz.
+That paper is not available. This note proves the inequality by the telescoping argument at
+Lebesgue points from the Poincar\'e inequality on balls of Gilbarg and
+Trudinger~\cite[(7.45)]{Gilbarg2001}. The formalised form of~\cite[(7.45)]{Gilbarg2001} has
+the exponent~$p$ on both sides. Hence $M|\weakD u|$ is replaced by $(M |\weakD u|^p)^{1/p}$, and
+the formalisation assumes $1 < p < \infty$. The manuscript uses $p = n \ge 2$. The approximation
+statements (1) and (2) of~\cite[Lemma~10]{Hajlasz2000}, the truncation $\bar f_t$ and Stein's
+maximal theorem are not used. The finiteness of $(M |\weakD u|^p)^{1/p}$ almost everywhere is
+obtained at the Lebesgue points of $|\weakD u|^p$~\cite[2.9.9]{Federer1969}.
+
+Throughout, $\alpha(n) = \LM^n(\oball 01)$, $\oball xs$ is the open ball, and for $u \in
+W^{1,p}(\R^n)$ with weak gradient $\weakD u$, $x \in \R^n$ and $0 < s < \infty$,
+\begin{displaymath}
+    \bnorm hxs = \bigl( \textint{\oball xs}{} |h|^p \ud \LM^n \bigr)^{1/p} \,, \qquad
+    \mean uxs = \alpha(n)^{-1} s^{-n} \textint{\oball xs}{} u \ud \LM^n \,.
+\end{displaymath}
+For $0 \le t < \infty$ let $E_t(u)$ be the set of $x \in \R^n$ such that
+$\bnorm{|\weakD u|}xs \le t (\alpha(n) s^n)^{1/p}$ for $0 < s < \infty$. Thus $x \in E_t(u)$ if
+and only if $(M|\weakD u|^p)(x)^{1/p} \le t$. The Rocq names are those of the files
+in~\texttt{Hajlasz2000/theories}.
+
+\section{Means on balls}
+\label{sec:means}
+
+\begin{miniremark}
+    \label{mr:means}
+    This section compares the means of a Sobolev function on two nested balls and passes to the
+    limit at a Lebesgue point. In this section $0 < n$, $1 < p < \infty$, $u \in W^{1,p}(\R^n)$,
+    and $K = 2^{2n+1}$.
+\end{miniremark}
+
+\begin{lemma}[\texttt{hajlasz\_ball\_poincare}]
+    \label{lem:poincare}
+    If $x \in \R^n$ and $0 < s < \infty$, then $\bnorm{u - \mean uxs}xs \le 2^n s
+    \bnorm{|\weakD u|}xs$.
+\end{lemma}
+
+\begin{proof}
+    The restrictions of $u$ and $\weakD u$ to $\oball x{s+1}$ belong to $W^{1,p}(\oball
+    x{s+1})$ by \texttt{gt\_7\_2\_restriction\_lp\_bound} and
+    \texttt{giusti\_10\_3\_weak\_derivative\_restrict}. Hence
+    \texttt{gt\_7\_45\_weak\_interior\_ball\_mean\_poincare}, the formalised form
+    of~\cite[(7.45)]{Gilbarg2001} with $d = 2s$, yields the conclusion.
+\end{proof}
+
+\begin{lemma}[\texttt{hajlasz\_ball\_mean\_compare}]
+    \label{lem:compare}
+    If $x, y \in \R^n$, $0 < s' \le s \le 2s'$, $\oball y{s'} \subseteq \oball xs$, $0 \le t <
+    \infty$ and $x, y \in E_t(u)$, then $|\mean uxs - \mean uy{s'}| \le K t s$.
+\end{lemma}
+
+\begin{proof}
+    Let $c = \mean uxs - \mean uy{s'}$. Since $c = (u - \mean uy{s'}) - (u - \mean uxs)$, the
+    norm of a constant on $\oball y{s'}$, Minkowski's inequality, the inclusion of the balls and
+    \ref{lem:poincare} give
+    \begin{equation}
+        \label{eq:compare:1}
+        |c| \, (\alpha(n) s'^n)^{1/p}
+        \le \bnorm{u - \mean uy{s'}}y{s'} + \bnorm{u - \mean uxs}xs
+        \le 2^n s' \bnorm{|\weakD u|}y{s'} + 2^n s \bnorm{|\weakD u|}xs \,.
+    \end{equation}
+    Since $1 \le (s/s')^n \le 2^n$ and $p \ge 1$, we have $(\alpha(n) s^n)^{1/p} \le 2^n
+    (\alpha(n)s'^n)^{1/p}$. Combining this with~\eqref{eq:compare:1} and $x,y \in E_t(u)$ gives
+    $|c| \le 2^n t (s' + 2^n s) \le K t s$.
+\end{proof}
+
+\begin{lemma}[\texttt{hajlasz\_lp\_lebesgue\_points}]
+    \label{lem:lebesgue}
+    If $1 \le q < \infty$ and $v \in \Lp q(\LM^n)$, then $\LM^n$ almost every $x$ is a Lebesgue
+    point of $v$ with respect to the centred closed balls.
+\end{lemma}
+
+\begin{proof}
+    By~\cite[2.4.19]{Federer1969}, \texttt{gt\_7\_5\_finite\_mass\_lone}, $|v|$ is summable on
+    every bounded $\LM^n$ measurable set. Hence \texttt{federer\_2\_9\_9}, applied with the
+    derivation context \texttt{current\_lipschitz\_lebesgue\_action\_derivation\_context}, yields
+    the conclusion.
+\end{proof}
+
+\begin{lemma}[\texttt{hajlasz\_lebesgue\_point\_mean}, \texttt{hajlasz\_lebesgue\_point\_bound}]
+    \label{lem:lebesgue:mean}
+    If $v \in \Lp q(\LM^n)$, $1 \le q < \infty$, and $x$ is a Lebesgue point of $v$, then for
+    every $0 < \eta < \infty$ there exists $0 < d < \infty$ such that
+    \begin{displaymath}
+        \textint{\oball xs}{} |v - v(x)| \ud \LM^n \le \eta \alpha(n) s^n \,, \qquad
+        |\mean vxs - v(x)| \le \eta \,, \qquad
+        \textint{\oball xs}{} v \ud \LM^n \le (v(x) + \eta) \alpha(n) s^n
+    \end{displaymath}
+    whenever $0 < s < d$.
+\end{lemma}
+
+\begin{proof}
+    The closed ball $\cball xs$ has measure $\alpha(n) s^n$ by
+    \texttt{euclidean\_closed\_ball\_volume\_upper} and the inclusion $\oball xs \subseteq
+    \cball xs$. Hence \texttt{euclidean\_lebesgue\_point\_ball\_mean\_small}
+    and~\cite[2.4.4(5)]{Federer1969}, \texttt{measure\_integral\_monotone}, give the first
+    inequality. Since $\mean vxs - v(x) = \alpha(n)^{-1} s^{-n} \int_{\oball xs} (v - v(x)) \ud
+    \LM^n$ and $|\int h| \le \int |h|$ by~\cite[2.4.4(7)]{Federer1969},
+    \texttt{measure\_integral\_absolute\_bound}, the second follows. The third follows from $v
+    \le |v - v(x)| + v(x)$ and~\cite[2.4.4(5)]{Federer1969}.
+\end{proof}
+
+\section{The pointwise inequality}
+\label{sec:pointwise}
+
+\begin{miniremark}
+    \label{mr:pointwise}
+    In this section $0 < n$, $1 < p < \infty$, $u \in W^{1,p}(\R^n)$, $K = 2^{2n+1}$, and
+    $0 \le t < \infty$.
+\end{miniremark}
+
+\begin{lemma}[\texttt{hajlasz\_mean\_telescoping}]
+    \label{lem:telescoping}
+    If $x \in E_t(u)$ is a Lebesgue point of $u$ and $0 < s < \infty$, then $|u(x) - \mean uxs|
+    \le 2 K t s$.
+\end{lemma}
+
+\begin{proof}
+    Let $s_k = 2^{-k} s$ and $a_k = \mean ux{s_k}$ for $k \in \nat$. By~\ref{lem:compare} with
+    $y = x$, $|a_k - a_{k+1}| \le K t 2^{-k} s$, hence, by induction on $k$,
+    \begin{equation}
+        \label{eq:telescoping:1}
+        |a_0 - a_k| \le 2 K t s (1 - 2^{-k}) \le 2 K t s
+        \quad \text{for $k \in \nat$} \,.
+    \end{equation}
+    Let $0 < \eta < \infty$. By~\ref{lem:lebesgue:mean} there is $k$ with $|a_k - u(x)| \le
+    \eta$. Combining this with~\eqref{eq:telescoping:1}, $|u(x) - a_0| \le 2Kts + \eta$. Since
+    $\eta$ is arbitrary, the conclusion follows.
+\end{proof}
+
+\begin{lemma}[\texttt{hajlasz\_pointwise\_inequality}]
+    \label{lem:pointwise}
+    If $x, y \in E_t(u)$ are Lebesgue points of $u$, then $|u(x) - u(y)| \le 8 K t |x-y|$.
+\end{lemma}
+
+\begin{proof}
+    If $x = y$, both sides vanish. Suppose $r = |x-y| > 0$. Since $\oball yr \subseteq \oball x{2r}$, \ref{lem:compare}
+    gives $|\mean ux{2r} - \mean uyr| \le 2Ktr$, and~\ref{lem:telescoping} gives $|u(x) - \mean
+    ux{2r}| \le 4Ktr$ and $|u(y) - \mean uyr| \le 2Ktr$. Combining these three inequalities gives
+    $|u(x) - u(y)| \le 8 K t r$.
+\end{proof}
+
+This is the inequality of~\cite[p.~236, proof of Lemma~10]{Hajlasz2000} with $(M|\weakD
+u|^p)^{1/p}$ in place of $M|\weakD u|$, the constant $C = 2^{2n+4}$, and the exceptional set
+consisting of the points that are not Lebesgue points of~$u$.
+
+\section{The maximal function}
+\label{sec:maximal}
+
+\begin{miniremark}
+    \label{mr:maximal}
+    In this section $0 < n$, $1 < p < \infty$ and $u \in W^{1,p}(\R^n)$.
+\end{miniremark}
+
+\begin{lemma}[\texttt{hajlasz\_maximal\_closed}]
+    \label{lem:maximal:closed}
+    The set $E_t(u)$ is closed for $0 \le t < \infty$.
+\end{lemma}
+
+\begin{proof}
+    Suppose $x$ belongs to the closure of $E_t(u)$, $0 < s < \infty$ and $0 < \delta < \infty$.
+    Choose $z \in E_t(u)$ with $|z - x| < \delta$. Then $\oball xs \subseteq \oball z{s+\delta}$,
+    hence
+    \begin{displaymath}
+        \bnorm{|\weakD u|}xs \le \bnorm{|\weakD u|}z{s+\delta}
+        \le t (\alpha(n) s^n)^{1/p} (1 + \delta/s)^n \,.
+    \end{displaymath}
+    Letting $\delta \to 0+$ gives $x \in E_t(u)$.
+\end{proof}
+
+\begin{lemma}[\texttt{hajlasz\_maximal\_finite\_ae}]
+    \label{lem:maximal:finite}
+    For $\LM^n$ almost all $x$ there exists $0 \le t < \infty$ with $x \in E_t(u)$.
+\end{lemma}
+
+\begin{proof}
+    Let $w = |\weakD u|^p$ and $\Lambda = (\int w \ud \LM^n)^{1/p} < \infty$. By~\ref{lem:lebesgue}
+    with $q = 1$, almost every $x$ is a Lebesgue point of~$w$. For such $x$, \ref{lem:lebesgue:mean}
+    with $\eta = 1$ yields $0 < d < \infty$ with $\bnorm{|\weakD u|}xs^p \le (w(x)+1) \alpha(n)
+    s^n$ for $0 < s < d$, by \texttt{gt\_scalar\_lp\_of\_power}. For $d \le s < \infty$,
+    $\bnorm{|\weakD u|}xs \le \Lambda \le \Lambda (\alpha(n)d^n)^{-1/p} (\alpha(n)s^n)^{1/p}$.
+    Hence $x \in E_t(u)$ with $t = \sup \{ (w(x)+1)^{1/p}, \Lambda (\alpha(n)d^n)^{-1/p} \}$.
+\end{proof}
+
+\section{Lipschitzian pieces}
+\label{sec:pieces}
+
+\begin{miniremark}
+    \label{mr:pieces}
+    In this section $1 < p < \infty$, $f : \R^n \to \R^m$ is an arbitrary representative of an
+    element of $W^{1,p}(\R^n,\R^m)$ with weak differential $\weakD f$, the coordinate functions
+    are $f_j$ for $j = 1, \ldots, m$, and $E_t = \bigcap_{j=1}^m E_t(f_j)$.
+\end{miniremark}
+
+\begin{theorem}[\texttt{hajlasz\_theorem\_12\_closed\_sets}]
+    \label{thm:pieces}
+    There are closed sets $F_0 \subseteq F_1 \subseteq \cdots$ of $\R^n$ such that $f|F_i$ is
+    Lipschitzian for $i \in \nat$ and $\LM^n(\R^n \without \bigcup_{i=0}^\infty F_i) = 0$.
+\end{theorem}
+
+\begin{proof}
+    If $n = 0$, take $F_i = \R^0$. Suppose $0 < n$. Let $\Good$ be the set of points that are
+    Lebesgue points of $f_j$ for $j = 1, \ldots, m$. Then $\LM^n(\R^n \without \Good) = 0$
+    by~\ref{lem:lebesgue}; in particular $\Good$ is $\LM^n$ measurable. The sets $E_k$, $k \in
+    \nat$, are closed by~\ref{lem:maximal:closed} and increase with~$k$, and $\LM^n(\R^n
+    \without \bigcup_{k} E_k) = 0$ by~\ref{lem:maximal:finite}. By~\ref{lem:pointwise},
+    \begin{equation}
+        \label{eq:pieces:lip}
+        |f(x) - f(y)| \le \textsum{j=1}{m} |f_j(x) - f_j(y)| \le m \, 2^{2n+4} k |x-y|
+        \quad \text{for $x, y \in \Good \cap E_k$} \,.
+    \end{equation}
+    By~\cite[2.2.3]{Federer1969}, \texttt{borel\_regular\_closed\_approximation} with
+    \texttt{euclidean\_lebesgue\_borel\_regular}, there are closed sets $C_k \subseteq \Good \cap
+    E_k \cap \cball 0k$ with $\LM^n((\Good \cap E_k \cap \cball 0k) \without C_k) \le
+    (k+1)^{-1}$. Define $F_i = \bigcup_{k=0}^i C_k$. Then $F_i$ is closed, $F_i \subseteq F_{i+1}$,
+    and $F_i \subseteq \Good \cap E_i$; hence $f|F_i$ is Lipschitzian by~\eqref{eq:pieces:lip}.
+    If $x \in \Good \cap E_{k_0}$ and $x \notin \bigcup_i F_i$, then $x \in (\Good \cap E_k \cap
+    \cball 0k) \without C_k$ for every $k \ge \sup\{k_0,|x|\}$. Therefore
+    \begin{displaymath}
+        \R^n \without \textstyle\bigcup_i F_i
+        \subseteq (\R^n \without \Good) \cup \bigl( \R^n \without \bigcup_k E_k \bigr) \cup
+        \textstyle\bigcup_{j=0}^\infty \bigcap_{k=j}^\infty \bigl( (\Good \cap E_k \cap \cball 0k)
+        \without C_k \bigr) \,,
+    \end{displaymath}
+    and each set on the right is $\LM^n$ null.
+\end{proof}
+
+\section{The area formula}
+\label{sec:area}
+
+\begin{miniremark}
+    \label{mr:area}
+    In this section $f$ and $\weakD f$ are as in~\ref{mr:pieces}, and $F_0 \subseteq F_1
+    \subseteq \cdots$ are closed subsets of $\R^n$ such that $f|F_i$ is Lipschitzian for $i \in
+    \nat$ and $\LM^n(A) = 0$, where $A = \R^n \without \bigcup_{i=0}^\infty F_i$; such sets exist
+    by~\ref{thm:pieces}. Moreover, $\J f(x) = \| \extpower n \weakD f(x) \|$ for $x \in \R^n$,
+    \texttt{euclidean\_linear\_jacobian}. By~\cite[2.10.43]{Federer1969},
+    \texttt{federer\_2\_10\_43}, there are maps $f_i : \R^n \to \R^m$ such that $\Lipc f_i <
+    \infty$ and $f_i | F_i = f | F_i$ for $i \in \nat$; this is~\cite[Lemma~5]{Hajlasz2000}.
+    For $y \in \R^m$ and $j \in \{1, \ldots, m\}$, $y_j$ denotes the $j$-th coordinate of~$y$,
+    and $e_1, \ldots, e_n$ is the standard basis of~$\R^n$.
+\end{miniremark}
+
+\begin{lemma}[\texttt{hajlasz\_jacobian\_agreement}]
+    \label{lem:agreement}
+    If $F \subseteq \R^n$, $\varphi : \R^n \to \R^m$, $\Lipc \varphi < \infty$ and
+    $\varphi|F = f|F$, then $\varphi$ is differentiable at $x$ and $\uD \varphi(x) = \weakD
+    f(x)$ for $\LM^n$ almost all $x \in F$. In particular $\J_n \varphi(x) = \J f(x)$ for
+    $\LM^n$ almost all $x \in F$.
+\end{lemma}
+
+\begin{proof}
+    By Rademacher's theorem~\cite[3.1.6]{Federer1969}, \texttt{federer\_3\_1\_6}, $\varphi$ is
+    differentiable at $\LM^n$ almost all points of $\R^n$. Let $k \in \nat$, $B = \oball
+    0{k+1}$, $i \in \{1, \ldots, n\}$ and $j \in \{1, \ldots, m\}$. Define $f_j, \varphi_j :
+    \R^n \to \R$ by $f_j(x) = f(x)_j$ and $\varphi_j(x) = \varphi(x)_j$ for $x \in \R^n$. Since
+    $|y_j| \le |y|$ for $y \in \R^m$, \texttt{hajlasz\_coordinate\_le\_norm},
+    \begin{equation}
+        \label{eq:agreement:lip}
+        |\varphi_j(x) - \varphi_j(y)| \le \Lipc \varphi \, |x-y| \,, \qquad
+        |\varphi_j(x)| \le |\varphi_j(0)| + (k+1) \Lipc \varphi
+        \quad \text{for $x, y \in B$} \,.
+    \end{equation}
+    By~\eqref{eq:agreement:lip} and~\cite[section~7.3]{Gilbarg2001},
+    \texttt{gt\_7\_3\_lipschitz\_classical\_first\_weak\_derivative}, there is $b : B \to \R$
+    such that $b$ is the weak derivative $\weakD_i (\varphi_j|B)$ and, for $\LM^n$ almost all
+    $x \in B$, the function $\varphi_j|B$ is differentiable at $x$ with $\uD (\varphi_j|B)(x)(e_i)
+    = b(x)$. If $x \in B$ and $\varphi$ is differentiable at $x$, then the directional limits
+    of~\cite[3.1.1]{Federer1969} and the uniqueness of limits~\cite[2.9.22]{Federer1969} give
+    \begin{equation}
+        \label{eq:agreement:partial}
+        \uD (\varphi_j|B)(x)(e_i) = \bigl( \uD \varphi(x)(e_i) \bigr)_j \,,
+    \end{equation}
+    \texttt{hajlasz\_directional\_coordinate}. The weak derivative $\weakD_i (f_j|B)$ is
+    $(\weakD f(\cdot)(e_i))_j|B$ by \texttt{giusti\_10\_3\_weak\_derivative\_restrict}. Hence the
+    weak derivative $\weakD_i h$ of $h = (f_j - \varphi_j)|B$ is $(\weakD f(\cdot)(e_i))_j|B -
+    b$, by \texttt{gt\_7\_6\_weak\_derivative\_affine} and \texttt{weak\_derivative\_add}.
+    Since $h$ vanishes on $F \cap B$, \cite[Lemma~7.7]{Gilbarg2001},
+    \texttt{gt\_7\_7\_derivative\_zero\_level}, yields $(\weakD f(x)(e_i))_j = b(x)$ for
+    $\LM^n$ almost all $x \in F \cap B$. Combining this with~\eqref{eq:agreement:partial}, we
+    obtain
+    \begin{equation}
+        \label{eq:agreement:ball}
+        \bigl( \weakD f(x)(e_i) \bigr)_j = \bigl( \uD \varphi(x)(e_i) \bigr)_j
+    \end{equation}
+    for $\LM^n$ almost all $x \in F \cap B$ at which $\varphi$ is differentiable,
+    \texttt{hajlasz\_agreement\_ball}. The union of countably many $\LM^n$ null sets is
+    $\LM^n$ null, and $\R^n = \bigcup_{k=0}^\infty \oball 0{k+1}$. Hence, for $\LM^n$ almost
+    all $x \in F$, $\varphi$ is differentiable at $x$ and~\eqref{eq:agreement:ball} holds for
+    every $i$ and~$j$. Since a linear map is determined by its values on $e_1, \ldots, e_n$,
+    $\uD \varphi(x) = \weakD f(x)$ for such $x$. The definition of $\J_n$
+    in~\cite[3.2.1]{Federer1969}, \texttt{euclidean\_jacobian\_graph}, yields the second
+    conclusion.
+\end{proof}
+
+\begin{theorem}[\texttt{hajlasz\_theorem\_12\_area\_nonnegative}]
+    \label{thm:area:nonnegative}
+    If $g : \R^n \to \R$ is non-negative and $\LM^n$ measurable, then the function $[ y \mapsto
+    \sum_{x \in f^{-1}[\{y\}] \without A} g(x) ]$ is $\HM^n$ measurable and~\eqref{eq:intro:area}
+    holds, with both sides possibly infinite.
+\end{theorem}
+
+\begin{proof}
+    Let $i \in \nat$, and let $g_i : \R^n \to \R$ satisfy $g_i(x) = g(x)$ for $x \in F_i$ and
+    $g_i(x) = 0$ for $x \in \R^n \without F_i$. The weighted area
+    formula~\cite[3.2.3(2)]{Federer1969}, \texttt{area\_nonnegative\_weighted\_integral},
+    applied to $f_i$ and $g_i$, together with~\cite[2.4.10]{Federer1969},
+    \texttt{measure\_density\_integral\_iff}, yields $a_i \in \overline{\R}$ with
+    \begin{equation}
+        \label{eq:area:pieces}
+        a_i = \textint{}{} g_i \, \J_n f_i \ud \LM^n
+        = \textint{}{} \textsum{x \in f_i^{-1}[\{y\}]}{} g_i(x) \ud \HM^n y \,.
+    \end{equation}
+    Since $f_i|F_i = f|F_i$ and $g_i$ vanishes off $F_i$,
+    \begin{equation}
+        \label{eq:area:fibres}
+        \textsum{x \in f_i^{-1}[\{y\}]}{} g_i(x) = \textsum{x \in f^{-1}[\{y\}] \cap F_i}{} g(x)
+        \quad \text{for $y \in \R^m$} \,,
+    \end{equation}
+    \texttt{hajlasz\_area\_piece}. By~\ref{lem:agreement}, $g_i \, \J_n f_i = g_i \, \J f$ at
+    $\LM^n$ almost all points. Combining this with~\eqref{eq:area:pieces},
+    \eqref{eq:area:fibres} and~\cite[2.4.9]{Federer1969},
+    \texttt{measure\_integral\_almost\_equal}, gives
+    \begin{equation}
+        \label{eq:area:pieces:f}
+        a_i = \textint{}{} g_i \, \J f \ud \LM^n
+        = \textint{}{} \textsum{x \in f^{-1}[\{y\}] \cap F_i}{} g(x) \ud \HM^n y \,,
+    \end{equation}
+    \texttt{hajlasz\_area\_piece\_jacobian}. The functions $g_i \, \J f$ increase with $i$ to
+    the function equal to $g \, \J f$ on $\R^n \without A$ and to $0$ on $A$, which equals $g
+    \, \J f$ at $\LM^n$ almost all points since $\LM^n(A) = 0$. The fibre sums
+    in~\eqref{eq:area:pieces:f} increase with $i$ to $\sum_{x \in f^{-1}[\{y\}] \without A}
+    g(x)$ by~\cite[2.1.1(13)]{Federer1969}, \texttt{nonnegative\_sum\_increasing\_limit}.
+    Hence the monotone convergence theorem~\cite[2.4.7]{Federer1969},
+    \texttt{total\_increasing\_integral\_supremum}, applied to both sides
+    of~\eqref{eq:area:pieces:f}, together with~\cite[2.4.9]{Federer1969}, yields the $\HM^n$
+    measurability of the limit fibre sum and~\eqref{eq:intro:area} with the common value
+    $\sup_i a_i$, \texttt{hajlasz\_area\_assembly}.
+\end{proof}
+
+\begin{miniremark}
+    \label{mr:area:summable}
+    For $g : \R^n \to \R$ let $g^+ = \sup \{ g, 0 \}$ and $g^- = \sup \{ -g, 0 \}$. The signed
+    fibre sum of the following theorem is the difference of the sums of $g^+$ and $g^-$
+    over $f^{-1}[\{y\}] \without A$, defined where it is not of the form $\infty - \infty$;
+    see~\cite[2.1.1(4), 2.5.10]{Federer1969} and \texttt{fibre\_numerical\_integrand}.
+\end{miniremark}
+
+\begin{theorem}[\texttt{hajlasz\_theorem\_12\_area\_summable}]
+    \label{thm:area:summable}
+    If $g : \R^n \to \R$ is $\LM^n$ measurable and $g \, \J f$ is $\LM^n$ summable, then the
+    function $[ y \mapsto \sum_{x \in f^{-1}[\{y\}] \without A} g(x) ]$ is $\HM^n$ summable
+    and~\eqref{eq:intro:area} holds.
+\end{theorem}
+
+\begin{proof}
+    The functions $g^+$ and $g^-$ are $\LM^n$ measurable by~\cite[2.3.2]{Federer1969},
+    \texttt{hajlasz\_positive\_part\_measurable} and
+    \texttt{hajlasz\_negative\_part\_measurable}. Since $\J f \ge 0$,
+    \begin{equation}
+        \label{eq:area:parts}
+        (g \, \J f)^+ = g^+ \, \J f \,, \qquad (g \, \J f)^- = g^- \, \J f \,,
+    \end{equation}
+    \texttt{hajlasz\_max\_mul\_nonnegative}. By~\ref{thm:area:nonnegative} applied to $g^+$
+    and $g^-$, there are $P, N \in \overline{\R}$ with
+    \begin{displaymath}
+        P = \textint{}{} g^+ \, \J f \ud \LM^n
+        = \textint{}{} \textsum{x \in f^{-1}[\{y\}] \without A}{} g^+(x) \ud \HM^n y \,, \qquad
+        N = \textint{}{} g^- \, \J f \ud \LM^n
+        = \textint{}{} \textsum{x \in f^{-1}[\{y\}] \without A}{} g^-(x) \ud \HM^n y \,.
+    \end{displaymath}
+    Since $g \, \J f$ is $\LM^n$ summable, \eqref{eq:area:parts}
+    and~\cite[2.4.4(6)]{Federer1969}, \texttt{measure\_integral\_parts\_iff}, show that $P - N$
+    is defined and equals $\int g \, \J f \ud \LM^n \in \R$. Hence~\cite[2.4.4(3)(4)]{Federer1969},
+    \texttt{measure\_integral\_negation} and \texttt{measure\_integral\_add}, applied to the
+    two fibre sums yield the conclusion, \texttt{hajlasz\_area\_signed}.
+\end{proof}
+
+\bibliographystyle{halpha}
+\bibliography{blueprint}
+
+\end{document}

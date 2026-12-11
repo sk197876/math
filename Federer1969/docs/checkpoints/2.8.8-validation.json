@@ -1,0 +1,40 @@
+{
+  "item_code": "288",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 2,
+        "affected_modules": 2,
+        "entries": 20551,
+        "old_entries": 20549,
+        "audited": 48,
+        "audited_old": 46,
+        "audited_new": 2,
+        "unresolved_names": 0,
+        "closed": 1,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "federer_item": "2.8.8",
+  "theories": [
+    "BallPowerGrowthAdequacy"
+  ],
+  "scope": "Complete all definitions, subsidiary assertions and criteria; omit book examples at the user request of 3 November 2026. Preserve the previously proved Euclidean example.",
+  "mathematical_statements": [
+    "The two actual growth bounds derive an enlargement constant lambda > 1.",
+    "Under the unchanged 2.8.7 context, bounded diameter weight and fineness, these two bounds suffice for adequacy.",
+    "No supplied lambda, target measurability or extra positive mass premise is needed."
+  ]
+}

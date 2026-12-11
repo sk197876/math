@@ -1,0 +1,42 @@
+{
+  "item": "5.2.13 (from the weak equation of 5.2.11)",
+  "status": "partial",
+  "scope": "Federer 5.2.13, pp. 551–552, for m > 1, from the weak equation of 5.2.11, p. 549 (the definition federer_5_2_11_weak_equation, taken as a hypothesis): 5.2.8(5) on all of R^m; the convolution F = Omega * DE through the columns of D_i E, of class 1 with h_delta(DF) <= (mk)^2 2^m [kbar(1 + 1/delta) + kbar(1 - delta)^(-1) + kbar] h_delta(Omega), kbar = kappa m alpha(m), and decay |F(x)| <= C |x|^(1-m); the uniform bound kappa for the partial derivatives of E of order <= 3 on S^(m-1); c|DF| <= |Omega| from the weak equation and 5.2.3; gamma = 9 gamma_0 from a solution operator with 5.2.12. Pending: the proof of the weak equation and the case m = 1.",
+  "endpoints": [
+    "Federer.CriticalConvolutionPartialHolder.critical_convolution_partial_holder",
+    "Federer.GradientKernelConvolution.gradient_kernel_convolution_estimates",
+    "Federer.EllipticGradientColumns.elliptic_gradient_kernelE",
+    "Federer.EllipticGradientColumns.federer_5_2_13_solution_partials_bound",
+    "Federer.EllipticDecayBallNorm.elliptic_decay_ball_l2_bound",
+    "Federer.EllipticWeakWholeGradient.elliptic_weak_whole_gradient_bound",
+    "Federer.Federer5213Assembly.federer_5_2_13_of_solution_operator",
+    "Federer.Federer5213.federer_5_2_13"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 8
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 8,
+      "affected_modules": 8,
+      "entries": 36874,
+      "old_entries": 36866,
+      "audited": 8,
+      "audited_old": 0,
+      "audited_new": 8,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No public lemma name of the new modules recurs in other registered modules. Federer5213Assembly.v contains a section named Construction; it is not a *Construction module and imports none. The factor 2^m of the formal 5.2.8(5) replaces the printed 2m; the published erratum has no entry for it."
+}

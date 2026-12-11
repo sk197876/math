@@ -1,0 +1,373 @@
+\pdfoutput=1
+
+\documentclass[a4paper,twoside,leqno]{article}
+
+\input{preambule.tex}
+
+\input{macros.tex}
+
+\setlength{\emergencystretch}{2em}
+
+\date{\today}
+
+\title{Blueprint of a formalisation of Lemma~1 of Giaquinta, Modica and
+    Sou\v{c}ek, Chap.~2, Sec.~4.3}
+
+\author{Working note}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Giaquinta, Modica and Sou\v{c}ek~\cite[Chap.~2, Sec.~4.3, Lemma~1]{Giaquinta1998} consider a
+Sobolev map $u \in W^{1,p}(D,\R^n)$ on an open set $D \subseteq \R^n$ with $n - 1 < p$, a point
+$a \in D$, and the distance $r_a$ from $a$ to the complement of $D$. They assert that for
+$\LM^1$ almost all $r \in (0,r_a)$ every point of $\Bdry \oball ar$ is a Lebesgue point of~$u$,
+that the approximately continuous representative $\tilde u$ of $u$ is H\"older continuous on
+$\Bdry \oball ar$, and further properties of the trace which are not treated here. Kolasi\'nski's
+Lemma~3.6 on H-systems uses only these two assertions, with $p = n$, $D = \oball 01$ and $a = 0$.
+
+This note is a blueprint for a formalisation of the two assertions in Rocq, on top of the
+formalisations of Federer's book~\cite{Federer1969} and of chapter~7 of Gilbarg and
+Trudinger~\cite{Gilbarg2001a}. The notation is that of Federer. Each step names the item of
+\cite{Federer1969} or of \cite{Gilbarg2001a}, or the lemma of this note, which supplies it;
+section~\ref{sec:table} lists the Rocq declarations.
+
+The deduction departs from~\cite[pp.~232--233]{Giaquinta1998} in three respects. First, the
+estimate $\dim_{\HM}(D \without L_u) \le n - p$, which the authors recall from their first
+volume, is replaced by $\HM^1(D \without L_u) = 0$, \ref{lem:hnull}. Its proof follows the
+method of Evans and Gariepy~\cite[4.8 Theorem~1, Step~1, p.~161]{Evans1992}: Federer's density
+theorem~\cite[2.10.19(3)]{Federer1969} bounds the set where $|\uD u|^p \LM^n$ has infinite upper
+density of dimension~$1$, and off this set Poincar\'e's inequality~\cite[(7.45)]{Gilbarg2001a}
+yields Lebesgue points, \ref{lem:decay}. Since only the dimension~$1$ is needed, the finiteness
+of the upper density replaces the vanishing used in~\cite[2.4.3 Theorem~3]{Evans1992}. Second,
+the authors deduce the H\"older continuity from the Morrey--Sobolev theorem on spheres, applied
+to averages of $u$ and combined with Fatou's lemma in polar coordinates. Here the energy $[ r
+\mapsto \textint{\cball ar}{} |\uD u|^p \ud \LM^n ]$ is differentiable at $\LM^1$ almost all $r$
+by~\cite[2.9.19]{Federer1969}. At such $r$ the energy of $u$ on the balls $\oball xs$ centred on
+$\Bdry \oball ar$ is at most $T s$, with $T$ independent of~$x$, \ref{lem:shell}. Hence the
+decay estimate of~\ref{lem:decay} holds at every point of the sphere with one constant, and the
+comparison of means~\ref{lem:compare} yields the H\"older estimate, as in Morrey's Dirichlet
+growth theorem~\cite[Theorem~7.19]{Gilbarg2001a}. Third, the H\"older estimate is proved for
+pairs of points at distance less than some $\delta > 0$, with a constant depending on~$r$; this
+suffices for the continuity used by Kolasi\'nski. The scalar case is treated first; maps into
+$\R^k$ are handled by coordinates.
+
+\section{Statement}
+\label{sec:statement}
+
+\begin{miniremark}
+    \label{mr:standing}
+    Throughout, $n = m + 1$ with $1 \le m$, the exponent satisfies $m < p < \infty$, and $\gamma
+    = 1 - m/p$. The open and closed balls are $\oball xs$ and $\cball xs$; $\unitmeasure n =
+    \LM^n(\oball 01)$. Sobolev functions are those of~\cite[section~7.5]{Gilbarg2001a}: $f \in
+    W^{1,p}(D)$ means $f \in \Lp p(\LM^n \restrict D)$ and the weak partial derivatives $w_j =
+    \uD_j f$ of~\cite[(7.16)]{Gilbarg2001a} belong to $\Lp p(\LM^n \restrict D)$ for $j = 1,
+    \ldots, n$. Let $W(x) = \sum_{j=1}^n w_j(x) e_j$; this is the weak gradient of~$f$. A map
+    $u : \R^n \to \R^k$ belongs to $W^{1,p}(D,\R^k)$ if its coordinate functions $u \bullet
+    e_i$ belong to $W^{1,p}(D)$. This is the convention of~\cite[Chap.~2]{Giaquinta1998}.
+\end{miniremark}
+
+\begin{definition}
+    \label{def:lebesgue}
+    Suppose $Y$ is a metric space with distance $\delta$, $f : \R^n \to Y$, $x \in \R^n$ and $y
+    \in Y$. We say that $f$ has the \emph{Lebesgue value} $y$ at $x$ if
+    \begin{equation}
+        \label{eq:lebesgue}
+        \lim_{s \to 0+} \unitmeasure n^{-1} s^{-n} \textint{\oball xs}{} \delta(f(z),y) \ud
+        \LM^n z = 0 \,.
+    \end{equation}
+    The set $L_f$ of~\cite[p.~232]{Giaquinta1998} consists of the points at which $f$ has
+    a~Lebesgue value.
+\end{definition}
+
+\begin{theorem}[{\cite[Chap.~2, Sec.~4.3, Lemma~1 (i) and the continuity in~(ii)]{Giaquinta1998}}]
+    \label{thm:main}
+    Suppose $D \subseteq \R^n$ is open, $u \in W^{1,p}(D,\R^k)$, $a \in \R^n$, $0 < r_a < \infty$
+    and $\oball a{r_a} \subseteq D$. Then for $\LM^1$ almost all $r \in (0, r_a)$ there exist
+    $v : \R^n \to \R^k$, $0 \le C < \infty$ and $0 < \delta < \infty$ such that for $x, x' \in
+    \Bdry \oball ar$
+    \begin{gather}
+        \label{eq:main:lebesgue}
+        \text{$u$ has the Lebesgue value $v(x)$ at $x$,} \qquad
+        v(x) = \aplim_{z \to x} u(z) \,, \\
+        \label{eq:main:hoelder}
+        |v(x) - v(x')| \le C |x - x'|^\gamma \quad \text{whenever $|x - x'| < \delta$} \,.
+    \end{gather}
+    The approximate limit is that of~\cite[2.9.12]{Federer1969} for $\LM^n$ and the closed balls
+    centred at~$x$, see~\cite[3.1.2]{Federer1969}.
+\end{theorem}
+
+\section{Lebesgue points}
+\label{sec:lebesgue}
+
+\begin{miniremark}
+    \label{mr:lebesgue}
+    This section proves that the set of points of $D$ which are not Lebesgue points of $f \in
+    W^{1,p}(D)$ has $\HM^1$ measure zero, and that the spheres centred at $a$ meeting it have
+    $\LM^1$ almost no radii. In this section $D \subseteq \R^n$ is open, $f \in W^{1,p}(D)$, and
+    $\mu$ is the measure $\LM^n \restrict g$ of~\cite[2.4.10]{Federer1969} with $g(x) =
+    |W(x)|^p$ for $x \in D$ and $g(x) = 0$ for $x \in \R^n \without D$. Hence $\mu(\R^n) =
+    \Lpnorm{(\LM^n \restrict D)}{p}{W}^p < \infty$, $\mu(S) = \Lpnorm{(\LM^n \restrict
+    S)}{p}{W}^p$ for $\LM^n$ measurable $S \subseteq D$, and the closed sets are $\mu$
+    measurable by~\cite[2.4.10]{Federer1969}. Lemmas~\ref{lem:hnull} and~\ref{lem:radii} give
+    the conclusion~\eqref{eq:main:lebesgue} at the points of $D \cap \Bdry \oball ar$ for
+    $\LM^1$ almost all $r$, without the hypothesis $\oball a{r_a} \subseteq D$; the proof
+    of~\ref{thm:main} in section~\ref{sec:proof} uses only~\ref{lem:decay} and~\ref{lem:aplim}
+    from this section.
+\end{miniremark}
+
+\begin{lemma}
+    \label{lem:decay}
+    Suppose $x \in \R^n$, $0 < r_0 < \infty$, $\oball x{r_0} \subseteq D$, $0 < e < \infty$, $0
+    \le t < \infty$,
+    \begin{equation}
+        \label{eq:decay:density}
+        \mu(\oball xs) \le t s \quad \text{for $0 < s < e$} \,,
+    \end{equation}
+    and $s_0 = \inf \{ r_0/2, e/2 \}$. Then $f$ has a~Lebesgue value $y$ at~$x$, and
+    \begin{equation}
+        \label{eq:decay:estimate}
+        \textint{\oball xs}{} |f - y| \ud \LM^n \le C s^\gamma \unitmeasure n s^n
+        \quad \text{for $0 < s \le s_0$} \,,
+    \end{equation}
+    where $0 \le C < \infty$ depends only on $n$, $p$ and $t$.
+\end{lemma}
+
+\begin{proof}
+    Suppose $0 < s \le s_0$. Then $\oball xs \subseteq \oball x{r_0}$ and $s < e$.
+    By~\cite[(7.45)]{Gilbarg2001a}, applied on $\oball xs \subseteq \oball x{r_0}$, the mean
+    $m(s) = \unitmeasure n^{-1} s^{-n} \textint{\oball xs}{} f \ud \LM^n$ satisfies
+    \begin{displaymath}
+        \Lpnorm{(\LM^n \restrict \oball xs)}{p}{f - m(s)} \le 2^n s \Lpnorm{(\LM^n \restrict
+        \oball xs)}{p}{W} \le 2^n s (ts)^{1/p} \,,
+    \end{displaymath}
+    where the second inequality follows from~\ref{mr:lebesgue} and~\eqref{eq:decay:density}.
+    H\"older's inequality~\cite[2.4.14]{Federer1969} gives
+    $\textint{\oball xs}{} |f - m(s)| \ud \LM^n \le (\unitmeasure n s^n)^{1-1/p}
+    \Lpnorm{(\LM^n \restrict \oball xs)}{p}{f - m(s)}$. Hence, with $K = 2^n (t /
+    \unitmeasure n)^{1/p}$,
+    \begin{equation}
+        \label{eq:decay:mean}
+        e(s) = \unitmeasure n^{-1} s^{-n} \textint{\oball xs}{} |f - m(s)| \ud \LM^n \le K s^\gamma
+        \quad \text{for $0 < s \le s_0$} \,.
+    \end{equation}
+    Let $\theta = 2^{-\gamma}$, $s_j = 2^{-j} s_0$ and $m_j = m(s_j)$ for $j \in \nat$. Since
+    $\oball x{s_{j+1}} \subseteq \oball x{s_j}$ and $\unitmeasure n s_j^n = 2^n \unitmeasure n
+    s_{j+1}^n$,
+    \begin{equation}
+        \label{eq:decay:step}
+        |m_{j+1} - m_j| \le 2^n e(s_j) + e(s_{j+1}) \le (2^n + \theta) K s_0^\gamma \theta^j
+        \quad \text{for $j \in \nat$} \,.
+    \end{equation}
+    Let $c = (2^n + \theta) K s_0^\gamma (1 - \theta)^{-1}$. By~\eqref{eq:decay:step} the
+    sequence $m_j - c \theta^j$ is nondecreasing, the sequence $m_j + c \theta^j$ is
+    nonincreasing, and the first is bounded by the second. Hence $y = \sup \{ m_j - c \theta^j :
+    j \in \nat \}$ satisfies
+    \begin{equation}
+        \label{eq:decay:limit}
+        |m_j - y| \le c \theta^j \quad \text{for $j \in \nat$} \,.
+    \end{equation}
+    If $s_{j+1} < s \le s_j$, then $\oball xs \subseteq \oball x{s_j}$ and $s_j < 2s$, so
+    by~\eqref{eq:decay:mean} and~\eqref{eq:decay:limit}
+    \begin{displaymath}
+        \unitmeasure n^{-1} s^{-n} \textint{\oball xs}{} |f - y| \ud \LM^n
+        \le 2^n \bigl( e(s_j) + |m_j - y| \bigr)
+        \le 2^n K \bigl( 1 + (2^n + \theta) (1 - \theta)^{-1} \bigr) s_j^\gamma
+        \le C s^\gamma
+    \end{displaymath}
+    with $C = 2^{n+\gamma} K (1 + (2^n + \theta)(1 - \theta)^{-1})$. Since $\gamma > 0$, $f$ has
+    the Lebesgue value $y$ at~$x$, and~\eqref{eq:decay:estimate} holds.
+\end{proof}
+
+\begin{lemma}
+    \label{lem:hnull}
+    The set $E = \R^n \cap \{ x : \density^{*1}(\mu,x) = \infty \}$ satisfies $\HM^1(E) = 0$, and
+    $f$ has a~Lebesgue value at each point of $D \without E$.
+\end{lemma}
+
+\begin{proof}
+    The closed sets are $\mu$ measurable by~\cite[2.4.10]{Federer1969}. If $0 < t < \infty$,
+    then~\cite[2.10.19(3)]{Federer1969}, applied with $V = \R^n$, yields $t \, \mathscr S^1(E)
+    \le \mu(\R^n) < \infty$. Hence $\mathscr S^1(E) = 0$, and $\HM^1(E) \le \mathscr S^1(E) = 0$
+    by~\cite[2.10.2(2)]{Federer1969}. Suppose $x \in D \without E$, choose $t$ with
+    $\density^{*1}(\mu,x) < t < \infty$, and $r_0 > 0$ with $\oball x{r_0} \subseteq D$. By the
+    definition of $\density^{*1}$ in~\cite[2.10.19]{Federer1969}, with $\unitmeasure 1 = 2$,
+    there is $e > 0$ with $\mu(\oball xs) \le \mu(\cball xs) \le 2|t| s$ for $0 < s < e$.
+    Hence~\ref{lem:decay} applies with $2|t|$ in place of $t$.
+\end{proof}
+
+\begin{lemma}
+    \label{lem:radii}
+    If $a \in \R^n$, $E \subseteq \R^n$ and $\HM^1(E) = 0$, then $\LM^1 \{ |x - a| : x \in E \} =
+    0$.
+\end{lemma}
+
+\begin{proof}
+    The map $[ x \mapsto |x - a| ]$ is Lipschitzian with constant $1$. Hence
+    \cite[2.10.11]{Federer1969} gives $\HM^1 \{ |x - a| : x \in E \} \le \HM^1(E) = 0$, and $\HM^1
+    = \LM^1$ on $\R$ by~\cite[2.10.7]{Federer1969}.
+\end{proof}
+
+\begin{lemma}
+    \label{lem:aplim}
+    Suppose $Y$ is a metric space with distance $\delta$, $f : \R^n \to Y$, $x \in \R^n$, $y \in
+    Y$, and $f$ has the Lebesgue value $y$ at~$x$. Then $y = \aplim_{z \to x} f(z)$ in the sense
+    of~\ref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+    Suppose $V$ is a neighbourhood of $y$. Choose $\varepsilon > 0$ with $Y \cap \{ z : \delta(z,y)
+    < \varepsilon \} \subseteq V$, and let $A = \R^n \without f^{-1}[V]$. If $0 < s < \infty$,
+    then $\cball xs \subseteq \oball x{2s}$, $\LM^n(\cball xs) = \unitmeasure n s^n$ and
+    \begin{displaymath}
+        \LM^n(A \cap \cball xs) \le \varepsilon^{-1} \textint{\oball x{2s}}{} \delta(f(z),y)
+        \ud \LM^n z
+    \end{displaymath}
+    by Chebyshev's inequality. Hence $\LM^n(A \cap \cball xs) / \LM^n(\cball xs) \to 0$ as $s \to
+    0+$ by~\eqref{eq:lebesgue}, that is, $A$ has $(\LM^n,V)$ density $0$ at $x$ in the sense
+    of~\cite[2.9.12]{Federer1969}.
+\end{proof}
+
+\section{H\"older continuity on spheres}
+\label{sec:sphere}
+
+\begin{miniremark}
+    \label{mr:sphere}
+    This section proves that for $\LM^1$ almost all $r$ the hypothesis~\eqref{eq:decay:density}
+    of~\ref{lem:decay} holds at all points of $\Bdry \oball ar$ with the same constants, and
+    compares the values provided by~\eqref{eq:decay:estimate} at two points.
+\end{miniremark}
+
+\begin{lemma}
+    \label{lem:shell}
+    Suppose $\nu$ measures $\R^n$, the closed subsets of $\R^n$ are $\nu$ measurable, $\nu(\R^n)
+    < \infty$ and $a \in \R^n$. Then for $\LM^1$ almost all $r \in \R$ there are $0 < e < \infty$
+    and $0 \le T < \infty$ such that
+    \begin{equation}
+        \label{eq:shell}
+        \nu(\oball xs) \le T s \quad \text{whenever $|x - a| = r$ and $0 < s < e$} \,.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Define $g(\rho) = \nu(\cball a\rho)$ for $\rho \in \R$, with $\cball a\rho = \varnothing$
+    for $\rho < 0$. The function $g$ is real valued and nondecreasing. Hence, by~\cite[2.9.19]{Federer1969},
+    for $\LM^1$ almost all $r$ there is $0 \le v < \infty$ with $(g(r+h) - g(r))/h \to v$ as $h
+    \to 0$, $h \ne 0$. Fix such $r$ and $v$, and choose $0 < d < \infty$ with
+    \begin{equation}
+        \label{eq:shell:derivative}
+        \bigl| (g(r+h) - g(r))/h - v \bigr| < 1 \quad \text{whenever $0 < |h| < d$} \,.
+    \end{equation}
+    Let $e = d/2$ and $T = 3(v+1)$. Suppose $|x - a| = r$ and $0 < s < e$. If $z \in \oball xs$,
+    then $r - s < |z - a| < r + s$; hence $\oball xs \subseteq \cball a{r+s} \without \cball
+    a{r-2s}$. Since $\cball a{r - 2s}$ is a $\nu$ measurable subset of $\cball a{r+s}$, we infer
+    from~\eqref{eq:shell:derivative}, applied with $h = s$ and $h = -2s$, that
+    \begin{displaymath}
+        \nu(\oball xs) \le g(r+s) - g(r - 2s) = \bigl( g(r+s) - g(r) \bigr) + \bigl( g(r) - g(r-2s)
+        \bigr) \le (v+1) s + (v+1) 2s = T s \,. \qedhere
+    \end{displaymath}
+\end{proof}
+
+\begin{lemma}
+    \label{lem:compare}
+    Suppose $f : \R^n \to \R$, $x, x' \in \R^n$, $d = |x - x'| > 0$, $f$ is $\LM^n \restrict
+    \oball{x'}d$ summable, $y, y' \in \R$, $0 \le C < \infty$,
+    \begin{displaymath}
+        \textint{\oball x{2d}}{} |f - y| \ud \LM^n \le C (2d)^\gamma \unitmeasure n (2d)^n
+        \quad \text{and} \quad
+        \textint{\oball{x'}d}{} |f - y'| \ud \LM^n \le C d^\gamma \unitmeasure n d^n \,.
+    \end{displaymath}
+    Then $|y - y'| \le C (2^{n+\gamma} + 1) d^\gamma$.
+\end{lemma}
+
+\begin{proof}
+    Since $\oball{x'}d \subseteq \oball x{2d}$,
+    \begin{displaymath}
+        \unitmeasure n d^n |y - y'| \le \textint{\oball{x'}d}{} |f - y| \ud \LM^n +
+        \textint{\oball{x'}d}{} |f - y'| \ud \LM^n \le C (2^{n+\gamma} + 1) d^\gamma \unitmeasure
+        n d^n \,. \qedhere
+    \end{displaymath}
+\end{proof}
+
+\section{Proof of the theorem}
+\label{sec:proof}
+
+\begin{miniremark}
+    \label{mr:proof}
+    This section proves~\ref{thm:main}, first for $k = 1$ and then for general $k$.
+\end{miniremark}
+
+\begin{lemma}
+    \label{lem:scalar}
+    \ref{thm:main} holds for $f \in W^{1,p}(D)$ in place of $u$ and $k = 1$.
+\end{lemma}
+
+\begin{proof}
+    Let $\mu$ be as in~\ref{mr:lebesgue}, and let $Z$ be the $\LM^1$ null set of radii excluded
+    in~\ref{lem:shell}, applied with $\nu = \mu$. Suppose $r \in (0,r_a) \without Z$, let $e$
+    and $T$ be as in~\ref{lem:shell}, $r_0 = r_a - r$ and $s_0 = \inf \{ r_0/2, e/2 \}$. If $x
+    \in \Bdry \oball ar$, then $\oball x{r_0} \subseteq \oball a{r_a} \subseteq D$ and
+    $\mu(\oball xs) \le Ts$ for $0 < s < e$, so~\ref{lem:decay}, applied with $t = T$, yields a
+    Lebesgue value $v(x)$ of $f$ at $x$ satisfying~\eqref{eq:decay:estimate} with a constant $C$
+    depending only on $n$, $p$ and $T$; moreover $v(x) = \aplim_{z \to x} f(z)$
+    by~\ref{lem:aplim}. Suppose $x, x' \in \Bdry \oball ar$ and $0 < |x - x'| < s_0/2$. Then
+    \eqref{eq:decay:estimate} at $x$ with $s = 2|x-x'|$, at $x'$ with $s = |x - x'|$,
+    and~\ref{lem:compare} yield
+    \begin{displaymath}
+        |v(x) - v(x')| \le C (2^{n+\gamma} + 1) |x - x'|^\gamma \,.
+    \end{displaymath}
+    Hence~\eqref{eq:main:hoelder} holds with $\delta = s_0/2$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{thm:main}]
+    Apply~\ref{lem:scalar} to the coordinate functions $u \bullet e_1, \ldots, u \bullet e_k$,
+    and let $N$ be the union of the $k$ exceptional sets of radii. For $r \in (0, r_a) \without
+    N$ let $v_1, \ldots, v_k$ and $C_1, \ldots, C_k$ be the functions and constants so obtained,
+    $v = \sum_{i=1}^k v_i e_i$ and $C = \sum_{i=1}^k C_i$. Since $|u(z) - v(x)| \le
+    \sum_{i=1}^k |u(z) \bullet e_i - v_i(x)|$, the map $u$ has the Lebesgue value $v(x)$ at each
+    $x \in \Bdry \oball ar$, and~\ref{lem:aplim} gives the approximate limit. Since $|v(x) -
+    v(x')| \le \sum_{i=1}^k |v_i(x) - v_i(x')|$, the estimate~\eqref{eq:main:hoelder} holds.
+\end{proof}
+
+\section{Correspondence with the Rocq files}
+\label{sec:table}
+
+\begin{table}[ht]
+    \centering
+    \small
+    \begin{tabular}{lll}
+        Item & Rocq declaration & File \\
+        \hline
+        \ref{def:lebesgue} & \texttt{gms\_lebesgue\_value} & \texttt{GmsLebesguePoint.v} \\
+        \ref{lem:decay} & \texttt{gms\_decay\_lebesgue\_estimate} &
+            \texttt{GmsLebesgueDecay.v} \\
+         & \texttt{gms\_energy\_decay\_estimate} & \texttt{GmsLebesgueNull.v} \\
+        \ref{lem:hnull} & \texttt{gms\_lebesgue\_points\_hausdorff\_null} &
+            \texttt{GmsLebesgueNull.v} \\
+        \ref{lem:radii} & \texttt{gms\_hausdorff\_null\_radii} & \texttt{GmsRadii.v} \\
+        \ref{lem:aplim} & \texttt{gms\_lebesgue\_value\_approximate\_limit} &
+            \texttt{GmsApproximateLimit.v} \\
+        \ref{lem:shell} & \texttt{gms\_shell\_density} & \texttt{GmsSphereHolder.v} \\
+        \ref{lem:compare} & \texttt{gms\_campanato\_compare} & \texttt{GmsSphereHolder.v} \\
+        \ref{lem:scalar} & \texttt{gms\_4\_3\_lemma\_1} & \texttt{GmsSphereHolder.v} \\
+        \ref{thm:main}, $u = (w \bullet e_j) b$ &
+            \texttt{gms\_4\_3\_lemma\_1\_coordinate\_holder} & \texttt{GmsLemma1.v} \\
+        \eqref{eq:main:lebesgue} on $D \cap \Bdry \oball ar$ &
+            \texttt{gms\_4\_3\_lemma\_1\_lebesgue} & \texttt{GmsLemma1.v} \\
+    \end{tabular}
+    \caption{Items of this note and their Rocq counterparts. For general $k$,
+        \ref{thm:main} is not formalised; the formalisation treats $k = 1$ and the maps
+        $[ z \mapsto (w(z) \bullet e_j) b ]$ with $w \in W^{1,p}(D,\R^m)$ and $b \in \R^k$.}
+    \label{tab:correspondence}
+\end{table}
+
+\bibliographystyle{halpha}
+\bibliography{blueprint}
+
+\end{document}

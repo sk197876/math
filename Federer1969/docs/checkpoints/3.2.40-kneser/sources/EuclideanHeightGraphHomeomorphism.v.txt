@@ -1,0 +1,74 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph:
+    an orthogonal projection maps the actual surface homeomorphically
+    onto a square. Supporting graph theorem, before the special surface
+    is constructed; see Kneser (1955), Satz 5, p. 387. The maps here
+    are genuine maps between the metric subtypes of the original sets. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp
+  classical_sets reals topology.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct
+  InnerMetric EuclideanBlockCoordinates EuclideanRightBlockProjection
+  TopologicalProductMaps MetricSubsetBackground MetricSubsetCorestriction
+  HomeomorphismUP EuclideanHeightGraphUP EuclideanHeightGraphTopology.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import GRing.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [euclidean_right_block_continuous]: supporting
+    continuity of the actual orthogonal projection in Federer 3.2.40,
+    p. 276, from the existing block-coordinate topology. *)
+Lemma euclidean_right_block_continuous (R : realType) m n :
+  continuous (@euclidean_right_block R m n :
+    inner_metric_space (@euclidean_inner_productP R (m+n)) ->
+    inner_metric_space (@euclidean_inner_productP R n)).
+Proof.
+move=> z; exact: continuous_comp (@euclidean_block_split_continuous R m n z)
+  (@second_projection_continuous
+    (inner_metric_space (@euclidean_inner_productP R m))
+    (inner_metric_space (@euclidean_inner_productP R n)) _).
+Qed.
+
+(** Source for [euclidean_height_graph_projection_homeomorphism]:
+    supporting homeomorphic orthogonal projection in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Both maps are continuous between
+    the genuine metric subspaces, and the inverse is the original graph
+    lift. No homeomorphism or inverse premise is assumed. *)
+Theorem euclidean_height_graph_projection_homeomorphism (R : realType) n
+    (f : R_n R n -> R)
+    (K : set (inner_metric_space (@euclidean_inner_productP R n)))
+    (S : set (inner_metric_space (@euclidean_inner_productP R (1+n)))) :
+  is_euclidean_height_graph f K S ->
+  continuous (f : inner_metric_space (@euclidean_inner_productP R n) -> R^o) ->
+  exists F : metric_subset S -> metric_subset K,
+    (forall z, (val (F z) : R_n R n)=@euclidean_right_block R 1 n (val z)) /\
+    is_homeomorphism F.
+Proof.
+move=> hS hf.
+pose X := inner_metric_space (@euclidean_inner_productP R n).
+pose Y := inner_metric_space (@euclidean_inner_productP R (1+n)).
+pose p := @euclidean_right_block R 1 n.
+have hPK (z : metric_subset S) : K (p (val z)).
+  have [x [hx hz]] := (hS (val z)).1 (set_valP z).
+  by rewrite /p hz euclidean_height_lift_projection.
+have hGS (x : metric_subset K) : S (euclidean_height_lift f (val x)).
+  apply/hS; exists (val x); by split; first exact: set_valP x.
+pose F : metric_subset S -> metric_subset K := metric_subset_corestriction hPK.
+pose G : metric_subset K -> metric_subset S := metric_subset_corestriction hGS.
+exists F; split; first by move=> z.
+exists G; constructor.
+- apply: metric_subset_corestriction_continuous.
+  move=> z; exact: continuous_comp (@metric_subset_inclusion_continuous R [the metricType R of Y] S z)
+    (@euclidean_right_block_continuous R 1 n (val z)).
+- apply: metric_subset_corestriction_continuous.
+  move=> x; exact: continuous_comp (@metric_subset_inclusion_continuous R [the metricType R of X] K x)
+    (@euclidean_height_lift_continuous R n f hf (val x)).
+- move=> z; apply: val_inj.
+  change (euclidean_height_lift f (p (val z))=val z).
+  have [x [hx ->]] := (hS (val z)).1 (set_valP z).
+  by rewrite /p euclidean_height_lift_projection.
+- move=> x; apply: val_inj.
+  change (p (euclidean_height_lift f (val x))=val x).
+  exact: euclidean_height_lift_projection.
+Qed.

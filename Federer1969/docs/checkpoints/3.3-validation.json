@@ -1,0 +1,75 @@
+{
+  "item_code": "3322",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 1,
+        "affected_modules": 2,
+        "entries": 23207,
+        "old_entries": 23207,
+        "audited": 163,
+        "audited_old": 163,
+        "audited_new": 0,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Full make check: four public library roots and all registered regression roots, recursively with every dependency. The refreshed Chapter 3 facade exposes the released interfaces; no theorem statement or proof changed.",
+  "kernel_roots": [
+    "Federer.GrassmannSpaces",
+    "Federer.TensorFamily",
+    "Federer.MeasureTheory",
+    "Federer.Rectifiability",
+    "FedererTests.Examples",
+    "FedererTests.GradedExamples",
+    "FedererTests.SignedExamples",
+    "FedererTests.ExteriorExamples",
+    "FedererTests.MeasureExamples",
+    "FedererTests.CoveringExamples",
+    "FedererTests.DerivationExamples",
+    "FedererTests.CaratheodoryExamples",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples",
+    "FedererTests.BrunnMinkowskiExamples",
+    "FedererTests.BoundaryLayerVolumeExamples",
+    "FedererTests.IsoperimetricExamples",
+    "FedererTests.RectifiableBoundaryIsoperimetricExamples",
+    "FedererTests.RiemannianTransformationExamples",
+    "FedererTests.SphericalOrthogonalExamples",
+    "FedererTests.SphericalKinematicExamples",
+    "FedererTests.StructureConeExamples",
+    "FedererTests.StructureDensityExamples",
+    "FedererTests.StructureFibreExamples",
+    "FedererTests.StructureTrichotomyExamples",
+    "FedererTests.StructureConeSectionExamples",
+    "FedererTests.StructurePureConeExamples",
+    "FedererTests.StructureProjectionMassExamples",
+    "FedererTests.StructureZeroGrowthExamples",
+    "FedererTests.StructureInfiniteProjectionExamples",
+    "FedererTests.StructurePureStructureExamples",
+    "FedererTests.StructureProjectionDecompositionExamples",
+    "FedererTests.StructureHausdorffStructureExamples",
+    "FedererTests.StructureInfinityRectifiabilityExamples",
+    "FedererTests.StructurePositiveDensityExamples",
+    "FedererTests.StructureGeometricReplacementExamples",
+    "FedererTests.StructureSmallConeExamples",
+    "FedererTests.StructureMeasureRectifiableExamples",
+    "FedererTests.CircularDiscExampleExamples",
+    "FedererTests.BinaryCantorSquareExamples",
+    "FedererTests.DivergingCantorSquareExamples"
+  ],
+  "scope": "Subsection 3.3 release: full make check after refreshing the public Chapter 3 facade; historical source account 3.3.22 adds no theorem or axiom."
+}

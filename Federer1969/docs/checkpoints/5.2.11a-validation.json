@@ -1,0 +1,54 @@
+{
+  "item": "5.2.11 (first part)",
+  "status": "partial",
+  "scope": "Federer 5.2.11, pp. 547–548, first part: the map S with its characterising condition and uniqueness, the symbol S_xi, its homogeneity and bounds, the operator L = S o D^2 and the formulas for D^2[(G o xi)y], L[(G o xi)y], Lap(G o xi), the profiles G for m odd and even, the smoothness of [xi |-> S_xi^(-1)], and the kernel H (integral formula, class infinity, essential homogeneity, H(-x) = H(x), homogeneity of degree 3 for m odd). Pending: E, L(chi*E) = chi and the estimates for Q*DE.",
+  "endpoints": [
+    "Federer.EllipticSymbolOperator.federer_5_2_11_characterization",
+    "Federer.EllipticSymbolOperator.federer_5_2_11_unique",
+    "Federer.EllipticSymbolOperator.federer_5_2_11_symbol",
+    "Federer.EllipticSymbolOperator.federer_5_2_11_symbol_homogeneous",
+    "Federer.EllipticSymbolOperator.federer_5_2_11_symbol_upper",
+    "Federer.EllipticSymbolOperator.federer_5_2_11_symbol_lower",
+    "Federer.EllipticSymbolOperator.federer_5_2_11_symbol_unit",
+    "Federer.EllipticSymbolProfile.federer_5_2_11_profile_second",
+    "Federer.EllipticSymbolProfile.federer_5_2_11_profile_operator",
+    "Federer.EllipticSymbolProfile.federer_5_2_11_profile_laplacian",
+    "Federer.EllipticKernelProfile.federer_5_2_11_kernel_odd",
+    "Federer.EllipticKernelProfile.federer_5_2_11_kernel_even",
+    "Federer.EllipticKernelProfile.federer_5_2_11_kernel_operator",
+    "Federer.EllipticKernelProfile.federer_5_2_11_kernel_laplacian",
+    "Federer.EllipticSymbolInverse.federer_5_2_11_symbol_inverse",
+    "Federer.EllipticKernelH.federer_5_2_11_kernel_integral",
+    "Federer.EllipticKernelH.federer_5_2_11_kernel_class",
+    "Federer.EllipticKernelH.federer_5_2_11_kernel_homogeneous",
+    "Federer.EllipticKernelH.federer_5_2_11_kernel_symmetric",
+    "Federer.EllipticKernelH.federer_5_2_11_kernel_odd_homogeneous"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 5
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 5,
+      "affected_modules": 5,
+      "entries": 36830,
+      "old_entries": 36810,
+      "audited": 20,
+      "audited_old": 0,
+      "audited_new": 20,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "The helper names coordinate_functional and coordinate_functionalE (also in LaplacianRadialProfile.v), hom_sumE (Biorthogonal.v) and rank_one_expansion (StabiliserHomSpace.v) recur in other modules; no module imports both."
+}

@@ -1,0 +1,60 @@
+{
+  "item": "4.2.13 and 4.2.14",
+  "status": "complete",
+  "scope": "Federer 4.2.13, p. 410 (lemma): for T in N_m(R^n), 0 < m < n, eps > 0 and a compact set E with I^m_1(E) = 0 there are R in N_m(R^n) and S in N_(m+1)(R^n) with T = R + dS, eps^(-m-1) M(S) <= 6 n^(2m+1) eps^(-m) M(T) and eps^(-m) M(R) <= 3 n^(2m) [eps^(-m) ||T||(R^n ~ E) + eps^(1-m) M(dT)] (federer_4_2_13). Federer 4.2.14, pp. 410-411 (theorem), by Federer's second proof through 4.2.11-4.2.13: if T in F_m(R^n), m > 0, M(T) < oo and I^m_1(E) = 0, then ||T||(E) = 0 (federer_4_2_14); the statement equals the second corollary of 4.1.21 (current_flat_integral_geometric_null_variation) for U = R^n. The cycle case (integral_geometric_null_variation_cycle) uses no integrality.",
+  "modules_in_dependency_order": [
+    "IntegralGeometricDeformationCore",
+    "IntegralGeometricDeformationMap",
+    "IntegralGeometricDeformationChoice",
+    "IntegralGeometricDeformationRotation",
+    "IntegralGeometricDeformationKill",
+    "IntegralGeometricDeformation",
+    "IntegralGeometricNullVariationCycle",
+    "CurrentVariationSubadditive",
+    "IntegralGeometricNullVariation"
+  ],
+  "leaf_modules": [
+    "IntegralGeometricNullVariation"
+  ],
+  "endpoints": [
+    "Federer.IntegralGeometricDeformation.federer_4_2_13",
+    "Federer.IntegralGeometricDeformation.integral_geometric_deformation_estimate",
+    "Federer.IntegralGeometricNullVariationCycle.integral_geometric_null_variation_cycle",
+    "Federer.CurrentVariationSubadditive.current_mass_subadditive",
+    "Federer.CurrentVariationSubadditive.current_variation_subadditive",
+    "Federer.IntegralGeometricNullVariation.integral_geometric_null_lebesgue",
+    "Federer.IntegralGeometricNullVariation.integral_geometric_null_variation_compact",
+    "Federer.IntegralGeometricNullVariation.integral_geometric_null_variation_for_representation",
+    "Federer.IntegralGeometricNullVariation.federer_4_2_14"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 9,
+    "warnings": "none",
+    "note": "The same command, run again before the full-import audit, compiled nothing."
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 9 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 9,
+      "affected_modules": 9,
+      "entries": 37107,
+      "old_entries": 37098,
+      "audited": 10,
+      "audited_old": 1,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 50 short names shared with registered modules are Local Notation in the new modules). The review flagged comass, which matches the old unqualified entry 'Print Assumptions comass.' of tests/Assumptions.v; in the new modules comass is a Local Notation of IntegralGeometricNullVariationCycle.v, which is not exported, so the entry still names the constant of Comass.v; the full-import audit re-checked it and kept its result. Every Definition, Lemma and Theorem of the new modules carries a Source for comment. The audit shows only the boolp axioms. The scope of docs/references/federer-errors.tex now includes 4.2.13, 4.2.14 and 4.2.19; no misprints are known in these items."
+}

@@ -1,0 +1,66 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: local source vertices for the
+    nondegenerate lateral faces. Their existence and independent edges
+    are proved from the actual Euclidean coordinate laws. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane MetricCartesianProductUP EuclideanPhysicalRectangleArea
+  FiniteIndependence IndependentPair PhysicalPlaneTriangleUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [physical_plane_triangle_vertices_exist]: supporting
+    local existence of the actual three source vertices in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. The labelled triple
+    is only an existence witness for the independent vertex laws. *)
+Theorem physical_plane_triangle_vertices_exist (R : realType) (h d : R) :
+  exists v, is_physical_plane_triangle_vertices h d v.
+Proof.
+exists (fun i : 'I_3 => if i==ord0 then euclidean_real_plane_pair 0 0
+  else if i==ord_max then euclidean_real_plane_pair h d
+  else euclidean_real_plane_pair h (-d)).
+by split; rewrite /= ?eqxx.
+Qed.
+
+(** Source for [physical_plane_triangle_edges_independent]: supporting
+    nondegeneracy of the actual triangular faces in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Positive h and d give
+    independent source edges (h,-d) and (h,d), proved by their
+    two scalar coordinates without an assumed determinant premise. *)
+Theorem physical_plane_triangle_edges_independent (R : realType) (h d : R)
+    (v : 'I_3 -> R_n R 2) :
+  0<h -> 0<d -> is_physical_plane_triangle_vertices h d v ->
+  independent_pair (v (lift ord0 ord0)-v ord0) (v ord_max-v ord0).
+Proof.
+move=> hh hd [hv0 hv1 hv2] c hc i.
+rewrite big_bool in hc.
+have hFirst (t s : R) : (euclidean_real_plane_pair t s) ord0=t.
+  by rewrite -euclidean_real_plane_first_coordinate
+    (metric_product_first_pair (@euclidean_real_plane_is_metric_product R)).
+have hSecond (t s : R) : (euclidean_real_plane_pair t s) ord_max=s.
+  by rewrite -euclidean_real_plane_second_coordinate
+    (metric_product_second_pair (@euclidean_real_plane_is_metric_product R)).
+have hC0 := congr1 (fun z : R_n R 2 => z ord0) hc.
+have hC1 := congr1 (fun z : R_n R 2 => z ord_max) hc.
+rewrite !ffunE in hC0 hC1.
+rewrite hv0 hv1 hv2 !hFirst !subr0 in hC0.
+rewrite hv0 hv1 hv2 !hSecond !subr0 in hC1.
+change (c true*h+c false*h=0) in hC0.
+change (c true*(-d)+c false*d=0) in hC1.
+have hh0 : h!=0 by rewrite gt_eqF.
+have hd0 : d!=0 by rewrite gt_eqF.
+have hSum : c true+c false=0.
+  apply: (mulfI hh0).
+  have he : h*(c true+c false)=c true*h+c false*h by ring.
+  rewrite he mulr0; exact hC0.
+have hDifference : -c true+c false=0.
+  apply: (mulfI hd0).
+  have he : d*(-c true+c false)=c true*(-d)+c false*d by ring.
+  rewrite he mulr0; exact hC1.
+case: i; lra.
+Qed.

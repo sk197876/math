@@ -1,0 +1,65 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph:
+    supporting existence, compactness and barycentric parametrization
+    of the nondegenerate triangles used in the compact surface.
+    The public sealed convex hull supplies an existence witness; all
+    conclusions concern the independent triangle laws. *)
+From mathcomp Require Import all_boot all_order all_algebra classical_sets
+  reals topology cardinality.
+From Federer Require Import GrassmannAbbreviations FiniteCoordinates
+  EuclideanInnerProduct InnerMetric IndependentPair ConvexHullUP ConvexHull
+  InnerCompactConvexHull EuclideanSimplexVolume ClosedTriangleUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [closed_triangle_exists]: supporting existence of
+    a triangle with prescribed independent edges in Federer 3.2.40,
+    p. 276. Only the public sealed hull and its laws are used. *)
+Theorem closed_triangle_exists (R : realFieldType) (V : lmodType R)
+    (v : 'I_3 -> V) :
+  independent_pair (v (lift ord0 ord0)-v ord0) (v ord_max-v ord0) ->
+  exists T, is_closed_triangle v T.
+Proof.
+move=> h; exists (convex_hull (v @` setT)); constructor=> //.
+exact: convex_hull_specification.
+Qed.
+
+(** Source for [closed_triangle_barycentric]: supporting explicit
+    parametrization of the triangles in Federer 3.2.40, p. 276.
+    Their independently specified hull is precisely the set of convex
+    combinations of the three original vertices. The already proved
+    finite-combination theorem is used only as a characterization. *)
+Theorem closed_triangle_barycentric (R : realFieldType) (V : lmodType R)
+    (v : 'I_3 -> V) (T : set V) :
+  is_closed_triangle v T -> T = convex_combinations v.
+Proof.
+move=> [_ hT].
+have [hc hi hl] := @convex_combinations_hull R V 3 v.
+have hB : ConvexHullUP.is_convex_hull (v @` setT) (convex_combinations v).
+  constructor=> //; move=> D hD hC; exact: hl hC hD.
+exact (@ConvexHullUP.convex_hull_unique R V _ _ _ hT hB).
+Qed.
+
+(** Source for [closed_triangle_compact]: supporting compactness
+    of every closed triangle in the surface of Federer 3.2.40,
+    p. 276. A finite vertex set is compact and nonempty; compactness
+    of its public convex hull follows from the existing finite-dimensional
+    compact-hull theorem. *)
+Theorem closed_triangle_compact (R : realType) n
+    (v : 'I_3 -> R_n R n)
+    (T : set (inner_metric_space (@euclidean_inner_productP R n))) :
+  is_closed_triangle v T -> compact T.
+Proof.
+move=> [_ hT].
+have hEqual : T = convex_hull (v @` setT).
+  exact (@ConvexHullUP.convex_hull_unique R _ _ _ _ hT
+    (@convex_hull_specification R _ (v @` setT))).
+rewrite hEqual.
+apply: (@inner_compact_convex_hull R _ _ (@euclidean_inner_productP R n)
+  n (@coordinate_basis R n) (v @` setT) (@coordinate_basisP R n)).
+- apply: finite_compact; exact: finite_image _ finite_finset.
+- exists (v ord0); by exists ord0.
+Qed.

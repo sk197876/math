@@ -1,0 +1,33 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.24",
+  "theory_modules": 5,
+  "public_exports": 5,
+  "regressions": 2,
+  "regression_support_lemmas": 0,
+  "scope": "The full existential counterexample of Federer 3.2.24, p. 260: actual Borel W,Z in R4 have zero naturally normalized H2 mass and finite (H^2,2) rectifiability, but their Cartesian product has infinite naturally normalized H4 mass. Both product conclusions of 3.2.23 are explicitly disproved; the reference product is zero on every test subset, and the first factor is not genuinely 2-rectifiable.",
+  "proof_route": "Specialize the actual interleaved Cantor sets of 2.10.29 to scalar exponent 1/4 and fourth powers. Finite natural H1 factor masses imply zero H2 masses by 2.10.2. The mixed product has infinite H4 mass because 4<4(1+1/4)=5, through the existing orthogonal coordinate identification. A proved natural-exponent adapter identifies the real power gauge with actual unit-ball coefficient and existing Hausdorff measure via opaque cost laws and uniqueness; no Gamma identity or fractional dimension-drop hypothesis. Finite coordinate powers preserve Borelness. Null factors are finite measure rectifiable via the empty rectifiable cover. Infinite product mass disproves finite product rectifiability and any proposed full-measure identity.",
+  "audit": {
+    "changed_modules": 7,
+    "affected_modules": 7,
+    "entries": 18995,
+    "old_entries": 18981,
+    "audited": 135,
+    "audited_old": 121,
+    "audited_new": 14,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "coverage_qualification": "The deferred 2.10.46 remains deferred. Items3.2.25–3.2.49 remain pending; no unregistered draft is certified here."
+}

@@ -1,0 +1,789 @@
+
+@@ Federer.HausdorffMeasure :: hausdorff_measure
+> Definition hausdorff_measure
+The Hausdorff measure $\HM^m$ over a~metric space~\cite[2.10.2]{Federer1969} for a~nonnegative
+integer~$m$, as the member `value` of the sealed module `HausdorffMeasure`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`, a~structure `metricType` of MathComp.
+
+> (m : nat) :=
+The dimension~$m$ is a~natural number. The value is a~function on the subsets of~$X$ with values
+in the extended real numbers; its type is that of the term of line~5.
+
+> @HausdorffMeasure.value R X m.
+The value is the member `value` of `HausdorffMeasure` at `R`, $X$ and~$m$. Its law in
+`HausdorffMeasureSignature` is `is_hausdorff_measure`.
+
+@@ Federer.MetricDensities :: metric_ball_density
+> Definition metric_ball_density
+The ratio $\unitmeasure{m}^{-1} r^{-m} \mu ( \cball{a}{r} )$ of~\cite[2.10.19]{Federer1969}, as
+an~extended real number.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (a : X)
+The centre~$a$ is a~point of~$X$.
+
+> (r : R) : \bar R :=
+The radius~$r$ is a~real number; the value is an~extended real number.
+
+> mu (metric_closed_ball a r)/(euclidean_unit_ball_volume R m*r^+m)%:E.
+The value is the measure of the closed ball `metric_closed_ball a r` divided by the real number
+$\unitmeasure{m} r^m$, regarded as an~extended real number; here `euclidean_unit_ball_volume R m`
+is~$\unitmeasure{m}$.
+
+@@ Federer.MetricDensities :: upper_metric_density
+> Definition upper_metric_density
+The upper density $\density^{*m}(\mu,a)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (a : X) :=
+The point~$a$ belongs to~$X$.
+
+> positive_radius_upper_limit (metric_ball_density m mu a).
+The value is the upper limit `positive_radius_upper_limit` of the ratio `metric_ball_density` as
+$r \to 0+$.
+
+@@ Federer.MetricDensities :: lower_metric_density
+> Definition lower_metric_density
+The lower density $\density^m_*(\mu,a)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (a : X) :=
+The point~$a$ belongs to~$X$.
+
+> positive_radius_lower_limit (metric_ball_density m mu a).
+The value is the lower limit `positive_radius_lower_limit` of the ratio `metric_ball_density` as
+$r \to 0+$.
+
+@@ Federer.MetricDensities :: metric_density
+> Definition metric_density
+The density $\density^m(\mu,\cdot)$ of~\cite[2.10.19]{Federer1969} as a~partial function with
+values in the extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) : partial_function X (\bar R).
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the value is
+a~partial function of~$X$ into the extended real numbers in the sense of `partial_function`.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~10, so that the
+constructed term is the content of the definition.
+
+> refine (@Build_partial_function X (\bar R)
+> (fun x y => upper_metric_density m mu x=y /\ lower_metric_density m mu x=y) _).
+The term after \rc{refine} gives the graph: the pair $(x,y)$ belongs to it if and only if the
+upper and the lower density of~$\mu$ at~$x$ both equal~$y$. The hole \rc{\_} stands for the proof
+that the graph is single valued.
+
+> move=> x y z [hy _] [hz _]; exact: eq_trans (esym hy) hz.
+> Defined.
+The last line proves that the graph is single valued: if $y$ and~$z$ both equal the upper density
+of~$\mu$ at~$x$, then $y = z$.
+
+@@ Federer.RealPower :: real_power
+> Definition real_power
+The power $x^p$ for real numbers $x$ and~$p$. Only $x \ge 0$ is meaningful; for $x < 0$ the laws
+of the logarithm give no information.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (x p : R) :=
+The base~$x$ and the exponent~$p$ are members of~`R`.
+
+> if x == 0 then (p == 0)%:R else
+For $x = 0$ the value is $1$ if $p = 0$ and $0$ otherwise: the term \rc{(p == 0)\%:R} is the truth
+value of $p = 0$ read as the number $1$ or~$0$.
+
+> RealExponential.exponential (p * RealExponential.logarithm x).
+For $x \ne 0$ the value is $\exp ( p \log x )$, with the members `exponential` and `logarithm` of
+the sealed module `RealExponential`.
+
+@@ Federer.HausdorffMeasureSealed :: HausdorffMeasureSignature
+> Module Type HausdorffMeasureSignature.
+The signature of the sealed module `HausdorffMeasure`. It declares four objects, each with a~law.
+Only `value` and its law `is_hausdorff_measure` concern~\ref{@dgpr_theorem_1_6@}.
+
+> Parameter value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `value` assigns to a~field~`R` of real numbers, a~metric space~$X$ and a~natural
+number~$m$ a~function on the subsets of~$X$ with values in the extended real numbers, the
+Hausdorff measure~$\HM^m$.
+
+> Parameter closed_value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `closed_value` is the variant of `value` constructed from closed covering sets.
+
+> Parameter open_value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `open_value` is the variant of `value` constructed from open covering sets.
+
+> Parameter spherical_value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `spherical_value` is the spherical measure.
+
+> Parameter laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_hausdorff_measure m (@value R X m).
+The law `laws` states that `value` satisfies the characterisation `is_hausdorff_measure`.
+
+> Parameter closed_laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_closed_hausdorff_measure m (@closed_value R X m).
+The law `closed_laws` states that `closed_value` satisfies the characterisation
+`is_closed_hausdorff_measure`.
+
+> Parameter open_laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_open_hausdorff_measure m (@open_value R X m).
+The law `open_laws` states that `open_value` satisfies the characterisation
+`is_open_hausdorff_measure`.
+
+> Parameter spherical_laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_spherical_measure m (@spherical_value R X m).
+> End HausdorffMeasureSignature.
+The law `spherical_laws` states that `spherical_value` satisfies the characterisation
+`is_spherical_measure`. Line~22 closes the signature.
+
+@@ Federer.RealExponentialSealed :: RealExponentialSignature
+> Module Type RealExponentialSignature.
+The signature of the sealed module `RealExponential`.
+
+> Parameter exponential : forall R : realType, R -> R.
+The parameter `exponential` assigns to every field~`R` of real numbers a~function of~`R` into
+itself, the exponential function.
+
+> Parameter logarithm : forall R : realType, R -> R.
+The parameter `logarithm` assigns to every field~`R` of real numbers a~function of~`R` into
+itself, the logarithm.
+
+> Parameter laws : forall R : realType,
+> is_real_exponential_logarithm (@exponential R) (@logarithm R).
+> End RealExponentialSignature.
+The law states that `exponential` and `logarithm` satisfy `is_real_exponential_logarithm`.
+Line~9 closes the signature.
+
+@@ Federer.HausdorffMeasureUP :: nonempty_open_metric_sets
+> Definition nonempty_open_metric_sets
+The type of nonempty open subsets of a~metric space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp, as required of the index types of Carath\'eodory's construction.
+
+> [the choiceType of set_type [set A : set X | open A /\ A !=set0]].
+It is the type `set_type` of the members of the set of all nonempty open sets $A \subseteq
+X$; the notation \rc{[the choiceType of T]} selects the canonical choice structure of
+the type~`T`.
+
+@@ Federer.HausdorffMeasureUP :: is_positive_metric_closed_ball
+> Definition is_positive_metric_closed_ball
+The set~$A$ equals $\cball{a}{r}$ for some point~$a$ and some $0 < r < \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (A : set X) :=
+The set~$A$ is a~subset of~$X$.
+
+> exists a : X, exists r : R, 0<r /\ forall x, A x <-> mdist a x<=r.
+There are $a \in X$ and a~real number $r > 0$ such that $x \in A$ if and only if $d(a,x) \le
+r$, for every $x \in X$; here `mdist` is the distance.
+
+@@ Federer.HausdorffMeasureUP :: positive_closed_metric_balls
+> Definition positive_closed_metric_balls
+The type of closed balls of positive radius.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> [the choiceType of set_type (@is_positive_metric_closed_ball R X)].
+It is the type `set_type` of the members of the set of the subsets of~$X$ satisfying
+`is_positive_metric_closed_ball`, with its canonical choice structure.
+
+@@ Federer.HausdorffMeasureUP :: is_hausdorff_measure
+> Definition is_hausdorff_measure
+The proposition `is_hausdorff_measure m mu` states that $\mu$ results from Carath\'eodory's
+construction (`is_caratheodory_limit`) on the family of all nonempty subsets~$A$ of the space
+with the gauge
+\begin{displaymath}
+    \zeta(A) = \unitmeasure{m} \, 2^{-m} ( \diam A )^m \,,
+\end{displaymath}
+as in~\cite[2.10.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@nonempty_metric_sets R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `nonempty_metric_sets`, and `val` returns the underlying set.
+The gauge is `hausdorff_diameter_cost`.
+
+@@ Federer.HausdorffMeasureUP :: is_closed_hausdorff_measure
+> Definition is_closed_hausdorff_measure
+The same construction with the family of nonempty closed sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@nonempty_closed_metric_sets R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `nonempty_closed_metric_sets`, and `val` returns the underlying
+set; the gauge is `hausdorff_diameter_cost`, as in `is_hausdorff_measure`.
+
+@@ Federer.HausdorffMeasureUP :: is_open_hausdorff_measure
+> Definition is_open_hausdorff_measure
+The same construction with the family of nonempty open sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@nonempty_open_metric_sets R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `nonempty_open_metric_sets`, and `val` returns the underlying
+set; the gauge is `hausdorff_diameter_cost`, as in `is_hausdorff_measure`.
+
+@@ Federer.HausdorffMeasureUP :: is_spherical_measure
+> Definition is_spherical_measure
+The same construction with the family of closed balls of positive radius; this is the spherical
+measure $\mathscr{S}^m$ of~\cite[2.10.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@positive_closed_metric_balls R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `positive_closed_metric_balls`, and `val` returns the
+underlying set; the gauge is `hausdorff_diameter_cost`, as in `is_hausdorff_measure`.
+
+@@ Federer.RealExponentialUP :: is_real_exponential_logarithm
+> Record is_real_exponential_logarithm
+The laws characterising the exponential function~$e$ and the logarithm~$l$. The functional
+equation of line~9 and the inequality $1 + x \le e(x)$ of line~17 determine~$e$; the logarithm is
+determined on the positive numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (e l : R -> R) : Prop := {
+The functions $e$ and~$l$ map~`R` into itself.
+
+> real_exponential_positive : forall x, 0 < e x;
+The first law is $e(x) > 0$ for every~$x$.
+
+> real_exponential_zero : e 0 = 1;
+The second law is $e(0) = 1$.
+
+> real_exponential_add : forall x y, e (x+y) = e x * e y;
+The functional equation $e(x + y) = e(x) e(y)$ holds for all $x$ and~$y$.
+
+> real_exponential_strict_order : forall x y, (e x < e y) = (x < y);
+The function~$e$ is strictly increasing: $e(x) < e(y)$ if and only if $x < y$. The two
+inequalities are compared as truth values.
+
+> real_logarithm_exponential : forall x, l (e x) = x;
+The identity $l(e(x)) = x$ holds for every~$x$.
+
+> real_exponential_logarithm : forall x, 0 < x -> e (l x) = x;
+The identity $e(l(x)) = x$ holds for $x > 0$.
+
+> real_exponential_tangent : forall x, 1+x <= e x;
+The inequality $1 + x \le e(x)$ holds for every~$x$.
+
+> real_exponential_strict_tangent : forall x, x != 0 -> 1+x < e x
+> }.
+The inequality is strict for $x \ne 0$: $1 + x < e(x)$.
+
+@@ ctx Federer.EuclideanBallVolume :: 1
+> Section BallVolume.
+The section~\rc{BallVolume} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation E n := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `E n` stands for~$\R^n$ as a~metric space, with the Euclidean distance, for every
+natural number~$n$.
+
+> Local Notation Leb n := (@euclidean_lebesgue_measure R n).
+The abbreviation `Leb n` stands for the Lebesgue measure~$\LM^n$ over~$\R^n$, given by
+`euclidean_lebesgue_measure`, for every natural number~$n$.
+
+
+@@ Federer.EuclideanBallVolume :: euclidean_unit_ball_volume
+> Definition euclidean_unit_ball_volume
+The number $\unitmeasure{n} = \LM^n ( \R^n \cap \{ x : |x| < 1 \} )$
+of~\cite[2.7.16]{Federer1969}. The function `fine` maps a~finite extended real number to the
+corresponding real number, and $\infty$ and $-\infty$ to~$0$.
+
+> (n : nat) : R := fine (Leb n [set x : E n | `|x| < 1]).
+The dimension~$n$ is a~natural number and the value is a~member of~`R`. Here `Leb n` is $\LM^n$,
+given by `euclidean_lebesgue_measure`, and `E n` is $\R^n$ with the Euclidean metric.
+
+@@ Federer.HausdorffDiameterCost :: hausdorff_normalisation
+> Definition hausdorff_normalisation
+The number $\unitmeasure{m} \, 2^{-m}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (m : nat) : R :=
+The dimension~$m$ is a~natural number; the value is a~member of~`R`.
+
+> euclidean_unit_ball_volume R m / (2 : R)^+m.
+The value is the quotient of $\unitmeasure{m}$, given by `euclidean_unit_ball_volume`, by the
+power~$2^m$ in~`R`.
+
+@@ Federer.HausdorffDiameterCost :: hausdorff_power_cost
+> Definition hausdorff_power_cost
+The extended real number $\unitmeasure{m} \, 2^{-m} d^m$ for $0 \le d \le \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (d : \bar R) : \bar R :=
+The number~$d$ and the value are extended real numbers.
+
+> ((hausdorff_normalisation R m)%:E * d^+m)%E.
+The value is the product of $\unitmeasure{m} \, 2^{-m}$, given by `hausdorff_normalisation` and
+regarded as an~extended real number, and the power $d^m$ in the extended real numbers. For $m =
+0$ the power is~$1$, also when $d = \infty$.
+
+@@ Federer.HausdorffDiameterCost :: hausdorff_diameter_cost
+> Definition hausdorff_diameter_cost
+The gauge $\zeta(A) = \unitmeasure{m} \, 2^{-m} ( \diam A )^m$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (A : set X) : \bar R := hausdorff_power_cost m (extended_metric_diameter A).
+For a~subset~$A$ of~$X$ the value is `hausdorff_power_cost` at the diameter $\diam A$, the
+extended real number `extended_metric_diameter A`.
+
+@@ Federer.HausdorffLengthUP :: nonempty_metric_sets
+> Definition nonempty_metric_sets
+The type of nonempty subsets of a~metric space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> [the choiceType of set_type [set A : set X | A !=set0]].
+It is the type `set_type` of the members of the set of all nonempty sets $A \subseteq X$, with
+its canonical choice structure. The notation \rc{A !=set0} states that the set~`A` has a~member.
+
+@@ Federer.HausdorffLengthUP :: nonempty_closed_metric_sets
+> Definition nonempty_closed_metric_sets
+The type of nonempty closed subsets of a~metric space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> [the choiceType of set_type [set A : set X | closed A /\ A !=set0]].
+It is the type `set_type` of the members of the set of all nonempty closed sets $A \subseteq
+X$, with its canonical choice structure.
+
+@@ Federer.CircularTrigonometrySealed :: CircularTrigonometrySignature
+> Module Type CircularTrigonometrySignature.
+The signature of the sealed module `CircularTrigonometry`.
+
+> Parameter sine:forall R:realType,R->R.
+The parameter `sine` assigns to every field~`R` of real numbers a~function of~`R` into itself,
+the sine.
+
+> Parameter cosine:forall R:realType,R->R.
+The parameter `cosine` assigns to every field~`R` of real numbers a~function of~`R` into itself,
+the cosine.
+
+> Parameter arcsine:forall R:realType,R->R.
+The parameter `arcsine` assigns to every field~`R` of real numbers a~function of~`R` into itself,
+the inverse sine.
+
+> Parameter arccosine:forall R:realType,R->R.
+The parameter `arccosine` assigns to every field~`R` of real numbers a~function of~`R` into
+itself, the inverse cosine.
+
+> Parameter half_period:forall R:realType,R.
+The parameter `half_period` assigns to every field~`R` of real numbers a~member of~`R`; by the
+law it is~$\pi$.
+
+> Parameter laws:forall R:realType,is_circular_trigonometry (@sine R) (@cosine R) (@arcsine R) (@arccosine R) (@half_period R).
+> End CircularTrigonometrySignature.
+The law states that `sine`, `cosine`, `arcsine`, `arccosine` and `half_period` satisfy
+`is_circular_trigonometry`. Line~14 closes the signature.
+
+@@ Federer.EuclideanLebesgueDimensions :: euclidean_lebesgue_measure
+> Definition euclidean_lebesgue_measure
+The Lebesgue measure $\LM^n$ over~$\R^n$~\cite[2.6.5]{Federer1969}.
+
+> (R : realType) n :
+The type~`R` is a~field of real numbers, and the dimension~$n$ is a~natural number.
+
+> set (inner_metric_space (@euclidean_inner_productP R n)) -> \bar R :=
+The value is a~function on the subsets of~$\R^n$ with values in the extended real numbers; here
+$\R^n$ carries the metric `inner_metric_space` of the Euclidean inner product.
+
+> match n as k return set (inner_metric_space (@euclidean_inner_productP R k)) -> \bar R with
+The definition is by cases on~$n$; the clause \rc{as k return} states the type of the value in
+each case.
+
+> | 0 => point_mass R 0
+For $n = 0$ it is the unit mass `point_mass` at the only point of~$\R^0$.
+
+> | k.+1 => @positive_euclidean_lebesgue_measure R k
+> end.
+For $n = k + 1$ it is the member of index~$k$ of the sealed family
+`positive_euclidean_lebesgue_measure`.
+
+@@ Federer.MetricScaleEnvelopeUP :: is_metric_scale_envelope
+> Record is_metric_scale_envelope
+The proposition characterises the size~$\delta$ approximating measure
+of~\cite[2.10.1]{Federer1969}:
+\begin{displaymath}
+    \nu(A) = \inf \bigl\{ \textsum{j \in G}{} \mathrm{cost}(j) : \text{$G \subseteq J$ is
+    countable, $\diam S(j) \le \delta$ for $j \in G$, $A \subseteq \tbcup_{j \in G} S(j)$}
+    \bigr\}
+\end{displaymath}
+for every set~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (J : choiceType)
+The index type~$J$ is a~type with a~choice function, given by the structure `choiceType` of MathComp.
+
+> (S : J -> set X)
+The family~$S$ assigns a~subset $S(j)$ of~$X$ to every $j \in J$.
+
+> (cost : J -> \bar R)
+The function `cost` assigns an~extended real number $\mathrm{cost}(j)$ to every $j \in J$.
+
+> (delta : \bar R)
+The size~$\delta$ is an~extended real number.
+
+> (nu : set X -> \bar R) : Prop := {
+The function~$\nu$ assigns an~extended real number to every subset of~$X$.
+
+> metric_scale_envelope_lower : forall A G, countable G ->
+> (forall j, G j -> extended_metric_diameter (S j)<=delta) ->
+> A `<=` \bigcup_(j in G) S j -> nu A<=nonnegative_sum G cost;
+The first field states that $\nu(A)$ is a~lower bound: $\nu(A) \le \textsum{j \in G}{}
+\mathrm{cost}(j)$ whenever $A \subseteq X$, $G \subseteq J$ is countable, $\diam S(j) \le \delta$
+for $j \in G$, and $A \subseteq \tbcup_{j \in G} S(j)$. The sum is `nonnegative_sum` over~$G$,
+and the diameter is `extended_metric_diameter`.
+
+> metric_scale_envelope_greatest : forall A b,
+> (forall G, countable G ->
+> (forall j, G j -> extended_metric_diameter (S j)<=delta) ->
+> A `<=` \bigcup_(j in G) S j -> b<=nonnegative_sum G cost) -> b<=nu A
+> }.
+The second field states that $\nu(A)$ is the greatest lower bound: every extended real number~$b$
+that is a~lower bound of these sums satisfies $b \le \nu(A)$.
+
+@@ Federer.CircularTrigonometryUP :: is_circular_trigonometry
+> Record is_circular_trigonometry
+The laws characterising sine~$S$, cosine~$C$, their inverses $A$ and~$D$, and the number~$p$.
+Since $S' = C$, $C' = -S$, $S(0) = 0$ and $C(0) = 1$, the functions are the sine and the cosine;
+hence $p$, a~positive zero of~$S$ below which $S$ is positive, equals~$\pi$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S C A D:R->R)
+The functions $S$, $C$, $A$ and~$D$ map~`R` into itself.
+
+> (p:R):Prop:={
+The number~$p$ is a~member of~`R`.
+
+> circular_trig_basic:is_real_trigonometric_system S C A p;
+The functions $S$, $C$, $A$ and the number~$p$ satisfy the laws of
+`is_real_trigonometric_system`.
+
+> circular_trig_unit:forall x,C x^+2+S x^+2= 1;
+The identity $C(x)^2 + S(x)^2 = 1$ holds for every~$x$.
+
+> circular_trig_sine_add:forall x y,S (x+y)=S x*C y+C x*S y;
+The addition formula $S(x + y) = S(x) C(y) + C(x) S(y)$ holds for all $x$ and~$y$.
+
+> circular_trig_cosine_add:forall x y,C (x+y)=C x*C y-S x*S y;
+The addition formula $C(x + y) = C(x) C(y) - S(x) S(y)$ holds for all $x$ and~$y$.
+
+> circular_trig_cosine_even:forall x,C (-x)=C x;
+The function~$C$ is even: $C(-x) = C(x)$ for every~$x$.
+
+> circular_trig_sine_pi:S p= 0;
+The number~$p$ is a~zero of~$S$: $S(p) = 0$.
+
+> circular_trig_cosine_pi:C p= -1;
+The value of~$C$ at~$p$ is $C(p) = -1$.
+
+> circular_trig_sine_positive:forall x,0<x ->x<p ->0<S x;
+The inequality $S(x) > 0$ holds for $0 < x < p$.
+
+> circular_trig_cosine_decreases:forall x y,0<=x ->x<=p ->0<=y ->y<=p ->x<y ->C y<C x;
+The function~$C$ is strictly decreasing on $\{ x : 0 \le x \le p \}$: $C(y) < C(x)$ whenever $0
+\le x < y \le p$.
+
+> circular_trig_acos_range:forall y,-1<=y ->y<= 1 ->0<=D y /\ D y<=p;
+The first property of the inverse cosine: $0 \le D(y) \le p$ for $-1 \le y \le 1$.
+
+> circular_trig_acos_cosine:forall y,-1<=y ->y<= 1 ->C (D y)=y
+> }.
+The second property of the inverse cosine: $C(D(y)) = y$ for $-1 \le y \le 1$.
+
+@@ Federer.EuclideanLebesgue :: positive_euclidean_lebesgue_measure
+> Definition positive_euclidean_lebesgue_measure
+The family of the measures $\LM^{n+1}$, $n = 0, 1, 2, \ldots$, as the member `value` of the
+sealed module `EuclideanLebesgue`.
+
+> (R : realType) := @EuclideanLebesgue.value R.
+The type~`R` is a~field of real numbers; the value is the member `value` of `EuclideanLebesgue`
+at~`R`.
+
+@@ Federer.EuclideanLebesgueSealed :: EuclideanLebesgueSignature
+> Module Type EuclideanLebesgueSignature.
+The signature of the sealed module `EuclideanLebesgue`.
+
+> Parameter value : forall (R : realType) n,
+> set (inner_metric_space (@euclidean_inner_productP R n.+1)) -> \bar R.
+The parameter `value` assigns to a~field~`R` of real numbers and a~natural number~$n$ a~function
+on the subsets of~$\R^{n+1}$ with values in the extended real numbers; here $\R^{n+1}$ carries
+the metric `inner_metric_space` of the Euclidean inner product.
+
+> Parameter laws : forall R : realType, is_euclidean_lebesgue_family (@value R).
+> End EuclideanLebesgueSignature.
+The law states that `value` satisfies `is_euclidean_lebesgue_family`. Line~7 closes the
+signature.
+
+@@ Federer.RealTrigonometryUP :: is_real_trigonometric_system
+> Record is_real_trigonometric_system
+The basic laws of sine~$S$, cosine~$C$, inverse sine~$A$ and the number~$p$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S C A:R->R)
+The functions $S$, $C$ and~$A$ map~`R` into itself.
+
+> (p:R):Prop:={
+The number~$p$ is a~member of~`R`.
+
+> real_trigonometry_pi_positive:0<p;
+The first law is $p > 0$.
+
+> real_sine_zero:S 0= 0;
+The value of~$S$ at~$0$ is $S(0) = 0$.
+
+> real_cosine_zero:C 0= 1;
+The value of~$C$ at~$0$ is $C(0) = 1$.
+
+> real_sine_bound:forall x,`|S x|<= 1;
+The bound $|S(x)| \le 1$ holds for every~$x$.
+
+> real_cosine_bound:forall x,`|C x|<= 1;
+The bound $|C(x)| \le 1$ holds for every~$x$.
+
+> real_sine_odd:forall x,S (-x)= -S x;
+The function~$S$ is odd: $S(-x) = -S(x)$ for every~$x$.
+
+> real_sine_half_period:forall x,S (x+p)= -S x;
+The identity $S(x + p) = -S(x)$ holds for every~$x$.
+
+> real_cosine_half_period:forall x,C (x+p)= -C x;
+The identity $C(x + p) = -C(x)$ holds for every~$x$.
+
+> real_sine_peak:S (p/2)= 1;
+The value of~$S$ at~$p/2$ is $S(p/2) = 1$.
+
+> real_sine_derivative:forall x,has_real_curve_derivative S x (C x);
+The derivative of~$S$ is~$C$, in the sense of `has_real_curve_derivative`: $S'(x) = C(x)$ for
+every~$x$.
+
+> real_cosine_derivative:forall x,has_real_curve_derivative C x (-S x);
+The derivative of~$C$ is~$-S$: $C'(x) = -S(x)$ for every~$x$.
+
+> real_sine_branch_injective:forall x y,
+> -(p/2)<=x -> x<=p/2 -> -(p/2)<=y -> y<=p/2 -> S x=S y -> x=y;
+The function~$S$ is injective on $\{ x : -p/2 \le x \le p/2 \}$.
+
+> real_arcsine_range:forall y,-1<=y -> y<= 1 -> -(p/2)<=A y /\ A y<=p/2;
+The first property of the inverse sine: $-p/2 \le A(y) \le p/2$ for $-1 \le y \le 1$.
+
+> real_arcsine_sine:forall y,-1<=y -> y<= 1 -> S (A y)=y
+> }.
+The second property of the inverse sine: $S(A(y)) = y$ for $-1 \le y \le 1$.
+
+@@ Federer.EuclideanLebesgueUP :: is_euclidean_lebesgue_family
+> Record is_euclidean_lebesgue_family
+The laws characterising the family $\nu_n = \LM^{n+1}$. These laws determine the family by
+induction.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (nu : forall n, set (inner_metric_space (@euclidean_inner_productP R n.+1)) -> \bar R) : Prop := {
+The family~$\nu$ assigns to every natural number~$n$ a~function~$\nu_n$ on the subsets
+of~$\R^{n+1}$ with values in the extended real numbers.
+
+> euclidean_lebesgue_measure_law : forall n, is_measure (@nu n);
+The first law states that each $\nu_n$ is a~measure.
+
+> euclidean_lebesgue_first_law : @nu 0%N =
+> measure_pushforward (@euclidean_one_embed R) (@lebesgue_scalar_measure R);
+The second law states that $\nu_0$ is the image `measure_pushforward` of~$\LM^1$ under the
+identification `euclidean_one_embed` of~$\R$ with~$\R^1$. The term \rc{0\%N} is the natural
+number~$0$.
+
+> euclidean_lebesgue_successor_law : forall n,
+> is_product_measure (@nu n) (@lebesgue_scalar_measure R)
+> (measure_pushforward (@euclidean_split R n.+1) (@nu n.+1))
+> }.
+The third law states that, for every~$n$, the image of $\nu_{n+1}$ under the identification
+`euclidean_split` of $\R^{n+2}$ with $\R^{n+1} \times \R$ is the Cartesian product of $\nu_n$
+and~$\LM^1$ in the sense of `is_product_measure`.
+
+@@ Federer.LebesgueScalarMeasure :: lebesgue_scalar_measure
+> Definition lebesgue_scalar_measure
+The Lebesgue measure $\LM^1$ over~$\R$~\cite[2.5.17]{Federer1969}, as the member `value` of the
+sealed module `LebesgueLine`.
+
+> (R : realType) := @LebesgueLine.value R.
+The type~`R` is a~field of real numbers; the value is the member `value` of `LebesgueLine`
+at~`R`.
+
+@@ Federer.LebesgueLineSealed :: LebesgueLineSignature
+> Module Type LebesgueLineSignature.
+The signature of the sealed module `LebesgueLine`.
+
+> Parameter value : forall R : realType, set R -> \bar R.
+The parameter `value` assigns to every field~`R` of real numbers a~function on the subsets of~`R`
+with values in the extended real numbers.
+
+> Parameter laws : forall R : realType, is_lebesgue_line_measure (@value R).
+> End LebesgueLineSignature.
+The law states that `value` satisfies `is_lebesgue_line_measure`. Line~6 closes the signature.
+
+@@ Federer.LebesgueLineUP :: is_lebesgue_line_measure
+> Record is_lebesgue_line_measure
+The laws characterising~$\LM^1$. A~Borel regular measure with the values of line~9 on intervals
+is unique.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (mu : set R -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~`R`.
+
+> lebesgue_line_measure_law : is_measure mu;
+The first law states that $\mu$ is a~measure.
+
+> lebesgue_line_borel_law : is_borel_regular_measure mu;
+The second law states that $\mu$ is Borel regular.
+
+> lebesgue_line_segment_law : forall a b, a <= b -> mu `[a,b] = (b-a)%:E
+> }.
+The third law states that $\mu ( \{ t : a \le t \le b \} ) = b - a$ whenever $a \le b$; the
+notation \rc{\`{}[a,b]} is the closed interval.

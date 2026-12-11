@@ -1,0 +1,41 @@
+{
+  "item": "5.2.13 (uniform kernel bound)",
+  "status": "partial",
+  "scope": "Federer 5.2.13, p. 551, the uniform kernel bound: Federer's number kappa, obtained by analysing the constructions of 5.2.11 and 5.2.9, is replaced by a compactness argument for the kernel H of 5.2.11. The symbols S^a_u as functions of the coefficients a in R^P, P = m^2 (n-m)^2, the openness of the set W of coefficient families with a positive rank-one bound and the class infinity of [(a,u) |-> (S^a_u)^(-1)(y)] on W x (R^m - {0}); 5.2.9 with a smooth parameter; iterated partial derivatives of a jointly smooth map and their bounds on compact sets; the compact set of coefficients with |a| <= P M and the rank-one bound c; and the bound on S^(m-1), uniform over strongly elliptic forms Y with ellipticity bound c and ||Y|| <= M, for the iterated coordinate directional derivatives of H_v, also for finitely many pairs (v, directions) at once. Pending: the integral bound for D^p E (awaiting E in 5.2.11), the construction of F and the number gamma.",
+  "endpoints": [
+    "Federer.UniformKernelBound.federer_5_2_13_kernel_bound_H",
+    "Federer.UniformKernelBound.federer_5_2_13_kernel_bound_H_family",
+    "Federer.UniformSphereKernel.parametric_sphere_kernel_smooth",
+    "Federer.UniformEllipticCoefficients.coefficient_symbol_inverse_class",
+    "Federer.UniformKernelPartials.iterated_directional_compact_bound",
+    "Federer.UniformKernelBound.uniform_kernel_smooth",
+    "Federer.UniformKernelBound.uniform_compact_set_compact"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 4
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 4,
+      "affected_modules": 4,
+      "entries": 36837,
+      "old_entries": 36830,
+      "audited": 7,
+      "audited_old": 0,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "The helper names euclidean_norm_coordinate_sum (also in EuclideanLebesgueHaar.v) and iterated_partial_step (also in EllipticSymbolProfile.v) recur in other modules; no module imports both. A first audit attempt (21:28:51) stopped before compiling because the old unqualified entry form_coefficients matched the new module as well; the renaming removed the clash."
+}

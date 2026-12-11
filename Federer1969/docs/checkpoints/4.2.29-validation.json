@@ -1,0 +1,100 @@
+{
+  "item": "4.2.29, holomorphic chains and positive blocks on pp. 434–435",
+  "status": "Validated",
+  "scope": "The original locally rectifiable holomorphic chains, their subgroup and positive addition, the canonically oriented variety current, and local signed blocks with the exact variation and positivity conclusions.",
+  "modules_in_dependency_order": [
+    "CurrentScaledVariationAndOrientation",
+    "CurrentDisjointCarrierVariation",
+    "CurrentOpenCarriedRestriction",
+    "CurrentAmbientBlockSumRestriction",
+    "CurrentAmbientOpenTrace",
+    "CurrentBlockLocalRestriction",
+    "CurrentOpenBlockSumVariation",
+    "HolomorphicChainUP",
+    "HolomorphicOpenPositiveTrace",
+    "HolomorphicNegativeBlockCoefficient",
+    "HolomorphicBlockSign",
+    "HolomorphicAdditionOnBlocks",
+    "HolomorphicChainSupportDepth",
+    "HolomorphicChainLocalStrata",
+    "HolomorphicFunctionalTranslation",
+    "HolomorphicPairedComponents",
+    "HolomorphicPairedStratumGeometry",
+    "HolomorphicVarietyCurrentMeasure",
+    "HolomorphicChainBlockPreparation",
+    "HolomorphicChainGroup",
+    "SubmanifoldOrientationZeroRectifiable",
+    "SubmanifoldOrientationNormalized",
+    "SubmanifoldLocalOrientingField",
+    "HolomorphicTangentStability",
+    "HolomorphicWirtingerCalibration",
+    "HolomorphicTangentOrientation",
+    "HolomorphicLocalPositiveOrientation",
+    "HolomorphicZeroPositiveUnit",
+    "HolomorphicRegularOrientingField",
+    "HolomorphicStratumPositiveCurrent",
+    "HolomorphicStratumBlockFamily",
+    "HolomorphicStratumComparison",
+    "HolomorphicStratumOpenPrefix",
+    "HolomorphicStratumDescendingSum",
+    "HolomorphicStratumDescent",
+    "HolomorphicChainLocalBlockAction",
+    "LocallyRectifiableCurrentRepresentation",
+    "LocallyRectifiableZeroPoint",
+    "HolomorphicChainLocalPointBlock",
+    "HolomorphicChainLocalDecomposition",
+    "HolomorphicPositiveLocality",
+    "HolomorphicChainPositiveAddition",
+    "HolomorphicRegularLocusManifold",
+    "SubmanifoldComponentsUnion",
+    "HolomorphicVarietyCurrentGeometry",
+    "HolomorphicVarietyCurrentCarrier",
+    "HolomorphicVarietyCurrentBoundary",
+    "HolomorphicVarietyCurrent"
+  ],
+  "leaf_modules": [
+    "HolomorphicChainLocalDecomposition",
+    "HolomorphicChainPositiveAddition",
+    "HolomorphicVarietyCurrent"
+  ],
+  "endpoints": [
+    "Federer.HolomorphicChainGroup.federer_4_2_29_holomorphic_chain_subgroup",
+    "Federer.HolomorphicVarietyCurrent.federer_4_2_29_variety_current",
+    "Federer.HolomorphicVarietyCurrent.federer_4_2_29_all_regular_variation",
+    "Federer.HolomorphicChainLocalDecomposition.federer_4_2_29_local_decomposition",
+    "Federer.HolomorphicChainLocalDecomposition.federer_4_2_29",
+    "Federer.HolomorphicChainPositiveAddition.federer_4_2_29_holomorphic_chain_positive_add",
+    "Federer.HolomorphicChainUP.is_holomorphic_chain",
+    "Federer.HolomorphicChainUP.is_holomorphic_chain_positive",
+    "Federer.HolomorphicRegularOrientingField.holomorphic_regular_orienting_field",
+    "Federer.HolomorphicStratumBlockFamily.is_positive_holomorphic_block"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 48,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 48,
+      "affected_modules": 48,
+      "entries": 37534,
+      "old_entries": 37524,
+      "audited": 10,
+      "audited_old": 0,
+      "audited_new": 10,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The listed kernel leaves together cover all newly registered modules."
+}

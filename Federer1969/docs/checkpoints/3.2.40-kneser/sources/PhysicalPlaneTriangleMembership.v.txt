@@ -1,0 +1,84 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: physical source triangles
+    retain their actual vertices and fit in the width-times-height
+    rectangles used for the lateral area estimate. These are consequences
+    of the independent coordinate laws. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane MetricCartesianProductUP PhysicalPlaneTriangleUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [physical_plane_triangle_source_exists]: supporting
+    local existence of the physical triangular source in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. The coordinate set
+    is only a witness for the independently stated laws. Its hull
+    and nondegeneracy are established separately. *)
+Theorem physical_plane_triangle_source_exists (R : realType) (h d : R) :
+  exists W, is_physical_plane_triangle h d W.
+Proof.
+exists [set x : inner_metric_space (@euclidean_inner_productP R 2) |
+  0<=euclidean_real_plane_first x<=h /\
+  `|euclidean_real_plane_second x|<=(d/h)*euclidean_real_plane_first x].
+by move=> x.
+Qed.
+
+(** Source for [physical_plane_triangle_vertices_in_source]: supporting
+    inclusion of all three original source vertices in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. Zero transverse
+    width is allowed for this inclusion; nondegeneracy later requires d>0. *)
+Theorem physical_plane_triangle_vertices_in_source (R : realType) (h d : R)
+    (v : 'I_3 -> R_n R 2)
+    (W : set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  0<h -> 0<=d -> is_physical_plane_triangle_vertices h d v ->
+  is_physical_plane_triangle h d W -> forall i, W (v i).
+Proof.
+move=> hh hd [hv0 hv1 hv2] hW.
+have hPair (t s : R) : W (euclidean_real_plane_pair t s) <->
+    0<=t<=h /\ `|s|<=(d/h)*t.
+  by rewrite hW
+    (metric_product_first_pair (@euclidean_real_plane_is_metric_product R))
+    (metric_product_second_pair (@euclidean_real_plane_is_metric_product R)).
+have hZero : W (euclidean_real_plane_pair 0 0).
+  apply: (hPair 0 0).2; split.
+  - by rewrite lexx (ltW hh).
+  - by rewrite normr0 mulr0.
+have hD : (d/h)*h=d by rewrite divfK // gt_eqF.
+have hLeft : W (euclidean_real_plane_pair h (-d)).
+  apply: (hPair h (-d)).2; split.
+  - by rewrite (ltW hh) lexx.
+  - by rewrite normrN (ger0_norm hd) hD.
+have hRight : W (euclidean_real_plane_pair h d).
+  apply: (hPair h d).2; split.
+  - by rewrite (ltW hh) lexx.
+  - by rewrite (ger0_norm hd) hD.
+move=> i; case: (unliftP (ord0 : 'I_3) i)=> [j ->|->]; last by rewrite hv0.
+case: (unliftP (ord0 : 'I_2) j)=> [k ->|->]; last by rewrite hv1.
+have he : lift (ord0 : 'I_3) (lift (ord0 : 'I_2) k)=(ord_max : 'I_3).
+  apply: val_inj; by rewrite (ord1 k).
+by rewrite he hv2.
+Qed.
+
+(** Source for [physical_plane_triangle_in_rectangle]: supporting
+    actual width-times-height area bound in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Every point of the original
+    triangular source lies in its physical rectangle [0,h] times [-d,d]. *)
+Theorem physical_plane_triangle_in_rectangle (R : realType) (h d : R)
+    (W : set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  0<h -> 0<=d -> is_physical_plane_triangle h d W ->
+  W `<=` [set x | 0<=euclidean_real_plane_first x<=h /\
+    -d<=euclidean_real_plane_second x<=d].
+Proof.
+move=> hh hd hW x hx.
+have [ht hCone] := (hW x).1 hx; split; first exact ht.
+have hq : 0<=d/h by rewrite divr_ge0 //; exact: ltW hh.
+have hD : (d/h)*h=d by rewrite divfK // gt_eqF.
+have hAbs := le_trans hCone (ler_wpM2l hq (andP ht).2).
+rewrite hD in hAbs.
+by rewrite -ler_norml.
+Qed.

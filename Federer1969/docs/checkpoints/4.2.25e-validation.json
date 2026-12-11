@@ -1,0 +1,52 @@
+{
+  "item": "4.2.25 (e)",
+  "status": "complete for part (e); parts (a)-(c) (4.2.25a) and (d) (4.2.25d) complete earlier; item 4.2.25 in progress",
+  "scope": "Federer 4.2.25, p. 421, part (e): \"We see from 4.1.31 and 4.2.16 that if B is a connected m dimensional submanifold of class 1 of R^n, zeta is an m-vectorfield orienting B and the current (H^m restricted to B) wedge zeta is normal, then this current is integral and indecomposable\" (federer_4_2_25_submanifold : submanifold_indecomposable_statement). The statement has m = j + 1 > 0, since 4.1.31, p. 389, defines orienting fields only \"Assuming m > 0\"; it states explicitly the hypothesis H^m(B cap K) < oo for every compact K, the presupposition under which (H^m restricted to B) wedge zeta is a current (4.1.7, pp. 357-358) and the hypothesis of 4.1.31(1); T is any current with the action of (H^m restricted to B) wedge zeta, unique by 4.1.31. Integrality follows from the proof of 4.1.31(1) with K = spt T and from 4.2.16(2) (submanifold_orientation_integral). For the indecomposability, a decomposition T = Q + D with N(T) = N(Q) + N(D) has additive masses and boundary masses, hence spt Q, spt D c spt T c Clos B and spt dQ, spt dD c R^n ~ B (submanifold_part_support, with the variation measures of 4.1.7, p. 358); 3.1.20 makes (spt Q) ~ B closed (submanifold_closure_difference_closed); 4.1.31(2) with its integer postscript on p. 390 gives nonzero integers k, l with spt(Q - kT), spt(D - lT) c R^n ~ B (submanifold_part_coefficient); the mass lower bound (submanifold_orientation_mass_lower) forces M(T) = 0, contrary to B c spt T (submanifold_orientation_support_contains). All theorems are unconditional. The rest of 4.2.25 (the example in R^3 and the irreducible members of I_n(R^n) by 4.5.9(13)) is not part of this checkpoint.",
+  "modules_in_dependency_order": [
+    "IndecomposableSubmanifoldPart",
+    "IndecomposableSubmanifoldClosure",
+    "IndecomposableSubmanifoldOrientation",
+    "IndecomposableSubmanifoldIntegral",
+    "IndecomposableSubmanifoldTheorem"
+  ],
+  "leaf_modules": [
+    "IndecomposableSubmanifoldTheorem"
+  ],
+  "endpoints": [
+    "Federer.IndecomposableSubmanifoldTheorem.federer_4_2_25_submanifold",
+    "Federer.IndecomposableSubmanifoldIntegral.submanifold_orientation_integral",
+    "Federer.IndecomposableSubmanifoldTheorem.submanifold_orientation_indecomposable",
+    "Federer.IndecomposableSubmanifoldOrientation.submanifold_orientation_mass_lower",
+    "Federer.IndecomposableSubmanifoldPart.submanifold_part_support",
+    "Federer.IndecomposableSubmanifoldClosure.submanifold_closure_difference_closed",
+    "Federer.IndecomposableSubmanifoldOrientation.submanifold_orientation_support_contains"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 5,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found from the imports of the new modules, closes over all 5 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 5,
+      "affected_modules": 5,
+      "entries": 37167,
+      "old_entries": 37160,
+      "audited": 7,
+      "audited_old": 0,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

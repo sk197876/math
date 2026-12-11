@@ -1,0 +1,57 @@
+{
+  "item": "4.2.27",
+  "status": "complete",
+  "scope": "Federer 4.2.27, p. 432: the localisation of 4.2.16(3). The proposition: if X in script-F_m(R^n), a in R^n and there exists Y in D_m(R^n) with M(Y) < oo and a notin spt(X - Y), then there exists Z in script-R_m(R^n) with a notin spt(X - Z) (federer_4_2_27). The proof uses only that Y is representable by integration (flat_chain_localisation_representable, which also gives r > 0 with spt(X - Z) c {x : |x - a| >= r} and Z = R + dS_1 with R rectifiable and S_1 integral). Federer's proof is followed with the weight u(x) = max{0, rho - |x - a|} and the open balls U(a, rho - s), rho/2 < s < rho, for the superlevel slices of 4.2.1, a cutoff alpha in E^0(R^n) with alpha = 1 on B(a, rho/2) and spt alpha disjoint from spt(X - Y), and 4.2.16(3) applied with a closed ball. The proposition in an open subset U of R^n, as Federer applies it (flat_chain_localisation_open), with 4.2.16(2) carried to U through the image under the inclusion (4.1.14) and the open restriction (flat_chain_localisation_open_boundary_rectifiable). The supplement to 4.1.31(2): r is an integer in case Gamma in script-F_m^loc(U) (federer_4_2_27_supplement: for every zeta orienting C, a nonzero integer k with the germ condition of the registered 4.1.31(2); federer_4_2_27_supplement_positive: a positive integer q for some orientation, C c spt Gamma, and every constancy patch has coefficient q), in degree m >= 1 (m > 0 as in 4.1.31), through copies of the registered integer theorems of 4.1.31(2) (SubmanifoldConstancyPatchInteger.v, SubmanifoldComponentIntegerConstancy.v) in which local rectifiability at the base point of a constancy patch is replaced by the proposition in U (flat_chain_localisation_patch_rectifiable). All are unconditional; they rest on the registered 4.2.1, 4.2.16 and 4.1.31(2).",
+  "modules_in_dependency_order": [
+    "FlatChainLocalisation",
+    "FlatChainLocalisationTransfer",
+    "FlatChainLocalisationOpen",
+    "FlatChainLocalisationPatch",
+    "FlatChainLocalisationInteger",
+    "FlatChainLocalisationSupplement"
+  ],
+  "leaf_modules": [
+    "FlatChainLocalisationSupplement"
+  ],
+  "endpoints": [
+    "Federer.FlatChainLocalisation.federer_4_2_27",
+    "Federer.FlatChainLocalisation.flat_chain_localisation_representable",
+    "Federer.FlatChainLocalisationOpen.flat_chain_localisation_open",
+    "Federer.FlatChainLocalisationSupplement.federer_4_2_27_supplement",
+    "Federer.FlatChainLocalisationSupplement.federer_4_2_27_supplement_positive",
+    "Federer.FlatChainLocalisationTransfer.flat_chain_localisation_open_boundary_rectifiable",
+    "Federer.FlatChainLocalisationOpen.flat_chain_localisation_open_superlevel_normal_ae",
+    "Federer.FlatChainLocalisationPatch.flat_chain_localisation_patch_germ",
+    "Federer.FlatChainLocalisationPatch.flat_chain_localisation_patch_rectifiable",
+    "Federer.FlatChainLocalisationInteger.flat_chain_localisation_patch_integer",
+    "Federer.FlatChainLocalisationInteger.flat_chain_localisation_patch_positive_integer"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 6,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found from the imports of the new modules, closes over all 6 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 6,
+      "affected_modules": 6,
+      "entries": 37142,
+      "old_entries": 37131,
+      "audited": 11,
+      "audited_old": 0,
+      "audited_new": 11,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

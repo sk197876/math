@@ -1,0 +1,37 @@
+{
+  "item": "4.1.33",
+  "status": "passed",
+  "scope": "The complementary Hodge pairing for an integration-representable current and the divergence identity for the boundary of a locally normal current.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 9,
+    "affected_modules": 9,
+    "entries": 36121,
+    "old_entries": 36086,
+    "audited": 35,
+    "audited_old": 0,
+    "audited_new": 35,
+    "unresolved_names": 0,
+    "closed": 2,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 36086,
+  "new_theories": 8,
+  "kernel_consumers": [
+    "FedererTests.HodgeCurrentEndpointExamples"
+  ]
+}

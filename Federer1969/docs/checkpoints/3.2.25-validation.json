@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.25",
+  "theory_modules": 11,
+  "public_exports": 11,
+  "regressions": 2,
+  "regression_support_lemmas": 2,
+  "scope": "The full measurable-orientation lemma of Federer 3.2.25, p. 261: every finite (H^m,m)-rectifiable W in R^n, without a W-measurability premise, has an H^m restricted-to-W measurable partial field of simple unit m-vectors. Every defined value is simple and unit; its associated m-dimensional vector subspace is the exact approximate tangent almost everywhere on W. The actual domain is contained in W, without outside defaults. All natural dimensions, including the literal empty-product convention in degree zero, are retained.",
+  "proof_route": "Fix the standard unit top word. The induced differential word is nonzero for an injective chart differential, and its associated space equals the exact image by 1.6.1. Normalization is Borel by continuity off zero; the vector word is continuous in the operator norm. Generalize the exact Borel differential expression to arbitrary Borel topological targets. Existing opaque extension and same-bound inverse laws give Borel local fields on compact chart images. Exact countable disjoint partial-graph gluing adds no outside value. Actual differential uniqueness and 3.2.19 give the tangent law. For nonmeasurable W, construct a Borel finite rectifiable measure hull; its measurable-test law on open directional cones and closed balls gives pointwise approximate-tangent equality, without assuming the hull difference null. Transfer the Borel field and exceptional sets and restrict its graph conullly to W.",
+  "erratum_correction": "Erratum p. 5, book p. 261 line 4: H^m almost everywhere in the tangent clause.",
+  "audit": {
+    "changed_modules": 13,
+    "affected_modules": 13,
+    "entries": 19024,
+    "old_entries": 18995,
+    "audited": 152,
+    "audited_old": 123,
+    "audited_new": 29,
+    "unresolved_names": 0,
+    "closed": 1,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "coverage_qualification": "The deferred 2.10.46 remains deferred. Items 3.2.26–3.2.49 remain pending; unregistered drafts are not certified here."
+}

@@ -1,0 +1,75 @@
+{
+  "item_code": "3321",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 23,
+        "affected_modules": 23,
+        "entries": 23207,
+        "old_entries": 23162,
+        "audited": 45,
+        "audited_old": 0,
+        "audited_new": 45,
+        "unresolved_names": 0,
+        "closed": 5,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.DivergingCantorSquareExamples"
+  ],
+  "theories": [
+    "ScheduledPowerCantorSetUP",
+    "ScheduledPowerCantorSetExistence",
+    "ScheduledPowerCantorSetSealed",
+    "DivergingCantorScheduleUP",
+    "PowerCantorWidthLawsUP",
+    "PowerCantorWidthExistence",
+    "PowerCantorUniformGapScalar",
+    "PowerCantorWidthBounds",
+    "PowerCantorLevelPointGap",
+    "ScheduledCantorBallPiece",
+    "ScheduledCantorIntervalPieceSimilarity",
+    "ScheduledCantorSquarePieceSimilarity",
+    "ScheduledCantorSquarePieceMass",
+    "PositiveBaseRealPowerIteration",
+    "SparseCantorDensityScalar",
+    "RealMetricDensities",
+    "ScheduledCantorSparseDensity",
+    "NaturalNegativePowerCutoff",
+    "DivergingScheduleSparseScales",
+    "ScheduledCantorLowerDensityZero",
+    "DivergingCantorSquareExample",
+    "ScheduledCriticalOrdinaryDensity"
+  ],
+  "scope": "Federer 3.3.21, p. 309: original arbitrary diverging Cantor schedules, compact actual square of positive finite Gamma-normalized real-degree Hausdorff mass and vanishing original lower density at every centre.",
+  "mathematical_statements": [
+    "Independent original factor and original scalar-width laws precede local existence and an opaque original factor seal. Every real 0<m<1 and every original n_j>=2 tending to infinity remain. No monotonicity, convergence rate, density estimate, replacement carrier or supplied self-similarity premise.",
+    "Original Phi laws give exact w_(j+1)=w_j n_j^(-1/m), positive decreasing unit-root widths and kappa=1-2*2^(-1/m)>0. Actual same-parent and different-parent intervals yield the uniform all-level point separation kappa*w_j and the sharper next-level separation kappa*w_j/n_j.",
+    "At the actual original radius r_j=kappa*w_j/(3*n_j), the original square intersected with the original closed ball is empty or contained in one actual original level j+1 square. Original centres are arbitrary. Actual Euclidean coordinate distance bounds and the proved original gaps discharge all containment premises.",
+    "Original positive affine Phi transport, original recursion uniqueness and restricted limit identity identify every original factor piece with the actual factor for the shifted arbitrary original schedule. One local actual tail pair gives both factor identities and the original square piece similarity. Actual positive Euclidean Lipschitz scaling and the preceding original real-degree mass bounds give the genuine piece mass estimate.",
+    "The real-degree ball quotient uses actual Gamma normalization and the sealed order limits over ALL positive real radii; exact natural-degree compatibility is proved. Exact positive scalar cancellation bounds each sparse-radius quotient by K(m)*n_j^(2m-2). Divergence alone makes both actual radii and these bounds small at every prescribed cutoff and error.",
+    "Nonnegativity and cofinal small original radii prove the actual lower 2m-density is zero at EVERY original centre. Hence the original almost-everywhere conclusion follows. Actual original compactness and strict positive finite H^(2m) mass are retained."
+  ],
+  "regressions": [
+    "Actual original n_j=j+2 at m=1/2: original zero corner belongs to E, ordinary H1(E) is positive finite and ordinary lower one-density is zero there.",
+    "Actual nonmonotone schedule n_j=j+2 at odd j and 2j+4 at even j, with n0=4>n1=3, at m=3/4: actual H^(3/2) mass is positive finite and actual lower real-degree density is zero at every centre.",
+    "Actual n_j=j+2 at m=1/3: positive finite actual H^(2/3) mass and vanishing actual lower density at every centre retain the full subcritical range."
+  ],
+  "proof_departures": [
+    "Expand the printed construction into actual original width, separation, shifted-piece similarity, mass and cofinal-radius estimates. The all-centre density conclusion strengthens the printed almost-everywhere conclusion without an additional premise."
+  ]
+}

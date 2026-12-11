@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.19",
+  "theory_modules": 16,
+  "public_exports": 16,
+  "regressions": 2,
+  "scope": "The entire theorem of Federer 3.2.19, p. 256: almost everywhere on an H^m measurable finite-mass (H^m,m) rectifiable W, density of H^m restricted to W is one and its approximate tangent is exactly an m-dimensional Grassmann subspace. Every Lipschitz partial map with domain W has an approximate differential almost everywhere, with exactly that approximate tangent as partial domain. Each function may have its own exceptional set. The supporting chart theorem preserves the actual differential and exact partial precomposition identity. All natural dimensions, including zero, are retained.",
+  "audit": {
+    "changed_modules": 18,
+    "affected_modules": 18,
+    "entries": 18640,
+    "old_entries": 18612,
+    "audited": 135,
+    "audited_old": 107,
+    "audited_new": 28,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Retain the printed 3.2.18 chart proof, source density, Rademacher, null-image transport and 3.2.17. Prove exact full-density test-family equality under zero omitted density and derive the relative-to-approximate differential identity on original partial graphs. Transport spherical almost-everywhere upper and off-set density conclusions to Hausdorff measure. The final reciprocal-lambda limit uses the elementary inverse-power bound (1+t)^(-p)>=1-p*t and the Archimedean reciprocal lemma."
+}

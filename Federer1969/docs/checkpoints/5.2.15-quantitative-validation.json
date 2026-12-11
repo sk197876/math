@@ -1,0 +1,88 @@
+{
+  "item": "5.2.15, quantitative form (MK2.tex, Theorem 6.29, thm:ho)",
+  "status": "complete",
+  "modules_in_dependency_order": [
+    "HoStatement",
+    "HoScaledNormLaws",
+    "HoScaledNormProduct",
+    "HoOrderBound",
+    "HoOrderChain",
+    "HoOrderJet",
+    "HoLegendre",
+    "HoQualitative",
+    "HoHomogCylinder",
+    "HoInteriorLocal",
+    "HoInteriorEstimate",
+    "HoInteriorBounds",
+    "HoJetPartials",
+    "HoQ2Setup",
+    "HoLimitClosure",
+    "HoQ2Estimate",
+    "HoLinearStepEstimate",
+    "HoOmegaBound",
+    "HoStepEstimate",
+    "HoTheoremArith",
+    "HoTheoremSkeleton",
+    "HoTheoremBase",
+    "HoHomogBall",
+    "HoHomogBase",
+    "HoOrderLift",
+    "HoIngredientBounds",
+    "HoHomogChain",
+    "HoStepProofArith",
+    "HoStepProofData",
+    "HoHomogStep",
+    "HoTheorem",
+    "HoHomogTheorem",
+    "HoStepProof",
+    "Federer5215Quantitative"
+  ],
+  "endpoints": [
+    "Federer.Federer5215Quantitative.federer_5_2_15_quantitative",
+    "Federer.Federer5215Quantitative.federer_5_2_15_quantitative_of_5_2_14",
+    "Federer.HoTheorem.federer_5_2_15_quantitative_of_5_2_14_steps",
+    "Federer.HoStepProof.ho_step_hypothesis_of_5_2_14",
+    "Federer.HoHomogTheorem.ho_homog_hypothesis_of_5_2_14",
+    "Federer.HoHomogTheorem.ho_homog_hypothesis_holds",
+    "Federer.HoTheoremBase.ho_estimate_two",
+    "Federer.HoHomogBase.ho_homog_two",
+    "Federer.HoInteriorBounds.ho_interior_estimate",
+    "Federer.HoLinearStepEstimate.ho_linear_step_estimate",
+    "Federer.HoQ2Estimate.ho_q2_estimate",
+    "Federer.HoStepEstimate.ho_step_jet_estimate",
+    "Federer.HoOmegaBound.ho_omega_order_bound",
+    "Federer.HoScaledNormProduct.ho_scaled_norm_product",
+    "Federer.HoLegendre.ho_legendre_set_bound",
+    "Federer.HoQualitative.ho_conclusions_of_5_2_14",
+    "Federer.HoQualitative.ho_homogeneous_omega_first"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 34,
+    "warnings": "four inconsistent-scopes warnings (argument j): HoOrderJet.v line 151, HoOrderLift.v line 167, HoHomogChain.v lines 97 and 326; the build has no warning gate"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "Federer5215Quantitative is the only new module not imported by another new module; the recursive check covers all 34 and their dependencies. The same module is in the check target of the Makefile."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 34,
+      "affected_modules": 34,
+      "entries": 36920,
+      "old_entries": 36903,
+      "audited": 17,
+      "audited_old": 0,
+      "audited_new": 17,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules, and none matches an old unqualified entry of tests/Assumptions.v. Section hypotheses (Hypothesis inside Section) are discharged at section end; the audit shows only the boolp axioms."
+}

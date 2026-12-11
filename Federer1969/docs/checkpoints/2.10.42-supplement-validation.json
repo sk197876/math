@@ -1,0 +1,42 @@
+{
+  "item": "2.10.42",
+  "scope": "Original spherical/Hausdorff Jung comparison in every nonnegative real degree, with the printed coefficient and all boundary cases",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 4,
+    "affected_modules": 4,
+    "entries": 27849,
+    "old_entries": 27840,
+    "audited": 9,
+    "audited_old": 0,
+    "audited_new": 9,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 3,
+  "new_regressions": 3,
+  "source_route": [
+    "existing real-power small positive gauge enlargement",
+    "existing original Jung minimum containing ball",
+    "existing weighted metric scale-envelope comparison",
+    "existing real-power square-root identity gives the exact printed coefficient",
+    "existing spherical/Hausdorff comparison and singleton cost bound supply the zero-dimensional endpoint"
+  ],
+  "coverage_qualification": "No target measurability, boundedness, finite-mass, positive degree or positive ambient dimension is imposed. Strictly positive spherical radii remain. Explicit user deferrals remain."
+}

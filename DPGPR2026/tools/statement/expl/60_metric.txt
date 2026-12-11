@@ -1,0 +1,990 @@
+
+@@ ctx Federer.InnerMetric :: 1
+> Section Metric.
+The section~\rc{Metric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Local Notation M := (inner_metric_space hB).
+The abbreviation `M` stands for the type `inner_metric_space hB`, which is~`V` under another name;
+the section attaches to it the distance $|x - y|$ of the inner product~`B`.
+
+
+@@ Federer.InnerMetric :: inner_metric_space
+> Definition inner_metric_space
+The vector space~$V$ regarded as a~metric space with the distance $|x - y|$ of the inner
+product~$B$~\cite[1.7.1]{Federer1969}. For $V = \R^{\adim}$ with the Euclidean inner product this
+is the abbreviation `RnM` of the other files.
+
+> (R : rcfType)
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~member of~`R` to every pair of members of~$V$.
+
+> (_ : is_inner_product B) : Type := V.
+The unnamed argument is a~proof that $B$ is an~inner product (`is_inner_product`). The type
+is~$V$ itself; the name and the argument serve to attach the structures declared below.
+
+@@ Federer.InnerMetric :: HB.instance@25
+> HB.instance Definition _
+The vector space structure of~$V$ is copied to `inner_metric_space hB`. A~declaration
+\rc{HB.instance} registers a~structure on a~type; Rocq then finds it without being told, wherever
+an~operation of that structure is applied to the type.
+
+> (R : rcfType)
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~member of~`R` to every pair of members of~$V$.
+
+> (hB : is_inner_product B) :=
+The proof `hB` that $B$ is an~inner product is the argument of `inner_metric_space`.
+
+> GRing.Lmodule.copy (inner_metric_space hB) V.
+The command `GRing.Lmodule.copy` transfers the vector space structure of~$V$ to the name
+`inner_metric_space hB`.
+
+@@ Federer.InnerMetric :: inner_distance
+> Definition inner_distance
+The distance $|x - y|$, with the norm `inner_norm`.
+
+> (x y : M) := inner_norm hB (x-y).
+For points $x$ and~$y$ of `M`, which is `inner_metric_space hB` in this section, the value is
+$|x - y|$, where `inner_norm hB` is the norm given by~$B$.
+
+@@ Federer.InnerMetric :: inner_distancexx
+> Lemma inner_distancexx x : inner_distance x x = 0.
+The distance of a~point from itself is~$0$.
+
+@@ Federer.InnerMetric :: inner_distance_separates
+> Lemma inner_distance_separates x y :
+Points at distance~$0$ are equal.
+
+> inner_distance x y = 0 ->
+The hypothesis states that the distance of $x$ and~$y$ is~$0$.
+
+> x = y.
+The conclusion is $x = y$.
+
+@@ Federer.InnerMetric :: inner_distance_sym
+> Lemma inner_distance_sym x y : inner_distance x y = inner_distance y x.
+The distance is symmetric.
+
+@@ Federer.InnerMetric :: inner_distance_triangle
+> Lemma inner_distance_triangle y x z :
+> inner_distance x z <= inner_distance x y + inner_distance y z.
+The triangle inequality.
+
+@@ Federer.InnerMetric :: HB.instance@68
+> HB.instance Definition _ := isMetric.Build R M
+> inner_distancexx inner_distance_separates inner_distance_sym inner_distance_triangle.
+The metric space structure of `inner_metric_space hB` (`M` in this section): the factory
+\rc{isMetric.Build} of MathComp Analysis receives the four preceding lemmas, whose statements
+name the distance `inner_distance`. The topology, the open sets and the compact sets of the type
+are derived by MathComp from this distance.
+
+@@ ctx Federer.NormMetric :: 1
+> Section Metric.
+The section~\rc{Metric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable N : V -> R.
+The function~`N` maps~`V` into~`R`; it is the norm of~`V`.
+
+> Hypothesis hN : is_real_norm N.
+The proof~`hN` certifies that~`N` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation M := (real_norm_metric_space hN).
+The abbreviation `M` stands for the type `real_norm_metric_space hN`, which is~`V` under another
+name, with the distance $N(x - y)$.
+
+
+@@ Federer.NormMetric :: real_norm_metric_space
+> Definition real_norm_metric_space
+The vector space~$V$ regarded as a~metric space with the distance $N(x - y)$ of a~norm~$N$.
+In~\ref{@dgpr_theorem_1_6@} it occurs as `real_norm_metric_space hNn`; this type and
+`inner_metric_space hBn` are two names for~$\R^{\adim}$ with the same distance.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (N : V -> R)
+The function~$N$ assigns a~member of~`R` to every member of~$V$.
+
+> (_ : is_real_norm N) : Type := V.
+The unnamed argument is a~proof that $N$ is a~norm (`is_real_norm`). The type is~$V$ itself.
+
+@@ Federer.NormMetric :: HB.instance@21
+> HB.instance Definition _
+The vector space structure of~$V$ is copied to `real_norm_metric_space hN`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (N : V -> R)
+The function~$N$ assigns a~member of~`R` to every member of~$V$.
+
+> (hN : is_real_norm N) :=
+The proof `hN` that $N$ is a~norm is the argument of `real_norm_metric_space`.
+
+> GRing.Lmodule.copy (real_norm_metric_space hN) V.
+The command `GRing.Lmodule.copy` transfers the vector space structure of~$V$ to the name
+`real_norm_metric_space hN`.
+
+@@ Federer.NormMetric :: real_norm_distance
+> Definition real_norm_distance
+The distance $N(x - y)$.
+
+> (x y : M) := N (x-y).
+For points $x$ and~$y$ of `M`, which is `real_norm_metric_space hN` in this section, the value is
+$N(x - y)$.
+
+@@ Federer.NormMetric :: real_norm_distance_self
+> Lemma real_norm_distance_self x : real_norm_distance x x = 0.
+The distance of a~point from itself is~$0$.
+
+@@ Federer.NormMetric :: real_norm_distance_separates
+> Lemma real_norm_distance_separates x y :
+Points at distance~$0$ are equal.
+
+> real_norm_distance x y = 0 ->
+The hypothesis states that $N(x - y) = 0$.
+
+> x = y.
+The conclusion is $x = y$.
+
+@@ Federer.NormMetric :: real_norm_distance_symmetric
+> Lemma real_norm_distance_symmetric x y : real_norm_distance x y = real_norm_distance y x.
+The distance is symmetric.
+
+@@ Federer.NormMetric :: real_norm_distance_triangle
+> Lemma real_norm_distance_triangle y x z :
+> real_norm_distance x z <= real_norm_distance x y + real_norm_distance y z.
+The triangle inequality.
+
+@@ Federer.NormMetric :: HB.instance@61
+> HB.instance Definition _ := isMetric.Build R M
+> real_norm_distance_self real_norm_distance_separates
+> real_norm_distance_symmetric real_norm_distance_triangle.
+The metric space structure of `real_norm_metric_space hN`, with the distance
+`real_norm_distance`.
+
+@@ Federer.PartialFunctionUP :: partial_function
+> Record partial_function
+A~function defined on a~subset of~$X$ with values in~$Y$, given by its graph: a~relation between
+$X$ and~$Y$ together with a~proof that it relates each point to at most one value. Federer's
+functions with $\dmn f \subseteq X$ are rendered in this way; no value is assigned outside the
+domain.
+
+> (X Y : Type) := {
+The types $X$ and~$Y$ contain the arguments and the values; the fields of the record follow.
+
+> partial_function_graph : X -> Y -> Prop;
+The field `partial_function_graph` is the graph, a~relation between $X$ and~$Y$. For a~partial
+function~$f$ the proposition `partial_function_graph f x y` reads $f(x) = y$.
+
+> partial_function_single_valued : forall x y z,
+> partial_function_graph x y -> partial_function_graph x z -> y = z
+> }.
+The field `partial_function_single_valued` states that the graph relates each point to at most
+one value: if $f(x) = y$ and $f(x) = z$, then $y = z$.
+
+@@ Federer.PartialFunctionUP :: partial_function_domain
+> Definition partial_function_domain
+The domain $\dmn f$ of a~partial function~$f$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y) : set X :=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~subset of~$X$.
+
+> [set x | exists y, partial_function_graph f x y].
+The value is the set of points related to some value, that is, the set of the points~$x$ with
+$f(x) = y$ for some~$y$.
+
+@@ Federer.PartialFunctionUP :: partial_function_preimage
+> Definition partial_function_preimage
+The inverse image $f^{-1} [ A ] = \dmn f \cap \{ x : f(x) \in A \}$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (A : set Y) : set X :=
+For a~subset~$A$ of~$Y$ the value is a~subset of~$X$.
+
+> [set x | exists y, partial_function_graph f x y /\ A y].
+The value is the set of the points~$x$ with $f(x) = y$ for some $y \in A$.
+
+@@ Federer.ExtendedRealOrderTopology :: extended_real_line
+> Definition extended_real_line
+The extended real numbers $\{ t : -\infty \le t \le \infty \}$ as a~topological space with the
+order topology.
+
+> (R : realType) : topologicalType :=
+For a~field~`R` of real numbers (`realType`) the value is a~topological space
+(`topologicalType`).
+
+> [the topologicalType of order_topology (\bar R)].
+The value is the topological structure registered on `order_topology (\bar R)`. The type `\bar R`
+is that of MathComp; `order_topology` attaches the topology.
+
+@@ Federer.ExtendedSupremumUP :: is_extended_supremum
+> Record is_extended_supremum
+The extended real number~$c$ is the supremum of a~set~$S$ of real numbers: an~upper bound, and
+not larger than any extended real upper bound.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set R)
+The set~$S$ consists of real numbers.
+
+> (c : \bar R) : Prop := {
+The candidate supremum~$c$ is an~extended real number; the fields of the record follow.
+
+> extended_supremum_upper : forall x, S x -> (x%:E <= c)%E;
+The first field states that $c$ is an~upper bound: $x \le c$ for $x \in S$. The notation
+\rc{x\%:E} is~$x$ as an~extended real number, and the suffix \rc{\%E} marks an~expression read in
+the extended real numbers.
+
+> extended_supremum_least : forall d, (forall x, S x -> (x%:E <= d)%E) -> (c <= d)%E
+> }.
+The second field states that $c \le d$ for every extended real number~$d$ with $x \le d$ for $x
+\in S$. For empty~$S$ this gives $c = -\infty$.
+
+@@ ctx Federer.InnerNormedTopology :: 1
+> Section NormedTopology.
+The section~\rc{NormedTopology} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : rcfType.
+The type~`R` is a~real closed field, a~structure `rcfType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Local Notation M := (inner_metric_space hB).
+The abbreviation `M` stands for~`V` regarded as the metric space `inner_metric_space hB`, with the
+distance $|x - y|$ of the inner product~`B`; the section attaches to it the structure of a~normed
+vector space, with the norm $|x| = B(x,x)^{1/2}$.
+
+
+@@ Federer.InnerNormedTopology :: inner_norm_mnat
+> Lemma inner_norm_mnat
+The norm of the $n$-fold sum of~$x$ is $n$ times the norm of~$x$.
+
+> (x : M) n :
+The vector~$x$ is a~member of `M`, which is `inner_metric_space hB` in this section, and $n$ is
+a~natural number.
+
+> inner_norm hB (x *+ n) = inner_norm hB x *+ n.
+The identity reads $|x + \cdots + x| = |x| + \cdots + |x|$ with $n$ summands on each side;
+\rc{x *+ n} is $x + \cdots + x$ with $n$ summands.
+
+@@ Federer.InnerNormedTopology :: inner_norm_metric_separates
+> Lemma inner_norm_metric_separates
+A~vector of norm~$0$ is~$0$.
+
+> (x : M) :
+The vector~$x$ is a~member of `M`, which is `inner_metric_space hB` in this section.
+
+> inner_norm hB x = 0 ->
+The hypothesis states that $|x| = 0$.
+
+> x = 0.
+The conclusion is $x = 0$.
+
+@@ Federer.InnerNormedTopology :: HB.instance@34
+> HB.instance Definition _ := Num.Zmodule_isNormed.Build R M
+> (@inner_norm_triangle R V B hB) inner_norm_metric_separates
+> inner_norm_mnat (@inner_normN R V B hB).
+The structure of a~normed additive group on `inner_metric_space hB`, with the norm `inner_norm
+hB`; it makes the notation \rc{\`{}|x|} available on this type. The four arguments are the
+triangle inequality, definiteness, compatibility with multiples, and $|-x| = |x|$.
+
+@@ Federer.InnerNormedTopology :: HB.instance@37
+> HB.instance Definition _ := isPointed.Build M 0.
+The point~$0$ is registered as a~distinguished point of the type.
+
+@@ Federer.InnerNormedTopology :: inner_metric_normE
+> Lemma inner_metric_normE
+The distance `mdist` of the metric structure equals the norm of the difference.
+
+> (x y : M) :
+The points $x$ and~$y$ are members of `M`, which is `inner_metric_space hB` in this section.
+
+> mdist x y = `|y-x|.
+The identity states that `mdist x y` equals $|y - x|$ for the norm just registered.
+
+@@ Federer.InnerNormedTopology :: HB.instance@44
+> HB.instance Definition _ := NormedZmoduleMetric.Build R M inner_metric_normE.
+Compatibility of the metric with the norm, by the preceding lemma.
+
+@@ Federer.InnerNormedTopology :: HB.instance@45
+> HB.instance Definition _ := PseudoMetricNormedZmod_Lmodule_isNormedModule.Build
+> R M (@inner_normZ R V B hB).
+The structure of a~normed vector space, by the homogeneity `inner_normZ` of the norm.
+
+@@ ctx Federer.MetricProductBackground :: 1
+> Section ProductMetric.
+The section~\rc{ProductMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Context (R : realType) (T U : metricType R).
+The command \rc{Context} declares the variables of the section. The type~`R` is a~field of real
+numbers, a~structure `realType` of MathComp. The types $T$ and~$U$ are metric spaces with
+distances in~`R`.
+
+> Local Notation M := (metric_product T U).
+The abbreviation `M` stands for the type `metric_product T U`, the Cartesian product $T \times U$ of
+metric spaces $T$ and~$U$; the section attaches to it the distance
+$\max \{ d(x_1,y_1) , d(x_2,y_2) \}$ between $(x_1,x_2)$ and $(y_1,y_2)$.
+
+
+@@ Federer.MetricProductBackground :: metric_product
+> Definition metric_product
+The Cartesian product $T \times U$ of two metric spaces as a~type of its own, to which the
+maximum distance is attached below.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T U : metricType R) : Type := (T * U)%type.
+For metric spaces $T$ and~$U$ with distances in~`R` the type is the Cartesian product
+\rc{(T * U)\%type}.
+
+@@ Federer.MetricProductBackground :: HB.instance@21
+> HB.instance Definition _
+The product uniform structure of MathComp is copied to `metric_product T U`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T U : metricType R) :=
+The types $T$ and~$U$ are metric spaces with distances in~`R`.
+
+> PseudoMetric.copy (metric_product T U) (T * U)%type.
+The command `PseudoMetric.copy` transfers the uniform structure registered on the product type
+\rc{(T * U)\%type} to the name `metric_product T U`.
+
+@@ Federer.MetricProductBackground :: metric_product_distance_nonnegative
+> Lemma metric_product_distance_nonnegative
+The maximum of the distances of the components is nonnegative.
+
+> (x y : M) :
+The points $x$ and~$y$ are members of `M`, which is `metric_product T U` in this section. Their
+components are \rc{x.1}, \rc{x.2} and \rc{y.1}, \rc{y.2}.
+
+> 0 <= Order.max (mdist x.1 y.1) (mdist x.2 y.2).
+The inequality reads $0 \le \max \{ d(x_1,y_1) , d(x_2,y_2) \}$; `Order.max` is the larger of
+two numbers.
+
+@@ Federer.MetricProductBackground :: metric_product_distance_separates
+> Lemma metric_product_distance_separates
+If the maximum of the distances of the components is~$0$, the points are equal.
+
+> (x y : M) :
+The points $x$ and~$y$ are members of `M`, which is `metric_product T U` in this section.
+
+> Order.max (mdist x.1 y.1) (mdist x.2 y.2) = 0 ->
+The hypothesis states that $\max \{ d(x_1,y_1) , d(x_2,y_2) \} = 0$.
+
+> x = y.
+The conclusion is $x = y$.
+
+@@ Federer.MetricProductBackground :: metric_product_ball_distance
+> Lemma metric_product_ball_distance
+The balls of the product structure are the balls of the maximum distance.
+
+> (x : M) r :
+The centre~$x$ is a~member of `M`, which is `metric_product T U` in this section, and $r$ is
+a~real number.
+
+> ball x r = [set y : M | Order.max (mdist x.1 y.1) (mdist x.2 y.2) < r].
+The ball `ball x r` of the product uniform structure is the set of the points~$y$ with $\max \{
+d(x_1,y_1) , d(x_2,y_2) \} < r$.
+
+@@ Federer.MetricProductBackground :: HB.instance@64
+> HB.instance Definition _ := PseudoMetric_isMetric.Build R M
+> metric_product_distance_nonnegative metric_product_distance_separates metric_product_ball_distance.
+The metric space structure of `metric_product T U`; the three lemmas name the distance $\max \{
+d(x_1,y_1) , d(x_2,y_2) \}$.
+
+@@ Federer.PartialFunctionBasic :: partial_function_total
+> Definition partial_function_total
+An~everywhere defined function as a~partial function, with the graph $\{ (x,y) : f(x) = y \}$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : X -> Y) : partial_function X Y.
+For a~function~$f$ of~$X$ into~$Y$ the value is a~partial function of~$X$ into~$Y$, constructed
+by the proof script that follows.
+
+> Proof.
+> refine (@Build_partial_function X Y (fun x y => f x = y) _).
+The script gives the constructor `Build_partial_function` the graph which relates $x$ to~$y$ if
+and only if $f(x) = y$; the proof that the graph is single valued is left open.
+
+> by move=> x y z <- <-.
+> Defined.
+The last line of the script proves that the graph is single valued: if $f(x) = y$ and $f(x) =
+z$, then $y = z$. The command \rc{Defined} ends the construction.
+
+@@ ctx Federer.RealMetricBackground :: 1
+> Section RealMetric.
+The section~\rc{RealMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation M := (real_line_metric R).
+The abbreviation `M` stands for the type `real_line_metric R`, which is~`R` under another name; the
+section attaches to it the distance $|x - y|$.
+
+
+@@ Federer.RealMetricBackground :: real_line_metric
+> Definition real_line_metric
+The real numbers as a~metric space with the distance $|x - y|$.
+
+> (R : realType) : Type := R.
+For a~field~`R` of real numbers (`realType`) the type is `R` itself.
+
+@@ Federer.RealMetricBackground :: HB.instance@19
+> HB.instance Definition _
+The usual uniform structure of the real numbers is copied to `real_line_metric R`.
+
+> (R : realType) :=
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> PseudoMetric.copy (real_line_metric R) R^o.
+The command `PseudoMetric.copy` transfers the uniform structure registered on `R^o`, the field~`R`
+regarded as a~vector space over itself, to the name `real_line_metric R`.
+
+@@ Federer.RealMetricBackground :: real_line_distance_nonnegative
+> Lemma real_line_distance_nonnegative
+The number $|x - y|$ is nonnegative.
+
+> (x y : M) :
+The points $x$ and~$y$ are members of `M`, which is `real_line_metric R` in this section.
+
+> 0 <= `|(x : R)-y|.
+The inequality reads $0 \le |x - y|$; the annotation \rc{(x : R)} takes the difference and the
+absolute value in~`R`.
+
+@@ Federer.RealMetricBackground :: real_line_distance_separates
+> Lemma real_line_distance_separates
+If $|x - y| = 0$, then $x = y$.
+
+> (x y : M) :
+The points $x$ and~$y$ are members of `M`, which is `real_line_metric R` in this section.
+
+> `|(x : R)-y| = 0 ->
+The hypothesis states that $|x - y| = 0$, with the difference and the absolute value taken
+in~`R`.
+
+> x = y.
+The conclusion is $x = y$.
+
+@@ Federer.RealMetricBackground :: real_line_ball_distance
+> Lemma real_line_ball_distance
+The balls of the usual structure are the balls of the distance $|x - y|$.
+
+> (x : M) d :
+The centre~$x$ is a~member of `M`, which is `real_line_metric R` in this section, and $d$ is
+a~real number.
+
+> ball x d = [set y | `|(x : R)-y| < d].
+The ball `ball x d` of the copied uniform structure is the set of the numbers~$y$ with $|x - y| <
+d$.
+
+@@ Federer.RealMetricBackground :: HB.instance@43
+> HB.instance Definition _ := PseudoMetric_isMetric.Build R M
+> real_line_distance_nonnegative real_line_distance_separates real_line_ball_distance.
+The metric space structure of `real_line_metric R`, with the distance $|x - y|$.
+
+@@ ctx Federer.MetricSubsetBackground :: 1
+> Section SubsetMetric.
+The section~\rc{SubsetMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Context (R : realType) (T : metricType R) (A : set T).
+The command \rc{Context} declares the variables of the section. The type~`R` is a~field of real
+numbers, a~structure `realType` of MathComp. The type~$T$ is a~metric space with distances
+in~`R`, and $A$ is a~subset of~$T$.
+
+> Local Notation M := (metric_subset A).
+The abbreviation `M` stands for the type `metric_subset A` of the members of a~subset~$A$ of
+a~metric space~$T$; the section attaches to it the distance of~$T$.
+
+
+@@ Federer.MetricSubsetBackground :: metric_subset
+> Definition metric_subset
+A~subset~$A$ of a~metric space as a~type.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : metricType R)
+The type~$T$ is a~metric space with distances in~`R`.
+
+> (A : set T) : Type := set_type A.
+For a~subset~$A$ of~$T$ the type is the type `set_type A` of MathComp, whose members are the
+points of~$A$.
+
+@@ Federer.MetricSubsetBackground :: HB.instance@20
+> HB.instance Definition _
+The subspace uniform structure is copied to `metric_subset A`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : metricType R)
+The type~$T$ is a~metric space with distances in~`R`.
+
+> (A : set T) :=
+The set~$A$ is a~subset of~$T$.
+
+> PseudoMetric.copy (metric_subset A) (set_type A).
+The command `PseudoMetric.copy` transfers the uniform structure registered on `set_type A` to
+the name `metric_subset A`.
+
+@@ Federer.MetricSubsetBackground :: metric_subset_distance_nonnegative
+> Lemma metric_subset_distance_nonnegative
+The distance of the underlying points is nonnegative.
+
+> (x y : M) :
+The members $x$ and~$y$ belong to `M`, which is `metric_subset A` in this section.
+
+> 0 <= mdist (val x) (val y).
+The inequality reads $0 \le d(x,y)$ for the distance of~$T$; `val` returns the underlying point.
+
+@@ Federer.MetricSubsetBackground :: metric_subset_distance_separates
+> Lemma metric_subset_distance_separates
+Members with underlying points at distance~$0$ are equal.
+
+> (x y : M) :
+The members $x$ and~$y$ belong to `M`, which is `metric_subset A` in this section.
+
+> mdist (val x) (val y) = 0 ->
+The hypothesis states that the underlying points `val x` and `val y` are at distance~$0$.
+
+> x = y.
+The conclusion is $x = y$ in `metric_subset A`.
+
+@@ Federer.MetricSubsetBackground :: metric_subset_ball_distance
+> Lemma metric_subset_ball_distance
+The balls of the subspace structure are the balls of the distance of the underlying points.
+
+> (x : M) r :
+The centre~$x$ belongs to `M`, which is `metric_subset A` in this section, and $r$ is a~real
+number.
+
+> ball x r = [set y : M | mdist (val x) (val y) < r].
+The ball `ball x r` of the copied uniform structure is the set of the members~$y$ of `M` whose
+underlying point lies at distance less than~$r$ from that of~$x$.
+
+@@ Federer.MetricSubsetBackground :: HB.instance@52
+> HB.instance Definition _ := PseudoMetric_isMetric.Build R M
+> metric_subset_distance_nonnegative metric_subset_distance_separates metric_subset_ball_distance.
+The metric space structure of `metric_subset A`, with the distance of the ambient space.
+
+@@ Federer.PartialFunctionPostcomposition :: partial_function_postcompose
+> Definition partial_function_postcompose
+The composition $g \circ f$ of a~partial function~$f$ with an~everywhere defined function~$g$;
+its domain is that of~$f$.
+
+> (X Y Z : Type)
+The types $X$, $Y$ and~$Z$ contain the arguments of~$f$, its values, and the values of~$g$.
+
+> (f : partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (g : Y -> Z) : partial_function X Z.
+For a~function~$g$ of~$Y$ into~$Z$ the value is a~partial function of~$X$ into~$Z$, constructed
+by the proof script that follows.
+
+> Proof.
+> refine (@Build_partial_function X Z (fun x z => exists y,
+> partial_function_graph f x y /\ g y = z) _).
+The script gives the constructor `Build_partial_function` the graph which relates $x$ to~$z$ if
+and only if $f(x) = y$ and $g(y) = z$ for some~$y$; the proof that the graph is single valued is
+left open.
+
+> move=> x z w [y [hy <-]] [v [hv <-]].
+The last two lines of the script prove that the graph is single valued. This line takes
+a~point~$x$ related to $z$ and to~$w$, with points $y$ and~$v$ such that $f(x) = y$, $z = g(y)$,
+$f(x) = v$ and $w = g(v)$.
+
+> by rewrite (partial_function_single_valued hy hv).
+> Defined.
+Since $f$ is single valued, $y = v$, hence $g(y) = g(v)$. The command \rc{Defined} ends the
+construction.
+
+@@ Federer.PositiveRadiusLimits :: positive_radius_values
+> Definition positive_radius_values
+The set $\{ f(r) : 0 < r < e \}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (f : R -> \bar R)
+The function~$f$ assigns an~extended real number to every real number.
+
+> (e : R) :=
+The bound~$e$ is a~real number.
+
+> [set y | exists r : R, (0<r<e)%R /\ y=f r].
+The value is the set of the extended real numbers~$y$ with $y = f(r)$ for some real number~$r$
+with $0 < r < e$; the suffix \rc{\%R} marks the inequalities as read in~`R`.
+
+@@ Federer.PositiveRadiusLimits :: positive_radius_upper_limit
+> Definition positive_radius_upper_limit
+The upper limit $\limsup_{r \to 0+} f(r)$ of a~function~$f$ of~`R` into the extended real
+numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (f : R -> \bar R) :=
+The function~$f$ assigns an~extended real number to every real number.
+
+> extended_real_inf [set b | exists e : R, (0<e)%R /\ b=extended_real_sup (positive_radius_values f e)].
+The value is
+\begin{displaymath}
+    \limsup_{r \to 0+} f(r) = \inf \{ \sup \{ f(r) : 0 < r < e \} : 0 < e < \infty \} \,,
+\end{displaymath}
+with the infimum `extended_real_inf` and the supremum `extended_real_sup` of sets of extended
+real numbers.
+
+@@ Federer.PositiveRadiusLimits :: positive_radius_lower_limit
+> Definition positive_radius_lower_limit
+The lower limit $\liminf_{r \to 0+} f(r)$ of a~function~$f$ of~`R` into the extended real
+numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (f : R -> \bar R) :=
+The function~$f$ assigns an~extended real number to every real number.
+
+> extended_real_sup [set b | exists e : R, (0<e)%R /\ b=extended_real_inf (positive_radius_values f e)].
+The value is
+\begin{displaymath}
+    \liminf_{r \to 0+} f(r) = \sup \{ \inf \{ f(r) : 0 < r < e \} : 0 < e < \infty \} \,,
+\end{displaymath}
+with the supremum `extended_real_sup` and the infimum `extended_real_inf` of sets of extended
+real numbers.
+
+@@ Federer.TopologicalBorel :: open_family_within_whole
+> Lemma open_family_within_whole
+Every open set is a~subset of the whole space; this trivial proof is the argument `hS` of
+`generated_borel_family`.
+
+> (T : topologicalType) :
+The type~$T$ is a~topological space.
+
+> forall A : set T, open A ->
+The lemma concerns every open subset~$A$ of~$T$.
+
+> A `<=` setT.
+The conclusion is $A \subseteq T$; `setT` is the set of all members of~$T$.
+
+@@ Federer.TopologicalBorel :: borel_set
+> Definition borel_set
+The family of Borel sets of a~topological space~\cite[2.2.1]{Federer1969}: the Borel family
+generated by the open sets.
+
+> (T : topologicalType) : set (set T) :=
+For a~topological space~$T$ the value is a~family of subsets of~$T$.
+
+> generated_borel_family (@open_family_within_whole T).
+The value is `generated_borel_family` applied to the proof `open_family_within_whole`; the family
+of the open sets and the whole space~$T$ are read off from the statement of that proof.
+
+@@ Federer.ExtendedRealBounds :: extended_real_sup
+> Definition extended_real_sup
+The supremum of a~set of extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set (\bar R)) :=
+The set~$S$ consists of extended real numbers.
+
+> ExtendedRealBounds.value S.
+The value is the member `value` of the sealed module `ExtendedRealBounds`, applied to~$S$.
+
+@@ Federer.ExtendedRealBounds :: extended_real_inf
+> Definition extended_real_inf
+The infimum of a~set of extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set (\bar R)) :=
+The set~$S$ consists of extended real numbers.
+
+> - extended_real_sup [set y | S (- y)].
+The value is $\inf S = - \sup \{ y : -y \in S \}$, with the supremum `extended_real_sup`.
+
+@@ Federer.MetricClosedBalls :: metric_closed_ball
+> Definition metric_closed_ball
+The closed ball $\cball{c}{r} = \{ x : d(c,x) \le r \}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : metricType R)
+The type~$T$ is a~metric space with distances in~`R`.
+
+> (c : T)
+The centre~$c$ is a~point of~$T$.
+
+> (r : R) : set T := [set x | mdist c x <= r].
+For a~real number~$r$ the value is the set of the points~$x$ of~$T$ with $d(c,x) \le r$, where
+`mdist` is the distance of~$T$.
+
+@@ Federer.ExtendedRealBoundsSealed :: ExtendedRealBoundsSignature
+> Module Type ExtendedRealBoundsSignature.
+The signature of the sealed module `ExtendedRealBounds`. It declares the object `value` and one
+law, which determines `value`.
+
+> Parameter value : forall (R : realType), set (\bar R) -> \bar R.
+The object `value` assigns to every field~`R` of real numbers and every set of extended real
+numbers over~`R` an~extended real number.
+
+> Parameter laws : forall (R : realType) (S : set (\bar R)),
+> is_extended_real_supremum S (@value R S).
+> End ExtendedRealBoundsSignature.
+The law states that, for every set~$S$ of extended real numbers, `value S` satisfies
+`is_extended_real_supremum`. Line~7 closes the signature.
+
+@@ Federer.MetricDiameter :: extended_metric_diameter
+> Definition extended_metric_diameter
+The diameter $\diam A$ of a~subset of a~metric space, as an~extended real number.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (A : set X) := @MetricDiameter.value R X A.
+For a~subset~$A$ of~$X$ the value is the member `value` of the sealed module `MetricDiameter`,
+applied to~$A$.
+
+@@ Federer.ExtendedRealBoundsUP :: is_extended_real_supremum
+> Record is_extended_real_supremum
+The extended real number~$c$ is the least upper bound of the set~$S$ of extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set (\bar R)) c : Prop := {
+The set~$S$ consists of extended real numbers, and the candidate~$c$ is an~extended real number;
+the fields of the record follow.
+
+> extended_real_supremum_upper : forall x, S x -> x <= c;
+The first field states that $c$ is an~upper bound: $x \le c$ for $x \in S$.
+
+> extended_real_supremum_least : forall d, (forall x, S x -> x <= d) -> c <= d
+> }.
+The second field states that $c \le d$ for every upper bound~$d$ of~$S$.
+
+@@ Federer.ExtendedRealPartial :: extended_add
+> Definition extended_add
+The sum of two extended real numbers, undefined (\rc{None}) for $\infty + ( -\infty )$ and $(
+-\infty ) + \infty$.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x y : \bar R) :=
+The summands $x$ and~$y$ are extended real numbers over~`R`.
+
+> if adde_def x y then Some (x + y) else None.
+If `adde_def x y` holds, that is, if the sum is not of one of these two forms, the value is
+\rc{Some (x + y)}; otherwise it is \rc{None}.
+
+@@ Federer.ExtendedRealPartial :: extended_subtract
+> Definition extended_subtract
+The difference $x - y$, undefined when the sum $x + (-y)$ is undefined.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x y : \bar R) :=
+The numbers $x$ and~$y$ are extended real numbers over~`R`.
+
+> extended_add x (- y).
+The value is the partial sum `extended_add` of $x$ and~$-y$.
+
+@@ Federer.ExtendedRealPartial :: extended_positive_part
+> Definition extended_positive_part
+The positive part $\sup \{ x , 0 \}$.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x : \bar R) :=
+The number~$x$ is an~extended real number over~`R`.
+
+> Order.max x 0.
+The value is the larger of $x$ and~$0$.
+
+@@ Federer.ExtendedRealPartial :: extended_negative_part
+> Definition extended_negative_part
+The negative part $\sup \{ -x , 0 \}$.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x : \bar R) :=
+The number~$x$ is an~extended real number over~`R`.
+
+> extended_positive_part (-x).
+The value is the positive part of~$-x$.
+
+@@ Federer.MetricDiameterSealed :: MetricDiameterSignature
+> Module Type MetricDiameterSignature.
+The signature of the sealed module `MetricDiameter`. It declares the object `value` and one law,
+which determines `value`.
+
+> Parameter value : forall (R : realType) (X : metricType R), set X -> \bar R.
+The object `value` assigns to every field~`R` of real numbers, every metric space~$X$ with
+distances in~`R` and every subset of~$X$ an~extended real number.
+
+> Parameter laws : forall (R : realType) (X : metricType R) (A : set X),
+> is_extended_metric_diameter A (@value R X A).
+> End MetricDiameterSignature.
+The law states that, for every subset~$A$ of~$X$, `value A` satisfies
+`is_extended_metric_diameter`. Line~7 closes the signature.
+
+@@ Federer.CoveringFamilyUP :: metric_set_bounded
+> Definition metric_set_bounded
+The set~$A$ is bounded.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (A : set X) := extended_metric_diameter A < +oo.
+For a~subset~$A$ of~$X$ the proposition reads $\diam A < \infty$, with the diameter
+`extended_metric_diameter`.
+
+@@ Federer.MetricDiameterUP :: is_extended_metric_diameter
+> Record is_extended_metric_diameter
+The extended real number~$d$ is the diameter of~$A$: the least number $0 \le d \le \infty$ with
+$d(x,y) \le d$ for $x, y \in A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (d : \bar R) : Prop := {
+The candidate diameter~$d$ is an~extended real number; the fields of the record follow.
+
+> metric_diameter_nonnegative : 0 <= d;
+The first field states that $0 \le d$.
+
+> metric_diameter_upper : forall x y, A x -> A y -> (mdist x y)%:E <= d;
+The second field states that $d(x,y) \le d$ for $x, y \in A$; \rc{(mdist x y)\%:E} is the
+distance as an~extended real number.
+
+> metric_diameter_least : forall b, 0 <= b ->
+> (forall x y, A x -> A y -> (mdist x y)%:E <= b) -> d <= b
+> }.
+The third field states that $d \le b$ for every extended real number $b \ge 0$ with $d(x,y) \le
+b$ for $x, y \in A$. The diameter of the empty set is therefore~$0$.
+
+@@ Federer.PartialMetricLipschitz :: partial_function_range
+> Definition partial_function_range
+The set of values of a~partial function. The same definition occurs in
+\rc{MeasureStepFunctionUP.v}.
+
+> (X Y:Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f:partial_function X Y):set Y:=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~subset of~$Y$.
+
+> [set y|exists x,partial_function_graph f x y].
+The value is the set of the points~$y$ with $f(x) = y$ for some~$x$.
+
+@@ Federer.PartialMetricLipschitz :: is_partial_metric_lipschitz_bound
+> Definition is_partial_metric_lipschitz_bound
+The number~$L$ is a~Lipschitz constant of the partial function~$f$ between metric spaces.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:metricType R)
+The types $X$ and~$Y$ are metric spaces with distances in~`R`.
+
+> (f:partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (L:R):Prop:=
+The candidate constant~$L$ is a~real number.
+
+> 0<=L /\forall x y a b,partial_function_graph f x a ->partial_function_graph f y b ->
+> mdist a b<=L*mdist x y.
+The number~$L$ is nonnegative, and $d(a,b) \le L \, d(x,y)$ whenever $f(x) = a$ and $f(y) = b$;
+that is, $d(f(x),f(y)) \le L \, d(x,y)$ for $x, y \in \dmn f$.
+
+@@ Federer.ProperMapUP :: is_proper_map
+> Definition is_proper_map
+The inverse image under~$f$ of every compact set is compact~\cite[2.2.17]{Federer1969}.
+
+> (X Y : topologicalType)
+The types $X$ and~$Y$ are topological spaces.
+
+> (f : X -> Y) : Prop :=
+The map~$f$ is a~function of~$X$ into~$Y$.
+
+> forall K : set Y, compact K -> compact (f @^-1` K).
+For every compact subset~$K$ of~$Y$ the inverse image $f^{-1} [ K ]$, written
+\rc{f @\^{}-1\`{} K}, is compact.

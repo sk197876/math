@@ -1,0 +1,29 @@
+{
+  "item": "4.2.1-slicing",
+  "status": "passed",
+  "scope": "Literal plus and minus slice definitions, closed-level forms, countable exceptional levels, full support bound, and the same-compact normal residual boundary decomposition. The liminf mass estimate, flat-length bounds and final corollary remain under development.",
+  "stages": {
+    "ordinary_registered_compilation": {
+      "status": "passed"
+    },
+    "recursive_kernel_check": {
+      "status": "passed",
+      "explicit_consumer": "Federer.CurrentSlicesUP"
+    },
+    "targeted_assumptions_audit": {
+      "status": "passed",
+      "changed_modules": 2,
+      "affected_modules": 2,
+      "entries": 36201,
+      "old_entries": 36191,
+      "audited_new": 10,
+      "audited_old": 0,
+      "unresolved_names": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

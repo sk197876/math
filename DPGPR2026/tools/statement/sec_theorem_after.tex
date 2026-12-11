@@ -1,0 +1,118 @@
+
+\begin{miniremark}
+    \label{mr:transcription}
+    In the notation of~\cite{Federer1969} and~\cite{Allard1972}, with the conventions of the
+    blueprint, the statement~\ref{@dgpr_theorem_1_6@} reads as follows. Suppose $1 \le \vdim \le
+    \adim$ are integers, the function $F : \Hom(\R^{\adim},\R^{\adim}) \to \R$ is of class~$1$
+    relative to $\pgrass{\adim}{\vdim}$, $F(S) > 0$ for $S \in \pgrass{\adim}{\vdim}$,
+    \begin{gather}
+        K_F = \conv \{ B_F(S) : S \in \pgrass{\adim}{\vdim} \} \,, \quad
+        \dim \im A \ge \vdim \quad \text{for $A \in K_F$} \,, \\
+        \lambda = \inf \{ \sv{\vdim}(A) : A \in K_F \} \,, \quad
+        \Lambda = \sup \{ |A| : A \in K_F \} \,,
+    \end{gather}
+    $V \in \RVar{\vdim}(\R^{\adim})$, $\|V\|(\R^{\adim}) < \infty$, for $\|V\|$~almost all~$x$
+    the density $\density^{\vdim}(\|V\|,x)$ exists and is at least~$1$, $\nu$ is a~Radon measure
+    over~$\R^{\adim}$ with $\nu(\R^{\adim}) < \infty$,
+    \begin{gather}
+        \| \delta_F V \| (f) = \textint{}{} f \ud \nu < \infty \quad \text{for $f \in
+        \ccspace{\R^{\adim}}^+$} \,, \\
+        M = \R^{\adim} \cap \{ x : \text{$\density^{\vdim}(\|V\|,x)$ exists and $1 \le
+        \density^{\vdim}(\|V\|,x) < \infty$} \} \,, \\
+        C_1 = ( 2 \adim + 1 ) \Bigl( \frac{32 \Lambda}{3 \lambda^2} \Bigr)^2 + \frac{32}{3 \lambda^2}
+        \,, \quad C_0 = 2 \adim + C_1 \bigl( ( 16 \adim + 6 ) \Lambda^2 + 16 \bigr) \,, \\
+        C = \exp \Bigl( \log 2 + \bigl( C_0 + \log \bigl( 1 + 2 ( 4 \pi )^{\adim/2} \bigr) + \adim/2
+        \bigr) ( 1 + \log 4 ) \Bigr) \,.
+    \end{gather}
+    Then
+    \begin{gather}
+        \|V\|(\R^{\adim}) \le C \, \HM^{\vdim}(M)^{1/\vdim} \, \nu(\R^{\adim}) \,, \\
+        \|V\|(\R^{\adim})^{(\vdim - 1)/\vdim} \le C \, \nu(\R^{\adim}) \quad \text{if $\vdim > 1$}
+        \,.
+    \end{gather}
+    Here $\delta_F V$ is the linear functional on $\dspace{\R^{\adim}}{\R^{\adim}}$ whose value
+    at~$g$ is the derivative at $t = 0$ of $\textint{}{} F(S) \ud ( \phi_{t\#} V ) (x,S)$ with
+    $\phi_t(x) = x + t g(x)$.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{mr:comparison}
+    The statement of~\cite[Theorem~1.6]{DePhilippisGennaioliPigatiRindler2026} reads: if $F$ is
+    an~anisotropic integrand satisfying (AC1), then $|V|(\R^d) \le C(F) \, \HM^m ( \{ \Theta_V
+    \ge 1 \} )^{1/m} \, | \delta_F V | (\R^d)$ for all rectifiable varifolds~$V$ with $\Theta_V
+    \ge 1$ at $|V|$~almost all points, both $|V|$ and $| \delta_F V |$ being finite measures;
+    and $|V|(\R^d)^{(m-1)/m} \le C(F) \, | \delta_F V | (\R^d)$ for $m > 1$. The Rocq statement
+    differs in the following respects.
+
+    The integrand is a~function on all of $\Hom(\R^{\adim},\R^{\adim})$. The hypotheses involve it
+    only through `dgpr_integrand`, through $B_F(S)$ for $S \in \pgrass{\adim}{\vdim}$, and
+    through $F(S)$ for $S \in \pgrass{\adim}{\vdim}$ in the first variation.
+
+    The constant is the explicit number~$C$ of~\ref{mr:transcription}, depending on $\adim$,
+    $\lambda$ and~$\Lambda$. The numbers $\lambda$ and~$\Lambda$ are data subject to
+    `is_dgpr_lambda` and `is_dgpr_Lambda`; the number $\sv{\vdim}(A)$ of `is_dgpr_sv` replaces the
+    $\vdim$-th singular value, and $\Lambda$ bounds the norm $|A| = (A \bullet A)^{1/2}$.
+
+    The first variation is defined as a~derivative (`is_dgpr_first_variation`) and not by the
+    formula $\textint{}{} B_F(S) \bullet \uD g(x) \ud V (x,S)$
+    of~\cite[section~1.2]{DePhilippisGennaioliPigatiRindler2026}; the equality of the two is
+    a~theorem of the development (\rc{dgpr\_first\_variation\_functional\_representation} in
+    \rc{DgprFirstVariationFunctional.v}) and does not belong to the statement.
+
+    The hypothesis that $| \delta_F V |$ is a~finite measure is expressed by the measure~$\nu$:
+    a~Radon measure with $\nu(\R^{\adim}) < \infty$ whose integral agrees with the variation
+    $\| \delta_F V \|$ of~\cite[4.1.5]{Federer1969} on $\ccspace{\R^{\adim}}^+$. The
+    conclusion contains $\nu(\R^{\adim})$ in the place of $| \delta_F V | (\R^d)$.
+
+    The density hypothesis requires the density $\density^{\vdim}(\|V\|,x)$
+    of~\cite[2.10.19]{Federer1969} to exist in the extended real numbers at $\|V\|$~almost
+    all~$x$. The set~$M$ consists of the points where the density exists, is finite, and is at
+    least~$1$; it is contained in $\{ \Theta_V \ge 1 \}$, and a~smaller set gives a~stronger
+    inequality.
+
+    Rectifiable varifolds are those of~\cite[3.5]{Allard1972}, with $\pgrass{\adim}{\vdim}$
+    described as the set of symmetric idempotent endomorphisms of trace~$\vdim$
+    (`is_orthogonal_projector`).
+\end{miniremark}
+
+\begin{miniremark}
+    \label{mr:encoding}
+    The following features of the encoding affect the reading of the statement.
+
+    Measures are functions defined on all subsets, as in~\cite[2.1.2]{Federer1969}; integrals,
+    Lebesgue measure, Hausdorff measure and densities are those of the Federer library and not
+    those of MathComp Analysis.
+
+    The function `fine` maps $\infty$ to~$0$. In the conclusion it is applied to
+    $\HM^{\vdim}(M)$ and to $\|V\|(\R^{\adim})$. The second number is finite by hypothesis; the
+    first is finite under the hypotheses, since the development proves $\HM^{\vdim}(M) \le
+    \|V\|(\R^{\adim})$ (\rc{dgpr\_MS\_HM} in \rc{DgprVarifoldWeight.v}). That theorem does not
+    belong to the statement.
+
+    The tree contains the signatures of 25~sealed modules. Their members include the first
+    variation $\delta_F V$, the map $B_F$, the number $\sv{\vdim}$, the image of a~varifold, the
+    Hausdorff and Lebesgue measures, sums, suprema, diameters, Borel families, the exponential
+    and circular functions, norms, adjoints, convex hulls, and the exterior algebra. The bodies
+    of these members are invisible to the statement; each is known through the laws of its
+    signature. Where
+    a~law has hypotheses, the object is unspecified when they fail. This concerns
+    `dgpr_first_variation_functional` (\ref{@DgprFirstVariationFunctionalSignature@}), `ddg_B`
+    (\ref{@DdgBSignature@}) and `image_varifold` (\ref{@ImageVarifoldSignature@}). The
+    hypotheses of the first two laws are consequences of the hypotheses of the theorem. In
+    `is_dgpr_first_variation` the image $\phi_{t\#} V$ is specified only when $\phi_t$
+    satisfies `is_proper_class_one_immersion`; this holds for all sufficiently small $|t|$ when
+    $g$ has compact support, and a~derivative at~$0$ depends only on such~$t$.
+
+    The space $\espace{\R^{\adim}}{\R^{\adim}}$ is not a~fixed type; the theorem is stated for
+    every model `E`, `ev` satisfying `is_smooth_function_space`. Likewise the theorem is stated
+    for every field~`R` which is a~`realType` of MathComp.
+
+    The inner product of $\Hom(\R^{\adim},\R^{\adim})$, adjoints, traces and operator norms take
+    a~basis as an~argument. Their characterisations (`is_hom_inner_product`, `is_adjoint`,
+    `is_operator_norm`) do not mention the basis, except that of the trace, whose definition
+    through~\cite[1.4.5]{Federer1969} uses the dual basis.
+
+    Two names denote~$\R^{\adim}$ as a~metric space: `inner_metric_space hBn` in the hypotheses
+    on~$V$ and `real_norm_metric_space hNn` in the hypotheses on~$\nu$. Both carry the Euclidean
+    distance.
+\end{miniremark}

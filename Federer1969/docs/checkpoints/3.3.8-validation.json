@@ -1,0 +1,61 @@
+{
+  "item_code": "338",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 8,
+        "affected_modules": 8,
+        "entries": 22267,
+        "old_entries": 22251,
+        "audited": 16,
+        "audited_old": 0,
+        "audited_new": 16,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureZeroGrowthExamples"
+  ],
+  "theories": [
+    "StructureZeroApertureCutoffs",
+    "StructureConeCostBounds",
+    "StructureApertureClosedSets",
+    "StructureSmallSourceAllRadii",
+    "StructureProjectedDiameterFinite",
+    "StructureSmallZeroGrowthNull",
+    "StructurePureZeroGrowth"
+  ],
+  "scope": "Complete Federer 3.3.8, p. 295: the original purely unrectifiable source is outer-null under the pointwise ordinary vanishing cone-growth condition.",
+  "mathematical_statements": [
+    "Original arbitrary purely unrectifiable B, standing closed-measurable outer measure, original projection and every natural 0<=m<=n. The positive radial cutoff may depend on the original source point.",
+    "The literal original-plane radial supremum has ordinary positive-right limit zero; no finite mass, original source measurability or uniform-cutoff premise.",
+    "Cofinal reciprocal radial cutoffs and a countable small-diameter Euclidean cover produce the original source pieces.",
+    "Original fixed-radius/aperture cost strict superlevels are open; the actual aperture-bound centre sets are closed and increase as the aperture cutoff decreases.",
+    "A genuine intermediate radius extends each small-source bound to every positive radius, allowing complete 3.3.7 on the original E intersect C_j.",
+    "Closed-set measurability for the original restriction and continuity below pass to the full original E; projection contraction and actual Euclidean ball volume prove finite original projected outer mass.",
+    "An arbitrarily small positive coefficient proves each piece null; countable outer-measure null unions prove phi(B)=0. All auxiliary covers and cutoffs stay local."
+  ],
+  "regressions": [
+    "Actual nonempty R^0 source under zero measure at degree zero, applying the complete theorem.",
+    "Actual singleton under nonzero line Lebesgue measure at degree zero, applying the complete theorem.",
+    "Actual weighted line counting measure, infinite on the whole space and every nonzero singleton, with original null singleton zero and no local-finiteness premise, applying the complete theorem."
+  ],
+  "proof_departures": [
+    "Use all positive normalized-cost thresholds to represent the zero-growth radial-cutoff pieces, deriving this condition from the original ordinary limit. Prove actual fixed-cost closed centre sets by continuous fixed-projection inclusion and arbitrary closed intersections. No numbered hypothesis or conclusion changes."
+  ]
+}

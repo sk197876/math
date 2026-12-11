@@ -1,0 +1,37 @@
+{
+  "item": "5.2.3",
+  "status": "passed",
+  "endpoints": [
+    "Federer.EllipticLegendreSufficiency.legendre_hadamard_energy_nonneg",
+    "Federer.EllipticLegendreSufficiency.elliptic_legendre_hadamard_sufficiency",
+    "Federer.EllipticLegendreSufficiency.elliptic_legendre_hadamard_equivalence",
+    "Federer.EllipticLegendreSufficiency.elliptic_strongly_elliptic_legendre_hadamard"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 9
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 9,
+      "affected_modules": 9,
+      "entries": 36782,
+      "old_entries": 36778,
+      "audited": 4,
+      "audited_old": 0,
+      "audited_new": 4,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "legendre_defect_bounded duplicates the Local lemma elliptic_legendre_defect_bound of EllipticLegendreNecessity.v, which was left unchanged; circular_cosine_difference of EllipticLegendreTrigonometry.v has the same name and content as the lemma of CircularUnitVectors.v (different modules)."
+}

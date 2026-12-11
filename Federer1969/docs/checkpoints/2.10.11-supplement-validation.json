@@ -1,0 +1,46 @@
+{
+  "item": "2.10.11",
+  "scope": "Original real-degree Hausdorff multiplicity theorem, a complete original-hypothesis counterexample to the spherical parenthesis, and its corrected real-degree bound",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 14,
+    "affected_modules": 14,
+    "entries": 28039,
+    "old_entries": 27987,
+    "audited": 52,
+    "audited_old": 0,
+    "audited_new": 52,
+    "unresolved_names": 0,
+    "closed": 3,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 13,
+  "new_regressions": 2,
+  "source_route": [
+    "reuse the original 2.10.10 multiplicity identity and Borel image measurability",
+    "reuse the registered actual Gamma-normalized real Hausdorff image estimate",
+    "reuse H^p <= S^p <= 2^p H^p for the corrected spherical image and multiplicity bound",
+    "specify the binary first-difference distance before proving existence and opaque sealing",
+    "reuse the existing binary-cylinder probability, finite refinement cost and product compactness",
+    "reuse compact metric completeness and separability and the actual maximum product metric",
+    "reuse the isometric real-line ball-diameter theorem only in the target",
+    "compare twice the pushed-forward probability with every actual spherical generator cost",
+    "derive exact spherical masses one and two and verify the original least Lipschitz constant one"
+  ],
+  "coverage_qualification": "The original Hausdorff statement is retained in every real degree p>=0, including zero degree, zero least Lipschitz constant and infinite masses. The spherical parenthesis is false under every original hypothesis: a compact binary metric source embeds isometrically in its maximum-metric product with a line, but spherical length changes from one to two. The corrected bound has factor 2^p, sharp in degree one; no claim of sharpness for other degrees. This is a project source correction, absent from the published erratum. Explicit user omissions remain."
+}

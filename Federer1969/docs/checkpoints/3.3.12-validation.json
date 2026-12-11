@@ -1,0 +1,53 @@
+{
+  "item_code": "3312",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 4,
+        "affected_modules": 4,
+        "entries": 22328,
+        "old_entries": 22317,
+        "audited": 11,
+        "audited_old": 0,
+        "audited_new": 11,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureProjectionDecompositionExamples"
+  ],
+  "theories": [
+    "StructureProjectionConditions",
+    "StructurePureProjectionNull",
+    "StructureProjectionDecomposition"
+  ],
+  "scope": "Complete Federer 3.3.12, p. 297: original null-subset preservation and almost-finite fibres give a Borel countably rectifiable part with purely unrectifiable, almost-every-projection-null original remainder.",
+  "mathematical_statements": [
+    "Independent predicates retain condition (I) for EVERY original null subset B of E and condition (II) for Lebesgue almost every original target point, at actual theta-star almost every original projection.",
+    "Original Suslin E has finite phi outer mass; standing phi measures closed sets. Every natural 0<=m<=n remains. No Borel regularity, finite whole mass or source/image measurability premise is added.",
+    "The actual proved 3.2.14 decomposition gives a countably m rectifiable Borel R whose original remainder A=E minus R is pure. Its original Suslinness and finite outer mass are derived.",
+    "Complete actual 3.3.10 gives original source nullity of the complement of its S2/S3 sections at almost every projection. Condition (I) projects that original null source piece to zero.",
+    "Every original S2 section projects to zero by 3.3.10, while its S3 projected section lies in the original infinite-A-fibre locus, contained in the original infinite-E-fibre locus, null by condition (II). Actual image containment and null union/subset laws finish.",
+    "Actual theta-star almost-everywhere conjunction and implication combine all hypotheses and conclusions. Every original source, remainder, projected image and fibre is retained."
+  ],
+  "regressions": [
+    "Actual positive R^0 singleton unit atom, both dimensions zero, both original conditions proved for every projection before applying the complete theorem.",
+    "Actual positive line singleton atom at coordinate one, m=n=1; original noncentral source retained and both hypotheses proved for every projection.",
+    "Actual weighted line measure, zero at the origin and infinite at every other singleton, of infinite whole mass. Original E={0}; every projected subset is contained in the actual null target singleton and every original fibre is finite. Apply the full theorem without local finiteness."
+  ]
+}

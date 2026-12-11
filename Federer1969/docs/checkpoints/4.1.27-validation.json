@@ -1,0 +1,46 @@
+{
+  "item": "4.1.27",
+  "status": "passed",
+  "scope": "Federer 4.1.27, printed p. 384: the prefix-product map f of the open unit cube C for every vertex family u_0,...,u_m in R^n; the exact image f(C) of positive barycentric combinations; univalence of f|C under the printed affine-plane hypothesis; the wedge formula for the partial derivatives at every point of R^m, with the published correction of erratum p. 7, book p. 384 line 19; [u_0,...,u_m] = f_#(E^m restricted to C); and [u_0,...,u_m] = H^m wedge eta, with eta = zeta/|zeta| on f(C) and eta = 0 elsewhere.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 43,
+    "affected_modules": 43,
+    "entries": 34582,
+    "old_entries": 34469,
+    "audited": 113,
+    "audited_old": 0,
+    "audited_new": 113,
+    "unresolved_names": 0,
+    "closed": 3,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 34469,
+  "new_theories": 42,
+  "kernel_consumers": [
+    "Federer.SimplexCubeCurrents",
+    "FedererTests.SimplexCubeEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "The literal univalence hypothesis (no m-1 dimensional affine subspace of R^n contains the vertices) is equivalent to linear independence of the edges u_i-u_0 for 0<m<=n+1, and univalence holds. For n+1<m the hypothesis holds vacuously; the actual R^0, m=2 example (points (1/2,1/2) and (1/4,1/4) of C with the same image) proves that univalence then fails. This is a degenerate case of the literal wording, not an error of the printed statement; the intended hypothesis is affine independence.",
+    "When zeta=0 the printed quotient zeta/|zeta| is undefined; f(C) is H^m null and the formalisation takes eta=0, so both sides of the density identity are zero."
+  ],
+  "notes": [
+    "Published correction applied: erratum p. 7, book p. 384 line 19, the last factor of the wedge formula is <e_m, Df(x)>.",
+    "SimplexCubeProductCurrent uses boolp Prop_irrelevance, a consequence of the permitted propositional_extensionality, to identify two proofs of the whole-line segment domain."
+  ]
+}

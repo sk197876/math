@@ -1,0 +1,236 @@
+
+@@ ctx DPDRG.DdgAnisotropicIntegrand :: 1
+> Section AnisotropicIntegrandInterface.
+The section~\rc{AnisotropicIntegrandInterface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n d : nat.
+The numbers $n$ and~$d$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+
+@@ DPDRG.DdgAnisotropicIntegrand :: ddg_B
+> Definition ddg_B
+The map $B_F(T)$ of~\cite[(A.3)]{DePhilippis2018} for an~integrand not depending on the point.
+The variable `d` is the dimension of the planes.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (T : Hom Rn Rn) : Hom Rn Rn := @DdgB.value R n d F T.
+For $T \in \Hom(\R^{\adim},\R^{\adim})$ the value $B_F(T) \in \Hom(\R^{\adim},\R^{\adim})$ is the
+member `value` of the sealed module `DdgB`, applied to the data of the section, to~$F$ and
+to~$T$.
+
+@@ DPDRG.DdgAnisotropicIntegrandSealed :: DdgBSignature
+> Module Type DdgBSignature.
+The signature of the sealed module `DdgB`. It declares the object `value` and one law. Since
+`is_ddg_B` prescribes $B \bullet L$ for every~$L$, and a~relative differential is unique on the
+tangent cone, the law determines `value` under its hypotheses. Nothing is known about `value`
+when the hypotheses fail.
+
+> Parameter value : forall (R : realType) (n d : nat),
+> (Hom (R_n R n) (R_n R n) -> R) -> Hom (R_n R n) (R_n R n) -> Hom (R_n R n) (R_n R n).
+The object `value` takes a~field~`R`, natural numbers $\adim$ and~$d$, an~integrand $F :
+\Hom(\R^{\adim},\R^{\adim}) \to \R$ and a~member~$T$ of $\Hom(\R^{\adim},\R^{\adim})$, and returns
+a~member of $\Hom(\R^{\adim},\R^{\adim})$; here `R_n R n` is~$\R^{\adim}$.
+
+> Parameter laws : forall (R : realType) (n d : nat) (F : Hom (R_n R n) (R_n R n) -> R)
+> (T : Hom (R_n R n) (R_n R n)),
+> orthogonal_projectors R n d T -> ddg_relative_differentiable_at d F T ->
+> is_ddg_B d F T (@value R n d F T).
+> End DdgBSignature.
+The law states: if $T \in \pgrass{\adim}{d}$ and $F$ is differentiable at~$T$ relative to
+$\pgrass{\adim}{d}$, then `value` satisfies `is_ddg_B`. The set `orthogonal_projectors R n d`
+is~$\pgrass{\adim}{d}$, and the relative differentiability is `ddg_relative_differentiable_at`.
+Line 10 closes the signature.
+
+@@ ctx DPDRG.DdgFlow :: 1
+> Section Flow.
+The section~\rc{Flow} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation idn := (hom_of_linear (linear_id Rn)).
+The abbreviation `idn` stands for the identity map $\id{\R^{\adim}}$ of~$\R^{\adim}$ as a~member of
+`Hom Rn Rn`, obtained from `linear_id` by `hom_of_linear`.
+
+> Variables (g : Rn -> Rn) (Dg : Rn -> Hom Rn Rn).
+The map~`g` is a~vector field $\R^{\adim} \to \R^{\adim}$, and the function `Dg` assigns to every
+$x \in \R^{\adim}$ a~member `Dg x` of $\Hom(\R^{\adim},\R^{\adim})$, which takes the place of
+$\uD g(x)$. The hypothesis that `Dg` is the differential of~`g` comes later in the section; the
+declarations shown here do not use it.
+
+
+@@ DPDRG.DdgFlow :: ddg_flow
+> Definition ddg_flow
+The map $\phi_t = [ x \mapsto x + t g(x) ]$ of~$\R^{\adim}$ into itself, for the vector field $g
+: \R^{\adim} \to \R^{\adim}$ of the section.
+
+> (t : R)
+The parameter~$t$ is a~real number.
+
+> (x : Rn) : Rn := x + t *: g x.
+The value at $x \in \R^{\adim}$ is $x + t g(x)$. The notation \rc{t *: v} is the product of the
+scalar~$t$ and the vector~$v$.
+
+@@ DPDRG.DdgFlow :: ddg_flow_differential
+> Definition ddg_flow_differential
+The field $[ x \mapsto \id{\R^{\adim}} + t \, \uD g(x) ]$. The definition is a~formula in the
+given field `Dg`; it does not assert that `Dg` is the differential of~`g`.
+
+> (t : R)
+The parameter~$t$ is a~real number.
+
+> (x : Rn) : Hom Rn Rn := idn + t *: Dg x.
+The value at $x \in \R^{\adim}$ is the member $\id{\R^{\adim}} + t \, {}$`Dg x` of
+$\Hom(\R^{\adim},\R^{\adim})$, where `idn` is the identity map of~$\R^{\adim}$ as a~member of
+`Hom Rn Rn`.
+
+@@ ctx DPDRG.DdgAnisotropicIntegrandUP :: 1
+> Section AnisotropicIntegrand.
+The section~\rc{AnisotropicIntegrand} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n d : nat.
+The numbers $n$ and~$d$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation NH := (hom_norm hBn hBn hbn).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> Local Notation hNH := (inner_norm_real_norm (hom_inner_productP hBn hBn hbn)).
+The abbreviation `hNH` stands for the proof that the norm `NH` of $\Hom(\R^{\adim},\R^{\adim})$ is
+a~norm, in the sense of `is_real_norm`.
+
+> Local Notation N1 := (fun t : R^o => `|t|).
+The abbreviation `N1` stands for the absolute value $[ t \mapsto |t| ]$ on~$\R$.
+
+> Local Notation HI := (hom_inner hBn hBn hbn).
+The abbreviation `HI` stands for the inner product $A \bullet B$ of $\Hom(\R^{\adim},\R^{\adim})$,
+given by `hom_inner`.
+
+> Local Notation G := (orthogonal_projectors R n d).
+The abbreviation `G` stands for the set $\pgrass{\adim}{d}$ of `orthogonal_projectors`.
+
+
+@@ DPDRG.DdgAnisotropicIntegrandUP :: ddg_relative_differentiable_at
+> Definition ddg_relative_differentiable_at
+The proposition states that $F$ is differentiable at~$T$ relative to $\pgrass{\adim}{d}$ in the
+sense of~\cite[3.1.22]{Federer1969}.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (T : Hom Rn Rn) : Prop :=
+The point~$T$ is a~member of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> @relative_norm_differentiable_at R _ R^o NH N1 hNH G G F T.
+The proposition is `relative_norm_differentiable_at` with the norm `NH`, $|A| = (A \bullet
+A)^{1/2}$, on $\Hom(\R^{\adim},\R^{\adim})$ and the absolute value `N1` on~$\R$; the proof `hNH`
+certifies that `NH` is a~norm. The two arguments `G G`, both $\pgrass{\adim}{d}$, are the domain
+on which $F$ is considered and the set relative to which it is differentiated.
+
+@@ DPDRG.DdgAnisotropicIntegrandUP :: is_ddg_B
+> Definition is_ddg_B
+The proposition `is_ddg_B d F T B` states that $B \in \Hom(\R^{\adim},\R^{\adim})$ satisfies
+\begin{displaymath}
+    B \bullet L = F(T) \, ( T \bullet L ) + \uD F(T) \bigl( T^\perp \circ L \circ T +
+    \transpose{( T^\perp \circ L \circ T )} \bigr)
+    \quad \text{for $L \in \Hom(\R^{\adim},\R^{\adim})$} \,,
+\end{displaymath}
+where $\uD F(T)$ is the differential of~$F$ at~$T$ relative to $\pgrass{\adim}{d}$.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (T B : Hom Rn Rn) : Prop :=
+The point~$T$ and the candidate value~$B$ are members of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> exists Lp : partial_function (Hom Rn Rn) R^o,
+> @has_relative_norm_differential R _ R^o NH (fun t : R^o => `|t|) hNH G G F T Lp /\
+> forall L : Hom Rn Rn,
+> partial_function_graph Lp (ddg_tangent_direction T L) (HI B L - F T * HI T L).
+There is a~partial function `Lp` which is a~relative differential of~$F$ at~$T$
+(`has_relative_norm_differential`), and for every~$L$ the vector `ddg_tangent_direction T L`
+belongs to the domain of `Lp` with the value $B \bullet L - F(T) \, ( T \bullet L )$. The
+abbreviation `HI` is the inner product `hom_inner` of $\Hom(\R^{\adim},\R^{\adim})$.
+
+@@ ctx DPDRG.DdgLemmaA1 :: 1
+> Section LemmaA1.
+The section~\rc{LemmaA1} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n d : nat.
+The numbers $n$ and~$d$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation adjL L := (euclidean_rectangular_adjoint L).
+The abbreviation `adjL L` stands for the adjoint $\transpose{L} \in \Hom(\R^{p},\R^{m})$ of
+$L \in \Hom(\R^{m},\R^{p})$ with respect to the Euclidean inner products, given by
+`euclidean_rectangular_adjoint`.
+
+
+@@ DPDRG.DdgLemmaA1 :: ddg_tangent_direction
+> Definition ddg_tangent_direction
+The map $T^\perp \circ L \circ T + \transpose{( T^\perp \circ L \circ T )}$
+of~\cite[Lemma~A.1]{DePhilippis2018}.
+
+> (T L : Hom Rn Rn) : Hom Rn Rn :=
+The maps $T$ and~$L$ and the value are members of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> hom_comp (ddg_perp T) (hom_comp L T) + adjL (hom_comp (ddg_perp T) (hom_comp L T)).
+The term `hom_comp (ddg_perp T) (hom_comp L T)` is $T^\perp \circ L \circ T$; `hom_comp` is the
+composition of linear maps, and `adjL` is the adjoint `euclidean_rectangular_adjoint` with
+respect to the Euclidean inner products.
+
+@@ ctx DPDRG.DdgGrassmann :: 1
+> Section Grassmann.
+The section~\rc{Grassmann} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation idn := (hom_of_linear (linear_id Rn)).
+The abbreviation `idn` stands for the identity map $\id{\R^{\adim}}$ of~$\R^{\adim}$ as a~member of
+`Hom Rn Rn`, obtained from `linear_id` by `hom_of_linear`.
+
+
+@@ DPDRG.DdgGrassmann :: ddg_perp
+> Definition ddg_perp
+The map $T^\perp = \id{\R^{\adim}} - T$.
+
+> (T : Hom Rn Rn) : Hom Rn Rn := idn - T.
+For $T \in \Hom(\R^{\adim},\R^{\adim})$ the value is $\id{\R^{\adim}} - T$, where `idn` is the
+identity map of~$\R^{\adim}$ as a~member of `Hom Rn Rn`.

@@ -1,0 +1,121 @@
+{
+  "item": "4.5.9, parts (4) and (6)–(11), pp. 482 and 487–489",
+  "status": "Validated checkpoint. 4.5.9 remains in progress",
+  "scope": "Local integrality of the signed subgraph boundary, the two projected actions and the boundary action, the horizontal, vertical and mixed variation equalities, and the bound for the full projected variation. Includes the exact zero-dimensional variation and the action of continuous height multipliers on locally Lipschitz graphs.",
+  "modules_in_dependency_order": [
+    "SubgraphGraphCoordinateForms",
+    "SubgraphLowerContraction",
+    "SubgraphGraphSupport",
+    "SubgraphGraphRadon",
+    "SubgraphScalarGraphRepresentation",
+    "SubgraphHeightMultiplier",
+    "SubgraphSmoothingEvenKernel",
+    "SubgraphSmoothingFunction",
+    "SubgraphSmoothingSequence",
+    "SubgraphSmoothingLocalEstimate",
+    "SubgraphSmoothingMassLimit",
+    "SubgraphApproximateHeight",
+    "SubgraphFibreDifference",
+    "SubgraphDifferenceFubini",
+    "SubgraphBaseTopVariation",
+    "SubgraphMeasurableTopVariation",
+    "SubgraphDifferenceBaseMass",
+    "SubgraphSmoothingVolumeLimit",
+    "SubgraphCharacteristicDifferenceVariation",
+    "SubgraphBoundaryWeakLimit",
+    "SubgraphSmoothingWeakBoundary",
+    "SubgraphSmoothingBoundaryVariation",
+    "SubgraphVerticalContraction",
+    "SubgraphGraphCutoffValues",
+    "SubgraphBoundaryCycle",
+    "SubgraphBaseBoundaryAction",
+    "SubgraphVerticalDensityFunction",
+    "SubgraphBaseBoundaryVariation",
+    "SubgraphProjectedMassBound",
+    "SubgraphWeakProjectedVariation",
+    "SubgraphProjectedTestBound",
+    "SubgraphRadonMeasureSum",
+    "SubgraphSmoothingProjectedMass",
+    "SubgraphBoundaryLocallyIntegral",
+    "SubgraphZeroProjectedMass",
+    "SubgraphSmoothingMassEndpoint",
+    "SubgraphScalarGraphTransport",
+    "SubgraphLowerVariation",
+    "SubgraphWeakContractions",
+    "SubgraphSmoothingLowerVariation",
+    "SubgraphVerticalMass",
+    "SubgraphVerticalVariation",
+    "SubgraphMixedContractionAction",
+    "SubgraphMixedContractionVariation",
+    "SubgraphSmoothingConstantContraction",
+    "SubgraphSmoothingBoundaryContractions",
+    "SubgraphProjectedRadon",
+    "SubgraphNormalTopInputs",
+    "SubgraphCutoffScalarIntegrability",
+    "SubgraphCutoffTopTest",
+    "SubgraphCutoffScalarProjection",
+    "SubgraphCutoffScalarLipschitz",
+    "SubgraphCutoffScalarError",
+    "SubgraphCutoffScalarLimit",
+    "SubgraphBetaTestLimit",
+    "SubgraphBetaBaseLimit",
+    "SubgraphTopProjectedAction",
+    "SubgraphBoundaryProjectedAction",
+    "SubgraphProjectedActionVariation",
+    "SubgraphLowerVariationEqualities",
+    "SubgraphVerticalVariationEquality",
+    "SubgraphMixedVariationEquality"
+  ],
+  "leaf_modules": [
+    "SubgraphHeightMultiplier",
+    "SubgraphLowerVariationEqualities",
+    "SubgraphVerticalVariationEquality",
+    "SubgraphMixedVariationEquality"
+  ],
+  "endpoints": [
+    "Federer.SubgraphHeightMultiplier.subgraph_projected_height_multiplier_action",
+    "Federer.SubgraphSmoothingMassEndpoint.federer_4_5_9_4",
+    "Federer.SubgraphTopProjectedAction.federer_4_5_9_6",
+    "Federer.SubgraphBoundaryProjectedAction.federer_4_5_9_7",
+    "Federer.SubgraphLowerVariationEqualities.federer_4_5_9_8",
+    "Federer.SubgraphLowerVariationEqualities.federer_4_5_9_9",
+    "Federer.SubgraphVerticalVariationEquality.federer_4_5_9_10_vertical",
+    "Federer.SubgraphMixedVariationEquality.federer_4_5_9_10_mixed",
+    "Federer.SubgraphSmoothingMassEndpoint.federer_4_5_9_11_positive",
+    "Federer.SubgraphZeroProjectedMass.subgraph_zero_projected_mass"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 62,
+    "followup_compilation": {
+      "status": "passed"
+    },
+    "followup_theories_compiled": [
+      "SubgraphHeightMultiplier"
+    ],
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 62,
+      "affected_modules": 62,
+      "entries": 37475,
+      "old_entries": 37465,
+      "audited": 10,
+      "audited_old": 0,
+      "audited_new": 10,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The recursive kernel-check leaves together cover all 62 new modules. The F and NU compile locks were held throughout validation. Part (13) remains the prerequisite for 4.2.25(g)."
+}

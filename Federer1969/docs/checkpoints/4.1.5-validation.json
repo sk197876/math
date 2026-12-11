@@ -1,0 +1,52 @@
+{
+  "item": "4.1.5",
+  "scope": "The complete original Federer 4.1.5 integration-representation criterion, printed pp. 349–350: literal K(U)+ gauge, compact continuous convolution extension and sharp bound, actual normalized Radon dual density, full partial-domain L1 extension and density, simultaneous original ball formula, exact scalar Daniell variation, weak lower semicontinuity and original monotone-bound weak compactness.",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 133,
+    "affected_modules": 133,
+    "entries": 29362,
+    "old_entries": 29102,
+    "audited": 260,
+    "audited_old": 0,
+    "audited_new": 260,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 132,
+  "coverage_qualification": [
+    "The independently specified and opaque original gauge is the supremum of actual S(phi) on every positive compact continuous scalar majorant. Infinite values are retained before any Radon measure is assigned.",
+    "The original finite-gauge criterion is equivalent to a Radon representation with an actual abstract continuous dual density, weak measurability, original compact norm integrability and action on every original test. Necessity permits arbitrary unnormalized densities.",
+    "The actual positive-scale convolution limit exists on every compact continuous vector field. The original norm-tail decomposition proves both printed smoothing bounds and the sharp gauge estimate. Equality with the original Daniell variation is proved.",
+    "The original compact scalar lattice and vector lattice module are proved, including all order boundedness and decreasing-sequence continuity premises. The earlier Radon vector representation theorem supplies the measure and norm-one weak density; evaluation, norm and measurability are transported to the actual sealed dual.",
+    "The opaque L1 integral retains conull partial domains, is linear and almost invariant, is one-Lipschitz, agrees on actual tests and is the unique continuous extension. Actual tests are L1 dense without an extra scalar-integrability premise.",
+    "One conull set gives the original characteristic-ball quotient for every target vector. Actual finite compact restrictions, countable dense vectors and the earlier differentiation theorem prove positive finite masses at every sufficiently small positive radius. Empty domains, zero measures and dimension zero are retained.",
+    "The actual scalar Daniell restriction is continuous for the literal final test topology and its exact original gauge is the sum of its positive and negative variations, by the earlier symmetric-interval theorem.",
+    "Weak convergence in the original actual distribution dual gives lower semicontinuity of scalar-test gauges. Original Radon variations also satisfy the open-set mass lower-limit inequality, including infinite open masses.",
+    "The original bounded gauge set equals the intersection of all actual test inequalities and is weakly compact. Only monotonicity and finite values of M are used; homogeneity is not assumed. Finite gauge implies continuity for the literal final topology, without joint vector continuity.",
+    "The general Borel variation discussed in published Menne2016 is not substituted for the original scalar-test gauge outside the Radon case. No unpublished notes or unreadable Bourbaki passage is claimed consulted.",
+    "Later items 4.1.6–4.1.34 remain required, including 4.1.33 and 4.1.34; pure historical remarks and external pointers are excluded by user scope."
+  ],
+  "regressions": [
+    "FedererTests.DistributionIntegrationExamples.actual_zero_distribution_gauge",
+    "FedererTests.DistributionIntegrationExamples.actual_nonhomogeneous_bound_compact",
+    "FedererTests.DistributionIntegrationExamples.actual_zero_distribution_radon_representation",
+    "FedererTests.DistributionIntegrationExamples.actual_empty_zero_dimensions_compact"
+  ]
+}

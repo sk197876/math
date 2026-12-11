@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.33",
+  "theory_modules": 94,
+  "public_exports": 94,
+  "regressions": 2,
+  "scope": "Whole Federer 3.2.33, p. 270: the actual printed smooth positive-remainder example for every natural mu<m on the open unit m-cube into R^(mu+1), and impossibility for analytic maps on connected analytic m-submanifolds. Both use the original partial X,Y and public approximate Jacobian subset integral. The exact intrinsic analytic rank stratum is null or relatively open/conull, with positive original fibres on the global upper-rank branch. Both p. 270 erratum references are applied.",
+  "proof_route": "Prove the actual normally convergent bump series and every higher derivative, integral primitive, strict monotonicity, cylinder coordinates, exact rank and fibre cubes, positive slab mass, full approximate graphs at every source point and original Jacobian one. Prove analytic first jets and actual Hom derivatives, actual Hilbert exterior-Gram polynomials and rank tests, intrinsic coordinate image laws, connected chart-zero continuation through local null transport and nonnull relative open pieces, actual constant-rank positive fibres, almost-everywhere exact relative/approximate graph agreement, and zero original analytic remainder integral.",
+  "positive_mass_boundary_regressions": true,
+  "audit": {
+    "changed_modules": 96,
+    "affected_modules": 96,
+    "entries": 19870,
+    "old_entries": 19708,
+    "audited": 303,
+    "audited_old": 141,
+    "audited_new": 162,
+    "unresolved_names": 0,
+    "closed": 1,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "no_new_source_correction": true,
+  "erratum_corrections": [
+    "erratum p. 5, book p. 270 line25: 3.1.24",
+    "erratum p. 5, book p. 270 line28: 3.1.18"
+  ],
+  "coverage_qualification": "Retain the 3.2.27/29 source corrections and deferred 2.10.46. Items 3.2.34–3.2.49 remain pending; read-only preparation is not certified formalisation."
+}

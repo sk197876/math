@@ -1,0 +1,49 @@
+{
+  "item": "4.5.3 relative isoperimetric inequality, p. 476",
+  "status": "Validated",
+  "scope": "The relative isoperimetric inequality on every positive-radius open Euclidean ball in dimension n > 1, with the original characteristic boundary variation and a positive finite dimension-dependent constant.",
+  "modules_in_dependency_order": [
+    "SubgraphCoreTranslationFubini",
+    "SubgraphCoreTranslationTrace",
+    "SubgraphCoreOpenVariation",
+    "SubgraphCoreCharacteristicTranslation",
+    "SubgraphCoreRelativeBallGeometry",
+    "SubgraphCoreLensOverlap",
+    "SubgraphCoreRelativeIsoperimetric"
+  ],
+  "leaf_modules": [
+    "SubgraphCoreRelativeIsoperimetric"
+  ],
+  "endpoints": [
+    "Federer.SubgraphCoreRelativeIsoperimetric.federer_4_5_3",
+    "Federer.SubgraphCoreRelativeIsoperimetric.subgraph_core_relative_isoperimetric_constant_positive",
+    "Federer.SubgraphCoreRelativeIsoperimetric.subgraph_core_relative_isoperimetric_perimeter_finite"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 7,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 7,
+      "affected_modules": 7,
+      "entries": 37537,
+      "old_entries": 37534,
+      "audited": 3,
+      "audited_old": 0,
+      "audited_new": 3,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  }
+}

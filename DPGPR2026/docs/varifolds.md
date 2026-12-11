@@ -12,12 +12,12 @@ with thm:main (`dgpr_theorem_1_1_rectifiable`, docs/main-theorem.md) and
 with the first variation δ_F V as a linear functional
 (`dgpr_first_variation_functional`).
 
-Allard's notions come from the allard1972 subproject: varifolds and their
-weights ([AllardVarifolds.v](../../allard1972/theories/AllardVarifolds.v)),
-image varifolds ([AllardImageVarifold.v](../../allard1972/theories/AllardImageVarifold.v)),
-rectifiable varifolds ([AllardRectifiableVarifolds.v](../../allard1972/theories/AllardRectifiableVarifolds.v))
+Allard's notions come from the Allard1972 subproject: varifolds and their
+weights ([AllardVarifolds.v](../../Allard1972/theories/AllardVarifolds.v)),
+image varifolds ([AllardImageVarifold.v](../../Allard1972/theories/AllardImageVarifold.v)),
+rectifiable varifolds ([AllardRectifiableVarifolds.v](../../Allard1972/theories/AllardRectifiableVarifolds.v))
 and their structure, Allard 3.5(1)
-([AllardRectifiableStructure.v](../../allard1972/theories/AllardRectifiableStructure.v)).
+([AllardRectifiableStructure.v](../../Allard1972/theories/AllardRectifiableStructure.v)).
 The map B_F and DDG Lemma A.2 come from the DPDRG2018 subproject
 ([DdgAnisotropicIntegrand.v](../../DPDRG2018/theories/DdgAnisotropicIntegrand.v),
 [DdgFirstVariation.v](../../DPDRG2018/theories/DdgFirstVariation.v)).

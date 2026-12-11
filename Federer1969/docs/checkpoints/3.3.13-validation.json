@@ -1,0 +1,55 @@
+{
+  "item_code": "3313",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 7,
+        "affected_modules": 7,
+        "entries": 22339,
+        "old_entries": 22328,
+        "audited": 11,
+        "audited_old": 0,
+        "audited_new": 11,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureHausdorffStructureExamples"
+  ],
+  "theories": [
+    "StructureProjectionContraction",
+    "StructureHausdorffNullProjection",
+    "StructureHausdorffFiniteFibres",
+    "StructureHausdorffPureDecomposition",
+    "StructureRectifiableMassSplit",
+    "StructureHausdorffIntegralGeometric"
+  ],
+  "scope": "Complete Federer 3.3.13, pp. 297–298: original finite-Hausdorff-mass decomposition, actual integral-geometric-null pure remainder, literal mass identity and the full equality/rectifiability criterion.",
+  "mathematical_statements": [
+    "Original arbitrary E has finite H^m outer mass. Every natural 0<=m<=n and every exponent 1<=t<=infinity remain; E need not be measurable.",
+    "For every original projection, actual Hausdorff Lipschitz image comparison gives (I) for EVERY original null subset, and the actual 2.10.11 counting integral with target H^m=L^m gives almost-finite original fibres (II). All Euclidean completeness, separability, contraction and finiteness premises are discharged.",
+    "Actual 3.3.12 on an equal-Hausdorff-mass Borel hull produces the Borel countably rectifiable part. Original E minus that same part is pure and integral-geometric-null for every exponent by actual 2.10.5. No nonmeasurable hull difference is declared null.",
+    "The original intersection E with the Borel rectifiable part has finite Hausdorff mass and actual rectifiability. Actual 3.2.26 identifies its integral-geometric mass. Both actual measures split across the Borel part, proving the literal H^m(E)=I_t^m(E)+H^m(E minus R) identity.",
+    "The exact finite actual mass identity gives nullity of the original Hausdorff remainder if H^m(E)=I_t^m(E), and hence actual measure rectifiability of E. The converse uses actual 3.2.26. Neither direction nor its cancellation is supplied as a premise."
+  ],
+  "regressions": [
+    "Actual positive R^0 open unit cube: Hausdorff and every original integral-geometric exponent have mass one; apply the complete decomposition/equivalence theorem.",
+    "Actual open unit line interval: Hausdorff and every original integral-geometric exponent have mass one; retain the full theorem.",
+    "Actual nonmeasurable positive finite-mass line subset of the original unit interval, supplied by the already proved 2.2.4. Original source, full decomposition, both directions of the criterion and all exponent equalities are retained without substituting a measurable hull."
+  ]
+}

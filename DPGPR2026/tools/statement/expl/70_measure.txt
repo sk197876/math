@@ -1,0 +1,879 @@
+
+@@ Federer.CompactSupportFunctionUP :: real_function_support
+> Definition real_function_support
+The support $\spt f = \Clos \{ x : f(x) \ne 0 \}$ of a~real valued function on a~topological
+space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : topologicalType)
+The type~$X$ is a~topological space.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> closure [set x | f x <> 0].
+The value is the closure of the set $\{ x : f(x) \ne 0 \}$; `closure` is the closure of
+MathComp.
+
+@@ Federer.CompactSupportFunctionUP :: compactly_supported_continuous_functions
+> Definition compactly_supported_continuous_functions
+The set $\ccspace{X}$ of~\cite[2.5.13]{Federer1969}: the continuous functions $f : X \to \R$ with
+compact support.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : topologicalType) : set (X -> R) :=
+For a~topological space~$X$ the value is a~set of functions of~$X$ into~`R`.
+
+> [set f | continuous (f : X -> real_line_metric R) /\ compact (real_function_support f)].
+The function~$f$ belongs to the set if and only if it is continuous and its support
+`real_function_support f` is compact. Continuity refers to the topology of~`X` and to the metric
+space `real_line_metric R` of the real numbers; `continuous` and `compact` are those of MathComp.
+
+@@ Federer.FunctionLatticeUP :: function_nonnegative
+> Definition function_nonnegative
+The function~$f$ is nonnegative.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (f : X -> R) := forall x, 0 <= f x.
+For a~function~$f$ of~$X$ into~`R` the proposition states that $f(x) \ge 0$ for every~$x$.
+
+@@ Federer.FunctionLatticeUP :: positive_function_lattice
+> Definition positive_function_lattice
+The set $L^+ = L \cap \{ f : f \ge 0 \}$ of~\cite[2.5.1]{Federer1969} for a~set~$L$ of real
+valued functions.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R)) :=
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> [set f | L f /\ function_nonnegative f].
+The value is the set of the functions~$f$ with $f \in L$ and $f \ge 0$ in the sense of
+`function_nonnegative`.
+
+@@ Federer.MeasureAlmostUP :: measure_almost_everywhere
+> Definition measure_almost_everywhere
+The proposition `measure_almost_everywhere mu P` states that $\mu$~almost all points belong
+to~$P$~\cite[2.3.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (P : set X) : Prop := mu (~` P) = 0.
+For a~subset~$P$ of~$X$ the proposition states that $\mu ( X \without P ) = 0$. The notation
+\rc{\~{}\`{} P} is the complement of~$P$.
+
+@@ Federer.MeasureAlmostUP :: measure_almost_included
+> Definition measure_almost_included
+The proposition states that $B$ contains $\mu$~almost all of~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A B : set X) : Prop := mu (A `\` B) = 0.
+For subsets $A$ and~$B$ of~$X$ the proposition states that $\mu ( A \without B ) = 0$.
+
+@@ Federer.MeasureIntegralUP :: partial_step_upper_locus
+> Definition partial_step_upper_locus
+The set of points~$x$ at which both partial functions are defined and $u(x) \ge f(x)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (u : partial_function X (real_line_metric R))
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set x | exists y z, partial_function_graph u x y /\ partial_function_graph f x z /\ z <= y%:E].
+The value is the set of the points~$x$ for which there are $y$ and~$z$ with $u(x) = y$, $f(x) =
+z$ and $z \le y$; the notation \rc{y\%:E} is~$y$ as an~extended real number.
+
+@@ Federer.MeasureIntegralUP :: partial_step_lower_locus
+> Definition partial_step_lower_locus
+The set of points~$x$ at which both partial functions are defined and $u(x) \le f(x)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (u : partial_function X (real_line_metric R))
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set x | exists y z, partial_function_graph u x y /\ partial_function_graph f x z /\ y%:E <= z].
+The value is the set of the points~$x$ for which there are $y$ and~$z$ with $u(x) = y$, $f(x) =
+z$ and $y \le z$; the notation \rc{y\%:E} is~$y$ as an~extended real number.
+
+@@ Federer.MeasureIntegralUP :: is_measure_upper_function
+> Definition is_measure_upper_function
+The partial function~$u$ is a~$\mu$~step function, and $u(x) \ge f(x)$ for $\mu$~almost
+all~$x$~\cite[2.4.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R))
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> (u : partial_function X (real_line_metric R)) :=
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> is_measure_step_function mu u /\ measure_almost_everywhere mu (partial_step_upper_locus u f).
+The function~$u$ is a~$\mu$~step function (`is_measure_step_function`), and $\mu$~almost all
+points belong to `partial_step_upper_locus u f`, the set where $u$ and~$f$ are defined and $u(x)
+\ge f(x)$.
+
+@@ Federer.MeasureIntegralUP :: is_measure_lower_function
+> Definition is_measure_lower_function
+The partial function~$u$ is a~$\mu$~step function, and $u(x) \le f(x)$ for $\mu$~almost
+all~$x$~\cite[2.4.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R))
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> (u : partial_function X (real_line_metric R)) :=
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> is_measure_step_function mu u /\ measure_almost_everywhere mu (partial_step_lower_locus u f).
+The function~$u$ is a~$\mu$~step function (`is_measure_step_function`), and $\mu$~almost all
+points belong to `partial_step_lower_locus u f`, the set where $u$ and~$f$ are defined and $u(x)
+\le f(x)$.
+
+@@ Federer.MeasureIntegralUP :: measure_upper_step_values
+> Definition measure_upper_step_values
+The set of the extended real numbers $\mu(u)$ corresponding to all $\mu$~step functions~$u$ with
+$u \ge f$ almost everywhere.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set a | exists u, is_measure_upper_function mu f u /\ is_measure_step_integral mu u a].
+The number~$a$ belongs to the set if and only if $a = \mu(u)$ for some~$u$ satisfying
+`is_measure_upper_function mu f u`, where $\mu(u)$ is the sum of `is_measure_step_integral`.
+
+@@ Federer.MeasureIntegralUP :: measure_lower_step_values
+> Definition measure_lower_step_values
+The set of the extended real numbers $\mu(u)$ corresponding to all $\mu$~step functions~$u$ with
+$u \le f$ almost everywhere.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set a | exists u, is_measure_lower_function mu f u /\ is_measure_step_integral mu u a].
+The number~$a$ belongs to the set if and only if $a = \mu(u)$ for some~$u$ satisfying
+`is_measure_lower_function mu f u`, where $\mu(u)$ is the sum of `is_measure_step_integral`.
+
+@@ Federer.MeasureIntegralUP :: is_measure_upper_integral
+> Definition is_measure_upper_integral
+The extended real number~$a$ is the upper integral $\textint{}{*} f \ud \mu$
+of~\cite[2.4.2]{Federer1969}: the greatest lower bound of `measure_upper_step_values`. If that
+set is empty, then $a = \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> (forall b, measure_upper_step_values mu f b -> a <= b) /\
+The number~$a$ is a~lower bound: $a \le b$ for every~$b$ in `measure_upper_step_values mu f`.
+
+> (forall c, (forall b, measure_upper_step_values mu f b -> c <= b) -> c <= a).
+Every lower bound~$c$ of that set satisfies $c \le a$.
+
+@@ Federer.MeasureIntegralUP :: is_measure_lower_integral
+> Definition is_measure_lower_integral
+The extended real number~$a$ is the lower integral $\textint{*}{} f \ud \mu$
+of~\cite[2.4.2]{Federer1969}: the least upper bound of `measure_lower_step_values`. If that set is
+empty, then $a = -\infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> (forall b, measure_lower_step_values mu f b -> b <= a) /\
+The number~$a$ is an~upper bound: $b \le a$ for every~$b$ in `measure_lower_step_values mu f`.
+
+> (forall c, (forall b, measure_lower_step_values mu f b -> b <= c) -> a <= c).
+Every upper bound~$c$ of that set satisfies $a \le c$.
+
+@@ Federer.MeasureIntegralUP :: is_measure_integral
+> Definition is_measure_integral
+The proposition `is_measure_integral mu f a` states that $f$ is a~$\mu$~integrable function with
+$\textint{}{} f \ud \mu = a$ in the sense of~\cite[2.4.2]{Federer1969}. The value~$a$ may be
+$\infty$ or $-\infty$; in the statements of this account it is always of the form \rc{b\%:E}
+with a~real number~$b$, so that $f$ is $\mu$~summable. There is at most one such~$a$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> is_measure_measurable_function mu f /\ is_measure_upper_integral mu f a /\ is_measure_lower_integral mu f a.
+The partial function~$f$ is $\mu$~measurable (`is_measure_measurable_function`), and the upper
+and the lower integral of~$f$ both equal~$a$.
+
+@@ Federer.MeasureUP :: is_measure
+> Record is_measure
+A~measure over a~set in the sense of~\cite[2.1.2]{Federer1969}, that is, an~outer measure defined
+on all subsets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$I$; the fields of the
+record follow.
+
+> measure_nonnegative : forall A, 0 <= mu A;
+The first field states that $\mu(A) \ge 0$ for every~$A$.
+
+> measure_countable_cover : forall (A : set I) (F : set (set I)),
+> countable F -> A `<=` \bigcup_(B in F) B -> mu A <= nonnegative_sum F mu
+> }.
+The second field states that
+\begin{displaymath}
+    \mu(A) \le \textsum{B \in F}{} \mu(B) \quad \text{whenever $F$ is a~countable family of sets
+    and $A \subseteq \tbcup F$} \,.
+\end{displaymath}
+The sum is `nonnegative_sum`. The case $F = \varnothing$ gives $\mu(\varnothing) = 0$, and the
+case of a~family with one member gives monotonicity.
+
+@@ Federer.MeasureUP :: measure_measurable
+> Definition measure_measurable
+The set~$A$ is $\mu$~measurable in the sense of Carath\'eodory~\cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> (A : set I) :=
+The set~$A$ is a~subset of~$I$.
+
+> forall T, mu T = mu (T `&` A) + mu (T `\` A).
+The proposition states that $\mu(T) = \mu ( T \cap A ) + \mu ( T \without A )$ for every
+set~$T$.
+
+@@ Federer.RadonMeasureUP :: is_radon_measure
+> Record is_radon_measure
+A~Radon measure in the sense of~\cite[2.2.5]{Federer1969}. The space is a~locally compact
+Hausdorff space; $\mu(K) < \infty$ for every compact set~$K$; every open set is $\mu$~measurable;
+\begin{gather}
+    \mu(V) = \sup \{ \mu(K) : \text{$K$ is compact, $K \subseteq V$} \} \quad \text{for every
+    open set~$V$} \,, \\
+    \mu(A) = \inf \{ \mu(V) : \text{$V$ is open, $A \subseteq V$} \} \quad \text{for every
+    set~$A$} \,.
+\end{gather}
+The last two fields state the inequalities ``$\le$'' and ``$\ge$'', respectively; the opposite
+inequalities follow from monotonicity. The record does not include `is_measure`; the two
+conditions are assumed side by side where needed.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : topologicalType)
+The type~$T$ is a~topological space.
+
+> (mu : set T -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$T$; the fields of the
+record follow.
+
+> radon_hausdorff : @hausdorff_space T;
+The first field states that $T$ is a~Hausdorff space.
+
+> radon_locally_compact : locally_compact (@setT T);
+The second field states that $T$ is locally compact; `setT` is the set of all points of~$T$.
+
+> radon_compact_finite : forall K, compact K -> mu K < +oo;
+The third field states that $\mu(K) < \infty$ for every compact set~$K$.
+
+> radon_open_measurable : forall V, open V -> measure_measurable mu V;
+The fourth field states that every open set~$V$ is $\mu$~measurable (`measure_measurable`).
+
+> radon_inner_least : forall V, open V -> forall c,
+> (forall K, compact K -> K `<=` V -> mu K <= c) -> mu V <= c;
+The fifth field states, for every open set~$V$, that $\mu(V) \le c$ whenever $c$ bounds $\mu(K)$
+for every compact set $K \subseteq V$; this is the inequality ``$\le$'' of the first equation.
+
+> radon_outer_greatest : forall A c,
+> (forall V, open V -> A `<=` V -> c <= mu V) -> c <= mu A
+> }.
+The sixth field states, for every set~$A$, that $c \le \mu(A)$ whenever $c \le \mu(V)$ for every
+open set $V \supseteq A$; this is the inequality ``$\ge$'' of the second equation.
+
+@@ Federer.SummableRealFunctionUP :: real_total_integrand
+> Definition real_total_integrand
+A~function $f : X \to \R$ regarded as an~integrand.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> partial_real_function_embed (partial_function_total (f : X -> real_line_metric R)).
+The value is the everywhere defined partial function with values in the extended real numbers
+given by~$f$: `partial_function_total` makes~$f$, read as a~map into the metric space
+`real_line_metric R`, a~partial function, and `partial_real_function_embed` passes to the
+extended real numbers.
+
+@@ Federer.MeasurableFunctionUP :: is_measure_measurable_function
+> Record is_measure_measurable_function
+A~$\mu$~measurable function in the sense of~\cite[2.3.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : topologicalType)
+The type~$Y$ is a~topological space.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X Y) : Prop := {
+The partial function~$f$ maps a~subset of~$X$ into the topological space~$Y$; the fields of the
+record follow.
+
+> measurable_function_domain : measure_almost_everywhere mu (partial_function_domain f);
+The first field states that $f$ is defined at $\mu$~almost all points.
+
+> measurable_function_open_preimage : forall U, open U ->
+> measure_measurable mu (partial_function_preimage f U)
+> }.
+The second field states that the inverse image $f^{-1} [ U ]$ of every open set~$U$ is
+$\mu$~measurable.
+
+@@ Federer.MeasurePushforward :: measure_pushforward
+> Definition measure_pushforward
+The image $f_\# \mu$ of~$\mu$ under a~function~$f$ \cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I J : choiceType)
+The types $I$ and~$J$ have choice functions, given by the structure `choiceType` of MathComp.
+
+> (f : I -> J)
+The function~$f$ maps~$I$ into~$J$.
+
+> (mu : set I -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> (B : set J) := mu (f @^-1` B).
+For a~subset~$B$ of~$J$ the value is $(f_\# \mu)(B) = \mu ( f^{-1} [ B ] )$.
+
+@@ Federer.MeasureStepIntegralIdentification :: partial_real_function_embed
+> Definition partial_real_function_embed
+The composition of a~real valued partial function with the injection of the real numbers into
+the extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (u : partial_function X (real_line_metric R)) :=
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> partial_function_postcompose u (fun y => (y%:E : extended_real_line R)).
+The value is `partial_function_postcompose` of~$u$ and the map sending~$y$ to \rc{y\%:E}, which
+is~$y$ as a~member of `extended_real_line R`.
+
+@@ Federer.NonnegativeSum :: nonnegative_sum
+> Definition nonnegative_sum
+The sum $\textsum{x \in A}{} f(x)$ of~\cite[2.1.1]{Federer1969} for a~function~$f$ with values
+in $\{ t : 0 \le t \le \infty \}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The index type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (A : set I)
+The set~$A$ of indices is a~subset of~$I$.
+
+> (f : I -> \bar R) := NonnegativeSum.value A f.
+For a~function~$f$ of~$I$ into the extended real numbers the value is the member `value` of the
+sealed module `NonnegativeSum`, applied to $A$ and~$f$.
+
+@@ Federer.NonnegativeSumSealed :: NonnegativeSumSignature
+> Module Type NonnegativeSumSignature.
+The signature of the sealed module `NonnegativeSum`. It declares the object `value` and one law,
+which determines `value`.
+
+> Parameter value : forall (R : realType) (I : choiceType),
+> set I -> (I -> \bar R) -> \bar R.
+The object `value` assigns to every field~`R` of real numbers, every index type~$I$, every subset
+of~$I$ and every function of~$I$ into the extended real numbers an~extended real number.
+
+> Parameter laws : forall (R : realType) (I : choiceType)
+> (A : set I) (f : I -> \bar R), is_nonnegative_sum A f (@value R I A f).
+> End NonnegativeSumSignature.
+The law states that, for every subset~$A$ of~$I$ and every function~$f$, `value A f` satisfies
+`is_nonnegative_sum A f`. Line~8 closes the signature.
+
+@@ Federer.CaratheodoryLimitUP :: is_caratheodory_limit
+> Record is_caratheodory_limit
+The result of Carath\'eodory's construction~\cite[2.10.1]{Federer1969} from a~family of sets
+$S(j)$ and numbers $\mathrm{cost}(j)$ indexed by $j \in J$: the proposition states that
+\begin{displaymath}
+    \mu(A) = \sup \{ \nu_\delta(A) : 0 < \delta < \infty \} \quad \text{for every set~$A$} \,,
+\end{displaymath}
+where $\nu_\delta$ is the size~$\delta$ approximating measure characterised by
+`is_metric_scale_envelope`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (J : choiceType)
+The index type~$J$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (S : J -> set X)
+The family~$S$ assigns to every index~$j$ a~subset $S(j)$ of~$X$.
+
+> (cost : J -> \bar R)
+The function `cost` assigns to every index~$j$ an~extended real number $\mathrm{cost}(j)$.
+
+> (mu : set X -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the fields of the
+record follow.
+
+> caratheodory_limit_upper : forall A delta nu, 0<delta ->
+> is_metric_scale_envelope S cost delta nu -> nu A<=mu A;
+The first field states that $\mu(A)$ is an~upper bound: $\nu(A) \le \mu(A)$ whenever $0 <
+\delta$ and $\nu$ is the size~$\delta$ approximating measure, that is, `is_metric_scale_envelope
+S cost delta nu` holds.
+
+> caratheodory_limit_least : forall A b,
+> (forall delta nu, 0<delta -> is_metric_scale_envelope S cost delta nu -> nu A<=b) ->
+> mu A<=b
+> }.
+The second field states that $\mu(A)$ is the least upper bound: $\mu(A) \le b$ for every~$b$
+with $\nu(A) \le b$ for all such $\delta$ and~$\nu$.
+
+@@ Federer.GeneratedBorel :: generated_borel_family
+> Definition generated_borel_family
+The Borel family generated by a~family~$S$ of subsets of~$X$~\cite[2.2.1]{Federer1969}.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (X : set I)
+The set~$X$ is a~subset of~$I$.
+
+> (S : set (set I))
+The family~$S$ consists of subsets of~$I$.
+
+> (hS : forall A, S A -> A `<=` X) := GeneratedBorel.value hS.
+The proof `hS` states that every member of~$S$ is a~subset of~$X$. The value is the member
+`value` of the sealed module `GeneratedBorel`, applied to `hS`.
+
+@@ Federer.MeasureRestriction :: measure_restrict
+> Definition measure_restrict
+The restriction $\mu \restrict Y$ of~$\mu$ to~$Y$ \cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> (Y : set I)
+The set~$Y$ is a~subset of~$I$.
+
+> (A : set I) := mu (Y `&` A).
+For a~subset~$A$ of~$I$ the value is $( \mu \restrict Y )(A) = \mu ( Y \cap A )$.
+
+@@ Federer.MeasureStepFunctionUP :: partial_function_range
+> Definition partial_function_range
+The set of values of a~partial function.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y) : set Y :=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~subset of~$Y$.
+
+> [set y | exists x, partial_function_graph f x y].
+The value is the set of the points~$y$ with $f(x) = y$ for some~$x$.
+
+@@ Federer.MeasureStepFunctionUP :: is_measure_step_integral
+> Definition is_measure_step_integral
+The proposition states that
+\begin{displaymath}
+    z = \textsum{y \in \R}{} y \cdot \mu ( u^{-1} \{ y \} ) \,,
+\end{displaymath}
+where the sum is the numerical sum `numerical_sum` of~\cite[2.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (u : partial_function X (real_line_metric R))
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> (z : \bar R) :=
+The candidate value~$z$ is an~extended real number.
+
+> numerical_sum setT (fun y : R => y%:E * mu (partial_function_preimage u [set y])) = Some z.
+The sum ranges over all real numbers~$y$ (`setT`), and `partial_function_preimage u [set y]` is
+$u^{-1} \{ y \}$. The operation `numerical_sum` returns \rc{None} when the sum is undefined, and
+\rc{Some z} when it has the value~$z$.
+
+@@ Federer.MeasureStepFunctionUP :: is_measure_step_function
+> Record is_measure_step_function
+A~$\mu$~step function in the sense of~\cite[2.4.1]{Federer1969}: a~$\mu$~measurable real valued
+partial function with countable range for which the sum of `is_measure_step_integral` is defined.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (u : partial_function X (real_line_metric R)) : Prop := {
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`; the fields of the record follow.
+
+> step_function_measurable : is_measure_measurable_function mu u;
+The first field states that $u$ is $\mu$~measurable (`is_measure_measurable_function`).
+
+> step_function_countable_range : countable (partial_function_range u);
+The second field states that the set of values of~$u$ (`partial_function_range`) is countable.
+
+> step_function_sum_defined : exists z, is_measure_step_integral mu u z
+> }.
+The third field states that the sum of `is_measure_step_integral` is defined: it has a~value~$z$.
+
+@@ Federer.NonnegativeSumUP :: is_nonnegative_sum
+> Record is_nonnegative_sum
+The proposition states that $c$ is the least upper bound of the sums $\textsum{x \in B}{} f(x)$
+over all finite subsets~$B$ of~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The index type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (A : set I)
+The set~$A$ of indices is a~subset of~$I$.
+
+> (f : I -> \bar R) c : Prop := {
+The function~$f$ assigns an~extended real number to every index, and the candidate~$c$ is
+an~extended real number; the fields of the record follow.
+
+> nonnegative_sum_finite_upper : forall (B : {fset I}),
+> (forall x, x \in B -> A x) -> (\sum_(x <- B) f x) <= c;
+The first field states that $\textsum{x \in B}{} f(x) \le c$ for every finite subset~$B$ of~$A$.
+The type \rc{\{fset I\}} is the type of finite subsets of~`I`.
+
+> nonnegative_sum_finite_least : forall d,
+> (forall (B : {fset I}), (forall x, x \in B -> A x) ->
+> (\sum_(x <- B) f x) <= d) -> c <= d
+> }.
+The second field states that $c \le d$ for every~$d$ which bounds all these finite sums.
+
+@@ Federer.GeneratedBorelSealed :: GeneratedBorelSignature
+> Module Type GeneratedBorelSignature.
+The signature of the sealed module `GeneratedBorel`. It declares the object `value` and one law,
+which determines `value`.
+
+> Parameter value : forall (I : choiceType) (X : set I) (S : set (set I)),
+> (forall A, S A -> A `<=` X) -> set (set I).
+The object `value` takes a~type~$I$ with a~choice function, a~subset~$X$ of~$I$, a~family~$S$ of
+subsets of~$I$ and a~proof that every member of~$S$ is a~subset of~$X$; it returns a~family of
+subsets of~$I$.
+
+> Parameter laws : forall (I : choiceType) (X : set I) (S : set (set I))
+> (hS : forall A, S A -> A `<=` X),
+> is_generated_borel_family X S (@value I X S hS).
+> End GeneratedBorelSignature.
+The law states that, for these data, `value hS` satisfies `is_generated_borel_family X S`.
+Line~9 closes the signature.
+
+@@ Federer.BorelFamilyUP :: is_borel_family
+> Record is_borel_family
+A~Borel family of subsets of~$X$ in the sense of~\cite[2.2.1]{Federer1969}.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (X : set I)
+The set~$X$ is a~subset of~$I$.
+
+> (F : set (set I)) := {
+The family~$F$ consists of subsets of~$I$; the fields of the record follow.
+
+> borel_family_empty : F set0;
+The first field states that $F$ contains~$\varnothing$, written `set0`.
+
+> borel_family_within : forall A, F A -> A `<=` X;
+The second field states that every member of~$F$ is a~subset of~$X$.
+
+> borel_family_complement : forall A, F A -> F (X `\` A);
+The third field states that $F$ is closed under complements relative to~$X$: $X \without A \in F$
+for $A \in F$.
+
+> borel_family_countable_union : forall G : set (set I),
+> G `<=` F -> countable G -> F (\bigcup_(A in G) A);
+The fourth field states that $F$ is closed under countable unions: $\tbcup G \in F$ for every
+countable family $G \subseteq F$.
+
+> borel_family_countable_intersection : forall G : set (set I),
+> G `<=` F -> countable G -> (exists A, G A) -> F (\bigcap_(A in G) A)
+> }.
+The fifth field states that $F$ is closed under nonempty countable intersections: $\tbcap G \in
+F$ for every nonempty countable family $G \subseteq F$.
+
+@@ Federer.BorelFamilyUP :: is_generated_borel_family
+> Record is_generated_borel_family
+The family~$F$ is the smallest Borel family of subsets of~$X$ containing~$S$.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (X : set I)
+The set~$X$ is a~subset of~$I$.
+
+> (S F : set (set I)) := {
+The families $S$ and~$F$ consist of subsets of~$I$; the fields of the record follow.
+
+> generated_borel_family_laws : is_borel_family X F;
+The first field states that $F$ is a~Borel family of subsets of~$X$ (`is_borel_family`).
+
+> generated_borel_family_contains : S `<=` F;
+The second field states that $S \subseteq F$.
+
+> generated_borel_family_least : forall G, is_borel_family X G -> S `<=` G -> F `<=` G
+> }.
+The third field states that $F \subseteq G$ for every Borel family~$G$ of subsets of~$X$ with $S
+\subseteq G$.
+
+@@ Federer.PointMassMeasure :: point_mass
+> Definition point_mass
+The measure assigning $1$ to the sets containing~$x_0$ and $0$ to the other sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ is the space of the measure.
+
+> (x0 : X)
+The point~$x_0$ is a~member of~$X$.
+
+> (S : set X) : \bar R :=
+For a~subset~$S$ of~$X$ the value is an~extended real number.
+
+> if `[< S x0 >] then 1 else 0.
+The value is~$1$ if $x_0 \in S$, and $0$ otherwise. The notation \rc{\`{}[< P >]} turns
+a~proposition into a~truth value by the excluded middle.
+
+@@ Federer.BorelFunctionUP :: is_borel_function
+> Definition is_borel_function
+A~Borel function between topological spaces~\cite[2.2.14]{Federer1969}.
+
+> (X Y : topologicalType)
+The types $X$ and~$Y$ are topological spaces.
+
+> (f : X -> Y) : Prop :=
+The map~$f$ is a~function of~$X$ into~$Y$.
+
+> forall U : set Y, open U -> borel_set (f @^-1` U).
+The inverse image $f^{-1} [ U ]$ of every open set~$U$ is a~Borel set (`borel_set`).
+
+@@ Federer.ProductMeasureUP :: is_product_measure
+> Record is_product_measure
+The proposition `is_product_measure alpha beta nu` characterises $\nu$ as the largest measure
+over $X \times Y$ satisfying $\nu ( A \times B ) \le \alpha(A) \beta(B)$ whenever $A$ is
+$\alpha$~measurable and $B$ is $\beta$~measurable. In~\cite[2.6.1]{Federer1969} the Cartesian
+product $\alpha \times \beta$ is defined as an~infimum over countable coverings by such
+rectangles; the measure so defined has the stated property.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : choiceType)
+The types $X$ and~$Y$ have choice functions, given by the structure `choiceType` of MathComp.
+
+> (alpha : set X -> \bar R)
+The function~$\alpha$ assigns an~extended real number to every subset of~$X$.
+
+> (beta : set Y -> \bar R)
+The function~$\beta$ assigns an~extended real number to every subset of~$Y$.
+
+> (nu : set (X * Y) -> \bar R) : Prop := {
+The function~$\nu$ assigns an~extended real number to every subset of $X \times Y$; the fields of
+the record follow.
+
+> product_measure_measure_law : is_measure nu;
+The first field states that $\nu$ is a~measure (`is_measure`).
+
+> product_measure_rectangle_bound_law : forall A B,
+> measure_measurable alpha A -> measure_measurable beta B -> nu (A `*` B) <= alpha A * beta B;
+The second field states that $\nu ( A \times B ) \le \alpha(A) \beta(B)$ whenever $A$ is
+$\alpha$~measurable and $B$ is $\beta$~measurable.
+
+> product_measure_greatest_law : forall eta, is_measure eta ->
+> (forall A B, measure_measurable alpha A -> measure_measurable beta B ->
+> eta (A `*` B) <= alpha A * beta B) -> forall S, eta S <= nu S
+> }.
+The third field states that $\eta(S) \le \nu(S)$ for every set~$S$ and every measure~$\eta$ with
+the property of the second field.
+
+@@ Federer.BorelRegularMeasureUP :: is_borel_regular_measure
+> Record is_borel_regular_measure
+A~Borel regular measure in the sense of~\cite[2.2.3]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : topologicalType)
+The type~$T$ is a~topological space.
+
+> (mu : set T -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$T$; the fields of the
+record follow.
+
+> borel_regular_open_measurable : forall U, open U -> measure_measurable mu U;
+The first field states that every open set is $\mu$~measurable.
+
+> borel_regular_cover : forall A, exists B,
+> A `<=` B /\ borel_set B /\ mu A = mu B
+> }.
+The second field states that every set~$A$ is contained in a~Borel set~$B$ with $\mu(A) =
+\mu(B)$.

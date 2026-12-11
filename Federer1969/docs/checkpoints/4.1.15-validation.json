@@ -1,0 +1,51 @@
+{
+  "item": "4.1.15",
+  "status": "passed",
+  "scope": "Every original mathematical assertion in 4.1.15, printed pp.372–373: radial shrink and exact squared-norm identities, actual simultaneous smoothing and common compact source, support-only Lipschitz coincidence, compact retraction, both point degrees, all three section-image sets, arbitrary affine-plane support obstruction, and the actual finite-mass nonflat point current with genuine oscillating test images. The final printed degree typo is corrected explicitly.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 56,
+    "affected_modules": 56,
+    "entries": 32960,
+    "old_entries": 32821,
+    "audited": 139,
+    "audited_old": 0,
+    "audited_new": 139,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 32821,
+  "new_theories": 55,
+  "kernel_consumers": [
+    "Federer.FlatCurrentSupports",
+    "FedererTests.FlatCurrentSupportEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "All thirteen original source groups were reviewed against printed pp.372–373. No in-book mathematical paragraph was omitted; only the pointer to the stronger later 4.1.20 theorem remains prose.",
+    "The independently specified radial shrink is opaque after existence. Both printed squared-norm displays, the nonpositive difference and every inner, mixed and boundary case are retained.",
+    "Actual normalized convolutions agree on the original closed-ball locus. Its valid original local convolution domain is open. The two-parameter errors, common differential bounds and fixed-radius eventual capture are proved.",
+    "The intermediate modified maps take values in the ambient Euclidean space. Compact target margins derive a common source where the eventual smooth maps lie in the original open target, without convexity or a global target-valued extension.",
+    "The final support-only coincidence assumes arbitrary original flat currents. It adds no normality, finite mass, equality on the compact flat index or flat membership indexed by the support.",
+    "The original Lipschitz retraction is given only on compact K. Its compact image and neighbourhood extension are derived; no whole-domain retraction is required. Empty retracts remain allowed.",
+    "Both point degrees, all three original section-image sets and the arbitrary affine-plane obstruction on the original arbitrary open U are retained.",
+    "The actual point one-current has mass one, exact point support, literal derivative boundary, infinite boundary mass, zero constant image, identity image and proved nonflatness. It supplies the example promised in 4.1.12.",
+    "Genuine compact smooth test functions have uniform limit zero, one derivative bound and alternating slopes. Both pushed one-current and pushed boundary sequences are proved divergent.",
+    "The printed p.373 final D0 is a degree mismatch. The corrected one-current statement uses D1; its actual boundaries supply a distinct true D0 statement. No other new mathematical source error was found.",
+    "All spaces retain their actual opaque interfaces and literal final test topology. Items 4.1.16–4.1.34 remain required."
+  ]
+}

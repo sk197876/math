@@ -1,0 +1,81 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: choose the square pyramid bases
+    small enough for disjointness, tube approximation and finite area.
+    Independent inequalities precede local existence. No dyadic formula
+    or globally selected sequence of base widths is imposed. *)
+From mathcomp Require Import all_boot all_order all_algebra reals lra ring.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+
+(** Source for [is_kneser_pyramid_base_width]: supporting independent
+    small-base conditions for Federer 3.2.40, p. 276; Kneser
+    (1955), p. 387. There are L cells on each base-square edge,
+    height h and tube radius r. The last bound controls all four
+    face-area estimates across the L-squared pyramids in one level. *)
+Definition is_kneser_pyramid_base_width (R : realType) (L : nat) (h r d : R) : Prop :=
+  [/\ 0<d, d<=h/4, d<=r/4, d<=h/(4*L%:R) & 72*(L%:R)^+2*d<=1].
+
+(** Source for [kneser_pyramid_base_width_exists]: supporting local
+    sufficiently-small choice in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. A finite minimum is only a witness
+    for the independently specified positive width inequalities. *)
+Theorem kneser_pyramid_base_width_exists (R : realType) L (h r : R) :
+  (0<L)%N -> 0<h -> 0<r ->
+  exists d, is_kneser_pyramid_base_width L h r d.
+Proof.
+move=> hLN hh hr.
+have hL : (0<L%:R :> R) by rewrite ltr0n.
+have hFour : (0<(4:R)) by rewrite ltr0n.
+have hSeventyTwo : (0<(72:R)) by rewrite ltr0n.
+pose C : R := 72*(L%:R)^+2.
+have hC : 0<C := mulr_gt0 hSeventyTwo (exprn_gt0 2 hL).
+have hH : 0<h/4 by rewrite divr_gt0.
+have hR : 0<r/4 by rewrite divr_gt0.
+have hW : 0<h/(4*L%:R) by rewrite divr_gt0 // mulr_gt0.
+have hA : 0<1/C by rewrite divr_gt0 // ltr01.
+pose d := Num.min (h/4) (Num.min (r/4) (Num.min (h/(4*L%:R)) (1/C))).
+have hd : 0<d by rewrite /d !lt_min hH hR hW hA.
+have hAll : d<=Num.min (h/4) (Num.min (r/4) (Num.min (h/(4*L%:R)) (1/C))) := lexx d.
+move: hAll; rewrite !le_min=> /andP[hdh /andP[hdr /andP[hdw hda]]].
+exists d; split=> //.
+have hb := ler_wpM2l (ltW hC) hda.
+have hCancel : C*(1/C)= (1:R) by rewrite div1r mulfV // gt_eqF.
+by rewrite hCancel in hb.
+Qed.
+
+(** Source for [kneser_pyramid_base_below_height]: supporting the
+    bounded slope of all four pyramid faces in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. *)
+Lemma kneser_pyramid_base_below_height (R : realType) L (h r d : R) :
+  0<h -> is_kneser_pyramid_base_width L h r d -> d<h.
+Proof.
+move=> hh [_ hd _ _ _].
+have he : h/4+h/4+h/4+h/4=h by field.
+lra.
+Qed.
+
+(** Source for [kneser_pyramid_base_below_radius]: supporting
+    preservation of the dense-spike tube estimate in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma kneser_pyramid_base_below_radius (R : realType) L (h r d : R) :
+  0<r -> is_kneser_pyramid_base_width L h r d -> d<r.
+Proof.
+move=> hr [_ _ hd _ _].
+have he : r/4+r/4+r/4+r/4=r by field.
+lra.
+Qed.
+
+(** Source for [kneser_pyramid_level_area_budget]: supporting finite
+    total area in Federer 3.2.40, p. 276; Kneser (1955), p. 387.
+    Four faces of cost at most 18dh each, at L-squared centres,
+    have total cost at most the level height h. *)
+Lemma kneser_pyramid_level_area_budget (R : realType) L (h r d : R) :
+  0<=h -> is_kneser_pyramid_base_width L h r d ->
+  72*(L%:R)^+2*d*h<=h.
+Proof.
+move=> hh [_ _ _ _ hArea].
+have hb := ler_wpM2r hh hArea; by rewrite mul1r in hb.
+Qed.

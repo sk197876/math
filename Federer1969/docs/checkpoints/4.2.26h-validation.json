@@ -1,0 +1,54 @@
+{
+  "item": "4.2.26 (the estimate of the upper integral of M^nu<(T)^nu,u,r+> on the last line of p. 429)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b), for M^nu and N^nu (checkpoint 4.2.26c), for the limits on the sublevel sets (p. 427) and the approximation of the boundary (p. 429) (checkpoint 4.2.26d), for the weak convergence of the Daniell integrals ||R_i|| to a Daniell integral ||T||^nu (p. 427) (checkpoint 4.2.26e), for the rest of the measure ||T||^nu on p. 427 except the inclusion spt^nu(T) c spt ||T||^nu, and splitting modulo nu on pp. 428-429 (checkpoint 4.2.26f), for the inclusion spt^nu(T) c spt ||T||^nu with the equation spt ||T||^nu = spt^nu(T) (p. 427), the representatives of the slices <(T)^nu,u,r+> and the currents Z_r (p. 429) (checkpoint 4.2.26g), and for the estimate of the upper integral of M^nu<(T)^nu,u,r+> by Lip(u) ||T||^nu{x: a < u(x) < b} on the last line of p. 429 (this checkpoint); with it the item is complete on pp. 423-429; the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); still open: the rest of the item, pp. 430-432",
+  "scope": "Federer 4.2.26, p. 429, last display: 'We conclude that, whenever -oo <= a < b <= oo, int*_a^b M^nu<(T)^nu,u,r+> dL^1 r <= Lip(u) ||T||^nu{x: a < x < b}', read with {x: a < u(x) < b} (a misprint already recorded). For an open U in R^n, a nonnegative integer nu, m = j + 1 > 0, compact sets K and C with K c Int C, T in F_m(U) with spt T c Int K, M^nu(T) < oo and M^nu(dT) < oo (N^nu(T) < oo), a Lipschitzian u on R^n, and approximating sequences R_i of T and Q_i of dT relative to K with partial sums of sum_i F^nu_K(Q_i - dR_i) at most 1 (they exist by federer_4_2_26_boundary_approximation): whenever a < b are extended real numbers, the upper integral with respect to L^1 over {r: a < r < b} of M^nu of the representative nu_slice_representative u r T of <(T)^nu,u,r+> is at most Lip(u) ||T||^nu{x: a < u(x) < b}, where {x: a < u(x) < b} is a subset of U and ||T||^nu is nu_variation (federer_4_2_26_slice_mass_integral); the upper integral and the band are those of 4.2.1 (current_slice_plus_extended_interval_upper_integral). No hypothesis is added to those of federer_4_2_26_slice_limit, and the condition a < u < b on K of that theorem is not assumed. Supplied proof details (Federer: 'We conclude', no argument): for L^1 almost all r every M<R_i,u,r+> is finite (4.2.1, countable intersection; nu_slice_mass_finite_ae) and every <R_i,u,r+> belongs to R_(m-1,C)(U) (4.2.16(2); nu_slice_rect_in); M^nu<(T)^nu,u,r+> = M^nu(Z_r) <= liminf M<R_i,u,r+> for almost all r with a < r < b when a < u < b on K (lower semicontinuity of M^nu, p. 427, and invariance under congruence; nu_slice_mass_liminf_ae); Fatou's lemma for upper integrals over a set (nu_upper_fatou, via continuity from below, nonnegative_upper_integral_increasing_bound); for real a', b' and V containing {x: a' <= u(x) <= b'}, the estimate of 4.2.1 for each R_i over (a',b'), ||R_i||{a' < u < b'} <= ||R_i||{a' <= u <= b'} and limsup ||R_i||(F) <= ||T||^nu(F) for relatively closed F (from ||T||^nu(W) <= liminf ||R_i||(W) for open W, 2.5.14, and M(R_i) -> M^nu(T) = ||T||^nu(U); nu_variation_open_eventual, nu_variation_closed_eventual) give the bound by Lip(u) ||T||^nu(V) (nu_slice_mass_band_bound); the open band alone would not do, since ||R_i|| of it need not converge; bounds for u on K from the compactness of K and the Lipschitz condition (nu_lipschitz_compact_bound); extended endpoints by a_k = a + 1/(k+1) (or -k), b_k = b - 1/(k+1) (or k) and continuity from below of upper integrals (nu_upper_integral_exhaustion).",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuUpperFatou",
+    "FlatChainsModNuVariationClosed",
+    "FlatChainsModNuSliceMassLimit",
+    "FlatChainsModNuIntervalExhaustion",
+    "FlatChainsModNuSliceMassIntegral"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuSliceMassIntegral"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuSliceMassIntegral.federer_4_2_26_slice_mass_integral",
+    "Federer.FlatChainsModNuSliceMassIntegral.nu_slice_mass_band_bound",
+    "Federer.FlatChainsModNuUpperFatou.nu_upper_fatou",
+    "Federer.FlatChainsModNuVariationClosed.nu_variation_open_eventual",
+    "Federer.FlatChainsModNuVariationClosed.nu_variation_closed_eventual",
+    "Federer.FlatChainsModNuSliceMassLimit.nu_slice_mass_finite_ae",
+    "Federer.FlatChainsModNuSliceMassLimit.nu_slice_mass_liminf_ae",
+    "Federer.FlatChainsModNuSliceMassLimit.nu_slice_rect_in",
+    "Federer.FlatChainsModNuIntervalExhaustion.nu_upper_integral_exhaustion"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 5,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf FlatChainsModNuSliceMassIntegral imports the other four new modules, so the check covers all five. The Makefile check target lists the new leaf."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 5,
+      "affected_modules": 5,
+      "entries": 37389,
+      "old_entries": 37380,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

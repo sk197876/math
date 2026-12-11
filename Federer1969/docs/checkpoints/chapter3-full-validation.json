@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Fresh rebuild of every registered project source, complete recursive kernel check and fresh full assumptions audit",
+  "coverage_qualification": "Validates the registered statements. Earlier explicit deferrals and the auxiliary E_m sigma-compactness proof limit remain as documented; numbered 3.4.1–12 assertions are included.",
+  "audit_queries": 27787,
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "audit": {
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  }
+}

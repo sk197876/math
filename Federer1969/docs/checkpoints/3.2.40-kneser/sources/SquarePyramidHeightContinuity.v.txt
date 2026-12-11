@@ -1,0 +1,68 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: each individual pyramid has a
+    continuous height over its base, zero on and beyond the boundary.
+    These supporting facts use the actual Euclidean coordinate topology.
+    Continuity of the eventual countable gluing is a separate obligation. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp reals topology
+  num_normedtype pseudometric_normed_Zmodule normed_module.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct
+  InnerMetric EuclideanCoordinateTopology SquarePyramidHeightUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Import numFieldTopology.Exports numFieldNormedType.Exports.
+Local Open Scope ring_scope.
+
+(** Source for [square_pyramid_radius_continuous]: supporting
+    continuity of the square-base gauge used in Federer 3.2.40,
+    p. 276, via Kneser (1955), p. 387. Coordinate differences,
+    absolute values and the maximum are continuous. *)
+Lemma square_pyramid_radius_continuous (R : realType) (p : R_n R 2) :
+  continuous (fun x : inner_metric_space (@euclidean_inner_productP R 2) =>
+    (square_pyramid_radius p x : R^o)).
+Proof.
+move=> x; apply: (@continuous_max R
+  (inner_metric_space (@euclidean_inner_productP R 2))
+  (fun y => `|y ord0-p ord0|) (fun y => `|y ord_max-p ord_max|) x).
+- have hb : continuous (fun y : inner_metric_space (@euclidean_inner_productP R 2) =>
+      (y ord0-p ord0 : R^o)).
+    move=> z; apply: (@continuousB R R^o (inner_metric_space (@euclidean_inner_productP R 2)) (fun y => y ord0) (fun _ => p ord0) z);
+      [exact: euclidean_coordinate_continuous|exact: (@cst_continuous (inner_metric_space (@euclidean_inner_productP R 2)) R^o (p ord0) z)].
+  exact: cvg_norm (hb x).
+- have hb : continuous (fun y : inner_metric_space (@euclidean_inner_productP R 2) =>
+      (y ord_max-p ord_max : R^o)).
+    move=> z; apply: (@continuousB R R^o (inner_metric_space (@euclidean_inner_productP R 2)) (fun y => y ord_max) (fun _ => p ord_max) z);
+      [exact: euclidean_coordinate_continuous|exact: (@cst_continuous (inner_metric_space (@euclidean_inner_productP R 2)) R^o (p ord_max) z)].
+  exact: cvg_norm (hb x).
+Qed.
+
+(** Source for [square_pyramid_height_continuous]: supporting
+    continuity of every height function satisfying the independent
+    pyramid laws in Federer 3.2.40, p. 276; Kneser (1955), p. 387.
+    This is a consequence of those laws, not an extra premise of the
+    local pyramid specification. *)
+Theorem square_pyramid_height_continuous (R : realType) (p : R_n R 2)
+    d h f :
+  is_square_pyramid_height p d h f ->
+  continuous (fun x : inner_metric_space (@euclidean_inner_productP R 2) =>
+    (f x : R^o)).
+Proof.
+move=> hf x.
+have he : f = (fun y => h*Num.max 0 (1-square_pyramid_radius p y/d)).
+  exact: funext hf.
+rewrite he.
+apply: (@continuousM R (inner_metric_space (@euclidean_inner_productP R 2))
+  (fun _ => h) (fun y => Num.max 0 (1-square_pyramid_radius p y/d)) x).
+- exact: (@cst_continuous (inner_metric_space (@euclidean_inner_productP R 2)) R^o h x).
+apply: (@continuous_max R (inner_metric_space (@euclidean_inner_productP R 2))
+  (fun _ => 0) (fun y => 1-square_pyramid_radius p y/d) x).
+- exact: (@cst_continuous (inner_metric_space (@euclidean_inner_productP R 2)) R^o 0 x).
+apply: (@continuousB R R^o (inner_metric_space (@euclidean_inner_productP R 2))
+  (fun _ => 1) (fun y => square_pyramid_radius p y/d) x).
+- exact: (@cst_continuous (inner_metric_space (@euclidean_inner_productP R 2)) R^o 1 x).
+apply: (@continuousM R (inner_metric_space (@euclidean_inner_productP R 2))
+  (square_pyramid_radius p) (fun _ => d^-1) x).
+- exact: square_pyramid_radius_continuous.
+- exact: (@cst_continuous (inner_metric_space (@euclidean_inner_productP R 2)) R^o d^-1 x).
+Qed.

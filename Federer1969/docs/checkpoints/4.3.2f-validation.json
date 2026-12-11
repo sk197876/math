@@ -1,0 +1,46 @@
+{
+  "item": "4.3.2 (part (7), second conclusion: images of slices)",
+  "status": "in progress: parts (1) to (4) are complete (checkpoints 4.3.2a, 4.3.2b and 4.3.2c); the first conclusion of part (7) is complete (checkpoint 4.3.2d); part (5) is complete (checkpoint 4.3.2e); the second conclusion of part (7) is complete (this checkpoint), so that part (7) is complete; part (6) is open",
+  "scope": "Federer 4.3.2 (7), second conclusion, p. 438, with its proof on p. 440, under the conditions of 4.3.1 (U open in R^N, K c U compact, m = k + n, T in F_(m,K)(U)), for locally Lipschitzian maps G : U -> V and H : V -> R^n, where V is open in R^P: for L^n almost all y, the slice <T,H o G,y> is a flat chain and G#<T,H o G,y> = <G#T,H,y> (federer_4_3_2_7_slice; the flatness of G#T is a hypothesis hGT, as in federer_4_3_2_7_contraction). Proved: for K a compact Lipschitz neighbourhood retract in U (slice_image_slice_retract), Federer's proof: (4) and (5) with f = H o G give, for L^n almost all y, <T,H o G,y> in F_(k,K)(U) and F_K[T restricted (H o G)^# phi_rho - <T,H o G,y>] -> 0 as rho -> 0+, with phi_rho = B(y,rho) ^ Omega/[alpha(n) rho^n]; the first conclusion of (7) (federer_4_3_2_7_contraction) and the linearity of G# give G#[T restricted (H o G)^# phi_rho] = (G#T) restricted H^# phi_rho (slice_image_quotient_value); the flat estimate of 4.1.14 (current_flat_lipschitz_pushforward_flat_bound) gives F_(G(K))[(G#T) restricted H^# phi_rho - G#<T,H o G,y>] -> 0; and |Z(psi)| <= F_(G(K))(Z) F_(G(K))(psi) (current_flat_dual_finite_bound) makes G#<T,H o G,y> the limit that defines <G#T,H,y> in 4.3.1. Supplied proof detail: Federer applies (5), which requires K to be a Lipschitz neighbourhood retract, to the arbitrary compact K of 4.3.1. By the separation property of 4.1.29, p. 387, with C = K and W the interior of a compact neighbourhood of K in U (4.1.14, p. 370), and the local-to-global step of 4.1.29, p. 386, K lies in the interior of a compact Lipschitz neighbourhood retract D in U (compact_lipschitz_retract_enlargement, from euclidean_retract_separation, smooth_compact_neighbourhood_exists and compact_local_lipschitz_retract_is_lipschitz_retract); F_(m,K)(U) c F_(m,D)(U) (4.1.12; flat_current_compact_monotone), and the retract case applies to D.",
+  "modules_in_dependency_order": [
+    "CompactLipschitzRetractEnlargement",
+    "SlicePropertiesImageSlice"
+  ],
+  "leaf_modules": [
+    "SlicePropertiesImageSlice"
+  ],
+  "endpoints": [
+    "Federer.SlicePropertiesImageSlice.federer_4_3_2_7_slice",
+    "Federer.SlicePropertiesImageSlice.slice_image_slice_retract",
+    "Federer.CompactLipschitzRetractEnlargement.compact_lipschitz_retract_enlargement"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 2,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SlicePropertiesImageSlice imports the other new module CompactLipschitzRetractEnlargement."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 2,
+      "affected_modules": 2,
+      "entries": 37366,
+      "old_entries": 37363,
+      "audited": 3,
+      "audited_old": 0,
+      "audited_new": 3,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "CompactLipschitzRetractEnlargement is a new module name, and no module or public declaration name of the new modules occurs in theories/ (the 27 short names shared with registered modules are Local Notations of the new modules). None of the 42 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. The section lemma slice_image_slice_retract has the public name Federer.SlicePropertiesImageSlice.slice_image_slice_retract. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported (SlicePropertiesImageSlice imports LipschitzConstantSealed). The audit shows only the boolp axioms. One new divergence row records that the flatness of G#T is a hypothesis and the flatness of <T,H o G,y> part of the conclusion; the enlargement of K to a compact Lipschitz neighbourhood retract is a supplied proof detail, recorded in docs/chapter4/4.3.md. No new error: the statement on p. 438 and the proof of (7) on p. 440 contain no misprint (p-455 and p-457 checked). The scope of federer-errors.tex now includes part (7) of 4.3.2. Part (6) remains open."
+}

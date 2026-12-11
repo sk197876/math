@@ -1,0 +1,61 @@
+{
+  "item": "4.2.9 (main)",
+  "status": "conclusions (1)-(7) complete; (8) and (9) proved under deformation_polyhedral_chain_hypothesis",
+  "scope": "Federer 4.2.9, pp. 406-408, deformation theorem: for T in N_m(R^n) and eps > 0 there are P, Q in N_m(R^n) and S in N_(m+1)(R^n) with (1) T = P + Q + dS, (2)-(3) the mass estimates with gamma = 2 n^(2m+2), (4) the support tubes, (5) spt P in mu_eps(W'_m), spt dP in mu_eps(W'_(m-1)), P polyhedral, (6) integrality, (7) Q integral if dT is rectifiable; federer_4_2_9_main proves (1)-(7) for every n and m. federer_4_2_9_of_polyhedral_chains proves the full statement, with (8) and (9), under deformation_polyhedral_chain_hypothesis, the step of p. 407 not yet formalised (for every current Z of dimension p <= n there is an L^n null set N such that for a in A ~ N the deformation chain sum_(i=p)^n H(sigma_i o tau_a, sigma_(i+1) o tau_a) Z is (integral) polyhedral whenever Z is). The name federer_4_2_9 is kept for the unconditional theorem.",
+  "modules_in_dependency_order": [
+    "DeformationTheoremWeight",
+    "DeformationTheoremAdmissible",
+    "DeformationTheoremStatement",
+    "DeformationTheoremDecomposition",
+    "DeformationTheoremMass",
+    "DeformationTheoremSupport",
+    "DeformationTheoremCube",
+    "DeformationTheoremClasses",
+    "DeformationTheoremTranslation",
+    "DeformationTheoremDilation",
+    "DeformationTheoremMain",
+    "DeformationTheorem"
+  ],
+  "leaf_modules": [
+    "DeformationTheorem"
+  ],
+  "endpoints": [
+    "Federer.DeformationTheorem.federer_4_2_9_main",
+    "Federer.DeformationTheorem.federer_4_2_9_of_polyhedral_chains",
+    "Federer.DeformationTheoremDecomposition.deformation_decomposition",
+    "Federer.DeformationTheoremMass.deformation_mass_positive",
+    "Federer.DeformationTheoremMass.deformation_mass_zero",
+    "Federer.DeformationTheoremSupport.deformation_support_positive",
+    "Federer.DeformationTheoremSupport.deformation_support_zero",
+    "Federer.DeformationTheoremTranslation.deformation_translation_positive",
+    "Federer.DeformationTheoremTranslation.deformation_translation_zero"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 12,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 12 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 12,
+      "affected_modules": 12,
+      "entries": 37073,
+      "old_entries": 37064,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

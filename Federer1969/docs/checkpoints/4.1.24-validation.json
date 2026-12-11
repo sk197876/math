@@ -1,0 +1,41 @@
+{
+  "item": "4.1.24",
+  "status": "passed",
+  "scope": "Federer 4.1.24, printed pp. 380-382: the definitions of R_{m,K}(U), I_{m,K}(U) and F_{m,K}(U) by Lipschitz images of integral polyhedral chains, their group structure and global and local unions, the diagram of inclusions on p. 381, R_0(U)=P_0(U), Lipschitz pushforward, the integral flat size F_K as an infimum and its metric, M-density of I_{m,K}(U) in R_{m,K}(U) and F_K-density in F_{m,K}(U), both completeness assertions with the series estimate, the finite-mass decomposition of F_{m,K}(U) and the attained flat filling. Every natural degree, empty compact indices and open sets, and ambient R^0 are retained.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 78,
+    "affected_modules": 78,
+    "entries": 34272,
+    "old_entries": 34052,
+    "audited": 220,
+    "audited_old": 0,
+    "audited_new": 220,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 34052,
+  "new_theories": 77,
+  "kernel_consumers": [
+    "FedererTests.IntegralCurrentEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "The attained integral minimum of F_K is the forward reference to 4.2.18 and the alternative characterisations belong to 4.1.28; neither is assumed. No source correction is introduced; the published erratum has no entry for pp. 380-382.",
+    "Eight inserted spaces in four files preserve every nonwhitespace character of the frozen source candidate; three finite-mass decomposition headers and integral_point_size_one have qualified raw header changes."
+  ]
+}

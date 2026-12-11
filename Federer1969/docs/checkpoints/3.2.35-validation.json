@@ -1,0 +1,36 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.35",
+  "theory_modules": 89,
+  "public_exports": 89,
+  "regressions": 3,
+  "scope": "Whole Federer 3.2.35, pp. 271--272: the actual Steiner tube polynomial of every nonempty bounded convex S, every positive radius and all natural ambient dimensions; for open S in positive ambient dimension, genuine finite boundary rectifiability and actual Cauchy Hausdorff mass. Retain non-Borel and lower-dimensional sources, original normalized intrinsic volumes, degree-zero positive atoms and the two-atom line boundary.",
+  "proof_route": "Independent Minkowski gauge and partial radial-map laws, proved local witnesses and the corrected inverse-gauge radial map give genuine boundary rectifiability. Actual convex line-fibre endpoints, projection multiplicity and 3.2.26 give Cauchy. Actual tube geometry, invariant projection composition, Fubini, the lower-dimensional induction, Gamma beta products, unit-ball Cauchy alpha normalization and scalar monomial integration give whole distance-level integrals. Apply 3.2.34 to closure distance and use independently proved original/closure volume agreement and additive splitting to restore the full-degree coefficient.",
+  "zero_degree_positive_atom_regression": true,
+  "lower_dimensional_positive_tube_regression": true,
+  "actual_cauchy_boundary_regression": true,
+  "audit": {
+    "changed_modules": 91,
+    "affected_modules": 91,
+    "entries": 20039,
+    "old_entries": 19889,
+    "audited": 295,
+    "audited_old": 145,
+    "audited_new": 150,
+    "unresolved_names": 0,
+    "closed": 1,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "no_new_source_correction": true,
+  "coverage_qualification": "Uniform n=0 Steiner is an explicit extension; Cauchy uses positive ambient dimension, retaining n=1 and actual H^0 atoms. Apply the published radial-map erratum. Keep the 3.2.27/29 source corrections and deferred 2.10.46. Items 3.2.36--3.2.49 remain pending; no open problem is assumed."
+}

@@ -1,0 +1,67 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: the construction uses square
+    side and height 2^(-j), and tube radius 2^(-4j). These
+    elementary scalar identities support that construction. They do
+    not assert existence of the surface or any measure estimate. *)
+From Stdlib Require Import Lia.
+From mathcomp Require Import all_boot all_order all_algebra reals lra ring.
+From Federer Require Import DyadicScaleBounds.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+
+(** Source for [dyadic_side_addition]: supporting product law for
+    the dyadic widths in Federer 3.2.40, p. 276, via Kneser
+    (1955), p. 387. The assertion is only scalar arithmetic. *)
+Lemma dyadic_side_addition (R : realType) i j :
+  (((2^(i+j))%N)%:R^-1 : R)=
+    (((2^i)%N)%:R^-1 : R)*((2^j)%N)%:R^-1.
+Proof. by rewrite expnD natrM invfM. Qed.
+
+(** Source for [dyadic_side_multiple]: supporting integer powers
+    of the dyadic height and radius in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Zero exponents are retained. *)
+Lemma dyadic_side_multiple (R : realType) j k :
+  (((2^(j*k))%N)%:R^-1 : R)=(((2^j)%N)%:R^-1 : R)^+k.
+Proof. by rewrite expnM natrX exprVn. Qed.
+
+(** Source for [dyadic_fourth_radius_successor]: supporting the
+    factor sixteen between successive tube radii in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. This permits estimates at
+    discrete radii to control all intermediate positive radii. *)
+Lemma dyadic_fourth_radius_successor (R : realType) j :
+  (((2^(4*j.+1))%N)%:R^-1 : R)=((2^(4*j))%N)%:R^-1/16.
+Proof.
+have he : (4*j.+1=4*j+4)%N by lia.
+have h16 : (((2^4)%N)%:R : R)=(16:R).
+  rewrite natrX; ring.
+by rewrite he dyadic_side_addition h16.
+Qed.
+
+(** Source for [dyadic_cube_tube_ratio]: supporting normalization
+    of the box of volume 2^(-3j) at radius 2^(-4j) in
+    Federer 3.2.40, p. 276; Kneser (1955), p. 387.
+    Division by alpha(1)=2 is handled separately. *)
+Lemma dyadic_cube_tube_ratio (R : realType) j :
+  (((2^j)%N)%:R^-1 : R)^+3/((2^(4*j))%N)%:R^-1=((2^j)%N)%:R.
+Proof.
+have h0 : (((2^j)%N)%:R : R)!=0 by rewrite pnatr_eq0 expn_eq0.
+have he : (4*j=j*4)%N by rewrite mulnC.
+rewrite he dyadic_side_multiple.
+field; exact h0.
+Qed.
+
+(** Source for [dyadic_grid_cell_width]: supporting the dense
+    finite spike grid in each square of Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. With 2^(3j+4) cells on each
+    side, their width is exactly the tube radius divided by sixteen. *)
+Lemma dyadic_grid_cell_width (R : realType) j :
+  (((2^j)%N)%:R^-1 : R)/((2^(3*j+4))%N)%:R=
+    ((2^(4*j))%N)%:R^-1/16.
+Proof.
+have he : (j+(3*j+4)=4*j+4)%N by lia.
+rewrite -dyadic_side_addition he dyadic_side_addition /=.
+reflexivity.
+Qed.

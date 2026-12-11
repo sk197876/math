@@ -1,0 +1,77 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: glue the finite pyramid levels
+    on the disjoint squares. Independent level conditions precede
+    existence of the actual continuous whole height. The geometric
+    finite levels must separately satisfy these conditions. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  DisjointFunctionGluingUP DisjointFunctionGluing DisjointGluingUniformContinuity
+  KneserHeightSequence KneserSquareFamily.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [is_kneser_level_heights]: supporting independent
+    finite-level height conditions for Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. They express continuity, support and
+    the prescribed level height. They assert neither existence of
+    those levels nor continuity of their eventual infinite gluing. *)
+Record is_kneser_level_heights (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2)))
+    (g : nat -> R_n R 2 -> R) : Prop := {
+  (** Source for [kneser_level_continuous]: supporting continuous
+      finite pyramid levels in Federer 3.2.40, p. 276;
+      Kneser (1955), p. 387. *)
+  kneser_level_continuous : forall j,
+    continuous (g j : inner_metric_space (@euclidean_inner_productP R 2) -> R^o);
+  (** Source for [kneser_level_zero_outside]: supporting agreement
+      with the base plane outside each finite level in Federer
+      3.2.40, p. 276; Kneser (1955), p. 387. *)
+  kneser_level_zero_outside : forall j x, ~Q j x -> g j x=0;
+  (** Source for [kneser_level_height_bound]: supporting bounds
+      by the actual spike heights in Federer 3.2.40, p. 276;
+      Kneser (1955), p. 387. *)
+  kneser_level_height_bound : forall j x, Q j x -> 0<=g j x<=h j
+}.
+
+(** Source for [kneser_continuous_level_gluing_exists]: supporting
+    existence of the continuous whole graph height in Federer
+    3.2.40, p. 276; Kneser (1955), p. 387. The sealed disjoint
+    gluing gives the exact values on every original square and zero
+    elsewhere. The first-omitted-height estimate proves continuity
+    globally, including the accumulation point. *)
+Theorem kneser_continuous_level_gluing_exists (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2)))
+    (g : nat -> R_n R 2 -> R) :
+  is_kneser_height_sequence h -> is_kneser_square_family h Q ->
+  is_kneser_level_heights h Q g -> exists f : R_n R 2 -> R,
+    is_disjoint_function_gluing setT Q g f /\
+    continuous (f : inner_metric_space (@euclidean_inner_productP R 2) -> R^o).
+Proof.
+move=> hh hQ hg.
+have hDisjoint i j : i<>j -> forall x, Q i x -> Q j x -> False.
+  move=> hne x hi hj.
+  have hneB : i!=j by apply/eqP.
+  exact: (@kneser_squares_disjoint R h Q hh hQ i j hneB x hi hj).
+have hPieces i j : setT i -> setT j -> i<>j -> Q i `&` Q j=set0.
+  move=> _ _ hne; apply/seteqP; split; last by move=> x [].
+  move=> x [hi hj]; exact: (@hDisjoint i j hne x hi hj).
+pose f := @disjoint_function_gluing R
+  (inner_metric_space (@euclidean_inner_productP R 2)) nat setT Q g hPieces.
+have hGlue : is_disjoint_function_gluing setT Q g f.
+  exact: disjoint_function_gluing_specification.
+exists f; split; first exact hGlue.
+apply: (@disjoint_bounded_gluing_continuous R
+  (inner_metric_space (@euclidean_inner_productP R 2)) Q g h f hDisjoint
+  (@kneser_level_zero_outside R h Q g hg)
+  (fun j => ltW (kneser_height_positive hh j))
+  (@kneser_height_antitone R h hh)
+  (@kneser_level_height_bound R h Q g hg) _
+  (@kneser_level_continuous R h Q g hg) hGlue).
+move=> e he; have [N hN] := kneser_heights_arbitrarily_small hh he.
+exists N; exact: hN N (leqnn N).
+Qed.

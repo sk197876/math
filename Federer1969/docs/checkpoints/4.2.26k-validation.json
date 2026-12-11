@@ -1,0 +1,76 @@
+{
+  "item": "4.2.26, integral-geometric null variation on p. 431",
+  "status": "Validated",
+  "scope": "A finite-mass integral-flat current modulo a positive integer gives zero modular variation to every integral-geometric-null subset in positive degree. A fixed-compact estimate for the deformation away from a compact null set is also checked.",
+  "modules_in_dependency_order": [
+    "NuDeformationIntegralGeometricRectifiable",
+    "NuDeformationIntegralGeometricReduction",
+    "NuDeformationIntegralGeometricCuts",
+    "NuDeformationIntegralGeometricCycle",
+    "NuDeformationIntegralGeometricEstimate",
+    "NuDeformationIntegralGeometricCommonCarrier",
+    "NuDeformationIntegralGeometricTranslation",
+    "NuDeformationIntegralGeometricChartFamilies",
+    "NuDeformationIntegralGeometricAdmissible",
+    "NuDeformationIntegralGeometricOrdinaryEvent",
+    "NuDeformationIntegralGeometricChartWeak",
+    "NuDeformationIntegralGeometricPairedLimit",
+    "NuDeformationIntegralGeometricTube",
+    "NuDeformationIntegralGeometricImageFinite",
+    "NuDeformationIntegralGeometricCutoffTube",
+    "NuDeformationIntegralGeometricCutWeight",
+    "NuDeformationIntegralGeometricCarrier",
+    "NuDeformationIntegralGeometricNearImage",
+    "NuDeformationIntegralGeometricProjectionCut",
+    "NuDeformationIntegralGeometricWeightedClosed",
+    "NuDeformationIntegralGeometricCutLimit",
+    "NuDeformationIntegralGeometricProjectionTail",
+    "NuDeformationIntegralGeometricWeight",
+    "NuDeformationIntegralGeometricTailTransport",
+    "NuDeformationIntegralGeometricProjectionEventual",
+    "NuDeformationIntegralGeometricUpperLimit",
+    "NuDeformationIntegralGeometricOrdinaryBounds",
+    "NuDeformationIntegralGeometricSupport",
+    "NuDeformationIntegralGeometricHomotopy",
+    "NuDeformationIntegralGeometricFlatCompare",
+    "NuDeformationIntegralGeometricAdjustedEstimate",
+    "NuDeformationIntegralGeometricScaleApply",
+    "NuDeformationIntegralGeometricConstants",
+    "NuDeformationIntegralGeometricScaled"
+  ],
+  "leaf_modules": [
+    "NuDeformationIntegralGeometricScaled"
+  ],
+  "endpoints": [
+    "Federer.NuDeformationIntegralGeometricScaled.nu_deformation_integral_geometric_scaled",
+    "Federer.NuDeformationIntegralGeometricScaled.federer_4_2_26_integral_geometric_null_variation"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 34,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 34,
+      "affected_modules": 34,
+      "entries": 37497,
+      "old_entries": 37495,
+      "audited": 2,
+      "audited_old": 0,
+      "audited_new": 2,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The leaf recursively covers every new source. Use the same rotated chart and translated grid for both weighted integrals and all ordinary approximants. Finite cuts of the projection near the null set vanish, and the remaining cuts give the fixed-compact estimate. A closed shrinking restriction gives the cycle result and the integral-flat decomposition gives the general statement."
+}

@@ -1,0 +1,46 @@
+{
+  "item": "4.1.32",
+  "status": "passed",
+  "scope": "All six polyhedral assertions and their real-coefficient versions, including the affine-plane boundary criterion, projective maps and homotopy, halfspace restriction, compact regions defined by inequalities, and the additive decomposition into oriented convex cells.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 156,
+    "affected_modules": 156,
+    "entries": 36086,
+    "old_entries": 35697,
+    "audited": 389,
+    "audited_old": 0,
+    "audited_new": 389,
+    "unresolved_names": 0,
+    "closed": 4,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 35697,
+  "new_theories": 155,
+  "kernel_consumers": [
+    "Federer.GeneratedGroupFiniteWords",
+    "Federer.GeneratedSpanFiniteSums",
+    "Federer.PolyhedralGeometry",
+    "FedererTests.PolyhedralGeometryEndpointExamples"
+  ],
+  "reader_source_corrections": [
+    "The published erratum corrects the source dimension to m on p. 392, line 14, and p. 393, line 25."
+  ],
+  "coverage_qualification": [
+    "A sum of literal oriented convex zero-cells with positive coefficients cannot equal a negative unit point mass. The positive-cell decomposition uses positive degree."
+  ]
+}

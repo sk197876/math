@@ -1,0 +1,58 @@
+{
+  "item_code": "3243",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 14,
+        "affected_modules": 14,
+        "entries": 20811,
+        "old_entries": 20788,
+        "audited": 23,
+        "audited_old": 0,
+        "audited_new": 23,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.IsoperimetricExamples"
+  ],
+  "federer_item": "3.2.43",
+  "title": "Isoperimetric lower boundary-content inequality",
+  "scope": "Actual lower codimension-one Minkowski content of the original topological boundary, arbitrary S with finite closure volume and every n>=2 including zero volume. Positive closure volume also permits n=1; infinite content retained.",
+  "proof": "Finite lower codimension-one content forces ambient nullity. Actual nearest points give both boundary-strip inclusions and disjointness. Inner-core exhaustion and measure continuity give full positive-radius volume approximation; 3.2.42 and a proved positive-power contraction squeeze finish.",
+  "regression_scope": "Actual closed unit disc; actual positive-length unit segment with two boundary atoms; actual null-volume line singleton with lower degree-zero boundary content one.",
+  "source_qualification": "The null-volume dimension-one endpoint needs qualification under totalized 0^0=1: an actual singleton has boundary content one, whereas substitution would demand two. Absent from the working erratum; positive-volume line and all n>=2 cases retained.",
+  "theories": [
+    "CodimensionOneFiniteContentNull",
+    "NormNearestBoundary",
+    "EuclideanNearestBoundary",
+    "BoundaryComplementIdentity",
+    "EuclideanExteriorStripBoundaryTube",
+    "EuclideanBoundaryStripsGeometry",
+    "MetricInnerCoreExhaustion",
+    "EuclideanInnerCoreVolumeApproximation",
+    "EuclideanBoundaryStripsVolume",
+    "BoundaryNullInteriorVolume",
+    "PositivePowerContractionApproximation",
+    "PositiveVolumeIsoperimetric",
+    "IsoperimetricInequality"
+  ],
+  "regressions": 3,
+  "whole_numbered_item_complete_with_explicit_qualifications": true,
+  "no_new_project_axiom": true
+}

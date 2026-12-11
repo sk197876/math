@@ -1,0 +1,78 @@
+{
+  "item": "4.5.9, parts (12) and (13), pp. 483 and 489",
+  "status": "Validated forward reference for 4.2.25(g)",
+  "scope": "In positive base dimension, the actual locally flat slice by the last coordinate is the negative isometric affine image of the superlevel boundary for almost every height. Its projection is a locally rectifiable current. The two coarea integrals are the signed integral on every compact test and the variation integral on every Borel set.",
+  "modules_in_dependency_order": [
+    "SubgraphHeightSliceMap",
+    "SubgraphHeightSliceField",
+    "SubgraphHeightTopLocal",
+    "SubgraphHeightSliceGeometry",
+    "SubgraphHeightSliceOrientation",
+    "SubgraphHeightSliceFieldValue",
+    "SubgraphLocalHeightSliceBoundary",
+    "SubgraphHeightEmbedPushforward",
+    "SubgraphHeightLevelPushforward",
+    "SubgraphHeightTopSlice",
+    "SubgraphHeightEmbedAlgebra",
+    "SubgraphSliceVerticalCutoff",
+    "SubgraphHeightSliceCurrent",
+    "SubgraphHeightBoundarySlice",
+    "SubgraphHeightLevelRectifiable",
+    "SubgraphSliceCompactNormal",
+    "SubgraphHeightSliceRepresentable",
+    "SubgraphHeightSliceEndpoint",
+    "SubgraphHeightVariationTransport",
+    "SubgraphLocalHeightSliceIntegral",
+    "SubgraphHeightSliceAmbientIntegral",
+    "SubgraphSliceVariationPlateau",
+    "SubgraphLocalHeightSliceVariation",
+    "SubgraphSliceVariationExhaustion",
+    "SubgraphHeightSliceVariation",
+    "SubgraphLevelVariationBorel",
+    "SubgraphHeightEmbedCylinderTest",
+    "SubgraphHeightSliceProjectedIntegral",
+    "SubgraphLevelTestVariationBound",
+    "SubgraphHeightSliceCylinderAction",
+    "SubgraphHeightIntegralCoordinate",
+    "SubgraphHeightSignedEndpoint",
+    "SubgraphHeightCoarea"
+  ],
+  "leaf_modules": [
+    "SubgraphHeightSignedEndpoint",
+    "SubgraphHeightCoarea"
+  ],
+  "endpoints": [
+    "Federer.SubgraphHeightBoundarySlice.subgraph_boundary_height_slice_level_almost",
+    "Federer.SubgraphHeightSliceEndpoint.federer_4_5_9_12",
+    "Federer.SubgraphHeightSignedEndpoint.federer_4_5_9_13_signed",
+    "Federer.SubgraphHeightCoarea.federer_4_5_9_13_variation"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 33,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 33,
+      "affected_modules": 33,
+      "entries": 37479,
+      "old_entries": 37475,
+      "audited": 4,
+      "audited_old": 0,
+      "audited_new": 4,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The leaf modules recursively cover all new sources. The F and NU compile locks were held throughout validation. Part (13) supplies the forward reference for 4.2.25(g)."
+}

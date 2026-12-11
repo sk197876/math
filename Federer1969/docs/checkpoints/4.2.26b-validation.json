@@ -1,0 +1,51 @@
+{
+  "item": "4.2.26 (neighbourhood representative)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); the rest of 4.2.26, from M^nu on p. 426 to p. 432, is in progress",
+  "scope": "Federer 4.2.26, p. 425: the neighbourhood representative. Proved: for T in F_m(U) and every set V whose interior contains spt^nu(T), some S in F_m(U) with S = T mod nu has spt S c V (federer_4_2_26_neighbourhood_representative); if T = R mod nu and the interior of V contains spt T cap spt R, then T = S mod nu for some S in F_m(U) with spt S c V (federer_4_2_26_intersection_representative), by Federer's delta^3/delta^2 argument: one step gives S_delta in F_(m,K)(U) with spt S_delta c A_(2 xi) cap B_(2 xi) and F^nu_K(T - S_delta) < 3 delta^2 (nu_flat_representative_step), with xi = min(1, d_0, x_2)/3, the limit along delta_k = xi 2^-(k+1) with the Cauchy bound (1 + 1/xi) 6 2^-N, completeness of F^nu_(m,H)(U), and S = R when spt R is empty; the first conclusion of 4.2.22 in U, spt T c Int K implies T in F_(m,K)(U), proved from the localisation inequality of p. 424 with nu = 0 (federer_4_2_26_interior_integral_flat), and, in place of the polyhedral approximation of 4.2.22, the F_J density of I_(m,J)(U) on a closed tube J (nu_flat_tube_approximation); symmetry and transitivity of the congruence (nu_congruent_sym, nu_congruent_trans); the main assertion by a finite subcover of spt T ~ Int V by the open sets U ~ spt Y, Y = T mod nu, and a finite iteration (nu_flat_representative_iterate). The open question whether some S = T mod nu has spt S = spt^nu(T) is not an assertion. No misprint on p. 425.",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuInterior",
+    "FlatChainsModNuRepresentative"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuRepresentative"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuInterior.federer_4_2_26_interior_integral_flat",
+    "Federer.FlatChainsModNuInterior.nu_flat_tube_approximation",
+    "Federer.FlatChainsModNuRepresentative.nu_congruent_sym",
+    "Federer.FlatChainsModNuRepresentative.nu_congruent_trans",
+    "Federer.FlatChainsModNuRepresentative.nu_flat_representative_step",
+    "Federer.FlatChainsModNuRepresentative.federer_4_2_26_intersection_representative",
+    "Federer.FlatChainsModNuRepresentative.nu_flat_representative_iterate",
+    "Federer.FlatChainsModNuRepresentative.federer_4_2_26_neighbourhood_representative"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 2,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf FlatChainsModNuRepresentative imports FlatChainsModNuInterior and so closes over both new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 2,
+      "affected_modules": 2,
+      "entries": 37260,
+      "old_entries": 37252,
+      "audited": 8,
+      "audited_old": 0,
+      "audited_new": 8,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 16 short names shared with registered modules are Local Notations of the new modules). None of the 35 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered modules and each other. The audit shows only the boolp axioms. Five divergence rows record the transfer of the first conclusion of 4.2.22 to U, the tube approximation, the reading of V and the proof routes on p. 425. No misprint was found on p. 425. The scope of docs/references/federer-errors.tex now includes all of pp. 423-426 of 4.2.26. The account of 4.2.26 is in docs/chapter4/4.2.md."
+}

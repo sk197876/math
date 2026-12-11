@@ -1,0 +1,23 @@
+(** Federer (1969), 4.1.30, pp. 387–388:
+    public interfaces for images of compactly
+    carried real simple-tangent Hausdorff densities.
+    Every analytic construction remains behind its
+    independent specification and opaque operation. *)
+From Federer Require Export
+  CurrentRectifiableFieldUP CurrentRectifiableFieldLocus CurrentRectifiableFieldNorm
+  CurrentRectifiableSourceUP CurrentRectifiableSourceExistence CurrentRectifiableSourceSealed
+  CurrentRectifiableSourceSupport CurrentRectifiableSourceFiniteMass CurrentRectifiableSourceFlat
+  PartialExteriorMapUP PartialExteriorMapExistence PartialExteriorMapSealed
+  PartialExteriorSimpleTangent RectifiableCurrentChartTransfers
+  CurrentRectifiableChartTransfersAlmost
+  CurrentRectifiableDifferentialImageUP CurrentRectifiableDifferentialImageExistence
+  CurrentRectifiableDifferentialImageSealed CurrentRectifiableDifferentialImageDomain
+  CurrentRectifiableNormalisedImageUP CurrentRectifiableNormalisedImageExistence
+  CurrentRectifiableNormalisedImageSealed CurrentRectifiableNormalisedImageMass
+  CurrentRectifiableImageDensity CurrentRectifiableImageDensityDomain
+  CurrentRectifiableImageCarrier CurrentRectifiableImageMeasurable
+  CurrentRectifiableImageSummable CurrentRectifiableFibreGeometry CurrentRectifiableImageGeometry
+  CurrentRectifiablePairedIntegrands CurrentRectifiableOriginalScalarIntegrals
+  CurrentRectifiableFiniteScalarIntegrals CurrentRectifiableLipschitzImageAction
+  CurrentRectifiableHausdorffAction CurrentRectifiableHausdorffDensity
+  CurrentRectifiableZeroField CurrentRectifiableZeroDegreeSimplicity.

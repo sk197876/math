@@ -1,0 +1,86 @@
+{
+  "item": "4.2.26 (first part)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426, except the neighbourhood representative for spt^nu (p. 425); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); the rest of 4.2.26, from M^nu on p. 426 to p. 432, is in progress",
+  "scope": "Federer 4.2.26, pp. 423-426. For a nonnegative integer nu, an open subset U of R^n and a compact subset K of U, the size F^nu_K (nu_flat_size) is the extended real infimum of M(R) + M(S) over the decompositions T = R + dS + nu Q with R in R_{m,K}(U), S in R_{m+1,K}(U) and Q in F_{m,K}(U) (nu_flat_decomposition); it is defined for every current and is +infinity off F_{m,K}(U). Proved: the subadditivity, with T1, T2 in F_{m,K}(U) (federer_4_2_26_flat_size_subadditive; the printed F^nu_{m,K}(U) on p. 423, line 33, is a misprint), the choice Q in I_{m,K}(U) and its consequences for T in I_{m,K}(U) (federer_4_2_26_integral_choice, federer_4_2_26_integral_terms); the null subgroup and its characterisation as the F_K closure of nu F_{m,K}(U), stated by approximation (federer_4_2_26_null_subgroup, federer_4_2_26_null_closure); the factor group F^nu_{m,K}(U) (nu_flat_factor_group, nu_flat_coset), a quotient type of the library carrier of F_{m,K}(U) by the pseudo size F^nu_K (FlatChainsModNuFactor.v), with its metric and completeness (federer_4_2_26_factor_coset_eq, federer_4_2_26_factor_distance, federer_4_2_26_factor_complete); the estimates for f_# with a least Lipschitz constant of f|K and the coefficient current_lipschitz_flat_coefficient, and for the boundary in degree j+1 (federer_4_2_26_pushforward_bound, federer_4_2_26_boundary_bound), and the induced homomorphisms (federer_4_2_26_push_homomorphism, federer_4_2_26_boundary_homomorphism); the slicing inequality for T in I_{m,K}(U) and u Lipschitzian on R^n (federer_4_2_26_slice_upper_integral) and the localisation inequality for every 0 < b <= dist(U ~ H, G) (federer_4_2_26_localisation_bound); congruence modulo nu (nu_congruent), the congruence subgroup and the factor group F^nu_m(U) (federer_4_2_26_congruence_subgroup, nu_flat_chain_group, nu_flat_chain_class, federer_4_2_26_chain_class_eq), built with the discrete pseudo size; spt^nu and spt^nu(T) c spt T (nu_support, federer_4_2_26_support_subset); the diagram on p. 425 with the lower arrow induced by pseudo_size_null_map (federer_4_2_26_diagram); the monomorphism for a Lipschitz neighbourhood retract in the sense of 4.1.29 (federer_4_2_26_retract_monomorphism); the boundary of F^nu_m(U) (federer_4_2_26_chain_boundary); the classes R^nu_m, I^nu_m, R^nu_{m,K}, I^nu_{m,K} and P^nu_m as predicates on the factor groups (nu_rect_classes, nu_integral_classes, nu_rect_classes_in, nu_integral_classes_in, nu_polyhedral_classes) and P^nu_m(U) c R^nu_m(U) (federer_4_2_26_polyhedral_classes). Not part of this checkpoint: the neighbourhood representative for spt^nu (p. 425), the omitted examples on pp. 426 and 432, and the rest of 4.2.26 from M^nu (pp. 426-432).",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuFactor",
+    "FlatChainsModNuSize",
+    "FlatChainsModNuGroup",
+    "FlatChainsModNuBoundary",
+    "FlatChainsModNuCongruence",
+    "FlatChainsModNuSlice",
+    "FlatChainsModNuLocalisation",
+    "FlatChainsModNuPolyhedral",
+    "FlatChainsModNuPushforward",
+    "FlatChainsModNuRetract"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuPolyhedral",
+    "FlatChainsModNuRetract"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuSize.nu_flat_size",
+    "Federer.FlatChainsModNuSize.federer_4_2_26_flat_size_subadditive",
+    "Federer.FlatChainsModNuSize.federer_4_2_26_null_subgroup",
+    "Federer.FlatChainsModNuSize.federer_4_2_26_null_closure",
+    "Federer.FlatChainsModNuSize.federer_4_2_26_integral_choice",
+    "Federer.FlatChainsModNuSize.federer_4_2_26_integral_terms",
+    "Federer.FlatChainsModNuGroup.nu_flat_factor_group",
+    "Federer.FlatChainsModNuGroup.nu_flat_coset",
+    "Federer.FlatChainsModNuGroup.federer_4_2_26_factor_coset_eq",
+    "Federer.FlatChainsModNuGroup.federer_4_2_26_factor_distance",
+    "Federer.FlatChainsModNuGroup.federer_4_2_26_factor_complete",
+    "Federer.FlatChainsModNuBoundary.federer_4_2_26_boundary_bound",
+    "Federer.FlatChainsModNuBoundary.federer_4_2_26_boundary_homomorphism",
+    "Federer.FlatChainsModNuCongruence.pseudo_size_null_map",
+    "Federer.FlatChainsModNuCongruence.nu_congruent",
+    "Federer.FlatChainsModNuCongruence.federer_4_2_26_congruence_subgroup",
+    "Federer.FlatChainsModNuCongruence.nu_flat_chain_group",
+    "Federer.FlatChainsModNuCongruence.nu_flat_chain_class",
+    "Federer.FlatChainsModNuCongruence.federer_4_2_26_chain_class_eq",
+    "Federer.FlatChainsModNuCongruence.nu_support",
+    "Federer.FlatChainsModNuCongruence.federer_4_2_26_support_subset",
+    "Federer.FlatChainsModNuCongruence.federer_4_2_26_diagram",
+    "Federer.FlatChainsModNuCongruence.federer_4_2_26_chain_boundary",
+    "Federer.FlatChainsModNuCongruence.nu_rect_classes",
+    "Federer.FlatChainsModNuCongruence.nu_integral_classes",
+    "Federer.FlatChainsModNuCongruence.nu_rect_classes_in",
+    "Federer.FlatChainsModNuCongruence.nu_integral_classes_in",
+    "Federer.FlatChainsModNuSlice.federer_4_2_26_slice_upper_integral",
+    "Federer.FlatChainsModNuLocalisation.federer_4_2_26_localisation_bound",
+    "Federer.FlatChainsModNuPolyhedral.nu_polyhedral_classes",
+    "Federer.FlatChainsModNuPolyhedral.federer_4_2_26_polyhedral_classes",
+    "Federer.FlatChainsModNuPushforward.federer_4_2_26_pushforward_bound",
+    "Federer.FlatChainsModNuPushforward.federer_4_2_26_push_homomorphism",
+    "Federer.FlatChainsModNuRetract.federer_4_2_26_retract_monomorphism"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 10,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The two leaves, found from the imports of the new modules, close over all 10 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 10,
+      "affected_modules": 10,
+      "entries": 37252,
+      "old_entries": 37218,
+      "audited": 34,
+      "audited_old": 0,
+      "audited_new": 34,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 49 short names shared with registered modules are Local Notations and the section Lets hmem and hu of the new modules). None of the 273 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered modules and each other. The audit shows only the boolp axioms. Eleven divergence rows record the conventions, one local statement correction and the proof route of the localisation inequality. One new misprint is recorded in docs/references/federer-errors.tex: p. 423, line 33, 'for T1, T2 in F^nu_{m,K}(U)' should read F_{m,K}(U); the published erratum has no entry for this line. The scope of federer-errors.tex now includes 4.2.26, pp. 423-426, except the neighbourhood representative; it records the two omitted examples. The account of 4.2.26 is in docs/chapter4/4.2.md."
+}

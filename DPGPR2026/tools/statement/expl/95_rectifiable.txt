@@ -1,0 +1,149 @@
+
+@@ Federer.RectifiableSetUP :: is_m_rectifiable
+> Definition is_m_rectifiable
+An~$m$~rectifiable set in the sense of~\cite[3.2.14]{Federer1969}: for $m \ge 1$, the image of
+a~bounded subset of~$\R^m$ under a~Lipschitzian map into~$X$; for $m = 0$, a~finite set.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R) m
+The type~$X$ is a~metric space with distances in~`R`, and $m$ is a~natural number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> match m with
+The definition distinguishes the cases $m = 0$ and $m \ge 1$.
+
+> | 0%N=>finite_set E
+For $m = 0$ the set~$E$ is finite (`finite_set`).
+
+> | _=>exists f:partial_function (inner_metric_space (@euclidean_inner_productP R m)) X,
+> metric_set_bounded (partial_function_domain f) /\
+> (exists L,is_partial_metric_lipschitz_bound f L) /\partial_function_range f=E
+> end.
+For $m \ge 1$ there is a~partial function~$f$ of~$\R^m$, the metric space `inner_metric_space`
+of the Euclidean inner product, into~$X$ with bounded domain, some Lipschitz constant~$L$, and
+range~$E$.
+
+@@ Federer.RectifiableSetUP :: is_countably_m_rectifiable
+> Definition is_countably_m_rectifiable
+A~countably $m$~rectifiable set.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R) m
+The type~$X$ is a~metric space with distances in~`R`, and $m$ is a~natural number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> exists C:set (set X),countable C /\(forall F,C F->is_m_rectifiable m F) /\
+> E=\bigcup_(F in C) F.
+The set~$E$ is the union of a~countable family~$C$ of $m$~rectifiable sets.
+
+@@ Federer.RectifiableSetUP :: is_countably_measure_m_rectifiable
+> Definition is_countably_measure_m_rectifiable
+A~countably $(\phi,m)$ rectifiable set~$E$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (phi:set X->\bar R) m
+The function~$\phi$ assigns an~extended real number to every subset of~$X$, and $m$ is a~natural
+number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> is_measure phi /\exists S,is_countably_m_rectifiable m S /\measure_almost_included phi E S.
+The function~$\phi$ is a~measure, and some countably $m$~rectifiable set~$S$ contains
+$\phi$~almost all of~$E$ (`measure_almost_included`).
+
+@@ Federer.RectifiableSetUP :: is_measure_m_rectifiable
+> Definition is_measure_m_rectifiable
+A~$(\phi,m)$ rectifiable set~$E$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (phi:set X->\bar R) m
+The function~$\phi$ assigns an~extended real number to every subset of~$X$, and $m$ is a~natural
+number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> is_countably_measure_m_rectifiable phi m E /\(phi E < +oo)%E.
+The set~$E$ is countably $(\phi,m)$ rectifiable and $\phi(E) < \infty$.
+
+@@ Federer.MeasureApproximateTangentUP :: measure_approximate_tangent_cone
+> Definition measure_approximate_tangent_cone
+The cone $\Tan^m(\phi,a)$ of $(\phi,m)$ approximate tangent vectors
+of~\cite[3.2.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX : X -> R)
+The function `NX` assigns a~member of~`R` to every member of~$X$.
+
+> (hNX : is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (phi : set X -> \bar R) m
+The function~$\phi$ assigns an~extended real number to every subset of~$X$, and $m$ is a~natural
+number.
+
+> (a : X) : set X :=
+For a~point~$a$ of~$X$ the value is a~subset of~$X$.
+
+> [set v | forall S : set X,
+> partial_function_graph (@metric_density R (real_norm_metric_space hNX)
+> m (measure_restrict phi (~` S))) a 0%E ->
+> norm_tangent_cone NX S a v].
+The vector~$v$ belongs to the cone if and only if $v \in \Tan(S,a)$ for every $S \subseteq X$ at
+which the density $\density^m ( \phi \restrict ( X \without S ) , a )$, computed in the metric
+space `real_norm_metric_space hNX`, exists and equals~$0$. Hence
+\begin{displaymath}
+    \Tan^m(\phi,a) = \tbcap \{ \Tan(S,a) : S \subseteq X , \ \density^m ( \phi \restrict ( X
+    \without S ) , a ) = 0 \} \,.
+\end{displaymath}
+
+@@ Federer.TangentConeUP :: norm_tangent_cone
+> Definition norm_tangent_cone
+The tangent cone $\Tan(S,a)$ of~\cite[3.1.21]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (N:X->R)
+The function~$N$, which plays the role of the norm, assigns a~member of~`R` to every member
+of~$X$.
+
+> (S:set X)
+The set~$S$ is a~subset of~$X$.
+
+> (a:X) : set X := fun v=>
+For a~point~$a$ of~$X$ the value is the set of the vectors~$v$ satisfying lines 7--8; a~set is
+a~predicate, written here as a~function of~$v$.
+
+> forall e:R,0<e -> exists (x:X) (r:R),
+> S x /\ 0<r /\ N (x-a)<e /\ N (r*:(x-a)-v)<e.
+The vector~$v$ belongs to the cone if for every $\varepsilon > 0$ there are $x \in S$ and $0 < r
+< \infty$ with $|x - a| < \varepsilon$ and $| r ( x - a ) - v | < \varepsilon$, where $|\cdot|$
+is~$N$.

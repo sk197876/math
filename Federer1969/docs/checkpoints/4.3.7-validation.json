@@ -1,0 +1,48 @@
+{
+  "item": "4.3.7 (the commutative diagram of the graph of a locally Lipschitzian map, and slicing through it); with this checkpoint item 4.3.7 is complete",
+  "status": "complete: the diagram with q of class infinity (SliceGraphMaps) and the four relations for contractions and slices (SliceGraphCurrents), both in this checkpoint",
+  "scope": "Federer 4.3.7, p. 443: for a locally Lipschitzian F : U -> R^n, with G(x) = (x,F(x)), p(x,y) = x, q(x,y) = y for x in U, y in R^n, the commutative diagram (G : U -> U x R^n, p : U x R^n -> U, q : U x R^n -> R^n, p o G = 1_U, q o G = F); for T in F_m(U) with m >= n, from 4.3.2(7): G#(T restricted F^# phi) = (G#T) restricted q^# phi and T restricted F^# phi = p#[(G#T) restricted q^# phi] for every bounded Baire form phi of degree n on R^n, and G#<T,F,y> = <G#T,q,y> and <T,F,y> = p#<G#T,q,y> for L^n almost all y; 'Thus slicing T by F corresponds to slicing G#T by the map q of class oo'. Representation: U is an open subset of R^N and F : R^N -> R^n is locally Lipschitzian on U; U x R^n is the Cartesian domain of 4.1.8 (p. 360) in R^(N+n), euclidean_cartesian_set U setT (slice_graph_domain, open by slice_graph_domain_open), with the block identification of 2.6.5 (p. 120); G = slice_graph_map = [x |-> euclidean_block_join (x,F x)]; p and q are euclidean_first_block and euclidean_last_block (3.1.18, p. 229). federer_4_3_7_diagram: G maps U into U x R^n, p maps U x R^n into U, p o G = id and q o G = F as functions on R^N (stronger than on U), G is locally Lipschitzian on U, p and q are locally Lipschitzian on U x R^n. federer_4_3_7_last_class_infinity: q is of class infinity on U x R^n (norm_class_all_orders; the closing remark, 3.1.11). For T in F_(k+n)(U) (m = k + n): federer_4_3_7_contraction and federer_4_3_7_contraction_projection (first and second relations, every bounded Baire form phi of degree n in the sense of 4.3.1); federer_4_3_7_slice: for L^n almost all y, <T,F,y> is flat and G#<T,F,y> = <G#T,q,y>; federer_4_3_7_slice_projection: for L^n almost all y, <G#T,q,y> is flat and <T,F,y> = p#<G#T,q,y>. No hypothesis is added: the flatness proofs from which the library forms G#T, T restricted F^# phi and (G#T) restricted q^# phi are derived (slice_graph_push_flat by 4.1.14, slice_graph_contraction_flat by 4.3.1 (federer_4_3_1_flat), slice_graph_image_contraction_flat by the first relation); the flatness of the slices is part of the a.e. conclusions, as in federer_4_3_2_7_slice. Proof as Federer's: the first and third relations are federer_4_3_2_7_contraction and federer_4_3_2_7_slice with V = U x R^n and H = q, since q o G = F. Supplied proof details: the local Lipschitz property of G = i_1 + i_2 o F by the calculus of 2.2.7 (p. 64; slice_graph_lipschitz); p and q linear and bounded, hence of class 1 and locally Lipschitzian; q o G replaced by F since contractions and slices depend only on the map, not on its Lipschitz witness (slice_contraction_map_congr, slice_graph_map_slice_congr, slice_graph_flat_transfer); the second and fourth relations by applying p# and p#G# = (p o G)# = 1_U# (4.1.14, p. 371; current_flat_lipschitz_pushforward_composition, current_flat_lipschitz_identity_pushforward; slice_graph_identity_value, slice_graph_section_push, slice_graph_section_transfer).",
+  "modules_in_dependency_order": [
+    "SliceGraphMaps",
+    "SliceGraphCurrents"
+  ],
+  "leaf_modules": [
+    "SliceGraphCurrents"
+  ],
+  "endpoints": [
+    "Federer.SliceGraphMaps.federer_4_3_7_diagram",
+    "Federer.SliceGraphMaps.federer_4_3_7_last_class_infinity",
+    "Federer.SliceGraphCurrents.federer_4_3_7_contraction",
+    "Federer.SliceGraphCurrents.federer_4_3_7_contraction_projection",
+    "Federer.SliceGraphCurrents.federer_4_3_7_slice",
+    "Federer.SliceGraphCurrents.federer_4_3_7_slice_projection"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 2,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SliceGraphCurrents imports SliceGraphMaps, so the check covers both new modules. The Makefile check target lists the new leaf."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 2,
+      "affected_modules": 2,
+      "entries": 37395,
+      "old_entries": 37389,
+      "audited": 6,
+      "audited_old": 0,
+      "audited_new": 6,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

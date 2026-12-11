@@ -1,0 +1,68 @@
+{
+  "item_code": "210201",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 25,
+        "affected_modules": 26,
+        "entries": 20646,
+        "old_entries": 20564,
+        "audited": 343,
+        "audited_old": 261,
+        "audited_new": 82,
+        "unresolved_names": 0,
+        "closed": 3,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "federer_item": "2.10.2",
+  "theories": [
+    "EulerGammaOne",
+    "RealHausdorffNormalisation",
+    "RealPowerCoverVariants",
+    "RealPowerGaugeEnlargement",
+    "RealPowerConvexCovers",
+    "RealPowerOpenCovers",
+    "RealPowerSphericalComparison",
+    "RealPowerOpenBallScale",
+    "RealPowerOpenBallAgreement",
+    "RealPowerDegreeComparison",
+    "RealPowerDimensionDrop",
+    "RealHausdorffMeasure",
+    "RealHausdorffMeasureLaws",
+    "PlanarUnitDiscLowerVolume",
+    "PlanarCircleCapScalar",
+    "PlanarCircleCapCoordinates",
+    "PlanarUnitCircleGeometry",
+    "PlanarCircleSmallCapMass",
+    "PlanarCircleOpenHalfMass",
+    "PlanarCircleCutoffConstants",
+    "PlanarCircleOpenGeneratorBound",
+    "PlanarCircleCutoffCounterexample",
+    "RealHausdorff"
+  ],
+  "regressions": [
+    "CaratheodoryExamples.real_hausdorff_zero_atom_regression",
+    "CaratheodoryExamples.real_hausdorff_half_atom_null_regression"
+  ],
+  "scope": "All printed definitions and assertions, including every nonnegative real degree with actual Euler Gamma normalization, all generator variants and comparisons, real dimension drop, and the actual circle fixed-cutoff counterexample.",
+  "mathematical_statements": [
+    "Gamma(1)=1 follows from the actual defining integral; alpha(p)=Gamma(1/2)^p/Gamma(p/2+1) is positive finite for p>=0 and agrees with every natural-dimensional unit-ball volume.",
+    "Unrestricted, closed and open Hausdorff generators give the same final Borel-regular measure; convex generators agree in every normed space.",
+    "Degree zero is actual counting measure. Finite H^p implies zero H^q for arbitrary real 0<=p<q.",
+    "Closed positive-radius spherical generators give H^p<=S^p<=2^p H^p; open balls agree in Euclidean spaces including dimension zero.",
+    "The actual unit circle has diameter two. At cutoff two, its unrestricted value is at most two and its open value is strictly greater than two and finite. No exact open value four is asserted."
+  ]
+}

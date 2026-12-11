@@ -1,0 +1,40 @@
+{
+  "item_code": "347",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 162,
+        "affected_modules": 162,
+        "entries": 25030,
+        "old_entries": 24395,
+        "audited": 635,
+        "audited_old": 0,
+        "audited_new": 635,
+        "unresolved_names": 0,
+        "closed": 379,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.LocalAlgebraExamples"
+  ],
+  "mathematical_scope": "Original ambient and sphere null exceptional direction sets; actual finite-dimensional analytic germ rings Noetherian and unique factorization at every centre; explicit uniqueness up to units and permutation; faithful transverse polynomial subring; original nontrivial factor reflection. Dimension zero retained.",
+  "actual_regressions": [
+    "local_algebra_zero_source_regression",
+    "local_algebra_square_regression",
+    "local_algebra_crossing_regression"
+  ]
+}

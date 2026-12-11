@@ -1,0 +1,41 @@
+{
+  "item_code": "341",
+  "status": "failed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 1,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 11,
+        "affected_modules": 11,
+        "entries": 23246,
+        "old_entries": 23207,
+        "audited": 39,
+        "audited_old": 0,
+        "audited_new": 39,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "Error",
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ],
+        "errors": [
+          "compile failed",
+          "warning or error",
+          "result count mismatch 7 != 39",
+          "unexpected assumptions: Error"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.CriticalValueProblemExamples"
+  ]
+}

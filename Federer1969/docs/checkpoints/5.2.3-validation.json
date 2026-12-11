@@ -1,0 +1,35 @@
+{
+  "item": "5.2.3",
+  "status": "passed",
+  "scope": "Gårding’s inequality, the variable-coefficient counterexample, and the basic gradient estimate",
+  "registered_compilation": {
+    "theory_modules": 98,
+    "joint_theory_modules": 203,
+    "result": {
+      "status": "passed"
+    }
+  },
+  "kernel": {
+    "status": "passed",
+    "item_consumer_roots": [
+      "Federer.EllipticDivergenceRepresentation",
+      "Federer.EllipticGardingInequality",
+      "Federer.EllipticGardingKernelSuprema",
+      "Federer.EllipticGlobalFreeze",
+      "Federer.EllipticHomogeneousExtendedBound",
+      "Federer.EllipticPartialDiagonalEnergy",
+      "Federer.EllipticPartialEnergyLinearity",
+      "Federer.EllipticVariableCounterexample",
+      "Federer.EllipticWeakEstimate"
+    ]
+  },
+  "dependency_audit": {
+    "prior_assumption_sets": 36400,
+    "combined_assumption_entries": 36580,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  }
+}

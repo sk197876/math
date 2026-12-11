@@ -1,0 +1,757 @@
+
+@@ ctx DPGPR.DgprAnisotropicIntegrand :: 1
+> Section AnisotropicIntegrand.
+The section~\rc{AnisotropicIntegrand} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation NH := (hom_norm hBn hBn hbn).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> Local Notation hH := (hom_inner_productP hBn hBn hbn).
+The abbreviation `hH` stands for the proof that the inner product $A \bullet B$ of $\Hom(\R^{\adim},\R^{\adim})$ is an~inner product.
+
+> Local Notation hNH := (inner_norm_real_norm hH).
+The abbreviation `hNH` stands for the proof that the norm `NH` of $\Hom(\R^{\adim},\R^{\adim})$ is
+a~norm, in the sense of `is_real_norm`.
+
+> Local Notation N1 := (fun t : R^o => `|t|).
+The abbreviation `N1` stands for the absolute value $[ t \mapsto |t| ]$ on~$\R$.
+
+> Local Notation hN1 := (@scalar_absolute_value_norm R).
+The abbreviation `hN1` stands for the proof `scalar_absolute_value_norm` that the absolute value
+`N1` is a~norm on~$\R$.
+
+> Local Notation G := (orthogonal_projectors R n k).
+The abbreviation `G` stands for the set $\pgrass{\adim}{\vdim}$ of `orthogonal_projectors`.
+
+
+@@ ctx DPGPR.DgprAnisotropicIntegrand :: 2
+> End AnisotropicIntegrand.
+The section~\rc{AnisotropicIntegrand} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section BContinuity.
+The section~\rc{BContinuity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+
+@@ DPGPR.DgprAnisotropicIntegrand :: dgpr_integrand
+> Definition dgpr_integrand
+The proposition `dgpr_integrand k F` expresses the standing hypothesis on the integrand.
+In~\cite[section~1.2]{DePhilippisGennaioliPigatiRindler2026} the integrand is a~function $F :
+\mathrm{Gr}_m(\R^d) \to (0,\infty)$ of class~$C^1$.
+
+> (F : Hom Rn Rn -> R) : Prop :=
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`. Its values
+outside $\pgrass{\adim}{\vdim}$ do not enter the proposition.
+
+> @norm_class_relative R _ R^o NH N1 hNH hN1 G G F 1 /\ forall S, G S -> 0 < F S.
+The function~$F$ is of class~$1$ relative to $\pgrass{\adim}{\vdim}$ in the sense
+of~\cite[3.1.22]{Federer1969}, and $F(S) > 0$ for $S \in \pgrass{\adim}{\vdim}$. In
+`norm_class_relative` the two normed spaces are $\Hom(\R^{\adim},\R^{\adim})$ with the norm `NH`,
+$|A| = (A \bullet A)^{1/2}$, and $\R$ with the absolute value `N1`; the proofs `hNH` and `hN1`
+certify that these are norms. The two arguments `G G` are the domain on which $F$ is considered
+and the set relative to which the class is taken, and the last argument is the class.
+
+@@ DPGPR.DgprAnisotropicIntegrand :: dgpr_B
+> Definition dgpr_B
+The map~$B_F$ of~\cite[section~1.2]{DePhilippisGennaioliPigatiRindler2026}, with values in
+$\Hom(\R^{\adim},\R^{\adim})$. Its meaning is given by the law of~\ref{@DdgBSignature@} and the
+predicate `is_ddg_B`.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (S : Hom Rn Rn) : Hom Rn Rn := ddg_B k F S.
+For $S \in \Hom(\R^{\adim},\R^{\adim})$ the value $B_F(S) \in \Hom(\R^{\adim},\R^{\adim})$ is
+defined to be `ddg_B k F S`, the corresponding object of the subproject DPDRG2018 for the
+dimension~$\vdim$.
+
+@@ ctx DPGPR.DgprCompactCase :: 1
+> Section CompactConstant.
+The section~\rc{CompactConstant} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation LOG := (@RealExponential.logarithm R).
+The abbreviation `LOG` stands for the logarithm~$\log$ on~`R`, the member `logarithm` of the sealed
+module `RealExponential` of~\ref{@RealExponentialSignature@}. Its laws determine it on the positive
+numbers.
+
+> Local Notation EXP := (@RealExponential.exponential R).
+The abbreviation `EXP` stands for the exponential function~$\exp$ on~`R`, the member `exponential`
+of the same sealed module.
+
+
+@@ DPGPR.DgprCompactCase :: dgpr_compact_case_C1
+> Definition dgpr_compact_case_C1
+For a~real number~$C_0$ this is the number~$C_1$ of line~3.
+
+> (C0 : R) : R :=
+The argument~$C_0$ and the value are members of the field~`R`.
+
+> C0 + LOG (@dgpr_tube_constant R n) + 2^-1 * n%:R.
+The value is
+\begin{displaymath}
+    C_1 = C_0 + \log c(\adim) + \adim / 2 \,,
+\end{displaymath}
+where $c(\adim)$ is `dgpr_tube_constant` and $\log$, written `LOG`, is the member `logarithm` of
+the sealed module `RealExponential` of~\ref{@RealExponentialSignature@}. The expression `n%:R` is
+the natural number~$\adim$ as an~element of the field~`R`, and \rc{2\^{}-1} is the inverse
+of~$2$.
+
+@@ DPGPR.DgprCompactCase :: dgpr_compact_case_constant
+> Definition dgpr_compact_case_constant
+For a~real number~$C_0$ this is the number~$C$ of line~3. In~\ref{@dgpr_theorem_1_6@} it is
+evaluated at $C_0 = {}$`dgpr_upper_entropy_constant`; the resulting number is the constant of the
+theorem and depends only on $\adim$, $\lambda$ and~$\Lambda$.
+
+> (C0 : R) : R :=
+The argument~$C_0$ and the value are members of the field~`R`.
+
+> EXP (LOG 2 + dgpr_compact_case_C1 C0 * (1 + LOG 4)).
+The value is
+\begin{displaymath}
+    C = \exp \bigl( \log 2 + C_1 \, ( 1 + \log 4 ) \bigr) \,,
+\end{displaymath}
+where $C_1$ is `dgpr_compact_case_C1` evaluated at~$C_0$. The notations `EXP` and `LOG` stand for
+the members `exponential` and `logarithm` of the sealed module `RealExponential`.
+
+@@ ctx DPGPR.DgprFirstVariationFunctional :: 1
+> Section FirstVariationFunctional.
+The section~\rc{FirstVariationFunctional} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hNn := (inner_norm_real_norm hBn).
+The abbreviation `hNn` stands for the proof that the Euclidean norm of~$\R^{\adim}$ is a~norm.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Variable E : lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev : E -> Rn -> Rn.
+The evaluation map `ev` assigns to every member of~`E` a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> Hypothesis hE : is_smooth_function_space hNn hNn setT ev.
+The proof~`hE` certifies that `E` with the evaluation map `ev` is a~model of the space
+$\espace{\R^{\adim}}{\R^{\adim}}$ of functions of class~$\infty$, in the sense of
+`is_smooth_function_space`. The Euclidean norm, certified by `hNn`, is taken on the domain and on
+the target, and the domain of the functions is `setT`, the whole of~$\R^{\adim}$.
+
+> Local Notation DT := (smooth_test_space hE).
+The abbreviation `DT` stands for the test space $\dspace{\R^{\adim}}{\R^{\adim}}$ of functions of
+class~$\infty$ with compact support, given by `smooth_test_space`.
+
+
+@@ DPGPR.DgprFirstVariationFunctional :: dgpr_first_variation_functional
+> Definition dgpr_first_variation_functional
+The first variation $\delta_F V$ of~$V$ with respect to the integrand~$F$. It is the member
+`value` of the sealed module `DgprFirstVariationFunctional`. The body of that member is not
+visible to later files; all that is known about it is the law
+of~\ref{@DgprFirstVariationFunctionalSignature@}.
+
+> (V : set GB -> \bar R)
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> (F : Hom Rn Rn -> R) :
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> Hom DT R^o :=
+The value $\delta_F V$ is a~linear map of the space `DT`, which is $\dspace{\R^{\adim}}
+{\R^{\adim}}$, into~$\R$; the type `R^o` is the field~`R` regarded as a~vector space over itself.
+
+> @DgprFirstVariationFunctional.value R n k E ev hE V F.
+The member `value` is applied to the data of the context and to $V$ and~$F$. The arguments `E`,
+`ev` and `hE` are the model of $\espace{\R^{\adim}}{\R^{\adim}}$ fixed in the context.
+
+@@ ctx DPGPR.DgprKF :: 1
+> Section KF.
+The section~\rc{KF} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Hypothesis hk : (0 < k <= n)%N.
+The proof~`hk` certifies $0 < k \le n$. The suffix \rc{\%N} marks an~inequality between natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation NH := (hom_norm hBn hBn hbn).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> Local Notation G := (orthogonal_projectors R n k).
+The abbreviation `G` stands for the set $\pgrass{\adim}{\vdim}$ of `orthogonal_projectors`.
+
+> Local Notation sv := (dgpr_sv hBn hBn hbn hk).
+The abbreviation `sv` stands for the function $[ A \mapsto \sv{\vdim}(A) ]$ on
+$\Hom(\R^{\adim},\R^{\adim})$, given by `dgpr_sv` for the Euclidean inner products of the domain and
+the target and for the standard basis. The proof `hk` is one of its arguments.
+
+
+@@ DPGPR.DgprKF :: dgpr_KF
+> Definition dgpr_KF
+The set $K_F = \conv B_F [ \pgrass{\adim}{\vdim} ]$
+of~\cite[section~1.2]{DePhilippisGennaioliPigatiRindler2026}.
+
+> (F : Hom Rn Rn -> R) : set (Hom Rn Rn) := convex_hull (dgpr_B k F @` G).
+For an~integrand $F : \Hom(\R^{\adim},\R^{\adim}) \to \R$ the value is a~subset of
+$\Hom(\R^{\adim},\R^{\adim})$. The expression \rc{dgpr\_B k F @\`{} G} is the image of the
+set~`G`, which is $\pgrass{\adim}{\vdim}$, under the map `dgpr_B k F`, and `convex_hull` is the
+convex hull in the vector space $\Hom(\R^{\adim},\R^{\adim})$.
+
+@@ DPGPR.DgprKF :: dgpr_AC1
+> Definition dgpr_AC1
+The condition (AC1) of~\cite[section~1.2]{DePhilippisGennaioliPigatiRindler2026}.
+
+> (F : Hom Rn Rn -> R) : Prop :=
+The condition is a~proposition about the integrand $F : \Hom(\R^{\adim},\R^{\adim}) \to \R$.
+
+> forall A, dgpr_KF F A -> linear_rank_at_least A k.
+Every $A \in K_F$ satisfies $\dim \im A \ge \vdim$, expressed by `linear_rank_at_least`. A~set is
+a~predicate, so `dgpr_KF F A` reads $A \in K_F$.
+
+@@ DPGPR.DgprKF :: is_dgpr_lambda
+> Definition is_dgpr_lambda
+The proposition `is_dgpr_lambda hk F l` states that the real number~$l$ is the greatest lower
+bound of the set of numbers $\sv{\vdim}(A)$ corresponding to $A \in K_F$, that is,
+\begin{displaymath}
+    l = \lambda(F) = \inf \{ \sv{\vdim}(A) : A \in K_F \} \,.
+\end{displaymath}
+The number~$\lambda(F)$ is thus not computed by a~function; the theorem holds for every~$l$ with
+this property, and there is at most one.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (l : R) : Prop :=
+The number~$l$ is a~member of~`R`.
+
+> (forall A, dgpr_KF F A -> l <= sv A) /\
+The number~$l$ is a~lower bound: $l \le \sv{\vdim}(A)$ for $A \in K_F$. Here `sv` abbreviates
+`dgpr_sv` for the Euclidean inner products of the domain and the target, and the proof `hk` of $0
+< \vdim \le \adim$ is one of its arguments.
+
+> forall l', (forall A, dgpr_KF F A -> l' <= sv A) -> l' <= l.
+Every lower bound~$l'$ of these numbers satisfies $l' \le l$.
+
+@@ DPGPR.DgprKF :: is_dgpr_Lambda
+> Definition is_dgpr_Lambda
+The proposition `is_dgpr_Lambda k F L` states that the real number~$L$ is the least upper bound
+of the set of numbers $|A|$ corresponding to $A \in K_F$, that is,
+\begin{displaymath}
+    L = \Lambda(F) = \sup \{ |A| : A \in K_F \} \,,
+\end{displaymath}
+where $|A| = (A \bullet A)^{1/2}$ is the norm `NH` of~\cite[1.7.9]{Federer1969}.
+In~\cite[Theorem~1.3]{DePhilippisGennaioliPigatiRindler2026} the number~$\Lambda$ bounds the
+largest singular value; the use of the norm $|A|$ follows the convention stated at the beginning
+of~\cite[section~3]{DePhilippisGennaioliPigatiRindler2026}.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (L : R) : Prop :=
+The number~$L$ is a~member of~`R`.
+
+> (forall A, dgpr_KF F A -> NH A <= L) /\
+The number~$L$ is an~upper bound: $|A| \le L$ for $A \in K_F$.
+
+> forall L', (forall A, dgpr_KF F A -> NH A <= L') -> L <= L'.
+Every upper bound~$L'$ of these numbers satisfies $L \le L'$.
+
+@@ DPGPR.DgprUpperEntropy :: dgpr_upper_entropy_constant
+> Definition dgpr_upper_entropy_constant
+For real numbers $\lambda$ and $\Lambda$ this is the number~$C_0$ of line~5.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (n : nat)
+The natural number~$\adim$ is the dimension of the space.
+
+> (lam Lam : R) : R :=
+The numbers $\lambda$ and~$\Lambda$, written `lam` and `Lam`, and the value are members of~`R`.
+
+> 2 * n%:R + dgpr_lemma32_C1 n lam Lam * ((16 * n%:R + 6) * Lam ^+ 2 + 16).
+The value is
+\begin{displaymath}
+    C_0 = 2 \adim + C_1 \, \bigl( ( 16 \adim + 6 ) \Lambda^2 + 16 \bigr) \,,
+\end{displaymath}
+where $C_1$ is `dgpr_lemma32_C1`. The notation \rc{x \^{}+ 2} is the square of~$x$, and `n%:R`
+is~$\adim$ as an~element of~`R`.
+
+@@ ctx DPGPR.DgprVarifoldWeight :: 1
+> Section VarifoldWeight.
+The section~\rc{VarifoldWeight} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+
+@@ DPGPR.DgprVarifoldWeight :: dgpr_MS_set
+> Definition dgpr_MS_set
+For a~function~$W$ on the subsets of~$\R^{\adim}$ this is the set
+\begin{displaymath}
+    M = \R^{\adim} \cap \{ x : \text{$\density^{\vdim}(W,x)$ exists and $1 \le
+    \density^{\vdim}(W,x) < \infty$} \} \,.
+\end{displaymath}
+
+> (W : set RnM -> \bar R) : set RnM :=
+The function~$W$ assigns an~extended real number to every subset of `RnM`, which is $\R^{\adim}$
+as a~metric space; the value is a~subset of `RnM`.
+
+> [set x | exists t : R, 1 <= t /\ partial_function_graph (@metric_density R RnM k W) x t%:E].
+The point~$x$ belongs to~$M$ if and only if some real number $t \ge 1$ is the density at~$x$.
+The density `metric_density` is a~partial function with values in the extended real numbers; its
+graph contains the pair $(x,t)$ if and only if the upper and the lower density of~$W$ at~$x$ both
+equal~$t$. The injection \rc{\%:E} of~`R` into `\bar R` excludes the value~$\infty$.
+
+@@ DPGPR.DgprFirstVariationFunctionalSealed :: DgprFirstVariationFunctionalSignature
+> Module Type DgprFirstVariationFunctionalSignature.
+The signature of the sealed module `DgprFirstVariationFunctional`. It declares the object `value`
+and one law. Since a~function has at most one derivative at~$0$ and a~function has at most one
+integral, the law determines the number assigned by `value` to each member of
+$\dspace{\R^{\adim}}{\R^{\adim}}$ under its hypotheses. When the hypotheses fail, nothing is
+known about `value`. The hypotheses hold in~\ref{@dgpr_theorem_1_6@}, because
+`is_rectifiable_varifold` includes `is_varifold`, and `dgpr_integrand` includes the class
+condition.
+
+> Parameter value : forall (R : realType) (n k : nat) (E : lmodType R) (ev : E -> R_n R n -> R_n R n)
+> (hE : is_smooth_function_space (inner_norm_real_norm (@euclidean_inner_productP R n))
+> (inner_norm_real_norm (@euclidean_inner_productP R n)) setT ev),
+> (set (grassmann_bundle R n k) -> \bar R) -> (Hom (R_n R n) (R_n R n) -> R) ->
+> Hom (smooth_test_space hE) R^o.
+The object `value` takes the field~`R`, the numbers $\adim$ and~$\vdim$, a~model `E`, `ev`, `hE`
+of $\espace{\R^{\adim}}{\R^{\adim}}$, a~function~$V$ on the subsets of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$ and an~integrand $F : \Hom(\R^{\adim},\R^{\adim}) \to \R$; it returns
+a~linear map of $\dspace{\R^{\adim}}{\R^{\adim}}$, the space `smooth_test_space hE`, into~$\R$.
+Here `R_n R n` is $\R^{\adim}$, `grassmann_bundle R n k` is $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$, and the two arguments `inner_norm_real_norm (@euclidean_inner_productP R n)`
+in the type of `hE` give the Euclidean norm on the domain and on the target.
+
+> Parameter laws : forall (R : realType) (n k : nat) (E : lmodType R) (ev : E -> R_n R n -> R_n R n)
+> (hE : is_smooth_function_space (inner_norm_real_norm (@euclidean_inner_productP R n))
+> (inner_norm_real_norm (@euclidean_inner_productP R n)) setT ev)
+> (V : set (grassmann_bundle R n k) -> \bar R) (F : Hom (R_n R n) (R_n R n) -> R),
+> is_varifold V -> (V setT < +oo)%E ->
+> @norm_class_relative R _ R^o (hom_norm (@euclidean_inner_productP R n) (@euclidean_inner_productP R n)
+> (@coordinate_basisP R n)) (fun t : R^o => `|t|)
+> (inner_norm_real_norm (hom_inner_productP (@euclidean_inner_productP R n)
+> (@euclidean_inner_productP R n) (@coordinate_basisP R n)))
+> (@scalar_absolute_value_norm R) (orthogonal_projectors R n k) (orthogonal_projectors R n k) F 1 ->
+> is_dgpr_first_variation_functional V F (@value R n k E ev hE V F).
+> End DgprFirstVariationFunctionalSignature.
+The law states: if $V$ is a~varifold (`is_varifold`), $V(\R^{\adim} \times
+\pgrass{\adim}{\vdim}) < \infty$, and $F$ is of class~$1$ relative to $\pgrass{\adim}{\vdim}$,
+then the linear map `value` satisfies `is_dgpr_first_variation_functional`. Lines 14--18 are the
+class condition of `dgpr_integrand` with the norm $|A| = (A \bullet A)^{1/2}$ of
+$\Hom(\R^{\adim},\R^{\adim})$, the absolute value on~$\R$ and their proofs written in full; the
+set `orthogonal_projectors R n k` is $\pgrass{\adim}{\vdim}$. Line 20 closes the signature.
+
+@@ DPGPR.DgprLemma32Pointwise :: dgpr_lemma32_K
+> Definition dgpr_lemma32_K
+The number $32 \Lambda / (3 \lambda^2)$ for real numbers $\lambda$ and~$\Lambda$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (lam Lam : R) : R := 2 * Lam * dgpr_chi_constant lam.
+The value is $2 \Lambda \cdot 16 / (3 \lambda^2) = 32 \Lambda / (3 \lambda^2)$, where `lam` and
+`Lam` are $\lambda$ and~$\Lambda$, and `dgpr_chi_constant lam` is $16 / (3 \lambda^2)$.
+
+@@ DPGPR.DgprLemma32Pointwise :: dgpr_lemma32_C1
+> Definition dgpr_lemma32_C1
+The number~$C_1$ of line~5, for a~natural number~$\adim$ and real numbers $\lambda$
+and~$\Lambda$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (n : nat)
+The natural number~$\adim$ is the dimension of the space.
+
+> (lam Lam : R) : R :=
+The numbers $\lambda$ and~$\Lambda$, written `lam` and `Lam`, and the value are members of~`R`.
+
+> (2 * n%:R + 1) * dgpr_lemma32_K lam Lam ^+ 2 + 2 * dgpr_chi_constant lam.
+The value is
+\begin{displaymath}
+    C_1 = ( 2 \adim + 1 ) \Bigl( \frac{32 \Lambda}{3 \lambda^2} \Bigr)^2 + \frac{32}{3 \lambda^2} \,,
+\end{displaymath}
+since `dgpr_lemma32_K lam Lam` is $32 \Lambda / (3 \lambda^2)$ and `dgpr_chi_constant lam` is $16
+/ (3 \lambda^2)$.
+
+@@ ctx DPGPR.DgprSingularValue :: 1
+> Section Interface.
+The section~\rc{Interface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables V W : lmodType R.
+The types `V` and~`W` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : W -> W -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`W`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable e : 'I_n -> V.
+The family~`e` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis he : is_basis e.
+The proof~`he` certifies that the family~`e` is a~basis, in the sense of `is_basis`.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+> Hypothesis hm : (0 < m <= n)%N.
+The proof~`hm` certifies $0 < m \le n$. The suffix \rc{\%N} marks an~inequality between natural numbers.
+
+
+@@ DPGPR.DgprSingularValue :: dgpr_sv
+> Definition dgpr_sv
+The number $\sv{m}(X)$ for a~linear map~$X$ between inner product spaces $V$ and~$W$; it replaces
+the $m$-th singular value of~\cite{DePhilippisGennaioliPigatiRindler2026}. It is the member
+`value` of a~sealed module, characterised by the law of~\ref{@DgprSingularValueSig@}.
+
+> (X : Hom V W) : R := @DgprSingularValue.value R V W B C hB hC n e he m hm X.
+For $X \in \Hom(V,W)$ the value is the real number assigned by `value` to~$X$ and the data of the
+section: the inner products `B` of~$V$ and `C` of~$W$ with their proofs `hB` and `hC`, the
+basis~`e` of~$V$ with $n$~members and its proof `he`, and the proof `hm` of $0 < m \le n$. The
+basis~`e` and the proof `hm` are arguments of the object, but do not occur in its
+characterisation `is_dgpr_sv`.
+
+@@ ctx DPGPR.DgprFirstVariationFunctionalUP :: 1
+> Section FirstVariationFunctionalUP.
+The section~\rc{FirstVariationFunctionalUP} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation Nn := (inner_norm hBn).
+The abbreviation `Nn` stands for the Euclidean norm of~$\R^{\adim}$.
+
+> Local Notation hNn := (inner_norm_real_norm hBn).
+The abbreviation `hNn` stands for the proof that the Euclidean norm of~$\R^{\adim}$ is a~norm.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Variable E : lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev : E -> Rn -> Rn.
+The evaluation map `ev` assigns to every member of~`E` a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> Hypothesis hE : is_smooth_function_space hNn hNn setT ev.
+The proof~`hE` certifies that `E` with the evaluation map `ev` is a~model of the space
+$\espace{\R^{\adim}}{\R^{\adim}}$ of functions of class~$\infty$, in the sense of
+`is_smooth_function_space`. The Euclidean norm, certified by `hNn`, is taken on the domain and on
+the target, and the domain of the functions is `setT`, the whole of~$\R^{\adim}$.
+
+> Local Notation DT := (smooth_test_space hE).
+The abbreviation `DT` stands for the test space $\dspace{\R^{\adim}}{\R^{\adim}}$ of functions of
+class~$\infty$ with compact support, given by `smooth_test_space`.
+
+> Local Notation tv := (smooth_test_value hE).
+The abbreviation `tv` stands for `smooth_test_value`, which turns a~member of the test space `DT`
+into a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+
+@@ DPGPR.DgprFirstVariationFunctionalUP :: is_dgpr_first_variation_functional
+> Definition is_dgpr_first_variation_functional
+The defining property of $\delta_F V$.
+
+> (V : set GB -> \bar R)
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (S : Hom DT R^o) : Prop :=
+The map~$S$ is a~linear map of `DT`, which is $\dspace{\R^{\adim}}{\R^{\adim}}$, into~$\R$.
+
+> forall (g : DT) (Dg : Rn -> Hom Rn Rn),
+> (forall x, has_norm_differential Nn Nn setT (tv g) x (Dg x)) ->
+> is_dgpr_first_variation V F (tv g) Dg (S g).
+For every test function~$g$ and every field `Dg` such that `Dg x` is the differential at~$x$ of
+the function `tv g` represented by~$g$, the number $S(g)$ is the first variation of~$V$ with
+respect to~$F$ along~$g$ in the sense of `is_dgpr_first_variation`. The abbreviation `tv` is
+`smooth_test_value`, which turns a~member of the test space into a~function $\R^{\adim} \to
+\R^{\adim}$. The differential is taken on the whole space `setT`, with the Euclidean norm `Nn` on
+the domain and on the target.
+
+@@ ctx DPGPR.DgprLemma32Spectral :: 1
+> Section Chi.
+The section~\rc{Chi} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable lam : R.
+The number~`lam`, written~$\lambda$, is a~member of~`R`. It is the parameter of the cut-off
+function~$\chi$ in the proof of~\cite[Lemma~3.2]{DePhilippisGennaioliPigatiRindler2026}, which
+vanishes on $[0, \lambda^2/16]$ and equals~$1$ on $[\lambda^2/4, \infty)$. The formalisation
+takes~$\chi$ affine in between; its Lipschitz constant $16 / (3 \lambda^2)$ is `dgpr_chi_constant`.
+
+
+@@ DPGPR.DgprLemma32Spectral :: dgpr_chi_constant
+> Definition dgpr_chi_constant : R := 16 / (3 * lam ^+ 2).
+The number $16 / (3 \lambda^2)$.
+
+@@ ctx DPGPR.DgprLowerEntropy :: 1
+> Section LowerEntropy.
+The section~\rc{LowerEntropy} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n m : nat.
+The numbers $n$ and~$m$ are natural numbers.
+
+
+@@ DPGPR.DgprLowerEntropy :: dgpr_tube_constant
+> Definition dgpr_tube_constant : R := 1 + 2 * Num.sqrt (4 * dgpr_pi R) ^+ n.
+The number $c(\adim) = 1 + 2 \, \bigl( ( 4 \pi )^{1/2} \bigr)^{\adim} = 1 + 2 ( 4 \pi )^{\adim/2}$,
+where $\pi$ is `dgpr_pi` and `Num.sqrt` is the square root of MathComp. The section variable `m`
+does not occur in the definition.
+
+@@ DPGPR.DgprSingularValueSealed :: DgprSingularValueSig
+> Module Type DgprSingularValueSig.
+The signature of the sealed module `DgprSingularValue`. It declares the object `value` and one
+law. Since `is_dgpr_sv` characterises a~least upper bound, the law determines `value`.
+
+> Parameter value : forall (R : realType) (V W : lmodType R)
+> (B : V -> V -> R) (C : W -> W -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (e : 'I_n -> V) (he : is_basis e) m (hm : (0 < m <= n)%N)
+> (X : Hom V W), R.
+The object `value` takes a~field~`R`, vector spaces $V$ and~$W$ over~`R` with inner products `B`
+and~`C` and their proofs `hB` and `hC`, a~basis~`e` of~$V$ with $n$~members and its proof `he`,
+a~natural number~$m$ with a~proof `hm` of $0 < m \le n$, and a~linear map $X \in \Hom(V,W)$; it
+returns a~member of~`R`.
+
+> Parameter laws : forall (R : realType) (V W : lmodType R)
+> (B : V -> V -> R) (C : W -> W -> R)
+> (hB : is_inner_product B) (hC : is_inner_product C)
+> n (e : 'I_n -> V) (he : is_basis e) m (hm : (0 < m <= n)%N)
+> (X : Hom V W),
+> is_dgpr_sv hB hC m X (@value R V W B C hB hC n e he m hm X).
+> End DgprSingularValueSig.
+The law states that, for the same data, `value` satisfies `is_dgpr_sv`. Line 15 closes the
+signature.
+
+@@ ctx DPGPR.DgprFirstVariation :: 1
+> Section FirstVariation.
+The section~\rc{FirstVariation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+
+@@ DPGPR.DgprFirstVariation :: is_dgpr_first_variation
+> Definition is_dgpr_first_variation
+The proposition `is_dgpr_first_variation V F g Dg c` states that
+\begin{displaymath}
+    c = \frac{\ud}{\ud t} \Bigl|_{t = 0} \textint{}{} F(S) \ud ( \phi_{t\#} V ) (x,S) \,,
+\end{displaymath}
+where $\phi_t(x) = x + t g(x)$ is `ddg_flow g t`, and $\phi_{t\#} V$ is the image varifold
+`image_varifold` formed with the field $\uD \phi_t = \id{\R^{\adim}} + t \, \uD g$, which is
+`ddg_flow_differential Dg t`.
+
+> (V : set GB -> \bar R)
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (g : Rn -> Rn)
+The vector field~$g$ is a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> (Dg : Rn -> Hom Rn Rn)
+The field `Dg` assigns to every point of~$\R^{\adim}$ a~member of $\Hom(\R^{\adim},\R^{\adim})$;
+it takes the place of~$\uD g$.
+
+> (c : R) : Prop :=
+The number~$c$ is a~member of~`R`.
+
+> exists2 delta : R, 0 < delta &
+> (forall t, `|t| < delta -> exists a : R,
+> is_measure_integral (image_varifold (ddg_flow g t) (ddg_flow_differential Dg t) V)
+> (real_total_integrand (fun z : GB => F (set_val z.2 : Hom Rn Rn))) a%:E) /\
+> forall I : R -> R,
+> (forall t, `|t| < delta ->
+> is_measure_integral (image_varifold (ddg_flow g t) (ddg_flow_differential Dg t) V)
+> (real_total_integrand (fun z : GB => F (set_val z.2 : Hom Rn Rn))) (I t)%:E) ->
+> has_real_curve_derivative I 0 c.
+There is $\delta > 0$ such that the integral exists and is a~real number whenever $|t| < \delta$
+(lines 8--10), and every function $I : \R \to \R$ whose value $I(t)$ is this integral whenever
+$|t| < \delta$ has the derivative~$c$ at~$0$ (lines 11--15). The integrand is the function $[
+(x,S) \mapsto F(S) ]$ on $\R^{\adim} \times \pgrass{\adim}{\vdim}$; the expression `set_val z.2`
+is the second component of~$z$ as a~member of $\Hom(\R^{\adim},\R^{\adim})$. The notation
+\rc{exists2 x, P \& Q} is an~existential quantifier with two conditions.
+
+@@ DPGPR.DgprHeatKernel :: dgpr_pi
+> Definition dgpr_pi
+The number~$\pi$.
+
+> (R : realType) : R := CircularTrigonometry.half_period R.
+For the field~`R` of real numbers the number~$\pi$ is defined as the member `half_period` of the
+sealed module `CircularTrigonometry` of~\ref{@CircularTrigonometrySignature@}.
+
+@@ ctx DPGPR.DgprSingularValueUP :: 1
+> Section Predicate.
+The section~\rc{Predicate} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables V W : lmodType R.
+The types `V` and~`W` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : W -> W -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`W`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable m : nat.
+The number~$m$ is a~natural number.
+
+
+@@ DPGPR.DgprSingularValueUP :: dgpr_sv_lower_bound
+> Definition dgpr_sv_lower_bound
+The proposition `dgpr_sv_lower_bound X P t` states that $t$ is a~lower bound of the set $\{ |X(v)|
+: v \in P , \ |v| = 1 \}$.
+
+> (X : Hom V W)
+The map~$X$ is a~linear map of~$V$ into~$W$.
+
+> (P : G V m)
+The subspace~$P$ is a~member of the set `G V m` of $m$~dimensional linear subspaces of~$V$.
+
+> (t : R) :=
+The number~$t$ is a~member of~`R`.
+
+> forall v, grassmann_val P v -> inner_norm hB v = 1 -> t <= inner_norm hC (X v).
+The inequality $t \le |X(v)|$ holds whenever $v \in P$ and $|v| = 1$. Here `grassmann_val P` is
+the predicate of membership in~$P$, and `inner_norm hB` and `inner_norm hC` are the norms of~$V$
+and~$W$ given by the inner products.
+
+@@ DPGPR.DgprSingularValueUP :: is_dgpr_sv
+> Record is_dgpr_sv
+The proposition `is_dgpr_sv hB hC m X s` characterises
+\begin{displaymath}
+    s = \sv{m}(X) = \sup \bigl\{ \inf \{ |X(v)| : v \in P , \ |v| = 1 \} : P \in \grass{V}{m}
+    \bigr\} \,,
+\end{displaymath}
+where $\grass{V}{m}$ is the set of $m$~dimensional linear subspaces of~$V$.
+
+> (X : Hom V W)
+The map~$X$ is a~linear map of~$V$ into~$W$.
+
+> (s : R) : Prop := {
+The number~$s$ is a~member of~`R`; the fields of the record follow.
+
+> dgpr_sv_upper : forall P t, dgpr_sv_lower_bound X P t -> t <= s;
+The first field states that $s$ bounds from above every lower bound~$t$ of a~set $\{ |X(v)| : v
+\in P , \ |v| = 1 \}$ with $P \in \grass{V}{m}$.
+
+> dgpr_sv_least : forall r, r < s -> exists P, dgpr_sv_lower_bound X P r
+> }.
+The second field states that every $r < s$ is such a~lower bound for some~$P$.

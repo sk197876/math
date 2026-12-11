@@ -1,0 +1,43 @@
+{
+  "item": "2.10.24",
+  "scope": "All original real-degree Hausdorff and spherical weighted-cover applications, including the boundedly compact cases without a finite-support cover",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 6,
+    "affected_modules": 6,
+    "entries": 27894,
+    "old_entries": 27880,
+    "audited": 14,
+    "audited_old": 0,
+    "audited_new": 14,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 5,
+  "new_regressions": 2,
+  "source_route": [
+    "reuse the existing real-power weak-enlargement transfer with the sealed degree-one Hausdorff geometric witnesses",
+    "reuse actual real-power closed-cover equality and the generic Borel restriction and Fatou arguments",
+    "reuse real_power_compact_cutoff_laws and real_power_compact_cost_nonnegative_degree to obtain original finite-scale continuity",
+    "reuse weighted positive-level measure bounds to obtain the finite-support cover",
+    "retain the existing spherical comparison repair using H<=S<=2^p H and injective weighted-cover transport",
+    "check infinite singleton spikes at zero and one-half degree"
+  ],
+  "coverage_qualification": "Every original application hypothesis is retained. Functions and support-cover members need not be measurable; function and integral values may be infinite. Degrees and diameters may be zero. Covering coefficients remain finite nonnegative reals. The existing closed-ball-family counterexample and explicit user omissions remain."
+}

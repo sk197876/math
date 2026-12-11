@@ -1,0 +1,60 @@
+{
+  "item_code": "339",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 8,
+        "affected_modules": 8,
+        "entries": 22279,
+        "old_entries": 22267,
+        "audited": 12,
+        "audited_old": 0,
+        "audited_new": 12,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureInfiniteProjectionExamples"
+  ],
+  "theories": [
+    "StructureFiniteProjectionRegularisation",
+    "StructureInfiniteConeWitness",
+    "StructureProjectedConeBallCost",
+    "StructureCenteredUpperInfinite",
+    "StructureInfiniteConeProjectionGrowth",
+    "StructureInfiniteProjectionNull",
+    "StructureReciprocalUpperGrowth"
+  ],
+  "scope": "Complete Federer 3.3.9, pp. 295–296: finite original source mass and infinite original cone upper growth imply nullity of the original projected set.",
+  "mathematical_statements": [
+    "Original arbitrary A of finite outer mass, original arbitrary B, standing closed-measurable outer measure and original projection; every natural 0<=m<=n. Neither source is assumed measurable, bounded, pure or equal to the other.",
+    "At each original B point every positive radial cutoff has infinite aperture upper limit of the original radial supremum. This is not strengthened to an ordinary infinite limit.",
+    "Actual Borel regularisation of the original restricted pushforward has total mass phi(A); all Radon and class-M laws and equality on actual Borel sets are proved.",
+    "Actual cone containment in the inverse image of a positive projected closed ball gives the exact alpha(m) normalized quotient comparison. Every denominator is actual positive finite ball volume.",
+    "Every positive simultaneous cutoff has arbitrarily large original cone costs; actual small-ball diameter bounds and genuine quotient graph values give infinite centered upper derivate at each original image point.",
+    "The actual Euclidean context and the proved 2.9.5 exceptional-set nullity give L^m(p(B))=0 on the original arbitrary image. All measures, selected cones and balls stay local."
+  ],
+  "regressions": [
+    "Actual vertical unit-interval length pushed to the plane, total mass two, original A the whole plane and nonempty B the original vertical origin. Actual horizontal projection and original cone lower bounds prove infinite growth before applying the complete theorem.",
+    "Actual positive degree-zero R^0 unit atom with original empty B, applying the complete theorem.",
+    "Actual nonmeasurable original A of positive finite line Lebesgue outer mass from 2.2.4 and original empty B, applying the complete theorem without replacing A by a measurable hull."
+  ],
+  "proof_departures": [
+    "Expand the passage from simultaneous cone upper growth to the actual centered upper derivate by explicit positive ball normalization, actual diameter bounds and the original partial quotient domain. Retain infinite upper growth, without assuming an ordinary infinite derivative."
+  ]
+}

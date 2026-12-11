@@ -1,0 +1,48 @@
+{
+  "item": "4.1.17",
+  "status": "passed",
+  "scope": "Every original mathematical assertion in 4.1.17, printed p.374: exact same-index mass closure of supported normal currents, the published Q+boundary S approximant, normal and flat smooth contraction, original total and conull partial variation-L1 test density, and actual contraction by every variation-summable form. Representation and local summability are derived from the original finite-mass hypotheses. All degrees, empty domains and compact indices are retained.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 12,
+    "affected_modules": 12,
+    "entries": 33029,
+    "old_entries": 33001,
+    "audited": 28,
+    "audited_old": 0,
+    "audited_new": 28,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 33001,
+  "new_theories": 11,
+  "kernel_consumers": [
+    "Federer.FlatMassContractions",
+    "FedererTests.FiniteMassFlatContractionExamples"
+  ],
+  "coverage_qualification": [
+    "All six reviewed source groups cover both original assertions and every supporting in-book proof step on printed p.374. No mathematical sentence is omitted.",
+    "The original same-K finite-mass flat class is exactly the mass closure of supported normal currents. The candidate current is arbitrary; finite mass and flatness are conclusions in the closure-to-class direction.",
+    "The near-normal mass approximant is Q+boundary S, following the published May 1987 erratum p.7, book p.374 line16. No new local source error is asserted.",
+    "Smooth contraction preserves the same compact flat index without a finite-mass premise. Its finite test bound uses the original exterior product, Leibniz law and exact degrees, including both zero endpoints.",
+    "The actual old Radon variation and comass norm give the full original L1 test density, including every original conull partial domain and actual L1 approximating tests.",
+    "Every variation-summable form contracts a finite-mass flat current to the same-index flat class. Neither boundedness, smoothness nor compact support of the coefficient is imposed.",
+    "The final original theorem derives the actual integration representation and local coefficient summability from the printed finite-mass and global summability assumptions; these are not additional hypotheses.",
+    "The supporting same-index mass/flat closure theorem assumes no support, finite mass or representation of its candidate limit. Support is first derived from weak convergence."
+  ]
+}

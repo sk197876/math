@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Clean rebuild of all registered project sources (Chapters 1, 2 and current Chapter 3), full recursive kernel check, fresh full assumptions audit",
+  "coverage_qualification": "This validates integrated sources only. It does not complete 3.2: only the first paragraph of 3.2.40 is integrated beyond 3.2.39; 3.2.41-44 are unregistered drafts, 3.2.45 is partial, 3.2.46-48 are unformalised, 3.2.49 is historical discussion. Kneser and 2.10.46 remain deferred.",
+  "stages": [
+    {
+      "name": "toolchain",
+      "exit_code": 0
+    },
+    {
+      "name": "clean",
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "exit_code": 0
+    },
+    {
+      "name": "check-audit",
+      "exit_code": 0
+    }
+  ]
+}

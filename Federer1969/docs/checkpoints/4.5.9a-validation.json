@@ -1,0 +1,96 @@
+{
+  "item": "4.5.9, opening assertions and parts (1) and (2), pp. 482 and 486–487",
+  "status": "validated checkpoint; 4.5.9 remains in progress",
+  "scope": "Uniqueness of the approximate limits, the partial mean, the three sets and the signed subgraph boundary from T; Borel measurability in (2); the locally Lipschitz graph map, pushforward, and both all-set mass identities in (1). The projected Jacobian variation and the compact graph test action support the observations at the end of p. 486 and on p. 487.",
+  "modules_in_dependency_order": [
+    "SubgraphCurrentHead",
+    "SubgraphCurrentZeroDensity",
+    "SubgraphCurrentLevels",
+    "SubgraphCurrentBorel",
+    "SubgraphCurrentMeanBorel",
+    "SubgraphCurrentAlmost",
+    "SubgraphCurrentStatement",
+    "SubgraphCurrentRegionBorel",
+    "SubgraphCurrentBoundary",
+    "SubgraphCurrentBumpTest",
+    "SubgraphCurrentLocalSummable",
+    "SubgraphCurrentDetermined",
+    "SubgraphGraphMap",
+    "SubgraphLipschitzRegion",
+    "SubgraphShearLipschitz",
+    "SubgraphShearDegree",
+    "SubgraphShearImage",
+    "SubgraphLipschitzModification",
+    "SubgraphBoxRegion",
+    "SubgraphBoxAction",
+    "SubgraphBoxBoundary",
+    "SubgraphBoxProduct",
+    "SubgraphBoxProductBoundary",
+    "SubgraphBoxTop",
+    "SubgraphBoxTopAction",
+    "SubgraphPushforwardAction",
+    "SubgraphPushforwardImage",
+    "SubgraphJacobianLinear",
+    "SubgraphGraphDifferential",
+    "SubgraphDifferentiableAlmost",
+    "SubgraphGraphOrientation",
+    "SubgraphMassChart",
+    "SubgraphMassFibre",
+    "SubgraphMassVariation",
+    "SubgraphMassArea",
+    "SubgraphMassChartMeasure",
+    "SubgraphMassLocal",
+    "SubgraphMassAreaMeasure",
+    "SubgraphMassJacobian",
+    "SubgraphMassFormula",
+    "SubgraphMassDerivative",
+    "SubgraphChartLebesgueAction",
+    "SubgraphGraphLebesgueAction"
+  ],
+  "leaf_modules": [
+    "SubgraphCurrentDetermined",
+    "SubgraphMassDerivative",
+    "SubgraphGraphLebesgueAction"
+  ],
+  "endpoints": [
+    "Federer.SubgraphCurrentStatement.federer_4_5_9_2",
+    "Federer.SubgraphCurrentStatement.federer_4_5_9_almost_determined",
+    "Federer.SubgraphCurrentDetermined.federer_4_5_9_function_determined",
+    "Federer.SubgraphCurrentDetermined.federer_4_5_9_determined",
+    "Federer.SubgraphGraphMap.federer_4_5_9_1_lipschitz",
+    "Federer.SubgraphPushforwardAction.federer_4_5_9_1_action",
+    "Federer.SubgraphPushforwardImage.federer_4_5_9_1_pushforward",
+    "Federer.SubgraphMassFormula.federer_4_5_9_1_mass",
+    "Federer.SubgraphMassDerivative.federer_4_5_9_1_mass_derivative",
+    "Federer.SubgraphMassDerivative.subgraph_graph_projected_variation",
+    "Federer.SubgraphGraphLebesgueAction.subgraph_graph_lebesgue_action"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 43,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 43,
+      "affected_modules": 43,
+      "entries": 37465,
+      "old_entries": 37454,
+      "audited": 11,
+      "audited_old": 0,
+      "audited_new": 11,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The recursive kernel-check leaves together cover all 43 new modules. The F and NU compile locks were held throughout validation. Part (13) remains the prerequisite for 4.2.25(g)."
+}

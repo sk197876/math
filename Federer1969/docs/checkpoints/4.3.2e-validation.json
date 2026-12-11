@@ -1,0 +1,50 @@
+{
+  "item": "4.3.2 (part (5): summability of the slices for the flat norm)",
+  "status": "in progress: parts (1) to (4) are complete (checkpoints 4.3.2a, 4.3.2b and 4.3.2c); the first conclusion of part (7) is complete (checkpoint 4.3.2d); part (5) is complete (this checkpoint); part (6) and the second conclusion of part (7) are open",
+  "scope": "Federer 4.3.2 (5), p. 438, with its proof on p. 439, under the conditions of 4.3.1 (U open in R^N, f : U -> R^n locally Lipschitzian, K c U compact, m = k + n, T in F_(m,K)(U)), for K a compact Lipschitz neighbourhood retract in U and L = Lip(f|K): there is an L^n measurable map g0 of R^n into F_(k,K)(U), normed by F_K, with g0(y) = <T,f,y> for L^n almost all y and int F_K(g0(y)) dL^n y <= L^n F_K(T); for L^n almost all y, for every rho > 0 the integral J of z |-> F_K(<T,f,y> - <T,f,z>) over B(y,rho) exists and F_K(<T,f,y> - T restricted f^#[B(y,rho) ^ Omega]/[alpha(n) rho^n]) <= J/[alpha(n) rho^n], and J/[alpha(n) rho^n] -> 0 as rho -> 0+ (stated with e and d) (federer_4_3_2_5). Proved: the representative slice_flat_choice and its L^n measurability (slice_flat_choice_measurable; closed-ball criterion 2.3.2 with the countable dense set of 4.1.29, Federer's supremum formula in the form slice_flat_dense_bound, and the measurability of y |-> <T,f,y>(chi) from (1) with Phi = 1); the integral bound from the upper integral estimate of 4.3.1 (slice_flat_norm_integral) and the finiteness of the integrals over measurable sets and balls required by 2.9.9 (slice_flat_norm_subset_integral, slice_flat_ball_distance); the inequality from (1) with Phi the characteristic function of B(y,rho) on test forms psi with F_K(psi) <= 1 in place of the integral of 2.4.12 (slice_flat_quotient_bound); the limit from 2.9.9 applied to the representative (slice_flat_lebesgue_points, slice_flat_integrand_transfer).",
+  "modules_in_dependency_order": [
+    "SlicePropertiesFlatSeparable",
+    "SlicePropertiesFlatSummable",
+    "SlicePropertiesFlatLebesgue",
+    "SlicePropertiesFlatEndpoint"
+  ],
+  "leaf_modules": [
+    "SlicePropertiesFlatEndpoint"
+  ],
+  "endpoints": [
+    "Federer.SlicePropertiesFlatSeparable.slice_flat_choice_measurable",
+    "Federer.SlicePropertiesFlatSummable.slice_flat_norm_integral",
+    "Federer.SlicePropertiesFlatLebesgue.slice_flat_quotient_bound",
+    "Federer.SlicePropertiesFlatLebesgue.slice_flat_lebesgue_points",
+    "Federer.SlicePropertiesFlatEndpoint.federer_4_3_2_5"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 4,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SlicePropertiesFlatEndpoint imports the 3 other new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 4,
+      "affected_modules": 4,
+      "entries": 37363,
+      "old_entries": 37358,
+      "audited": 5,
+      "audited_old": 0,
+      "audited_new": 5,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 31 short names shared with registered modules are Local Notations of the new modules). None of the 59 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported, and SlicePropertiesImageSlice.v is not imported. The audit shows only the boolp axioms. Four new divergence rows record the summability for a representative g0 equal to <T,f,.> L^n almost everywhere, the limit in e-d form with the integrals of 2.4.2, the measurability proof (closed-ball criterion with the dense set of 4.1.29, the F_K supremum over the dense set via (1 - d) psi, and (1) with Phi = 1), and the replacement of 2.4.12 by (1) with Phi = 1_B(y,rho) on unit test forms. No new error: the statement on p. 438 and the proof of (5) on p. 439 contain no misprint (p-455 to p-457 checked). The scope of federer-errors.tex now includes part (5) of 4.3.2. Part (6) and the second conclusion of (7) remain open."
+}

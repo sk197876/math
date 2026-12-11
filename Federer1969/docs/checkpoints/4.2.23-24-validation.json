@@ -1,0 +1,50 @@
+{
+  "item": "4.2.23 and 4.2.24",
+  "status": "complete",
+  "scope": "Federer 4.2.23, p. 419 (lemma): if C c V c R^n, C is compact, V is open, X in P_m(R^n) and spt X c C, then inf{M(X - dY) + M(Y) : Y in P_(m+1)(R^n), spt Y c V} <= F_C(X), the infimum in the extended reals (federer_4_2_23; the compact set C is the index K and X is Z of the formal statement; V is open in the sense that each of its points is an interior point). The preliminary estimate G(X) <= gamma F_C(X), gamma = 4 n^(2m+4), is polyhedral_filling_preliminary_estimate, for n > 0; the case n = 0 is polyhedral_filling_dimension_zero; the display M(R_1) + M(R_2) <= gamma (1 + eps gamma) [F_C(X) + eps N(X)] is polyhedral_filling_deformation_display, from the exact constants of 4.2.9 in degrees m and m + 1. Federer 4.2.24, p. 420 (theorem): if T in N_m(R^n), rho > 0, K is compact and spt T c Int K, then some P in P_m(R^n) has F_K(P - T) <= rho and N(P) <= N(T) + rho (federer_4_2_24); the case m = 0 is 4.1.23 (normal_mass_polyhedral_approximation_zero), the case m > 0 follows p. 420 with 4.1.23 applied with eps = rho/8 and 4.2.23 with a compact thickening D of spt T in Int K and V = Int K (normal_mass_polyhedral_approximation_positive). This discharges the forward reference of 4.1.23, p. 380. The proofs use the registered federer_4_2_9 and polyhedral_flat_mass_approximation_exists (4.1.23) and are unconditional. The classes P_m(R^n) are the real polyhedral chains of 4.1.22, and the currents are those of the whole space R^n.",
+  "modules_in_dependency_order": [
+    "NormalMassPolyhedralInfimum",
+    "NormalMassPolyhedralDeformation",
+    "NormalMassPolyhedralLemma",
+    "NormalMassPolyhedralTheorem"
+  ],
+  "leaf_modules": [
+    "NormalMassPolyhedralTheorem"
+  ],
+  "endpoints": [
+    "Federer.NormalMassPolyhedralDeformation.polyhedral_filling_deformation_display",
+    "Federer.NormalMassPolyhedralLemma.polyhedral_filling_dimension_zero",
+    "Federer.NormalMassPolyhedralLemma.polyhedral_filling_preliminary_estimate",
+    "Federer.NormalMassPolyhedralLemma.federer_4_2_23",
+    "Federer.NormalMassPolyhedralTheorem.federer_4_2_24"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 4,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 4 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 4,
+      "affected_modules": 4,
+      "entries": 37120,
+      "old_entries": 37115,
+      "audited": 5,
+      "audited_old": 0,
+      "audited_new": 5,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 16 short names shared with registered modules are Local Notation in the new modules). None of the 57 names declared in the new modules (glob kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment. The audit shows only the boolp axioms. The scope of docs/references/federer-errors.tex now includes 4.2.23 and 4.2.24. The misprint of p. 420, line 14, verified on a 250 dpi render and absent from the published list of corrections of May 1987, is recorded under Misprints, Chapter 4: F_K(P - T) <= F_K(P - P_1) + M(Y) < rho, to be read with F_K(P_1 - T). The published corrections of p. 396, line 16 (F_(m-1,K)(R^n), 4.2.1) and p. 401, line 12 (the bold tau_c, 4.2.4) are now recorded among the published corrections confirmed by the formalisation. The failure of the preliminary estimate of 4.2.23 for n = 0, m = 0 and X <> 0 is recorded in the module headers and in docs/divergences.md; no formal lemma proves it, so the errors list has no entry for it. The two gaps of the proof of 4.2.22 remain divergence rows only. In the earlier rows of Section 4.2 in docs/divergences.md, absolute values and norms inside math are now written with lvert, rvert, lVert, rVert and vert, so that no table cell contains a raw vertical bar."
+}

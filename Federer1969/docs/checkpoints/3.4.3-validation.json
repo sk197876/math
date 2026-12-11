@@ -1,0 +1,63 @@
+{
+  "item_code": "343",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 18,
+        "affected_modules": 18,
+        "entries": 23444,
+        "old_entries": 23414,
+        "audited": 30,
+        "audited_old": 0,
+        "audited_new": 30,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.CriticalValueUpperExamples"
+  ],
+  "theories": [
+    "EuclideanNormCountableBase",
+    "CountableLocallyNullImage",
+    "CriticalTargetCoordinatesUP",
+    "CriticalTargetCoordinates",
+    "CriticalTargetCoordinateLaws",
+    "CriticalKernelProjectionUP",
+    "CriticalKernelProjection",
+    "CriticalLocalSourceChart",
+    "CriticalRankPrefixKernel",
+    "CriticalOpenManifold",
+    "CriticalChartRankReduction",
+    "CriticalLocalRankNullity",
+    "CriticalRankStratumNullity",
+    "CriticalFixedRankTransport",
+    "CriticalRankDegreeComparison",
+    "CriticalValueUpperTheorem",
+    "CriticalValueUpper"
+  ],
+  "regressions": [
+    "critical_upper_nonzero_constant_line",
+    "critical_upper_full_projection_plane",
+    "critical_upper_quadratic_origin"
+  ],
+  "scope": {
+    "item": "3.4.3",
+    "additional_numbered_hypotheses": false,
+    "source_correction": false
+  }
+}

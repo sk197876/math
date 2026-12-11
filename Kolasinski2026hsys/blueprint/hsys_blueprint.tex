@@ -1,0 +1,1800 @@
+\pdfoutput=1
+
+\documentclass[a4paper,twoside,leqno]{article}
+
+\input{preambule.tex}
+
+\input{macros.tex}
+
+% Local notation of this note.
+% Federer's notation for the exterior power of vectors, as in the manuscript;
+% macros.tex provides \extpower{m} for covectors.
+\newcommand{\vwedge}[1]{{\textstyle \boldsymbol{\bigwedge}_{#1}}}
+% Names of Rocq declarations and of files. With the package underscore the
+% character _ is typed directly in their arguments, and lines may break
+% after it.
+\usepackage[strings,nohyphen]{underscore}
+\newcommand{\rocq}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\usepackage{array,longtable}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+
+\date{\today}
+
+\title{Blueprint of the formalisation of Theorem~4.7 of Kolasi{\'n}ski's manuscript on
+    $H$-systems of bounded distortion}
+
+\author{Working note}
+
+\begin{document}
+
+% Long names of declarations break only after an underscore.
+\sloppy
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Theorem~4.7 of Kolasi{\'n}ski's manuscript~\cite{Kolasinski2026} asserts the local boundedness
+of weak solutions of the $H$-system whose distortion is bounded where $|u|$ is large. Suppose
+$n \ge 2$ is an integer, $U = \oball 01 \subseteq \R^n$, $0 \le h < \infty$, $H : \R^{n+1} \to
+\R$ is a Borel function with $|H(y)| \le h$ for $y \in \R^{n+1}$, and $u \in W^{1,n}(U,\R^{n+1})$
+is a weak solution of the $H$-system in the sense of~\ref{def:hsys}. If $0 \le R_0 < \infty$,
+$n^{n/2} \le \kappa < \infty$, and $|\uD u(x)|^n \le \kappa |\J u(x)|$ for $\LM^n$ almost all
+$x \in U$ with $|u(x)| > R_0$, then $u \in \Lp{\infty}(\oball 0\rho,\R^{n+1})$ for $0 < \rho <
+1$. The proof pushes $|\uD u|^{n-2} \uD u \circ \uD u^*$ forward by~$u$, applies the inequality
+of De~Philippis, Gennaioli, Pigati and
+Rindler~\cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} to the resulting linear
+functional, and deduces the lower bound~\ref{lem:lower-mass} for the mass ratios of the
+push-forward of $|\uD u|^n \LM^n$; this bound implies boundedness.
+
+The Rocq formalisation is the folder \file{Kolasinski2026hsys} of the repository
+\file{math}, with logical name \file{Kolasinski2026}. File names without a folder refer
+to its subfolder \file{theories}. The statement of \ref{thm:bounded} is the proposition
+\rocq{hsys_theorem_4_7_statement} of \file{HsysWeakSolution.v}, displayed after~\ref{thm:bounded}.
+It is proved as \rocq{hsys_theorem_4_7} of \file{HsysTheorem47.v}, which applies
+\rocq{hsys_4_7_from_regular_radii} of \file{HsysBounded.v} to \rocq{hsys_regular_above} of
+\file{HsysSphere.v}. The formalisation
+uses Federer's book~\cite{Federer1969} through the public interfaces of the Rocq library
+\file{Federer} in the folder \file{Federer1969}. It uses the formalisations of the area formula of
+Haj{\l}asz~\cite[Theorem~12]{Hajlasz2000} in \file{Hajlasz2000}, of the trace lemma of Giaquinta,
+Modica and Sou{\v{c}}ek~\cite[Chap.~2, Sec.~4.3, Lemma~1]{Giaquinta1998} in \file{Giaquinta1998},
+of results of Gilbarg and Trudinger~\cite{Gilbarg2001} in \file{GT2001}, of results of
+Giusti~\cite{Giusti2003} in \file{Giusti2003}, and of the inequality of De~Philippis,
+Gennaioli, Pigati and Rindler~\cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} in
+\file{DPGPR2026}. No \rocq{Admitted}, \rocq{admit} or \rocq{Axiom} occurs; the principal theorems
+are listed in the assumptions audit \file{Kolasinski2026hsys/tests/Assumptions.v}.
+
+Sections~\ref{sec:notation}, \ref{sec:stress} and~\ref{sec:bounded} follow sections 2, 3 and~4
+of~\cite{Kolasinski2026} item by item. The numbers of the items and of the displays coincide
+with those of~\cite{Kolasinski2026}; thus \ref{lem:structure}\eqref{eq:structure} denotes the same identity here and there.
+Each statement is quoted from~\cite{Kolasinski2026}, and the heading of the item names the Rocq
+declarations formalising it, together with their files. Each proof is that
+of~\cite{Kolasinski2026}, annotated by the item of Federer's book, the declaration of a library,
+the external result, or the new lemma that justifies each assertion. Federer's items are
+followed by the names of the corresponding declarations of the library \file{Federer}.
+A remark without number follows an item whenever the file \file{Kolasinski2026hsys/docs/divergences.md}
+records a difference of form or of hypotheses; the remark names the section of that file.
+Paragraphs \ref{mr:distortion}, \ref{mr:sphere:strategy}, \ref{mr:structure:strategy}, \ref{mr:ode} and \ref{mr:lower-mass:strategy} explain strategies, and \ref{mr:DGPR:language} translates \ref{mr:DGPR} into the
+language of~\cite{DePhilippisGennaioliPigatiRindler2026}; they have no Rocq counterpart.
+Section~\ref{sec:summary} lists the external results in Table~\ref{tab:external}, the
+dependencies of the items in Table~\ref{tab:dependencies}, and the correspondence of items and
+declarations in Table~\ref{tab:correspondence}.
+
+The formalisation differs in one hypothesis from the manuscript. Paragraph~\ref{mr:DGPR} states the
+inequality of~\cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} for every Borel set $M
+\subseteq \R^d$ with $\HM^m(M) < \infty$. The folder \file{DPGPR2026} formalises that theorem
+only for countably $(\HM^m,m)$ rectifiable sets~$M$, as \rocq{dgpr_theorem_1_1_rectifiable};
+the authors remove the rectifiability by~\cite[Proposition~3.1]{ArroyoRabasa2019},
+see~\cite[Remark~1.2]{DePhilippisGennaioliPigatiRindler2026}, a result resting on the structure
+theory of measures satisfying linear constraints. By the decision of 10 December 2026 recorded
+in section~6 of \file{Kolasinski2026hsys/PLAN.md} (Option~R), the formalisation of \ref{mr:DGPR} carries the
+additional hypothesis that $M$ is countably $(\HM^m,m)$ rectifiable, and the formalisation of
+\ref{lem:structure} the additional conclusion that the set $M$ constructed there is countably $(\HM^n,n)$
+rectifiable. The latter follows from the statement of~\cite[Theorem~12]{Hajlasz2000}. This
+theorem supplies closed sets $F_1, F_2, \ldots$ of $\R^n$ such that the map $f$ of the proof
+of~\ref{lem:structure} is Lipschitzian on each $F_i$ and $\LM^n(\R^n \without \bigcup_{i=1}^\infty F_i) = 0$.
+With the exceptional set $N = \R^n \without \bigcup_{i=1}^\infty F_i$ one has $M \subseteq u[A]
+\subseteq \bigcup_{i=1}^\infty f[F_i \cap \oball 0\rho]$, a countable union of Lipschitzian images
+of bounded subsets of $\R^n$; such a set is countably $(\HM^n,n)$ rectifiable
+by~\cite[3.2.14]{Federer1969}. Lemma~\ref{lem:lower-mass} applies \ref{mr:DGPR} to subsets of~$M$. Hence Theorem~\ref{thm:bounded} is
+formalised with the hypotheses of the manuscript. The alternative, a formalisation
+of~\cite[Proposition~3.1]{ArroyoRabasa2019}, was not chosen.
+
+The Rocq name of Theorem 4.7 is \rocq{hsys_theorem_4_7}.
+
+\section{Notation and the \texorpdfstring{$H$}{H}-system}
+\label{sec:notation}
+
+\begin{miniremark}[\file{HsysNotation.v}, \file{HsysNotationFacts.v}]
+    \label{mr:notation}
+    This section formalises section~2 of~\cite{Kolasinski2026}: the notation, weak solutions,
+    the estimates~\ref{lem:hadamard}, and the set $\Psi_\kappa$ with its
+    properties~\ref{lem:K}. The files are \file{HsysNotation.v}, \file{HsysNotationFacts.v},
+    \file{HsysMapContinuity.v}, \file{HsysC1c.v}, \file{HsysSeparable.v},
+    \file{HsysWeakSolution.v}, \file{HsysHadamard.v}, \file{HsysAdmissible.v},
+    \file{HsysDistortionImage.v}, \file{HsysAdmissibleClosed.v} and
+    \file{HsysDistortionSet.v}. Throughout, $n \ge 2$ is an integer and $U = \oball 01 \subseteq
+    \R^n$; in Rocq, $\R^n$ and $\R^{n+1}$ are \rocq{R_n~R~n} and \rocq{R_n~R~n.+1} with the
+    standard inner products, and $U$ is \rocq{hsys_ball~0~1}. The notation follows~\cite[pp.~669--671]{Federer1969}.
+    In particular $\natp$ denotes the set of positive integers, $\oball ar$ and $\cball ar$
+    are the open and the closed ball, $\LM^n$ and $\HM^k$ are the Lebesgue and the Hausdorff
+    measure, $\mu \restrict A$ is the restriction of $\mu$ to~$A$, and $\|T\|$ is the
+    variation measure of a linear functional~$T$ on a space of continuous maps with compact
+    support; see~\ref{mr:push}. The standard bases of $\R^n$ and $\R^{n+1}$ are $e_1, \ldots,
+    e_n$ and $e_1, \ldots, e_{n+1}$.
+
+    For linear maps $A$ and $B$ between Euclidean spaces with the same domain and the same
+    codomain we set
+    \begin{displaymath}
+        A \bullet B = \trace (A^* \circ B) \,, \quad
+        |A| = (A \bullet A)^{1/2} \,, \quad
+        \|A\| = \sup \{ |A(v)| : |v| \le 1 \} \,.
+    \end{displaymath}
+    These are \rocq{hsys_hom_inner}, \rocq{hsys_hom_norm} and the operator norm
+    of~\cite[1.7.6]{Federer1969}; the adjoint $A^*$ of~\cite[1.7.4]{Federer1969} is
+    \rocq{hsys_adjoint}. Then $\|A\| \le |A|$, by~\cite[1.7.6, 1.7.9]{Federer1969},
+    \rocq{hom_operator_norm_comparison}; this is \rocq{hsys_operator_norm_le}. If $A$ and $B$
+    are linear maps between Euclidean spaces and the domain of $A$ is the codomain of~$B$, then
+    $|A \circ B| \le \|A\| |B|$, \rocq{hsys_comp_norm} of \file{HsysMapContinuity.v}.
+
+    A vector space and its dual are not identified. For $\omega \in \Hom(\R^k,\R)$ and $b \in
+    \R^N$ let $\omega \cdot b \in \Hom(\R^k,\R^N)$ be given by $(\omega \cdot b)(w) = \omega(w)
+    \, b$ for $w \in \R^k$; this is Allard's convention, cf.~\cite[2.2, 2.3]{Allard1972},
+    formalised in \file{DPGPR2026} as \rocq{dgpr_rank_one}. If $o_1, \ldots, o_k$ is an
+    orthonormal basis of $\R^k$ and $Z \in \Hom(\R^k,\R^N)$, then
+    \begin{equation}
+        \label{eq:notation:allard}
+        (\omega \cdot b) \bullet Z
+        = \textsum{i=1}{k} \omega(o_i) \, b \bullet Z(o_i)
+        = \textsum{i=1}{k} \omega(o_i) \, Z^*(b) \bullet o_i
+        = \omega \bigl( Z^*(b) \bigr) \,.
+    \end{equation}
+    This is \rocq{hsys_rank_one_allard}, obtained from \rocq{dgpr_rank_one_inner}
+    of~\file{DPGPR2026}. If $\varphi$ is a real valued function of class~$1$ on an open subset
+    of~$\R^k$, then $\grad \varphi(y) \in \R^k$ is defined by $\uD\varphi(y)w = \grad
+    \varphi(y) \bullet w$ for $w \in \R^k$. If $g$ takes values in $\R^N$ and has class~$1$,
+    then $\uD(\varphi g) = \varphi \uD g + \uD\varphi \cdot g$, \rocq{hsys_product_differential}
+    and \rocq{hsys_C1c_product} of \file{HsysC1c.v}, and by~\eqref{eq:notation:allard}
+    \begin{equation}
+        \label{eq:notation:rank-one}
+        \bigl( \uD\varphi(y) \cdot b \bigr) \bullet Z = b \bullet Z \bigl( \grad \varphi(y)
+        \bigr)
+        \quad \text{for $b \in \R^N$ and $Z \in \Hom(\R^k,\R^N)$} \,.
+    \end{equation}
+    This is \rocq{hsys_rank_one_gradient}. We write $\cnt{1}_c(\R^k,\R^N)$ for the vector
+    space of maps $g : \R^k \to \R^N$ of class~$1$ with compact support, normed by $\sup \im
+    (|g| + |\uD g|)$; membership is \rocq{hsys_C1c g Dg} and the norm is \rocq{hsys_C1c_norm}.
+    If $X$ is a Euclidean space and $T \subseteq X$ is a linear subspace, then we write
+    $\project{T}$ for the orthogonal projection onto~$T$, cf.~\cite[T.1(9)]{Almgren2000}. In
+    particular, if $\nu \in X$ and $|\nu| = 1$, then $\eqproject{\R \nu} \in \Hom(X,X)$ denotes
+    the orthogonal projection onto $\R \nu$, that is, $\eqproject{\R \nu}(x) = (x \bullet \nu)
+    \nu$ for $x \in X$; for $X = \R^{n+1}$ this is \rocq{hsys_line_projection} of
+    \file{HsysDistortionImage.v}.
+
+    For $A \in \Hom(\R^n,\R^{n+1})$ we have $\|\vwedge n A\| = | \vwedge n A | = |A e_1 \wedge
+    \cdots \wedge A e_n|$, the norm on~$\vwedge n \R^{n+1}$ being that
+    of~\cite[1.7.5]{Federer1969}. By~\cite[1.7.5]{Federer1969}, $| \vwedge n A |^2 = \det (A^*
+    \circ A)$; thus, $| \vwedge n A |$ is the $n$ dimensional Jacobian of $A$
+    of~\cite[3.2.1]{Federer1969}, \rocq{euclidean_linear_jacobian}. Moreover $| \vwedge n A | =
+    |A v_1 \wedge \cdots \wedge A v_n|$ for every orthonormal basis $v_1, \ldots, v_n$
+    of~$\R^n$, \rocq{hsys_J_norm_orthonormal}. Let $\star : \vwedge p \R^{n+1} \to \vwedge
+    {n+1-p} \R^{n+1}$ be the Hodge star operator denoted $*$ in~\cite[1.7.8]{Federer1969},
+    defined with respect to the unit $(n+1)$ vector $e_1 \wedge \cdots \wedge e_{n+1}$
+    (\rocq{hsys_top_vector}); the symbol $*$ is reserved for adjoints. Then $\star$ maps each
+    element $e_{i_1} \wedge \cdots \wedge e_{i_p}$ of the standard orthonormal basis to the
+    complementary one, up to the sign, and thus preserves the inner product,
+    \rocq{hodge_vector_norm}. Moreover $\xi \wedge \star \eta = (\xi \bullet \eta) \, e_1
+    \wedge \cdots \wedge e_{n+1}$ for $\xi, \eta \in \vwedge p \R^{n+1}$, and $\star \star \xi
+    = (-1)^{p(n+1-p)} \xi$. For $\zeta \in \vwedge n \R^{n+1}$ and $w \in \R^{n+1}$, the choice
+    $\eta = (-1)^n \star w$ gives $\star \eta = w$. Since $\star$ preserves the inner product,
+    \begin{equation}
+        \label{eq:notation:hodge}
+        \zeta \wedge w = (-1)^n (\zeta \bullet \star w) \, e_1 \wedge \cdots \wedge e_{n+1} = (w
+        \bullet \star \zeta) \, e_1 \wedge \cdots \wedge e_{n+1} \,.
+    \end{equation}
+    Define
+    \begin{displaymath}
+        \J (A) = \star (A e_1 \wedge \cdots \wedge A e_n)
+        \quad \text{for $A \in \Hom(\R^n,\R^{n+1})$} \,.
+    \end{displaymath}
+    This is \rocq{hsys_J}. Then $|\J (A)| = | \vwedge n A |$, \rocq{hsys_J_norm_wedge} and
+    \rocq{hsys_J_norm}, and $\J (A) \bullet A(v) = 0$ for $v \in \R^n$. Indeed, $\star$
+    preserves the inner product, and the $n+1$ vectors $A e_1, \ldots, A e_n, A(v)$ lie in $\im
+    A$, which has dimension at most~$n$, so that $A e_1 \wedge \cdots \wedge A e_n \wedge A(v) =
+    0$; now \eqref{eq:notation:hodge} applies. If $A \ne 0$, we set
+    \begin{displaymath}
+        Y(A) = |A|^{-2} A \circ A^* \in \Hom(\R^{n+1},\R^{n+1}) \,;
+    \end{displaymath}
+    this is \rocq{hsys_Y}.
+
+    For $X \in \Hom(\R^d,\R^d)$ and $k \in \{1, \ldots, d\}$ let
+    \begin{displaymath}
+        \sigma_k(X) = \sup \bigl\{ \inf \{ |X(w)| : w \in W,\ |w| = 1 \} : W \in \grass dk
+        \bigr\} \,.
+    \end{displaymath}
+    This is \rocq{dgpr_sv} of \file{DPGPR2026}. By the Courant--Fischer
+    principle~\cite[Problem~III.6.1]{Bhatia1997}, $\sigma_k(X)$ is the $k$-th largest singular
+    value of~$X$, see~\cite[section~I.2]{Bhatia1997}, and it is the $k$-th largest eigenvalue of
+    $X$ if $X$ is symmetric and non-negative. In particular $\sigma_1(X) = \|X\|$; this identity
+    is \rocq{hsys_sv_one}, proved directly from the definition.
+\end{miniremark}
+
+\begin{remark*}
+    See the sections \emph{2.1, 2.5: statement forms} and \emph{2.1, 2.2: the space $C^1_c$
+    and its separability} of \file{divergences.md}. The identity $\J (A) \bullet A(v) = 0$
+    and~\eqref{eq:notation:hodge} are not formalised; no later item uses them.
+    Display~\eqref{eq:notation:rank-one} is stated for a covector $\omega \in \Hom(\R^k,\R)$
+    with a gradient $g$, that is, $\omega(w) = g \bullet w$ for $w \in \R^k$. The value
+    $Y(0)$ is $0$; it is never used. The predicate \rocq{hsys_C1c g Dg} concerns a pair: a map
+    $g$ and a field $\uD g$ of linear maps such that $g$ is of class~$1$ with differential
+    $\uD g$ in the sense of~\cite[3.1.11]{Federer1969}, \rocq{is_norm_class_one_field}, and the
+    closure of $\{ y : g(y) \ne 0 \}$ is compact. The differential is carried as data; it is
+    determined by $g$ by~\cite[3.1.1]{Federer1969}.
+\end{remark*}
+
+\begin{miniremark}[\rocq{hsys_C1c_separable}; \file{HsysSeparable.v}]
+    \label{mr:separable}
+    Suppose $k, N \in \natp$. There are $g_1, g_2, \ldots \in \cnt{1}_c(\R^k,\R^N)$ such that
+    each $g \in \cnt{1}_c(\R^k,\R^N)$ is the limit of a subsequence of $g_1, g_2, \ldots$.
+    Indeed, for each~$j \in \natp$, the compact metric space $\cball 0j \times \{1, \ldots,
+    (k+1)N\}$ (\rocq{hsys_code_domain}, \rocq{hsys_code_domain_compact}) has a countable base,
+    and the space of continuous real valued functions on it, normed by the supremum norm, is
+    separable by~\cite[V.8.4]{DunfordSchwartz1958}; in the library this is
+    \rocq{compact_metric_function_space_separable}, the separability of $\ccspace{Y}$ verified
+    in~\cite[2.5.20]{Federer1969}. Mapping $g$ onto the function on $\cball 0j \times \{1,
+    \ldots, (k+1)N\}$ whose values at $(y,1), \ldots, (y,(k+1)N)$ are the coordinates of $g(y),
+    \uD g(y)(e_1), \ldots, \uD g(y)(e_k)$ with respect to the standard basis of~$\R^N$, where
+    $e_1, \ldots, e_k$ is the standard basis of~$\R^k$, we embed the subspace
+    $\cnt{1}_c(\R^k,\R^N) \cap \{ g : \spt g \subseteq \cball 0j \}$
+    (\rocq{hsys_C1c_ball_maps}) linearly and homeomorphically into that space of functions; the
+    map is \rocq{hsys_code}, and the continuity of the inverse is \rocq{hsys_code_bound}. Hence,
+    by~\cite[I.6.12]{DunfordSchwartz1958}, \rocq{metric_subset_separable}, this subspace has a
+    countable dense subset, \rocq{hsys_C1c_ball_maps_separable}. The union of these subsets
+    over~$j$ is countable, \rocq{hsys_countable_enumeration}, and each $g \in
+    \cnt{1}_c(\R^k,\R^N)$ belongs to the closure of one of them, \rocq{hsys_C1c_ball}.
+\end{miniremark}
+
+\begin{remark*}
+    See the section \emph{2.1, 2.2: the space $C^1_c$ and its separability} of
+    \file{divergences.md}. Only the continuity of the inverse of the embedding is used, in the
+    form $\sup \im (|g - g'| + |\uD g - \uD g'|) \le (k+1)N \sup |\mathrm{code}(g) -
+    \mathrm{code}(g')|$. The union of the countable dense subsets is enumerated with each
+    member repeated infinitely often, and the subsequence is chosen recursively; the conclusion
+    is stated with an increasing index map and convergence in \rocq{hsys_C1c_norm}.
+\end{remark*}
+
+\begin{definition}[\rocq{hsys_map_J}; \file{HsysNotation.v}]
+    \label{def:jacobian}
+    Given a function $v$ mapping an open subset of~$\R^n$ into~$\R^{n+1}$ we set
+    \begin{displaymath}
+        \J v(x) = \J (\uD v(x))
+        \quad \text{for $x \in \dmn \uD v$} \,.
+    \end{displaymath}
+\end{definition}
+
+\begin{remark*}
+    The differential is given as a map $\uD v$ of $\R^n$ into $\Hom(\R^n,\R^{n+1})$, and
+    \rocq{hsys_map_J Dv x} is \rocq{hsys_J (Dv x)}.
+\end{remark*}
+
+\begin{definition}[\rocq{hsys_coefficient}, \rocq{hsys_weak_solution}; \file{HsysWeakSolution.v}]
+    \label{def:hsys}
+    Suppose $0 \le h < \infty$ and $H : \R^{n+1} \to \R$ is a Borel function with $|H(y)| \le
+    h$ for $y \in \R^{n+1}$. We say that $u$ is a \emph{weak solution of the $H$-system} if $u
+    \in W^{1,n}(U,\R^{n+1})$ and
+    \begin{equation}
+        \label{eq:hsys}
+        \textint{U}{} |\uD u|^{n-2} \uD u \bullet \uD\psi \ud \LM^n
+        = \textint{U}{} H(u(x)) \, \J u(x) \bullet \psi(x) \ud \LM^n x
+    \end{equation}
+    whenever $\psi \in W^{1,n}_0(U,\R^{n+1}) \cap \Lp{\infty}(U,\R^{n+1})$.
+\end{definition}
+
+\begin{remark*}
+    The hypotheses on $H$ form \rocq{hsys_coefficient h H}. The membership $u \in
+    W^{1,n}(U,\R^{n+1})$, with weak differential $\uD u$, is \rocq{is_vector_sobolev_map hU n u
+    Du} of \file{GT2001}: each coordinate of $u$ has the weak derivatives
+    of~\cite[(7.16)]{Gilbarg2001} given by $\uD u$, and these lie in $\Lp{n}$. The space
+    $W^{1,n}_0(U,\R^{n+1})$ of~\cite[section~7.5]{Gilbarg2001} is
+    \rocq{is_vector_zero_trace_sobolev_map}, and $\psi \in \Lp{\infty}(U,\R^{n+1})$ is
+    \rocq{hsys_essentially_bounded U psi}. Identity~\eqref{eq:hsys} is stated as the existence
+    of a number that is the integral of both sides with respect to $\LM^n \restrict U$; thus
+    both integrands are summable.
+\end{remark*}
+
+\begin{lemma}[\rocq{hsys_hadamard_amgm_div}, \rocq{hsys_hadamard_smallest}; \file{HsysHadamard.v}]
+    \label{lem:hadamard}
+    If $A \in \Hom(\R^n,\R^{n+1})$, then
+    \begin{gather}
+        \label{eq:hadamard:amgm}
+        |\J (A)| \le n^{-n/2} |A|^n \,,
+        \\
+        \label{eq:hadamard:smallest}
+        |A(v)| \ge |\J (A)| \, |A|^{1-n} |v|
+        \quad \text{for $v \in \R^n$, provided $A \ne 0$} \,.
+    \end{gather}
+\end{lemma}
+
+\begin{proof}
+    Let $v_1, \ldots, v_n$ be an orthonormal basis of $\R^n$. Hadamard's inequality,
+    \cite[1.7.5]{Federer1969}, \rocq{exterior_product_norm_bound}, gives $|\J (A)| = |A v_1
+    \wedge \cdots \wedge A v_n| \le |A v_1| \cdots |A v_n|$; this is \rocq{hsys_J_le_prod}.
+    Since $|A v_1|^2 + \cdots + |A v_n|^2 = |A|^2$, by~\cite[1.7.9]{Federer1969},
+    \rocq{hsys_hom_norm_sqr_orthonormal}, the inequality between the geometric and the
+    arithmetic mean, \rocq{finite_arithmetic_geometric_mean}, yields $n^{n/2} |\J (A)| \le
+    |A|^n$, \rocq{hsys_hadamard_amgm}, which is~\eqref{eq:hadamard:amgm},
+    \rocq{hsys_hadamard_amgm_div}. Suppose $A \ne 0$ and $|v| = 1$. We choose $v_1 = v$, by the
+    extension of an orthonormal family of~\cite[1.7.3]{Federer1969},
+    \rocq{orthonormal_capacity_extension}, and use $|A v_i| \le \|A\| \le |A|$ for $i \ge 2$,
+    \rocq{hsys_map_norm_le}, to obtain $|\J (A)| \le |A(v)| \, |A|^{n-1}$,
+    \rocq{hsys_hadamard_smallest_mul}. This is~\eqref{eq:hadamard:smallest},
+    \rocq{hsys_hadamard_smallest}.
+\end{proof}
+
+\begin{remark*}
+    See the section \emph{2.1, 2.5: statement forms} of \file{divergences.md}. The forms
+    $n^{n/2} |\J (A)| \le |A|^n$ and $|\J (A)| \, |v| \le |A(v)| \, |A|^{n-1}$ are proved
+    first; the latter holds also for $A = 0$. The forms of the manuscript follow for $n > 0$ and
+    for $A \ne 0$, respectively.
+\end{remark*}
+
+\begin{miniremark}
+    \label{mr:distortion}
+    Let $A \in \Hom(\R^n,\R^{n+1})$ with $\vwedge n A \ne 0$. We call $|A|^n / |\J (A)|$ the
+    \emph{distortion} of~$A$. By the proof of~\ref{lem:hadamard}, it is at least $n^{n/2}$,
+    with equality if and only if $A^* \circ A$ is a multiple of the identity. In this case
+    $Y(A) = n^{-1} \eqproject{\im A}$.
+\end{miniremark}
+
+\begin{remark*}
+    This paragraph is an explanation; it is not formalised and not used.
+\end{remark*}
+
+\begin{definition}[\rocq{hsys_distortion_generators}, \rocq{hsys_Psi}, \rocq{hsys_Y_Psi};
+    \file{HsysDistortionSet.v}]
+    \label{def:K}
+    For $n^{n/2} \le \kappa < \infty$ let $\Psi_\kappa$ be the closure in
+    $\Hom(\R^{n+1},\R^{n+1})$ of the convex hull of
+    \begin{displaymath}
+        \bigl\{ Y(A) : A \in \Hom(\R^n,\R^{n+1}),\ 0 < |A|^n \le \kappa |\J (A)| \bigr\} \,.
+    \end{displaymath}
+    Then $Y(A) \in \Psi_\kappa$ whenever $A \in \Hom(\R^n,\R^{n+1})$ and $0 < |A|^n \le \kappa
+    |\J (A)|$.
+\end{definition}
+
+\begin{remark*}
+    The generating set is \rocq{hsys_distortion_generators kappa}, and $\Psi_\kappa$ is
+    \rocq{hsys_Psi kappa}, the closure of Federer's \rocq{convex_hull} of the generators in
+    the space $\Hom(\R^{n+1},\R^{n+1})$ with the Hilbert--Schmidt norm, the type of the set $K$
+    in the record \rocq{dgpr_main_hypotheses} of \file{DPGPR2026}; see the section \emph{2.7,
+    2.8: $\Psi_\kappa$} of \file{divergences.md}. The last sentence is \rocq{hsys_Y_Psi}.
+\end{remark*}
+
+\begin{lemma}[\rocq{hsys_Psi_properties}, \rocq{hsys_Psi_compact}, \rocq{hsys_Psi_convex},
+    \rocq{hsys_Psi_nonempty}, \rocq{hsys_Psi_dgpr_hypotheses}; \file{HsysDistortionSet.v}]
+    \label{lem:K}
+    If $n^{n/2} \le \kappa < \infty$, then $\Psi_\kappa$ is a non-empty compact convex set,
+    and each $X \in \Psi_\kappa$ is symmetric and satisfies
+    \begin{equation}
+        \label{eq:K}
+        Xw \bullet w \ge 0 \text{ for $w \in \R^{n+1}$} \,, \quad
+        \trace X = 1 \,, \quad
+        \sigma_1(X) \le 1 \,, \quad
+        \sigma_n(X) \ge (2 \kappa^2)^{-1} \,.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Call $N \in \Hom(\R^{n+1},\R^{n+1})$ \emph{admissible} if $N$ is symmetric, $Nw \bullet w
+    \ge 0$ for $w \in \R^{n+1}$, and $\trace N = 1$; this is \rocq{hsys_admissible} of
+    \file{HsysAdmissible.v}. Convex combinations and limits of admissible maps are admissible,
+    \rocq{hsys_distortion_admissible_convex} and \rocq{hsys_admissible_limit} of
+    \file{HsysAdmissibleClosed.v}, and $|N| \le \trace N = 1$ for admissible $N$,
+    \rocq{hsys_hom_norm_le_trace}, through an orthonormal eigenbasis
+    of~\cite[1.7.3]{Federer1969}, \rocq{symmetric_orthonormal_eigenbasis}. For a symmetric $X
+    \in \Hom(\R^{n+1},\R^{n+1})$ and an admissible $N$ consider the condition
+    \begin{equation}
+        \label{eq:K:S}
+        Xw \bullet w \ge \kappa^{-2} \bigl( |w|^2 - Nw \bullet w \bigr)
+        \quad \text{for $w \in \R^{n+1}$} \,;
+    \end{equation}
+    this is \rocq{hsys_condition_KS}, and the existence of an admissible $N$ satisfying it,
+    together with the properties of $X$ in~\ref{lem:K}, is \rocq{hsys_distortion_admissible}.
+
+    Suppose $A \in \Hom(\R^n,\R^{n+1})$ and $0 < |A|^n \le \kappa |\J (A)|$. Clearly $\dim
+    \im A = n$. Let
+    \begin{displaymath}
+        \nu \in (\im A)^{\perp} \,,
+        \quad
+        |\nu| = 1 \,,
+        \quad
+        P = \eqproject{\im A} \,,
+        \quad \text{and} \quad
+        s = |\J (A)| \, |A|^{1-n} \,.
+    \end{displaymath}
+    If $z \in \im A$, then $z = A(v)$ for some $v \in \R^n$, $|z| \ge s|v|$
+    by~\ref{lem:hadamard}\eqref{eq:hadamard:smallest}, \rocq{hsys_hadamard_smallest}, and
+    $|A^*(z)| \, |v| \ge A^*(z) \bullet v = |z|^2$; hence $|A^*(z)| \ge s |z|$. Since $A^*(\nu)
+    = 0$, $s |A|^{-1} \ge \kappa^{-1}$, and $|P(w)|^2 = |w|^2 - (w \bullet \nu)^2$, we infer
+    \begin{displaymath}
+        Y(A)w \bullet w = |A|^{-2} |A^*(P(w))|^2 \ge \kappa^{-2} \bigl( |w|^2 - (w \bullet
+        \nu)^2 \bigr)
+        \quad \text{for $w \in \R^{n+1}$} \,.
+    \end{displaymath}
+    Since $\eqproject{\R \nu}$ is admissible, \rocq{hsys_line_projection_admissible}, and
+    $\eqproject{\R \nu}(w) \bullet w = (w \bullet \nu)^2$,
+    \rocq{hsys_line_projection_quadratic}, the condition~\eqref{eq:K:S} holds for $X = Y(A)$
+    and $N = \eqproject{\R \nu}$; this is \rocq{hsys_Y_condition_KS} of
+    \file{HsysDistortionImage.v}. Moreover $Y(A)$ is symmetric, $Y(A)w \bullet w \ge 0$ for $w
+    \in \R^{n+1}$, and $\trace Y(A) = |A|^{-2} \trace (A \circ A^*) = 1$; these are
+    \rocq{hsys_Y_symmetric}, \rocq{hsys_Y_nonnegative} and \rocq{hsys_Y_trace}. Thus
+    \rocq{hsys_generators_admissible} holds.
+
+    Let $X$ be a convex combination of finitely many such maps $Y(A_i)$ with weights $t_i$, and
+    let $N$ be the convex combination of the corresponding projections $N_i = \eqproject{\R
+    \nu_i}$ with the same weights. Then $N$ is admissible, $X$ is symmetric, $Xw \bullet w \ge
+    0$ for $w \in \R^{n+1}$, $\trace X = 1$, and~\eqref{eq:K:S} holds,
+    \rocq{hsys_distortion_admissible_convex}. If $X \in \Psi_\kappa$, then $X$ is the limit of
+    a sequence of such convex combinations, with corresponding admissible maps. These maps are
+    bounded, and a subsequence converges to some admissible $N$. Hence $X$ is symmetric, $Xw
+    \bullet w \ge 0$ for $w \in \R^{n+1}$, $\trace X = 1$, and~\eqref{eq:K:S} holds; this is
+    \rocq{hsys_distortion_admissible_closed}, with \rocq{hsys_condition_KS_limit}, and yields
+    \rocq{hsys_Psi_admissible}. The set $\Psi_\kappa$ is bounded, since $|X| \le \trace X$ for
+    symmetric positive-semidefinite~$X$, \rocq{hsys_Psi_hom_norm}, closed by definition, and
+    convex, as the closure of a convex set, \rocq{hsys_closure_convex} and
+    \rocq{hsys_Psi_convex}; it is compact by \rocq{finite_norm_closed_ball_compact},
+    \rocq{hsys_Psi_compact}. The inclusion $A$ of $\R^n$ into $\R^{n+1}$
+    (\rocq{hsys_inclusion}) satisfies $|A|^n = n^{n/2} = n^{n/2} |\J (A)|$,
+    \rocq{hsys_inclusion_norm} and \rocq{hsys_inclusion_J}; hence $Y(A) \in \Psi_\kappa \ne
+    \varnothing$, \rocq{hsys_Psi_nonempty}.
+
+    Let $X \in \Psi_\kappa$ and let $N$ be an admissible map as in~\eqref{eq:K:S}. The largest
+    eigenvalue of $X$ is at most $\trace X = 1$, so $\sigma_1(X) \le 1$,
+    \rocq{hsys_sv_one_le_trace}. Let $e$ be a unit eigenvector of $N$ for its largest
+    eigenvalue $\lambda_1$, and let $W = \{ w : w \bullet e = 0 \}$. Then $N[W] \subseteq W$,
+    and every eigenvalue of $N|W$ is at most $\min \{ \lambda_1, 1 - \lambda_1 \} \le 1/2$,
+    because the eigenvalues of $N$ are non-negative with sum~$1$. Hence $Nw \bullet w \le 1/2$
+    and $|Xw| \ge Xw \bullet w \ge (2 \kappa^2)^{-1}$ for $w \in W$ with $|w| = 1$. Since $W \in
+    \grass{n+1}{n}$, we obtain $\sigma_n(X) \ge (2 \kappa^2)^{-1}$; this is
+    \rocq{hsys_admissible_sv}, with \rocq{dgpr_sv_lower} of \file{DPGPR2026}. The conclusions
+    are collected in \rocq{hsys_Psi_properties}, together with \rocq{hsys_Psi_compact},
+    \rocq{hsys_Psi_convex} and \rocq{hsys_Psi_nonempty}. Moreover $|X(w)| \le |w|$ for $X \in
+    \Psi_\kappa$ and $w \in \R^{n+1}$, \rocq{hsys_Psi_map_le}.
+\end{proof}
+
+\begin{remark*}
+    See the section \emph{2.7, 2.8: $\Psi_\kappa$} of \file{divergences.md}. In the third
+    paragraph, the formalisation takes a cluster point of the sequence of admissible maps in the
+    compact unit ball, instead of a convergent subsequence, and passes to the limit in each
+    condition. In the last paragraph, the eigenvector $e$ is chosen with \rocq{arg_maxP}, and
+    $W$ is spanned by the other vectors of an orthonormal eigenbasis. The properties need only
+    $0 < n$; the hypothesis $n^{n/2} \le \kappa$ is used only for $\Psi_\kappa \ne \varnothing$.
+    The declaration \rocq{hsys_Psi_dgpr_hypotheses} packages~\ref{lem:K} as the five hypotheses
+    on $K$ of \rocq{dgpr_main_hypotheses}, with $\lambda = (2\kappa^2)^{-1}$ and with $\Lambda =
+    1$ as a bound of the Hilbert--Schmidt norm, $|X| \le \trace X = 1$.
+\end{remark*}
+
+\section{Push-forward functionals of a solution}
+\label{sec:stress}
+
+\begin{miniremark}[\rocq{hsys_borel_representatives}, \rocq{hsys_4_7_of_borel},
+    \rocq{hsys_push_hypotheses}; \file{HsysBorelRepresentatives.v}, \file{HsysPushSetting.v}]
+    \label{mr:stress}
+    This section formalises section~3 of~\cite{Kolasinski2026}: the variation measure of a
+    linear functional, the functionals $\mu_\rho$, $\Sigma_\rho$ and $\tau_\rho$ obtained by
+    pushing forward by~$u$, their values on derivatives~\ref{lem:sphere}, and their
+    representation~\ref{lem:structure} by integration when the distortion is bounded. Paragraphs
+    \ref{mr:stress}--\ref{mr:push:measure} are formalised in \file{HsysBorelRepresentatives.v}, \file{HsysPushSetting.v},
+    \file{HsysPushSummable.v}, \file{HsysPushCutoffs.v}, \file{HsysCompactMaps.v},
+    \file{HsysVariationMeasure.v}, \file{HsysVariationMeasureUP.v},
+    \file{HsysDaniellRadon*.v}, \file{HsysPushMeasure.v}, \file{HsysPushBounds.v},
+    \file{HsysPushLinear.v} and \file{HsysMapContinuity.v}; \ref{lem:sphere} in \file{HsysSphere*.v};
+    \ref{def:regular} and \ref{mr:regular} in \file{HsysSphereValues.v}, \file{HsysRegular.v} and
+    \file{HsysRegularUnique.v}; \ref{lem:structure} in \file{HsysStructure*.v}.
+
+    In this section we push forward $|\uD u|^{n-2} \uD u \circ \uD u^*$ by~$u$ to define a
+    linear functional on continuous maps with compact support in the target space~$\R^{n+1}$.
+    We~compute this functional on the derivatives of maps whose support does not meet the image
+    of the boundary sphere, and we represent the functional by integration when the distortion
+    is bounded. Throughout the section, $0 \le h < \infty$, and $H$ and $u$ are as
+    in~\ref{def:hsys}. We fix Borel functions $u : U \to \R^{n+1}$ and $\uD u : U \to
+    \Hom(\R^n,\R^{n+1})$ representing $u$ and its weak derivative.
+
+    Such representatives exist by~\cite[2.3.6]{Federer1969}, \rocq{lusin_borel_version_metric},
+    applied to the finite Borel regular measure $\LM^n \restrict U$; this is
+    \rocq{hsys_borel_representatives}. They form again a weak solution,
+    \rocq{hsys_weak_solution_almost_equal}, and the hypothesis and the conclusion of~\ref{thm:bounded} are
+    unchanged, \rocq{hsys_distortion_almost_equal} and
+    \rocq{hsys_essentially_bounded_almost_equal}; hence \ref{thm:bounded} for Borel $u$ and $\uD u$ implies
+    \rocq{hsys_theorem_4_7_statement}, \rocq{hsys_4_7_of_borel}. For $0 < \rho \le 1$ the
+    record \rocq{hsys_push_hypotheses u Du rho} of \file{HsysPushSetting.v} collects what
+    \ref{def:push} and \ref{mr:push:measure} use: $u$ and $\uD u$ are Borel maps and $|\uD u|^n$ is $\LM^n \restrict \oball
+    0\rho$ summable. It follows from~\ref{def:hsys} by
+    \rocq{hsys_push_hypotheses_of_weak_solution} of \file{HsysPushSummable.v}, through the bound
+    $|A|^n \le (n(n+1))^{n/2} \textsum{i,j}{} |A(e_i) \bullet e_j|^n$
+    of~\cite[1.7.9]{Federer1969} and \rocq{gt_7_2_restriction_lp_bound} of \file{GT2001}.
+\end{miniremark}
+
+\begin{remark*}
+    See the sections \emph{3.1: Borel representatives} and \emph{3.3, 3.4: standing hypotheses
+    and the statements of 3.4} of \file{divergences.md}. The map $\uD u$ is Borel for the norm
+    topology of $\Hom(\R^n,\R^{n+1})$.
+\end{remark*}
+
+\begin{miniremark}[\rocq{hsys_variation_measure}, \rocq{hsys_3_2_1}, \rocq{hsys_3_2_2};
+    \file{HsysVariationMeasure.v}, \file{HsysVariationMeasureUP.v}]
+    \label{mr:push}
+    Suppose $d \in \natp$ and $W$ is a finite dimensional Euclidean space. As
+    in~\cite[2.5.14]{Federer1969}, $\ccspace{\R^d}$ is the space of continuous functions $f :
+    \R^d \to \R$ with compact support, and $\ccspace{\R^d}^+ = \ccspace{\R^d} \cap \{ f : f \ge
+    0 \}$. Similarly, $\ccspace{\R^d,W}$ is the space of continuous maps of $\R^d$ into $W$ with
+    compact support (\rocq{hsys_compact_maps} of \file{HsysCompactMaps.v}). Suppose $T :
+    \ccspace{\R^d,W} \to \R$ is a linear functional such that
+    \begin{displaymath}
+        \|T\|(f) = \sup \bigl\{ T(\xi) : \xi \in \ccspace{\R^d,W},\ |\xi(y)| \le f(y) \text{ for
+        $y \in \R^d$} \bigr\} < \infty
+        \quad \text{for $f \in \ccspace{\R^d}^+$} \,;
+    \end{displaymath}
+    these hypotheses are \rocq{hsys_variation_hypotheses}. We apply~\cite[2.5.12]{Federer1969}
+    in the form for $L = \ccspace{X}$ given in the last paragraph of~\cite[2.5.14]{Federer1969},
+    \rocq{radon_vector_representation}, with $\R^d$, $\ccspace{\R^d,W}$, $W$ and the norm of
+    $W$ in place of $X$, $\Omega$, $E$ and~$\nu$, as in~\cite[4.1.5]{Federer1969}; the
+    separability of $\Hom(W,\R)$ is \rocq{finite_norm_metric_separable}. Hence $\|T\|$ is a
+    monotone Daniell integral on $\ccspace{\R^d}^+$. As in~\cite[4.1.5]{Federer1969}, we denote
+    by $\|T\|$ also the Radon measure over $\R^d$ associated with it,
+    \rocq{hsys_variation_measure} and \rocq{hsys_variation_measure_radon}, and call it the
+    \emph{variation measure} of~$T$. Moreover, there is an $\|T\|$ measurable map $\eta$ with
+    values in $\Hom(W,\R)$ such that $\|\eta(y)\| = 1$ for $\|T\|$ almost all $y$ and
+    \begin{equation}
+        \label{eq:stress:polar}
+        T(\xi) = \textint{}{}\eta(y)(\xi(y)) \ud \|T\| y
+        \quad \text{for $\xi \in \ccspace{\R^d,W}$} \,;
+    \end{equation}
+    this is \rocq{hsys_3_2_1}. Since $\|T\|(f) = \textint{}{}f \ud \|T\|$ for $f \in
+    \ccspace{\R^d}^+$, \rocq{hsys_variation_measure_integral}, we have $T(\xi) \le
+    \textint{}{}|\xi| \ud \|T\|$ for $\xi \in \ccspace{\R^d,W}$, \rocq{hsys_3_2_2_bound}. The
+    functions $f_j \in \ccspace{\R^d}^+$ given by $f_j(y) = \min \{ 1, \max \{ 0, j - |y| \}
+    \}$ for $y \in \R^d$ and $j \in \natp$ (\rocq{hsys_cut} of \file{HsysPushCutoffs.v})
+    satisfy $f_j \le f_{j+1} \le 1$ and $f_j(y) = 1$ whenever $|y| \le j-1$.
+    By~\cite[2.4.7]{Federer1969}, \rocq{real_nonnegative_integral_value_limit}, $\|T\|(\R^d) =
+    \lim_{j \to \infty} \|T\|(f_j)$. Since $f_j \le 1$, we infer
+    \begin{equation}
+        \label{eq:stress:variation}
+        \begin{gathered}
+            |T(\xi)| \le \textint{}{}|\xi| \ud \|T\|
+            \quad \text{for $\xi \in \ccspace{\R^d,W}$} \,,
+            \\
+            \|T\|(\R^d) = \sup \bigl\{ T(\xi) : \xi \in \ccspace{\R^d,W},\ |\xi(y)| \le 1
+            \text{ for $y \in \R^d$} \bigr\} \,;
+        \end{gathered}
+    \end{equation}
+    these are \rocq{hsys_3_2_2_total} and \rocq{hsys_3_2_2}.
+\end{miniremark}
+
+\begin{remark*}
+    See the section \emph{3.2: polar representation 3.2(1)} of \file{divergences.md}. The map
+    $\eta$ takes values in the dual space \rocq{weak_dual_space} of the library, normalised by
+    the dual norm. The variation measure is unique, \rocq{hsys_variation_measure_eq}.
+\end{remark*}
+
+\begin{definition}[\rocq{hsys_mu_value}, \rocq{hsys_Sigma_value}, \rocq{hsys_tau_value};
+    \file{HsysPushSetting.v}, \file{HsysPushBounds.v}]
+    \label{def:push}
+    For $0 < \rho < 1$, $f \in \ccspace{\R^{n+1}}$, $F \in
+    \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})}$, and $g \in \ccspace{\R^{n+1},\R^{n+1}}$ we
+    define
+    \begin{gather*}
+        \mu_{\rho}(f) = \textint{\oball 0\rho}{} f(u(x)) \, |\uD u(x)|^n \ud \LM^n x \,,
+        \\
+        \Sigma_\rho(F) = \textint{\oball 0\rho}{} F(u(x)) \bullet \bigl( |\uD u|^{n-2} \uD u
+        \circ \uD u^* \bigr)(x) \ud \LM^n x \,,
+        \\
+        \tau_\rho(g) = \textint{\oball 0\rho}{} H(u(x)) \, \J u(x) \bullet g(u(x)) \ud \LM^n x
+        \,.
+    \end{gather*}
+\end{definition}
+
+\begin{remark*}
+    The three values are upper integrals in the sense of~\cite[2.4.2]{Federer1969}; for
+    admissible arguments they are integrals by \ref{mr:push:measure}, \rocq{hsys_mu_value_integral},
+    \rocq{hsys_3_4_2_Sigma} and \rocq{hsys_3_4_2_tau}. See the section \emph{3.3, 3.4: standing
+    hypotheses and the statements of 3.4} of \file{divergences.md}.
+\end{remark*}
+
+\begin{miniremark}[\rocq{hsys_mu_measure}, \rocq{hsys_3_4_1}, \rocq{hsys_3_4_2_Sigma},
+    \rocq{hsys_3_4_2_tau}; \file{HsysPushMeasure.v}, \file{HsysPushBounds.v}]
+    \label{mr:push:measure}
+    The linear functionals in~\ref{def:push} do not depend on the choice of the
+    representatives. Since $u$ and $\uD u$ are Borel maps, the integrands in~\ref{def:push} are
+    Borel functions, \rocq{hsys_compose_measurable}, \rocq{hsys_Sigma_measurable} and
+    \rocq{hsys_tau_measurable}, with the continuity of $[A \mapsto \J (A)]$ and $[A \mapsto A
+    \circ A^*]$, \rocq{hsys_J_continuous} and \rocq{hsys_AAstar_continuous}. Since $\mu_{\rho}(f)
+    \ge 0$ for $f \in \ccspace{\R^{n+1}}^+$, the functional $\mu_{\rho}$ is monotone,
+    and~\cite[2.5.13]{Federer1969}, \rocq{monotone_compact_support_linear_daniell}, shows that
+    it is a Daniell integral. Thus $\mu_{\rho}$ is a monotone Daniell integral in the sense
+    of~\cite[2.5.6]{Federer1969}, \rocq{hsys_mu_daniell}. We denote with the same symbol
+    $\mu_{\rho}$ also the $\ccspace{\R^{n+1}}$ regular measure associated with it. Since the
+    topology of $\R^{n+1}$ has a countable base, it is a Radon measure
+    by~\cite[2.5.14]{Federer1969}, \rocq{hsys_daniell_radon} of \file{HsysDaniellRadon.v} and
+    \rocq{hsys_mu_measure}, and $\mu_{\rho}(f) = \textint{}{}f \ud \mu_{\rho}$ for $f \in
+    \ccspace{\R^{n+1}}$, \rocq{hsys_3_4_integral}.
+
+    Suppose $V \subseteq \R^{n+1}$ is open, let $f_j$ be as in~\ref{mr:push} with $d = n+1$,
+    and let $\dist(y,\varnothing) = \infty$ for $y \in \R^{n+1}$. The functions $\varphi_j :
+    \R^{n+1} \to \R$ given by
+    \begin{displaymath}
+        \varphi_j(y) = \min \bigl\{ f_j(y), j \dist(y, \R^{n+1} \without V) \bigr\}
+        \quad \text{for $y \in \R^{n+1}$ and $j \in \natp$}
+    \end{displaymath}
+    (\rocq{hsys_open_cut} of \file{HsysPushCutoffs.v}) belong to $\ccspace{\R^{n+1}}^+$ and
+    increase to the characteristic function of $V$ as $j \to \infty$,
+    \rocq{hsys_open_cut_eventually}. We replace $f$ by $\varphi_j$ in the identity
+    \begin{displaymath}
+        \textint{}{}f \ud \mu_{\rho} = \textint{\oball 0\rho}{} f(u(x)) \, |\uD u(x)|^n \ud \LM^n
+        x
+    \end{displaymath}
+    and apply~\cite[2.4.7]{Federer1969} to both sides. This gives
+    \begin{equation}
+        \label{eq:stress:borel}
+        \mu_{\rho}(V) = \textint{\oball 0\rho \cap u^{-1}[V]}{} |\uD u|^n \ud \LM^n \,,
+    \end{equation}
+    \rocq{hsys_3_4_open_integral} and \rocq{hsys_3_4_open}. Both sides
+    of~\eqref{eq:stress:borel} are finite and additive on Borel sets; the right-hand side is the
+    image measure $u_\#(\LM^n \restrict \oball 0\rho \restrict |\uD u|^n)$,
+    \rocq{hsys_push_image}. Hence~\eqref{eq:stress:borel} also holds for closed sets~$E$ in
+    place of~$V$, \rocq{hsys_closed_agreement}. Suppose $E \subseteq \R^{n+1}$ is a Borel set.
+    By~\cite[2.2.2(1)]{Federer1969}, \rocq{metric_borel_closed_approximation}, $\mu_{\rho}(E)$
+    is the supremum of the numbers $\mu_{\rho}(C)$ corresponding to closed sets $C \subseteq
+    E$. Hence $\mu_{\rho}(E)$ does not exceed the right-hand side of~\eqref{eq:stress:borel},
+    \rocq{hsys_borel_le}. The same holds for $\R^{n+1} \without E$ in place of~$E$,
+    and~\eqref{eq:stress:borel} with $E = \R^{n+1}$ yields~\eqref{eq:stress:borel} for every
+    Borel set $E \subseteq \R^{n+1}$, \rocq{hsys_open_agreement_borel}, \rocq{hsys_3_4_image}
+    and \rocq{hsys_3_4_1}. In particular $\mu_\rho(\R^{n+1}) < \infty$,
+    \rocq{hsys_mu_measure_finite}.
+
+    Since $|A \circ A^*| \le \|A\| |A| \le |A|^2$ for linear maps~$A$,
+    \rocq{hsys_AAstar_norm}, and~\ref{lem:hadamard}\eqref{eq:hadamard:amgm} holds, we have
+    \begin{equation}
+        \label{eq:stress:bounds}
+        |\Sigma_\rho(F)| \le \textint{}{}|F| \ud \mu_{\rho} \,, \qquad
+        |\tau_\rho(g)| \le h n^{-n/2} \textint{}{}|g| \ud \mu_{\rho}
+    \end{equation}
+    for $F \in \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})}$ and $g \in
+    \ccspace{\R^{n+1},\R^{n+1}}$. These are \rocq{hsys_3_4_2_Sigma} and \rocq{hsys_3_4_2_tau},
+    with the pointwise bounds \rocq{hsys_Sigma_pointwise} and \rocq{hsys_tau_pointwise}; the
+    forms with a bound of $|F|$ or $|g|$ in place of the integrand are
+    \rocq{hsys_3_4_2_Sigma_sup} and \rocq{hsys_3_4_2_tau_sup}.
+\end{miniremark}
+
+\begin{remark*}
+    See the section \emph{3.3, 3.4: standing hypotheses and the statements of 3.4} of
+    \file{divergences.md}. The independence of the representatives is not formalised as a
+    statement: the representatives are fixed once, and \ref{mr:stress} transfers the hypotheses and the
+    conclusion of~\ref{thm:bounded}. The Radon measure $\mu_\rho$ is \rocq{hsys_mu_measure hP}, where
+    \rocq{hP} is a proof of \rocq{hsys_push_hypotheses u Du rho}; it is the measure associated
+    with the Daniell integral by~\cite[2.5.14]{Federer1969}, built in four layers
+    \file{HsysDaniellRadon*.v}, and unique, \rocq{hsys_daniell_radon_eq}. Identity
+    \eqref{eq:stress:borel} is stated as the existence of the integral of $|\uD u|^n$ over $u^{-1}[E]$
+    with respect to $\LM^n \restrict \oball 0\rho$, with value $\mu_\rho(E)$.
+    Display~\eqref{eq:stress:bounds} assumes $2 \le n$, used in $|A|^{n-2} |A|^2 = |A|^n$, and,
+    for $\tau_\rho$, the hypothesis \rocq{hsys_coefficient h H}. The linearity of $\Sigma_\rho$
+    and $\tau_\rho$, used in \ref{lem:sphere} and \ref{lem:lower-mass}, is \rocq{hsys_Sigma_value_add},
+    \rocq{hsys_Sigma_value_scale}, \rocq{hsys_Sigma_value_sub}, \rocq{hsys_tau_value_add} and
+    \rocq{hsys_tau_value_scale} of \file{HsysPushLinear.v}.
+\end{remark*}
+
+\begin{miniremark}
+    \label{mr:sphere:strategy}
+    The proof of~\ref{lem:sphere} follows that of~\cite[Theorem~4.2]{Menne2016}. We test the
+    system with $\omega(|x|) \, g(u(x))$, where $\omega$ is a primitive of a test function
+    $\varrho$ of the radius. Fubini's theorem then gives~\ref{lem:sphere}\eqref{eq:sphere:test},
+    and integration in polar coordinates turns it into an identity for almost every radius. The
+    continuity of the traces of $u$ on almost all spheres follows from~\cite[Chap.~2,
+    Sec.~4.3, Lemma~1]{Giaquinta1998}.
+\end{miniremark}
+
+\begin{lemma}[\rocq{hsys_3_6_test}, \rocq{hsys_3_6_test_bounded}, \rocq{hsys_3_6_sphere};
+    \file{HsysSphereTest.v}, \file{HsysSphere.v}]
+    \label{lem:sphere}
+    Suppose $J = \{ s : 0 < s < 1 \}$. Then
+    \begin{equation}
+        \label{eq:sphere:test}
+        \textint{J}{} \varrho(s) \bigl( \Sigma_s(\uD g) - \tau_s(g) \bigr) \ud \LM^1 s
+        = \textint{U}{} \varrho(|x|) \, |\uD u(x)|^{n-2} \, g(u(x)) \bullet \uD u(x)(|x|^{-1} x)
+        \ud \LM^n x
+    \end{equation}
+    whenever $\varrho \in \dspace J\R$ and $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$. Moreover, for
+    $\LM^1$ almost all $\rho \in J$ there is a continuous map $v : \Bdry{\oball 0\rho} \to
+    \R^{n+1}$ such that
+    \begin{gather}
+        u(x) = v(x) \quad \text{for $\HM^{n-1}$ almost all $x \in \Bdry{\oball 0\rho}$} \,,
+        \quad
+        \textint{\Bdry{\oball 0\rho}}{} |\uD u|^n \ud \HM^{n-1} < \infty \,,
+        \\ \text{and} \quad
+        \label{eq:sphere}
+        \Sigma_\rho(\uD g) = \tau_\rho(g) + \beta_\rho(g)
+    \end{gather}
+    whenever $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$. Here $\beta_\rho$ is the linear functional on
+    $\ccspace{\R^{n+1},\R^{n+1}}$ given by
+    \begin{displaymath}
+        \beta_\rho(g) = \textint{\Bdry{\oball 0\rho}}{} |\uD u(x)|^{n-2} \, g(v(x)) \bullet \uD
+        u(x)(|x|^{-1} x) \ud \HM^{n-1} x \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Suppose $\varrho \in \dspace J\R$ and $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$. Define $\omega :
+    \R \to \R$ by
+    \begin{displaymath}
+        \omega(t) = \textint{\sup \{ t, 0 \}}{1} \varrho \ud \LM^1
+        \quad \text{for $t \in \R$} \,;
+    \end{displaymath}
+    this is \rocq{hsys_sphere_omega} of \file{HsysSphereOmega.v}, defined through the primitive
+    of~$\varrho$, \rocq{hsys_rho_primitive}, constructed by \rocq{bounded_scalar_prefix_primitive_exists}
+    as in~\cite[3.2.33]{Federer1969}. Then $\omega$ is of class~$\infty$, $\omega'(t) = -
+    \varrho(t)$ for $t \in J$, $\omega(t) = 0$ for $t \ge \sup \spt \varrho$, and $\omega$ is
+    constant on $\{ t : t \le \inf \spt \varrho \}$. Hence the function mapping $x \in U$ onto
+    $\omega(|x|)$ is of class~$\infty$ with compact support in~$U$, \rocq{hsys_omega_radial_all_orders}
+    and \rocq{hsys_omega_radial_support} of \file{HsysSphereTestFunction.v}, and its gradient
+    at $x$ equals $- \varrho(|x|) |x|^{-1} x$ if $x \ne 0$ and $0$ if $x = 0$,
+    \rocq{hsys_omega_radial_gradient} and \rocq{hsys_omega_radial_gradient_centre}. One
+    readily verifies that $g \circ u \in W^{1,n}(U,\R^{n+1})$ and $\uD(g \circ u) = \uD g(u)
+    \circ \uD u$; cf.~\cite[Lemma~7.5]{Gilbarg2001}, \rocq{gt_7_5_vector_chain_rule_lp_bounded}
+    applied to each coordinate of~$g$, \rocq{hsys_compose_sobolev}. Therefore the map $\psi$
+    given by $\psi(x) = \omega(|x|) \, g(u(x))$ for $x \in U$ belongs to $W^{1,n}_0(U,\R^{n+1})
+    \cap \Lp{\infty}(U,\R^{n+1})$, by~\cite[(7.18)]{Gilbarg2001},
+    \rocq{gt_7_5_vector_cutoff_product}; this is \rocq{hsys_sphere_psi}. Since $\uD u \circ \uD
+    u^*$ is symmetric,
+    \begin{displaymath}
+        \uD u \bullet \bigl( \uD g(u) \circ \uD u \bigr)
+        = \trace \bigl( \uD g(u) \circ \uD u \circ \uD u^* \bigr)
+        = \uD g(u) \bullet \bigl( \uD u \circ \uD u^* \bigr) \,,
+    \end{displaymath}
+    by~\cite[1.7.9]{Federer1969}, \rocq{hom_inner_trace} and \rocq{hom_inner_adjoint_trace},
+    and the cyclicity of the trace, \rocq{hsys_trace_comp_swap}, obtained
+    from~\cite[1.4.5]{Federer1969} and dual bases; this is \rocq{hsys_trace_identity} of
+    \file{HsysSphereTestIdentity.v}. Testing~\ref{def:hsys}\eqref{eq:hsys}
+    with $\psi$ and using~\ref{mr:notation}\eqref{eq:notation:rank-one}, we obtain
+    \begin{multline*}
+        \textint{U}{} \omega(|x|) \, \uD g(u(x)) \bullet \bigl( |\uD u|^{n-2} \uD u \circ \uD
+        u^* \bigr)(x) \ud \LM^n x
+        \\
+        - \textint{U}{} \varrho(|x|) \, |\uD u(x)|^{n-2} \, g(u(x)) \bullet \uD u(x)(|x|^{-1} x)
+        \ud \LM^n x
+        \\
+        = \textint{U}{} \omega(|x|) \, H(u(x)) \, \J u(x) \bullet g(u(x)) \ud \LM^n x \,;
+    \end{multline*}
+    this is \rocq{hsys_sphere_three_integrals}, with the pointwise identities
+    \rocq{hsys_sphere_left_pointwise} and \rocq{hsys_sphere_right_pointwise}. Since
+    $\omega(|x|) = \textint{J \cap \{ s : s > |x| \}}{} \varrho \ud \LM^1$ for $x \in U$,
+    \rocq{hsys_omega_section} of \file{HsysSphereFubini.v}, Fubini's
+    theorem~\cite[2.6.2]{Federer1969}, \rocq{product_summable_fubini}, transforms the first and
+    the last integral into $\textint{J}{} \varrho(s) \, \Sigma_s(\uD g) \ud \LM^1 s$ and
+    $\textint{J}{} \varrho(s) \, \tau_s(g) \ud \LM^1 s$; this is \rocq{hsys_sphere_fubini}, with
+    the measurability of the cone $\{ (x,s) : |x| < s \}$, \rocq{hsys_cone_measurable}, and the
+    summability of the dominating function by~\cite[2.6.4]{Federer1969},
+    \rocq{separated_product_summable}. This proves~\eqref{eq:sphere:test}, \rocq{hsys_3_6_test}.
+
+    If $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$, we define
+    \begin{displaymath}
+        f_g(t) = \textint{\Bdry{\oball 0t}}{} |\uD u(x)|^{n-2} \, g(u(x)) \bullet \uD
+        u(x)(|x|^{-1} x) \ud \HM^{n-1} x
+    \end{displaymath}
+    whenever $t \in J$ and $\textint{\Bdry{\oball 0t}}{} |\uD u|^{n-1} \ud \HM^{n-1} < \infty$;
+    the integrand is \rocq{hsys_sphere_integrand} of \file{HsysSphereIntegrand.v}, and $f_g$
+    is \rocq{hsys_sphere_integral} of \file{HsysSpherePolar.v}. Since $U$ is bounded, $|\uD
+    u|^{n-1}$ is $\LM^n \restrict U$ summable, \rocq{hsys_hom_norm_pred_summable} and
+    \rocq{hsys_ball_hom_norm_pred_summable}. By the integration in polar
+    coordinates~\cite[3.2.13]{Federer1969}, \rocq{polar_sphere_integral_formula}, in the form
+    \rocq{hsys_polar_ball}, $f_g$ is $\LM^1 \restrict J$ summable, and the right-hand side
+    of~\eqref{eq:sphere:test} equals $\textint{J}{} \varrho f_g \ud \LM^1$; the integrand is
+    dominated by \rocq{hsys_sphere_integrand_bound} and summable by
+    \rocq{hsys_sphere_integrand_summable} and \rocq{hsys_sphere_integrand_ball_summable}.
+    The function mapping $t \in J$ onto $\Sigma_t(\uD g) - \tau_t(g)$ is bounded and
+    continuous, \rocq{hsys_3_6_test_bounded} and \rocq{hsys_Sigma_tau_continuous} of
+    \file{HsysSphereContinuity.v}; the latter rests on the absolute continuity of the
+    integral~\cite[2.4.11]{Federer1969}, \rocq{hsys_ball_integral_continuous}. It is $\LM^1
+    \restrict J$ summable, \rocq{hsys_Sigma_tau_summable}. Hence~\eqref{eq:sphere:test}
+    shows that the regularisations, defined in~\cite[(7.13)]{Gilbarg2001}, of the function $[ J
+    \ni t \mapsto \Sigma_t(\uD g) - \tau_t(g) - f_g(t) ]$ vanish on each compact subset of $J$
+    for small radii. Therefore \cite[Lemma~7.2]{Gilbarg2001},
+    \rocq{gt_7_2_lone_regularisations_vanish} with \rocq{gt_7_3_compact_interior_margin},
+    applied on $J$ in the form \rocq{hsys_gt_7_2_interval} of
+    \file{HsysSphereRegularise.v}, yields
+    \begin{equation}
+        \label{eq:sphere:ae}
+        \Sigma_t(\uD g) = \tau_t(g) + f_g(t)
+        \quad \text{for $\LM^1$ almost all $t \in J$} \,;
+    \end{equation}
+    this is \rocq{hsys_3_6_sphere_ae} of \file{HsysSphereAe.v}.
+
+    Let $\tilde u$ be the approximately continuous representative of~$u$: if $x \in U$ and $u$
+    has an approximate limit at~$x$, see~\cite[2.9.12]{Federer1969},
+    \rocq{hsys_approximate_limit}, then $\tilde u(x)$ is this limit; such a map exists,
+    \rocq{hsys_approximate_representative} of \file{HsysSphereTrace.v}. By~\cite[Chap.~2,
+    Sec.~4.3, Lemma~1]{Giaquinta1998} with $p = n$, \rocq{gms_4_3_lemma_1_coordinate_holder},
+    applied to the maps sending $x \in U$ onto $(u(x) \bullet e_i) e_1 \in \R^n$ for $i \in \{1,
+    \ldots, n+1\}$, the map $\tilde u$ is defined and continuous on $\Bdry{\oball 0t}$ for
+    $\LM^1$ almost all $t \in J$; this is \rocq{hsys_trace_continuous}, with
+    \rocq{hsys_coordinate_limit} and \rocq{hsys_holder_exponent_positive}. Moreover $u(x)
+    = \tilde u(x)$ for $\LM^n$ almost all $x \in U$ by~\cite[2.9.13]{Federer1969},
+    \rocq{measurable_almost_approximately_continuous}, \rocq{hsys_representative_ae}. Hence
+    the integration in polar coordinates~\cite[3.2.13]{Federer1969} shows that $u = \tilde u$ at
+    $\HM^{n-1}$ almost all points of $\Bdry{\oball 0t}$ and $\textint{\Bdry{\oball 0t}}{} |\uD
+    u|^n \ud \HM^{n-1} < \infty$ for $\LM^1$ almost all $t \in J$; these are
+    \rocq{hsys_sphere_representative_ae}, with~\cite[2.4.12]{Federer1969},
+    \rocq{nonnegative_integral_zero_almost_equal}, and \rocq{hsys_sphere_power_summable} of
+    \file{HsysSphereRepresentative.v}.
+
+    By~\ref{mr:separable}, \rocq{hsys_C1c_separable}, there are $g_1, g_2, \ldots \in
+    \cnt{1}_c(\R^{n+1},\R^{n+1})$ such that each $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$ is the
+    limit of a subsequence of $g_1, g_2, \ldots$. Let $T$ be the set of $t \in J$ such that
+    $\tilde u$ is defined and continuous on $\Bdry{\oball 0t}$, $u = \tilde u$ at $\HM^{n-1}$
+    almost all points of $\Bdry{\oball 0t}$, $\textint{\Bdry{\oball 0t}}{} |\uD u|^n \ud
+    \HM^{n-1} < \infty$, and $\Sigma_t(\uD g_k) = \tau_t(g_k) + f_{g_k}(t)$ for $k \in \natp$.
+    Then $\LM^1(J \without T) = 0$ by~\eqref{eq:sphere:ae}. Suppose $\rho \in T$, let $S =
+    \Bdry{\oball 0\rho}$, and let $v = \tilde u | S$. Since $\HM^{n-1}(S) < \infty$,
+    \rocq{hsys_sphere_hausdorff_finite}, by~\cite[3.2.13]{Federer1969},
+    \rocq{hausdorff_unit_sphere_mass}, and~\cite[2.10.11]{Federer1969}, H{\"o}lder's
+    inequality~\cite[2.4.14]{Federer1969}, \rocq{holder_inequality_and_equality}, with the
+    exponents $n/(n-1)$ and~$n$, gives $\textint{S}{} |\uD u|^{n-1} \ud \HM^{n-1} < \infty$,
+    \rocq{hsys_hom_norm_pred_holder}.
+
+    Since $u = v$ at $\HM^{n-1}$ almost all points of~$S$, we have $f_{g_k}(\rho) =
+    \beta_\rho(g_k)$, and $\rho \in T$ gives~\eqref{eq:sphere} for $g = g_k$, $k \in \natp$.
+    Since $|\uD u(x)(|x|^{-1} x)| \le |\uD u(x)|$, we have $|\beta_\rho(g)| \le \sup |g|
+    \textint{S}{} |\uD u|^{n-1} \ud \HM^{n-1}$ for $g \in \ccspace{\R^{n+1},\R^{n+1}}$,
+    \rocq{hsys_sphere_integrand_bound}. Combining this
+    with~\ref{mr:push:measure}\eqref{eq:stress:bounds}, \rocq{hsys_3_4_2_Sigma_sup} and
+    \rocq{hsys_3_4_2_tau_sup}, we obtain
+    \begin{gather*}
+        |\Sigma_\rho(\uD g)| \le \mu_{\rho}(\R^{n+1}) \sup |\uD g| \,,
+        \\
+        |\tau_\rho(g) + \beta_\rho(g)| \le \Bigl( h n^{-n/2} \mu_{\rho}(\R^{n+1}) +
+        \textint{S}{} |\uD u|^{n-1} \ud \HM^{n-1} \Bigr) \sup |g| \,.
+    \end{gather*}
+    Thus both sides of~\eqref{eq:sphere} depend continuously on $g \in
+    \cnt{1}_c(\R^{n+1},\R^{n+1})$, \rocq{hsys_Sigma_value_sub} and \rocq{hsys_tau_sub}, and~\eqref{eq:sphere}
+    holds for all $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$ by the choice of $g_1, g_2, \ldots$;
+    this is \rocq{hsys_sphere_extend}. The second part of the lemma is
+    \rocq{hsys_3_6_sphere} of \file{HsysSphere.v}.
+\end{proof}
+
+\begin{remark*}
+    See the section \emph{3.6(1): statement form and proof} of \file{divergences.md}. A test
+    function $\varrho \in \dspace J\R$ is a function $\varrho : \R \to \R$ of class $\infty$
+    vanishing outside $\{ s : a \le s \le b \}$ for some $0 < a \le b < 1$; the statement is
+    \rocq{hsys_3_6_test_statement} of \file{HsysSphereTestStatement.v}.
+    Identity~\eqref{eq:sphere:test} is stated as the existence of a number that is the integral
+    of both sides with respect to $\LM^1 \restrict J$ and $\LM^n \restrict U$; thus both
+    integrands are proved summable. The derivative $\omega'(t) = -\varrho(t)$ is proved for every
+    $t \in \R$. The library constructs the primitive for densities with values in $\{ s : 0 \le
+    s \le 1 \}$; it is applied to $(\varrho + C)/(2C)$ for some $C > 0$ with $C \ge \sup \im
+    |\varrho|$. The first two integrals of the text form one integral in
+    \rocq{hsys_sphere_three_integrals}, the left side of~\ref{def:hsys}\eqref{eq:hsys}. The boundedness of $[J
+    \ni t \mapsto \Sigma_t(\uD g) - \tau_t(g)]$, asserted in the text, is proved from \ref{mr:push:measure}\eqref{eq:stress:bounds}
+    and $\textint{}{}f \ud \mu_t \le \sup \im f \textint{U}{} |\uD u|^n \ud \LM^n$ for $f \in
+    \ccspace{\R^{n+1}}^+$, \rocq{hsys_mu_sup_bound}.
+\end{remark*}
+
+\begin{remark*}
+    See the section \emph{3.6, second part: statement form and proof} of \file{divergences.md}.
+    The function $f_g$ is total; its value at $t$ is the real part of the upper integral, and it
+    is the integral where the integrand is summable, which holds for $\LM^1$ almost all $t \in
+    J$. The text gives no method for the summability of $|\uD u|^{n-1}$ on~$U$; it is proved by
+    the inequality $|A|^{n-1} \le 1 + |A|^n$ on a measure of finite total mass,
+    \rocq{hsys_hom_norm_pred_summable}.
+    The continuity of $[J \ni t \mapsto \Sigma_t(\uD g) - \tau_t(g)]$, asserted without proof,
+    follows from \ref{mr:push:measure}\eqref{eq:stress:bounds}, the absolute continuity of the integral, and $\LM^n(\oball 0t \without
+    \oball 0s) = \unitmeasure{n} (t^n - s^n)$ for $0 < s \le t$, \rocq{hsys_annulus_measure}.
+    Lemma~7.2 of~\cite{Gilbarg2001} concerns open subsets of $\R^n$; it is applied in $\R^1$
+    through the identification of $\R$ with $\R^1$ of~\cite[2.6.5]{Federer1969}. The map
+    $\tilde u$ is not a global object: the statements hold for every map whose value at $x$ is
+    the approximate limit of $u$ at $x$ whenever it exists. The final continuity argument is
+    the linearity of $X(g) = \Sigma_\rho(\uD g) - \tau_\rho(g) - \beta_\rho(g)$, the bound
+    $|X(g)| \le C \sup \im (|g| + |\uD g|)$, and $X(g_k) = 0$ for $k \in \natp$. The map~$v$ of
+    the statement is a map of $\R^n$ into $\R^{n+1}$ whose restriction to the sphere is
+    continuous, and its four properties form \rocq{hsys_sphere_trace H u Du rho v}; see \ref{def:regular}.
+\end{remark*}
+
+\begin{definition}[\rocq{hsys_sphere_trace}, \rocq{hsys_regular}, \rocq{hsys_K};
+    \file{HsysSphereValues.v}, \file{HsysRegular.v}]
+    \label{def:regular}
+    We call $\rho$ \emph{regular} if $0 < \rho < 1$ and there is a map $v$ as in the second
+    part of~\ref{lem:sphere}. In this case we set $K_\rho = v[\Bdry{\oball 0\rho}]$.
+\end{definition}
+
+\begin{remark*}
+    See the section \emph{3.6, 3.7, 3.8: statement forms} of \file{divergences.md}. The sphere
+    $\Bdry{\oball 0\rho}$ is \rocq{hsys_sphere rho} $= \{ x : |x| = \rho \}$, and $\beta_\rho(g)$
+    is \rocq{hsys_beta_value Du v rho g}, the upper integral with respect to $\HM^{n-1}
+    \restrict \Bdry{\oball 0\rho}$. The predicate \rocq{hsys_sphere_trace H u Du rho v} asserts
+    the continuity of $v$ on the sphere, $u = v$ at $\HM^{n-1}$ almost all points of the
+    sphere, the finiteness of $\textint{\Bdry{\oball 0\rho}}{} |\uD u|^n \ud \HM^{n-1}$,
+    and~\ref{lem:sphere}\eqref{eq:sphere} for every $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$. The
+    property \rocq{hsys_regular H u Du rho} is the conjunction of $0 < \rho < 1$ and the
+    existence of $v$ with \rocq{hsys_sphere_trace H u Du rho v}, and $K_\rho$ is \rocq{hsys_K v
+    rho}, attached to the map $v$.
+\end{remark*}
+
+\begin{miniremark}[\rocq{hsys_regular_unique}, \rocq{hsys_K_compact},
+    \rocq{hsys_K_compact_norm}, \rocq{hsys_regular_identity}; \file{HsysRegularUnique.v},
+    \file{HsysRegular.v}]
+    \label{mr:regular}
+    If $\rho$ is regular, then the map $v$ in~\ref{def:regular} is unique,
+    \rocq{hsys_regular_unique}, because $\HM^{n-1} \restrict \Bdry{\oball 0\rho}$ is positive
+    on non-empty relatively open subsets of $\Bdry{\oball 0\rho}$,
+    \rocq{hsys_sphere_open_positive}, by the proof of~\cite[4.1.31(2)]{Federer1969},
+    \rocq{submanifold_relative_open_hausdorff_nonzero}, applied to the $(n-1)$ dimensional
+    submanifold $\Bdry{\oball 0\rho}$ of class~$1$, \rocq{euclidean_origin_sphere_class_one};
+    and $K_\rho$ is a compact set, as the image of the compact sphere
+    (\rocq{hsys_sphere_compact}) under a map continuous on it, \rocq{hsys_K_compact} and
+    \rocq{hsys_K_compact_norm}. If $\rho$ is regular, $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$ and
+    $\spt g \cap K_\rho = \varnothing$, then $g(v(x)) = 0$ for $x \in \Bdry{\oball 0\rho}$,
+    hence $\beta_\rho(g) = 0$, \rocq{hsys_beta_vanish}, and~\ref{lem:sphere} yields
+    \begin{equation}
+        \label{eq:regular}
+        \Sigma_\rho(\uD g) = \tau_\rho(g) \,,
+    \end{equation}
+    \rocq{hsys_regular_identity}.
+\end{miniremark}
+
+\begin{remark*}
+    See the section \emph{3.6, 3.7, 3.8: statement forms} of \file{divergences.md}. The
+    statements of compactness and of~\eqref{eq:regular} hold for every map $v$ with
+    \rocq{hsys_sphere_trace H u Du rho v}. The uniqueness is filled in as follows: two such maps
+    $v$ and $v'$ agree with $u$ at $\HM^{n-1}$ almost all points of the sphere and are
+    continuous on it; hence every point $x$ of the sphere with $v(x) \ne v'(x)$ has a relatively
+    open neighbourhood that is $\HM^{n-1}$ null, which contradicts the positivity. The proof of
+    \ref{thm:bounded} uses only the compactness of $K_\rho$ and~\eqref{eq:regular}, for a fixed map~$v$.
+\end{remark*}
+
+\begin{miniremark}
+    \label{mr:structure:strategy}
+    The proof of~\ref{lem:structure} applies the area formula for Sobolev maps of
+    Haj{\l}asz~\cite[Theorem~12]{Hajlasz2000} to~$u$. The bound on the distortion implies that
+    the resulting density of $\Sigma_\rho$ with respect to $\mu_{\rho}$ takes values
+    in~$\Psi_\kappa$.
+\end{miniremark}
+
+\begin{lemma}[\rocq{hsys_3_10}; \file{HsysStructure.v}]
+    \label{lem:structure}
+    Suppose $0 \le R_0 < \infty$, $n^{n/2} \le \kappa < \infty$,
+    \begin{equation}
+        \label{eq:structure:hyp}
+        |\uD u(x)|^n \le \kappa |\J u(x)|
+        \quad \text{for $\LM^n$ almost all $x \in U$ with $|u(x)| > R_0$} \,,
+    \end{equation}
+    and $0 < \rho < 1$. Then there exist a Borel set $M \subseteq \R^{n+1} \without \cball
+    0{R_0}$ with $\HM^n(M) < \infty$, an $\HM^n \restrict M$ measurable function $\theta : M \to
+    [n^{n/2}, \infty)$, and an $\HM^n \restrict M$ measurable map $X : M \to \Psi_\kappa$ such
+    that
+    \begin{equation}
+        \label{eq:structure}
+        \mu_{\rho}(E) = \textint{E \cap M}{} \theta \ud \HM^n \,, \qquad
+        \Sigma_\rho(F) = \textint{M}{} \theta \, F \bullet X \ud \HM^n
+    \end{equation}
+    whenever $E \subseteq \R^{n+1} \without \cball 0{R_0}$ is a Borel set, $F \in
+    \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})}$, and $\spt F \cap \cball 0{R_0} = \varnothing$.
+\end{lemma}
+
+\begin{proof}
+    Let $P$ be the set of $x \in \oball 0\rho$ with $|u(x)| > R_0$, $\uD u(x) \ne 0$, and $|\uD
+    u(x)|^n \le \kappa |\J u(x)|$; this is \rocq{hsys_structure_P} of \file{HsysStructureSets.v},
+    a Borel set, \rocq{hsys_structure_P_borel}. Then $\vwedge n \uD u(x) \ne 0$ for $x \in P$,
+    \rocq{hsys_structure_P_jacobian}, and~\eqref{eq:structure:hyp} gives
+    \begin{equation}
+        \label{eq:structure:P}
+        \text{$\uD u(x) = 0$ or $x \in P$}
+        \quad \text{for $\LM^n$ almost all $x \in \oball 0\rho$ with $|u(x)| > R_0$} \,,
+    \end{equation}
+    \rocq{hsys_structure_P_ae}. Choose $\zeta \in \dspace U\R$ with $\zeta(x) = 1$ for $|x| \le
+    \rho$, and let $f : \R^n \to \R^{n+1}$ be the map that equals $\zeta u$ on $U$ and $0$ on
+    $\R^n \without U$. Then $f \in W^{1,n}(\R^n,\R^{n+1})$, $f(x) = u(x)$ for $x \in \oball
+    0\rho$, and $\uD f(x) = \uD u(x)$ for $\LM^n$ almost all $x \in \oball 0\rho$; this is
+    \rocq{hsys_structure_cutoff} of \file{HsysStructureCutoff.v}, with the radial cut-off
+    of~\cite[3.1.23]{Federer1969} and the zero extension of~\cite[section~7.5]{Gilbarg2001},
+    \rocq{gt_7_5_vector_cutoff_zero_extension}. Recalling~\ref{mr:notation} and
+    employing~\cite[Theorem~12]{Hajlasz2000} with $p = n$,
+    \rocq{hajlasz_theorem_12_closed_sets}, \rocq{hajlasz_theorem_12_area_nonnegative} and
+    \rocq{hajlasz_theorem_12_area_summable}, there is an $\LM^n$ null set $N \subseteq \R^n$ such
+    that
+    \begin{displaymath}
+        \textint{}{} g \, |\J f| \ud \LM^n
+        = \textint{}{}\textsum{x \in f^{-1}[\{y\}] \without N}{} g(x) \ud \HM^n y
+    \end{displaymath}
+    whenever $g : \R^n \to \R$ is either non-negative and $\LM^n$ measurable or $\LM^n$
+    measurable with $g \, |\J f|$ $\LM^n$ summable. Let $A = P \without N$
+    (\rocq{hsys_structure_A}). Applying this to the functions $g$ that equal $\psi$ on $A$ and
+    $0$ elsewhere (\rocq{hsys_structure_cut}), and recalling that $f = u$ on $A$, we obtain
+    \begin{equation}
+        \label{eq:structure:area}
+        \textint{A}{} \psi \, |\J u| \ud \LM^n
+        = \textint{}{}\textsum{x \in A \cap u^{-1}[\{y\}]}{} \psi(x) \ud \HM^n y
+    \end{equation}
+    whenever $\psi : A \to \R$ is either non-negative and $\LM^n \restrict A$ measurable or
+    $\LM^n \restrict A$ measurable with $\psi \, |\J u|$ $\LM^n \restrict A$ summable; in
+    particular, the integrand on the right-hand side is $\HM^n$ measurable; see the proof
+    of~\cite[Theorem~12]{Hajlasz2000} and~\cite[3.2.3(2)]{Federer1969}. These are
+    \rocq{hsys_structure_area_nonnegative} and \rocq{hsys_structure_area_summable} of
+    \file{HsysStructureArea.v}, with the fibre sums of~\cite[2.1.1]{Federer1969}.
+
+    Define
+    \begin{gather}
+        Q(x) = \frac{|\uD u(x)|^{n-2} \uD u(x) \circ \uD u(x)^*}{|\J u(x)|}
+        = \frac{|\uD u(x)|^n}{|\J u(x)|} \, Y(\uD u(x))
+        \quad \text{for $x \in A$} \,,
+        \\
+        \text{and} \quad
+        \theta_0(y) = \textsum{x \in A \cap u^{-1}[\{y\}]}{} \frac{|\uD u(x)|^n}{|\J u(x)|}
+        \quad \text{for $y \in \R^{n+1}$} \,;
+    \end{gather}
+    these are \rocq{hsys_structure_Q}, with \rocq{hsys_structure_Q_Y}, and
+    \rocq{hsys_structure_theta0} of \file{HsysStructureDensity.v}. Since $|A \circ A^*| \le
+    |A|^2$ for linear maps~$A$, we have $|Q(x)| \, |\J u(x)| \le |\uD u(x)|^n$ for $x \in A$,
+    \rocq{hsys_structure_Q_bound}.
+
+    Let $E \subseteq \R^{n+1} \without \cball 0{R_0}$ be a Borel set, and let $F \in
+    \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})}$ with $\spt F \cap \cball 0{R_0} = \varnothing$.
+    Then $F(u(x)) = 0$ whenever $|u(x)| \le R_0$. Since $\LM^n(P \without A) = 0$,
+    \rocq{hsys_structure_PA_null}, \ref{mr:push:measure}\eqref{eq:stress:borel}
+    and~\eqref{eq:structure:P} give
+    \begin{equation}
+        \label{eq:structure:A}
+        \mu_{\rho}(E) = \textint{A \cap u^{-1}[E]}{} |\uD u|^n \ud \LM^n \,, \qquad
+        \Sigma_\rho(F) = \textint{A}{} |\J u(x)| \, F(u(x)) \bullet Q(x) \ud \LM^n x \,,
+    \end{equation}
+    \rocq{hsys_structure_A_mu} and \rocq{hsys_structure_A_Sigma} of \file{HsysStructureReduce.v}.
+    By~\ref{lem:hadamard}\eqref{eq:hadamard:amgm}, each term of the sum defining $\theta_0(y)$
+    is at least $n^{n/2}$, \rocq{hsys_structure_weight_ge}. Hence $\theta_0(y) \ge n^{n/2} \card
+    (A \cap u^{-1}[\{y\}])$ for $y \in \R^{n+1}$, \rocq{hsys_structure_theta0_card}, and
+    $\theta_0 = 0$ outside $u[A]$, \rocq{hsys_structure_theta0_out}.
+    By~\eqref{eq:structure:area} with $\psi = |\uD u|^n |\J u|^{-1}$, the function $\theta_0$ is
+    $\HM^n$ measurable. Hence $u[A] = \{ y : \theta_0(y) > 0 \}$ is $\HM^n$ measurable,
+    \rocq{hsys_structure_image_measurable}. By the same instance of~\eqref{eq:structure:area}
+    and by~\eqref{eq:structure:A} with $E$ replaced by $\R^{n+1} \without \cball 0{R_0}$,
+    \begin{displaymath}
+        n^{n/2} \HM^n(u[A]) \le \textint{}{}\theta_0 \ud \HM^n = \mu_{\rho} \bigl( \R^{n+1}
+        \without \cball 0{R_0} \bigr) < \infty \,,
+    \end{displaymath}
+    \rocq{hsys_structure_theta0_integral} and \rocq{hsys_structure_image_bound}. Since $\HM^n$
+    is Borel regular~\cite[2.10.2(1)]{Federer1969}, \rocq{hausdorff_measure_borel_regular},
+    there is by~\cite[2.2.3]{Federer1969} a Borel set $M \subseteq u[A]$ with $\HM^n(u[A]
+    \without M) = 0$ and $\theta_0(y) < \infty$ for $y \in M$, \rocq{hsys_structure_M}. If $y
+    \in M$, the set $A \cap u^{-1}[\{y\}]$ is finite and non-empty,
+    \rocq{hsys_structure_fibre_finite}, and we let
+    \begin{displaymath}
+        \Upsilon(y) = \textsum{x \in A \cap u^{-1}[\{y\}]}{} Q(x) = \textsum{x \in A \cap
+        u^{-1}[\{y\}]}{} \frac{|\uD u(x)|^n}{|\J u(x)|} \, Y(\uD u(x)) \,,
+    \end{displaymath}
+    \rocq{hsys_structure_Upsilon} of \file{HsysStructureUpsilon.v}. Since $A \subseteq P$,
+    $Y(\uD u(x)) \in \Psi_\kappa$ for $x \in A$, \rocq{hsys_Y_Psi}. Hence $\theta_0(y)^{-1}
+    \Upsilon(y)$ is a convex combination of elements of $\Psi_\kappa$, and belongs to
+    $\Psi_\kappa$, for $y \in M$, \rocq{hsys_convex_combination} and \rocq{hsys_structure_X_Psi}.
+    By~\eqref{eq:structure:area} applied to the coordinates of $Q$ with respect to a basis of
+    $\Hom(\R^{n+1},\R^{n+1})$, \rocq{hsys_structure_Q_coordinate_area}, the map $\Upsilon$ is
+    $\HM^n \restrict M$ measurable, \rocq{hsys_structure_X_measurable}. We
+    apply~\eqref{eq:structure:area} to the function equal to $|\uD u|^n |\J u|^{-1}$ on $A \cap
+    u^{-1}[E]$ and to $0$ on $A \without u^{-1}[E]$, and to the function mapping $x \in A$ onto
+    $F(u(x)) \bullet Q(x)$. Since $u[A] \without M$ is an $\HM^n$ null set,
+    \eqref{eq:structure:A} yields
+    \begin{displaymath}
+        \mu_{\rho}(E) = \textint{E \cap M}{} \theta_0 \ud \HM^n \,, \qquad
+        \Sigma_\rho(F) = \textint{M}{} F \bullet \Upsilon \ud \HM^n \,,
+    \end{displaymath}
+    \rocq{hsys_structure_identity_mu} and \rocq{hsys_structure_identity_Sigma} of
+    \file{HsysStructureIdentities.v}. The function $\theta = \theta_0|M$ and the map $X =
+    (\theta_0^{-1} \Upsilon)|M$ have the required properties; they are \rocq{hsys_structure_theta}
+    and \rocq{hsys_structure_X}, with \rocq{hsys_structure_theta_ge} and
+    \rocq{hsys_structure_theta_measurable}, and the lemma is \rocq{hsys_3_10}.
+\end{proof}
+
+\begin{remark*}[Option R]
+    The formalisation \rocq{hsys_3_10} has one additional conclusion: the set $M$ is countably
+    $(\HM^n,n)$ rectifiable, \rocq{is_countably_measure_m_rectifiable HN n M}. It is needed by
+    \ref{mr:DGPR}; see the section \emph{4.1: Option R} of \file{divergences.md} and the introduction.
+    Let $F_1, F_2, \ldots$ be the closed sets of~\cite[Theorem~12]{Hajlasz2000},
+    \rocq{hajlasz_theorem_12_closed_sets}, such that $f|F_i$ is Lipschitzian for every~$i$, and
+    let $N = \R^n \without \bigcup_{i=1}^\infty F_i$; thus $A = P \cap \bigcup_{i=1}^\infty
+    F_i$. Since $f = u$ on $\oball 0\rho \supseteq P$,
+    \begin{displaymath}
+        M \subseteq u[A] \subseteq \textstyle\bigcup_{i=1}^\infty f[F_i \cap \oball 0\rho] \,.
+    \end{displaymath}
+    Each set $f[F_i \cap \oball 0\rho]$ is the image of a bounded subset of $\R^n$ under a
+    Lipschitzian map, hence countably $(\HM^n,n)$ rectifiable by~\cite[3.2.14(1)(2)]{Federer1969},
+    \rocq{hsys_structure_image_rectifiable} of \file{HsysStructureRectifiable.v}; by
+    \cite[3.2.14(3)]{Federer1969} so is the countable union and its subset $M$,
+    \rocq{hsys_structure_M_rectifiable}.
+\end{remark*}
+
+\begin{remark*}
+    See the section \emph{3.10: statement form, Option R and the proof} of \file{divergences.md}.
+    The lemma takes a proof \rocq{hP} of \rocq{hsys_push_hypotheses u Du rho}, because $\mu_\rho
+    = $ \rocq{hsys_mu_measure hP} depends on it; the hypotheses of \ref{mr:stress} appear as in
+    \rocq{hsys_theorem_4_7_statement}. The function $\theta$ and the map $X$ are total; the
+    bound $\theta \ge n^{n/2}$ and $X \in \Psi_\kappa$ are asserted on $M$, and measurability is
+    with respect to $\HM^n \restrict M$. One further conclusion is added, needed by \ref{mr:DGPR}:
+    $\theta$ is $\HM^n \restrict M$ summable; it follows from the first identity
+    of~\eqref{eq:structure} with $E = \R^{n+1} \without \cball 0{R_0}$. The set $E$ is Borel
+    for the norm topology, which has the same Borel sets as the inner metric,
+    \rocq{hsys_borel_TZ}. The condition $\spt F \cap \cball 0{R_0} = \varnothing$ is written as
+    the emptiness of the intersection of the closure of $\{ y : F(y) \ne 0 \}$ with $\{ y : |y|
+    \le R_0 \}$. The identity $\uD f = \uD u$ holds at every point of $\oball 0\rho$, because
+    $\uD \zeta = 0$ on the open ball. In~\eqref{eq:structure:area}, $\psi$ is a function on
+    $\R^n$, the integral over $A$ is the integral over $\R^n$ of the product of $\psi$ with the
+    characteristic function of~$A$, and the sum over $A \cap u^{-1}[\{y\}]$ is a fibre sum
+    of~\cite[2.1.1]{Federer1969}. The application of~\eqref{eq:structure:area} to the
+    coordinates of $Q$ needs the summability of these coordinates multiplied by $|\J u|$; it
+    follows from $|Q| \, |\J u| \le |\uD u|^n$ and~\eqref{eq:structure:A}.
+\end{remark*}
+
+\section{Lower mass ratios and boundedness}
+\label{sec:bounded}
+
+\begin{miniremark}[\rocq{hsys_4_1_bound}, \rocq{hsys_4_1}, \rocq{hsys_dgpr_constant},
+    \rocq{hsys_Gamma}; \file{HsysDgpr.v}, \file{HsysDgprVariation.v}, \file{HsysLowerMassSetup.v}]
+    \label{mr:DGPR}
+    This section formalises section~4 of~\cite{Kolasinski2026} up to \ref{thm:bounded}: the inequality \ref{mr:DGPR}
+    in the form used, the lemma~\ref{lem:ode} on a differential inequality, the lower mass
+    bound~\ref{lem:lower-mass}, and Theorem~\ref{thm:bounded}. The files are \file{HsysDgpr.v},
+    \file{HsysDgprVariation.v}, \file{HsysOde.v}, \file{HsysCutoff.v},
+    \file{HsysRadialCutoff.v}, \file{HsysLowerMassSetup.v}, \file{HsysLowerMassFunctionals.v},
+    \file{HsysLowerMassBound.v}, \file{HsysLowerMass.v}, \file{HsysBoundedPacking.v},
+    \file{HsysBoundedPsi.v}, \file{HsysBoundedTail.v} and \file{HsysBounded.v}.
+
+    In this section we combine~\ref{lem:structure} with the inequality of De~Philippis,
+    Gennaioli, Pigati, and Rindler~\cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026}. We
+    obtain lower mass ratios and boundedness. The standing hypotheses of~\ref{mr:stress} and
+    the notation of section~\ref{sec:stress} are retained.
+
+    We use~\cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} in the following form.
+    Suppose $1 \le m \le d$ are integers and $\Psi \subseteq \Hom(\R^d,\R^d)$ is non-empty,
+    compact and convex, with
+    \begin{displaymath}
+        \lambda = \inf \{ \sigma_m(X) : X \in \Psi \} > 0 \,, \qquad
+        \Lambda = \sup \{ \sigma_1(X) : X \in \Psi \} \,.
+    \end{displaymath}
+    Then there is $0 < \Gamma < \infty$, depending only on $d$, $\lambda$ and $\Lambda$, with the
+    following property. Suppose $M \subseteq \R^d$ is a Borel set with $\HM^m(M) < \infty$,
+    $\vartheta : M \to [0, \infty)$ is $\HM^m \restrict M$ summable, $X : M \to \Psi$ is $\HM^m
+    \restrict M$ measurable, and $\zeta : \ccspace{\R^d,\Hom(\R^d,\R^d)} \to \R$ is the linear
+    functional given by
+    \begin{displaymath}
+        \zeta(F) = \textint{M}{} \vartheta \, F \bullet X \ud \HM^m
+        \quad \text{for $F \in \ccspace{\R^d,\Hom(\R^d,\R^d)}$} \,.
+    \end{displaymath}
+    Suppose moreover that $\nu : \ccspace{\R^d,\R^d} \to \R$ is a linear functional with
+    \begin{equation}
+        \label{eq:DGPR:sup}
+        \sup \bigl\{ \nu(g) : g \in \ccspace{\R^d,\R^d},\ |g(y)| \le 1 \text{ for $y \in
+        \R^d$} \bigr\} < \infty \,.
+    \end{equation}
+    If $f \in \ccspace{\R^d}^+$, $\sup f > 0$, $\xi \in \ccspace{\R^d,\R^d}$ and $|\xi| \le f$,
+    then $|(\sup f)^{-1} \xi| \le 1$. Hence $\nu$ satisfies the hypothesis imposed on $T$
+    in~\ref{mr:push}, with $W = \R^d$, \rocq{hsys_4_1_variation_hypotheses}, and
+    $\|\nu\|(\R^d)$ equals the supremum in~\eqref{eq:DGPR:sup}
+    by~\ref{mr:push}\eqref{eq:stress:variation}, \rocq{hsys_4_1_total_variation}. Suppose
+    finally that
+    \begin{equation}
+        \label{eq:DGPR:div}
+        \zeta(\uD g) = - \nu(g)
+        \quad \text{for $g \in \dspace{\R^d}{\R^d}$} \,.
+    \end{equation}
+    Then
+    \begin{equation}
+        \label{eq:DGPR}
+        \textint{M}{} \vartheta \ud \HM^m \le \Gamma \, \HM^m(M)^{1/m} \, \|\nu\|(\R^d) \,.
+    \end{equation}
+    This is \rocq{hsys_4_1} of \file{HsysDgprVariation.v}, deduced from \rocq{hsys_4_1_bound}
+    of \file{HsysDgpr.v}, in which $\|\nu\|(\R^d)$ is replaced by an upper bound $B$ of the
+    supremum in~\eqref{eq:DGPR:sup}. The constant $\Gamma$ is \rocq{hsys_dgpr_constant d lam
+    Lam}, that is, \rocq{dgpr_compact_case_constant d (dgpr_upper_entropy_constant d lam (sqrt d
+    * Lam))}, positive by \rocq{hsys_dgpr_constant_gt0}. The proof of \rocq{hsys_4_1_bound}
+    applies \rocq{dgpr_theorem_1_1_rectifiable} with $K = \Psi$ and with the bound
+    $d^{1/2}\Lambda$ of the Hilbert--Schmidt norm, since $|X| \le d^{1/2} \|X\| = d^{1/2}
+    \sigma_1(X)$ by~\cite[1.7.9]{Federer1969}, \rocq{hom_operator_norm_comparison}, and
+    \rocq{hsys_sv_one}. The functional $\nu$ enters through its restriction to
+    $\dspace{\R^d}{\R^d}$, \rocq{hsys_test_restriction}, and the measure of
+    \rocq{dgpr_bounded_variation_measure}, by~\cite[2.5.14, 4.1.5]{Federer1969}; the integrals
+    with respect to $(\HM^m \restrict M) \restrict \vartheta$ are converted
+    by~\cite[2.4.10]{Federer1969}, \rocq{measure_density_integral_iff}.
+
+    For $m = n$, $d = n+1$ and $\Psi = \Psi_\kappa$ with $n^{n/2} \le \kappa < \infty$,
+    \ref{lem:K} gives $\lambda \ge (2 \kappa^2)^{-1}$ and $\Lambda \le 1$,
+    \rocq{hsys_Psi_dgpr_hypotheses} and \rocq{hsys_Psi_properties}. We write $\Gamma_\kappa$ for
+    the corresponding constant~$\Gamma$; it depends only on $n$ and~$\kappa$. This is
+    \rocq{hsys_Gamma n kappa} $=$ \rocq{hsys_dgpr_constant n.+1 (2 kappa\textasciicircum{}2)\textasciicircum{}-1 1} of
+    \file{HsysLowerMassSetup.v}, positive by \rocq{hsys_Gamma_gt0}.
+\end{miniremark}
+
+\begin{remark*}[Option R]
+    See the section \emph{4.1: Option R (rectifiable $M$)} of \file{divergences.md} and the
+    introduction. The declarations \rocq{hsys_4_1_bound} and \rocq{hsys_4_1} carry the
+    additional hypothesis \rocq{is_countably_measure_m_rectifiable HK m M}: the set $M$ is
+    countably $(\HM^m,m)$ rectifiable. The reason is that \file{DPGPR2026} formalises
+    \cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} only for such sets, as
+    \rocq{dgpr_theorem_1_1_rectifiable}. In \ref{lem:lower-mass} the inequality is applied to subsets of the set
+    $M$ of~\ref{lem:structure}, which are rectifiable by the additional conclusion of
+    \rocq{hsys_3_10}, \rocq{countably_measure_rectifiable_subset}. Two further differences of
+    form do not weaken the statement: $\lambda$ and $\Lambda$ enter as bounds, $0 < \lambda \le
+    \sigma_m(X)$ and $\sigma_1(X) \le \Lambda$ for $X \in \Psi$, instead of as the exact infimum
+    and supremum; and in \rocq{hsys_4_1_bound} the total variation $\|\nu\|(\R^d)$ is replaced
+    by an arbitrary upper bound $B$ of the supremum in~\eqref{eq:DGPR:sup}, the least such bound
+    being $\|\nu\|(\R^d)$ by \ref{mr:push}(2). Hypothesis~\eqref{eq:DGPR:div} is stated for every $g \in
+    \dspace{\R^d}{\R^d}$ and its differential $\uD g$.
+\end{remark*}
+
+\begin{miniremark}
+    \label{mr:DGPR:language}
+    In~\cite{DePhilippisGennaioliPigatiRindler2026}, linear maps are represented by their
+    coefficients with respect to the standard basis. In that language $\sigma_k$ is the $k$-th
+    singular value and $\bullet$ is the Hilbert--Schmidt product. Moreover,
+    \cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} is formulated for vector valued
+    measures. To the functional $\zeta$ of~\ref{mr:DGPR} corresponds the measure with values in
+    $\Hom(\R^d,\R^d)$ assigning $\textint{E \cap M}{} \vartheta X \ud \HM^m$ to each Borel set $E
+    \subseteq \R^d$. To $\nu$ corresponds the $\R^d$ valued measure assigning $\textint{E}{}
+    \eta(y)^*(1) \ud \|\nu\| y$ to $E$, where $\eta$ is the map
+    of~\ref{mr:push}\eqref{eq:stress:polar} with $T = \nu$. Since $\eta(y)^*(1) \bullet w =
+    \eta(y)(w)$ for $w \in \R^d$, \ref{mr:push}\eqref{eq:stress:polar} shows that integrating
+    $g \in \ccspace{\R^d,\R^d}$ against this measure with respect to $\bullet$ gives $\nu(g)$.
+    Since $|\eta(y)^*(1)| = \|\eta(y)\| = 1$ for $\|\nu\|$ almost all $y$, the total variation
+    measure of this measure is~$\|\nu\|$. Thus~\ref{mr:DGPR}\eqref{eq:DGPR:div} states that the
+    second measure is the divergence of the first in the sense of distributions.
+\end{miniremark}
+
+\begin{remark*}
+    This translation is realised inside the proof of \rocq{hsys_4_1_bound}: the folder
+    \file{DPGPR2026} states its theorem for linear functionals on $\dspace{\R^d}{\R^d}$, and
+    the measure representing~$\nu$ is supplied by \rocq{dgpr_bounded_variation_measure}. There
+    is no separate declaration.
+\end{remark*}
+
+\begin{miniremark}
+    \label{mr:ode}
+    In the proof of~\ref{lem:lower-mass}, \ref{lem:ode} is applied to $f(t) = \mu_\rho \, \oball
+    at$ with $c = 2 n^{-1/2} \Gamma_\kappa$ and $b = h n^{-n/2} / 2$.
+    There~\ref{lem:ode}\eqref{eq:ode:hyp} follows from~\ref{mr:DGPR}\eqref{eq:DGPR} applied with
+    a cut-off function equal to~$1$ on $\cball at$ and with support in $\oball as$. The term $(s
+    - t)^{-1} (f(s) - f(t))$ bounds the contribution of the gradient of the cut-off function,
+    and the term $b f(s)$ bounds that of~$\tau_\rho$. Where $2 b c f^{1/n} \le 1$, the term $b
+    f$ is absorbed, and the derivative of $f^{1/n}$ is at least $(2nc)^{-1}$. This is the
+    argument of~\cite[5.1.6]{Federer1969}, with~\ref{mr:DGPR} in place of the isoperimetric
+    inequality~\cite[4.4.2(2)]{Federer1969}.
+\end{miniremark}
+
+\begin{remark*}
+    This paragraph explains a strategy; it has no Rocq counterpart.
+\end{remark*}
+
+\begin{lemma}[\rocq{hsys_ode}, \rocq{hsys_ode_b0}; \file{HsysOde.v}]
+    \label{lem:ode}
+    Suppose $0 < r < \infty$, $0 < c < \infty$, $0 \le b < \infty$, $f : (0, r] \to (0,
+    \infty)$ is non-decreasing, and
+    \begin{equation}
+        \label{eq:ode:hyp}
+        f(t) \le c \, f(s)^{1/n} \bigl( b f(s) + (s - t)^{-1} (f(s) - f(t)) \bigr)
+        \quad \text{whenever $0 < t < s \le r$} \,.
+    \end{equation}
+    Then $f(t) \ge \min \{ (2nc)^{-1} t, (2bc)^{-1} \}^n$ for $0 < t \le r$, where $(2bc)^{-1} =
+    \infty$ if $b = 0$.
+\end{lemma}
+
+\begin{proof}
+    Let $F = f^{1/n}$ and $0 < t \le r$. If $2 b c F(t) > 1$, then $f(t) > (2bc)^{-n}$. Suppose
+    $2 b c F(t) \le 1$. We extend $F$ to a non-decreasing function on~$\R$ by setting $F(\tau) =
+    0$ for $\tau \le 0$ and $F(\tau) = F(r)$ for $\tau > r$, \rocq{hsys_ode_extension} and
+    \rocq{hsys_ode_extension_mono}. By~\cite[2.9.19]{Federer1969},
+    \rocq{monotone_stieltjes_derivative_ae}, $F$ has a derivative $F'(\tau) \in \R$ at $\LM^1$
+    almost all $\tau \in \R$, \rocq{hsys_ode_derivative_ae}, and
+    \begin{equation}
+        \label{eq:ode:int}
+        \textint{0}{t} F' \ud \LM^1 \le F(t) - F(0) = F(t) \,,
+    \end{equation}
+    \rocq{hsys_ode_integral}, by \rocq{real_bv_absolute_derivative_interval_integral}
+    of~\cite[2.9.19]{Federer1969}. Suppose $0 < \tau < t$ and $F'(\tau) \in \R$. Then $f$ is
+    continuous at~$\tau$ and has the derivative $f'(\tau) = n F(\tau)^{n-1} F'(\tau)$,
+    \rocq{real_curve_power_derivative}. Letting $s \downarrow \tau$ in~\eqref{eq:ode:hyp} with
+    $\tau$ in place of~$t$, we obtain
+    \begin{displaymath}
+        f(\tau) \le b c F(\tau) f(\tau) + c F(\tau) f'(\tau) \le f(\tau) / 2 + n c f(\tau)
+        F'(\tau) \,,
+    \end{displaymath}
+    where we used $F(\tau) \le F(t)$, $2 b c F(t) \le 1$ and $F(\tau) f'(\tau) = n f(\tau)
+    F'(\tau)$. Since $0 < f(\tau) < \infty$, this gives
+    \begin{equation}
+        \label{eq:ode:diff}
+        F'(\tau) \ge (2nc)^{-1}
+        \quad \text{for $\LM^1$ almost all $\tau \in (0, t)$} \,,
+    \end{equation}
+    \rocq{hsys_ode_derivative_lower}. Combining~\eqref{eq:ode:int} and~\eqref{eq:ode:diff}, we
+    obtain $F(t) \ge (2nc)^{-1} t$, \rocq{hsys_ode_core}. The two cases give
+    \rocq{hsys_ode_min_root} for $b > 0$ and \rocq{hsys_ode_b0_root} for $b = 0$, and the
+    lemma is \rocq{hsys_ode} and \rocq{hsys_ode_b0}.
+\end{proof}
+
+\begin{remark*}
+    See the section \emph{4.4: statement form} of \file{divergences.md}. The declaration
+    \rocq{hsys_ode} is \ref{lem:ode} for $b > 0$, and \rocq{hsys_ode_b0} the case $b = 0$. The function
+    $f$ is a map of $\R$ into $\R$ with the hypotheses of \ref{lem:ode} on $(0, r]$, and $f^{1/n}$ is
+    \rocq{real_power} of~\cite[2.4.12]{Federer1969}.
+\end{remark*}
+
+\begin{miniremark}
+    \label{mr:lower-mass:strategy}
+    The proof of~\ref{lem:lower-mass} applies~\ref{mr:DGPR} to the linear functional mapping
+    $F$ to $\Sigma_\rho(\varphi F)$, where $\varphi$ is a radial cut-off function centred
+    at~$a$. The values of this functional on derivatives are computed
+    from~\ref{mr:regular}\eqref{eq:regular}. The conclusion follows from~\ref{lem:ode}.
+\end{miniremark}
+
+\begin{remark*}
+    This paragraph explains a strategy; it has no Rocq counterpart.
+\end{remark*}
+
+\begin{lemma}[\rocq{hsys_4_6}; \file{HsysLowerMass.v}]
+    \label{lem:lower-mass}
+    Suppose $0 \le R_0 < \infty$, $n^{n/2} \le \kappa < \infty$,
+    \ref{lem:structure}\eqref{eq:structure:hyp} holds, $\rho$ is regular as
+    in~\ref{def:regular}, $a \in \spt \mu_{\rho}$, and $0 < r \le \min \{ \dist(a, K_\rho), |a|
+    - R_0 \}$. Then
+    \begin{displaymath}
+        \mu_{\rho} \, \oball ar \ge (4 n^{1/2} \Gamma_\kappa)^{-n} \min \{ r, h^{-1} \}^n \,,
+    \end{displaymath}
+    where $h^{-1} = \infty$ if $h = 0$.
+\end{lemma}
+
+\begin{proof}
+    Let $f(t) = \mu_{\rho} \, \oball at$ for $0 < t \le r$, \rocq{hsys_lower_mass_f} of
+    \file{HsysLowerMassBound.v}. Then $f$ is non-decreasing, \rocq{hsys_lower_mass_f_mono}, and
+    $0 < f(t) < \infty$ since $a \in \spt \mu_{\rho}$, by the characterisation of the support,
+    \rocq{measure_support_positive_neighborhood}, and \ref{mr:push:measure}, \rocq{hsys_lower_mass_mu_fine}.
+    Since $\dist(a, K_\rho) \ge r$ and $|y| > |a| - r \ge R_0$ for $y \in \oball ar$,
+    \begin{equation}
+        \label{eq:lower-mass:away}
+        \oball ar \cap \bigl( K_\rho \cup \cball 0{R_0} \bigr) = \varnothing \,;
+    \end{equation}
+    in the form used, this is \rocq{hsys_lower_mass_spt_R0} and \rocq{hsys_lower_mass_spt_K} of
+    \file{HsysLowerMassFunctionals.v}. Let $M$, $\theta$ and $X$ be as in~\ref{lem:structure},
+    \rocq{hsys_3_10}, and let $0 < t < s \le r$. Choose a function $\gamma : \R \to \R$ of
+    class~$\infty$ with $0 \le \gamma \le 1$, $\gamma(\tau) = 1$ for $\tau \le t$, $\gamma(\tau)
+    = 0$ for $\tau \ge t + 3(s-t)/4$, and $0 \le - \gamma' \le 2 (s - t)^{-1}$; this is
+    \rocq{hsys_cutoff} of \file{HsysCutoff.v}, obtained by integrating a normalised plateau
+    (\rocq{hsys_plateau}, \rocq{hsys_unit_cutoff_slope}) built from the cut-off function
+    of~\cite[3.1.11]{Federer1969}. Define $\varphi(y) = \gamma(|y - a|)$ for $y \in \R^{n+1}$.
+    Then $\varphi$ is of class~$\infty$, by~\cite[5.2.10]{Federer1969},
+    \rocq{federer_5_2_10_power_smooth}, away from~$a$ and since $\varphi$ is constant near~$a$,
+    $0 \le \varphi \le 1$, $\spt \varphi \subseteq \oball as$, $\varphi(y) = 1$ for $|y - a| \le
+    t$, and
+    \begin{equation}
+        \label{eq:lower-mass:grad}
+        |\grad \varphi(y)| \le 2 (s - t)^{-1} \,, \qquad
+        \grad \varphi(y) = 0 \text{ unless $t < |y - a| < s$} \,;
+    \end{equation}
+    these properties form \rocq{hsys_4_6_cutoff} of \file{HsysRadialCutoff.v}. Let $\zeta :
+    \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})} \to \R$ and $\nu : \ccspace{\R^{n+1},\R^{n+1}}
+    \to \R$ be the linear functionals given by
+    \begin{displaymath}
+        \zeta(F) = \Sigma_\rho(\varphi F) \,, \qquad
+        \nu(g) = \textint{M}{} \theta \, g \bullet X(\grad \varphi) \ud \HM^n - \tau_\rho(\varphi
+        g) \,;
+    \end{displaymath}
+    these are \rocq{hsys_lower_mass_zeta} and \rocq{hsys_lower_mass_nu}, and $\nu$ is linear,
+    \rocq{hsys_lower_mass_nu_linear}. Since $\spt \varphi \subseteq \oball as$,
+    \eqref{eq:lower-mass:away} and~\ref{lem:structure}\eqref{eq:structure} give
+    \begin{equation}
+        \label{eq:lower-mass:rep}
+        \zeta(F) = \textint{M \cap \oball as}{} \varphi \theta \, F \bullet X \ud \HM^n
+        \quad \text{for $F \in \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})}$} \,,
+    \end{equation}
+    \rocq{hsys_lower_mass_rep}. Suppose $g \in \dspace{\R^{n+1}}{\R^{n+1}}$. Then $\varphi g \in
+    \cnt{1}_c(\R^{n+1},\R^{n+1})$, $\spt(\varphi g) \subseteq \oball as \subseteq \R^{n+1}
+    \without K_\rho$, and $\uD(\varphi g) = \varphi \uD g + \uD\varphi \cdot g$,
+    \rocq{hsys_C1c_product}. From~\ref{mr:regular}\eqref{eq:regular},
+    \rocq{hsys_regular_identity}, \ref{mr:notation}\eqref{eq:notation:rank-one},
+    \rocq{hsys_rank_one_gradient}, \eqref{eq:lower-mass:away}
+    and~\ref{lem:structure}\eqref{eq:structure} we infer
+    \begin{displaymath}
+        \zeta(\uD g) = \Sigma_\rho(\uD(\varphi g)) - \Sigma_\rho(\uD\varphi \cdot g) =
+        \tau_\rho(\varphi g) - \textint{M}{} \theta \, g \bullet X(\grad \varphi) \ud \HM^n = -
+        \nu(g) \,;
+    \end{displaymath}
+    this is \rocq{hsys_lower_mass_divergence}, with \rocq{hsys_lower_mass_nu_integral} for the
+    identity $\textint{M}{} \theta \, g \bullet X(\grad \varphi) \ud \HM^n =
+    \Sigma_\rho(\uD\varphi \cdot g)$ and \rocq{hsys_lower_mass_rank_one_KH} for $\uD\varphi
+    \cdot g \in \ccspace{\R^{n+1},\Hom(\R^{n+1},\R^{n+1})}$. By~\ref{lem:K}, $\|X(y)\| =
+    \sigma_1(X(y)) \le 1$ for $y \in M$, \rocq{hsys_sv_one} and \rocq{hsys_lower_mass_X_bound}.
+    Suppose $g \in \ccspace{\R^{n+1},\R^{n+1}}$ and $|g(y)| \le 1$ for $y \in \R^{n+1}$. Then $|g
+    \bullet X(\grad \varphi)| \le |\grad \varphi|$ on~$M$ and $|\varphi g| \le \varphi$.
+    Combining this with~\eqref{eq:lower-mass:grad}, \ref{lem:structure}\eqref{eq:structure}
+    and~\ref{mr:push:measure}\eqref{eq:stress:bounds}, and recalling that $0 \le \varphi \le 1$
+    and $\spt \varphi \subseteq \oball as$, we obtain
+    \begin{multline*}
+        \nu(g) \le 2 (s - t)^{-1} \textint{M \cap \{ y : t < |y - a| < s \}}{} \theta \ud \HM^n
+        + h n^{-n/2} \textint{}{}\varphi \ud \mu_{\rho}
+        \\
+        \le 2 (s - t)^{-1} \bigl( f(s) - f(t) \bigr) + h n^{-n/2} f(s) \,,
+    \end{multline*}
+    \rocq{hsys_lower_mass_nu_bound}, with \rocq{hsys_lower_mass_annulus} for the measure of the
+    annulus. Hence $\nu$ satisfies~\ref{mr:DGPR}\eqref{eq:DGPR:sup}, and, by~\ref{mr:DGPR},
+    $\|\nu\|(\R^{n+1}) \le 2 (s - t)^{-1} ( f(s) - f(t) ) + h n^{-n/2} f(s)$.
+    By~\ref{lem:structure}\eqref{eq:structure}, $\textint{M \cap \oball as}{} \theta \ud \HM^n =
+    f(s) < \infty$. Since $\theta \ge n^{n/2}$ on $M$, we infer $\HM^n(M \cap \oball as) \le
+    n^{-n/2} f(s)$. Since $\varphi(y) = 1$ for $|y - a| \le t$,
+    \ref{lem:structure}\eqref{eq:structure} also gives
+    \begin{displaymath}
+        \textint{M \cap \oball as}{} \varphi \theta \ud \HM^n \ge \textint{M \cap \oball at}{}
+        \theta \ud \HM^n = f(t) \,.
+    \end{displaymath}
+    We apply~\ref{mr:DGPR} with $m = n$, $d = n+1$, $\Psi = \Psi_\kappa$, the Borel set $M \cap
+    \oball as$, the function $\vartheta = \varphi \theta | M \cap \oball as$, the map $X | M
+    \cap \oball as$, and the linear functionals $\zeta$ and~$\nu$; this application is
+    \rocq{hsys_4_1_bound}, with \rocq{hsys_restrict_dominated_summable} for the summability of
+    $\vartheta$ and \rocq{countably_measure_rectifiable_subset} for the rectifiability of $M
+    \cap \oball as$. By~\eqref{eq:lower-mass:rep} and the preceding estimates,
+    \ref{mr:DGPR}\eqref{eq:DGPR} yields
+    \begin{displaymath}
+        f(t) \le \Gamma_\kappa n^{-1/2} f(s)^{1/n} \bigl( 2 (s - t)^{-1} (f(s) - f(t)) + h
+        n^{-n/2} f(s) \bigr) \,,
+    \end{displaymath}
+    \rocq{hsys_lower_mass_step}. This is~\ref{lem:ode}\eqref{eq:ode:hyp} with $c = 2 n^{-1/2}
+    \Gamma_\kappa$ and $b = h n^{-n/2} / 2$. Since $2nc = 4 n^{1/2} \Gamma_\kappa$ and
+    $(2bc)^{-1} = 2 n^{(n+2)/2} (4 n^{1/2} \Gamma_\kappa h)^{-1}$,
+    \rocq{hsys_lower_mass_constants}, \ref{lem:ode} with $t = r$, \rocq{hsys_ode} for $h > 0$
+    and \rocq{hsys_ode_b0} for $h = 0$, yields the conclusion, \rocq{hsys_4_6}.
+\end{proof}
+
+\begin{remark*}
+    See the section \emph{4.6: the cut-off $\varphi$} of \file{divergences.md}. The
+    declaration \rocq{hsys_4_6_cutoff} gives $\varphi$, its differential field of class~$1$, and
+    its gradient, with $\uD\varphi(y)(w) = w \bullet \grad \varphi(y)$; the support of $\varphi$
+    is the closure of $\{ y : \varphi(y) \ne 0 \}$, and its compactness is an added
+    conclusion. The norm is of class~$\infty$ on $\R^{n+1} \without \{0\}$
+    by~\cite[5.2.10]{Federer1969} with exponent~$1$.
+\end{remark*}
+
+\begin{remark*}
+    See the section \emph{4.6: statement form and proof} of \file{divergences.md}. The
+    hypotheses of \ref{mr:stress} are those of \rocq{hsys_3_10}, with the proof \rocq{hP} that defines
+    $\mu_\rho$. Regularity of $\rho$ is $0 < \rho < 1$ together with a map $v$ satisfying
+    \rocq{hsys_sphere_trace H u Du rho v}, and $K_\rho$ is \rocq{hsys_K v rho}. The condition
+    $\dist(a, K_\rho) \ge r$ is written as $r \le |a - k|$ for $k \in K_\rho$, $\min \{ r,
+    h^{-1} \}$ is \rocq{hsys_min_inv r h}, $\Gamma_\kappa$ is \rocq{hsys_Gamma n kappa}, and
+    the conclusion is an inequality of extended real numbers. The estimate leading
+    to~\ref{lem:ode}\eqref{eq:ode:hyp} holds for every $0 < t < s$ such
+    that~\eqref{eq:lower-mass:away} holds on $\oball as$. The identity $\zeta(\uD g) = -\nu(g)$
+    is proved for every $g \in \cnt{1}_c(\R^{n+1},\R^{n+1})$ and applied to the test maps of~\ref{mr:DGPR}
+    through \rocq{hsys_test_C1c}. Only the linearity of $\nu$ is needed. The bound of
+    $\|\nu\|(\R^{n+1})$ does not appear as an intermediate statement, since
+    \rocq{hsys_4_1_bound} takes the bound of $\nu(g)$ for $|g| \le 1$ directly. The integral of
+    $\theta$ over $M \cap \{ y : t < |y-a| < s \}$ equals $\mu_\rho$ of the annulus
+    by~\ref{lem:structure}\eqref{eq:structure}, and is at most $f(s) - f(t)$; the text leaves this step implicit.
+    For $h > 0$ the proof uses $(2bc)^{-1} \ge (4 n^{1/2} \Gamma_\kappa)^{-1} h^{-1}$ instead of
+    the value of $(2bc)^{-1}$.
+\end{remark*}
+
+\begin{theorem}[\rocq{hsys_theorem_4_7}, \rocq{hsys_theorem_4_7_statement},
+    \rocq{hsys_4_7_from_regular_radii}; \file{HsysTheorem47.v}, \file{HsysWeakSolution.v},
+    \file{HsysBounded.v}]
+    \label{thm:bounded}
+    Suppose $0 \le h < \infty$, $H$ and $u$ are as in~\ref{def:hsys}, $0 \le R_0 < \infty$,
+    $n^{n/2} \le \kappa < \infty$, and
+    \begin{displaymath}
+        |\uD u(x)|^n \le \kappa |\J u(x)|
+        \quad \text{for $\LM^n$ almost all $x \in U$ with $|u(x)| > R_0$} \,.
+    \end{displaymath}
+    Then $u \in \Lp{\infty}(\oball 0\rho, \R^{n+1})$ for $0 < \rho < 1$.
+\end{theorem}
+
+\begin{proof}
+    By~\ref{mr:stress}, \rocq{hsys_4_7_of_borel}, we may assume that $u$ and $\uD u$ are Borel maps, and
+    \rocq{hsys_push_hypotheses_of_weak_solution} provides the hypotheses
+    \rocq{hsys_push_hypotheses u Du rho'} for $0 < \rho' < 1$. Let $0 < \rho < 1$.
+    By~\ref{lem:sphere} there is a regular $\rho'$ with $\rho < \rho' < 1$,
+    \rocq{hsys_regular_above}, by~\cite[2.5.17]{Federer1969}. Let
+    \begin{displaymath}
+        c_0 = (4 n^{1/2} \Gamma_\kappa)^{-n} \min \{ 1, h^{-1} \}^n \,, \qquad
+        W = \{ y : |y| \le R_0 + 1 \} \cup \{ y : \dist(y, K_{\rho'}) \le 1 \} \,;
+    \end{displaymath}
+    then $c_0 > 0$, \rocq{hsys_Gamma_gt0} and \rocq{hsys_min_inv_gt0}. Since $K_{\rho'}$ is
+    compact, \rocq{hsys_K_compact_norm}, $W$ is bounded, \rocq{hsys_compact_norm_bounded} of
+    \file{HsysBoundedPacking.v}. If $a \in \spt \mu_{\rho'} \without W$, then $\dist(a,
+    K_{\rho'}) > 1$ and $|a| - R_0 > 1$; hence $\mu_{\rho'} \, \oball a1 \ge c_0$
+    by~\ref{lem:lower-mass}, \rocq{hsys_4_6} with $r = 1$. If $a_1, \ldots, a_N \in \spt
+    \mu_{\rho'} \without W$ and $|a_i - a_j| \ge 2$ for $i \ne j$, then the balls
+    $\oball{a_i}1$ are disjoint, and
+    \begin{displaymath}
+        N c_0 \le \mu_{\rho'}(\R^{n+1}) = \textint{\oball 0{\rho'}}{} |\uD u|^n \ud \LM^n <
+        \infty \,,
+    \end{displaymath}
+    \rocq{hsys_separated_mass}, by~\cite[2.1.2]{Federer1969}, \rocq{measure_disjoint_union}.
+    Choosing such points with $N$ maximal, we obtain $\spt \mu_{\rho'} \without W \subseteq
+    \bigcup_{i=1}^N \oball{a_i}2$. Hence there is $0 < R_1 < \infty$ with $\spt \mu_{\rho'}
+    \subseteq \cball 0{R_1}$; this is \rocq{hsys_support_packing} and
+    \rocq{hsys_4_7_support_bounded} of \file{HsysBoundedTail.v}.
+
+    Choose $\gamma : \R \to \R$ of class~$\infty$ with $\gamma(t) = 0$ for $t \le R_1$ and
+    $\gamma(t) = 1$ for $t \ge R_1 + 1$, and define $\psi : \R^{n+1} \to \R^{n+1}$ by $\psi(y) =
+    \gamma(|y|) \, y$ for $y \in \R^{n+1}$. Then $\psi$ is of class~$\infty$, $\uD\psi$ is
+    bounded, $\uD\psi(y) = 0$ for $|y| \le R_1$, and $\psi(y) = y$ for $|y| \ge R_1 + 1$; this
+    is \rocq{hsys_4_7_psi} of \file{HsysBoundedPsi.v}, with $\gamma = 1 - \gamma_0$ for the
+    function $\gamma_0$ of \rocq{hsys_cutoff}. The proof of~\cite[Lemma~7.5]{Gilbarg2001}
+    applies to vector valued maps, \rocq{gt_7_5_vector_chain_rule_lp}, and shows that $w = \psi
+    \circ u | \oball 0{\rho'}$ belongs to $W^{1,n}(\oball 0{\rho'},\R^{n+1})$ and $\uD w =
+    \uD\psi(u) \circ \uD u$; the restriction of $u$ to $\oball 0{\rho'}$ is
+    \rocq{hsys_vector_sobolev_ball_restrict}, by the definition~\cite[(7.16)]{Gilbarg2001} of
+    weak derivatives, \rocq{giusti_10_3_weak_derivative_restrict}, and
+    \rocq{gt_ball_lp_restriction}. Since $\mu_{\rho'}(\R^{n+1} \without \spt \mu_{\rho'}) = 0$
+    by~\cite[2.2.5]{Federer1969}, \rocq{radon_support_complement_null},
+    \ref{mr:push:measure}\eqref{eq:stress:borel}, \rocq{hsys_3_4_1}, yields
+    \begin{equation}
+        \label{eq:bounded:alt}
+        \text{$\uD u(x) = 0$ or $|u(x)| \le R_1$}
+        \quad \text{for $\LM^n$ almost all $x \in \oball 0{\rho'}$} \,,
+    \end{equation}
+    \rocq{hsys_4_7_alt}, with~\cite[2.4.12]{Federer1969},
+    \rocq{nonnegative_integral_zero_almost_equal}. Hence $\uD w = 0$ at $\LM^n$ almost all
+    points of $\oball 0{\rho'}$. Since $\oball 0{\rho'}$ is convex, the Poincar{\'e}
+    inequality~\cite[(7.45)]{Gilbarg2001}, applied to the components of $w$,
+    \rocq{gt_7_45_ball_zero_gradient_constant}, after the inclusion $\Lp{n}(\oball 0{\rho'})
+    \subseteq \Lp{2}(\oball 0{\rho'})$ of~\cite[p.~95, proof of Corollary~3.1]{Giusti2003},
+    \rocq{giusti_3_4_finite_mass_lp_inclusion} and \rocq{hsys_lp_two_of_lp_n}, yields $c \in
+    \R^{n+1}$ such that $w(x) = c$ for $\LM^n$ almost all $x \in \oball 0{\rho'}$. Since $u(x) =
+    w(x)$ whenever $|u(x)| \ge R_1 + 1$, we obtain $|u(x)| \le \max \{ R_1 + 1, |c| \}$ for
+    $\LM^n$ almost all $x \in \oball 0{\rho'}$. Hence $u \in \Lp{\infty}(\oball 0\rho,
+    \R^{n+1})$; this is \rocq{hsys_4_7_from_lower_mass}. The assembly of the steps is
+    \rocq{hsys_4_7_from_regular_radii}, and the theorem is \rocq{hsys_theorem_4_7} of
+    \file{HsysTheorem47.v}.
+\end{proof}
+
+\begin{remark*}
+    See the sections \emph{4.7: the proof after the lower mass bound} and \emph{4.7: assembly}
+    of \file{divergences.md}. The declaration \rocq{hsys_4_7_from_lower_mass} is the proof from
+    the choice of $W$ onwards, with the lower mass bound as a hypothesis: $\mu_{\rho'} \, \oball
+    a1 \ge c_0$ whenever $a \in \spt \mu_{\rho'}$, $|a - k| > 1$ for $k \in K$, and $|a| - R_0 >
+    1$, for a compact set~$K$ and an arbitrary $c_0 > 0$; it assumes $\rho' \le 1$ and does not
+    use the regularity of~$\rho'$. The declaration \rocq{hsys_4_7_from_regular_radii} takes the
+    first sentence of the proof, the existence of a regular $\rho'$ with $\rho < \rho' < 1$, as a
+    hypothesis, stated for Borel representatives with the hypotheses of \ref{mr:stress}; it has the form of
+    \rocq{hsys_regular_above}. In the packing argument the points form a sequence, and a
+    maximal~$N$ exists, by \rocq{ex_maxnP}, because $N \le \mu_{\rho'}(\R^{n+1}) / c_0$. The
+    map $\psi$ is treated through its components $\psi_j(y) = \gamma(|y|) \, y \bullet e_j$, and
+    \lq\lq$\uD\psi$ is bounded'' is the bound $|\uD \psi_j(y)(e_i)| \le 1 + 2(R_1 + 1)$. The
+    function $\gamma$ satisfies $\gamma(\tau) = 1$ already for $\tau \ge R_1 + 3/4$. The formal
+    chain rule applies to each $\psi_j$, and gives $\uD w = \uD\psi(u) \circ \uD u$ in
+    coordinates. The step from $\textint{\oball 0{\rho'} \cap u^{-1}[\R^{n+1} \without \spt
+    \mu_{\rho'}]}{} |\uD u|^n \ud \LM^n = 0$ to~\eqref{eq:bounded:alt} uses~\cite[2.4.12]{Federer1969}.
+    The inequality~\cite[(7.45)]{Gilbarg2001} is used through its consequence for functions in
+    $W^{1,2}$ of a ball with vanishing weak gradient; for $n = 2$ the spaces $\Lp{n}$ and
+    $\Lp{2}$ coincide.
+
+    The Rocq statement of \ref{thm:bounded}, \rocq{hsys_theorem_4_7_statement} of
+    \file{HsysWeakSolution.v}, reads as follows; here \rocq{X} and \rocq{Z} are $\R^n$ and
+    $\R^{n+1}$, \rocq{U} is \rocq{hsys_ball 0 1}, \rocq{Leb} is $\LM^n$, \rocq{NZ} is the norm of
+    $\R^{n+1}$, and \rocq{Num.sqrt (n\%:R) \textasciicircum{}+ n} is $n^{n/2}$.
+    \begin{small}
+\begin{verbatim}
+Definition hsys_theorem_4_7_statement :=
+  forall (h : R) (H : Z -> R) (u : X -> Z) (Du : X -> Hom X Z)
+      (R0 kappa : R),
+    (2 <= n)%N -> 0 <= h ->
+    hsys_weak_solution h H u Du ->
+    0 <= R0 -> Num.sqrt (n%:R) ^+ n <= kappa ->
+    measure_almost_everywhere_on Leb (U `&` [set x | R0 < NZ (u x)])
+      [set x | hsys_hom_norm (Du x) ^+ n <= kappa * NZ (hsys_map_J Du x)] ->
+    forall rho : R, 0 < rho < 1 ->
+      hsys_essentially_bounded (hsys_ball 0 rho) u.
+\end{verbatim}
+    \end{small}
+\end{remark*}
+
+\section{External results and dependencies}
+\label{sec:summary}
+
+\begin{miniremark}
+    \label{mr:summary}
+    This section collects the external results used by the formalisation
+    (Table~\ref{tab:external}), the dependencies of the items of
+    sections~\ref{sec:notation}--\ref{sec:bounded} (Table~\ref{tab:dependencies}), which agree
+    with the dependency graph in section~3 of \file{Kolasinski2026hsys/PLAN.md}, and the
+    correspondence of items and Rocq declarations (Table~\ref{tab:correspondence}). Items of
+    Federer's book are used through the library \file{Federer}; the principal ones are
+    named in the annotations of the proofs.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{mr:summary:external}
+    Table~\ref{tab:external} lists, for each external result, its source, its locator in the
+    source, the folder of the repository that formalises it, and the declarations used. The
+    restriction of weak derivatives to an open subset is immediate from the
+    definition~\cite[(7.16)]{Gilbarg2001}; its declaration lies in \file{Giusti2003}. The
+    declarations \rocq{gt_7_2_restriction_lp_bound} and \rocq{gt_ball_lp_restriction}, on the
+    restriction of $\Lp{p}$ functions to subsets, are auxiliary results of \file{GT2001}.
+\end{miniremark}
+
+\begin{longtable}{L{0.18\textwidth}L{0.18\textwidth}L{0.17\textwidth}L{0.35\textwidth}}
+    \caption{External results.}
+    \label{tab:external}
+    \\
+    Source & Locator & Folder & Declarations \\ \hline
+    \endfirsthead
+    Source & Locator & Folder & Declarations \\ \hline
+    \endhead
+    \cite{Hajlasz2000} & Theorem~12, p.~237 & \file{Hajlasz2000} &
+    \rocq{hajlasz_theorem_12_closed_sets}, \rocq{hajlasz_theorem_12_area_nonnegative},
+    \rocq{hajlasz_theorem_12_area_summable} \\
+    \cite{Giaquinta1998} & Chap.~2, Sec.~4.3, Lemma~1, p.~232 & \file{Giaquinta1998} &
+    \rocq{gms_4_3_lemma_1_coordinate_holder}, \rocq{gms_holder_exponent} \\
+    \cite{Gilbarg2001} & (7.13), Lemma~7.2 & \file{GT2001} &
+    \rocq{gt_7_2_lone_regularisations_vanish}, \rocq{gt_7_3_compact_interior_margin} \\
+    \cite{Gilbarg2001} & Lemma~7.5 & \file{GT2001} & \rocq{gt_7_5_vector_chain_rule_lp},
+    \rocq{gt_7_5_vector_chain_rule_lp_bounded} \\
+    \cite{Gilbarg2001} & (7.18) & \file{GT2001} & \rocq{gt_7_5_vector_cutoff_product},
+    \rocq{gt_7_5_cutoff_product_differential} \\
+    \cite{Gilbarg2001} & section~7.5, p.~153 & \file{GT2001} &
+    \rocq{gt_7_5_vector_cutoff_zero_extension}, \rocq{gt_7_5_cutoff_zero_extension_differential},
+    \rocq{is_vector_sobolev_map}, \rocq{is_vector_zero_trace_sobolev_map} \\
+    \cite{Gilbarg2001} & (7.45) & \file{GT2001} & \rocq{gt_7_45_ball_zero_gradient_constant} \\
+    \cite{Gilbarg2001} & (7.16) & \file{Giusti2003} &
+    \rocq{giusti_10_3_weak_derivative_restrict} \\
+    \cite{Gilbarg2001} & Lemma~7.2 (auxiliary) & \file{GT2001} &
+    \rocq{gt_7_2_restriction_lp_bound}, \rocq{gt_ball_lp_restriction} \\
+    \cite{Giusti2003} & p.~95, proof of Corollary~3.1 & \file{Giusti2003} &
+    \rocq{giusti_3_4_finite_mass_lp_inclusion} \\
+    \cite{DePhilippisGennaioliPigatiRindler2026} & Theorem~1.1, rectifiable $M$ &
+    \file{DPGPR2026} & \rocq{dgpr_theorem_1_1_rectifiable}, \rocq{dgpr_main_hypotheses},
+    \rocq{dgpr_bounded_variation_measure}, \rocq{dgpr_compact_case_constant},
+    \rocq{dgpr_upper_entropy_constant} \\
+    \cite{DePhilippisGennaioliPigatiRindler2026} & section~2, singular values &
+    \file{DPGPR2026} & \rocq{dgpr_sv}, \rocq{dgpr_sv_lower} \\
+    \cite{Allard1972} & 2.3(4) & \file{DPGPR2026} & \rocq{dgpr_rank_one},
+    \rocq{dgpr_rank_one_inner} \\
+    \cite{DunfordSchwartz1958} & V.8.4 & \file{Federer1969} &
+    \rocq{compact_metric_function_space_separable} \\
+    \cite{DunfordSchwartz1958} & I.6.12 & \file{Federer1969} & \rocq{metric_subset_separable} \\
+\end{longtable}
+
+\begin{miniremark}
+    \label{mr:summary:dependencies}
+    Table~\ref{tab:dependencies} lists, for each item needed by~\ref{thm:bounded}, the items of
+    this note and the external results it uses. Paragraph~\ref{def:jacobian} is a definition; \ref{mr:distortion}, \ref{mr:sphere:strategy}, \ref{mr:structure:strategy},
+    \ref{mr:ode} and \ref{mr:lower-mass:strategy} explain strategies, and \ref{mr:DGPR:language} is realised by the proof of \ref{mr:DGPR}. The new lemmas are
+    the cut-off functions of \ref{lem:lower-mass}, \rocq{hsys_cutoff} and \rocq{hsys_4_6_cutoff}, used also
+    in~\ref{thm:bounded}.
+\end{miniremark}
+
+\begin{longtable}{L{0.08\textwidth}L{0.36\textwidth}L{0.47\textwidth}}
+    \caption{Dependencies of the items.}
+    \label{tab:dependencies}
+    \\
+    Item & Items used & External results \\ \hline
+    \endfirsthead
+    Item & Items used & External results \\ \hline
+    \endhead
+    2.1 & -- & \cite[1.7.4--1.7.9, 3.2.1]{Federer1969}, \cite[2.2, 2.3]{Allard1972}
+    (\file{DPGPR2026}) \\
+    2.2 & 2.1 & \cite[V.8.4, I.6.12]{DunfordSchwartz1958} \\
+    2.4 & 2.1, 2.3 & \cite[(7.16), section~7.5]{Gilbarg2001} \\
+    2.5 & 2.1 & \cite[1.7.3, 1.7.5, 1.7.9]{Federer1969}, arithmetic and geometric means \\
+    2.7, 2.8 & 2.1, 2.5(2) & \cite[1.7.3]{Federer1969}, \rocq{dgpr_sv} \\
+    3.1 & 2.4 & \cite[2.3.6]{Federer1969}, \cite[Lemma~7.2]{Gilbarg2001} \\
+    3.2 & -- & \cite[2.4.7, 2.5.12, 2.5.14, 4.1.5]{Federer1969} \\
+    3.3, 3.4 & 2.5(1), 3.1, 3.2 & \cite[2.2.2(1), 2.4.7, 2.5.6, 2.5.13, 2.5.14]{Federer1969} \\
+    3.6 & 2.1(2), 2.2, 2.4, 3.4(2) & \cite[Lemma~7.5, (7.13), Lemma~7.2, (7.18)]{Gilbarg2001},
+    \cite[Chap.~2, Sec.~4.3, Lemma~1]{Giaquinta1998},
+    \cite[2.4.11, 2.4.12, 2.5.17, 2.6.2, 2.6.4, 2.9.12, 2.9.13, 3.2.13]{Federer1969} \\
+    3.7, 3.8 & 3.6 & \cite[4.1.31(2)]{Federer1969} \\
+    3.10 & 2.1, 2.5(1), 2.7, 2.8, 3.4 & \cite[Theorem~12]{Hajlasz2000},
+    \cite[section~7.5]{Gilbarg2001}, \cite[2.1.1, 2.2.3, 2.10.2(1), 3.1.23, 3.2.3(2),
+    3.2.14]{Federer1969} \\
+    4.1 & 2.8, 3.2(2) & \cite[Theorem~1.1]{DePhilippisGennaioliPigatiRindler2026} (rectifiable
+    case), \cite[1.7.9, 2.4.10]{Federer1969} \\
+    4.4 & -- & \cite[2.9.19]{Federer1969} \\
+    4.6 & 2.1(2), 2.8, 3.2, 3.4(2), 3.8(1), 3.10, 4.1, 4.4 & \cite[2.2.1, 3.1.11,
+    5.2.10]{Federer1969} \\
+    4.7 & 3.1, 3.4(1), 3.6, 3.7, 3.8, 4.6 & \cite[Lemma~7.5, (7.16), (7.45)]{Gilbarg2001},
+    \cite[p.~95]{Giusti2003}, \cite[2.1.2, 2.2.5, 2.4.12, 2.5.17]{Federer1969} \\
+\end{longtable}
+
+\begin{miniremark}
+    \label{mr:summary:correspondence}
+    Table~\ref{tab:correspondence} lists the principal Rocq declarations of each item and their
+    files, in the folder \file{Kolasinski2026hsys/theories}.
+\end{miniremark}
+
+\begin{longtable}{L{0.07\textwidth}L{0.51\textwidth}L{0.33\textwidth}}
+    \caption{Correspondence of items and declarations.}
+    \label{tab:correspondence}
+    \\
+    Item & Declarations & File \\ \hline
+    \endfirsthead
+    Item & Declarations & File \\ \hline
+    \endhead
+    2.1 & \rocq{hsys_J}, \rocq{hsys_Y}, \rocq{hsys_hom_inner}, \rocq{hsys_hom_norm},
+    \rocq{hsys_adjoint} & \file{HsysNotation.v} \\
+    & \rocq{hsys_J_norm}, \rocq{hsys_operator_norm_le}, \rocq{hsys_sv_one},
+    \rocq{hsys_rank_one_allard}, \rocq{hsys_rank_one_gradient} & \file{HsysNotationFacts.v} \\
+    & \rocq{hsys_C1c}, \rocq{hsys_C1c_norm}, \rocq{hsys_C1c_product} & \file{HsysC1c.v} \\
+    2.2 & \rocq{hsys_C1c_separable} & \file{HsysSeparable.v} \\
+    2.3 & \rocq{hsys_map_J} & \file{HsysNotation.v} \\
+    2.4 & \rocq{hsys_coefficient}, \rocq{hsys_weak_solution}, \rocq{hsys_essentially_bounded}
+    & \file{HsysWeakSolution.v} \\
+    2.5 & \rocq{hsys_hadamard_amgm}, \rocq{hsys_hadamard_amgm_div},
+    \rocq{hsys_hadamard_smallest_mul}, \rocq{hsys_hadamard_smallest} & \file{HsysHadamard.v} \\
+    2.7 & \rocq{hsys_distortion_generators}, \rocq{hsys_Psi}, \rocq{hsys_Y_Psi} &
+    \file{HsysDistortionSet.v} \\
+    2.8 & \rocq{hsys_Psi_properties}, \rocq{hsys_Psi_compact}, \rocq{hsys_Psi_convex},
+    \rocq{hsys_Psi_nonempty}, \rocq{hsys_Psi_dgpr_hypotheses}, \rocq{hsys_Psi_map_le} &
+    \file{HsysDistortionSet.v} \\
+    3.1 & \rocq{hsys_borel_representatives}, \rocq{hsys_4_7_of_borel} &
+    \file{HsysBorelRepresentatives.v} \\
+    & \rocq{hsys_push_hypotheses} & \file{HsysPushSetting.v} \\
+    & \rocq{hsys_push_hypotheses_of_weak_solution} & \file{HsysPushSummable.v} \\
+    3.2 & \rocq{hsys_variation_measure}, \rocq{hsys_3_2_1}, \rocq{hsys_3_2_2} &
+    \file{HsysVariationMeasure.v} \\
+    & \rocq{hsys_variation_hypotheses}, \rocq{hsys_3_2_2_total} &
+    \file{HsysVariationMeasureUP.v} \\
+    3.3 & \rocq{hsys_mu_value} & \file{HsysPushSetting.v} \\
+    & \rocq{hsys_Sigma_value}, \rocq{hsys_tau_value} & \file{HsysPushBounds.v} \\
+    3.4 & \rocq{hsys_mu_daniell} & \file{HsysPushSetting.v} \\
+    & \rocq{hsys_mu_measure}, \rocq{hsys_3_4_1}, \rocq{hsys_3_4_image},
+    \rocq{hsys_mu_measure_finite} & \file{HsysPushMeasure.v} \\
+    & \rocq{hsys_3_4_2_Sigma}, \rocq{hsys_3_4_2_tau}, \rocq{hsys_3_4_2_Sigma_sup},
+    \rocq{hsys_3_4_2_tau_sup} & \file{HsysPushBounds.v} \\
+    3.6 & \rocq{hsys_3_6_test}, \rocq{hsys_3_6_test_bounded} & \file{HsysSphereTest.v} \\
+    & \rocq{hsys_3_6_test_statement}, \rocq{hsys_3_6_test_bounded_statement} &
+    \file{HsysSphereTestStatement.v} \\
+    & \rocq{hsys_3_6_sphere}, \rocq{hsys_sphere_extend}, \rocq{hsys_regular_above} &
+    \file{HsysSphere.v} \\
+    & \rocq{hsys_3_6_sphere_ae} & \file{HsysSphereAe.v} \\
+    & \rocq{hsys_trace_continuous}, \rocq{hsys_representative_ae} &
+    \file{HsysSphereTrace.v} \\
+    & \rocq{hsys_polar_ball}, \rocq{hsys_sphere_integral} & \file{HsysSpherePolar.v} \\
+    & \rocq{hsys_sphere_integrand}, \rocq{hsys_sphere_integrand_bound},
+    \rocq{hsys_sphere_hausdorff_finite} & \file{HsysSphereIntegrand.v} \\
+    & \rocq{hsys_Sigma_tau_continuous} & \file{HsysSphereContinuity.v} \\
+    & \rocq{hsys_gt_7_2_interval} & \file{HsysSphereRegularise.v} \\
+    & \rocq{hsys_sphere_representative_ae}, \rocq{hsys_sphere_power_summable} &
+    \file{HsysSphereRepresentative.v} \\
+    3.7 & \rocq{hsys_sphere}, \rocq{hsys_beta_value}, \rocq{hsys_sphere_trace} &
+    \file{HsysSphereValues.v} \\
+    & \rocq{hsys_regular}, \rocq{hsys_K} & \file{HsysRegular.v} \\
+    3.8 & \rocq{hsys_K_compact}, \rocq{hsys_K_compact_norm}, \rocq{hsys_regular_identity} &
+    \file{HsysRegular.v} \\
+    & \rocq{hsys_regular_unique}, \rocq{hsys_sphere_open_positive} &
+    \file{HsysRegularUnique.v} \\
+    3.10 & \rocq{hsys_3_10} & \file{HsysStructure.v} \\
+    & \rocq{hsys_structure_M_rectifiable} & \file{HsysStructureRectifiable.v} \\
+    4.1 & \rocq{hsys_dgpr_constant}, \rocq{hsys_4_1_bound} & \file{HsysDgpr.v} \\
+    & \rocq{hsys_4_1} & \file{HsysDgprVariation.v} \\
+    & \rocq{hsys_Gamma}, \rocq{hsys_Gamma_gt0} & \file{HsysLowerMassSetup.v} \\
+    4.4 & \rocq{hsys_ode}, \rocq{hsys_ode_b0} & \file{HsysOde.v} \\
+    4.6 & \rocq{hsys_cutoff} & \file{HsysCutoff.v} \\
+    & \rocq{hsys_4_6_cutoff} & \file{HsysRadialCutoff.v} \\
+    & \rocq{hsys_lower_mass_step}, \rocq{hsys_lower_mass_nu_bound} &
+    \file{HsysLowerMassBound.v} \\
+    & \rocq{hsys_lower_mass_divergence}, \rocq{hsys_lower_mass_rep} &
+    \file{HsysLowerMassFunctionals.v} \\
+    & \rocq{hsys_4_6} & \file{HsysLowerMass.v} \\
+    4.7 & \rocq{hsys_support_packing} & \file{HsysBoundedPacking.v} \\
+    & \rocq{hsys_4_7_psi} & \file{HsysBoundedPsi.v} \\
+    & \rocq{hsys_4_7_alt}, \rocq{hsys_4_7_from_lower_mass} & \file{HsysBoundedTail.v} \\
+    & \rocq{hsys_4_7_from_regular_radii} & \file{HsysBounded.v} \\
+    & \rocq{hsys_theorem_4_7_statement} & \file{HsysWeakSolution.v} \\
+    & \rocq{hsys_theorem_4_7} & \file{HsysTheorem47.v} \\
+\end{longtable}
+
+\bibliographystyle{halpha}
+\bibliography{blueprint}
+
+\end{document}
+
+% Local Variables:
+% coding: utf-8
+% eval: (custom-set-variables  '(LaTeX-indent-level 4) '(LaTeX-item-indent -4) '(indent-tabs-mode nil))
+% eval: (ispell-change-dictionary "british")
+% End:

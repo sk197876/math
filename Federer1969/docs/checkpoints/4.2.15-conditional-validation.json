@@ -1,0 +1,85 @@
+{
+  "item": "4.2.15, conditional on the statement of 4.2.10",
+  "status": "complete under the statement of 4.2.10 (an explicit hypothesis); unconditional once 4.2.10 is registered",
+  "scope": "Federer 4.2.15, pp. 411-413: if T in N_m(R^n), m > 0, boundary T = 0, and for each a in R^n the boundary of T restricted to B(a,r) is in R_(m-1)(R^n) for L^1 almost all r > 0, then T in R_m(R^n). The endpoint federer_4_2_15_of_isoperimetric assumes isoperimetric_4_2_10_statement (the printed 4.2.10, p. 408, gamma = 2 n^(2m+2)) in degree m-1 in R^n and in R^m. Also: comment-only correction of theories/CubicalRetractionChambers.v (the book prints 'since Xi is countable', p. 404).",
+  "modules_in_dependency_order": [
+    "BoundaryRectifiabilityIsoperimetric",
+    "BoundaryRectifiabilityBallSlice",
+    "BoundaryRectifiabilityMonotone",
+    "BoundaryRectifiabilityCone",
+    "BoundaryRectifiabilityRetraction",
+    "BoundaryRectifiabilityBallMass",
+    "BoundaryRectifiabilityLocalReplacement",
+    "BoundaryRectifiabilityFiniteFamily",
+    "BoundaryRectifiabilityDensityNull",
+    "BoundaryRectifiabilityCarrier",
+    "BoundaryRectifiabilityChartCover",
+    "BoundaryRectifiabilityChartInverse",
+    "BoundaryRectifiabilityTopDegree",
+    "BoundaryRectifiabilityChartImage",
+    "BoundaryRectifiabilityReplacementSum",
+    "BoundaryRectifiabilityChartSequence",
+    "BoundaryRectifiabilityBallCover",
+    "BoundaryRectifiabilityApproximation",
+    "BoundaryRectifiabilityTheorem"
+  ],
+  "leaf_modules": [
+    "BoundaryRectifiabilityTheorem",
+    "CubicalRetractionChambers"
+  ],
+  "endpoints": [
+    "Federer.BoundaryRectifiabilityBallSlice.ball_restriction_boundary_slice",
+    "Federer.BoundaryRectifiabilityBallSlice.ball_restriction_boundary_mass",
+    "Federer.BoundaryRectifiabilityMonotone.monotone_derivative_below_slope",
+    "Federer.BoundaryRectifiabilityCone.point_cone_boundary_cycle",
+    "Federer.BoundaryRectifiabilityCone.point_cone_mass_bound",
+    "Federer.BoundaryRectifiabilityRetraction.ball_retraction_filling",
+    "Federer.BoundaryRectifiabilityBallMass.isoperimetric_power_bound",
+    "Federer.BoundaryRectifiabilityLocalReplacement.ball_local_replacement",
+    "Federer.BoundaryRectifiabilityFiniteFamily.restriction_family_action_bound",
+    "Federer.BoundaryRectifiabilityDensityNull.zero_density_null",
+    "Federer.BoundaryRectifiabilityDensityNull.positive_upper_density_ae",
+    "Federer.BoundaryRectifiabilityCarrier.rectifiable_carrier",
+    "Federer.BoundaryRectifiabilityChartCover.chart_cover",
+    "Federer.BoundaryRectifiabilityChartInverse.chart_inverse_extension",
+    "Federer.BoundaryRectifiabilityTopDegree.top_degree_rectifiable",
+    "Federer.BoundaryRectifiabilityChartImage.chart_pushforward_rectifiable",
+    "Federer.BoundaryRectifiabilityChartImage.chart_pushforward_mass_bound",
+    "Federer.BoundaryRectifiabilityReplacementSum.restriction_family_replacement_mass",
+    "Federer.BoundaryRectifiabilityChartSequence.chart_sequence",
+    "Federer.BoundaryRectifiabilityBallCover.ball_cover",
+    "Federer.BoundaryRectifiabilityApproximation.ball_piece",
+    "Federer.BoundaryRectifiabilityApproximation.approximation_supported",
+    "Federer.BoundaryRectifiabilityTheorem.federer_4_2_15_of_isoperimetric"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 20,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "BoundaryRectifiabilityTheorem is the only leaf of the 19 new modules (rocq dep); CubicalRetractionChambers was recompiled after the comment change."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 20,
+      "affected_modules": 20,
+      "entries": 37016,
+      "old_entries": 36993,
+      "audited": 28,
+      "audited_old": 5,
+      "audited_new": 23,
+      "unresolved_names": 0,
+      "closed": 1,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    },
+    "note": "The 5 old entries of CubicalRetractionChambers were re-audited with unchanged results; the one closed result is the old entry federer_4_2_6_cube_chamber_count. The 23 new entries are appended to docs/assumptions.log."
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules, and none matches an old unqualified entry of tests/Assumptions.v; the short names shared with registered modules are Local Notation or Let. The audit shows only the boolp axioms. The statement of 4.2.10 is not an axiom: it enters only as an explicit hypothesis of federer_4_2_15_of_isoperimetric."
+}

@@ -1,0 +1,41 @@
+{
+  "item": "4.1.26",
+  "status": "passed",
+  "scope": "Federer 4.1.26, pp. 383-384: for a Lipschitzian f from R^m to R^m and a bounded Lebesgue measurable set A, the signed degree (degree f|A)(y), the exact signed numerical sum of sign det Df over the fibre A intersect f^{-1}{y}, exists for Lebesgue almost all y; f_#(E^m restricted to A) = E^m restricted to (degree f|A); the degree is Lebesgue almost constant on each component of R^m minus f(Bdry A); for connected A with f(A) disjoint from f(Bdry A) it is almost constant on f(A); and, if f|A is univalent, sign det Df is almost constant on A intersect {J_m f > 0}. Every dimension, including R^0, is retained.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 35,
+    "affected_modules": 35,
+    "entries": 34469,
+    "old_entries": 34403,
+    "audited": 66,
+    "audited_old": 0,
+    "audited_new": 66,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 34403,
+  "new_theories": 34,
+  "kernel_consumers": [
+    "Federer.LipschitzDegree",
+    "FedererTests.LipschitzDegreeEndpointExamples"
+  ],
+  "notes": [
+    "No source correction or new hypothesis is needed. The published corrections on p. 383 line 16 and p. 384 line 19 belong to 4.1.25 and 4.1.27."
+  ]
+}

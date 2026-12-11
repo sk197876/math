@@ -1,0 +1,48 @@
+{
+  "item_code": "341",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 11,
+        "affected_modules": 11,
+        "entries": 23245,
+        "old_entries": 23207,
+        "audited": 38,
+        "audited_old": 0,
+        "audited_new": 38,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.CriticalValueProblemExamples"
+  ],
+  "theories": [
+    "FiniteSourceLinearRank",
+    "CriticalValueLociUP",
+    "CriticalValueLociExistence",
+    "CriticalValueLociSealed",
+    "CriticalValueLoci",
+    "CriticalValueDegreeUP",
+    "CriticalValueDegreeExistence",
+    "CriticalValueDegreeSealed",
+    "CriticalValueDegree",
+    "CriticalValueProblem"
+  ],
+  "regressions": 3,
+  "scope": "3.4.1: formal problem and announced scalar, original critical sets, rank existence for arbitrary targets, and source account. The upper theorem and sharpness remain obligations of 3.4.3 and 3.4.4."
+}

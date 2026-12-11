@@ -1,0 +1,775 @@
+
+@@ ctx Allard.AllardGrassmann :: 1
+> Section Euclidean.
+The section~\rc{Euclidean} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation hH := (hom_inner_productP hBn hBn hbn).
+The abbreviation `hH` stands for the proof that the inner product $A \bullet B$ of $\Hom(\R^{\adim},\R^{\adim})$ is an~inner product.
+
+> Local Notation HE := (inner_metric_space hH).
+The abbreviation `HE` stands for $\Hom(\R^{\adim},\R^{\adim})$ as a~metric space, with the distance
+$|S - T|$ given by the inner product $S \bullet T$.
+
+
+@@ Allard.AllardGrassmann :: orthogonal_projectors
+> Definition orthogonal_projectors : set HE := [set S | is_orthogonal_projector hBn hbn k S].
+The set $\pgrass{\adim}{\vdim}$ of~\cite[2.3]{Allard1972}, as a~subset of
+$\Hom(\R^{\adim},\R^{\adim})$: the set of all~$S$ satisfying `is_orthogonal_projector`. The type
+`HE` is $\Hom(\R^{\adim},\R^{\adim})$ with the metric induced by the inner product $A \bullet B$.
+
+@@ Allard.AllardGrassmann :: projection_grassmann
+> Definition projection_grassmann : metricType R :=
+> [the metricType R of @metric_subset R HE orthogonal_projectors].
+The set `orthogonal_projectors` as a~metric space of its own: the type `metric_subset` of the
+members of the set, with the distance $|S - T|$ of the ambient space. The notation
+\rc{[the metricType R of T]} selects the canonical metric structure of the type~`T`.
+
+@@ Allard.AllardGrassmann :: projection_grassmannP
+> Lemma projection_grassmannP
+The underlying linear map of a~member of the type `projection_grassmann` is an~orthogonal
+projector of trace~$\vdim$.
+
+> (S : projection_grassmann) :
+The variable~$S$ is a~member of the type `projection_grassmann`, that is, a~member of
+$\pgrass{\adim}{\vdim}$.
+
+> is_orthogonal_projector hBn hbn k (set_val S : Hom Rn Rn).
+The conclusion states that the underlying linear map `set_val S`, regarded as a~member of
+$\Hom(\R^{\adim},\R^{\adim})$, satisfies `is_orthogonal_projector` for the Euclidean inner
+product, the standard basis and the trace~$\vdim$.
+
+@@ Allard.AllardGrassmann :: projection_grassmann_of
+> Definition projection_grassmann_of
+The member of the type `projection_grassmann` given by a~linear map~$S$ and a~proof `hS` that
+$S$ is an~orthogonal projector of trace~$\vdim$.
+
+> (S : Hom Rn Rn)
+The map~$S$ is an~endomorphism of~$\R^{\adim}$.
+
+> (hS : is_orthogonal_projector hBn hbn k S) :
+The proof `hS` certifies that $S$ is an~orthogonal projector of trace~$\vdim$.
+
+> projection_grassmann := @exist HE (fun x => x \in orthogonal_projectors) S (mem_set hS).
+The value is the pair formed by~$S$ and the proof `mem_set hS` of $S \in {}$`orthogonal_projectors`,
+built by the constructor `exist` of the type of the members of~`HE` that belong to
+`orthogonal_projectors`.
+
+@@ Allard.AllardGrassmann :: grassmann_bundle
+> Definition grassmann_bundle : metricType R :=
+> [the metricType R of metric_product (inner_metric_space hBn) projection_grassmann].
+The space $\R^{\adim} \times \pgrass{\adim}{\vdim}$ of~\cite[3.1]{Allard1972}, over which
+$\vdim$~dimensional varifolds in~$\R^{\adim}$ are measures. It is the Cartesian product
+`metric_product` of the metric spaces $\R^{\adim}$ and `projection_grassmann`.
+
+@@ ctx Allard.AllardRectifiableVarifolds :: 1
+> Section RectifiableVarifolds.
+The section~\rc{RectifiableVarifolds} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation NX := (inner_norm_real_norm hBn).
+The abbreviation `NX` stands for the proof that the Euclidean norm of~$\R^{\adim}$ is a~norm; other
+files call this proof `hNn`.
+
+> Local Notation GA := (projection_grassmann R n k).
+The abbreviation `GA` stands for $\pgrass{\adim}{\vdim}$ as a~metric space of its own, the type
+`projection_grassmann` with the distance $|S - T|$ of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation HK := (@hausdorff_measure R RnM k).
+The abbreviation `HK` stands for the Hausdorff measure~$\HM^{\vdim}$ over the metric space `RnM`.
+
+
+@@ Allard.AllardRectifiableVarifolds :: approximate_tangent_plane_graph
+> Definition approximate_tangent_plane_graph
+The relation ``$S = \Tan^{\vdim}(\mu,x)$'' between a~point~$x$ and $S \in
+\pgrass{\adim}{\vdim}$.
+
+> (mu : set Rn -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^{\adim}$.
+
+> (x : RnM)
+The point~$x$ belongs to~$\R^{\adim}$, regarded as the metric space `RnM`.
+
+> (S : GA) : Prop :=
+The member~$S$ belongs to the type `GA`, which is $\pgrass{\adim}{\vdim}$.
+
+> measure_approximate_tangent_cone NX mu k x = [set v | exists w, (set_val S : Hom Rn Rn) w = v].
+The relation holds if the approximate tangent cone `measure_approximate_tangent_cone`
+of~\cite[3.2.16]{Federer1969} of~$\mu$ at~$x$ in dimension~$\vdim$ equals the image $\im S = \{
+S(w) : w \in \R^{\adim} \}$ of~$S$. The argument `NX` is the proof that the Euclidean norm is
+a~norm.
+
+@@ Allard.AllardRectifiableVarifolds :: approximate_tangent_plane_functional
+> Lemma approximate_tangent_plane_functional
+At most one~$S$ is related to~$x$ by `approximate_tangent_plane_graph`.
+
+> (mu : set Rn -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^{\adim}$.
+
+> (x : RnM)
+The point~$x$ belongs to~$\R^{\adim}$.
+
+> (S T : GA) :
+The members $S$ and~$T$ belong to $\pgrass{\adim}{\vdim}$.
+
+> approximate_tangent_plane_graph mu x S ->
+The first hypothesis states $S = \Tan^{\vdim}(\mu,x)$.
+
+> approximate_tangent_plane_graph mu x T ->
+The second hypothesis states $T = \Tan^{\vdim}(\mu,x)$.
+
+> S = T.
+The conclusion is the equality of $S$ and~$T$ as members of $\pgrass{\adim}{\vdim}$.
+
+@@ Allard.AllardRectifiableVarifolds :: approximate_tangent_plane
+> Definition approximate_tangent_plane
+The partial function $[ x \mapsto \Tan^{\vdim}(\mu,x) ]$ with values in
+$\pgrass{\adim}{\vdim}$, whose graph is `approximate_tangent_plane_graph`.
+
+> (mu : set Rn -> \bar R) : partial_function RnM GA.
+For a~function~$\mu$ on the subsets of~$\R^{\adim}$ with values in the extended real numbers, the
+value is a~partial function of~$\R^{\adim}$ into $\pgrass{\adim}{\vdim}$ in the sense of
+`partial_function`.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~6, so that the
+constructed term is the content of the definition.
+
+> refine (@Build_partial_function RnM GA (approximate_tangent_plane_graph mu) _).
+The term after \rc{refine} is the content: the partial function built by
+`Build_partial_function` from the graph `approximate_tangent_plane_graph mu`. The hole \rc{\_}
+stands for the proof that the graph is single valued.
+
+> move=> x S T hS hT; exact: approximate_tangent_plane_functional hS hT.
+> Defined.
+The remaining line proves that the graph is single valued, by
+`approximate_tangent_plane_functional`.
+
+@@ Allard.AllardRectifiableVarifolds :: is_locally_rectifiable_set
+> Definition is_locally_rectifiable_set
+The condition of~\cite[3.5]{Allard1972} on a~set $E \subseteq \R^{\adim}$: the conjunction of
+lines 3 and~4.
+
+> (E : set RnM) : Prop :=
+The set~$E$ is a~subset of~$\R^{\adim}$, regarded as the metric space `RnM`.
+
+> measure_measurable HK E /\
+The set~$E$ is $\HM^{\vdim}$~measurable; here `HK` is the Hausdorff measure $\HM^{\vdim}$
+over `RnM`.
+
+> forall K : set RnM, compact K -> is_measure_m_rectifiable HK k (E `&` K).
+The set $E \cap K$ is $(\HM^{\vdim},\vdim)$ rectifiable in the sense
+of~\cite[3.2.14]{Federer1969} for every compact set~$K$.
+
+@@ Allard.AllardRectifiableVarifolds :: set_varifold_preimage
+> Definition set_varifold_preimage
+For $E \subseteq \R^{\adim}$ and $B \subseteq \R^{\adim} \times \pgrass{\adim}{\vdim}$ this is the
+set of the points $x \in E$ at which $\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)$ exists and $(x,
+\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)) \in B$.
+
+> (E : set RnM)
+The set~$E$ is a~subset of~$\R^{\adim}$.
+
+> (B : set GB) : set RnM :=
+The set~$B$ is a~subset of $\R^{\adim} \times \pgrass{\adim}{\vdim}$; the value is a~subset
+of~$\R^{\adim}$.
+
+> [set x | E x /\ exists S, partial_function_graph (approximate_tangent_plane (measure_restrict HK E)) x S /\
+> B (x, S)].
+The point~$x$ belongs to the set if $x \in E$ and some~$S$ satisfies $S =
+\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)$ and $(x,S) \in B$. Here `measure_restrict HK E` is
+$\HM^{\vdim} \restrict E$, and `partial_function_graph` is the graph of the partial function
+`approximate_tangent_plane`. Hence the set is
+\begin{displaymath}
+    E \cap \{ x : \text{$\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)$ exists and $(x,
+    \Tan^{\vdim}(\HM^{\vdim} \restrict E,x)) \in B$} \} \,.
+\end{displaymath}
+
+@@ Allard.AllardRectifiableVarifolds :: is_set_varifold
+> Record is_set_varifold
+The proposition `is_set_varifold E W` states that $W$ is the varifold $\var{}(E)$
+of~\cite[3.5]{Allard1972}, in the form of the two fields of lines 5 and~7--8. Since a~Radon
+measure is determined by its values on Borel sets, the proposition determines~$W$.
+
+> (E : set RnM)
+The set~$E$ is a~subset of~$\R^{\adim}$.
+
+> (W : set GB -> \bar R) : Prop := {
+The function~$W$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> set_varifold_varifold : is_varifold W;
+The field `set_varifold_varifold` states that $W$ is a~varifold.
+
+> set_varifold_borel : forall B : set GB, borel_set B -> W B = HK (set_varifold_preimage E B)
+> }.
+The field `set_varifold_borel` states that $W(B) = \HM^{\vdim}$(`set_varifold_preimage E B`)
+for every Borel set~$B$.
+
+@@ Allard.AllardRectifiableVarifolds :: is_rectifiable_varifold
+> Definition is_rectifiable_varifold
+The proposition `is_rectifiable_varifold V` expresses $V \in \RVar{\vdim}(\R^{\adim})$
+as in~\cite[3.5]{Allard1972}: the conjunction of line~3 and lines 4--7.
+
+> (V : set GB -> \bar R) : Prop :=
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> is_varifold V /\
+The function~$V$ is a~varifold.
+
+> exists (c : nat -> R) (E : nat -> set RnM) (W : nat -> set GB -> \bar R),
+> [/\ forall i, 0 < c i, forall i, is_locally_rectifiable_set (E i),
+> forall i, is_set_varifold (E i) (W i) &
+> forall A, V A = nonnegative_sum [set: nat] (fun i => ((c i)%:E * W i A)%E)].
+There are positive numbers $c_0, c_1, \ldots$, sets $E_0, E_1, \ldots$ satisfying
+`is_locally_rectifiable_set`, and functions $W_0, W_1, \ldots$ with $W_i = \var{}(E_i)$ such that
+\begin{displaymath}
+    V(A) = \textsum{i=0}{\infty} c_i \, W_i(A) \quad \text{for $A \subseteq \R^{\adim} \times
+    \pgrass{\adim}{\vdim}$} \,.
+\end{displaymath}
+The sum is `nonnegative_sum` over the set of all natural numbers. The notation
+\rc{[/\textbackslash{} P, Q, R \& S]} is the conjunction of four propositions.
+
+@@ ctx Allard.AllardVarifolds :: 1
+> Section Varifolds.
+The section~\rc{Varifolds} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+
+@@ Allard.AllardVarifolds :: is_varifold
+> Record is_varifold
+A~$\vdim$~dimensional varifold in~$\R^{\adim}$, as in~\cite[3.1]{Allard1972}: a~measure over
+$\R^{\adim} \times \pgrass{\adim}{\vdim}$ which is a~Radon measure.
+
+> (V : set GB -> \bar R) : Prop := {
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> varifold_measure : is_measure V;
+The field `varifold_measure` states that $V$ is a~measure in the sense
+of~\cite[2.1.2]{Federer1969}, expressed by `is_measure`.
+
+> varifold_radon : is_radon_measure V
+> }.
+The field `varifold_radon` states that $V$ is a~Radon measure in the sense
+of~\cite[2.2.5]{Federer1969}, expressed by `is_radon_measure`.
+
+@@ Allard.AllardVarifolds :: grassmann_bundle_point
+> Definition grassmann_bundle_point
+The projection $[ (x,S) \mapsto x ]$ of $\R^{\adim} \times \pgrass{\adim}{\vdim}$ onto~$\R^{\adim}$.
+
+> (z : GB) : RnM := z.1.
+The value at $z \in \R^{\adim} \times \pgrass{\adim}{\vdim}$ is its first component \rc{z.1},
+a~point of the metric space `RnM`.
+
+@@ Allard.AllardVarifolds :: varifold_weight
+> Definition varifold_weight
+The weight $\|V\|$ of~\cite[3.1]{Allard1972}.
+
+> (V : set GB -> \bar R) : set RnM -> \bar R :=
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$; the weight assigns one to every subset of~$\R^{\adim}$.
+
+> measure_pushforward grassmann_bundle_point V.
+The weight is the image `measure_pushforward` of~$V$ under the projection
+`grassmann_bundle_point`, so that $\|V\|(A) = V ( \{ (x,S) : x \in A \} )$ for $A \subseteq
+\R^{\adim}$.
+
+@@ ctx Allard.AllardOrthogonalProjectors :: 1
+> Section Projectors.
+The section~\rc{Projectors} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Local Notation adj f := (hom_of_linear (inner_adjoint hB hB hb (hom_as_linear f))).
+The abbreviation `adj f` stands for the adjoint $\transpose{f}$ of $f \in \Hom(V,V)$ with respect to
+the inner product~`B`, given by `inner_adjoint`; the maps `hom_as_linear` and `hom_of_linear`
+convert between members of `Hom` and linear maps of MathComp.
+
+> Local Notation tr := (@trace_Hom R (real_two_nonzero R) V (Finite.clone 'I_n _) b hb).
+The abbreviation `tr` stands for the trace on $\Hom(V,V)$ of~\cite[1.4.5]{Federer1969}, given by
+`trace_Hom` for the basis~`b`. Its other arguments are the proof `real_two_nonzero R` of
+$1 + 1 \ne 0$ and the index set `'I_n` with its structure of a~finite type, selected by
+\rc{Finite.clone}.
+
+
+@@ Allard.AllardOrthogonalProjectors :: is_orthogonal_projector
+> Definition is_orthogonal_projector k
+The proposition `is_orthogonal_projector hB hb k S` states that
+\begin{displaymath}
+    S \circ S = S \,, \quad \transpose{S} = S \,, \quad \trace S = k \,.
+\end{displaymath}
+A~symmetric idempotent endomorphism is the orthogonal projection onto its image, and its trace is
+the dimension of the image; this replaces the description of~\cite[2.3]{Allard1972} by subspaces.
+The natural number~$k$ is the prescribed trace. The space~$V$, the inner product~$B$ with its
+proof~`hB`, and the basis~`b` with its proof~`hb` are fixed in the section.
+
+> (S : Hom V V) : Prop :=
+The map~$S$ is an~endomorphism of~$V$.
+
+> [/\ hom_comp S S = S, adj S = S & tr S = k%:R].
+The three conditions are $S \circ S = S$, $\transpose{S} = S$ and $\trace S = k$. The
+abbreviation `adj` is the adjoint `inner_adjoint` with respect to the inner product~$B$, and `tr`
+is the trace `trace_Hom` of~\cite[1.4.5]{Federer1969} for the basis~`b`. The term \rc{k\%:R} is
+the natural number~$k$ as a~member of~`R`.
+
+@@ Allard.AllardHomInnerProduct :: real_two_nonzero
+> Lemma real_two_nonzero
+In a~field of real numbers $1 + 1 \ne 0$. This proof is an~argument of the trace.
+
+> (R : realType) :
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (1 + 1 : R) != 0.
+The conclusion is $1 + 1 \ne 0$ in~`R`, stated as a~truth value.
+
+@@ ctx Allard.AllardImageVarifold :: 1
+> Section ImageVarifold.
+The section~\rc{ImageVarifold} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+
+@@ Allard.AllardImageVarifold :: image_varifold
+> Definition image_varifold
+The image $F_\# V$ of a~varifold~$V$ under a~map $F : \R^{\adim} \to \R^{\adim}$
+of~\cite[3.2]{Allard1972}, as the member `value` of the sealed module `ImageVarifold`.
+
+> (F : Rn -> Rn)
+The map~$F$ is a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> (DF : Rn -> Hom Rn Rn)
+The map `DF`, which assigns an~endomorphism of~$\R^{\adim}$ to every point of~$\R^{\adim}$, plays
+the role of the differential of~$F$; the object depends on it as on an~independent argument.
+
+> (V : set GB -> \bar R) :
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> set GB -> \bar R :=
+The value is a~function of the same kind as~$V$.
+
+> @ImageVarifold.value R n k F DF V.
+It is the member `value` of `ImageVarifold` at the data `R`, $\adim$, $\vdim$ of the section and
+at $F$, `DF` and~$V$.
+
+@@ Allard.AllardImageVarifoldSealed :: ImageVarifoldSignature
+> Module Type ImageVarifoldSignature.
+The signature of the sealed module `ImageVarifold`: the parameter `value` and its law.
+
+> Parameter value : forall (R : realType) (n k : nat) (F : R_n R n -> R_n R n)
+> (DF : R_n R n -> Hom (R_n R n) (R_n R n)),
+> (set (grassmann_bundle R n k) -> \bar R) -> set (grassmann_bundle R n k) -> \bar R.
+The parameter `value` assigns to a~field~`R` of real numbers, natural numbers $\adim$
+and~$\vdim$, a~map $F : \R^{\adim} \to \R^{\adim}$, a~map `DF` of~$\R^{\adim}$ into
+$\Hom(\R^{\adim},\R^{\adim})$, and a~function~$V$ on the subsets of $\R^{\adim} \times \pgrass{\adim}{\vdim}$
+with values in the extended real numbers, a~function of the same kind.
+
+> Parameter laws : forall (R : realType) (n k : nat) (F : R_n R n -> R_n R n)
+> (DF : R_n R n -> Hom (R_n R n) (R_n R n)) (V : set (grassmann_bundle R n k) -> \bar R),
+> is_varifold V -> is_proper_class_one_immersion F DF ->
+> is_image_varifold F DF V (@value R n k F DF V).
+> End ImageVarifoldSignature.
+The law states: if $V$ is a~varifold and $(F,\uD F)$ satisfies `is_proper_class_one_immersion`,
+then `value` satisfies `is_image_varifold`. Nothing is known about `value` when the hypotheses
+fail. Line~11 closes the signature.
+
+@@ ctx Allard.AllardImageVarifoldUP :: 1
+> Section ImageVarifoldUP.
+The section~\rc{ImageVarifoldUP} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+
+@@ Allard.AllardImageVarifoldUP :: is_proper_class_one_immersion
+> Record is_proper_class_one_immersion
+The hypotheses on the map: $F$ is of class~$1$ with the differential field `DF`, the linear maps
+`DF x` are injective, and $F$ is proper.
+
+> (F : Rn -> Rn)
+The map~$F$ is a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> (DF : Rn -> Hom Rn Rn) : Prop := {
+The map `DF` assigns an~endomorphism of~$\R^{\adim}$ to every point of~$\R^{\adim}$.
+
+> immersion_class_one : is_norm_class_one_field (inner_norm hBn) (inner_norm hBn) setT F DF;
+The field `immersion_class_one` states that $F$ is of class~$1$ on~$\R^{\adim}$ with the
+differential field `DF`, in the sense of `is_norm_class_one_field`. The open set is the whole
+space `setT`, and the Euclidean norm `inner_norm hBn` is taken on the domain and on the target.
+
+> immersion_injective : forall x, injective (DF x);
+The field `immersion_injective` states that the linear map `DF x` is injective for every~$x$.
+
+> immersion_proper : is_proper_map (fun x : RnM => (F x : RnM))
+> }.
+The field `immersion_proper` states that $F$, regarded as a~map of the metric space `RnM` into
+itself, is proper in the sense of `is_proper_map`.
+
+@@ Allard.AllardImageVarifoldUP :: is_image_varifold
+> Record is_image_varifold
+The proposition `is_image_varifold F DF V W` characterises $W = F_\# V$
+by~\cite[3.2(1)]{Allard1972}.
+
+> (F : Rn -> Rn)
+The map~$F$ is a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> (DF : Rn -> Hom Rn Rn)
+The map `DF` assigns an~endomorphism of~$\R^{\adim}$ to every point of~$\R^{\adim}$; it takes the
+place of~$\uD F$.
+
+> (V W : set GB -> \bar R) : Prop := {
+The functions $V$ and~$W$ assign extended real numbers to the subsets of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> image_varifold_measure : is_measure W;
+The field `image_varifold_measure` states that $W$ is a~measure.
+
+> image_varifold_radon : is_radon_measure W;
+The field `image_varifold_radon` states that $W$ is a~Radon measure.
+
+> image_varifold_integral : forall alpha : GB -> R,
+> is_borel_function (alpha : GB -> real_line_metric R) ->
+> forall a, is_measure_integral W (real_total_integrand alpha) a <->
+> is_measure_integral V (real_total_integrand
+> (fun z : GB => alpha (image_bundle_map F DF z) * image_bundle_jacobian DF z)) a
+> }.
+The field `image_varifold_integral` states that
+\begin{displaymath}
+    \textint{}{} \alpha \ud W = \textint{}{} \alpha ( F(x) , \uD F(x) [ \im S ] ) \, \|
+    \extpower{\vdim} ( \uD F(x) \circ S ) \| \ud V (x,S)
+\end{displaymath}
+for every real valued Borel function~$\alpha$ on $\R^{\adim} \times \pgrass{\adim}{\vdim}$; the
+values of~$\alpha$ lie in the metric space `real_line_metric R`. The equation is stated as
+an~equivalence: an~extended real number~$a$ is the integral of the left side if and only if it is
+the integral of the right side. Here `image_bundle_map` is the map $[ (x,S) \mapsto ( F(x) ,
+\uD F(x) [ \im S ] ) ]$ and `image_bundle_jacobian` is the factor $\| \extpower{\vdim} ( \uD F(x)
+\circ S ) \|$.
+
+@@ ctx Allard.AllardImageVarifoldMaps :: 1
+> Section ImageMaps.
+The section~\rc{ImageMaps} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation GA := (projection_grassmann R n k).
+The abbreviation `GA` stands for $\pgrass{\adim}{\vdim}$ as a~metric space of its own, the type
+`projection_grassmann` with the distance $|S - T|$ of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+
+@@ Allard.AllardImageVarifoldMaps :: projection_grassmann_image
+> Definition projection_grassmann_image
+For $L \in \Hom(\R^{\adim},\R^{\adim})$ and $S \in \pgrass{\adim}{\vdim}$ this is the orthogonal
+projection onto $L [ \im S ]$, provided the operator $A = S \circ \transpose{L} \circ L \circ S
++ \id{\R^{\adim}} - S$ of `projection_formula_operator` is injective; otherwise it is~$S$. The
+operator~$A$ is injective if and only if $L | \im S$ is injective.
+
+> (L : Hom Rn Rn)
+The map~$L$ is an~endomorphism of~$\R^{\adim}$.
+
+> (S : GA) : GA :=
+The member~$S$ and the value belong to $\pgrass{\adim}{\vdim}$.
+
+> match pselect (injective (projection_formula_operator L (set_val S))) with
+The value is defined by cases according as $A$ is injective or not. The term `pselect` decides
+a~proposition by the excluded middle.
+
+> | left hA => projection_grassmann_of
+> (projection_formula_orthogonal_projector (projection_grassmannP S) hA)
+If $A$ is injective, with the proof `hA`, the value is the member of $\pgrass{\adim}{\vdim}$
+given by `projection_grassmann_of` from the map $L \circ S \circ A^{-1} \circ \transpose{L}$ of
+`projection_formula_map` and the proof `projection_formula_orthogonal_projector` that it is
+an~orthogonal projector of trace~$\vdim$. That proof uses the proof `projection_grassmannP S`
+that $S$ is an~orthogonal projector of trace~$\vdim$.
+
+> | right _ => S
+> end.
+Otherwise the value is~$S$.
+
+@@ Allard.AllardImageVarifoldMaps :: image_bundle_map
+> Definition image_bundle_map
+The map $[ (x,S) \mapsto ( F(x) , \uD F(x) [ \im S ] ) ]$ of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$ into itself.
+
+> (F : Rn -> Rn)
+The map~$F$ is a~function of~$\R^{\adim}$ into~$\R^{\adim}$.
+
+> (DF : Rn -> Hom Rn Rn)
+The map `DF` assigns an~endomorphism of~$\R^{\adim}$ to every point of~$\R^{\adim}$; it takes the
+place of~$\uD F$.
+
+> (z : GB) : GB :=
+The point~$z$ and the value belong to $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> ((F z.1 : RnM), projection_grassmann_image (DF z.1) z.2).
+For $z = (x,S)$ the first component of the value is $F(x)$, regarded as a~point of the metric
+space `RnM`. The second component is `projection_grassmann_image` at $\uD F(x)$ and~$S$.
+
+@@ Allard.AllardImageVarifoldMaps :: image_bundle_jacobian
+> Definition image_bundle_jacobian
+The number $\| \extpower{\vdim} ( \uD F(x) \circ S ) \|$ at $z = (x,S)$.
+
+> (DF : Rn -> Hom Rn Rn)
+The map `DF` assigns an~endomorphism of~$\R^{\adim}$ to every point of~$\R^{\adim}$; it takes the
+place of~$\uD F$.
+
+> (z : GB) : R :=
+The point~$z$ belongs to $\R^{\adim} \times \pgrass{\adim}{\vdim}$; the value is a~real number.
+
+> euclidean_linear_jacobian k (hom_comp (DF z.1) (set_val z.2 : Hom Rn Rn)).
+For $z = (x,S)$ the number is defined by `euclidean_linear_jacobian` in dimension~$\vdim$ at the
+composition $\uD F(x) \circ S$ formed by `hom_comp`; here `set_val` gives the underlying linear
+map of~$S$.
+
+@@ ctx Allard.AllardProjectionFormula :: 1
+> Section Algebra.
+The section~\rc{Algebra} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n p : nat.
+The numbers $n$ and~$p$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation Rp := (R_n R p).
+The abbreviation `Rp` stands for the vector space~$\R^{p}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation adjL L := (euclidean_rectangular_adjoint L).
+The abbreviation `adjL L` stands for the adjoint $\transpose{L}$ of a~linear map~$L$ between
+Euclidean spaces, with respect to the Euclidean inner products, given by
+`euclidean_rectangular_adjoint`; for $L \in \Hom(\R^{\adim},\R^{p})$ it is a~member of
+$\Hom(\R^{p},\R^{\adim})$.
+
+> Local Notation idn := (hom_of_linear (linear_id Rn)).
+The abbreviation `idn` stands for the identity map $\id{\R^{\adim}}$ of~$\R^{\adim}$ as a~member of
+`Hom Rn Rn`, obtained from `linear_id` by `hom_of_linear`.
+
+
+@@ ctx Allard.AllardProjectionFormula :: 2
+> Section Inverse.
+The section~\rc{Inverse} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable L : Hom Rn Rp.
+The map~`L` is a~linear map of~$\R^{\adim}$ into~$\R^{p}$.
+
+> Variable S : Hom Rn Rn.
+The map~`S` is an~endomorphism of~$\R^{\adim}$.
+
+> Hypothesis hA : injective (projection_formula_operator L S).
+The proof~`hA` certifies that the endomorphism
+$S \circ \transpose{L} \circ L \circ S + \id{\R^{\adim}} - S$ of~$\R^{\adim}$, given by
+`projection_formula_operator`, is injective.
+
+> Local Notation A := (projection_formula_operator L S).
+The abbreviation `A` stands for this endomorphism
+$A = S \circ \transpose{L} \circ L \circ S + \id{\R^{\adim}} - S$.
+
+
+@@ ctx Allard.AllardProjectionFormula :: 3
+> End Inverse.
+The section~\rc{Inverse} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> End Algebra.
+The section~\rc{Algebra} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section Rank.
+The section~\rc{Rank} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n p k : nat.
+The numbers $n$, $p$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation Rp := (R_n R p).
+The abbreviation `Rp` stands for the vector space~$\R^{p}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hBp := (@euclidean_inner_productP R p).
+The abbreviation `hBp` stands for the proof that the Euclidean inner product of~$\R^{p}$ is an~inner
+product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation hbp := (@coordinate_basisP R p).
+The abbreviation `hbp` stands for the proof that the standard basis of~$\R^{p}$ is a~basis.
+
+
+@@ Allard.AllardProjectionFormula :: projection_formula_operator
+> Definition projection_formula_operator
+The endomorphism $A = S \circ \transpose{L} \circ L \circ S + \id{\R^{\adim}} - S$ for $L \in
+\Hom(\R^{\adim},\R^{p})$ and $S \in \Hom(\R^{\adim},\R^{\adim})$.
+
+> (L : Hom Rn Rp)
+The map~$L$ is a~linear map of~$\R^{\adim}$ into~$\R^{p}$.
+
+> (S : Hom Rn Rn) : Hom Rn Rn :=
+The map~$S$ and the value are endomorphisms of~$\R^{\adim}$.
+
+> hom_comp S (hom_comp (adjL L) (hom_comp L S)) + idn - S.
+The formula for~$A$: here `hom_comp` is the composition, the abbreviation `adjL L` is the adjoint
+$\transpose{L}$ of `euclidean_rectangular_adjoint`, and `idn` is $\id{\R^{\adim}}$.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_operator_group
+> Definition projection_formula_operator_group : set_type (linear_group hBn hbn) :=
+> @exist (inner_metric_space (hom_inner_productP hBn hBn hbn))
+> (fun f => f \in linear_group hBn hbn) A (mem_set hA).
+The operator~$A$ as a~member of the set `linear_group` of injective endomorphisms
+of~$\R^{\adim}$, under the hypothesis `hA` that $A$ is injective.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_inverse
+> Definition projection_formula_inverse : Hom Rn Rn :=
+> set_val (linear_group_inv hBn hbn projection_formula_operator_group).
+The inverse $A^{-1}$, obtained from the sealed inverse `linear_group_inv` of the linear group.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_map
+> Definition projection_formula_map : Hom Rp Rp :=
+> hom_comp L (hom_comp S (hom_comp projection_formula_inverse (adjL L))).
+The endomorphism $P = L \circ S \circ A^{-1} \circ \transpose{L}$ of~$\R^{p}$.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_orthogonal_projector
+> Theorem projection_formula_orthogonal_projector
+If $S \in \pgrass{\adim}{\vdim}$ and $A$ is injective, then $P \in \pgrass{p}{\vdim}$. This
+theorem occurs in the tree because its proof term is an~argument of `projection_grassmann_of` in
+`projection_grassmann_image`. The statement does not mention the image of~$P$. By the formula
+for~$P$ we have $\im P \subseteq L [ \im S ]$; if $L | \im S$ is injective, both spaces have
+dimension~$\vdim$, hence $P$ is the orthogonal projection onto $L [ \im S ]$.
+
+> (L : Hom Rn Rp)
+The map~$L$ is a~linear map of~$\R^{\adim}$ into~$\R^{p}$.
+
+> (S : Hom Rn Rn)
+The map~$S$ is an~endomorphism of~$\R^{\adim}$.
+
+> (hS : is_orthogonal_projector hBn hbn k S)
+The hypothesis `hS` states that $S$ is an~orthogonal projector of trace~$\vdim$, that is, $S \in
+\pgrass{\adim}{\vdim}$.
+
+> (hA : injective (projection_formula_operator L S)) :
+The hypothesis `hA` states that the operator $A$ of `projection_formula_operator` is injective.
+
+> is_orthogonal_projector hBp hbp k (projection_formula_map hA).
+The conclusion states that $P = {}$`projection_formula_map hA` is an~orthogonal projector of
+trace~$\vdim$ for the Euclidean inner product and the standard basis of~$\R^{p}$.

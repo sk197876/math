@@ -1,0 +1,1163 @@
+
+@@ Federer.DistributionVariationUP :: distribution_variation_values
+> Definition distribution_variation_values
+For a~linear functional~$S$ on a~space~$E$ of functions, represented through the linear map
+`value` of~$E$ into the space of all functions $X \to Y$, and for $f : X \to \R$, this is the set
+of the numbers $S(\phi)$ corresponding to the members $\phi \in E$ with $|\phi| \le f$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:choiceType)
+The type~$X$, the common domain of the functions, is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> (Y:lmodType R)
+The type~$Y$, the space of values, is a~vector space over~`R`.
+
+> (NY:Y->R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ on~$Y$.
+
+> (E:lmodType R)
+The type~$E$ is a~vector space over~`R`, the space of functions.
+
+> (value:Hom E (GRing.Lmodule.clone R (X->Y) _))
+The linear map `value` assigns to every $\phi \in E$ the function $X \to Y$ it represents. The
+type `GRing.Lmodule.clone R (X->Y) _` is the vector space of all functions $X \to Y$ with
+pointwise operations.
+
+> (S:Hom E R^o)
+The linear functional~$S$ maps~$E$ into~`R`; the type `R^o` is the field~`R` regarded as
+a~vector space over itself.
+
+> (f:X->R):set R:=
+The function~$f$ maps~$X$ into~`R`; the value is a~set of real numbers.
+
+> [set a|exists phi:E,(forall x,NY (value phi x)<=f x) /\ S phi=a].
+The number~$a$ belongs to the set if $a = S(\phi)$ for some $\phi \in E$ with $|\phi(x)| \le
+f(x)$ for $x \in X$, where $\phi(x)$ stands for \rc{value phi x}. Hence the set is
+\begin{displaymath}
+    \R \cap \{ a : \text{$a = S(\phi)$ for some $\phi \in E$ with $|\phi(x)| \le f(x)$ for $x \in
+    X$} \} \,,
+\end{displaymath}
+where $|\cdot|$ is the function `NY` on~$Y$.
+
+@@ Federer.DistributionVariationUP :: is_distribution_variation_value
+> Definition is_distribution_variation_value
+The proposition `is_distribution_variation_value NY value S f c` states that
+\begin{displaymath}
+    c = \| S \| (f) = \sup \{ S(\phi) : \phi \in E , \ |\phi| \le f \}
+\end{displaymath}
+as in~\cite[4.1.5]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:choiceType)
+The type~$X$, the common domain of the functions, is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> (Y:lmodType R)
+The type~$Y$, the space of values, is a~vector space over~`R`.
+
+> (NY:Y->R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ on~$Y$.
+
+> (E:lmodType R)
+The type~$E$ is a~vector space over~`R`, the space of functions.
+
+> (value:Hom E (GRing.Lmodule.clone R (X->Y) _))
+The linear map `value` assigns to every $\phi \in E$ the function $X \to Y$ it represents.
+
+> (S:Hom E R^o)
+The linear functional~$S$ maps~$E$ into~`R`.
+
+> (f:X->R)
+The function~$f$ maps~$X$ into~`R`.
+
+> (c: \bar R):Prop:=
+The number~$c$ is an~extended real number.
+
+> is_extended_supremum (distribution_variation_values NY value S f) c.
+The extended real number~$c$ is the supremum of the set `distribution_variation_values NY value
+S f` in the sense of `is_extended_supremum`. The set contains $S(0) = 0$ whenever $f \ge 0$.
+
+@@ Federer.SmoothFunctionSpaceUP :: is_smooth_function_space
+> Record is_smooth_function_space
+The proposition `is_smooth_function_space hNX hNY U ev` states that the vector space~`E` with
+the evaluation map `ev` is a~model of the space $\espace{U}{Y}$ of~\cite[4.1.1]{Federer1969} of
+functions of class~$\infty$ on~$U$ with values in~$Y$. The space of functions is thus not
+constructed as a~type; a~statement that quantifies over all `E` and `ev` with this property holds
+for every model, and any two models are isomorphic through the evaluation maps.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (NY:Y->R)
+The function `NY` maps~$Y$ into~`R`; it is the norm of~$Y$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (hNY:is_real_norm NY)
+The proof `hNY` certifies that `NY` is a~norm.
+
+> (U:set X)
+The set~$U$ is a~subset of~$X$, the domain of the functions.
+
+> (E:lmodType R)
+The type~`E` is a~vector space over~`R`.
+
+> (ev:E->X->Y) : Prop := {
+The evaluation map `ev` assigns to every member of~`E` a~function of~$X$ into~$Y$.
+
+> smooth_function_evaluation_linear : forall c f g x,
+> ev (c*:f+g) x=c*:ev f x+ev g x;
+Evaluation is linear in the member of~`E`: $\mathrm{ev}(c f + g)(x) = c \, \mathrm{ev}(f)(x) +
+\mathrm{ev}(g)(x)$ for every scalar~$c$, all $f, g$ in~`E` and every $x \in X$.
+
+> smooth_function_evaluation_smooth : forall f,
+> norm_class_all_orders hNX hNY U (ev f);
+Every function `ev f` is of class~$j$ on~$U$ for every~$j$, in the sense of
+`norm_class_all_orders`.
+
+> smooth_function_evaluation_outside : forall f x, ~U x -> ev f x=0;
+Every function `ev f` vanishes outside~$U$.
+
+> smooth_function_evaluation_injective : injective ev;
+The map `ev` is injective.
+
+> smooth_function_evaluation_surjective : forall f:X->Y,
+> norm_class_all_orders hNX hNY U f -> exists g,
+> forall x,U x -> ev g x=f x
+> }.
+Every function $f : X \to Y$ of class~$\infty$ on~$U$ agrees on~$U$ with `ev g` for some~$g$.
+
+@@ ctx Federer.SmoothTestEvaluation :: 1
+> Section TestEvaluation.
+The section~\rc{TestEvaluation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R:realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y:lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (NX:X->R) (NY:Y->R).
+The functions `NX` and~`NY` map `X` and~`Y` into~`R`; they are the norms of `X` and~`Y`.
+
+> Hypothesis hNX:is_real_norm NX.
+The proof~`hNX` certifies that~`NX` is a~norm, in the sense of `is_real_norm`.
+
+> Hypothesis hNY:is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Variable U:set X.
+The set~`U` is a~subset of~`X`.
+
+> Variable E:lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev:E->X->Y.
+The evaluation map `ev` assigns to every member of~`E` a~function of~`X` into~`Y`.
+
+> Hypothesis hE:is_smooth_function_space hNX hNY U ev.
+The proof~`hE` certifies that `E` with the evaluation map `ev` is a~model of the space
+$\espace{U}{Y}$ of functions of class~$\infty$ on~`U` with values in~`Y`, in the sense of
+`is_smooth_function_space`.
+
+> Local Notation DT := (smooth_test_space hE).
+The abbreviation `DT` stands for the test space $\dspace{U}{Y}$ of the functions of class~$\infty$
+with compact support in~`U`, given by `smooth_test_space`.
+
+> Local Notation inc := (smooth_test_inclusion hE).
+The abbreviation `inc` stands for the inclusion of $\dspace{U}{Y}$ into~`E` as a~linear map, given
+by `smooth_test_inclusion`.
+
+
+@@ Federer.SmoothTestEvaluation :: smooth_test_value
+> Definition smooth_test_value
+The function $X \to Y$ represented by a~member~$f$ of the test space. By the hypothesis `hE`
+and the field `smooth_function_evaluation_outside` of `is_smooth_function_space`, it vanishes
+outside~$U$.
+
+> (f:DT):X->Y:=ev (inc f).
+For a~member~$f$ of the test space `DT`, which is $\dspace{U}{Y}$, the value is the evaluation
+`ev` of its image in~`E` under the inclusion `inc`, a~function of~$X$ into~$Y$.
+
+@@ Federer.SmoothTestEvaluation :: smooth_test_values_hom
+> Definition smooth_test_values_hom:Hom DT (GRing.Lmodule.clone R (X->Y) _):=
+> hom_comp (smooth_function_values_hom hE) inc.
+The linear map of the test space $\dspace{U}{Y}$ into the space of all functions $X \to Y$
+assigning to a~test function its values; it is the composition of the inclusion into~`E` with
+`smooth_function_values_hom`.
+
+@@ ctx Federer.NormRegularity :: 1
+> Section Regularity.
+The section~\rc{Regularity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y : lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (NX : X->R) (NY : Y->R).
+The functions `NX` and~`NY` map `X` and~`Y` into~`R`; they are the norms of `X` and~`Y`.
+
+> Hypothesis hNX : is_real_norm NX.
+The proof~`hNX` certifies that~`NX` is a~norm, in the sense of `is_real_norm`.
+
+> Hypothesis hNY : is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation Z := (fun j=>@ContinuousMultilinear.space R j X Y NX NY hNX hNY).
+The abbreviation `Z` stands for the family that assigns to every natural number~$j$ the space `Z j`
+of continuous $j$~linear maps of~`X` into~`Y`, the member `space` of the sealed module
+`ContinuousMultilinear`.
+
+> Local Notation ev := (fun j=>@ContinuousMultilinear.evaluation R j X Y NX NY hNX hNY).
+The abbreviation `ev` stands for the family of the evaluation maps, the member `evaluation` of
+`ContinuousMultilinear`: for every~$j$ and every family $u \in X^j$, a~function on `'I_j`, the value
+`ev j u` is the linear map of `Z j` into~`Y` given by evaluation at~$u$.
+
+> Local Notation ZN := (fun j=>@ContinuousMultilinear.norm R j X Y NX NY hNX hNY).
+The abbreviation `ZN` stands for the family of the norms of the spaces `Z j`, the member `norm` of
+`ContinuousMultilinear`.
+
+
+@@ Federer.NormRegularity :: norm_class
+> Definition norm_class
+The proposition `norm_class hNX hNY A f k` states that $f$ is of class~$k$ on the
+set~$A$~\cite[3.1.11]{Federer1969}. The vector spaces $X$ and~$Y$ with their norms `NX`
+and~`NY`, and the proofs `hNX` and~`hNY`, are fixed in the section.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y)
+The function~$f$ maps~$X$ into~$Y$.
+
+> (k : nat) :=
+The class~$k$ is a~natural number.
+
+> @norm_class_higher R X Y NX NY Z ev ZN A f k.
+It is `norm_class_higher` for the spaces~`Z` of continuous $j$~linear maps of~$X$ into~$Y$
+supplied by the sealed module `ContinuousMultilinear` of~\ref{@ContinuousMultilinearSignature@},
+with their evaluation maps `ev` and their norms `ZN`.
+
+@@ Federer.NormRegularity :: norm_class_all_orders
+> Definition norm_class_all_orders
+The function~$f$ is of class~$\infty$ on~$A$.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y) :=
+The function~$f$ maps~$X$ into~$Y$.
+
+> forall k, norm_class A f k.
+The function~$f$ is of class~$k$ on~$A$, in the sense of `norm_class`, for every nonnegative
+integer~$k$.
+
+@@ Federer.RelativeClassUP :: norm_class_relative
+> Definition norm_class_relative
+The proposition `norm_class_relative hNX hNY A S f k` states that $f$, considered on its
+domain~$A$, is of class~$k$ relative to~$S$ in the sense of~\cite[3.1.22]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (NY:Y->R)
+The function `NY` maps~$Y$ into~`R`; it is the norm of~$Y$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (hNY:is_real_norm NY)
+The proof `hNY` certifies that `NY` is a~norm.
+
+> (A S:set X)
+The sets $A$ and~$S$ are subsets of~$X$: the domain of~$f$, and the set relative to which the
+class is taken.
+
+> (f:X->Y) k :=
+The function~$f$ maps~$X$ into~$Y$, and the class~$k$ is a~natural number.
+
+> forall a,S a -> exists (U:set X) (g:X->Y),
+> U a /\ norm_class hNX hNY U g k /\
+> forall x,S x -> U x -> A x /\ f x=g x.
+For every $a \in S$ there are a~set~$U$ containing~$a$ and a~function~$g$ of class~$k$ on~$U$
+such that $S \cap U \subseteq A$ and $f(x) = g(x)$ for $x \in S \cap U$. The set~$U$ is open,
+because `norm_class` requires every point of~$U$ to be an~interior point.
+
+@@ ctx Federer.SmoothFunctionSpaceLaws :: 1
+> Section SmoothSpaceLaws.
+The section~\rc{SmoothSpaceLaws} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R:realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y:lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable E:lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev:E->X->Y.
+The evaluation map `ev` assigns to every member of~`E` a~function of~`X` into~`Y`.
+
+
+@@ Federer.SmoothFunctionSpaceLaws :: smooth_function_values_linear
+> Lemma smooth_function_values_linear : linear ev.
+The evaluation map `ev`, as a~map of~`E` into the space of functions, is linear. The lemma is
+stated in a~section assuming `is_smooth_function_space`.
+
+@@ Federer.SmoothFunctionSpaceLaws :: smooth_function_values_hom
+> Definition smooth_function_values_hom :
+> Hom E (GRing.Lmodule.clone R (X->Y) _) :=
+> @HomMap R E (GRing.Lmodule.clone R (X->Y) _) ev
+> (introT (asboolP _) smooth_function_values_linear).
+The evaluation map as a~member of `Hom`: the constructor `HomMap` combines the function `ev`
+with the proof of its linearity.
+
+@@ Federer.SmoothFunctionSpaceLaws :: smooth_function_zero_value
+> Lemma smooth_function_zero_value x : ev 0 x=0.
+The zero of~`E` evaluates to~$0$ at every point.
+
+@@ Federer.SmoothFunctionSpaceLaws :: smooth_function_add_value
+> Lemma smooth_function_add_value f g x : ev (f+g) x=ev f x+ev g x.
+Evaluation commutes with addition.
+
+@@ Federer.SmoothFunctionSpaceLaws :: smooth_function_scale_value
+> Lemma smooth_function_scale_value c f x : ev (c*:f) x=c*:ev f x.
+Evaluation commutes with multiplication by scalars.
+
+@@ ctx Federer.SmoothTestSpaces :: 1
+> Section TestFunctionSpaces.
+The section~\rc{TestFunctionSpaces} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R:realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y:lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (NX:X->R) (NY:Y->R).
+The functions `NX` and~`NY` map `X` and~`Y` into~`R`; they are the norms of `X` and~`Y`.
+
+> Hypothesis hNX:is_real_norm NX.
+The proof~`hNX` certifies that~`NX` is a~norm, in the sense of `is_real_norm`.
+
+> Hypothesis hNY:is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Variable U:set X.
+The set~`U` is a~subset of~`X`.
+
+> Variable E:lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev:E->X->Y.
+The evaluation map `ev` assigns to every member of~`E` a~function of~`X` into~`Y`.
+
+> Hypothesis hE:is_smooth_function_space hNX hNY U ev.
+The proof~`hE` certifies that `E` with the evaluation map `ev` is a~model of the space
+$\espace{U}{Y}$ of functions of class~$\infty$ on~`U` with values in~`Y`, in the sense of
+`is_smooth_function_space`.
+
+
+@@ Federer.SmoothTestSpaces :: smooth_test_space
+> Definition smooth_test_space:lmodType R:=
+> @LinearSubspaceRepresentation.space R E (smooth_compact_support_subspace hE).
+The space $\dspace{U}{Y}$ of~\cite[4.1.1]{Federer1969} of functions of class~$\infty$ with
+compact support in~$U$. It is the vector space representing the linear subspace
+`smooth_compact_support_subspace` of~`E`, supplied by the sealed module
+`LinearSubspaceRepresentation` of~\ref{@LinearSubspaceRepresentationSignature@}.
+
+@@ Federer.SmoothTestSpaces :: smooth_test_inclusion
+> Definition smooth_test_inclusion:Hom smooth_test_space E:=
+> @LinearSubspaceRepresentation.inclusion R E (smooth_compact_support_subspace hE).
+The inclusion of $\dspace{U}{Y}$ into $\espace{U}{Y}$ as a~linear map.
+
+@@ ctx Federer.SmoothTestSubspaces :: 1
+> Section TestSubspaces.
+The section~\rc{TestSubspaces} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R:realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y:lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (NX:X->R) (NY:Y->R).
+The functions `NX` and~`NY` map `X` and~`Y` into~`R`; they are the norms of `X` and~`Y`.
+
+> Hypothesis hNX:is_real_norm NX.
+The proof~`hNX` certifies that~`NX` is a~norm, in the sense of `is_real_norm`.
+
+> Hypothesis hNY:is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Variable U:set X.
+The set~`U` is a~subset of~`X`.
+
+> Variable E:lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev:E->X->Y.
+The evaluation map `ev` assigns to every member of~`E` a~function of~`X` into~`Y`.
+
+> Hypothesis hE:is_smooth_function_space hNX hNY U ev.
+The proof~`hE` certifies that `E` with the evaluation map `ev` is a~model of the space
+$\espace{U}{Y}$ of functions of class~$\infty$ on~`U` with values in~`Y`, in the sense of
+`is_smooth_function_space`.
+
+> Local Notation support := (@smooth_function_support R X Y NX hNX U E ev).
+The abbreviation `support` stands for `smooth_function_support`, which assigns to a~member~$f$
+of~`E` its support $U \cap \Clos \{ y : \mathrm{ev}(f)(y) \ne 0 \}$ relative to~`U`; the closure is
+taken with the distance of the norm `NX`.
+
+
+@@ Federer.SmoothTestSubspaces :: smooth_fixed_support_subspace
+> Definition smooth_fixed_support_subspace
+The linear subspace $\mathscr{D}_K(U,Y) = \espace{U}{Y} \cap \{ \phi : \spt \phi \subseteq K \}$
+for a~compact set $K \subseteq U$.
+
+> (K:smooth_compact_set hNX U):subspace E.
+The compact set $K \subseteq U$ is a~member of the type `smooth_compact_set`; the value is
+a~linear subspace of~`E` in the sense of `subspace`.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~14, so that the
+constructed term is the content of the definition.
+
+> refine (@Subspace R E (fun f=>support f `<=` smooth_compact_carrier K) _ _ _).
+The term after \rc{refine} gives the membership predicate: the support of~$f$, given by the
+abbreviation `support` for `smooth_function_support`, is contained in the set
+`smooth_compact_carrier K`. The three holes stand for the proofs of the subspace properties.
+
+> - apply:(smooth_function_compact_support_iff hE K 0).2=>x hx.
+> exact:(smooth_function_zero_value hE x).
+The first of the three remaining blocks proves that the predicate holds for zero, by
+`smooth_function_compact_support_iff` and `smooth_function_zero_value`.
+
+> - move=>f g hf hg; apply:(smooth_function_compact_support_iff hE K (f+g)).2=>x hx.
+> rewrite (smooth_function_add_value hE)
+> ((smooth_function_compact_support_iff hE K f).1 hf x hx)
+> ((smooth_function_compact_support_iff hE K g).1 hg x hx) addr0; reflexivity.
+The second block proves that the predicate is preserved by addition, by
+`smooth_function_compact_support_iff` and `smooth_function_add_value`.
+
+> - move=>c f hf; apply:(smooth_function_compact_support_iff hE K (c*:f)).2=>x hx.
+> by rewrite (smooth_function_scale_value hE)
+> ((smooth_function_compact_support_iff hE K f).1 hf x hx) scaler0.
+> Defined.
+The third block proves that the predicate is preserved by multiplication by scalars, by
+`smooth_function_compact_support_iff` and `smooth_function_scale_value`.
+
+@@ Federer.SmoothTestSubspaces :: smooth_compact_support_subspace
+> Definition smooth_compact_support_subspace:subspace E.
+The linear subspace of the members~$\phi$ of~`E` with $\spt \phi \subseteq K$ for some compact
+set $K \subseteq U$.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~15, so that the
+constructed term is the content of the definition.
+
+> refine (@Subspace R E
+> (fun f=>exists K:smooth_compact_set hNX U,support f `<=` smooth_compact_carrier K) _ _ _).
+The term after \rc{refine} gives the membership predicate: the support of~$f$ is contained in
+some compact set $K \subseteq U$, a~member of `smooth_compact_set`. The three holes stand for the
+proofs of the subspace properties, which the remaining blocks provide.
+
+> - exists (@smooth_compact_empty R X NX hNX U).
+> exact:(subspace_zero (smooth_fixed_support_subspace _)).
+The first block proves that zero belongs to the subspace, with the empty compact set
+`smooth_compact_empty` and the subspace `smooth_fixed_support_subspace`.
+
+> - move=>f g [K hK] [L hL]; exists (smooth_compact_union K L).
+> apply:(smooth_function_compact_support_iff hE _ (f+g)).2=>x hx.
+> have hxK:~smooth_compact_carrier K x by move=>hk; apply:hx; left.
+> have hxL:~smooth_compact_carrier L x by move=>hl; apply:hx; right.
+> by rewrite (smooth_function_add_value hE)
+> ((smooth_function_compact_support_iff hE K f).1 hK x hxK)
+> ((smooth_function_compact_support_iff hE L g).1 hL x hxL) addr0.
+The second block proves closure under addition: if the supports of $f$ and~$g$ are contained in
+$K$ and~$L$, then the support of $f + g$ is contained in the union `smooth_compact_union K L`.
+
+> - move=>c f [K hK]; exists K; exact:(@subspace_scale R E (smooth_fixed_support_subspace K) c f hK).
+> Defined.
+The third block proves closure under multiplication by scalars: the support of $c f$ is contained
+in the same~$K$, by `subspace_scale` for `smooth_fixed_support_subspace K`.
+
+@@ Federer.NormClassHigherUP :: is_norm_higher_differential_field
+> Definition is_norm_higher_differential_field
+The field~$D$ assigns to every $a \in A$ a~$k$-th differential of~$f$ at~$a$ in the sense of
+`has_norm_higher_differential`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm of~$X$.
+
+> (Z : nat->lmodType R)
+The family~$Z$ assigns a~vector space `Z k` over~`R` to every natural number~$k$; it takes the
+place of the spaces of $k$~linear maps of~$X$ into~$Y$.
+
+> (evaluation : forall k, {ffun 'I_k->X}->Hom (Z k) Y)
+The map `evaluation k` assigns to every family $(u_1, \ldots, u_k)$ of members of~$X$, a~function
+on `'I_k`, a~linear map of `Z k` into~$Y$, the evaluation at $(u_1, \ldots, u_k)$.
+
+> (ZN : forall k, Z k->R)
+The function `ZN k` maps `Z k` into~`R`; it plays the role of the norm of `Z k`.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y) k
+The function~$f$ maps~$X$ into~$Y$, and the order~$k$ is a~natural number.
+
+> (D : X->Z k) :=
+The field~$D$ assigns a~member of `Z k` to every point of~$X$.
+
+> forall a, A a -> has_norm_higher_differential NX evaluation ZN A f k a (D a).
+For every $a \in A$ the relation `has_norm_higher_differential` holds between $a$ and~$D(a)$.
+
+@@ Federer.NormClassHigherUP :: norm_class_higher
+> Definition norm_class_higher
+The function~$f$ is of class~$k$ on~$A$: the conjunction of line~11 and lines 12--14. The spaces
+`Z k` with their evaluation maps and norms are parameters; `norm_class` instantiates them.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm of~$X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm of~$Y$.
+
+> (Z : nat->lmodType R)
+The family~$Z$ assigns a~vector space `Z k` over~`R` to every natural number~$k$.
+
+> (evaluation : forall k, {ffun 'I_k->X}->Hom (Z k) Y)
+The map `evaluation k` assigns to every family of $k$ members of~$X$ a~linear map of `Z k`
+into~$Y$, the evaluation at that family.
+
+> (ZN : forall k, Z k->R)
+The function `ZN k` maps `Z k` into~`R`; it plays the role of the norm of `Z k`.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y) k :=
+The function~$f$ maps~$X$ into~$Y$, and the class~$k$ is a~natural number.
+
+> norm_class_zero NX NY A f /\
+The function~$f$ is continuous on~$A$, in the sense of `norm_class_zero`.
+
+> exists D : X->Z k,
+> is_norm_higher_differential_field NX evaluation ZN A f D /\
+> norm_class_zero NX (@ZN k) A D.
+There is a~field~$D$ of $k$-th differentials of~$f$ on~$A$, in the sense of
+`is_norm_higher_differential_field`, which is continuous on~$A$ with respect to the norm `ZN k`.
+
+@@ Federer.NormDifferentialUP :: norm_domain_interior
+> Definition norm_domain_interior
+The point~$a$ is an~interior point of~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (a : X) :=
+The point~$a$ belongs to~$X$.
+
+> exists r : R, 0 < r /\ forall h, NX h < r -> A (a+h).
+Some ball $\{ a + h : |h| < r \}$ with $r > 0$ is contained in~$A$.
+
+@@ Federer.NormDifferentialUP :: norm_bounded_linear
+> Definition norm_bounded_linear
+The linear map~$L$ is bounded.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (L : Hom X Y) :=
+The map~$L$ is a~linear map of~$X$ into~$Y$.
+
+> exists C : R, 0 <= C /\ forall h, NY (L h) <= C * NX h.
+There is $0 \le C < \infty$ with $|L(h)| \le C |h|$ for all~$h$.
+
+@@ Federer.NormDifferentialUP :: has_norm_differential
+> Record has_norm_differential
+The proposition `has_norm_differential NX NY A f a L` states that $L = \uD f(a)$ in the sense
+of~\cite[3.1.1]{Federer1969}, for a~function~$f$ considered on the set~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X -> Y)
+The function~$f$ maps~$X$ into~$Y$.
+
+> (a : X)
+The point~$a$ belongs to~$X$.
+
+> (L : Hom X Y) : Prop := {
+The map~$L$ is a~linear map of~$X$ into~$Y$.
+
+> norm_differential_interior : norm_domain_interior NX A a;
+The point~$a$ is an~interior point of~$A$.
+
+> norm_differential_bounded : norm_bounded_linear NX NY L;
+The linear map~$L$ is bounded.
+
+> norm_differential_remainder : forall e : R, 0 < e ->
+> exists d : R, 0 < d /\ forall h, A (a+h) -> NX h < d ->
+> NY (f (a+h)-f a-L h) <= e * NX h
+> }.
+For every $\varepsilon > 0$ there is $\delta > 0$ with
+\begin{displaymath}
+    | f(a + h) - f(a) - L(h) | \le \varepsilon |h| \quad \text{whenever $a + h \in A$ and $|h| <
+    \delta$} \,.
+\end{displaymath}
+
+@@ Federer.SmoothCompactSet :: smooth_compact_set
+> Record smooth_compact_set
+The type of compact subsets of~$U$: a~set, a~proof that it is contained in~$U$, and a~proof that
+it is compact in the topology of the norm.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (U:set X) := {
+The set~$U$ is a~subset of~$X$.
+
+> smooth_compact_carrier : set X;
+The field `smooth_compact_carrier` is the set, a~subset of~$X$.
+
+> smooth_compact_in_domain : smooth_compact_carrier `<=` U;
+The field `smooth_compact_in_domain` is the proof that the set is contained in~$U$.
+
+> smooth_compact_is_compact : compact [set x:real_norm_metric_space hNX|
+> smooth_compact_carrier x]
+> }.
+The field `smooth_compact_is_compact` is the proof that the set is compact in the topology of the
+norm; to this end the set is regarded as a~subset of the metric space `real_norm_metric_space hNX`.
+
+@@ Federer.SmoothCompactSet :: smooth_compact_empty
+> Definition smooth_compact_empty
+The empty set as a~compact subset of~$U$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (U:set X) : smooth_compact_set hNX U.
+The set~$U$ is a~subset of~$X$; the value is a~compact subset of~$U$, a~member of
+`smooth_compact_set hNX U`.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~11, so that the
+constructed term is the content of the definition.
+
+> refine (@Build_smooth_compact_set R X NX hNX U set0 _ _).
+The term after \rc{refine} builds the member whose set is the empty set `set0`. The two holes
+stand for the proofs that it is contained in~$U$ and that it is compact.
+
+> - by move=>x hx.
+The first proof: the empty set is contained in~$U$.
+
+> - exact:compact0.
+> Defined.
+The second proof: the empty set is compact, by `compact0`.
+
+@@ Federer.SmoothCompactSet :: smooth_compact_union
+> Definition smooth_compact_union
+The union of two compact subsets of~$U$ as a~compact subset of~$U$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (U:set X)
+The set~$U$ is a~subset of~$X$.
+
+> (K L:smooth_compact_set hNX U) : smooth_compact_set hNX U.
+The members $K$ and~$L$ of `smooth_compact_set hNX U` are compact subsets of~$U$, and so is the
+value.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~17, so that the
+constructed term is the content of the definition.
+
+> refine (@Build_smooth_compact_set R X NX hNX U
+> (smooth_compact_carrier K `|` smooth_compact_carrier L) _ _).
+The term after \rc{refine} builds the member whose set is the union of the sets of $K$ and~$L$.
+The two holes stand for the proofs that it is contained in~$U$ and that it is compact.
+
+> - rewrite subUset; split; [exact:(@smooth_compact_in_domain R X NX hNX U K)|exact:(@smooth_compact_in_domain R X NX hNX U L)].
+The first proof: the union is contained in~$U$, by `subUset`, because both sets are.
+
+> - change (compact ([set x:real_norm_metric_space hNX|smooth_compact_carrier K x] `|`
+> [set x:real_norm_metric_space hNX|smooth_compact_carrier L x])).
+> exact:(@compactU (real_norm_metric_space hNX) _ _
+> (@smooth_compact_is_compact R X NX hNX U K)
+> (@smooth_compact_is_compact R X NX hNX U L)).
+> Defined.
+The second proof: the union is compact, by `compactU`, because both sets are.
+
+@@ ctx Federer.SmoothFunctionSupport :: 1
+> Section SmoothSupportLaws.
+The section~\rc{SmoothSupportLaws} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R:realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y:lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (NX:X->R) (NY:Y->R).
+The functions `NX` and~`NY` map `X` and~`Y` into~`R`; they are the norms of `X` and~`Y`.
+
+> Hypothesis hNX:is_real_norm NX.
+The proof~`hNX` certifies that~`NX` is a~norm, in the sense of `is_real_norm`.
+
+> Variable U:set X.
+The set~`U` is a~subset of~`X`.
+
+> Variable E:lmodType R.
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable ev:E->X->Y.
+The evaluation map `ev` assigns to every member of~`E` a~function of~`X` into~`Y`.
+
+> Local Notation support := (@smooth_function_support R X Y NX hNX U E ev).
+The abbreviation `support` stands for `smooth_function_support`, which assigns to a~member~$f$
+of~`E` its support $U \cap \Clos \{ y : \mathrm{ev}(f)(y) \ne 0 \}$ relative to~`U`; the closure is
+taken with the distance of the norm `NX`.
+
+
+@@ Federer.SmoothFunctionSupport :: smooth_function_support
+> Definition smooth_function_support
+The support of a~member~$f$ of~`E` relative to~$U$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (U:set X)
+The set~$U$ is a~subset of~$X$.
+
+> (E:lmodType R)
+The type~`E` is a~vector space over~`R`.
+
+> (ev:E->X->Y)
+The evaluation map `ev` assigns to every member of~`E` a~function of~$X$ into~$Y$.
+
+> (f:E) : set X :=
+The member~$f$ belongs to~`E`; the value is a~subset of~$X$.
+
+> [set x|U x /\ closure [set y:real_norm_metric_space hNX|ev f y<>0] x].
+The point~$x$ belongs to the support if $x \in U$ and $x$ belongs to the closure of $\{ y :
+\mathrm{ev}(f) (y) \ne 0 \}$ in the metric space `real_norm_metric_space hNX`. Hence the support
+is the set $U \cap \Clos \{ y : \mathrm{ev}(f) (y) \ne 0 \}$.
+
+@@ Federer.SmoothFunctionSupport :: smooth_function_compact_support_iff
+> Theorem smooth_function_compact_support_iff
+For a~compact set $K \subseteq U$, the support of~$f$ is contained in~$K$ if and only if
+$\mathrm{ev}(f)$ vanishes outside~$K$. The theorem occurs in the tree because the definitions of
+the subspaces use it in their proofs of closure.
+
+> (K:smooth_compact_set hNX U) f :
+The member~$K$ of `smooth_compact_set hNX U` is a~compact subset of~$U$, and $f$ is a~member
+of~`E`.
+
+> (support f `<=` smooth_compact_carrier K) <->
+The left side of the equivalence states that the support of~$f$, given by the abbreviation
+`support` for `smooth_function_support`, is contained in the set `smooth_compact_carrier K`.
+
+> forall x,~smooth_compact_carrier K x ->
+> ev f x=0.
+The right side states that $\mathrm{ev}(f)(x) = 0$ for every point~$x$ outside that set.
+
+@@ Federer.NormClassOneUP :: norm_class_zero
+> Definition norm_class_zero
+The function~$f$ is of class~$0$ on~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X -> Y) :=
+The function~$f$ maps~$X$ into~$Y$.
+
+> forall a, A a -> norm_domain_interior NX A a /\
+> forall e : R, 0 < e -> exists d : R, 0 < d /\
+> forall h, A (a+h) -> NX h < d -> NY (f (a+h)-f a) < e.
+Every point of~$A$ is an~interior point of~$A$, and $f$ is continuous at every point of~$A$: for
+$a \in A$ and $\varepsilon > 0$ there is $\delta > 0$ with $| f(a + h) - f(a) | < \varepsilon$
+whenever $a + h \in A$ and $|h| < \delta$.
+
+@@ Federer.NormClassOneUP :: norm_field_continuous
+> Definition norm_field_continuous
+The field~$D$ of linear maps is continuous on~$A$ with respect to the operator norm.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (D : X -> Hom X Y) :=
+The field~$D$ assigns a~linear map of~$X$ into~$Y$ to every point of~$X$.
+
+> forall a, A a -> forall e : R, 0 < e -> exists d : R, 0 < d /\
+> forall h, A (a+h) -> NX h < d -> forall v,
+> NY ((D (a+h)-D a) v) <= e*NX v.
+For $a \in A$ and $\varepsilon > 0$ there is $\delta > 0$ such that $| ( D(a + h) - D(a) ) (v) |
+\le \varepsilon |v|$ for all~$v$ whenever $a + h \in A$ and $|h| < \delta$.
+
+@@ Federer.NormClassOneUP :: is_norm_class_one_field
+> Record is_norm_class_one_field
+The function~$f$ is of class~$1$ on~$A$ with $\uD f = D$~\cite[3.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X -> Y)
+The function~$f$ maps~$X$ into~$Y$.
+
+> (D : X -> Hom X Y) : Prop := {
+The field~$D$ assigns a~linear map of~$X$ into~$Y$ to every point of~$X$.
+
+> norm_class_one_zero : norm_class_zero NX NY A f;
+The function~$f$ is of class~$0$ on~$A$.
+
+> norm_class_one_differential : forall a, A a ->
+> has_norm_differential NX NY A f a (D a);
+The map $D(a)$ is the differential of~$f$ at~$a$, in the sense of `has_norm_differential`, for
+every $a \in A$.
+
+> norm_class_one_continuity : norm_field_continuous NX NY A D
+> }.
+The field~$D$ is continuous on~$A$, in the sense of `norm_field_continuous`.
+
+@@ Federer.RealCurveDerivativeUP :: punctured_real_limit
+> Definition punctured_real_limit
+The proposition states that $u(h) \to l$ as $h \to 0$ with $h \ne 0$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (u : R -> R)
+The function~$u$ maps~`R` into itself.
+
+> (l : R) :=
+The limit~$l$ is a~real number.
+
+> forall e : R, 0<e -> exists d : R, 0<d /\
+> forall h : R, 0<`|h|<d -> `|u h-l|<e.
+For every $\varepsilon > 0$ there is $\delta > 0$ such that $| u(h) - l | < \varepsilon$ whenever
+$0 < |h| < \delta$.
+
+@@ Federer.RealCurveDerivativeUP :: has_real_curve_derivative
+> Definition has_real_curve_derivative
+The proposition `has_real_curve_derivative g x v` states that $g'(x) = v$~\cite[2.9.19]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (g : R -> R)
+The function~$g$ maps~`R` into itself.
+
+> (x v : R) :=
+The point~$x$ and the derivative~$v$ are real numbers.
+
+> punctured_real_limit (fun h => (g (x+h)-g x)/h) v.
+The difference quotient satisfies $( g(x + h) - g(x) ) / h \to v$ as $h \to 0$, in the sense of
+`punctured_real_limit`.
+
+@@ ctx Federer.NormHigherDifferentialUP :: 1
+> Section HigherDifferentialLaws.
+The section~\rc{HigherDifferentialLaws} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y : lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable NX : X->R.
+The function `NX` maps~`X` into~`R`; it plays the role of the norm of~`X`.
+
+> Variable Z : nat->lmodType R.
+The family~`Z` assigns a~vector space `Z k` over~`R` to every natural number~$k$; it takes the place
+of the spaces of $k$~linear maps of~`X` into~`Y`.
+
+> Variable evaluation : forall k, {ffun 'I_k->X}->Hom (Z k) Y.
+The map `evaluation k` assigns to every family $(u_1, \ldots, u_k)$ of members of~`X`, a~function on
+`'I_k`, a~linear map of `Z k` into~`Y`, the evaluation at $(u_1, \ldots, u_k)$.
+
+> Variable ZN : forall k, Z k->R.
+The function `ZN k` maps `Z k` into~`R`; it plays the role of the norm of `Z k`.
+
+> Variable A : X->Prop.
+The set~`A` is a~subset of~`X`, given as a~predicate; the higher differentials of~`f` are taken at
+points of~`A`.
+
+> Variable f : X->Y.
+The function~`f` maps~`X` into~`Y`; the section defines its higher differentials by
+`has_norm_higher_differential`.
+
+
+@@ Federer.NormHigherDifferentialUP :: has_norm_higher_differential
+> Fixpoint has_norm_higher_differential
+The relation ``$z = \uD^k f(a)$'' between a~point~$a$ and a~member~$z$ of the space `Z k`, by
+recursion on~$k$ as in~\cite[3.1.11]{Federer1969}. The spaces $X$ and~$Y$, the function `NX`,
+the spaces `Z k` with their evaluation maps `evaluation k` and norms `ZN k`, the set~$A$ and the
+function~$f$ are fixed in the section.
+
+> (k : nat) : X->Z k->Prop :=
+For a~natural number~$k$ the value is a~relation between the points of~$X$ and the members of
+`Z k`.
+
+> match k as j return X->Z j->Prop with
+The definition is by cases on~$k$; the clause \rc{as j return} states the type of the value in
+each case.
+
+> | 0%N => fun a z=>A a /\ @evaluation 0%N [ffun i : 'I_0=>(0:X)] z=f a
+For $k = 0$ it states that $a \in A$ and that $z$ evaluates to~$f(a)$: its evaluation at the
+empty family `[ffun i : 'I_0=>(0:X)]` is~$f(a)$.
+
+> | j.+1 => fun a z=>
+> exists g : X->Z j,
+> (forall x w, @has_norm_higher_differential j x w -> g x=w) /\
+> exists L : Hom X (Z j),
+> has_norm_differential NX (@ZN j)
+> (fun x=>exists w, @has_norm_higher_differential j x w) g a L /\
+> forall u v, @evaluation j u (L v)=
+> @evaluation j.+1 (multilinear_successor_arguments u v) z
+> end.
+For $k = j + 1$ it states that there are a~function~$g$ which equals $\uD^j f$ wherever the
+latter exists, and a~linear map $L : X \to$ `Z j` which is the differential of~$g$ at~$a$ on the
+set where $\uD^j f$ exists, in the sense of `has_norm_differential` with the norm `ZN j`, such
+that
+\begin{displaymath}
+    \langle (u_1, \ldots, u_j) , L(v) \rangle = \langle (u_1, \ldots, u_j, v) , z \rangle
+\end{displaymath}
+for all $u_1, \ldots, u_j, v \in X$; the order of the arguments on the right side is that of
+`multilinear_successor_arguments`.
+
+@@ Federer.RelativeDifferentialUP :: is_tangent_differential_restriction
+> Definition is_tangent_differential_restriction
+The partial function~$L$ is the restriction $D | \Tan(S,a)$ of the linear map~$D$ to the tangent
+cone `norm_tangent_cone`.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm of~$X$ in the definition of
+the tangent cone.
+
+> (S:set X) a
+The set~$S$ is a~subset of~$X$, and $a$ is a~point of~$X$.
+
+> (D:Hom X Y)
+The map~$D$ is a~linear map of~$X$ into~$Y$.
+
+> (L:partial_function X Y) :=
+The map~$L$ is a~partial function of~$X$ into~$Y$ in the sense of `partial_function`.
+
+> forall v y,partial_function_graph L v y <-> norm_tangent_cone NX S a v /\ D v=y.
+The pair $(v,y)$ belongs to the graph of~$L$ if and only if $v \in \Tan(S,a)$ and $D(v) = y$.
+
+@@ Federer.RelativeDifferentialUP :: has_relative_norm_differential
+> Definition has_relative_norm_differential
+The proposition states that $L$ is the differential of~$f$ at~$a$ relative to~$S$ in the sense
+of~\cite[3.1.22]{Federer1969}: the conjunction of line~10 and lines 11--14.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (NY:Y->R)
+The function `NY` maps~$Y$ into~`R`; it is the norm of~$Y$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (A S:set X)
+The sets $A$ and~$S$ are subsets of~$X$: the domain of~$f$, and the set relative to which the
+differential is taken.
+
+> (f:X->Y) a
+The function~$f$ maps~$X$ into~$Y$, and $a$ is a~point of~$X$.
+
+> (L:partial_function X Y) :=
+The map~$L$ is a~partial function of~$X$ into~$Y$ in the sense of `partial_function`.
+
+> @closure (real_norm_metric_space hNX) S a /\
+The point~$a$ belongs to $\Clos S$, the closure of~$S$ in the metric space
+`real_norm_metric_space hNX`.
+
+> exists (U:set X) (g:X->Y) (D:Hom X Y),
+> has_norm_differential NX NY U g a D /\
+> (forall x,S x -> U x -> A x /\ f x=g x) /\
+> is_tangent_differential_restriction NX S a D L.
+There are a~set~$U$, a~function~$g$ and a~linear map~$D$ such that $D = \uD g(a)$ for $g$
+considered on~$U$, $S \cap U \subseteq A$, $f(x) = g(x)$ for $x \in S \cap U$, and $L = D |
+\Tan(S,a)$ in the sense of `is_tangent_differential_restriction`.
+
+@@ Federer.RelativeDifferentialUP :: relative_norm_differentiable_at
+> Definition relative_norm_differentiable_at
+The function~$f$ has a~differential at~$a$ relative to~$S$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it is the norm of~$X$.
+
+> (NY:Y->R)
+The function `NY` maps~$Y$ into~`R`; it is the norm of~$Y$.
+
+> (hNX:is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (A S:set X)
+The sets $A$ and~$S$ are subsets of~$X$: the domain of~$f$, and the set relative to which the
+differential is taken.
+
+> (f:X->Y) a :=
+The function~$f$ maps~$X$ into~$Y$, and $a$ is a~point of~$X$.
+
+> exists L,@has_relative_norm_differential R X Y NX NY hNX A S f a L.
+Some partial function~$L$ satisfies `has_relative_norm_differential`, that is, it is the
+differential of~$f$ at~$a$ relative to~$S$.

@@ -1,0 +1,44 @@
+{
+  "item": "5.2.11(d), 5.2.13 and 5.2.14 (unconditional)",
+  "status": "complete",
+  "scope": "Federer 5.2.11(d), p. 549, and 5.2.13–5.2.14, pp. 551–553, for every m >= 1: the essential homogeneity of degree 2-m of the columns of E; the weak equation for Omega * DE, proved through u_i = (e_i _| Omega) * E and F = sum_i D_i u_i, the energy transfer and the integration by parts of 5.2.11, without regularisation; 5.2.13 from the weak equation without the hypothesis c <= M; 5.2.14 with the hypothesis (0 < m)%N.",
+  "endpoints": [
+    "Federer.EllipticSolutionEssential.federer_5_2_11_solution_essential",
+    "Federer.EllipticEnergyTransfer.elliptic_system_test_partial",
+    "Federer.EllipticEnergyTransfer.federer_5_2_11_energy_partial_transfer",
+    "Federer.EllipticEnergySums.elliptic_energy_unique",
+    "Federer.EllipticEnergySums.elliptic_pairing_coordinates",
+    "Federer.EllipticGradientDerivative.federer_5_2_11_gradient_convolution_derivative",
+    "Federer.EllipticWeakEquation.federer_5_2_11_weak_equation_holds",
+    "Federer.Federer5213General.federer_5_2_13_of_weak_equation",
+    "Federer.Federer5214Unconditional.federer_5_2_13_unconditional",
+    "Federer.Federer5214Unconditional.federer_5_2_14"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 7
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 7,
+      "affected_modules": 7,
+      "entries": 36884,
+      "old_entries": 36874,
+      "audited": 10,
+      "audited_old": 0,
+      "audited_new": 10,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No public lemma name of the new modules recurs in other registered modules. The conditional theorems of 5.2.13a and 5.2.14 (federer_5_2_13 with the weak equation as hypothesis, federer_5_2_14_of_5_2_13) remain registered; the new endpoints discharge their hypotheses. For m = 2 the essential homogeneity uses the law of E corrected by the factor c(2)^(-1) (checkpoint 5.2.11c)."
+}

@@ -1,0 +1,80 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: continuous graphs over compact
+    bases are compact and their orthogonal base projection is a
+    homeomorphism. These supporting results apply to every continuous
+    height and compact original base, before the special example exists. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp
+  classical_sets reals topology num_normedtype pseudometric_normed_Zmodule normed_module.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct
+  InnerMetric EuclideanBlockCoordinates EuclideanOneCoordinate
+  EuclideanRightBlockProjection TopologicalProductMaps MetricSubsetBackground
+  MetricSubsetCorestriction HomeomorphismUP EuclideanHeightGraphUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import GRing.Theory.
+Import numFieldTopology.Exports numFieldNormedType.Exports.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [euclidean_height_graph_exists]: supporting local
+    existence of the original graph set in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. No globally selected graph is introduced. *)
+Theorem euclidean_height_graph_exists (R : realType) n
+    (f : R_n R n -> R) (K : set (R_n R n)) :
+  exists S, is_euclidean_height_graph f K S.
+Proof.
+exists (euclidean_height_lift f @` K)=> z; split.
+- move=> [x hx <-]; by exists x.
+- move=> [x [hx ->]]; by exists x.
+Qed.
+
+(** Source for [euclidean_height_lift_projection]: supporting exact
+    base projection of the graph in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. This is the actual last coordinate block. *)
+Lemma euclidean_height_lift_projection (R : realType) n
+    (f : R_n R n -> R) x :
+  @euclidean_right_block R 1 n (euclidean_height_lift f x)=x.
+Proof. exact: euclidean_right_block_pair. Qed.
+
+(** Source for [euclidean_height_lift_continuous]: supporting
+    continuity of the graph parametrization in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Only continuity of the height
+    and the existing Euclidean coordinate identifications are used. *)
+Lemma euclidean_height_lift_continuous (R : realType) n
+    (f : R_n R n -> R) :
+  continuous (f : inner_metric_space (@euclidean_inner_productP R n) -> R^o) ->
+  continuous (euclidean_height_lift f :
+    inner_metric_space (@euclidean_inner_productP R n) ->
+    inner_metric_space (@euclidean_inner_productP R (1+n))).
+Proof.
+move=> hf.
+have hh : continuous (fun x : inner_metric_space (@euclidean_inner_productP R n) =>
+    euclidean_one_embed (f x)).
+  move=> x; exact: continuous_comp (hf x) (@euclidean_one_embed_continuous R (f x)).
+have hi : continuous (fun x : inner_metric_space (@euclidean_inner_productP R n) => x).
+  move=> x; exact: cvg_id.
+have hp := topological_pair_continuous hh hi.
+move=> x; exact: continuous_comp (hp x) (@euclidean_block_join_continuous R 1 n _).
+Qed.
+
+(** Source for [euclidean_height_graph_compact]: supporting compactness
+    of the actual surface in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. The exact original graph is the continuous
+    image of the original compact base. *)
+Theorem euclidean_height_graph_compact (R : realType) n
+    (f : R_n R n -> R)
+    (K : set (inner_metric_space (@euclidean_inner_productP R n)))
+    (S : set (inner_metric_space (@euclidean_inner_productP R (1+n)))) :
+  is_euclidean_height_graph f K S -> compact K ->
+  continuous (f : inner_metric_space (@euclidean_inner_productP R n) -> R^o) ->
+  compact S.
+Proof.
+move=> hS hK hf.
+have hEqual : S=euclidean_height_lift f @` K.
+  apply/seteqP; split=> z.
+  - move=> /hS [x [hx ->]]; by exists x.
+  - move=> [x hx <-]; apply/hS; by exists x.
+rewrite hEqual.
+exact: continuous_compact (continuous_subspaceT (euclidean_height_lift_continuous hf)) hK.
+Qed.

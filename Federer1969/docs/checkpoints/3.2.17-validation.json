@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.17",
+  "theory_modules": 18,
+  "public_exports": 18,
+  "regressions": 2,
+  "scope": "The entire lemma of Federer 3.2.17, pp. 254–255: lambda^(-2m) and lambda^(2m) density bounds for H^m restricted to a biLipschitz image at a full-density source point with injective differential; equality of the approximate tangent, ordinary tangent and differential image; relative differentiability of F from differentiability of F composed with psi, with exact partial precomposition identity. Includes zero source dimension and a general normed target in the supporting relative theorem. No extra measurability, finite total mass, derivative field or ambient F regularity.",
+  "audit": {
+    "changed_modules": 20,
+    "affected_modules": 20,
+    "entries": 18582,
+    "old_entries": 18557,
+    "audited": 128,
+    "audited_old": 103,
+    "audited_new": 25,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Approximate tangent-plane inclusion uses inverse Lipschitz pullback of arbitrary full-density test sets in the 3.2.16 intersection definition, instead of a separate directional-cone volume formula. Printed ball inclusions, two mass comparisons and the relative two-remainder argument are retained."
+}

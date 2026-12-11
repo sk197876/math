@@ -1,0 +1,59 @@
+{
+  "item": "4.2.10, with the unconditional forms of 4.2.15 and 4.2.16",
+  "status": "complete",
+  "scope": "Federer 4.2.10, p. 408: if T in I_m(R^n) with dT = 0, there is S in I_(m+1)(R^n) with dS = T and M(S)^(m/(m+1)) <= gamma M(T) (federer_4_2_10, unconditional, from conclusions (1), (2), (5), (6) of 4.2.9 via federer_4_2_10_of_deformation_main; degree 0 is not covered by p. 408 and the registered statement is True there); corollary (a), R_m(R^m) equals the M closure of P_m(R^m), read with uniformly bounded supports of the approximants (federer_4_2_10_rectifiable_closure; density half isoperimetric_rectifiable_polyhedral_density); corollary (b), rectifiable currents with support in an m dimensional affine subspace of R^n are in the M closure of P_m(R^n) (federer_4_2_10_affine_plane_closure); both corollaries for every m >= 0. Also federer_4_2_15 and federer_4_2_16_*_unconditional, which discharge the 4.2.10 hypotheses of the conditional forms.",
+  "modules_in_dependency_order": [
+    "IntegralIsoperimetricCubeGap",
+    "IntegralIsoperimetricDilation",
+    "IntegralIsoperimetricTheorem",
+    "IntegralIsoperimetricClosure",
+    "BoundaryRectifiabilityUnconditional",
+    "IntegralClosureUnconditional"
+  ],
+  "leaf_modules": [
+    "IntegralIsoperimetricClosure",
+    "BoundaryRectifiabilityUnconditional",
+    "IntegralClosureUnconditional"
+  ],
+  "endpoints": [
+    "Federer.IntegralIsoperimetricTheorem.federer_4_2_10",
+    "Federer.IntegralIsoperimetricTheorem.federer_4_2_10_of_deformation_main",
+    "Federer.IntegralIsoperimetricClosure.federer_4_2_10_rectifiable_closure",
+    "Federer.IntegralIsoperimetricClosure.federer_4_2_10_affine_plane_closure",
+    "Federer.IntegralIsoperimetricClosure.isoperimetric_rectifiable_polyhedral_density",
+    "Federer.BoundaryRectifiabilityUnconditional.federer_4_2_15",
+    "Federer.IntegralClosureUnconditional.integral_closure_isoperimetric_hypotheses_hold",
+    "Federer.IntegralClosureUnconditional.federer_4_2_16_1_unconditional",
+    "Federer.IntegralClosureUnconditional.federer_4_2_16_2_unconditional",
+    "Federer.IntegralClosureUnconditional.federer_4_2_16_3_unconditional",
+    "Federer.IntegralClosureUnconditional.federer_4_2_16_unconditional"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 6,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The three leaves, found with rocq dep, close over all 6 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 6,
+      "affected_modules": 6,
+      "entries": 37084,
+      "old_entries": 37073,
+      "audited": 11,
+      "audited_old": 0,
+      "audited_new": 11,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

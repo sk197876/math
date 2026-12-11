@@ -1,0 +1,52 @@
+{
+  "item": "4.2.26 (spt ||T||^nu = spt^nu(T) and the currents Z_r of p. 429)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b), for M^nu and N^nu (checkpoint 4.2.26c), for the limits on the sublevel sets (p. 427) and the approximation of the boundary (p. 429) (checkpoint 4.2.26d), for the weak convergence of the Daniell integrals ||R_i|| to a Daniell integral ||T||^nu (p. 427) (checkpoint 4.2.26e), for the rest of the measure ||T||^nu on p. 427 except the inclusion spt^nu(T) c spt ||T||^nu, and splitting modulo nu on pp. 428-429 (checkpoint 4.2.26f), and for the inclusion spt^nu(T) c spt ||T||^nu with the equation spt ||T||^nu = spt^nu(T) (p. 427), the representatives of the slices <(T)^nu,u,r+> and the currents Z_r (p. 429) (this checkpoint); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); still open: the estimate of the upper integral of M^nu<(T)^nu,u,r+> by Lip(u) ||T||^nu{x: a < u(x) < b} on the last line of p. 429, and the rest of the item to p. 432",
+  "scope": "Federer 4.2.26, p. 427 (the equation spt ||T||^nu = spt^nu(T)) and p. 429 (from 'Taking u, E_r, C as above' to the currents Z_r). For an open U in R^n, a nonnegative integer nu, a compact set K, T in F_m(U) with spt T c Int K and M^nu(T) < oo, and an approximating sequence R_i of T relative to K: spt^nu(T) c spt ||T||^nu (federer_4_2_26_weak_variation_support_converse) and spt ||T||^nu = spt^nu(T) (federer_4_2_26_weak_variation_support_eq), with spt ||T||^nu the support of the Daniell integral, a subset of U. Supplied proof detail (Federer gives no argument for this inclusion): if x is not in spt ||T||^nu, then ||T||^nu(W) = 0 for an open W about x (2.5.14, nu_variation_daniell_null); with rho = min(d0,1)/4 and u the clamped distance from x (nu_distance_lipschitz, nu_clamp), some r in Delta with rho < r < 3 rho/2 (federer_4_2_26_sublevel_delta) has E_r c W (nu_clamp_annulus); M^nu(S_r) = 0 by the splitting conditions, so T = T - S_r mod nu; T - S_r is the F^nu_C limit of R_i - R_i restricted E_r, supported in G = C cap {y: |y - x| >= rho} (nu_sublevel_complement_support); with H = E cap {y: |y - x| >= rho/2}, G c Int H and x not in H (nu_annulus_indices), the argument of p. 425 for a sequence (nu_flat_limit_localised) gives a chain congruent to T supported in H. For m = j + 1 > 0, M^nu(T) < oo and M^nu(dT) < oo (N^nu(T) < oo), a compact C with K c Int C, a Lipschitzian u on R^n with a < u(x) < b for x in K and a < b, and approximating sequences R_i of T and Q_i of dT relative to K with partial sums of sum_i F^nu_K(Q_i - dR_i) at most 1 (they exist by federer_4_2_26_boundary_approximation): the representative nu_slice_representative u r T = d(nu_split_part E_r T) - nu_split_part E_r (dT) of <(T)^nu,u,r+> = d[(T)^nu restricted E_r] - (dT)^nu restricted E_r, and, for L^1 almost all r in ]a,b[, a current Z_r = dS_r - S'_r in F_(m-1,C)(U), congruent modulo nu to that representative, with lim F^nu_C(Z_r - <R_i,u,r+>) = 0 (federer_4_2_26_slice_limit), where S_r and S'_r are the F^nu_C limits of R_i restricted E_r and Q_i restricted E_r (federer_4_2_26_sublevel_delta for T and for dT). The printed Z_r in F_(m,C)(U) is a misprint for F_(m-1,C)(U).",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuSupportLimit",
+    "FlatChainsModNuSupportGeometry",
+    "FlatChainsModNuSupportEqual",
+    "FlatChainsModNuSliceLimit"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuSupportEqual",
+    "FlatChainsModNuSliceLimit"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuSupportEqual.federer_4_2_26_weak_variation_support_converse",
+    "Federer.FlatChainsModNuSupportEqual.federer_4_2_26_weak_variation_support_eq",
+    "Federer.FlatChainsModNuSliceLimit.federer_4_2_26_slice_limit",
+    "Federer.FlatChainsModNuSliceLimit.nu_slice_representative",
+    "Federer.FlatChainsModNuSupportLimit.nu_flat_limit_localised",
+    "Federer.FlatChainsModNuSupportGeometry.nu_distance_lipschitz",
+    "Federer.FlatChainsModNuSupportGeometry.nu_annulus_indices"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 4,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf FlatChainsModNuSupportEqual imports FlatChainsModNuSupportLimit and FlatChainsModNuSupportGeometry; FlatChainsModNuSupportEqual and FlatChainsModNuSliceLimit together reach every rebuilt module except FlatChainsModNuClosedSplits and FlatChainsModNuMeasurableSplits, so FlatChainsModNuMeasurableSplits (which imports FlatChainsModNuClosedSplits) was checked as well. The Makefile check target lists the two new leaves; FlatChainsModNuMeasurableSplits is already listed there."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 6,
+      "affected_modules": 11,
+      "entries": 37380,
+      "old_entries": 37373,
+      "audited": 14,
+      "audited_old": 7,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.16",
+  "theory_modules": 40,
+  "public_exports": 37,
+  "regressions": 3,
+  "scope": "Federer 3.2.16, pp. 252–254: approximate tangent and normal cones, directional upper-density characterization, compact nontangent ray hull, unique opaque differential with exact cone domain, both affine implications, corrected shrinking annuli and atomic centre, relative differentiability with the standing closure domain, and generalization of 3.1.2. Arbitrary measures and normed spaces; no local-finiteness or completeness premise. Includes three erratum corrections and the proved zero-measure/empty-agreement closure boundary.",
+  "audit": {
+    "changed_modules": 42,
+    "affected_modules": 42,
+    "entries": 18557,
+    "old_entries": 18474,
+    "audited": 183,
+    "audited_old": 100,
+    "audited_new": 83,
+    "unresolved_names": 0,
+    "closed": 1,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "local_qualification": "The relative assertion retains a in closure(S) from 3.1.22, p. 235. Zero measure and the empty actual graph prove this cannot be inferred from approximate differentiability alone; no such extra premise is added to the affine equivalence."
+}

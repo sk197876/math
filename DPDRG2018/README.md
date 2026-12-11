@@ -1,12 +1,12 @@
 # De Philippis, De Rosa and Ghiraldin (2018)
 
-This subproject formalises material from G. De Philippis, A. De Rosa
+This subproject will formalise material from G. De Philippis, A. De Rosa
 and F. Ghiraldin, “Rectifiability of varifolds with locally bounded first
 variation with respect to anisotropic surface energies”, *Comm. Pure
 Appl. Math.* 71 (2018), no. 6, 1123–1148 (bibliography key
 `DePhilippis2018`). It builds on the Federer library of
-[federer1969/](../federer1969/README.md) and on
-[allard1972/](../allard1972/README.md).
+[Federer1969/](../Federer1969/README.md) and on
+[Allard1972/](../Allard1972/README.md).
 
 The subproject [DPGPR2026/](../DPGPR2026/README.md) needs Appendix A of
 the paper, for integrands that do not depend on the point:
@@ -41,6 +41,6 @@ point (`ddg_lemma_A_2_constant`).
 [docs/appendixA.md](docs/appendixA.md) maps each item to its Rocq
 declarations, and [docs/divergences.md](docs/divergences.md) records the
 divergences from the paper and from the blueprint. Build with
-`../tools/rocq_run.sh make -j1`; `../tools/rocq_run.sh make -j1 audit`
-writes the axiom audit of [tests/Assumptions.v](tests/Assumptions.v) to
-[docs/assumptions.log](docs/assumptions.log).
+`make -j1`; `make audit` checks the statements in [tests/Assumptions.v](tests/Assumptions.v).
+
+From the repository root, run `make DPDRG2018` to build this library and its dependencies.

@@ -1,0 +1,121 @@
+
+@@ ctx Kolasinski2026.HsysNotation :: 1
+> Section HsysNotation.
+The section~\rc{HsysNotation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number; the linear maps of the section map $\R^n$ into $\R^{n+1}$.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Z := (R_n R n.+1).
+The abbreviation `Z` stands for the vector space~$\R^{n+1}$; the term `n.+1` is the successor
+$n + 1$ of~$n$.
+
+> Local Notation hZ := (@euclidean_inner_productP R n.+1).
+The abbreviation `hZ` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^{n+1}$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R n n.+1).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^n,\R^{n+1})$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+
+@@ Kolasinski2026.HsysNotation :: hsys_top_vector
+> Definition hsys_top_vector :=
+> e_lambda (@coordinate_basis R n.+1) (val (Lambda_top n.+1)).
+The $(n+1)$~vector $e_1 \wedge \cdots \wedge e_{n+1}$ of $\extpower{n+1} \R^{n+1}$, with respect
+to which the Hodge star of~\cite[2.1]{Kolasinski2026} is defined. By `e_lambda` it is the
+exterior product of the vectors `coordinate_basis` of the standard basis of~$\R^{n+1}$ whose
+indices form the tuple `val (Lambda_top n.+1)`. This tuple lists all indices in increasing
+order: the declaration `Lambda_top` gives the only increasing map of $\{1, \ldots, n+1\}$ into itself, the
+member of $\Lambda(n+1,n+1)$ of~\cite[1.3.2]{Federer1969}, and `val` forgets that the tuple is
+increasing.
+
+@@ Kolasinski2026.HsysNotation :: hsys_source_top_vector
+> Definition hsys_source_top_vector :=
+> e_lambda (@coordinate_basis R n) (val (Lambda_top n)).
+The $n$~vector $e_1 \wedge \cdots \wedge e_n$ of $\extpower{n} \R^n$, the exterior product of the
+standard basis vectors of~$\R^n$ in increasing order, as in~\ref{@hsys_top_vector@}. By the
+definition of $\extpower{n} A$ in~\cite[1.3.1]{Federer1969},
+\begin{displaymath}
+    (\extpower{n} A)(e_1 \wedge \cdots \wedge e_n) = A e_1 \wedge \cdots \wedge A e_n
+    \quad \text{for $A \in \Hom(\R^n,\R^{n+1})$} \,.
+\end{displaymath}
+The definition `hsys_J` of~\ref{@hsys_J@} uses this identity.
+
+@@ Kolasinski2026.HsysNotation :: hsys_J
+> Definition hsys_J
+The vector $\J(A) = \star (A e_1 \wedge \cdots \wedge A e_n)$ of~\cite[2.1]{Kolasinski2026}, where
+$\star$ is the Hodge star of~\cite[1.7.8]{Federer1969} with respect to $e_1 \wedge \cdots \wedge
+e_{n+1}$.
+
+> (A : Hom X Z) : Z :=
+The argument~$A$ is a~linear map of~$\R^n$ into~$\R^{n+1}$, and the value is a~vector
+of~$\R^{n+1}$.
+
+> @exterior_first_inverse _ Z (exterior_reindex (subSnn n)
+The value is read from the inside, in the order of lines 5, 4 and~3. Line~3 turns the result of
+line~4, a~member of $\extpower{(n+1)-n} \R^{n+1}$, into a~vector of~$\R^{n+1}$. First,
+`exterior_reindex (subSnn n)` regards it as a~member of $\extpower{1} \R^{n+1}$, by the proof
+`subSnn n` of $(n+1) - n = 1$. Then `exterior_first_inverse` identifies $\extpower{1} \R^{n+1}$
+with~$\R^{n+1}$, as in~\cite[1.3.1]{Federer1969}. The symbol \rc{\char64} makes the field and the
+space explicit arguments of `exterior_first_inverse`; the underscore lets Rocq infer the
+field~`R`.
+
+> (hodge_vector (euclidean_two_nonzero R) hZ hsys_top_vector (leqnSn n)
+Line~4 applies the Hodge star $\star : \extpower{n} \R^{n+1} \to \extpower{(n+1)-n} \R^{n+1}$
+of~\cite[1.7.8]{Federer1969}, given by `hodge_vector`, for the Euclidean inner product
+of~$\R^{n+1}$, certified by~`hZ`, and the $(n+1)$~vector `hsys_top_vector`, which is $e_1 \wedge
+\cdots \wedge e_{n+1}$. The further arguments are the proof `euclidean_two_nonzero R` of $1 + 1
+\ne 0$ in~`R` and the proof `leqnSn n` of $n \le n + 1$, which bounds the degree~$n$ of the
+argument by the degree $n + 1$ of the top vector.
+
+> (exterior_power_map (hom_as_linear A) n hsys_source_top_vector))).
+Line~5 is the argument of the Hodge star, $(\extpower{n} A)(e_1 \wedge \cdots \wedge e_n) = A e_1
+\wedge \cdots \wedge A e_n$. Here `hom_as_linear A` is~$A$ as a~linear map of MathComp,
+`exterior_power_map` with the degree~$n$ gives $\extpower{n} A$, and `hsys_source_top_vector` is
+$e_1 \wedge \cdots \wedge e_n$. Hence the value is $\star (A e_1 \wedge \cdots \wedge A e_n) =
+\J(A)$, regarded as a~vector of~$\R^{n+1}$.
+
+@@ Kolasinski2026.HsysNotation :: hsys_hom_inner
+> Definition hsys_hom_inner
+The inner product $A \bullet B = \trace(A^* \circ B)$ on $\Hom(\R^n,\R^{n+1})$
+of~\cite[2.1]{Kolasinski2026}.
+
+> (A B : Hom X Z) : R :=
+For linear maps $A$ and~$B$ of~$\R^n$ into~$\R^{n+1}$ the value is a~real number.
+
+> @euclidean_hom_inner_product R n n.+1 A B.
+It is the value at $(A,B)$ of `euclidean_hom_inner_product` with the dimensions $n$ and~$n+1$,
+the inner product of~\cite[1.7.9]{Federer1969} induced by the Euclidean inner products
+of~$\R^n$ and~$\R^{n+1}$. It equals $\trace(A^* \circ B)$, where $A^*$ is the adjoint of~$A$,
+by~\cite[1.7.9]{Federer1969}; in the Federer library this is the lemma `hom_inner_trace`. The
+symbol \rc{\char64} makes the field and the two dimensions explicit arguments.
+
+@@ Kolasinski2026.HsysNotation :: hsys_hom_norm
+> Definition hsys_hom_norm
+The norm $|A| = (A \bullet A)^{1/2}$ on $\Hom(\R^n,\R^{n+1})$ of~\cite[2.1]{Kolasinski2026}.
+
+> (A : Hom X Z) : R := inner_norm hH A.
+For $A \in \Hom(\R^n,\R^{n+1})$ the value is `inner_norm hH A`, the norm of the inner product
+`euclidean_hom_inner_product` certified by the proof~`hH`. That inner product is `hsys_hom_inner`
+of~\ref{@hsys_hom_inner@}.
+
+@@ Kolasinski2026.HsysNotation :: hsys_map_J
+> Definition hsys_map_J
+The function $\J v$ of~\cite[2.3]{Kolasinski2026}, given by $\J v(x) = \J(\uD v(x))$.
+
+> (Dv : X -> Hom X Z)
+The argument `Dv`, written $\uD v$, is a~map of~$\R^n$ into $\Hom(\R^n,\R^{n+1})$.
+In~\cite[2.3]{Kolasinski2026} the map~$v$ maps an~open subset of~$\R^n$ into~$\R^{n+1}$, and $\J
+v$ is defined on $\dmn \uD v$. Here the differential is given as an~everywhere defined map, and
+the map~$v$ itself does not occur.
+
+> (x : X) : Z := hsys_J (Dv x).
+For $x \in \R^n$ the value is $\J(\uD v(x)) \in \R^{n+1}$, by `hsys_J`.
+In~\ref{@hsys_weak_solution@} and~\ref{@hsys_theorem_4_7_statement@} the argument is the weak
+differential `Du` of~$u$, so that `hsys_map_J Du x` is $\J u(x)$.

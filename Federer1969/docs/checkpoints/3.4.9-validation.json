@@ -1,0 +1,46 @@
+{
+  "item_code": "349",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 13,
+        "affected_modules": 13,
+        "entries": 26215,
+        "old_entries": 26201,
+        "audited": 14,
+        "audited_old": 0,
+        "audited_new": 14,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.AnalyticFamiliesExamples"
+  ],
+  "mathematical_scope": "Both original assertions of 3.4.9, p.337: local finiteness of the actual component family of a difference of locally analytic sets, and every corrected 3.4.8(11) law on every sufficiently small positive ball.",
+  "registered_theories": 12,
+  "actual_regressions": [
+    "analytic_punctured_line_family_regression",
+    "analytic_ball_all_radii_regression",
+    "analytic_whole_plane_uniform_ball_regression"
+  ],
+  "proof_adaptations": [
+    "Expand the printed sphere-cut argument using the original finite equations, analytic inequality, compact local component finiteness, and the existing relative clopen component identity.",
+    "Use one common closed-ball neighbourhood for the finite family. Restrict each analytic boundary variety to the same ball as its stratum."
+  ],
+  "additional_numbered_theorem_hypotheses": false
+}

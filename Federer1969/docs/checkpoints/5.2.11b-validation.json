@@ -1,0 +1,53 @@
+{
+  "item": "5.2.11 (second part)",
+  "status": "partial",
+  "scope": "Federer 5.2.11, pp. 547–548, second part: the integration by parts int Y[Df, Dtheta] = - int S[D^2 f] . theta and the Laplace operator of the standard form; differentiation under the integral sign with dominated difference quotients; the first and second partial derivatives of H_v, L H_v = int G''(x . u) v = k(x) v and Lap H_v = int G''(x . u) S_u^(-1)(v); the function k by 5.2.10 for m odd and even; iterated coordinate partial derivatives and Lap^j; the elementary solution E = c(m)^(-1) Lap^j H with its iterated directional derivatives and smoothness; E(-x) = E(x) and the homogeneity laws D_s E(tx) = t^(2-m-|s|) D_s E(x) for m + |s| > 2. Pending: L(chi*E) = chi, the law E(tx) = E(x) + log(t) int S^(-1) for m = 2, the laws for m = 1, and the estimates for Q*DE.",
+  "endpoints": [
+    "Federer.DominatedParametricPartial.dominated_parametric_partial",
+    "Federer.EllipticIntegrationByParts.federer_5_2_11_integration_by_parts",
+    "Federer.EllipticIntegrationByParts.federer_5_2_11_laplace_symbol",
+    "Federer.EllipticIntegrationByParts.federer_5_2_11_laplace_operator",
+    "Federer.SphereProfileDerivative.sphere_profile_partial",
+    "Federer.EllipticKernelSecondDerivative.federer_5_2_11_kernel_first_partial",
+    "Federer.EllipticKernelSecondDerivative.federer_5_2_11_kernel_second_partial",
+    "Federer.EllipticKernelOperator.federer_5_2_11_H_operator",
+    "Federer.EllipticKernelOperator.federer_5_2_11_H_laplacian",
+    "Federer.EllipticKernelTrace.federer_5_2_11_kernel_operator_scalar",
+    "Federer.EllipticKernelTrace.elliptic_kernel_scalar_odd",
+    "Federer.EllipticKernelTrace.elliptic_kernel_scalar_even",
+    "Federer.CoordinatePartials.coordinate_partials_iterated_laplacian",
+    "Federer.EllipticElementarySolution.elliptic_solutionE",
+    "Federer.EllipticElementarySolution.federer_5_2_11_solution_directional",
+    "Federer.EllipticElementarySolution.federer_5_2_11_solution_laplacian",
+    "Federer.EllipticSolutionLaws.federer_5_2_11_solution_partials_homogeneous",
+    "Federer.EllipticSolutionLaws.federer_5_2_11_solution_homogeneous",
+    "Federer.EllipticSolutionLaws.federer_5_2_11_solution_partials_symmetric",
+    "Federer.EllipticSolutionLaws.federer_5_2_11_solution_symmetric"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 11
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 11,
+      "affected_modules": 11,
+      "entries": 36857,
+      "old_entries": 36837,
+      "audited": 20,
+      "audited_old": 0,
+      "audited_new": 20,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

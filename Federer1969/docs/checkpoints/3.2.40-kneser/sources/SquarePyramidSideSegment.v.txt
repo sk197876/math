@@ -1,0 +1,61 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: points of a replaced spike remain
+    close to the lateral pyramid. This supporting exact-height identity
+    uses the segment from the apex to the midpoint of a base edge.
+    No endpoint or segment is assumed to lie on an unrelated graph. *)
+From mathcomp Require Import all_boot all_order all_algebra reals lra ring.
+From Federer Require Import GrassmannAbbreviations SquarePyramidHeightUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+
+(** Source for [square_pyramid_side_height_point]: supporting point
+    on a lateral segment in the construction cited in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. The horizontal point has first
+    displacement d(1-t/h) from the centre and second displacement zero. *)
+Definition square_pyramid_side_height_point (R : realType)
+    (p : R_n R 2) (d h t : R) : R_n R 2 :=
+  [ffun i => p i + (if i==ord0 then d*(1-t/h) else 0)].
+
+(** Source for [square_pyramid_side_height_displacement]: supporting
+    control by the base half-width in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Every height between zero and h is retained. *)
+Lemma square_pyramid_side_height_displacement (R : realType)
+    (d h t : R) :
+  0<d -> 0<h -> 0<=t<=h -> 0<=d*(1-t/h)<=d.
+Proof.
+move=> hd hh /andP[ht hth].
+have hq0 : 0<=t/h by rewrite divr_ge0 //; exact: ltW hh.
+have hq1 : t/h<=1 by rewrite ler_pdivrMr // mul1r.
+apply/andP; split; first apply: mulr_ge0 (ltW hd) _; first by rewrite subr_ge0.
+have hOne : 1-t/h<=1 by lra.
+have hb := ler_wpM2l (ltW hd) hOne.
+by rewrite mulr1 in hb.
+Qed.
+
+(** Source for [square_pyramid_side_height_value]: supporting exact
+    point at each spike height in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. It follows from the independent height
+    laws, including both the apex and the base boundary. *)
+Theorem square_pyramid_side_height_value (R : realType)
+    (p : R_n R 2) (d h t : R) f :
+  0<d -> 0<h -> 0<=t<=h -> is_square_pyramid_height p d h f ->
+  f (square_pyramid_side_height_point p d h t)=t.
+Proof.
+move=> hd hh ht hf.
+have /andP[hs0 hsd] := square_pyramid_side_height_displacement hd hh ht.
+have hRad : square_pyramid_radius p
+    (square_pyramid_side_height_point p d h t)=d*(1-t/h).
+  rewrite /square_pyramid_radius /square_pyramid_side_height_point !ffunE eqxx /=.
+  rewrite addrAC subrr add0r addr0 subrr normr0 (ger0_norm hs0).
+  exact: max_l hs0.
+rewrite hf hRad.
+have hd0 : d!=0 by rewrite gt_eqF.
+have hh0 : h!=0 by rewrite gt_eqF.
+have hRatio : d*(1-t/h)/d = 1-t/h by rewrite mulrAC mulfV // mul1r.
+have hq : 0<=t/h by rewrite divr_ge0 //; [exact: (andP ht).1|exact: ltW hh].
+have hSub : 1-(1-t/h)=t/h by ring.
+by rewrite hRatio hSub (max_r hq) mulrC divfK.
+Qed.

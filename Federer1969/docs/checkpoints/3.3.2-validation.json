@@ -1,0 +1,69 @@
+{
+  "item_code": "332",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 18,
+        "affected_modules": 18,
+        "entries": 21931,
+        "old_entries": 21897,
+        "audited": 34,
+        "audited_old": 0,
+        "audited_new": 34,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureDensityExamples"
+  ],
+  "theories": [
+    "StructureOpenCompactInner",
+    "StructureOpenFibreMass",
+    "StructureConeOpen",
+    "StructureConeJointOpen",
+    "StructureCompactConeContainment",
+    "StructureLimsupLevels",
+    "StructureBorelOrderCriterion",
+    "StructureLimsupBorel",
+    "StructureConeDensityUP",
+    "StructureConeDensityConstruction",
+    "StructureConeDensitySealed",
+    "StructureConeDensity",
+    "StructureConeCostOpen",
+    "StructureConeDensityReciprocals",
+    "StructureConeDensityFormula",
+    "StructureConeDensityBorel",
+    "StructureConeDensityValues"
+  ],
+  "scope": "Complete Federer 3.3.2, pp. 287–288: the literal cone-density limsup of radius suprema is Borel for arbitrary original A and a closed-measurable outer measure. No local-finiteness, Borel-regularity or source-measurability premise.",
+  "mathematical_statements": [
+    "Independent all-positive-aperture upper-limit laws precede proved existence, uniqueness and a sealed density. Both the literal iterated supremum formula and cofinal reciprocal formula are proved.",
+    "Closed-set measurability survives restriction to arbitrary original A. Proper-metric compact exhaustion and measure continuity below give strict compact inner mass without finiteness.",
+    "Actual joint cone incidence and compact containment are open in centre, radius, projection and positive aperture, including empty compact sources.",
+    "Open unions of fixed positive-scale cost sections and exact finite positive scalar threshold conversion yield the corrected strict-superlevel union/intersection. The rational-ray argument proves the actual extended-real Borel function.",
+    "Every natural m<=n, zero ambient dimension, infinite mass and all positive real scales are retained."
+  ],
+  "regressions": [
+    "Actual counting measure on the original empty source gives density zero.",
+    "Actual positive R^0 counting atom has whole mass one and cone density zero.",
+    "Actual line measure with every atomic weight infinite: A={1}, base zero, projection to R^0 and delta three give infinite density and the original parameter function is Borel."
+  ],
+  "source_corrections": [
+    "Published erratum pp. 5–6, book p. 288 lines 1–6: retain threshold lambda+1/j and the union over j of intersections over i. Natural i,j are shifted by one."
+  ]
+}

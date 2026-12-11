@@ -1,0 +1,55 @@
+{
+  "item": "4.1.11",
+  "status": "passed",
+  "scope": "Every original in-book mathematical assertion on printed pp.364–366: opaque compact-current join, four boundary cases, signed interchange, affine naturality, original mass integrals and exact factorial coefficient, point cones and sharp bound, opaque simplex family and full boundary, affine parametrisation, permutation and repeated-vertex laws, original prism and factorial rectangular decompositions, arbitrary-compact-current associativity by the printed barycentric triangle argument.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 230,
+    "affected_modules": 230,
+    "entries": 31929,
+    "old_entries": 31321,
+    "audited": 608,
+    "audited_old": 0,
+    "audited_new": 608,
+    "unresolved_names": 0,
+    "closed": 30,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 31321,
+  "new_theories": 229,
+  "kernel_consumers": [
+    "Federer.CurrentJoins",
+    "FedererTests.JoinCurrentEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "All spaces and operators are the actual sealed original test and current spaces; the literal final topology is unchanged.",
+    "The original join is independently specified by its compact pullback action; existence and uniqueness precede the opaque seal.",
+    "All four boundary cases retain their separate degree-zero endpoint terms and the actual compact total T(1). No boundary of a zero-current is formed.",
+    "Signed interchange and all affine images hold for arbitrary compact currents, without positivity, finite mass or a Radon representation premise.",
+    "Where the original mass assertion assumes representability, it retains every partial orientation domain, original repeated integral and the exact i!j!/(i+j+1)! coefficient, including zero degrees and infinite values.",
+    "The point join equals the actual original cone, with the sharp wedge-norm bound and coefficient 1/(j+1).",
+    "The simplex family is independently specified by its Dirac base and original join recursion. Existence constructions are hidden; compactness, boundary, affine and alternation laws are proved.",
+    "Every nondegenerate source simplex in R^m parametrises the original arbitrary-dimensional target, including degenerate target vertices and dimension zero.",
+    "The full vertex-permutation law uses the original inversion index. Genuine transpositions and repeated-vertex vanishing retain all original degrees.",
+    "The full original prism decomposition follows lower-face boundary induction, compact positive top-degree uniqueness and affine transfer; all original factor dimensions and degenerate endpoints are retained.",
+    "The actual original arbitrary-dimensional finite segment product is a sum of exactly m! oriented m-simplexes with original corner vertices, including empty families and repeated endpoints.",
+    "Associativity retains arbitrary compact currents. Its original H,f,g are specified independently and sealed after proved existence. Both actual square images equal the same oriented triangle; the five-factor sign is proved and cancelled.",
+    "The actual nonzero R^0 point source, vanishing point join, nonzero empty rectangle and coincident R^1 simplex regressions pass.",
+    "No new mathematical source error was found. No unpublished source was used or cited.",
+    "Items 4.1.12–4.1.34 remain required and pending."
+  ]
+}

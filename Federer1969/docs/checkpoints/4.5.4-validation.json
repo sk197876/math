@@ -1,0 +1,47 @@
+{
+  "item": "4.5.4 countable perimeter cover, p. 477",
+  "status": "Validated",
+  "scope": "The countable fivefold ball cover for a finite-measure set in dimension n > 1 whose upper Lebesgue density exceeds the level t at every point. The sum of the radii to degree n-1 is bounded by the stated constant times the actual characteristic boundary mass, including infinite mass. The retained threshold radii supply the bound used in 4.5.9(5).",
+  "modules_in_dependency_order": [
+    "SubgraphCoreBallVolumeRadius",
+    "GaussGreenBallFractions",
+    "SubgraphCorePerimeterFivefold",
+    "SubgraphCorePerimeterCover"
+  ],
+  "leaf_modules": [
+    "SubgraphCorePerimeterCover"
+  ],
+  "endpoints": [
+    "Federer.SubgraphCorePerimeterCover.federer_4_5_4",
+    "Federer.SubgraphCorePerimeterCover.subgraph_core_perimeter_level_cover",
+    "Federer.SubgraphCorePerimeterCover.subgraph_core_perimeter_level_radius_bound",
+    "Federer.SubgraphCorePerimeterFivefold.subgraph_core_perimeter_fivefold_constant_positive"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 4,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 4,
+      "affected_modules": 4,
+      "entries": 37541,
+      "old_entries": 37537,
+      "audited": 4,
+      "audited_old": 0,
+      "audited_new": 4,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  }
+}

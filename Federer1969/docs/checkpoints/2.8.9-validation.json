@@ -1,0 +1,46 @@
+{
+  "item_code": "289",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 3,
+        "affected_modules": 3,
+        "entries": 20564,
+        "old_entries": 20551,
+        "audited": 59,
+        "audited_old": 46,
+        "audited_new": 13,
+        "unresolved_names": 0,
+        "closed": 7,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "federer_item": "2.8.9",
+  "theories": [
+    "StrictConvexNorm",
+    "StrictConvexRadial"
+  ],
+  "scope": "Complete definitions, subsidiary assertions and the strict-convexity parenthesis, excluding book examples at the user request of 3 November 2026. Preserve the previously proved finite-dimensional normed example.",
+  "regressions": [
+    "CoveringExamples.strict_convex_zero_radius_regression"
+  ],
+  "mathematical_statements": [
+    "Strict convexity is independently specified by midpoint containment on norm spheres.",
+    "The actual inner-product norm is strictly convex.",
+    "The two actual radial distance equations determine a unique point under strict convexity, including zero radius.",
+    "Under the printed noncentral hypotheses, the actual radial point exists and is unique.",
+    "The inner-product metric corollary derives strict convexity, without adding it as a premise."
+  ]
+}

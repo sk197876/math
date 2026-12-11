@@ -1,0 +1,69 @@
+{
+  "item_code": "336",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 15,
+        "affected_modules": 15,
+        "entries": 22233,
+        "old_entries": 22205,
+        "audited": 28,
+        "audited_old": 0,
+        "audited_new": 28,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructurePureConeExamples"
+  ],
+  "theories": [
+    "StructureConeMetric",
+    "StructureConeMassUP",
+    "StructurePositiveConeCutoff",
+    "StructureConeHeight",
+    "StructureTwoConeCover",
+    "StructureConeFreeRemainder",
+    "IndexedBallSelection",
+    "IndexedBallVolume",
+    "IndexedDilatedBallVolume",
+    "StructureProjectedConePacking",
+    "StructureConeMassArithmetic",
+    "StructurePureConeMass",
+    "StructurePureConeDensity",
+    "StructurePureConeBound"
+  ],
+  "scope": "Complete Federer 3.3.6, pp. 293–294: exact original projected-cylinder mass bound and restricted upper-density bound, with coefficient 2*84^m.",
+  "mathematical_statements": [
+    "Original arbitrary purely (phi,m) unrectifiable A, original orthogonal projection and standing closed-measurable outer measure; all natural 0<=m<=n, positive aperture less than one and positive finite lambda.",
+    "Original cutoff xi may be infinite; the complete theorem requires cone estimates only at finite positive radii and retains the literal rho<=s*xi/24 condition and original cylinder radius 4*rho/s.",
+    "Independent positive finite height supremum laws precede existence by scalar completeness; near-maximizing original source points follow from those laws, not from a supplied selection premise.",
+    "Original narrow-cone-free B minus C is countably rectifiable by 3.3.5 and outer-null by purity. Original B and C have equal outer mass without measurable hulls or finite-mass assumptions.",
+    "Actual indexed positive balls retain original source indices even when their projected centres coincide. Existing opaque weighted selection gives the disjoint family, local representatives, injectivity and countability through target separability.",
+    "Actual closed-ball volumes and countable additivity prove the exact projected packing sum. Original supremum and projection distances prove the two-cone inclusion with strict radius and aperture inequalities.",
+    "The actual two-cone mass bound and indexed countable subadditivity give exact factors 12^m and 7^m, hence the printed 2*84^m. The original restricted ball masses and full positive-radius upper limit give the exact density bound.",
+    "Every height family, selected disjoint family and near-maximizing point remains local; no new global auxiliary choice or additional numbered-statement hypothesis."
+  ],
+  "regressions": [
+    "Nonempty actual R^0 source with zero measure, degree zero and infinite cutoff, using the complete theorem.",
+    "Empty source in actual R^0 with a positive ambient unit atom, using the complete theorem.",
+    "Actual whole line under nonzero Lebesgue measure is purely (L^1,0) unrectifiable; at the maximal printed finite radius its original cylinder has positive mass 1/3 and obeys the exact bound."
+  ],
+  "proof_departures": [
+    "Expand the printed appeal to 2.8.5 into an indexed actual-ball selection, countability proof and exact volume sum, preserving coincident original projected centres until selection. No numbered hypothesis changes."
+  ]
+}

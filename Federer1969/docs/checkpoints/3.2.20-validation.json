@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.20",
+  "theory_modules": 51,
+  "public_exports": 49,
+  "regressions": 3,
+  "scope": "The whole area formula of Federer 3.2.20, pp. 256--257: for an H^m measurable finite-mass (H^m,m) rectifiable W and a Lipschitz partial map with exactly domain W, m at most the target dimension, every extended-real target weight has identical source and target integral value graphs. Includes positive and negative infinite values and undefined signed differences. The intrinsic approximate Jacobian has exactly the actual approximate-differentiability domain. Its partial exterior-word least bound agrees with the usual top exterior operator norm on regular tangent m-planes, including degree zero. The exceptional nonlinear-cone interpretation is explicit.",
+  "audit": {
+    "changed_modules": 53,
+    "affected_modules": 53,
+    "entries": 18753,
+    "old_entries": 18640,
+    "audited": 222,
+    "audited_old": 109,
+    "audited_new": 113,
+    "unresolved_names": 0,
+    "closed": 3,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Prove top-exterior volume scaling and the exact intrinsic chart Jacobian product from the partial chain rule of 3.2.19. Establish local finite multiplicity on compact source charts via 3.2.3 and the Lipschitz Jacobian bound. Extend finite-real transformation 3.2.5(2) to arbitrary extended-real weights by weighted truncations and monotone convergence. Prove both local compact-chart area transformations. Disjoint source cutoffs yield global density measurability; counting-measure additivity yields actual fibre-count sums off the null image of the remainder. Prove measurable and almost-everywhere finite global multiplicity independently from 2.10.11 and a Borel sandwich. Use dominated measurable subproducts and finite multiplicity representatives to transport countable nonnegative sums in both directions, then reconstruct exact signed integral graphs. Preserve the original partial source map and Jacobian domain through opaque extension laws."
+}

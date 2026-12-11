@@ -1,0 +1,38 @@
+{
+  "item": "1.4.5",
+  "scope": "Sharp corrected ordinary-tensor exceptional cases in arbitrary dimension",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "status": "passed"
+    },
+    "audit": {
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 7,
+    "affected_modules": 7,
+    "entries": 27827,
+    "old_entries": 27797,
+    "audited": 30,
+    "audited_old": 0,
+    "audited_new": 30,
+    "unresolved_names": 0,
+    "closed": 4,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 6,
+  "new_regressions": 4,
+  "source_route": [
+    "1.2.1 grading and 1.2.2 signed/ordinary tensor multiplication",
+    "1.3.2 vanishing above dimension",
+    "existing independent duals and right- and cross-factor commutator witnesses"
+  ],
+  "coverage_qualification": "The literal printed exception is false. The complete corrected classification preserves the earlier counterexamples. Explicit user deferrals remain."
+}

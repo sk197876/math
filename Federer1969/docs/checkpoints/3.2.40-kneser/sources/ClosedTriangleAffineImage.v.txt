@@ -1,0 +1,46 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: affine parametrizations produce
+    actual nondegenerate lateral triangles. This supporting lemma
+    transports the independent edge and hull laws together. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets.
+From Federer Require Import FiniteIndependence IndependentPair ConvexHullUP
+  ClosedTriangleUP AffineConvexHullImage.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import GRing.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [closed_triangle_affine_image]: supporting actual
+    triangular faces in Federer 3.2.40, p. 276; Kneser (1955),
+    p. 387. An injective affine map preserves nondegeneracy and
+    carries the original triangle exactly onto the triangle of the
+    original three image vertices. *)
+Theorem closed_triangle_affine_image (R : realFieldType)
+    (V W : lmodType R) (L : {linear V -> W}) (b : W)
+    (v : 'I_3 -> V) (T : set V) :
+  injective L -> is_closed_triangle v T ->
+  is_closed_triangle (fun i => L (v i)+b) ((fun x => L x+b) @` T).
+Proof.
+move=> hL hT; constructor.
+- have hFamily :
+    (fun s : bool => if s then (L (v (lift ord0 ord0))+b)-(L (v ord0)+b)
+      else (L (v ord_max)+b)-(L (v ord0)+b)) =
+    (fun s : bool => L (if s then v (lift ord0 ord0)-v ord0
+      else v ord_max-v ord0)).
+    apply: funext=> s; case: s; exact: affine_map_difference.
+  rewrite /independent_pair hFamily.
+  exact (@finite_independent_map R _ V W L
+    (fun s : bool => if s then v (lift ord0 ord0)-v ord0 else v ord_max-v ord0)
+    hL (@closed_triangle_independent_law R V v T hT)).
+- have hGenerators : (fun i => L (v i)+b) @` setT =
+      (fun x => L x+b) @` (v @` setT).
+    apply/seteqP; split=> z.
+    + move=> [i hi <-]; exists (v i); last by [].
+      by exists i.
+    + move=> [x [i hi <-] <-]; by exists i.
+  rewrite hGenerators.
+  exact: (@affine_convex_hull_image R V W L b _ T
+    (@closed_triangle_hull_law R V v T hT)).
+Qed.

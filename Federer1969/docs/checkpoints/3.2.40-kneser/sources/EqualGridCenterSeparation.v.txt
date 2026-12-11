@@ -1,0 +1,70 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: small square bases around distinct
+    spikes are pairwise disjoint. This supporting coordinate separation
+    follows from the independent finite-grid centre laws, without any
+    separation premise on the chosen centres. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EqualCoordinateCubeGridUP
+  EqualGridCellCenters.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [equal_grid_centers_coordinate_separation]: supporting
+    positive gaps between distinct pyramid bases in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Two distinct centre indices
+    differ by at least one whole cell width in an actual coordinate.
+    Ambient dimension zero is retained: there are no distinct indices. *)
+Theorem equal_grid_centers_coordinate_separation (R : realType) n k
+    (a : R_n R n) (w : R) (p : coordinate_cube_grid_indices n k -> R_n R n) :
+  0<w -> is_equal_grid_cell_centers a w p ->
+  forall s t : coordinate_cube_grid_indices n k, s!=t ->
+  exists i : 'I_n, w<=`|p s i-p t i|.
+Proof.
+move=> hw hp s t hst.
+have [i hi] : exists i, s i!=t i.
+  apply: contrapT=> hNone; apply: (elimN eqP hst); apply/ffunP=> i.
+  case: (eqVneq (s i) (t i))=> // hne; exfalso; apply: hNone; by exists i.
+have hValues : (s i : nat)!=(t i : nat).
+  apply/eqP=> he; apply: (elimN eqP hi); exact: val_inj he.
+exists i.
+have hOrdered (u v : coordinate_cube_grid_indices n k) :
+    (u i < v i)%N -> w<=p v i-p u i.
+  move=> huv.
+  have hStep : ((u i).+1)%:R<=(v i)%:R :> R by rewrite ler_nat.
+  rewrite -addn1 natrD in hStep.
+  have hMul := ler_wpM2r (ltW hw) hStep.
+  rewrite mulrDl mul1r in hMul.
+  rewrite !hp; lra.
+case: (ltngtP (s i : nat) (t i : nat))=> [hlt|hgt|he].
+- have hDiff := hOrdered s t hlt.
+  have hNorm : p t i-p s i<=`|p s i-p t i|.
+    rewrite -[p s i-p t i]opprB normrN; exact: ler_norm.
+  exact: le_trans hDiff hNorm.
+- exact: le_trans (hOrdered t s hgt) (ler_norm _).
+- by rewrite he eqxx in hValues.
+Qed.
+
+(** Source for [equal_grid_center_small_boxes_disjoint]: supporting
+    disjoint closed pyramid bases in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Bases with half-width d and 2d<w
+    cannot share any point, including their boundaries. *)
+Theorem equal_grid_center_small_boxes_disjoint (R : realType) n k
+    (a : R_n R n) (w d : R)
+    (p : coordinate_cube_grid_indices n k -> R_n R n) :
+  0<w -> is_equal_grid_cell_centers a w p -> 2*d<w ->
+  forall s t : coordinate_cube_grid_indices n k, s!=t ->
+  forall x : R_n R n,
+  (forall i, `|x i-p s i|<=d) -> (forall i, `|x i-p t i|<=d) -> False.
+Proof.
+move=> hw hp hd s t hst x hs ht.
+have [i hi] := equal_grid_centers_coordinate_separation hw hp hst.
+have hSplit : p s i-p t i=(p s i-x i)+(x i-p t i) by ring.
+have hTriangle := ler_normD (p s i-x i) (x i-p t i).
+rewrite -hSplit -[p s i-x i]opprB normrN in hTriangle.
+have hS := hs i; have hT := ht i; lra.
+Qed.

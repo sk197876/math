@@ -1,0 +1,49 @@
+{
+  "item": "4.1.13",
+  "status": "passed",
+  "scope": "Every original in-book assertion on printed pp.369–370: both smooth-map flat estimates with the exact support-segment compact C, original variable derivative maximum and original U variation integrals. The source neighbourhood is derived internally from support-only segment containment. Companion actual-integral laws and six actual-space endpoint assertions are included.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 28,
+    "affected_modules": 28,
+    "entries": 32385,
+    "old_entries": 32305,
+    "audited": 80,
+    "audited_old": 0,
+    "audited_new": 80,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 32305,
+  "new_theories": 27,
+  "kernel_consumers": [
+    "Federer.CurrentFlatAffineImages",
+    "FedererTests.AffineCurrentEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "The final statements use the original open source, target, endpoint currents, actual compact C and original variation measures.",
+    "Only segment containment over the original current support is assumed; no whole-domain segment image or target convexity premise is added.",
+    "The compact source neighbourhood is produced from the original support. Exact open restriction, derivative and Radon variation transport preserve the original weighted integrals.",
+    "Both positive-degree masses are bounded by the original variable derivative maximum with exponents m and m-1. Degree zero has only its displacement integral.",
+    "Companion laws prove the actual original integrals, including their finite real values. Normality supplies the original compactness and mass hypotheses internally.",
+    "The actual interval has mass one and zero flat difference under identity maps. The nonzero R^0 point gives the original unit translation bound.",
+    "Empty source/target and punctured-target zero-current regressions preserve the support-only hypothesis. The latter explicitly refutes a stronger global image premise.",
+    "All spaces and operations remain actual opaque public interfaces with the literal final test topology. No unpublished source is used or cited.",
+    "No new mathematical source error was found. Items4.1.14–4.1.34 remain required and pending."
+  ]
+}

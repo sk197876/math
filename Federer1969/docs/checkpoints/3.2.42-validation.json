@@ -1,0 +1,57 @@
+{
+  "item_code": "3242",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 13,
+        "affected_modules": 13,
+        "entries": 20788,
+        "old_entries": 20768,
+        "audited": 20,
+        "audited_old": 0,
+        "audited_new": 20,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.BoundaryLayerVolumeExamples"
+  ],
+  "federer_item": "3.2.42",
+  "title": "Outer and inner boundary-layer volume bounds",
+  "scope": "Actual distance strips of arbitrary original S, finite closure volume, all positive radii and every n>=2, including empty sources/cores, zero volumes and infinite outer strips. Nonempty-source outer and nonempty-core inner bounds also hold in dimension one.",
+  "proof": "Actual Brunn–Minkowski and ball increments, vector sums, core/ball inclusion and proved natural-power inequalities. Every measurability and finite cancellation premise is discharged; literal distance-strip forms retain actual distance laws.",
+  "regression_scope": "Actual unit disc with positive finite inner core; empty planar source; nonempty line unit interval at radius two with empty core and strip quotient at most one half.",
+  "source_qualification": "Dimension-one empty-source/core endpoints need qualification under totalized 0^0=1. The actual nonempty line interval with empty radius-two core refutes coefficient two. Absent from the working erratum; all n>=2 cases retained.",
+  "theories": [
+    "NaturalPowerIncrementLower",
+    "EuclideanBallVectorSumTube",
+    "EuclideanInnerCoreBallSum",
+    "PositiveNaturalRootPowers",
+    "BrunnMinkowskiBallIncrement",
+    "MetricDistanceBoundaryLayers",
+    "FiniteMeasureIncrementRemainder",
+    "EuclideanInnerCoreBasic",
+    "OuterBoundaryLayerVolume",
+    "InnerBoundaryLayerVolume",
+    "BoundaryLayerVolume",
+    "BoundaryLayerDistanceForm"
+  ],
+  "regressions": 3,
+  "whole_numbered_item_complete_with_explicit_qualifications": true,
+  "no_new_project_axiom": true
+}

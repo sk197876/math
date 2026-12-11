@@ -1,0 +1,59 @@
+{
+  "item": "4.2.26 (the masses M^nu and N^nu)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b) and for M^nu (pp. 426-427) and N^nu (p. 429) (this checkpoint); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); still open: the measure ||T||^nu (weak limits of Daniell integrals, independence of choices, ||T||^nu(U) = M^nu(T), spt ||T||^nu = spt^nu(T)), the splitting (T)^nu restricted A of p. 428, slicing modulo nu with its mass integral, and the rest of the item to p. 432",
+  "scope": "Federer 4.2.26, pp. 426-427 and 429. For an open U in R^n, a nonnegative integer nu and T in F_m(U) (integral flat chains), the condition nu_mass_condition on t in R-bar (for every epsilon > 0 there exist a compact K c U and R in R_(m,K)(U) with F^nu_K(T - R) <= epsilon and M(R) <= t + epsilon) and M^nu(T) = nu_mass, the infimum in R-bar of such t. Proved: for T in F_m(U) the infimum satisfies the condition, so M^nu(T) is the least such t (federer_4_2_26_mass_least); M^nu(T_1 + T_2) <= M^nu(T_1) + M^nu(T_2) (federer_4_2_26_mass_subadditive); M^nu(T_1) = M^nu(T_2) if T_1 = T_2 mod nu (federer_4_2_26_mass_congruence); lower semicontinuity on F_(m,K)(U) relative to F^nu_K, in eta form at each T (federer_4_2_26_mass_lower_semicontinuous); the slicing observation delta^-1 int*_{delta<r<2 delta} F^nu_H[T - R restricted {u <= r}] dL^1 r <= (1 + delta^-1) e, for any compact H containing the 2 delta tube about spt T, any u with {u <= r} the r tube and u(x) <= u(y) + |x - y|, any e >= F^nu_K(T - R) and a representability witness for R (federer_4_2_26_mass_slicing), proved by approximating T by T' in I_(m,H)(U) with spt T' c {u <= delta} (nu_flat_tube_approximation, through 4.2.22 in U) and R in mass by R' in I_(m,K)(U) (4.1.24, integral_current_mass_dense_in_rectifiable) and applying the slicing inequality of p. 424 to T' - R' (nu_mass_slice_upper); for every compact K with spt T c Int K, a sequence R_i in I_(m,K)(U) with partial sums of sum F^nu_K(R_(i+1) - R_i) at most 3, F^nu_K(R_i - T) -> 0 and M(R_i) -> M^nu(T) in R-bar, stated by eventual upper and lower bounds (federer_4_2_26_mass_approximating_sequence); F^nu_K(T) <= M^nu(T) if spt T c Int K (federer_4_2_26_mass_flat_le); N^nu = nu_normal_mass, M^nu(T) + M^nu(dT) for m > 0 and M^nu(T) for m = 0, by a match on m, constant on congruence classes (federer_4_2_26_normal_mass_congruence); the induced functions nu_chain_mass and nu_chain_normal_mass on F^nu_m(U), through a coset representative, with the values M^nu(T) and N^nu(T) at (T)^nu (federer_4_2_26_chain_masses). The M density of I_(m,H)(U) in R_(m,H)(U) noted on p. 426 is the registered library lemma integral_current_mass_dense_in_rectifiable (4.1.24).",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuMass",
+    "FlatChainsModNuMassApprox",
+    "FlatChainsModNuNormalMass"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuMassApprox",
+    "FlatChainsModNuNormalMass"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuMass.nu_mass_condition",
+    "Federer.FlatChainsModNuMass.nu_mass",
+    "Federer.FlatChainsModNuMass.federer_4_2_26_mass_least",
+    "Federer.FlatChainsModNuMass.federer_4_2_26_mass_subadditive",
+    "Federer.FlatChainsModNuMass.federer_4_2_26_mass_congruence",
+    "Federer.FlatChainsModNuMass.federer_4_2_26_mass_lower_semicontinuous",
+    "Federer.FlatChainsModNuMassApprox.federer_4_2_26_mass_slicing",
+    "Federer.FlatChainsModNuMassApprox.federer_4_2_26_mass_flat_le",
+    "Federer.FlatChainsModNuMassApprox.federer_4_2_26_mass_approximating_sequence",
+    "Federer.FlatChainsModNuNormalMass.nu_normal_mass",
+    "Federer.FlatChainsModNuNormalMass.federer_4_2_26_normal_mass_congruence",
+    "Federer.FlatChainsModNuNormalMass.nu_chain_mass",
+    "Federer.FlatChainsModNuNormalMass.nu_chain_normal_mass",
+    "Federer.FlatChainsModNuNormalMass.federer_4_2_26_chain_masses"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 3,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The two leaves, found from the imports of the new modules, close over all 3 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 3,
+      "affected_modules": 3,
+      "entries": 37290,
+      "old_entries": 37276,
+      "audited": 14,
+      "audited_old": 0,
+      "audited_new": 14,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 23 short names shared with registered modules are Local Notations of the new modules). None of the 56 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported. The audit shows only the boolp axioms. Six divergence rows record the conventions and the proof routes. No new error: pp. 426-427 and the N^nu paragraph of p. 429 contain no misprint, and the constant (1 + delta^-1) epsilon of the slicing observation was checked against the page image. The scope of federer-errors.tex now includes M^nu and N^nu."
+}

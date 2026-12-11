@@ -1,0 +1,47 @@
+{
+  "item_code": "3411",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 47,
+        "affected_modules": 47,
+        "entries": 26403,
+        "old_entries": 26342,
+        "audited": 61,
+        "audited_old": 0,
+        "audited_new": 61,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.AnalyticTangentGeometryExamples"
+  ],
+  "mathematical_scope": "Every original assertion of3.4.11,p338: actual tangent analytic-hull dimension at arbitrary original centres; literal finite homogeneous polynomial global majorant with original global dimension; original cusp analyticity, exact positive-half-axis tangent and nonanalytic tangent germ.",
+  "registered_theories": 46,
+  "actual_regressions": [
+    "analytic_translated_plane_tangent_majorant_regression",
+    "analytic_zero_ambient_tangent_majorant_regression",
+    "analytic_cusp_nonanalytic_tangent_regression"
+  ],
+  "additional_numbered_theorem_hypotheses": false,
+  "proof_adaptations": [
+    "Insert the actual leading-polynomial ideal between the source and tangent ideals; expose only the missing cross-ideal Haar connections and reuse the original conull reduction and depth minimum.",
+    "Select finite original generators, then expand the global dimension argument through countable positive dilations, Hausdorff image nullity and the completed 3.4.8(16) theorem.",
+    "Verify the exact original cusp tangent through actual polynomial points, coordinate bounds and the existing analytic half-line obstruction."
+  ]
+}

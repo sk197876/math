@@ -1,0 +1,37 @@
+{
+  "item": "4.1.34",
+  "status": "passed",
+  "scope": "The Lie product of differentiable vector fields, the directional commutator on scalar functions, and the exterior derivative on arbitrary class-one fields, with constant-field and scalar-multiplication identities.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 23,
+    "affected_modules": 23,
+    "entries": 36191,
+    "old_entries": 36121,
+    "audited": 70,
+    "audited_old": 0,
+    "audited_new": 70,
+    "unresolved_names": 0,
+    "closed": 7,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 36121,
+  "new_theories": 22,
+  "kernel_consumers": [
+    "FedererTests.LieProductEndpointExamples"
+  ]
+}

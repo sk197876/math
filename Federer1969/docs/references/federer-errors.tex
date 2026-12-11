@@ -1,0 +1,1789 @@
+% Scope and conventions are stated in Reading the catalogue.
+% Mathematical entries retain their book locators, corrections and proof references.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,longtable,array,bm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newcommand{\R}{\mathbf R}
+\newcommand{\N}{\mathbf N}
+\newcommand{\Leb}{\mathscr L}
+\newcommand{\Haus}{\mathscr H}
+\newcommand{\Mink}{\mathscr M}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\dmn}{\operatorname{dmn}}
+\newcommand{\Clos}{\operatorname{Clos}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\U}{\mathbf U}
+\newcommand{\B}{\mathbf B}
+\newcommand{\M}{\mathbf M}
+\newcommand{\Lsp}{\mathbf L}
+\newcommand{\Lt}{\widetilde{\mathbf L}}
+\DeclareUrlCommand\rocq{\def\UrlFont{\footnotesize\ttfamily}}
+\newcounter{catalogueentry}
+\newcommand{\entry}[3]{%
+  \refstepcounter{catalogueentry}%
+  \par\addvspace{1.2\baselineskip}%
+  \noindent\textbf{#1}\label{entry:\thecatalogueentry}\par\nobreak\smallskip
+  \noindent\emph{\entrysecondlabel}\par\nobreak
+  \noindent #2\par\smallskip
+  \noindent\emph{\entrythirdlabel}\par\nobreak
+  \noindent #3\par}
+\newenvironment{errors}{%
+  \par\begingroup
+  \def\entrysecondlabel{Printed passage}%
+  \def\entrythirdlabel{Correction and evidence}%
+}{\par\endgroup}
+\newenvironment{confirmed}{%
+  \par\begingroup
+  \def\entrysecondlabel{Book page and line}%
+  \def\entrythirdlabel{Published correction and status}%
+}{\par\endgroup}
+\title{\textit{Geometric Measure Theory}\\Errors detected by the formalisation}
+\author{Compiled from the Rocq formalisation \texttt{math}}
+\date{}
+\begin{document}
+\maketitle
+\setcounter{tocdepth}{2}
+\tableofcontents
+\bigskip
+
+\section*{Reading the catalogue}
+\addcontentsline{toc}{section}{Reading the catalogue}
+
+This catalogue lists errors, convention qualifications, and published
+corrections to Herbert Federer, \textit{Geometric Measure Theory} (1969).
+Each local entry gives the book locator, the printed passage, and the
+correction with its evidence. Within each category, entries follow book
+order and are grouped by chapter.
+
+Sections~\ref{s:false}--\ref{s:proofs} distinguish false statements,
+degenerate cases, convention-dependent qualifications, misprints, and
+proof errors absent from Federer's \textit{List of corrections} of May
+1987. A convention qualification specifies the interpretation under which
+a statement holds; it need not refute the statement under every
+interpretation. Section~\ref{s:erratum} records an error in the published
+list and an editorial normalization issue. Section~\ref{s:confirmed}
+lists published corrections adopted in the formalisation.
+Section~\ref{s:further-chapter3} records further published Chapter 3
+corrections, including bibliographical changes and corrections outside
+the formalised scope. These entries give book pages and lines, followed
+by the published correction and its status. The complete published list
+is transcribed in \texttt{federer-erratum.tex}.
+
+Book locators refer to the printed Springer reprint of the 1969 edition,
+which does not incorporate the 1987 corrections. Items are Federer's
+numbered paragraphs; page and line numbers refer to the printed book
+unless explicitly assigned to the erratum. Printed passages are close
+paraphrases unless quotation marks identify a quotation. Displayed
+formulas follow the book. Rocq names identify formal counterexamples,
+corrected statements, or supporting results. Arguments outside the
+formalisation are marked as such.
+
+Federer's notation is used: $\B(a,r)$ and $\U(a,r)$ are the closed and
+open balls, $A\sim B$ is set difference, and $\bigodot_m V$ is the $m$-th
+symmetric power. Entries are stated over~$\R$ unless explicitly assigned to the complex
+extension of 3.4.12. Where Chapter 1 needs no order, the formalisation
+works over a field of characteristic other than two.
+
+The review covers the formalised assertions in Chapters 1 and 2,
+Sections 3.1--3.3, items 3.4.1--3.4.12 and 4.1.1--4.1.34, the registered
+items of Section~4.2, and items 5.2.1--5.2.15, with the following limits:
+\begin{itemize}
+\item Chapter 1: item 1.1.3 is deferred. The questions in 1.8.3--1.8.4
+are retained as questions.
+\item Chapter 2: the book examples in 2.8.8--2.8.9 are excluded;
+the Ward construction cited in 2.10.27 is intentionally omitted at the
+user's request, and 2.10.46 is partial. The complete comparison and ratio assembly in 2.10.6 is proved. The real-degree extensions listed in
+\path{docs/checkpoints/coverage-completion.md} are proved. Source corrections and
+convention qualifications remain as recorded in
+\path{docs/chapter2/2.10.md}. Item 2.10.49 is a historical source account.
+\item Chapter 3: the second paragraph of 3.2.40 (Kneser's example) is
+deferred. Item 3.2.45 is complete with its checked quantitative
+correction. Items 3.3.11 and 3.3.22 are source accounts. The numbered conclusions of 3.4.8 are validated, including
+the compact-component assertion of 3.4.5. The stronger original real
+compact-union sentence in the proof of 3.4.8(5) now has a supplementary
+proof for arbitrary proper ideals; this is an expanded proof, not a source
+correction. Its numbered Borel conclusion has a separate proof. The stronger
+complex auxiliary sentence is not asserted by this supplement. The complex
+extension in 3.4.12 includes the local covering qualification
+and the corrected real/complex dimension comparison below.
+\item Chapter 4 covers all 34 items of Section~4.1 (pp.~343--394).
+In Section~4.2 it covers items 4.2.1--4.2.24 and 4.2.27, and in 4.2.25
+the definition, the observation with its consequence, the decomposition,
+the structure of the indecomposable 1 dimensional integral currents and
+the indecomposability of the currents of connected oriented submanifolds
+(pp.~420--421). Part (f) of 4.2.25, the example of pp.~421--423, is
+intentionally omitted at the user's request. In 4.2.26 it covers the
+flat chains modulo~$\nu$ of pp.~423--426, the masses $\mathbf M^\nu$
+and $\mathbf N^\nu$ of pp.~426--427 and~429, the limits on the sublevel
+sets and the measure $\|T\|^\nu$ of p.~427 with the equation
+$\spt\|T\|^\nu=\spt^\nu(T)$, the splitting modulo~$\nu$ of pp.~428--429,
+the approximation of the boundary, the currents $Z_r$ and the estimate on
+the last line of p.~429, and the two misprints on p.~429. The example in
+$\R^6$ on p.~426 and the example of a M\"obius band on p.~432 are
+intentionally omitted at the user's request. The rest of 4.2.25 and of
+4.2.26 and items 4.2.28 and 4.2.29 are not reviewed.
+In Section~4.3 it covers item 4.3.1, including the slices
+$\langle T,f,y\rangle$ (pp.~435--437), item 4.3.2
+(pp.~438--440) and item 4.3.7 (p.~443), with no misprint found in
+4.3.2 or 4.3.7, and item 4.3.8 (pp.~444--445), the statement with the
+proofs of its three conclusions, all of which are formalised; one
+misprint was found there, in the proof of (3). The rest of
+Section~4.3 is not reviewed.
+In Section~4.5 it covers item 4.5.8 (pp.~481--482), the statement and
+its proof, and the opening assertions and conclusions (1), (2), (4)
+and (6)--(11) of 4.5.9 (pp.~482, 486--489). The mixed-coordinate test
+formula on p.~487 has the sign correction below.
+\item Chapter 5 covers items 5.2.1--5.2.15 of Section~5.2.
+\end{itemize}
+An entry that records a published correction outside this scope does not
+claim a formal proof of the corrected assertion. Absence from the
+catalogue does not certify a passage as error-free.
+
+The accompanying \texttt{docs/divergences.md} records changes of statement,
+convention, and proof; the section guides under \texttt{docs/chapter1},
+\texttt{docs/chapter2}, \texttt{docs/chapter3}, and \texttt{docs/chapter4} give detailed coverage
+and Rocq declarations. The documentation index is \texttt{docs/toc.md},
+and source editions are identified in \texttt{docs/bibliography.md}.
+The project's GitHub mirror is at
+\url{https://github.com/sk197876/math/tree/main/federer}.
+
+\subsection*{Scope of the review of Section 4.1}
+\addcontentsline{toc}{subsection}{Scope of the review of Section 4.1}
+
+Each of the 34 items passed registered compilation, recursive kernel
+checking and the strict assumptions audit. The final kernel check covered
+the whole Federer project. The account below singles out the hypotheses,
+boundary cases and examples needed to interpret the catalogue. The
+section guide, \path{docs/chapter4/4.1.md}, gives the statements and
+proof references for each item.
+
+\paragraph*{Test functions, distributions and differential forms (4.1.1--4.1.6).}
+The test-function topology in 4.1.1 gives the same continuous real dual
+as the locally convex inductive-limit topology. The nonembedding
+assertion on p.~344 needs the source qualification in
+Section~\ref{s:degenerate}. Regularisation (4.1.2), tensor density
+(4.1.3) and distribution constancy (4.1.4) use the original test spaces.
+Item 4.1.5 retains the compact scalar-test gauge and its Radon
+identification in the finite case. Item 4.1.6 uses absolute value for
+field mass and comass in degree zero.
+
+\paragraph*{Currents, products and homotopy (4.1.7--4.1.11).}
+Item 4.1.7 proves the corrected uniqueness assertion for the half-line
+primitive, exhibits two distinct primitives and proves the original
+support obstruction (Section~\ref{s:false}). Item 4.1.8 includes the
+Cartesian product, the measure comparisons, finite Stokes and the
+ordered scalar-box identity. Section~\ref{s:misprints} identifies the
+ambient space on p.~360. Item 4.1.9 gives both current and form homotopy
+identities, the sharp variation bound and all three affine mass estimates.
+Item 4.1.10 gives the compact-test primitive, all compact-current cone
+conclusions and the theorem on every star-shaped open domain. Its test
+space uses the published superscript correction on p.~364.
+Item 4.1.11 covers joins, mass, simplexes, prisms, the factorial rectangle
+formula and associativity (pp.~364--366). Its algebraic laws hold for
+arbitrary compact currents. Its mass bounds retain the representation
+hypotheses and exact coefficients, including dimension zero and
+degenerate vertices.
+
+\paragraph*{Flat chains, images and support (4.1.12--4.1.17).}
+Item 4.1.12 gives the flat seminorms, the attained mass decomposition,
+closure and completeness, the local criterion, localisation, the boundary
+and scalar laws, both Cartesian estimates and both counterexamples
+(pp.~367--369). It records the domains of the partial operations, the
+support indices and the exact coefficients. Item 4.1.13 gives both flat
+bounds for smooth images with the compact segment hull, the support
+neighbourhood argument, the variation integrals and the differential
+weights. Item 4.1.14 covers compact and proper local Lipschitz images,
+all the smooth approximation conditions, both homotopy formulas,
+continuous almost-everywhere majorants of the differential for Lebesgue
+measure, the support-only affine mass and normal flat bounds, and the
+class-one action on every continuous form.
+
+Item 4.1.15 uses the radial map and smoothing to prove support coincidence.
+It includes retractions, point supports, the three section-image sets, the
+affine-plane obstruction and the compact finite-mass nonflat example with
+its bounded-derivative smooth approximation. The last sentence on p.~373
+requires the degree correction in Section~\ref{s:misprints}. Item 4.1.16
+gives the nearest-point retraction onto every nonempty closed convex set,
+its quadratic and variational formulas, its Lipschitz bound one, the
+compact convex hull of each flat current's support and equality of the
+flat norms at every larger compact index. These results include empty
+support and zero ambient dimension. Item 4.1.17 gives the normal
+mass-closure equality and contraction by every variation-summable
+differential form at the same compact flat index. Finite mass supplies
+the representation and local summability for coefficients that may be
+unbounded, nonsmooth or noncompactly supported. Section~\ref{s:confirmed}
+records the ambient dimension in 4.1.16 and the normal approximant
+$Q+\partial S$ in 4.1.17.
+
+\paragraph*{Smoothing, flat cochains and null sets (4.1.18--4.1.21).}
+Item 4.1.18 gives the reflected translation average, the smoothing
+deformation, all current and form homotopies, and the sharp mass, support
+and compact flat-error bounds, including infinite masses. The averaged
+translated Radon variation bounds every set and gives weak convergence
+of the variations even for a represented current of infinite total mass
+or noncompact support. Both compact $L^1$ pair propositions hold on
+every open $U$ with the printed enlarged indices and cost bounds.
+Normal approximation, residual iteration, common half-radius support,
+both infinite sums and downward degree induction apply to flat currents
+of arbitrary mass and normality. The formalisation includes the sealed
+surjection, its quotient fibres, the top-degree characterisation and both
+inclusions in the $J$-kernel closure. The raw integral cost is a
+seminorm. The $L^1$ convergence laws respect equality almost everywhere,
+and the kernel closure uses the raw pairs with their $J$ topology.
+These choices cover empty supports and all degrees.
+
+Item 4.1.19 gives common-bound flat cochains, their least nonnegative
+norm and coboundary, the compact $L^1$ pair functional and signed
+unit-ball supremum, both measurable form actions, almost uniqueness,
+the weak equation and its unique converse, the class-one and interior
+smoothing criteria, and the coboundary pair $(\psi,0)$. The two
+representative corrections on p.~377 appear in Section~\ref{s:false}.
+Selected representatives give the global formula on nonempty $U$. On
+the empty domain its nonnegative threshold includes zero. The current
+union, compact indices, arbitrary open domains and all natural degrees
+are retained. The closing comparison with Whitney and the historical
+continuation are source commentary.
+
+In 4.1.20, $\mathcal I_1^m(\spt T)=0$ forces a positive-degree flat
+current $T$ to vanish on any open $U$. Orthogonal projections, a finite
+coordinate expansion and the top-degree density suffice for arbitrary
+flat currents. In the first corollary of 4.1.21, $B$ is arbitrary and
+$\spt T\setminus B$ is relatively closed. The second gives zero
+variation to every $\mathcal I_1^m$-null subset of $U$ when $T$ is flat
+and $M(T)<\infty$. The proof takes a Borel null hull and applies Radon
+inner regularity. Compact measurable restrictions retain exact support,
+flatness and mass.
+
+\paragraph*{Polyhedral and rectifiable currents (4.1.22--4.1.30).}
+Item 4.1.22 gives the fixed-index integral polyhedral subgroups, their
+real algebraic spans and the two unions over compact subsets of the
+open domain. Independent generation laws and sealed carriers use
+oriented simplexes whose full vertex hulls lie in the prescribed
+index. The algebra, support, normality, flatness, boundary and open
+restriction laws include empty indices and signed points in degree
+zero. Item 4.1.23 gives real polyhedral approximation with both compact
+flat and mass errors, the five printed reductions and the transverse
+atomic construction (pp.~379--380). Every generator hull lies in the
+prescribed compact set, even when that set is nonconvex or the input
+mass is infinite. The construction includes signed degree-zero terms
+and the transverse one-point space in top degree. The stronger
+normal-mass approximation belongs to 4.2.24.
+
+Item 4.1.24 defines rectifiable currents by mass approximation with
+Lipschitz images of integral polyhedral chains. It covers integral
+currents and integral flat chains, compact unions and local classes,
+every inclusion on p.~381, the integral flat size and its complete
+metric, mass completeness and density, the series estimate, and the
+ordinary flat finite-mass decomposition with an attained flat filling.
+The equality $\mathscr R_0=\mathscr P_0$ uses integer coefficients.
+For a compactly supported summable current, 4.1.25 gives the Lebesgue
+action of its Lipschitz image, the measurable summable full-fibre density
+$\eta$, the identity $f_\#(\Leb^m\wedge\xi)=\Haus^m\wedge\eta$, the
+associated tangent and the signed full-fibre formula. Simplicity of
+$\eta$ requires the degree qualification in Section~\ref{s:degenerate}.
+
+For a Lipschitz map $f:\R^m\to\R^m$ on a bounded
+$\Leb^m$-measurable set $A$, 4.1.26 proves
+$f_\#(\mathbf E^m\mathop{\llcorner}A)
+ =\mathbf E^m\mathop{\llcorner}(\operatorname{degree}f|A)$,
+almost constancy of the signed degree on each component of
+$\R^m\sim f(\operatorname{Bdry}A)$ and both consequences for connected
+$A$ and univalent $f|A$. Item 4.1.27 gives the prefix-product map $f$
+of the open unit cube $C$, its exact image and the wedge of its partial
+derivatives at every point of $\R^m$. It proves
+$[u_0,\dots,u_m]=f_\#(\mathbf E^m\mathop{\llcorner}C)
+=\Haus^m\wedge\eta$. The published correction to p.~384 affects the
+wedge formula. The univalence assertion needs a qualification when
+$n+1<m$.
+
+Item 4.1.28 gives five characterisations of compactly supported
+rectifiable currents in positive degree and identifies their variation.
+Sections~\ref{s:degenerate} and~\ref{s:confirmed} give the degree-zero
+counterexamples and the published corrections to p.~386. Item 4.1.29
+covers Lipschitz neighbourhood retracts, a compact set of positive
+length with empty interior, separability in the flat metric and
+separation by a closed local Lipschitz neighbourhood retract.
+Item 4.1.30 gives the action and density of the locally Lipschitz image
+of a rectifiable current. Simplicity of the image density has the same
+degree-zero qualification as in 4.1.25.
+
+\paragraph*{Submanifolds, convex cells and differential identities (4.1.31--4.1.34).}
+Item 4.1.31 proves the local orientation and multiplicity assertions,
+the nonflat current on a segment, and the Gauss--Green and Stokes
+formulas. Global component comparison requires an oriented integral on
+the ambient domain (Section~\ref{s:false}). The source orientation on
+p.~391 has a separate correction in Section~\ref{s:misprints}.
+Item 4.1.32 gives six propositions on polyhedral chains with integral
+and real coefficients. The printed definition of an oriented convex
+cell requires positive degree for the decomposition with positive
+coefficients (Section~\ref{s:degenerate}). Section~\ref{s:confirmed}
+gives the two published dimension corrections. Item 4.1.33 identifies
+the Hodge pairing for currents representable by integration and the
+divergence formula for the boundary of a locally normal current.
+Item 4.1.34 gives the commutator of two directional derivatives and the
+evaluation of the exterior derivative on vector fields.
+
+\section{False statements}\label{s:false}
+\subsection{Chapter 1}
+
+\begin{errors}
+\entry{1.4.4, p.~20}{For every associative algebra $W$ with unit, the
+identity of $\Hom(V,W)$ extends to a homomorphism of the exterior algebra
+of $\Hom(V,W)$ over $\R$ into the algebra of alternating $W$-valued forms.}
+{False for noncommutative $W$: such an extension forces all values of a
+one-form to commute. Take $V=\R^2$, $W$ the free associative algebra on two
+letters $X,Y$, and $\alpha(e_1)=X$, $\alpha(e_2)=Y$; then
+$(\alpha\wedge\alpha)(e_1,e_2)=XY-YX\neq0$. \emph{Correction:} require $W$
+to be commutative; the homomorphism then exists and is unique.\newline
+\rocq{noncommutative_exterior_extension_impossible}, \rocq{Omega_W},
+\rocq{Omega_W_unique}}
+\entry{1.4.4, p.~20}{The homomorphism of the preceding entry is surjective
+whenever $\dim V<\infty$.}
+{False for every $V$ unless $W=\R\cdot1_W$: in degree zero the map is
+$c\mapsto c\cdot1_W$. For $W=\R\times\R$ the constant zero-form $(1,0)$ has
+no preimage. \emph{Correction:} delete the assertion. In finite dimension
+the isomorphism holds for the exterior algebra over a commutative $W$ of
+the $W$-module $\Hom(V,W)$, as at the end of the same parenthesis.\newline
+\rocq{coefficient_pair_not_surjective},
+\rocq{Omega_W_surjective_requires_scalar_coefficients},
+\rocq{Omega_relative_finite_bijective}}
+\end{errors}
+
+\subsection{Chapter 2}
+
+\begin{errors}
+\entry{2.4.12, p.~86}{Corollary of the Hahn--Banach theorem: for a
+seminorm $\sigma$ on $V$ with values in $\{t:0\le t\le\infty\}$ and
+$v\in V$ there is a linear $\alpha:V\to\R$ with $\alpha\le\sigma$ and
+$\alpha(v)=\sigma(v)$.}
+{False when $\sigma(v)=\infty$, since $\alpha$ is real valued. On $V=\R$
+take $\sigma(0)=0$ and $\sigma(x)=\infty$ for $x\neq0$, and $v=1$.
+\emph{Correction:} assume $\sigma(v)<\infty$.\newline
+\rocq{infinite_seminorm_has_no_norming_functional},
+\rocq{extended_seminorm_norming_functional}}
+\entry{2.5.18(2), p.~112}{For $f,g,h:\R\to\R$ with $f,g$ continuous and
+$g$ increasing, $\int_a^b(f\circ g)\,d(h\circ g)=\int_{g(a)}^{g(b)}f\,dh$;
+``therefore $g_\#$ maps the measures induced by $h\circ g$ onto the measures
+induced by~$h$''.}
+{False unless $\im g=\R$. For $g(x)=x/(1+|x|)$ and $h(x)=x$, the image under
+$g$ of the measure induced by $h\circ g$ vanishes on $\{t:2\le t\le3\}$,
+whereas the measure induced by $h$ is $\Leb^1$.
+The integral identity is unaffected. \emph{Correction:} assume
+$\im g=\R$ in the final sentence.\newline
+\rocq{stieltjes_image_unrestricted_false},
+\rocq{stieltjes_image_requires_onto},
+\rocq{stieltjes_image_induced_measures}}
+\entry{2.6.5, p.~119}{The product of measures is associative, and
+$\alpha_1\times\cdots\times\alpha_n$ does not depend on the association.}
+{False for arbitrary measures. Let $\alpha=\beta=\Leb^1$ and let $\gamma$ be
+a measure over a nonempty $Z$ with $\gamma(A)=\infty$ for every nonempty
+$A\subset Z$. The product of the diagonal of $[0,1]$ and $Z$ has measure $0$
+in $(\alpha\times\beta)\times\gamma$ and $\infty$ in
+$\alpha\times(\beta\times\gamma)$. \emph{Correction:} assume that each
+factor space is the union of countably many measurable sets of finite
+measure (for the triple product, the first and third factors suffice).\newline
+\rocq{lebesgue_product_not_associative},
+\rocq{product_measure_associative_countable},
+\rocq{finite_product_association_invariance}}
+\entry{2.7.16(4), p.~138}{Weil's condition is violated by every
+$t\in GL(n,\R)^W$ with $\det t=1$ and $\det(t|W)\neq1$.}
+{The condition reads $\chi(t)\,|\det(t|W)|^{-n}\,|\det t|^m=1$, so it holds
+when $\det(t|W)=-1$. \emph{Correction:} replace $\det(t|W)\neq1$ by
+$|\det(t|W)|\neq1$. For $0<m<n$ the map acting as $2^{n-m}$ on $W$ and as
+$2^{-m}$ on a complement has $\det t=1$ and $|\det(t|W)|=2^{m(n-m)}$, so
+the conclusion stands.\newline
+\rocq{grassmann_no_covariant_integral},
+\rocq{stabiliser_scaling_exists}}
+\entry{2.10.1, p.~170}{Alternate description: $\psi(A)$ is the infimum of
+all $t$ such that every open covering $H$ of $A$ has a countable subfamily
+$G$ of $F$ covering $A$, with each member in some member of $H$ and
+$\sum_{S\in G}\zeta(S)<t$. ``For any topological space $X$, it remains
+clear that $\psi$ measures $X$.''}
+{False: the formula need not be monotone. Let $X=\{p,q\}$ with open sets
+$\varnothing$, $\{q\}$, $X$, let $F=\{X\}$ and $\zeta(X)=1$. The value is
+$\infty$ on $\{q\}$ and $1$ on $X$. \emph{Correction:} quantify over open
+covers of the whole space $X$. The result is a measure, every continuous map
+into a metric space is measurable, and it agrees with the printed formula
+when $X$ is a metric space.\newline
+\rocq{printed_topological_refinement_not_measure},
+\rocq{topological_caratheodory_is_measure},
+\rocq{topological_caratheodory_continuous_measurable},
+\rocq{topological_caratheodory_metric_agreement}}
+\entry{2.10.11, p.~176}{The parenthetical sentence says that the
+Hausdorff measure in the Lipschitz multiplicity argument may be replaced
+by spherical measure.}
+{False for arbitrary metric targets. Let $X=\{0,1\}^{\N}$ and set
+$d(x,y)=2^{-j}$ when $j$ is the first differing coordinate, with
+$d(x,x)=0$. This metric space is compact, complete and separable.
+Give $Y=X\times\R$ the maximum metric and put $f(x)=(x,0)$. Then
+\[
+ \operatorname{Lip}f=1,\qquad
+ \mathscr S_X^1(X)=1,\qquad \mathscr S_Y^1(f(X))=2.
+\]
+The image is compact and Borel; its injective multiplicity has integral
+equal to its spherical mass. Thus the original hypotheses hold, but the
+printed bound would require $2\le1$.
+\emph{Correction:} for arbitrary metric spaces the factor $2^p$ gives
+\[
+ \int N(f|A,y)\,d\mathscr S^p(y)
+ \le2^p(\operatorname{Lip}f)^p\mathscr S^p(A).
+\]
+This follows from $\mathscr H^p\le\mathscr S^p\le2^p\mathscr H^p$ and
+the original Hausdorff image bound, for every real $p\ge0$. The extra
+factor two is sharp in degree one. This is a project counterexample and
+correction, absent from the published erratum.\newline
+\rocq{federer_2_10_11_spherical_counterexample},
+\rocq{binary_vertical_spherical_values},
+\rocq{federer_2_10_11_real_spherical_corrected}}
+\entry{2.10.17(2), p.~179}{If $\mu$ is regular, $A\subset X$, $t>0$ and
+$0\le(C)\limsup_{S\to x}\mu(A\cap S)/\zeta(S)<t$ whenever $x\in A$, then
+$\mu(A)\le t\,\psi(A)$.}
+{False. By 2.1.1 the quotient is undefined when $\zeta(S)=0$, and by
+2.8.16 (p.~151) such $S$ are omitted from $(C)\limsup$. On $\R$ let every set belong to $F$,
+$\zeta(S)=0$ for $\card S\le1$ and $\zeta(S)=1$ otherwise, $\mu$ the unit
+mass at $0$, $A=\{0\}$. The upper density at $0$ is $1<2$, but
+$\mu(A)=1>2\,\psi(A)=0$. \emph{Correction for (2):} set $0/0=0$ and
+$a/0=\infty$ for $a>0$ in its auxiliary density quotient; the density at
+$0$ is then $\infty$, and the corrected (2) is proved. The same convention
+also gives a proved auxiliary version of (3).
+\emph{Original (3) is valid and formalised:} its numerator is the uncut
+covering measure, not an arbitrary $\mu$. The singleton-generator cover
+gives $\varphi_\infty(S)\le\zeta(S)$, so a zero-cost generator has zero
+restricted uncut mass. Filling just these undefined quotients with zero
+preserves the strict bound below one, and the existing null-locus proof
+applies. No correction of the original (3), no additional hypothesis,
+and no extension of global partial division is needed.\newline
+\rocq{printed_caratheodory_density_bound_false},
+\rocq{caratheodory_density_divide}, \rocq{federer_2_10_17_2},
+\rocq{federer_2_10_17_3}, \rocq{federer_2_10_17_3_original}}
+\end{errors}
+
+\subsection{Chapter 3}
+
+\begin{errors}
+\entry{3.1.17, p.~229}{``The converse of Theorem 3.1.16 is clearly also
+true'': if for each $\varepsilon>0$ some map $g:\R^m\to\R^n$ of class $1$
+satisfies $\Leb^m(A\sim\{x:f(x)=g(x)\})<\varepsilon$, then
+$\operatorname{ap}\limsup_{x\to a}|f(x)-f(a)|/|x-a|<\infty$ for $\Leb^m$
+almost all $a$ in~$A$.}
+{False for nonmeasurable $A$: a constant map on a nonmeasurable subset of
+$\R^m$ (2.2.4) has a smooth extension. Finite approximate upper growth
+almost everywhere forces $A$ to be $\Leb^m$ measurable (via 3.1.8). The
+counterexample uses the definition of 2.9.12 as corrected in Federer's list
+(book p.~159 line~7), under which points outside $A$ count against the
+density; under the original wording of p.~159 the example satisfies the
+conclusion. \emph{Correction:} for $m>0$, finite approximate upper growth at almost all
+points of $A$ is equivalent to $\Leb^m$ measurability of $A$ together with
+the approximation property.\newline
+\rocq{nonmeasurable_domain_converse_counterexample},
+\rocq{approximate_growth_ae_domain_measurable}, \rocq{federer_3_1_17}}
+\entry{3.2.27, p.~262}{If $W$ is an $(\Haus^m,m)$ rectifiable subset of
+$\R^n$, $m\le n$ and $a_\lambda=\int N(\mathbf p_\lambda|W,y)\,d\Leb^my$ for
+$\lambda\in\Lambda(n,m)$, then
+$[\sum_\lambda(a_\lambda)^2]^{1/2}\le\Haus^m(W)\le\sum_\lambda a_\lambda$.}
+{The upper bound is false without measurability of $W$ (3.2.14 does not
+require it), even when the integrals exist. Take a
+nonmeasurable $V\subset[0,1]$, put $V$ on the segment at height $0$ and
+$[0,1]\sim V$ on the segment at height $1$. The coordinate integrals are
+$1$ and $0$, but $\Haus^1(W)>1$. \emph{Correction:} assume $W$ is
+$\Haus^m$ measurable for the upper bound. The lower bound holds as printed
+whenever the integrals exist.\newline
+\rocq{rectifiable_coordinate_upper_requires_measurability},
+\rocq{rectifiable_coordinate_projection_lower}, \rocq{federer_3_2_27}}
+\entry{3.2.37, p.~274}{The upper and lower Minkowski contents
+$\Mink^{*m}$ and $\Mink_*^m$ are not measures; the preceding definition
+permits every integer $0\le m\le n$.}
+{False for $m=0$. Both contents are exactly counting measure on every
+subset of $\R^n$, including infinite sets and the positive atom in
+$\R^0$. \emph{Correction:} restrict the non-measure assertion to
+$1\le m\le n$. For these positive degrees, finite sets have zero content
+while an actual countable dense set has infinite content, so countable
+additivity fails.\newline
+\rocq{zero_minkowski_contents_counting},
+\rocq{zero_minkowski_contents_are_measures},
+\rocq{positive_minkowski_contents_not_measures}}
+\entry{3.2.45, p.~279}{For $0\le u<v\le1$, the normalized
+measure ratio is bounded above by
+\[
+ \frac{\beta_{1/u}(n,m)\,\mathscr Q_{1/u}^m(A)}
+      {\beta_{1/v}(n,m)\,\mathscr Q_{1/v}^m(A)}
+ \le \left(\frac{\gamma}{\beta_1(n,m)}\right)^{v-u}.
+\]}
+{The upper bound is false. Take $n=3$, $m=1$, and an actual unit
+coordinate segment $A$. The rectifiable equality in 3.2.26 gives
+$\mathscr Q_t^1(A)=\Haus^1(A)=1$ for every original exponent.
+The actual projection moments satisfy
+$\beta_t(3,1)^t=1/(t+1)$ for every finite $t\ge1$.
+The displayed coarse choice is $\gamma=\alpha(1)2^{-1}1!=1$.
+At $u=0$, $v=1/2$, the claimed bound would require
+$\sqrt3\le\sqrt2$.
+Nor does excluding $u=0$ suffice: at $u=1/16$, $v=1/8$, the
+sixteenth power of the actual ratio is $81/17>2$, whereas the
+claimed upper bound has sixteenth power two.
+In fact no finite $\gamma>0$ repairs the estimate. Choose
+$t=2\gamma+1$, $u=0$, $v=1/t$. The $t$th powers of the actual
+ratio and claimed upper bound are $t+1$ and $2\gamma$, respectively.
+A valid consequence of the stated convexity and monotonicity is
+\[
+ 0\le h(u)-h(v)\le C\frac{v-u}{v},
+ \qquad C\ge h(0)-h(1),\quad 0\le u<v\le1.
+\]
+This supporting bound alone does not establish the infinity endpoint.
+The complete original continuity theorem is now proved for every set,
+with both endpoints and zero or infinite masses. A separate uniform
+relative projection-volume modulus supplies the infinity argument;
+the corrected convex secant supplies the finite-exponent argument.
+The product upper inequality and sharp $Q_\infty\le Q_1$ comparison
+are proved separately. The full original bounded-convex section
+inequality has a finite ordinary integral. The all-set upper section
+integral and measurable-first-factor product equality are also proved.
+The equality retains the ordinary defined-product domain. The particular
+Steiner coefficient comparison follows from individual coordinate-stretch
+bounds and their actual anisotropic limits, without assuming a general
+mixed-volume theorem.
+The false quantitative estimate is a project correction, absent from
+the published erratum.\newline
+\rocq{unit_segment_convex_exponent_values},
+\rocq{projection_three_one_moment},
+\rocq{convex_exponent_secant_counterexample},
+\rocq{convex_exponent_no_finite_secant_constant},
+\rocq{convex_nonincreasing_reciprocal_secant},
+\rocq{unit_segment_positive_reciprocal_regression},
+\rocq{convex_integral_geometric_measure_continuous},
+\rocq{gillespie_euclidean_product_upper},
+\rocq{convex_integral_geometric_infinity_below_first},
+\rocq{bounded_convex_intrinsic_section_comparison},
+\rocq{convex_integral_geometric_section_upper_integral},
+\rocq{federer_3_2_45_product}}
+
+\entry{3.2.46, p.~281}{On an arbitrary open $A\subset\R^n$ with a
+continuous field of inner products, the infimum of the lengths of
+Lipschitzian curves joining $x,y\in A$ is a metric inducing the usual
+topology of $A$.}
+{The distance need not be finite. Take $A=\R\sim\{0\}$ with the ordinary
+inner product. Every continuous curve from $-1$ to $1$ meets $0$, so
+there is no admissible curve in $A$ and $\rho(-1,1)=\inf\varnothing=\infty$.
+\emph{Correction:} allow an extended distance on $A$, or localize the
+finite-metric assertion to a connected component. The formalisation
+retains the original extended $\rho$; $\min\{1,\rho\}$ is a finite carrier
+used for topology, with agreement of the original cutoffs below one.
+The measure and transformation statements retain the original distance.\newline
+\rocq{riemannian_punctured_line_infinite_distance},
+\rocq{riemannian_distance_no_curve}}
+\end{errors}
+
+\subsection{Chapter 4}
+
+\begin{errors}
+\entry{4.1.7, p.~359}{In the half-line example, the only
+$S\in\mathscr D_1(\R)$ with
+$\partial S=f_\#(\partial T)=\delta_b^{\R}$ is given by
+\[
+ S(\psi)=\int_{-\infty}^{b}\langle 1,\psi(x)\rangle\,d\Leb^1 x.
+\]}
+{The boundary equation alone does not determine $S$. For $0<b<\infty$,
+the two actual currents
+\[
+ S_-(\psi)=\int_{-\infty}^{b}\langle 1,\psi(x)\rangle\,d\Leb^1 x,
+ \qquad
+ S_+(\psi)=-\int_b^{\infty}\langle 1,\psi(x)\rangle\,d\Leb^1 x
+\]
+have boundary $\delta_b^{\R}$ and satisfy
+$S_--S_+=\mathbf E^1\ne0$.
+\emph{Correction:} add the intended agreement $S\llcorner U=T$ on
+$U=(0,\infty)$ to the uniqueness assertion. The preceding constancy
+theorem then proves that $S=S_-$. The example's support obstruction
+remains valid: no whole-line current with this boundary has support
+contained in $f(\spt T)=(0,b]$. This correction is absent from the
+published erratum.\newline
+\rocq{halfline_primitive_nonuniqueness},
+\rocq{halfline_primitive_unique_with_agreement},
+\rocq{halfline_current_supported_primitive_impossible}}
+\entry{4.1.19, p.~377, converse norm formula}{Every bounded measurable
+pair $\phi,\psi$ satisfying the displayed weak equation represents a flat
+cochain $\alpha$ with
+$\mathbf F(\alpha)=\max\{\mathbf M(\phi),\mathbf M(\psi)\}$,
+where $\mathbf M$ is the pointwise global comass of 4.1.7.}
+{Take $U=\R$, $m=0$, $\phi=\mathbf1_{\{0\}}$ and $\psi=0$.
+Both original coefficient actions and the weak equation hold for the
+actual zero cochain: the singleton is Lebesgue-null. Its cochain norm is
+zero, while $\mathbf M(\phi)=1$ and $\mathbf M(\psi)=0$.
+\emph{Correction:} for arbitrary representatives use the maximum of the
+two essential comasses. Suitable null modifications retain the printed
+global formula for selected representatives on nonempty $U$. On empty
+$U$, both literal global comasses are $-\infty$ and the cochain norm is
+zero; the all-domain selected formula is
+$\mathbf F(\alpha)=\max\{0,\mathbf M(\phi),\mathbf M(\psi)\}$.
+The original existence assertion for selected representatives remains
+valid on nonempty $U$; the counterexample refutes only the unqualified
+converse norm claim. This correction is absent from the published
+erratum.\newline
+\rocq{flat_zero_cochain_null_spike},
+\rocq{flat_cochain_original_form_essential_norm},
+\rocq{flat_cochain_original_selected_global_comass},
+\rocq{flat_cochain_selected_nonnegative_global_comass}}
+\entry{4.1.19, p.~377, class-one parenthesis}{For $\phi$ of class one,
+the weak equation holds if and only if $d\phi=\psi$, for an arbitrary
+bounded measurable second form $\psi$.}
+{A literal pointwise reading fails. On $U=\R$, take $\phi=0$ and
+$\psi=\mathbf1_{\{0\}}\,dx$. The first form is smooth, both forms are
+bounded measurable and the weak equation holds, but the actual exterior
+derivative graph fails at zero. \emph{Correction:} read $d\phi=\psi$
+almost everywhere. If $\psi$ is continuous, this gives pointwise equality
+on $U$. The formalisation preserves both versions and adds no continuity
+premise to the measurable theorem. This qualification is not stated in
+the published erratum.\newline
+\rocq{class_one_weak_exterior_null_spike},
+\rocq{current_class_one_weak_exterior_graph_iff},
+\rocq{current_class_one_weak_exterior_pointwise_iff}}
+\entry{4.1.31(2), pp.~389--390}{For a component $C$ meeting the
+support of a locally flat current $\Gamma$, Federer writes a support
+inclusion for $\Gamma-r(\Haus^m\mathbin{\llcorner}C)\wedge\zeta$ on all of
+$U$, for every orientation $\zeta$ of $C$.}{The local comparison follows
+under the printed hypotheses. To form the difference on all of $U$,
+integration over the oriented component must define a current there.
+For example, take $C$ to be the graph of $\sin(1/x)$ for $0<x<1$ in
+$\R^2$ and take $\Gamma$ to be the boundary of the current of a bounded
+subgraph. This cycle satisfies the stated support conditions. The
+component has infinite length in a compact box. For either orientation
+there is a smooth compact test whose oriented Hausdorff integral has
+no finite value.
+The global support inclusion holds when the integral action exists.
+See \rocq{submanifold_component_local_constancy},
+\rocq{submanifold_component_global_comparison},
+\rocq{reciprocal_sine_original_component_counterexample} and
+\rocq{reciprocal_sine_component_undefined_test_integral}.}
+\entry{4.2.1, p.~396, lines 14--16}{For $T\in\N_{m,K}(\R^n)$ with $K$
+compact, $r<s$ and $E(r,s)=\{x:r<u(x)\le s\}$, Federer writes
+\[
+ \mathbf F_K[\langle T,u,r+\rangle-\langle T,u,s+\rangle]
+ \le\operatorname{Lip}(u)[\|\partial T\|+\|T\|]\,E(r,s),
+\]
+``hence the $\mathbf F_K$ length (see 2.5.16) of the function mapping
+$r\in\R$ onto $\langle T,u,r+\rangle\in\mathbf F_{m,K}(\R^n)$ does not
+exceed $\operatorname{Lip}(u)\,\N(T)$''.}
+{The following example is computed by hand; it is not formalised. Take
+$n=m=1$, $T=\mathbf E^1\llcorner[0,100]$, $u(x)=x/10$ for $x\in\R$ and
+$K=[0,100]$. Then $\partial T=\delta_{100}-\delta_0$, $\N(T)=102$ and
+$\operatorname{Lip}(u)=1/10$. The slices are
+$\langle T,u,r+\rangle=\delta_{10r}$ for $0\le r<10$ and
+$\langle T,u,r+\rangle=0$ for the other $r\in\R$. For $r=0$ and $s=1$,
+$E(0,1)=(0,10]$, and the printed bound equals
+$\operatorname{Lip}(u)\|T\|E(0,1)=1$. However,
+$\mathbf F_K(\delta_0-\delta_{10})=2$: the mass
+$\M(\delta_0-\delta_{10})=2$ is an upper bound, and a function $\phi$
+with $\phi(0)=1$, $\phi(10)=-1$, $|\phi|\le1$ and $|\phi'|\le1$ on $K$
+gives the lower bound. The $\mathbf F_K$ length of the slicing function
+is $102=\N(T)$: the function has jumps of size $1$ at $r=0$ and $r=10$
+and length $100$ on $[0,10)$, whereas the printed bound is
+$\operatorname{Lip}(u)\,\N(T)=10.2$.
+\emph{Correction:} omit the factor $\operatorname{Lip}(u)$ in both
+claims. They then follow from the decomposition on line 13; the printed
+bounds hold when $\operatorname{Lip}(u)\ge1$. This correction is absent
+from the published erratum, whose entry for line 16 changes only
+$\mathbf F_{m,K}(\R^n)$ to $\mathbf F_{m-1,K}(\R^n)$.\newline
+\rocq{current_slice_plus_difference_flat_bound},
+\rocq{current_slice_plus_flat_length_bound}}
+\end{errors}
+
+\subsection{Chapter 5}
+
+\begin{errors}
+\entry{5.2.15(8), p.~554}{To each $s\in\Xi(m,p)$ with $p\in\{1,\ldots,q-1\}$
+corresponds $\Omega_s:U\to\Hom(\R^m,\R^{n-m})$ of class $q-p$ such that
+$\mathbf h_\delta(D^{q-p}\Omega_s|K)<\infty$ for every compact $K\subset U$
+and the integral identity of (8) holds.}
+{The Hölder condition is false in general. The integrand $G$ is only of
+class $q+1$, and $D^{q-p}\Omega_s$ involves $D^{q+1}G\circ\psi$. Take $q=2$,
+$m=n-m=1$ and $G(x,y,\lambda)=\rho(x+\lambda)+y^2/2$, where $\rho$ is of
+class $3$, $\rho''\geq1$ and $\rho'''$ satisfies no Hölder condition near
+$0$. Let $f$ solve the Euler--Lagrange equation
+$\rho''(x+f')(1+f'')=f$ with $f(0)=1$ and $f'(0)=0$ near $0$; then (1)--(6)
+hold on a small interval $U$ about $0$. By (9),
+$\Omega_{(1)}=f-\rho''(x+f')$ and
+$D\Omega_{(1)}=f'-\rho'''(x+f')(1+f'')$, with $1+f''(0)=\rho''(0)^{-1}>0$.
+Hence $D\Omega_{(1)}$ satisfies no Hölder condition near $0$. For $m=1$
+the integral identity of (8) determines $\Omega_s$ up to an additive
+constant, so no other choice of $\Omega_{(1)}$ satisfies the condition.
+\emph{Correction:} delete the Hölder condition on $D^{q-p}\Omega_s$; the
+class $q-p$ of $\Omega_s$, which is all that the induction of the proof
+uses, remains true. This correction is absent from the published
+erratum.\newline
+\rocq{federer_5_2_15_omega}, \rocq{federer_5_2_15}}
+\end{errors}
+
+\section{Degenerate cases}\label{s:degenerate}
+\noindent The literal definitions make the empty product $1$ the only simple
+$0$-vector. Several assertions of chapter 1 therefore fail in degree zero.
+Other assertions fail for zero spaces or empty sets.
+\subsection{Chapter 1}
+
+\begin{errors}
+\entry{1.4.4, p.~20}{The homomorphism of the first entry of
+section~\ref{s:false} is not injective unless $\dim W=1$.}
+{False for $V=0$ and $W=\R\times\R$: the map is $c\mapsto(c,c)$, which is
+injective, although $\dim W=2$. \emph{Correction:} assume $V\neq0$ (and $W$
+commutative). The corrected assertion is argued in \texttt{docs} by an
+independent pair of one-forms and is formalised in full generality:
+injectivity forces the coefficient unit to be a singleton basis. Zero and
+infinite coefficient dimensions are included. The zero coefficient algebra
+is handled by its vanishing unit.\newline
+\rocq{zero_domain_Omega_pair_injective},
+\rocq{Omega_W_not_injective},
+\rocq{Omega_W_injective_requires_coefficient_line},
+\rocq{Omega_W_noninjective_unless_coefficient_line}}
+\entry{1.4.5, p.~20}{The ordinary tensor product of the exterior algebras of
+$V$ and $W$ is neither commutative nor anticommutative (unless $V\cong\R$
+or $W\cong\R$).}
+{False for zero spaces. The sharp exceptions are $V=0$, $W=0$, or
+$V\cong\R\cong W$. \emph{Complete corrected classification (formalised):}
+the ordinary product is commutative exactly when both original spaces
+have dimension at most one; it is graded anticommutative exactly when
+at least one original space is zero. Hence it has neither property
+exactly when both spaces are nonzero and at least one contains two
+independent vectors. These equivalences impose no finite-dimensional
+hypothesis. The first factor remains the full scalar alternating algebra.
+The proof reuses the earlier grading, exterior dimension, independent-dual
+and commutator laws. Concrete zero-plane, plane-zero, line-plane and
+two-line regressions are checked; the earlier $V=W=0$ counterexample
+remains.\newline
+\rocq{ordinary_tensor_commutative_iff},
+\rocq{ordinary_tensor_anticommutative_iff},
+\rocq{ordinary_tensor_neither_iff},
+\rocq{zero_left_plane_ordinary_exception},
+\rocq{line_plane_ordinary_neither}}
+\entry{1.6.1, p.~24}{A nonzero $m$-vector $\xi$ is simple if and only if
+its associated subspace has dimension~$m$.}
+{The reverse implication fails for $m=0$: the scalar $2$ has associated
+subspace $\{0\}$ but is not simple. \emph{Correction:} assume $m>0$; for
+$m=0$ only the forward implication holds.\newline
+\rocq{simple_dimension_zero_counterexample}, \rocq{simple_iff_dimension}}
+\entry{1.6.3, p.~24}{For $0\neq\phi\in\bigwedge^mV$ the associated
+subspace $\bigwedge^1V\cap\{\alpha:\phi\wedge\alpha=0\}$ has dimension
+$\le m$, with equality if and only if $\phi$ is simple.}
+{Fails for $m=0$, with the covector $2$. \emph{Correction:} assume
+$m>0$.\newline
+\rocq{covector_dimension_zero_counterexample},
+\rocq{simple_covector_iff_dimension}}
+\entry{1.6.3, p.~24}{The isomorphisms $\mathbf D_p$ and $\mathbf D^p$ of
+1.5.2 preserve simplicity.}
+{Fails when the output degree is $0$, that is $p=n$: for $\dim V=1$,
+$\mathbf D_1$ maps twice a basis vector, and $\mathbf D^1$ maps twice the
+dual covector, to the scalar $2$. \emph{Correction:} assume $p<n$.\newline
+\rocq{D_p_zero_degree_counterexample},
+\rocq{D_upper_zero_degree_counterexample}, \rocq{D_p_preserves_simple}}
+\entry{1.7.5, p.~32}{Equality holds in $(v_1\wedge\cdots\wedge v_m)\bullet
+(v_1\wedge\cdots\wedge v_m)\le\prod_{i=1}^mv_i\bullet v_i$ if and only if $v_1,\ldots,v_m$ are mutually
+orthogonal.}
+{Fails for $(0,u,u)$ with $|u|=1$. \emph{Correction:} equality holds if and
+only if some $v_i=0$ or $v_1,\ldots,v_m$ are mutually orthogonal.\newline
+\rocq{hadamard_zero_factor_counterexample},
+\rocq{exterior_product_norm_equality}}
+\entry{1.8.1, p.~38}{The comass $\|\phi\|=\sup\{\langle\xi,\phi\rangle:
+\xi\in\bigwedge_mV,\ \xi$ is simple, $|\xi|\le1\}$ satisfies
+$|\phi|\ge\|\phi\|\ge\binom{\dim V}m^{-1/2}|\phi|$, and comass and mass are
+dual norms.}
+{Fails for $m=0$: the only simple $0$-vector is $1$, so $\|c\|=c$, and
+$\|-1\|=-1$. \emph{Correction:} state comass,
+mass and the norm assertions for $m>0$.\newline
+\rocq{literal_zeroth_comass}, \rocq{literal_zeroth_comass_negative}}
+\entry{1.8.1, p.~38}{The mass unit ball $C$ consists of all sums
+$\sum_{i=1}^Nc_i\xi_i$ with $\xi_i\in S=\bigwedge_mV\cap\{\xi:\xi$ is simple
+and $|\xi|\le1\}$, $c_i>0$, $\sum_{i=1}^Nc_i=1$ and
+$N\le\dim\bigwedge_mV=\binom{\dim V}m$.}
+{Fails when $\bigwedge_mV=0$, that is $m>\dim V$: then $N=0$ and the
+coefficients cannot sum to $1$. \emph{Correction:} assume $m\le\dim V$. The
+convex hull equality and the optimal decomposition hold for all $m$.\newline
+\rocq{zero_dimensional_positive_convex_impossible},
+\rocq{mass_positive_convex_representation}}
+\entry{1.10.5, p.~48}{The mass $\|\xi\|$ of $\xi\in\bigodot_mV$ equals the
+infimum of the sums $\sum_{j=1}^N|v_{1,j}|\cdots|v_{m,j}|$ over
+representations $\xi=\sum_{j=1}^Nv_{1,j}\odot\cdots\odot v_{m,j}$; if
+$\dim V<\infty$ one can take $N\le\dim\bigodot_mV$.}
+{Fails for $m=0$: every empty product is $1$, so no finite sum of empty
+products is $-1$, and the infimum for $\xi=-1$ is $\inf\varnothing=\infty$. \emph{Correction:} assume $m>0$; in degree zero the mass
+of $c$ is $|c|$.\newline
+\rocq{symmetric_negative_unit_not_empty_sum},
+\rocq{symmetric_degree_zero_mass_specification}}
+\end{errors}
+
+\subsection{Chapter 2}
+
+\begin{errors}
+\entry{2.2.15, p.~71}{For an arbitrary separable metric space $Y$, every
+Borel function mapping any metric space into $Y$ is a Baire function if and
+only if for every finite subset $Z$ of $Y$ and every $\varepsilon>0$, $Z$ is
+contained in the $\varepsilon$ neighbourhood of the image of some
+continuous map of $\R$ into~$Y$.}
+{Fails for $Y=\varnothing$: every map into $\varnothing$ is a Baire map,
+whereas the condition for $Z=\varnothing$ demands a curve $\R\to
+\varnothing$. \emph{Correction:} replace the condition by \emph{$Y$ is
+empty or} the printed condition.\newline
+\rocq{empty_target_borel_baire_counterexample},
+\rocq{borel_baire_target_criterion_with_empty}}
+\entry{2.3.2, p.~73}{A $\phi$ measurable function $f$, whose domain
+contains $\phi$ almost all of $X$, can always be extended to a $\phi$ almost
+equal function with domain~$X$.}
+{Fails for $Y=\varnothing$: the empty function from a one-point space of
+measure zero into $\varnothing$ has no total extension.
+\emph{Correction:} assume $Y\neq\varnothing$.\newline
+\rocq{empty_target_extension_counterexample},
+\rocq{measurable_function_total_extension}}
+\entry{2.3.6, p.~77}{Corollary of Lusin's theorem: in case $X$ is
+countably $\phi$ measurable, $f$ is $\phi$ almost equal to some Borel function
+mapping $X$ into~$Y$.}
+{Fails for $Y=\varnothing$ and a nonempty $X$ of measure zero.
+\emph{Correction:} assume $Y\neq\varnothing$ or $X=\varnothing$.\newline
+\rocq{borel_version_empty_target_counterexample},
+\rocq{lusin_borel_version_metric}, \rocq{lusin_borel_version_radon}}
+\entry{2.7.3, p.~123}{The sets $\bigcup_gA_g(V)\times A_g(V)$, for nonempty
+open $V$, form a basis of an invariant uniformity.}
+{Fails for $X=\varnothing$: the family is empty, whereas a uniformity
+contains $X\times X$. \emph{Correction:} assume $X\neq\varnothing$. The
+equivalence in the first assertion holds also for $X=\varnothing$.\newline
+\rocq{empty_space_orbit_family_not_basis_example},
+\rocq{uniform_action_orbit_basis}}
+\entry{2.7.4, p.~123}{There exists a nonzero monotone invariant integral on
+$\mathscr K(X)$.}
+{Fails for $X=\varnothing$: then $\mathscr K(X)=\{0\}$, although all other
+hypotheses hold. \emph{Correction:} assume $X\neq\varnothing$.\newline
+\rocq{invariant_integral_empty_space_example},
+\rocq{uniform_action_invariant_integral_exists}}
+\entry{2.10.28(4), p.~192}{If $J\in F$, $2\le n\in\mathbf Z$,
+$h(s)=\zeta(J)/n$ and $t=(\diam J-s)/(n-1)$, then $0<s<\diam J/n$, $t>s$,
+$\Phi(J,n)$ is special for $J$, and an estimate holds.}
+{Fails when $J$ is a point: then $\zeta(J)=h(0)=0$, hence $s=0$ and
+$t=0$.
+\emph{Correction:} assume $\diam J>0$.\newline
+\rocq{zero_parent_cantor_split_impossible},
+\rocq{is_equal_cost_interval_family}}
+\entry{2.10.38, pp.~198--199}{Every compact $S\subset\R^n$ has points
+$a_i,b_i\in S$ and an enclosing box with decreasing side lengths $c_i$ such
+that $|(a_1-b_1)\wedge\cdots\wedge(a_m-b_m)|=c_1\cdots c_m$ for
+$m=1,\ldots,n$.}
+{Fails for $S=\varnothing$ and $n>0$: no points $a_1,b_1$ exist.
+\emph{Correction:} assume $S\neq\varnothing$.\newline
+\rocq{empty_compact_enclosing_box_endpoint_counterexample},
+\rocq{federer_2_10_38}}
+\entry{2.10.44, p.~202}{For $S=\{(1,-1),(-1,1),(1,1)\}$, the supremum norm
+$\mu$ and the Euclidean norm $\nu$, $\mu(u-v)=2=\nu[f(u)-f(v)]$ for
+$u,v\in S$.}
+{Each point has distance $0$ from itself. \emph{Correction:} distinct
+points have distance~$2$.\newline
+\rocq{kirszbraun_printed_two_needs_distinct},
+\rocq{kirszbraun_corner_pair_distances}}
+\entry{2.10.44, p.~202}{If $S$ is a subset of a metric space $X$, every
+Lipschitzian $f:S\to\R$ has a Lipschitzian extension $g:X\to\R$ with
+$\operatorname{Lip}(g)=\operatorname{Lip}(f)$; one may define
+$g(\xi)=\inf\{f(x)+\operatorname{Lip}(f)\operatorname{dist}(x,\xi):x\in S\}$.}
+{For $S=\varnothing$ and $X\neq\varnothing$ the infimum is $\infty$.
+\emph{Correction:} assume $S\neq\varnothing$ for the formula; the
+extension theorem holds for $S=\varnothing$ with $g=0$.\newline
+\rocq{empty_source_no_finite_mcshane_envelope},
+\rocq{federer_2_10_44_scalar_formula}, \rocq{federer_2_10_44_scalar}}
+\end{errors}
+
+\subsection{Chapter 3}
+
+\begin{errors}
+\entry{3.1.1, p.~209}{$\limsup_{x\to a}|f(x)-f(a)|/|x-a|
+=\sup\{|\langle v,D f(a)\rangle|:|v|=1\}=\|D f(a)\|$, and the
+corresponding formula for $\liminf$ and $\inf$.}
+{Fails for $X=\{0\}$: there is no $x\neq a$ and no $v$ with $|v|=1$, so
+by the conventions of 2.1.1 (p.~51) the first two expressions are
+$\sup\varnothing=-\infty$, whereas $\|D f(a)\|=0$.
+\emph{Correction:} assume $X\neq\{0\}$. The definition of the differential and the closed unit ball
+formula of the norm include this case.\newline
+\rocq{norm_ratio_zero_source_exception},
+\rocq{norm_differential_sharp_limits}}
+\entry{3.2.16, p.~253}{If $f$ is $(\phi,m)$ approximately differentiable
+at $a$, with $g$ as in the definition, then $f$ is differentiable relative
+to $\{x:f(x)=g(x)\}$ at~$a$.}
+{The concept of 3.1.22 (p.~235) is introduced under the standing assumption
+$a\in\Clos S$, which 3.2.16 does not ensure. For $\phi=0$ and the empty
+function every point is a point of approximate differentiability, while
+every agreement set is empty. Without the standing assumption the
+definition of 3.1.22 is satisfied vacuously, so the defect is a missing
+presupposition, not a false conclusion. \emph{Correction:} add
+$a\in\Clos\{x:f(x)=g(x)\}$, which holds when $\phi\{a\}>0$.\newline
+\rocq{measure_approximate_empty_zero},
+\rocq{measure_approximate_empty_agreement_not_closure},
+\rocq{differentiable_representative_relative_agreement}}
+\end{errors}
+
+\subsection{Chapter 4}
+
+\begin{errors}
+\entry{4.1.1, p.~344}{The inclusion of $\mathscr D(U,Y)$ into
+$\mathscr E(U,Y)$ is not a homeomorphic embedding unless $U=\varnothing$
+or $Y=\{0\}$.}
+{Fails when $X=\R^0$, $U=X$ and $Y=\R^1$. The source and target are
+Banach spaces, $U$ is nonempty and $Y$ is nonzero. The whole domain is
+compact, so $\mathscr D(U,Y)=\mathscr E(U,Y)$ and the two topologies agree.
+\emph{Correction:} add $X\neq\{0\}$ to the printed assertion. More
+generally, a noncompact open $U$ and nonzero $Y$ suffice. The actual
+zero-dimensional counterexample and the corrected theorem are formalised.
+This correction is absent from the published erratum.\newline
+\rocq{zero_dimensional_test_topology_counterexample},
+\rocq{smooth_test_nonzero_source_nonembedding},
+\rocq{smooth_test_noncompact_nonembedding}}
+\entry{4.1.25, p.~383}{For a compactly supported $\Leb^m$ summable
+$m$-vectorfield $\xi$ and a Lipschitzian $f:\R^m\to\R^n$, the density
+$\eta(y)=\sum_{x\in f^{-1}\{y\}}[\bigwedge_m\mathrm Df(x)]\xi(x)/J_mf(x)$
+is a simple $m$-vector for $\Haus^m$ almost all $y$.}
+{Fails for $m=n=0$. The empty product $1$ is the only simple
+$0$-vector, so $0$ is not simple. The zero field on $\R^0$ and the
+constant map give $\eta(0)=0$, and $\Haus^0$ is counting measure, which
+has no nonempty null set. \emph{Correction:} assume $m>0$ for the
+simplicity clause. The associated-tangent alternative and the signed
+full-fibre formula hold in every degree.\newline
+\rocq{current_area_zero_degree_simplicity_counterexample},
+\rocq{current_lipschitz_area_geometry}}
+\entry{4.1.27, p.~384}{For $u_0,\dots,u_m\in\R^n$, the map
+$f(x)=u_0+\sum_{i=1}^m(\prod_{j=1}^ix_j)(u_i-u_{i-1})$ is univalent on
+$C=\R^m\cap\{x:0<x_i<1\text{ for }i=1,\dots,m\}$ provided no $m-1$
+dimensional affine subspace of $\R^n$ contains $\{u_0,\dots,u_m\}$.}
+{Fails for $n=0$ and $m=2$. The space $\R^0$ has no $1$ dimensional
+affine subspace, so the hypothesis holds vacuously. The map $f$ is
+constant, and the distinct points $(\tfrac12,\tfrac12)$ and
+$(\tfrac14,\tfrac14)$ of $C$ have the same image. \emph{Correction:}
+assume $m\le n+1$, or assume that $u_0,\dots,u_m$ are affinely
+independent. For $0<m\le n+1$ the printed hypothesis is equivalent to
+linear independence of the edges $u_i-u_0$, and univalence holds.\newline
+\rocq{simplex_cube_printed_univalence_counterexample},
+\rocq{simplex_avoids_planes_nondegenerate},
+\rocq{simplex_cube_printed_univalence}}
+\entry{4.1.28, pp.~384--385}{Five conditions characterise a compactly
+supported rectifiable $m$-current. Condition (3) uses a single unsigned
+chart from a subset of $\R^m$. Conditions (4) and (5) use the approximate
+tangent of 3.2.16.}{In 3.2.16, $m$ is positive. Extending the equivalence
+to $m=0$ would already fail for (1) and (3). An unsigned chart from
+$\R^0$ yields zero or one positive unit point mass. A negative unit
+point mass is rectifiable and has mass distance at least one from every
+such chart. With the project's degree-zero tangent convention, two
+distinct positive unit masses satisfy (4) and fail (3). A positive atom
+of multiplicity two satisfies (5) and fails (4).\newline
+\rocq{rectifiable_zero_negative_point_not_single_chart},
+\rocq{two_positive_points_zero_extension_boundary},
+\rocq{double_positive_point_zero_extension_boundary}}
+\entry{4.1.30, p.~388}{The fibre sum $\eta(y)$ is a simple $m$-vector
+for $\Haus^m$ almost every target point.}{The assertion about simplicity
+uses $m>0$, as in 4.1.25. The empty product equals one. The empty
+source has density zero. A constant map taking two distinct positive
+unit atoms to the point of $\R^0$ has density two there. The action,
+fibre sum, and sign and tangent formulas retain their degree-zero
+versions. See \rocq{current_rectifiable_image_geometry},
+\rocq{current_rectifiable_full_fibre_values} and
+\rocq{rectifiable_collapsed_point_pair_density_two}.}
+\entry{4.1.32, p.~393}{Every integral polyhedral chain is a sum of
+oriented convex cells with positive integer coefficients. An oriented
+cell is the affine image of the characteristic current of a compact
+region cut out by linear inequalities.}{The decomposition holds in
+positive degree. In degree zero the source is a single point. Its
+affine images carry positive orientation, so positive sums of these
+cells cannot represent a negative unit point mass. The same obstruction
+applies to positive real coefficients.\newline
+\rocq{integral_polyhedral_convex_cell_decomposition},
+\rocq{real_polyhedral_convex_cell_decomposition},
+\rocq{negative_zero_point_obstructs_both_decompositions}}
+\end{errors}
+
+\section{Convention-dependent qualifications}\label{s:conventions}
+\noindent The first entries concern the zero exponent in dimension one.
+The formalisation uses $0^0=1$; the following are not claims that the book
+explicitly assigns that value in these formulas. All cases $n\ge2$ are
+proved as printed, including zero volumes and empty cores. The later entries concern empty analytic germs, proper prime ideals,
+and dimensions defined only for nonempty germs.
+\subsection{Chapter 3}
+
+\begin{errors}
+\entry{3.2.42, p.~278}{The outer and inner distance-strip volumes,
+divided by $r>0$, are bounded below by
+\[
+ n\alpha(n)^{1/n}v^{(n-1)/n},
+\]
+where $v$ is respectively the closure
+volume or the volume of the inner core
+$T_r=\{x:\operatorname{dist}(x,\R^n\sim S)\ge r\}$.}
+{For $n=1$, the exponent is zero. With $0^0=1$ the inner formula fails
+for $S=(0,1)$ and $r=2$: $T_2=\varnothing$, and the inner strip volume
+divided by two is at most $1/2$, whereas the right side is
+$\alpha(1)=2$. \emph{Qualification:} in dimension one retain a nonempty
+source for the outer bound and a nonempty core for the inner bound.
+The formalisation proves both such bounds, and both unrestricted bounds
+for $n\ge2$.\newline
+\rocq{boundary_layer_empty_core_line_exclusion_example},
+\rocq{outer_boundary_layer_volume_nonempty},
+\rocq{inner_boundary_layer_volume_nonempty_core},
+\rocq{federer_3_2_42}}
+\entry{3.2.43--44, p.~278}{The lower $(n-1)$-dimensional Minkowski
+content of $\operatorname{Bdry}S$ is at least
+$n\alpha(n)^{1/n}v^{(n-1)/n}$, where
+$v=\Leb^n(\Clos S)<\infty$. For an $(n-1)$ rectifiable boundary,
+3.2.44 replaces its lower content by its Hausdorff measure.}
+{For $n=1$ and $S=\{0\}$, $v=0$ and the boundary lower degree-zero
+content is one. Substituting $0^0=1$ would demand at least two.
+\emph{Qualification:} retain positive closure volume in the line case;
+all finite closure volumes, including zero, remain in every $n\ge2$.
+The same qualification is retained in the rectifiable-boundary
+corollary. No convention assigning a value to $0^0$ is inferred from
+these printed inequalities.\newline
+\rocq{isoperimetric_null_line_singleton_exclusion_example},
+\rocq{positive_closure_volume_isoperimetric},
+\rocq{federer_3_2_43}, \rocq{federer_3_2_44}}
+\entry{3.4.5, pp.~320--321}{A variety germ is irreducible when it has no union decomposition into two proper variety subgerms. The book identifies this with primeness of its ideal and asserts a unique finite antichain of irreducible components for each germ under the Noetherian hypothesis.}
+{The literal union test holds for the empty germ. Its vanishing ideal contains one, so it is not prime under the convention that prime ideals are proper. Moreover the empty family and the singleton consisting of the empty germ are distinct antichains of literal irreducibles with the same empty union. \emph{Qualification:} require irreducible component germs to be nonempty. Proper primeness is then equivalent to irreducibility, and the Noetherian decomposition is unique, with empty component family for the empty germ. The literal union test and its product-ideal characterization are also proved separately.\newline
+\rocq{analytic_empty_germ_not_proper_prime},
+\rocq{analytic_empty_germ_two_literal_families},
+\rocq{analytic_irreducible_proper_prime_equivalence},
+\rocq{noetherian_irreducible_component_decomposition}}
+\entry{3.4.8(11),(16), pp.~327--328}{The boundary and analytic-hull formulas use the dimension of a variety germ.}
+{Definition (3), p.~326, assigns dimension only to nonempty germs.
+The zero-dimensional stratification has an empty boundary, and a
+relatively open set in (16) may be empty. \emph{Qualification:} state
+an empty germ as a separate alternative; apply the dimension bound
+only in the nonempty case. No dimension of the empty germ is inferred
+from the printed definition, and no contradiction is claimed for a
+convention assigning it dimension $-\infty$. The formalisation retains
+both alternatives explicitly.\newline
+\rocq{analytic_point_stratification},
+\rocq{federer_3_4_8_16}}
+\entry{3.4.12: adaptation of 3.4.8(10)}
+{p.~339, paragraph on replacing the ordered-sheet proof of (10);
+p.~327, componentwise projection assertion}
+{Replace the componentwise projection-homeomorphism conclusion by a
+finite covering with local holomorphic sections. A connected complex
+covering can have more than one point in each fibre. The polynomial graph
+\[
+ Z=\{(w,z)\in\mathbf C^2:w=z^2,\ z\ne0\}
+\]
+is connected and has exactly two points over every $w\ne0$. Its projection
+cannot be injective on its one component. The actual local sheets,
+their disjointness, exhaustive fibres and relatively open graph images
+are proved in \texttt{ComplexSquareGraphDoubleCover.v}; the original
+prime-model projection theorem uses the proved finite holomorphic covering
+interface. The graph example checks the covering and component obstruction;
+it does not separately instantiate its prime ideal and $E_m$ parameters.
+This is an additional project counterexample and qualification,
+not a published erratum entry.}
+\end{errors}
+
+\section{Misprints in statements, formulas, and the index}\label{s:misprints}
+\subsection{Chapter 1}
+
+\begin{errors}
+\entry{1.9.1, p.~41}{$\bigodot_*V=\bigoplus_{m=2}^\infty\bigodot_mV$.}
+{Read $m\ge0$, as the next sentence (degrees zero and one) requires. The
+sum for the ideal starts correctly at $2$.\newline
+\rocq{symmetric_zero_ambient_empty_word}}
+\entry{1.9.4, p.~43}{$\Upsilon(e^\alpha)=\sum_{p=0}^m\sum
+\binom{\alpha_1}{\beta_1}\cdots\binom{\alpha_m}{\beta_m}e^\beta\otimes
+e^{\alpha-\beta}$ for $\alpha\in\Xi(n,m)$, the inner sum over
+$\alpha\ge\beta\in\Xi(n,p)$.}
+{The multi-indices have $n$ entries; read
+$\binom{\alpha_1}{\beta_1}\cdots\binom{\alpha_n}{\beta_n}$.\newline
+\rocq{symmetric_diagonal_monomial}}
+\entry{1.10.6, p.~49}{$\alpha(j)=\card\{i:s(i)=j\}$ for $j=1,\ldots,m$.}
+{Read $j=1,\ldots,n$.\newline
+\rocq{symmetric_prescribed_fibre_condition},
+\rocq{symmetric_fibre_cardinality}}
+\end{errors}
+
+\subsection{Chapter 2}
+
+\begin{errors}
+\entry{2.7.16(7), p.~141}{$s[p^{-1}\{y\}]=(p\circ s^{-1})^{-1}\{y\}$ for
+$s\in\mathbf O(n)$, $y\in\R^n$.}
+{Read $y\in\R^{n-m}$, since $p$ maps $\R^n$ into $\R^{n-m}$.\newline
+\rocq{affine_parametrisation_fibre}}
+\end{errors}
+
+\subsection{Chapter 3}
+
+\begin{errors}
+\entry{3.2.22, p.~260}{$\int_W\operatorname{ap}J_\mu f\,d\Haus^m=\int_Z
+\Haus^{m-\mu}(W\cap f^{-1}\{z\})\,d\Haus^mz$.}
+{Read $d\Haus^\mu z$, as in assertion (3) on p.~258 and in the preceding
+integrals.\newline
+\rocq{rectifiable_coarea_subset_formula}, \rocq{federer_3_2_22_3}}
+\entry{3.4.12: dimension comparison}{p.~339, final dimension display}
+{The factor two is reversed. Read
+\[
+  \dim_{\mathbf R}\alpha=2\dim_{\mathbf C}\alpha,
+\]
+where the two dimensions are defined independently by the original
+real and complex vanishing-ideal depths. The statement retains dimension
+zero and every finite ambient dimension. It is proved in
+\texttt{HolomorphicRealGermDimension.v}. This correction is not listed
+in the May 1987 erratum.}
+\entry{Index, p.~673}{The entry for Gross measure points to 2.10.3,
+p.~172.}
+{Read 2.10.4(1), p.~172.\newline
+\rocq{gross_measure}}
+\end{errors}
+
+\subsection{Chapter 4}
+
+\begin{errors}
+\entry{4.1.8, p.~360}{The line after the definition of $\phi_S$
+places $\eta$ in $\Lambda_j\R^m$.}
+{Read $\eta\in\Lambda_j\R^n$. The vector belongs to the second
+factor, and the preceding injection $Q$ has source $\R^n$.
+The formal slice retains both original ambient dimensions and every
+original hypothesis. This is a type correction, absent from the
+repository transcription of the published erratum.\newline
+\rocq{is_current_cartesian_slice_test},
+\rocq{current_cartesian_slice_test_pairing}}
+\entry{4.1.15, p.~373, final sentence}{The currents
+$(\psi_i)_\#T$, where $T=\delta_0\wedge e_1\in\mathscr D_1(\R)$,
+do not converge in $\mathscr D_0(\R)$.}
+{Read $\mathscr D_1(\R)$. Smooth pushforward preserves current
+degree, so these images are one-currents. The formalisation constructs
+actual compact smooth scalar tests $\psi_i$ tending uniformly to zero
+with one common differential bound and $\psi_i'(0)=(-1)^i$.
+Their images are $(-1)^iT$ and have no weak limit in
+$\mathscr D_1(\R)$. The pushed boundaries separately give a true
+nonconvergence statement in $\mathscr D_0(\R)$. This correction is
+absent from the published erratum.\newline
+\rocq{point_one_current_oscillating_images},
+\rocq{point_one_current_oscillating_images_diverge},
+\rocq{point_one_current_oscillating_boundary_images_diverge}}
+\entry{4.1.31, p.~391, second paragraph}{The first line gives
+$e_1\wedge\cdots\wedge e_m$ as the standard orientation of $\R^n$.}
+{Read $\R^m$. As the next line specifies, $e_1,\ldots,e_m$ form
+the standard basis of $\R^m$. Their exterior product has top degree
+there.\newline
+\rocq{standard_euclidean_orienting_field}}
+\entry{4.2.2, p.~398, line 6}{``because
+$\spt\langle T,f,r+\rangle\subset\{x:u(x)=r\}$''.}
+{Read $\spt\langle T,u,r+\rangle$. The slice is taken by the real
+function $u$; the map $f$ has values in $\R^k$. This correction is
+absent from the published erratum.\newline
+\rocq{admissible_slice_support_level}}
+\entry{4.2.5, p.~402}{The display before the last sentence of 4.2.5
+prints $\mathbf N_0(R^n)$ with an italic $R$.}
+{Read $\mathbf N_0(\R^n)$, as in the adjacent $\mathbf I_0(\R^n)$.
+This is a font slip without mathematical effect, absent from the
+published erratum.\newline
+\rocq{federer_4_2_5_normal_point}}
+\entry{4.2.9, p.~407, line 16}{The last of the four estimates prints
+$\|\partial T\|(w^{-m})$.}
+{Read $\|\partial T\|(w^{1-m})$. The current $\partial T$ has dimension
+$m-1$, so the weight $w$ enters with the exponent $1-m$, as in the
+estimate of $\M(Q_i)$ two lines above, and the bound
+$n^{m-1}2\binom{n}{m-1}\M(\partial T)$ that follows is the one for this
+exponent. This correction is absent from the published erratum.\newline
+\rocq{deformation_mass_positive}}
+\entry{4.2.9, p.~408, line 3}{In case $m=0$:
+``$P=(u_0\circ\bm\tau_a)_{\#v}T$''.}
+{Read $P=(\sigma_0\circ\bm\tau_a)_{\#v}T$. As in case $m>0$ on p.~407,
+$P$ is the image of $T$ under the retraction $\sigma_0$ composed with
+$\bm\tau_a$; the function $u_0\circ\bm\tau_a$ only defines the weight
+$v=(u_0\circ\bm\tau_a)/n$. This correction is absent from the published
+erratum.\newline
+\rocq{deformation_decomposition_zero}}
+\entry{4.2.10, p.~408, line 8}{The statement prints $\mathbf I_m(R^n)$
+with an italic $R$.}
+{Read $\mathbf I_m(\R^n)$, as in $\mathbf I_{m+1}(\R^n)$ on the next
+line. This is the font slip of p.~402 again, without mathematical effect
+and absent from the published erratum.\newline
+\rocq{federer_4_2_10}}
+\entry{4.2.21, p.~418, line 3}{The statement prints
+$P\in\mathscr P_m(R^n)$ with an italic $R$.}
+{Read $\mathscr P_m(\R^n)$, as in $\mathbf I_m(\R^n)$ two lines above.
+This is the font slip of pp.~402 and 408 again, without mathematical
+effect and absent from the published erratum.\newline
+\rocq{federer_4_2_21}}
+\entry{4.2.22, p.~418, line 22}{``$\langle
+ S\mathop{\llcorner}\alpha,u,r+\rangle\in R_m(\R^n)$ by 4.2.16(3)'',
+with an italic $R_m$.}
+{Read $\mathscr R_m(\R^n)$, the rectifiable currents, as in
+$\mathscr R_{m+1}(\R^n)$ and $\mathscr R_m(\R^n)$ on the line above;
+conclusion (3) of 4.2.16 concerns rectifiable currents. This correction
+is absent from the published erratum.\newline
+\rocq{flat_chain_approximation_decomposition}}
+\entry{4.2.24, p.~420, line 14}{``$\mathbf F_K(P-T)\le\mathbf F_K(P-P_1)
++\M(Y)<\rho$''.}
+{Read $\mathbf F_K(P_1-T)$ for $\mathbf F_K(P-P_1)$. Since $P-P_1=Y$, the
+printed right side is $\mathbf F_K(Y)+\M(Y)$, which omits the error of
+the first approximation. The estimate
+$\mathbf F_K(P-T)\le\mathbf F_K(P_1-T)+\M(Y)$ holds, and
+$\mathbf F_K(P_1-T)\le\mathbf F_C(T-P_1)<\rho/4$ because $C\subset K$.
+This correction is absent from the published erratum.\newline
+\rocq{normal_mass_polyhedral_approximation_positive}}
+\entry{4.2.25, p.~420, line 19}{``for every $T\in\mathbf I_m(\R_n)$''.}
+{Read $\mathbf I_m(\R^n)$, as in the definition on line 16 and in
+$T_i\in\mathbf I_m(\R^n)$ on the next line. This correction is absent
+from the published erratum.\newline
+\rocq{federer_4_2_25_decomposition}}
+\entry{4.2.26, p.~423, line 33}{``$\mathscr F_K^\nu(T_1+T_2)\le
+\mathscr F_K^\nu(T_1)+\mathscr F_K^\nu(T_2)$ for
+$T_1,T_2\in\mathscr F_{m,K}^\nu(U)$''.}
+{Read $T_1,T_2\in\mathscr F_{m,K}(U)$. The function $\mathscr F_K^\nu$ is
+defined on $\mathscr F_{m,K}(U)$ a few lines above, and the factor group
+$\mathscr F_{m,K}^\nu(U)$ is defined only on p.~424, by means of this
+inequality. This correction is absent from the published erratum.\newline
+\rocq{federer_4_2_26_flat_size_subadditive}}
+\entry{4.2.26, p.~429, fourth line from the bottom}{``hence there exists a
+current $Z_r\in\mathscr F_{m,C}(U)$ with''.}
+{Read $Z_r\in\mathscr F_{m-1,C}(U)$. The current $Z_r$ is the
+$\mathscr F^\nu_C$ limit of the slices $\langle R_i,u,r+\rangle$ and
+represents $\langle(T)^\nu,u,r+\rangle=\partial[(T)^\nu\llcorner E_r]
+-(\partial T)^\nu\llcorner E_r$; these currents have dimension $m-1$, since
+$T$ and the currents $R_i$ have dimension $m$. This correction is absent
+from the published erratum.\newline
+\rocq{federer_4_2_26_slice_limit}}
+\entry{4.2.26, p.~429, last line}{``$\int_a^{*b}\M^\nu\langle(T)^\nu,u,r+\rangle
+\,d\mathscr L^1r\le\operatorname{Lip}(u)\,\|T\|^\nu\{x:a<x<b\}$''.}
+{Read $\|T\|^\nu\{x:a<u(x)<b\}$. The points $x$ lie in $U$, a subset of
+$\R^n$, and are not compared with the real numbers $a$ and $b$. The slices
+$\langle(T)^\nu,u,r+\rangle$ are obtained on p.~429 from the restrictions
+of $T$ to the sublevel sets $E_r=\{x:u(x)\le r\}$ of $u$ introduced on
+p.~427, so the set in question is the strip $\{x:a<u(x)<b\}$, as in the
+corresponding estimate of 4.2.1. This correction is absent from the
+published erratum. The corrected display is formalised.\newline
+\rocq{federer_4_2_26_slice_mass_integral}}
+\entry{4.3.1, p.~437, line 21}{``to infer that the limit in question exists
+for every $\psi\in\mathscr D^{n-m}(U)$''.}
+{Read $\mathscr D^{m-n}(U)$. The slice $\langle T,f,y\rangle$ is a current
+of degree $m-n$, defined by its values on the forms
+$\psi\in\mathscr D^{m-n}(U)$ a few lines above. This correction is absent
+from the published erratum.\newline
+\rocq{is_map_slice_at}, \rocq{federer_4_3_1_slice_existence}}
+\entry{4.3.8, p.~445, line 3}{``$|\langle v_{m-n+1}\wedge\cdots\wedge v_n,
+\langle Y_1\wedge\cdots\wedge Y_n,\bigwedge^n\operatorname{ap}Df(x)\rangle
+\rangle|=\operatorname{ap}J_nf(x)$''.}
+{Read $v_{m-n+1}\wedge\cdots\wedge v_m$. The pairing with the
+$n$-covector $\langle Y_1\wedge\cdots\wedge Y_n,\bigwedge^n\operatorname{ap}
+Df(x)\rangle$ needs $n$ vectors: the base vectors $v_{m-n+1},\ldots,v_m$
+of $\operatorname{Tan}^m(\Haus^m\llcorner W,x)$, which complement the
+vectors $v_1,\ldots,v_{m-n}$ spanning $\ker\operatorname{ap}Df(x)$. The
+printed product has $2n-m$ factors. This correction is absent from the
+published erratum. Conclusion (3) of 4.3.8 is formalised as
+\rocq{federer_4_3_8_3} (for $m>n$) and \rocq{federer_4_3_8_3_scaled}.}
+\entry{4.5.9, p.~487, mixed-coordinate test equation}{The factor
+$(-1)^{n-1}$ in the final line of the equation.}
+{Read $(-1)^n$. Moving $Df$ past the $n-1$ base covectors contributes
+$(-1)^{n-1}$, and the boundary action contributes a minus by integration
+by parts. For $n=1$, the equation is the comparison of the integral
+of $Df$ on the graph with the negative action of $\partial T$.
+The variation identity is unaffected.\newline
+\rocq{subgraph_mixed_graph_boundary_test}}
+\end{errors}
+
+\subsection{Chapter 5}
+
+\begin{errors}
+\entry{5.2.11, p.~548}{$E(t\,x)=E(x)+\log(t)\int_{\mathbf O^*(2,1)}
+S_\xi^{-1}\,d\Haus^1\xi$ if $m=2$.}
+{Read $E(t\,x)=E(x)+\mathbf c(2)^{-1}\log(t)\int_{\mathbf O^*(2,1)}
+S_\xi^{-1}\,d\Haus^1\xi$, where $\mathbf c(2)=4\pi^2$ is the constant
+of John's formula in 5.2.10. Since $E=\mathbf c(2)^{-1}\operatorname{Lap}H$
+and
+$\operatorname{Lap}H_v(x)=\int_{\mathbf O^*(2,1)}\log\lvert\xi(x)\rvert\,
+S_\xi^{-1}(v)\,d\Haus^1\xi$, the term $\log t$ from
+$\log\lvert\xi(t\,x)\rvert=\log t+\log\lvert\xi(x)\rvert$ carries the
+factor $\mathbf c(2)^{-1}$. If $n-m=1$ and $\Upsilon$ is the standard
+inner product, then $E(x)=(2\pi)^{-1}\log\lvert x\rvert$ and the printed
+integral equals $2\pi$, so the printed law fails. This correction is
+absent from the published erratum.\newline
+\rocq{federer_5_2_11_solution_logarithmic}}
+\end{errors}
+
+\section{Proof errors}\label{s:proofs}
+\noindent The statements of these items are correct; an intermediate
+assertion of the printed proof is false.
+\subsection{Chapter 2}
+
+\begin{errors}
+\entry{2.10.24, p.~188}{Remark after the proof: the closed balls in a
+boundedly compact metric space $X$ form a closed set with respect to the
+Hausdorff distance.}
+{False. In $X=[-1,-1/2]\cup[1/2,1]\cup\{-2,2\}\subset\R$ the set
+$C=[-1,-1/2]\cup[1/2,1]$ is not a ball, but the balls with centre $1/2+h$
+and radius $3/2-2h$ lie within Hausdorff distance $3h$ of $C$.
+\emph{Correction:} the spherical equality is proved by Hausdorff
+comparison instead.\newline
+\rocq{closed_ball_hausdorff_closedness_counterexample},
+\rocq{spherical_weighted_proper_equality}}
+\entry{2.10.31, p.~196}{After the reflected-cap formula, $T_k\subset\B(a,s)$
+for some $s<r$.}
+{Here $r=\inf\{s:T\subset\B(0,s)$ for some $T\in C\}$ and $a$ lies on the
+sphere $\operatorname{Bdry}\B(0,r)$, so the contradiction requires a ball
+with centre $0$. The origin singleton lies in the centred unit ball and
+misses its sphere, but lies in no ball of radius less than $1$ centred at a
+point $a$ with $|a|=1$. \emph{Correction:} read $T_k\subset\B(0,s)$ for some
+$s<r$.\newline
+\rocq{shrinking_ball_wrong_center_counterexample},
+\rocq{steiner_minimal_radius_contains_sphere}}
+\end{errors}
+
+\subsection{Chapter 3}
+
+\begin{errors}
+\entry{3.1.24, p.~241}{The norms of all terms of the coordinate series
+total at most $\sum_{m=0}^\infty c^mm!\,(\sum_{i=1}^n|x_i-a_i|)^m/m!$;
+the term of order $0$ is thus bounded by~$1$.}
+{Condition (1) bounds only the differentials of positive order; the constant
+analytic function $2$ violates the printed bound at the centre.
+\emph{Correction:} keep $|f(a)|$ as a separate term. Absolute convergence
+is unaffected.\newline
+\rocq{analytic_printed_constant_term_bound_fails},
+\rocq{analytic_coordinate_zero_degree_cost}}
+\entry{3.2.29, p.~268}{$(\im F)\sim\bigcup\{f(U):U\in G\}
+=F(\R^m\sim C)\cup f(C\sim P)$.}
+{Only the inclusion $\subset$ holds: $F(\R^m\sim C)$ may meet
+$\bigcup\{f(U):U\in G\}$. \emph{Correction:} replace $=$ by $\subset$,
+which suffices for the subsequent estimate.\newline
+\rocq{agreement_image_cover_remainder},
+\rocq{lipschitz_small_manifold_remainder}, \rocq{federer_3_2_29}}
+\entry{3.2.38, p.~275}{The first displayed Steiner sum in the bound
+for $\rho(K)$ runs from $j=1$ to $n$.}
+{It omits the constant intrinsic-volume term. For the actual zero affine
+map on the unit line cube, $m=n=1$, the image is $\{0\}$ and its
+normalized radius-$r$ tube volume is $2r>0$, while the only printed
+$j=1$ coefficient is zero. \emph{Correction:} sum from $j=0$ to $n$.
+The extra term is absorbed in the unspecified finite error constant;
+the statement of the lemma is unchanged.\newline
+\rocq{missing_steiner_constant_counterexample_exists},
+\rocq{compact_minkowski_constant_map_correction_example},
+\rocq{affine_coordinate_cube_steiner_estimate}}
+\entry{3.3.19, p.~305}{The displayed difference of closed caps lies in
+$X(a,2rs,V,s)$ when $\sin\alpha=s$, with the original strict radius.}
+{This auxiliary inclusion fails at every actual parent level $j\ge1$ on
+the fixed boundary branch. Take $a=\exp(0i)$, $r=\rho_j$,
+$\alpha=\pi/6$, $s=1/2$ and $x=z+r\exp(i\pi/3)$.
+The first closed cap contains $x$, while its radial coordinate $r/2$ is
+strictly below $r(1-2/(j+4))$, so $x$ is outside the second cap.
+But $|x-a|=r=2rs$, which the original strict cone excludes.
+\emph{Repair:} choose an auxiliary sine aperture $0<\sigma<s$ and a
+local normal buffer, then take the original parent index sufficiently
+large to absorb the radial deficit $2r/(j+4)$. Letting these finite
+buffers decrease proves the printed $1/(2\pi)$ lower conical density
+with no new numbered-statement hypothesis. The main assertion is
+unchanged; this auxiliary correction is absent from the published erratum.\newline
+\rocq{circular_disc_actual_cap_counterexample},
+\rocq{circular_disc_buffered_cone_mass},
+\rocq{circular_disc_conical_upper_density_almost}}
+\entry{3.3.20, p.~308}{Every $S\subset\R^2$ has
+$\diam S\ge\psi_j(S)$ for some finite original stage $j$.}
+{Qualify this auxiliary finite-stage assertion by $0<\diam S<\infty$.
+The original corner singleton $S=\{(0,0)\}$ has diameter zero
+but strictly positive $\psi_j(S)$ at every finite original stage, since
+an original level square always contains that corner. Its actual product
+measure is zero. The positive-diameter finite-stage argument, together
+with this separate diameter-zero product nullity, gives every original
+Hausdorff-generator bound and preserves the numbered conclusion
+$\Haus^1(E)=\sqrt2$. This auxiliary qualification is absent from the
+published working erratum.\newline
+\rocq{critical_square_original_singleton_qualification},
+\rocq{critical_original_positive_diameter_attainment},
+\rocq{critical_original_cantor_square_sharp_length}}
+\end{errors}
+
+\subsection{Chapter 4}
+
+\begin{errors}
+\entry{4.2.2, p.~397}{Whenever $r>s>0$,
+$\M[f_\#(T\llcorner U_s)-f_\#(T\llcorner U_r)]
+=\M f_\#[T\llcorner(U_s\sim U_r)]
+\le\int_{\{x:u(x)<r\}}u^{-m}\,d\|T\|$,
+where $U_r=\{x:u(x)>r\}$; similarly the mass of
+$h_\#([0,1]\times(T\llcorner U_s))-h_\#([0,1]\times(T\llcorner U_r))$
+is bounded by $\int_{\{x:u(x)<r\}}|g-f|\,u^{-m}\,d\|T\|$.}
+{Since $U_s\sim U_r=\{x:s<u(x)\le r\}$, both bounds fail when
+$\|T\|\{x:u(x)=r\}>0$. For $m=0$ and $T=\delta_p$ with $u(p)=r>s$
+the first left side equals~$1$ and the right side equals~$0$.
+\emph{Correction:} integrate over $\{x:s<u(x)\le r\}$, or over
+$\{x:u(x)\le r\}$. The limits as $r\to0+$ and the assertions of 4.2.2
+are unaffected. This correction is absent from the published
+erratum.\newline
+\rocq{federer_4_2_2_pushforward},
+\rocq{admissible_chain_image_difference}}
+\entry{4.2.25, p.~421, lines 1--3}{For $m>1$ the observation
+$\mathscr F_K(R)\le c\,\N(R)^{(m+1)/m}$ is proved with the single
+constant $\gamma=2n^{2m+2}$ in both applications of 4.2.10, through
+\[
+\mathscr F_K(R)\le\M(X)+\M(Y)\le\gamma^\alpha\M(\partial R)^\alpha
++2^\beta\gamma^\beta\M(R)^\beta
++2^\beta\gamma^{\beta+\alpha\beta}\M(\partial R)^{\alpha\beta}
+\le c\,\N(R)^\beta,
+\]
+where $\alpha=m/(m-1)$, $\beta=(m+1)/m$ and $c=9\gamma^4$.}
+{For $m=2$ the exponent of $\gamma$ in the third term is
+$\beta+\alpha\beta=\tfrac32(1+2)=\tfrac92>4$. When $\N(R)$ is close
+to~$1$ and $\M(\partial R)$ is close to $\N(R)$, the last inequality
+requires $2^{3/2}\gamma^{9/2}\le9\gamma^4$, that is, $\gamma\le81/8$,
+whereas $\gamma=2n^6\ge128$ for $n\ge2$. Hence the last inequality of
+the chain fails. \emph{Correction:} obtain $X$ by 4.2.10 applied to the
+$m-1$ dimensional cycle $\partial R$, with the constant $2n^{2m}$ of
+that degree. The third term becomes
+$2^\beta\gamma^\beta(2n^{2m})^{\alpha\beta}\M(\partial R)^{\alpha\beta}$,
+which is at most $4\gamma^4\N(R)^\beta$; the printed $c$ then suffices,
+and the observation holds as stated. This correction is absent from the
+published erratum.\newline
+\rocq{federer_4_2_25_observation},
+\rocq{indecomposable_observation_arithmetic}}
+\end{errors}
+
+\subsection{Chapter 5}
+\begin{errors}
+\entry{5.2.3, p.~536}
+{In the proof of the basic estimate, the cutoff equals one on $\B(b,r)$,
+has compact support in $\U(b,\rho)$ and has gradient length less than
+$t^{-1}$, where the text chooses $\rho-r<t$.}
+{Choose $0<t<\rho-r$. Along a radial segment between the two radii
+the cutoff changes by one over distance $\rho-r$. The corrected
+choice allows a smooth cutoff with the stated bound.
+Let $t$ increase to $\rho-r$ to recover the printed estimate.\newline
+\rocq{elliptic_radius_cutoff_exists},
+\rocq{elliptic_weak_ball_gradient_estimate}}
+\end{errors}
+
+\section{An error and a normalization issue in the list of corrections
+of May 1987}\label{s:erratum}
+\subsection{Chapter 2}
+
+\begin{errors}
+\entry{2.9.18(1), p.~163}{Erratum p.~3, book p.~163 line~11: in
+$\psi(A)=\sup(\{0\}\cup\{c_j:A\cap S_j\neq\varnothing\})$ read
+$A\cap S_j=\varnothing$.}
+{With this replacement $\psi(\varnothing)=c_1=1$, so $\psi$ is not a
+measure, and the computation $\psi\B(x,r)=c_{j+1}$ for
+$c_{j+1}\le r\le jc_{j+1}$ fails. \emph{Correction:} keep the book's
+condition $A\cap S_j\neq\varnothing$.\newline
+\rocq{weighted_miss_capacity_empty_positive},
+\rocq{weighted_miss_capacity_not_measure},
+\rocq{weighted_hit_measure_is_measure}}
+\end{errors}
+
+\noindent\textbf{Normalization note for 3.2.38 (editorial).}
+On erratum p.~5, book p.~275 line~2, the replacement is $r^{n-j}$.
+The original scan confirms this exponent. In the displayed bound for
+$\rho(K)$, however, the tube volume has already been divided by
+$\alpha(n-m)r^{n-m}$ (definition on book p.~274). A raw Steiner term has
+power $r^{n-j}$; its normalized power is therefore $r^{m-j}$, as printed
+in the book. The formalisation keeps the full raw Steiner polynomial
+and divides by the actual denominator, retaining $j=0$ as above; see
+\rocq{affine_coordinate_cube_steiner_estimate}.
+Thus the erratum's replacement cannot be applied literally to that
+already normalized power. This is an algebraic consistency observation;
+no separate Rocq counterexample to this erratum replacement is claimed.
+The transcription \texttt{federer-erratum.tex} preserves the scan.
+
+\section{Corrections of the list of May 1987 confirmed by the
+formalisation}\label{s:confirmed}
+\noindent The formalisation adopts the following corrections of Federer's
+list. Pages and lines are those of the book. The table includes corrections
+used in the formalised statements or arguments; purely stylistic and
+bibliographical changes are omitted.
+\subsection{Chapter 1}
+
+\begin{confirmed}
+\entry{1.5.1}{22, 9}{In the associativity identity of interior
+multiplication the multivector is $\zeta\in\bigwedge_tV$.}
+\entry{1.7.8}{34, 29--30}{$\langle\xi,*\beta\rangle=(-1)^{p(n-p)}\langle
+*\xi,\beta\rangle$ for $\xi\in\bigwedge_pV$, $\beta\in\bigwedge^{n-p}V$.}
+\entry{1.7.9}{35, 3}{$(v\otimes w)\bullet(v'\otimes w')=(v\bullet
+v')(w\bullet w')$.}
+\end{confirmed}
+
+\subsection{Chapter 2}
+
+\begin{confirmed}
+\entry{2.1.5}{57, 26}{$\phi(A)=\card(A)$ for $A\subset S$.}
+\entry{2.2.1}{60, 4}{Both generation criteria assume $\varnothing\in S$;
+for $S=\varnothing$ the generated family $\{\varnothing\}$ is not a Borel
+family over a nonempty $X$.}
+\entry{2.2.10}{66, 13 and 15}{A sequence $S_1,S_2,S_3,\ldots$ of closed
+sets in the cylinders $\mathscr N_j$.}
+\entry{2.2.10}{67, 2}{$\bigcup G$ and $\bigcup H$ are Borel separated.}
+\entry{2.3.8}{78, 7}{$\mathbf A(\phi,Y)$ is a set of partial functions; the
+vector space and convex hull statements concern its members with domain
+$X$.}
+\entry{2.4.12}{86, 26--27 and bottom; 87, 1}{$\phi_{(p)}$ is defined on
+$\mathbf A(\phi,Y)$ and is a seminorm on $\widetilde{\mathbf A}(\phi,Y)$.}
+\entry{2.4.12}{87, 18}{The functions with finite image are dense in
+$\Lsp_p(\phi,Y)$ provided $p<\infty$ or $\dim Y<\infty$.}
+\entry{2.4.12}{87, 32; 88, 3}{$\phi_{(1)}$ closed subspace; the subspace of
+functions with finite image.}
+\entry{2.4.16}{89, 19}{The tests range over $u\in\Lsp_q(\phi)$ with
+$\phi_{(q)}(u)\le1$.}
+\entry{2.5.1}{91, 28}{$\sup\{f,g\}\in L$ for all $f,g\in L$.}
+\entry{2.5.7}{98, 10--11}{$\mu$ is defined on $\Lt_p(\phi)$, and the
+supremum is over $\phi_{(p)}(f)\le1$.}
+\entry{2.5.7}{99, 13, 14, 17}{The residual Daniell integral is taken on
+$L^+$.}
+\entry{2.5.8}{100, 3 and 5}{The Daniell integral is on $\Lt_\infty(\phi)$
+and vanishes whenever $\phi_{(\infty)}(f)=0$; without this hypothesis
+evaluation at a point under the zero measure is a counterexample.}
+\entry{2.5.9}{100, 21--24}{$\Lt_1(\phi)$ in place of $\Lsp_1(\phi)$;
+$L^+$ is dense in $\Lt_1(\phi)^+$.}
+\entry{2.5.11}{102, 8 and 12}{The lattice is
+$\Lt_1(\alpha_1\times\beta_2)\cap\Lt_1(\beta_1\times\alpha_2)$, and
+$\Lt_1(\phi)=L$.}
+\entry{2.6.4}{118, 20, 21, 24; 119, 3, 4, 6}{$\Lt_1$ in place of
+$\Lsp_1$.}
+\entry{2.6.4}{119, 19}{$\nu(h)=\int h\,d(\alpha\times\beta)$ for
+$h\in\mathscr K(X\times Y)$.}
+\entry{2.7.4}{124, 30; 125, 7--8}{``Whenever $0\neq\nu\in\mathscr K(X)^+$,
+$(\spt\nu)\times(\spt\nu)\subset\beta$, $a\in\spt\nu$'', and
+$\lambda\in S(\beta)$.}
+\entry{2.7.14}{131, 10}{The measure associated with a \emph{nonzero}
+monotone left (right) $\chi$ covariant integral is a Radon measure. For the
+zero integral on the group of subsets of $\N$ under symmetric difference the
+associated measure is not a Radon measure
+(\rocq{zero_left_invariant_measure_not_radon}).}
+\entry{2.7.14}{132, 22 and 25}{$f\in\Psi$ in place of $f\in\Phi$.}
+\entry{2.7.14}{133, 3}{$U=(G\sim P)\cup(P\cap U)$.}
+\entry{2.7.15}{133, 4}{The measure associated with a \emph{nonzero}
+monotone $\chi$ covariant integral is a Radon measure
+(\rocq{homogeneous_covariant_measure_radon}).}
+\entry{2.7.16(1)}{134, 26; 135, 35}{$\Leb^n$ is the unique \ldots; the
+exponent in the recursion for $\bm\alpha(n)$ is $(n-1)/2$.}
+\entry{2.7.16(2)}{136, 29}{The left Haar integral of $GL(V)$ is $\int
+u\,|\det|^{-n}\,d\phi$.}
+\entry{2.7.16(5)}{138, 34}{The modular function of $G^W$ involves
+$|\det[L(g)|W]|^{-1}$.}
+\entry{2.7.18}{141, 25}{$\chi(g)\to\chi(h)$.}
+\entry{2.8.2}{142, 33}{$G_0=\varnothing$.}
+\entry{2.8.4}{143, 17}{$\varnothing\notin F$.}
+\entry{2.8.17}{151, 24; 152, 10}{$\phi$ is positive on $V(X)$; cite
+2.8.3.}
+\entry{2.9.7}{155, 26}{$\mathbf D(\psi,\phi,V,x)\notin\R$.}
+\entry{2.9.12}{159, 7}{$X\sim\{z:f(z)\le t\}$ has density $0$ at $x$.}
+\entry{2.9.13}{159, 19}{$(\phi,V)$.}
+\entry{2.9.15}{161, 11}{Cite 2.8.14.}
+\entry{2.9.17}{162, 24--25}{$\B(x,2r)$.}
+\entry{2.10.1}{170, 24 and 35}{Cite [F12].}
+\entry{2.10.14}{177, 23}{The upper integral $\int^*$.}
+\entry{2.10.21}{184, 8 and 10}{Nonempty compact convex subsets.}
+\entry{2.10.28(3)}{192, 4}{$\card(H_0)=1$.}
+\entry{2.10.28(4)}{193, 7}{Sum over $S\in\Phi(j,n)$ with $S\subset T$.}
+\entry{2.10.29}{194, 8}{$\sigma_j\ge t_{j+1}\to0$.}
+\entry{2.10.32}{197, 4}{$\mu\bm\alpha(m)^{-1}2^m$.}
+\end{confirmed}
+
+\subsection{Chapter 3}
+
+\begin{confirmed}
+\entry{3.1.1}{210, 26}{$u_{n+1}-u_n=g(u_{n-1})-g(u_n)$.}
+\entry{3.1.4}{214, 24}{$\ge1/j$.}
+\entry{3.1.9}{218, 12}{$\U(z,1/j)$.}
+\entry{3.1.11}{219, 4}{$\{|\phi(v_1,\ldots,v_m)|:\ldots\}$.}
+\entry{3.1.11}{221, 1}{$a+t(x-a)$.}
+\entry{3.1.12}{224, 4}{$\alpha h(x)+(\beta+1)h(s)$.}
+\entry{3.1.16}{228, 19}{All $a$ in $A$.}
+\entry{3.1.20}{232, 11, 14--15}{Maps $f_i:W_i\to B$ of class $k$ with
+$f_i(x)=x$ for $x\in B\cap W_i$; the blend maps into $T\cap B$.}
+\entry{3.1.22}{235, 19}{$f(a)=\eta$ in case $a\in S$.}
+\entry{3.2.2}{242, 23}{$\mathbf O(n,m)$.}
+\entry{3.2.3}{244, 11}{$J_mf(x)$.}
+\entry{3.2.6}{246, 3 and 13}{$f(a)\le f(b)$; $\Leb^1$ summable.}
+\entry{3.2.10}{248, 21 and 25}{$\Leb^{m-n}$ and $\Haus^{m-n}$.}
+\entry{3.2.11}{249, 21}{$\Leb^m(A)$.}
+\entry{3.2.16}{253, 29}{$\delta_{i+1}<\delta_i/2$.}
+\entry{3.2.16}{253, 32}{Differentiable relative to $T$ at $a$; $T\cup\{a\}$
+in case $\phi\{a\}>0$.}
+\entry{3.2.16}{254, 2}{``generalizes'' in place of ``coincides with''.}
+\entry{3.2.21}{257, 26}{$\Leb^\mu(B)$.}
+\entry{3.2.22}{258, 20 and 22; 259, 3--4}{The source remainder
+$R=W\sim\bigcup_{i=1}^\infty\psi_i(K_i)$, with $\Haus^m(R)=0$ and
+$\Haus^{m-\mu}$ null fibres.}
+\entry{3.2.25}{261, 4}{$\Haus^m$.}
+\entry{3.2.26}{261, 22 and 29; 262, 14}{Cite 2.10.5; $x-w$; cite 3.2.20.}
+\entry{3.2.28(2)}{265, 3}{Delete ``because $\mathbf O(n)$ is compact,''.}
+\entry{3.2.28(3)}{265, 12}{$\mathbf O(m,m-1)$.}
+\entry{3.2.33}{270, 25 and 28}{Cite 3.1.24 for the analytic rank
+alternative, and 3.1.18 for positivity of the complementary-dimensional
+fibres.}
+\entry{3.2.35}{271, 24}{Parametrize the convex boundary by
+$x\mapsto g(x)^{-1}x$ on the unit sphere, where $g$ is the gauge.}
+\entry{3.2.36}{273, 18}{Read ``$m$-th'' in the elementary symmetric
+function description of the box coefficient.}
+\entry{3.2.38}{275, 14}{Use the actual radius-$r$ tube
+$\{z:\operatorname{dist}[z,f(C)]<r\}$ in the final volume quotient.}
+\entry{3.3.2}{288, 1--6}{Use the strict margin $\lambda+1/j$ and
+the union over $j$ of intersections over $i$ for the strict superlevel,
+as in the published erratum pp.~5--6
+(\rocq{structure_corrected_strict_superlevel}).}
+\entry{3.3.20}{307, 7}{Delete the false assertion that
+$c_u<1$ always implies $\Leb^1[p_u(E)]=0$.
+Published erratum p.~6. The formalisation does not state or use it.}
+\entry{3.3.20}{307, 26}{Use projected first-level lengths
+$2(u_1/4+u_2)$ on $0\le u_2\le u_1/2$ and $3u_1/2$ on
+$u_1/2\le u_2\le u_1$, and the universal bound $3/\sqrt5$.
+Published erratum p.~6; both exact branches and every signed original
+direction are proved (\rocq{critical_original_projected_union_length},
+\rocq{critical_original_orthogonal_projection_bound}).}
+\end{confirmed}
+
+\subsection{Chapter 4}
+\begin{confirmed}
+\entry{4.1.1}{345, 36}{Use $\mathscr D(U,Y)$ for the test functions.
+If the supports of $T$ and $\phi\in\mathscr D(U,Y)$ are disjoint, then
+$T(\phi)=0$. See \rocq{smooth_test_functional_disjoint_support_zero}.}
+\entry{4.1.4}{348, 26}{The constancy formula applies to
+$f\in\mathscr D(U,Y)$ with support in $A$. The integral is over the
+original open set $U$. See \rocq{distribution_derivative_support_constant}.}
+\entry{4.1.7}{356, 16 and 357, 17}{Use $\Leb^n$ for the measure in
+the definition of a current from a locally summable multivector field.
+Use $\R^n$ as the ambient space for the exterior powers in the
+representation of a current by integration. See
+\rocq{current_lebesgue_density_action} and
+\rocq{current_orientation_integral_action}.}
+\entry{4.1.10}{364, 11}{Replace $\mathscr D_j$ by $\mathscr D^j$, as on
+erratum p.~6. The assertion concerns compact test forms, not currents.
+The proof retains this test class and identifies the original smooth
+homotopy primitive; it does not claim compact support for that primitive.
+The same argument and all three original compact-current conclusions are
+proved on every star-shaped open domain. See
+\rocq{current_cone_test_poincare},
+\rocq{current_cone_test_primitive_integral}, and
+\path{docs/checkpoints/4.1.10-validation.json}.}
+\entry{4.1.16}{373, 29}{Read $\R^n$ in the nearest-point assertion,
+as on erratum p.~6. The consulted reprint already displays this symbol.
+The formalisation covers every nonempty closed convex subset of
+$\R^n$, including unbounded sets and zero ambient dimension.
+See \rocq{is_euclidean_convex_nearest_map},
+\rocq{euclidean_convex_nearest_map_graph} and \rocq{federer_4_1_16}.
+The degree correction for 4.1.15 on the same page appears in
+Section~\ref{s:misprints}.}
+\entry{4.1.17}{374, 16}{Use $Q+\partial S$, as specified on
+erratum p.~7. Both $Q+\partial S$ and $Q-\partial S$ are normal,
+but the plus sign gives the required mass error
+$\mathbf M(T-Q-\partial S)$. The formalisation proves the exact
+normal mass-closure equality with the original compact index and
+the contraction assertion for every variation-summable form.
+No new local source error is claimed. See
+\rocq{flat_finite_mass_normal_approximation},
+\rocq{federer_4_1_17_mass_closure}, and
+\rocq{federer_4_1_17_summable_contraction}.}
+\entry{4.1.27}{384, 19}{The last factor of the wedge formula is
+$\langle e_m,\mathrm Df(x)\rangle$, as on erratum p.~7. The
+formalisation proves
+$\langle e_1,\mathrm Df(x)\rangle\wedge\dots\wedge\langle e_m,\mathrm Df(x)\rangle
+=(\prod_{i=1}^{m-1}x_i^{m-i})\zeta$ at every $x\in\R^m$, where
+$\zeta=(u_1-u_0)\wedge\dots\wedge(u_m-u_{m-1})$. See
+\rocq{simplex_cube_wedge_differential}.}
+\entry{4.1.28}{386, 2--6}{The mass of the $j$th summand is less than
+$2^{-j}$ for $j>1$. Let $B'=\bigcup_{j=1}^{\infty} B_j$ and form the
+sum $\eta$ of the vector fields on $B'$. In condition (4), take
+$B=B'\cap\{y:\eta(y)\ne0\}$. Contributions from different summands
+can cancel, whereas condition (4) requires positive integer length
+almost everywhere on $B$. These changes appear on p.~7 of the
+published erratum. See \rocq{single_chart_rapid_integer_density_series} and
+\rocq{majorised_integer_tangent_density_series}.}
+\entry{4.1.32}{392, 14 and 393, 25}{Both spaces are $\R^m$, as on
+erratum p.~7. On p.~392 the join with the boundary lies in the plane
+after reduction to $n=m$. On p.~393 the characteristic current of the
+region lies in its source space $\R^m$, before applying the affine map
+to $\R^n$. See \rocq{integral_polyhedral_affine_plane_boundary} and
+\rocq{integral_polyhedral_finite_inequality_current}.}
+\entry{4.2.1}{396, 16}{The slices $\langle T,u,r+\rangle$ belong to
+$\mathbf F_{m-1,K}(\R^n)$, as on erratum p.~7, since they have dimension
+$m-1$. The formal slice of a current of degree $m$ has degree $m-1$, and
+the $\mathbf F_K$ length of the slicing curve is taken in this class. The
+bound of that length is false as printed; see section~\ref{s:false}. See
+\rocq{current_slice_plus_flat_length_distance} and
+\rocq{current_slice_plus_flat_length_bound}.}
+\entry{4.2.4}{401, 12}{The translation in
+$\dmn f=\bm\tau_c(\R^n\sim\ker\alpha)$ is the bold $\bm\tau_c$, as on
+erratum p.~7. The formalisation describes $\dmn f$ as the set of the
+points $x$ with $\alpha(x-c)\ne0$, which is this translate. See
+\rocq{central_relation_formula} and \rocq{federer_4_2_4}.}
+\entry{4.2.19}{416, 2 and 15}{The constant of the proof is
+$\gamma=2n^{2m+2}$, the constant of 4.2.9, and the denominator of the
+second limit on line~15 is $\|R\|\,\B(b,r)$, with the closed ball
+$\B(b,r)$, as on erratum p.~7. In the proof the italic $B$ denotes a
+submanifold. The last step applies 4.2.9 with its constant, and the
+inequality that replaces the density limits of lines 15--21 uses closed
+balls. See \rocq{deformation_theorem_constant},
+\rocq{polyhedral_straightening_final_step} and
+\rocq{straightening_density_radius}.}
+\end{confirmed}
+
+\subsection{Chapter 5}
+
+\begin{confirmed}
+\entry{5.2.2}{533, 15}{Use $\gamma^2$ as the upper bound on the
+integral of the lower limit of the squared differential lengths, as on
+erratum p.~9. The hypothesis bounds the square norm by $\gamma$.
+Fatou's lemma bounds the squared integral, and its nonnegative square
+root gives the bound on the limit differential. See
+\rocq{elliptic_l2_limit_bound} and \rocq{federer_5_2_2}.}
+\entry{5.2.5}{539, 20}{Use $\lVert D^{p+j}f\rVert$, as on erratum
+p.~9. The derivative order increases through the radii in the
+iteration. See \rocq{harmonic_derivative_norm_bound}.}
+\entry{5.2.5}{539, 23}{Use $\lvert D^{i+q}f\rvert_{b,\rho/2}$,
+as on erratum p.~10. Sobolev's inequality is applied to $D^qf$ on
+the half-radius ball. See \rocq{harmonic_derivative_centre_bound}.}
+\entry{5.2.6}{541, 21}{The limit is $\Upsilon$ harmonic, for the
+same strongly elliptic form $\Upsilon$ appearing in the original
+distributional equation, as on erratum p.~10. Regularization
+preserves the weak equation, and the smooth limit represents
+the original distributions and satisfies that equation. See
+\rocq{elliptic_system_harmonic_from_test_actions} and
+\rocq{federer_5_2_6}.}
+\end{confirmed}
+
+\section{Further published corrections in Chapter 3}\label{s:further-chapter3}
+
+These five entries reproduce corrections in Federer's May 1987 list, not new project discoveries.
+The book passages were checked against the retained erratum transcription. The bibliographical insertion in 3.4.4
+changes no mathematical statement. Item 3.2.45 is complete with the
+project correction recorded above; its entries here retain the published
+source corrections.
+Both corrections to 3.4.8 are now applied in registered proofs, as
+recorded below.
+
+\subsection{Bibliographical references}
+\begin{confirmed}
+\entry{3.2.45}{279, 27}{Replace the mixed-volume reference marker by
+\texttt{[EG 2,}. This is an editorial correction in erratum p.~5.
+It is recorded without a claim to have formalised the cited external result.}
+\entry{3.4.4}{318, 26}{Insert \texttt{[HF 2] or} before the existing
+reference to \texttt{[W 2]}, as prescribed on erratum p.~6.
+The supplementary arc examples remain bibliographical source accounts;
+their separate constructions are not claimed formalised.}
+\end{confirmed}
+
+\subsection{Analytic stratification: newly validated published corrections}
+\begin{confirmed}
+\entry{3.4.8(1)}{326, 3}{The covector basis belongs to
+$\bigwedge^1\R^n$, as on erratum p.~6. Retain the distinction between
+vectors and covectors in the two dual orthonormal bases.}
+\entry{3.4.8(11)}{327, 24}{Use the complete replacement on erratum p.~6:
+\[
+ S_i\cap\bigcup_{0\le j<i}S_j=\varnothing,
+ \qquad V_i\cap\Clos S_i\subset S_i\cup G_i,
+\]
+where $G_i$ is an analytic subvariety of $V_i$ satisfying
+\[
+ \dim\gamma_0(G_i)<m,
+ \qquad G_i\subset\bigcup_{0\le j<i}S_j.
+\]
+Both the dimension bound and containment in the earlier strata are part
+of the correction. Every corrected law is proved in
+\texttt{Federer348Stratification.v}. The compact-component obligation
+of 3.4.5 is discharged in \texttt{AnalyticSetCompactComponents.v}.
+Empty boundary germs are explicit because 3.4.8(3) defines dimension
+only for nonempty germs. See \rocq{docs/checkpoints/3.4.8-validation.json}.}
+\end{confirmed}
+
+\subsection{Further mathematical corrections}
+\begin{confirmed}
+\entry{3.2.45}{280, 6}{Use
+$\mathscr Q_\infty^m\le\mathscr Q_1^m$, as on erratum p.~5.
+The consulted reprint already displays this inequality; this entry is
+an erratum cross-reference, not a further error in that copy.
+The sharp comparison is proved for every target set, including degree
+zero and infinite masses, by
+\rocq{convex_integral_geometric_infinity_below_first}.}
+\end{confirmed}
+\end{document}

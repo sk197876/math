@@ -1,0 +1,43 @@
+{
+  "item": "4.1.25",
+  "status": "passed",
+  "scope": "Federer 4.1.25, printed p. 383: the Lebesgue action of the Lipschitz image of a compactly supported summable current, in every degree; the normalised summand on its exact nonzero-Jacobian domain; the full-fibre vector sum, its existence for Hausdorff almost all targets, measurability, summability and mass bound; the identity of the image current with the Hausdorff density current; the associated approximate tangent, simplicity in positive degree and the signed full-fibre formula; and the degree-zero simplicity boundary.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 76,
+    "affected_modules": 76,
+    "entries": 34403,
+    "old_entries": 34272,
+    "audited": 131,
+    "audited_old": 0,
+    "audited_new": 131,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 34272,
+  "new_theories": 76,
+  "kernel_consumers": [
+    "Federer.CurrentLipschitzArea"
+  ],
+  "coverage_qualification": [
+    "Degree zero: under the literal empty-product convention of 1.6.1 the only simple 0-vector is 1. For m=n=0, the zero field on R^0 and a constant map give eta(0)=0, and H^0 has no nonempty null set; current_area_zero_degree_simplicity_counterexample proves that the simplicity clause fails. The formal theorem asserts simplicity for m>0 and retains the associated-tangent alternative and the signed formula in every degree. This is a degenerate case of the literal convention, not an error of the printed lemma in positive degree."
+  ],
+  "notes": [
+    "The consumer root Federer.CurrentLipschitzArea reaches all seventy-six new sources."
+  ]
+}

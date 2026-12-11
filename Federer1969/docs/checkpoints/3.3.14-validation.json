@@ -1,0 +1,62 @@
+{
+  "item_code": "3314",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 10,
+        "affected_modules": 10,
+        "entries": 22357,
+        "old_entries": 22339,
+        "audited": 18,
+        "audited_old": 0,
+        "audited_new": 18,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureInfinityRectifiabilityExamples"
+  ],
+  "theories": [
+    "CountableOpenTestsUP",
+    "CountableOpenTestsExistence",
+    "StructureEssentialAlmostBound",
+    "StructureIntegralGeometricProjectionBounds",
+    "StructureOpenProjectionBounds",
+    "StructureOpenBoundNullPreservation",
+    "StructureIntegralGeometricNullPreservation",
+    "StructureIntegralGeometricFiniteFibres",
+    "StructureInfinityRectifiability"
+  ],
+  "scope": "Complete Federer 3.3.14, p. 298: arbitrary original E of finite actual I_infinity^m outer mass is (I_infinity^m,m) rectifiable.",
+  "mathematical_statements": [
+    "Original arbitrary E, finite actual I-infinity outer mass, all natural 0<=m<=n. No source/image measurability, finite Hausdorff mass or supplied projection-preservation/structure theorem is added.",
+    "The actual infinity norm is an almost-everywhere bound: countably many strict rational rays prove attainment of the original essential-bound infimum, retaining infinite values. Actual zeta-infinity is at most I-infinity on each Borel test.",
+    "Independent countable open-test laws precede actual finite-word existence from a local Euclidean base. Each original open set has a contained increasing exhaustion; downstream proofs use only these laws. Every test family and exhaustion remains local.",
+    "One common projection-null exception controls all countable tests. Actual original projected-image measurability and measure continuity give every original open set. The actual finite Borel restriction and proved open-infimum law give preservation of EVERY original null subset at each good projection.",
+    "Actual shrinking-partition norm bounds and beta-infinity one give a finite original counting-integral profile almost everywhere. The earlier underlying tree estimates need no positive-degree hypothesis, retaining degree zero. Actual finite upper integrals make the original fibres finite almost everywhere.",
+    "Actual 3.3.12 and 2.10.5 give the original Borel rectifiable part and I-infinity-null remainder for Borel E. A genuine equal-mass Borel hull and outer monotonicity retain arbitrary original E and prove the complete theorem without a nonmeasurable hull-difference nullity claim."
+  ],
+  "regressions": [
+    "Actual positive R^0 unit cube of I-infinity mass one, applying the complete theorem with both dimensions zero.",
+    "Actual open unit interval of I-infinity mass one, applying the complete theorem without supplied projection conditions.",
+    "Actual original nonmeasurable positive finite-mass line subset from 2.2.4, with actual I-infinity/Hausdorff equality from 3.3.13. Apply the complete theorem to the unchanged original source."
+  ],
+  "proof_departures": [
+    "Use local finite unions of a countable Euclidean open base instead of the printed fine partition cells to form the common projection exception. Independent contained-exhaustion laws, actual projected-image continuity and the proved finite Borel open-infimum law retain the printed countable-exception/open-approximation/3.3.12 proof structure. No numbered hypothesis changes."
+  ]
+}

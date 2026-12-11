@@ -1,0 +1,102 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: successive disjoint base squares
+    and their spikes have dyadic side and height. A finite prefix is
+    discarded so the initial height is 1/8. This supporting specification
+    is independent of any chosen square, pyramid or surface. *)
+From mathcomp Require Import all_boot all_order all_algebra reals lra ring.
+From Federer Require Import DyadicScaleBounds.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+
+(** Source for [is_kneser_height_sequence]: supporting independent
+    dyadic height laws for the construction in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Starting at 1/8 only shifts
+    the indexing of the printed dyadic squares. *)
+Definition is_kneser_height_sequence (R : realType) (h : nat -> R) : Prop :=
+  h 0%N = (1/8:R) /\ forall j, h j.+1=h j/2.
+
+(** Source for [kneser_height_sequence_exists]: supporting local
+    existence of the dyadic heights in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. The formula is only an existence witness. *)
+Theorem kneser_height_sequence_exists (R : realType) :
+  exists h : nat -> R, is_kneser_height_sequence h.
+Proof.
+exists (fun j => (1/8:R)*((2^j)%N)%:R^-1); split.
+- by rewrite expn0 invr1 mulr1.
+- move=> j; by rewrite dyadic_side_successor mulrA.
+Qed.
+
+(** Source for [kneser_height_sequence_formula]: supporting scalar
+    characterization of any heights satisfying the independent laws
+    for Federer 3.2.40, p. 276; Kneser (1955), p. 387. *)
+Lemma kneser_height_sequence_formula (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall j, h j=(1/8:R)*((2^j)%N)%:R^-1.
+Proof.
+move=> [h0 hStep]; elim=> [|j ih].
+- by rewrite h0 expn0 invr1 mulr1.
+- by rewrite hStep ih dyadic_side_successor mulrA.
+Qed.
+
+(** Source for [kneser_height_positive]: supporting strictly positive
+    square sides and pyramid heights in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Positivity is proved from the height laws. *)
+Lemma kneser_height_positive (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall j, 0<h j.
+Proof.
+move=> hh j; rewrite (kneser_height_sequence_formula hh j).
+apply: mulr_gt0; last exact: dyadic_side_positive.
+by rewrite div1r invr_gt0 ltr0n.
+Qed.
+
+(** Source for [kneser_height_antitone]: supporting separation of
+    the base squares in Federer 3.2.40, p. 276; Kneser (1955),
+    p. 387. Every later height is at most each earlier height. *)
+Lemma kneser_height_antitone (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall i j, (i<=j)%N -> h j<=h i.
+Proof.
+move=> hh i j hij; rewrite !(@kneser_height_sequence_formula R h hh).
+apply: ler_wpM2l; last exact: dyadic_side_antitone hij.
+by rewrite div1r invr_ge0 ler0n.
+Qed.
+
+(** Source for [kneser_height_bound]: supporting containment of
+    all base squares in the unit square for Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. *)
+Lemma kneser_height_bound (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall j, h j<=1/8.
+Proof.
+move=> hh j; have hb := @kneser_height_antitone R h hh 0%N j (leq0n j).
+by rewrite hh.1 in hb.
+Qed.
+
+(** Source for [kneser_height_later_half_bound]: supporting positive
+    gaps between the closed dyadic squares in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. *)
+Lemma kneser_height_later_half_bound (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall i j, (i<j)%N -> h j<=h i/2.
+Proof.
+move=> hh i j hij; have hb := @kneser_height_antitone R h hh i.+1 j hij.
+by rewrite hh.2 in hb.
+Qed.
+
+(** Source for [kneser_heights_arbitrarily_small]: supporting the
+    unique accumulation point of the squares in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Every sufficiently late
+    height is below any prescribed positive real tolerance. *)
+Theorem kneser_heights_arbitrarily_small (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> forall e : R, 0<e ->
+  exists N, forall j, (N<=j)%N -> h j<e.
+Proof.
+move=> hh e he.
+have hc : (0<(1/8:R)) by rewrite div1r invr_gt0 ltr0n.
+have hec : 0<e/(1/8:R) by rewrite divr_gt0.
+have [N hN] := @dyadic_sides_arbitrarily_small R (e/(1/8:R)) hec.
+have hCancel : (1/8:R)*(e/(1/8:R))=e by field.
+have hSmall : (1/8:R)*((2^N)%N)%:R^-1 < (1/8:R)*(e/(1/8:R)).
+  by rewrite (ltr_pM2l hc); exact hN.
+rewrite hCancel -(@kneser_height_sequence_formula R h hh N) in hSmall.
+exists N=> j hj; exact: le_lt_trans (@kneser_height_antitone R h hh N j hj) hSmall.
+Qed.

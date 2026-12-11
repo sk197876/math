@@ -1,0 +1,128 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: pairwise disjoint dyadic squares
+    inside the unit square, accumulating only at its origin. The
+    independent coordinate-cube laws already proved for 3.2.38 are
+    reused; no new cube construction is exposed. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring num_normedtype pseudometric_normed_Zmodule normed_module.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  InnerNorm InnerNormedTopology EuclideanLebesgueHaar EuclideanCoordinateCubeUP
+  EuclideanCoordinateCubeGeometry KneserHeightSequence.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Import numFieldTopology.Exports numFieldNormedType.Exports.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [kneser_square_corner]: supporting placement of the
+    disjoint base squares in Federer 3.2.40, p. 276; Kneser (1955),
+    p. 387. The square of side h has both lower coordinates 3h,
+    ensuring positive gaps between successive dyadic squares. *)
+Definition kneser_square_corner (R : realType) (h : R) : R_n R 2 :=
+  [ffun i => 3*h].
+
+(** Source for [is_kneser_square_family]: supporting independent
+    laws for the base squares in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. Each original square is specified
+    by the existing coordinate-cube laws, before family existence. *)
+Definition is_kneser_square_family (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2))) : Prop :=
+  forall j, is_euclidean_coordinate_cube (kneser_square_corner (h j)) (h j) (Q j).
+
+(** Source for [kneser_square_family_exists]: supporting local
+    existence of the original base squares in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. All auxiliary choices remain
+    within this proof and its existential conclusion. *)
+Theorem kneser_square_family_exists (R : realType) (h : nat -> R) :
+  is_kneser_height_sequence h -> exists Q, is_kneser_square_family h Q.
+Proof.
+move=> hh.
+have hOne j := @euclidean_coordinate_cube_exists R 2
+  (kneser_square_corner (h j)) (h j) (ltW (kneser_height_positive hh j)).
+exists (fun j => projT1 (cid (hOne j)))=> j; exact: projT2 (cid (hOne j)).
+Qed.
+
+(** Source for [kneser_square_coordinates]: supporting exact bounds
+    3h<=x_i<=4h for each original base square in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. *)
+Lemma kneser_square_coordinates (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  is_kneser_square_family h Q -> forall j x,
+  Q j x <-> forall i, 3*h j<=x i<=4*h j.
+Proof.
+move=> hQ j x.
+have he : 3*h j+h j=4*h j by ring.
+split.
+- move=> hx i; have hi := (hQ j).2 x; have hh := (hi.1 hx) i.
+  by rewrite /kneser_square_corner ffunE he in hh.
+- move=> hx; apply: ((hQ j).2 x).2=> k.
+  by rewrite /kneser_square_corner ffunE he; exact: hx.
+Qed.
+
+(** Source for [kneser_square_compact]: supporting compactness of
+    each original closed base square in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. *)
+Lemma kneser_square_compact (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  is_kneser_square_family h Q -> forall j, compact (Q j).
+Proof. move=> hQ j; exact: coordinate_cube_compact (hQ j). Qed.
+
+(** Source for [kneser_square_in_unit_base]: supporting original
+    unit-square domain in Federer 3.2.40, p. 276; Kneser (1955),
+    p. 387. Every boundary of each closed base square is retained. *)
+Lemma kneser_square_in_unit_base (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  is_kneser_height_sequence h -> is_kneser_square_family h Q ->
+  forall j x, Q j x -> forall i, 0<=x i<=1.
+Proof.
+move=> hh hQ j x hx i.
+have /andP[hl hu] := (kneser_square_coordinates hQ j x).1 hx i.
+have hp := kneser_height_positive hh j.
+have hb := kneser_height_bound hh j.
+apply/andP; split; lra.
+Qed.
+
+(** Source for [kneser_squares_disjoint]: supporting pointwise
+    disjointness of the original closed squares in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. The gaps are strictly positive,
+    so the conclusion includes all square boundaries. *)
+Lemma kneser_squares_disjoint (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  is_kneser_height_sequence h -> is_kneser_square_family h Q ->
+  forall i j, i!=j -> forall x, Q i x -> Q j x -> False.
+Proof.
+move=> hh hQ i j hij x hi hj.
+have /andP[hli hui] := (kneser_square_coordinates hQ i x).1 hi ord0.
+have /andP[hlj huj] := (kneser_square_coordinates hQ j x).1 hj ord0.
+case: (ltngtP i j)=> hOrder; last by rewrite hOrder eqxx in hij.
+- have hg := kneser_height_later_half_bound hh hOrder.
+  have hp := kneser_height_positive hh i; lra.
+- have hg := kneser_height_later_half_bound hh hOrder.
+  have hp := kneser_height_positive hh j; lra.
+Qed.
+
+(** Source for [kneser_square_norm_bound]: supporting the unique
+    accumulation point of the squares and continuity of the glued
+    surface in Federer 3.2.40, p. 276; Kneser (1955), p. 387.
+    The deliberately loose bound eight times the height suffices. *)
+Lemma kneser_square_norm_bound (R : realType) (h : nat -> R)
+    (Q : nat -> set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  is_kneser_height_sequence h -> is_kneser_square_family h Q ->
+  forall j x, Q j x -> inner_norm (@euclidean_inner_productP R 2) x<=8*h j.
+Proof.
+move=> hh hQ j x hx.
+have hc i : `|x i|<=4*h j.
+  have /andP[hl hu] := (kneser_square_coordinates hQ j x).1 hx i.
+  have hp := kneser_height_positive hh j.
+  have h0 : 0<=x i by lra.
+  by rewrite (ger0_norm h0).
+rewrite -inner_norm_topologyE.
+apply: le_trans (@euclidean_norm_coordinate_sum R 2 x) _.
+have hSum : (\sum_(i : 'I_2) `|x i|)<=\sum_(i : 'I_2) (4*h j).
+  apply: ler_sum=> i _; exact: hc.
+have hValue : (\sum_(i : 'I_2) (4*h j))=8*h j.
+  rewrite !big_ord_recl big_ord0; ring.
+by rewrite hValue in hSum.
+Qed.

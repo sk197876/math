@@ -1,0 +1,46 @@
+(** General metric topology supporting Federer (1969), 3.2.40,
+    printed p. 276, second paragraph, and Kneser (1955), Satz 5,
+    p. 387: uniform approximation by the continuous finite levels
+    proves continuity of the complete pyramidal height. This is the
+    three-epsilon argument, without a completeness hypothesis. *)
+From mathcomp Require Import all_boot all_order all_algebra classical_sets
+  reals topology lra ring.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [metric_uniform_approximation_continuous]: supporting
+    continuity of the full graph in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. One continuous approximant for each
+    uniform tolerance suffices. The source may be any topological space
+    and the target any metric space. *)
+Theorem metric_uniform_approximation_continuous (R : realType)
+    (X : topologicalType) (Y : metricType R) (F : nat -> X -> Y) (f : X -> Y) :
+  (forall N, continuous (F N)) ->
+  (forall e : R, 0<e -> exists N, forall x, mdist (f x) (F N x)<e) ->
+  continuous f.
+Proof.
+move=> hF hApprox a U hU.
+have [e he hBall] := proj1 (metricType_numDomainType.nbhs_mdistP (f a) U) hU.
+have he3 : (0<e/3)%R by rewrite divr_gt0 // ltr0n.
+have [N hN] := hApprox (e/3) he3.
+have hTarget : nbhs (F N a) [set y : Y | mdist (F N a) y<e/3].
+  apply: (proj2 (metricType_numDomainType.nbhs_mdistP (F N a) _)).
+  by exists (e/3).
+have hLocal : nbhs a [set x : X | mdist (F N a) (F N x)<e/3] := hF N a _ hTarget.
+change (nbhs a (f @^-1` U)).
+apply: (filterS _ hLocal)=> x hx; apply: hBall.
+have haError := hN a.
+have hxError := hN x.
+rewrite (metric_sym (f x) (F N x)) in hxError.
+have hTriangle := le_trans (metric_triangle (f a) (F N a) (f x))
+  (lerD (lexx (mdist (f a) (F N a))) (metric_triangle (F N a) (F N x) (f x))).
+have hThirds : (e/3+(e/3+e/3)=e)%R by field.
+change (is_true (mdist (F N a) (F N x)<e/3)) in hx.
+have hSum := ltrD haError (ltrD hx hxError).
+rewrite hThirds in hSum.
+exact: le_lt_trans hTriangle hSum.
+Qed.

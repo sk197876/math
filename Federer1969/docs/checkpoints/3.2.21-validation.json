@@ -1,0 +1,33 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.21",
+  "theory_modules": 13,
+  "public_exports": 13,
+  "regressions": 2,
+  "regression_support_lemmas": 1,
+  "scope": "The whole rank lemma of Federer 3.2.21, p. 257: a globally Lipschitz map R^m to R^n has an actual differential of image dimension strictly less than positive mu for L^m almost all points above a purely (H^mu,mu) unrectifiable Borel target. There is no upper bound on mu by source or target dimension, finite mass, selected derivative field or extra rank premise.",
+  "audit": {
+    "changed_modules": 15,
+    "affected_modules": 15,
+    "entries": 18775,
+    "old_entries": 18753,
+    "audited": 134,
+    "audited_old": 112,
+    "audited_new": 22,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "proof_route": "Derive null countably rectifiable images from pure unrectifiability and apply the equal-dimension area formula. Prove an epimorphic Euclidean quotient from independent differential images, then use polar factorisation and existing opaque orthogonal projection charts to select an injective rotated mu-block. Countable metric separability of O(m) and continuity of restricted top Jacobians detect all bad actual ranks by a countable family. Prove the exact actual-differential restricted positivity locus Borel. Every mu-section is null by the equal-dimension case; Fubini gives ambient null mass. Orthogonal null transport and countable union annihilate the entire bad rank locus. Domain-rank bounds handle mu>m; Rademacher supplies actual differentials almost everywhere.",
+  "erratum_correction": "Erratum p. 5, book p. 257 line 26: the final contradiction uses L^mu(B)=0, not L^m(B)=0."
+}

@@ -1,0 +1,59 @@
+{
+  "item": "4.2.3",
+  "status": "complete",
+  "scope": "Federer 4.2.3, pp. 398-400: if X in F_m(R^n), M(X) < oo, H^m(spt X) = 0 and spt X lies in the union of finitely many m dimensional affine subspaces, then X = 0; if W is the open box {x: a_i < x_i < b_i}, X in F_m(R^m), M(X) < oo and spt dX in Bdry W, then X = r[a_1,b_1] x ... x [a_m,b_m] for a real r; for univalent affine maps L_1,...,L_mu of R^m into R^n with L_j(W) disjoint from L_k(Clos W) whenever j != k, T in F_m(R^n), M(T) < oo, spt T in U L_j(Clos W) and spt dT in U L_j(Bdry W), T = sum_j r_j L_j#([a_1,b_1] x ... x [a_m,b_m]) for real r_j, and the r_j are integers if T is rectifiable.",
+  "modules_in_dependency_order": [
+    "FlatBoxRigidityRetraction",
+    "FlatBoxRigidityNull",
+    "FlatBoxRigidityBoundaryMass",
+    "FlatBoxRigidityHomotopy",
+    "FlatBoxRigiditySpace",
+    "FlatBoxRigidityBox",
+    "FlatBoxRigidityProduct",
+    "FlatBoxRigidityAffine",
+    "FlatBoxRigidityScaledVariation",
+    "FlatBoxRigidityIntegerMultiple",
+    "FlatBoxRigidityOpenPiece",
+    "FlatBoxRigidityAffineIndependence",
+    "FlatBoxRigidityAffineInteger"
+  ],
+  "leaf_modules": [
+    "FlatBoxRigidityAffineInteger"
+  ],
+  "endpoints": [
+    "Federer.FlatBoxRigidityNull.federer_4_2_3_1",
+    "Federer.FlatBoxRigidityProduct.federer_4_2_3_2",
+    "Federer.FlatBoxRigidityAffine.federer_4_2_3_3",
+    "Federer.FlatBoxRigidityAffineInteger.federer_4_2_3_3_integer",
+    "Federer.FlatBoxRigidityAffineInteger.federer_4_2_3_3_integer_exists"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 13,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 13 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 13,
+      "affected_modules": 13,
+      "entries": 37037,
+      "old_entries": 37032,
+      "audited": 5,
+      "audited_old": 0,
+      "audited_new": 5,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules, and none matches an old unqualified entry of tests/Assumptions.v; the short names shared with registered modules are Local Notation or Let. The audit shows only the boolp axioms. The modules use AdmissibleDeformationRectifiableIndex and AdmissibleDeformationRectifiableLocal of checkpoint 4.2.2-4.2.8. The checkpoint records no correction of the printed text of 4.2.3."
+}

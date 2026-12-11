@@ -1,0 +1,57 @@
+{
+  "item": "4.3.2 (parts (1), (3), (4) and the upper-integral inequality of (2))",
+  "status": "in progress: parts (1), (3) and (4) are complete; from part (2) the inequality for the upper integral of M<T,f,y> over an L^n measurable set B is complete; the first conclusion of (2), the equality int |Phi(y)| M<T,f,y> dL^n y = M[T restricted f^#(Phi ^ Omega)], the formula for int ||<T,f,y>||(v) dL^n y, and parts (5), (6) and (7) are open",
+  "scope": "Federer 4.3.2, pp. 438-440, under the conditions of 4.3.1 (U open in R^N, f : U -> R^n locally Lipschitzian, K c U compact, m = k + n). Bounded real valued Baire functions Phi on R^n (is_slice_bounded_baire_function: Baire, with a real bound on |Phi|) and the bounded Baire form Phi ^ Omega (slice_scalar_volume_form). Proved: (1) for every flat T of degree k + n and psi in D^k(U), the integral of Phi(y) <T,f,y>(psi) dL^n y exists and equals [T restricted f^#(Phi ^ Omega)](psi) (federer_4_3_2_1); for T in F_(m,K)(U) with M(T) < oo and mu = f_# ||T||, for L^n almost all y the slice <T,f,y> exists and M<T,f,y> <= Lip(f|K)^n Theta^n(mu,y) < oo (slice_mass_density_bound), the upper integral of M<T,f,y> is at most Lip(f|K)^n M(T) (slice_mass_upper_integral), and its upper integral over an L^n measurable set B is at most Lip(f|K)^n ||T||(f^-1 B) (federer_4_3_2_2_upper_integral; the inequality of (2) for Phi the characteristic function of B, through Theta^n(f_# ||T||, y) in place of Theta^n(f_# ||T restricted f^# Omega||, y)); (3) for T in N_(m,K)(U), <T,f,y> exists and lies in N_(m-n,K)(U) for L^n almost all y (federer_4_3_2_3); (4) for T in F_(m,K)(U), <T,f,y> exists and lies in F_(m-n,K)(U) for L^n almost all y (federer_4_3_2_4), with <cT + S,f,y> = c<T,f,y> + <S,f,y> where the right side exists (slice_at_linear). The proof of (4) replaces Federer's use of 2.4.6 by a level set argument: with F_K(T - T_j) < 1/(j+1), T_j in N_(m,K)(U), and the measures mu_j of 4.3.1 for T - T_j (mu_j(R^n) = F_K(T - T_j)), F_K<T - T_j,f,y> <= Lip(f|K)^n D(mu_j,L^n,y) for L^n almost all y, and c L^n(A) <= mu_j(A) on {D(mu_j,L^n,.) >= c} (2.9.7, derivate_closed_upper_level_bound) gives inf_j D(mu_j,L^n,y) = 0 for L^n almost all y.",
+  "modules_in_dependency_order": [
+    "SlicePropertiesIntegral",
+    "SlicePropertiesMass",
+    "SlicePropertiesNormal",
+    "SlicePropertiesFlat",
+    "SlicePropertiesMassSubset"
+  ],
+  "leaf_modules": [
+    "SlicePropertiesIntegral",
+    "SlicePropertiesFlat",
+    "SlicePropertiesMassSubset"
+  ],
+  "endpoints": [
+    "Federer.SlicePropertiesIntegral.is_slice_bounded_baire_function",
+    "Federer.SlicePropertiesIntegral.slice_scalar_volume_form",
+    "Federer.SlicePropertiesIntegral.federer_4_3_2_1",
+    "Federer.SlicePropertiesMass.slice_mass_density_bound",
+    "Federer.SlicePropertiesMass.slice_mass_upper_integral",
+    "Federer.SlicePropertiesNormal.federer_4_3_2_3",
+    "Federer.SlicePropertiesFlat.slice_at_linear",
+    "Federer.SlicePropertiesFlat.federer_4_3_2_4",
+    "Federer.SlicePropertiesMassSubset.federer_4_3_2_2_upper_integral"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 5,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The three leaves, found from the imports of the new modules, close over all 5 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 5,
+      "affected_modules": 5,
+      "entries": 37299,
+      "old_entries": 37290,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 36 short names shared with registered modules are Local Notations of the new modules). None of the 57 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported. The audit shows only the boolp axioms. Four divergence rows record the conventions, the proof route of (4) and the partial state of (2). No new error: pp. 438-440 contain no misprint in the parts treated. The scope of federer-errors.tex now includes these parts of 4.3.2. The section guide docs/chapter4/4.3.md has a new account of 4.3.2."
+}

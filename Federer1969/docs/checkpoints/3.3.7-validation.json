@@ -1,0 +1,68 @@
+{
+  "item_code": "337",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 13,
+        "affected_modules": 13,
+        "entries": 22251,
+        "old_entries": 22233,
+        "audited": 18,
+        "audited_old": 0,
+        "audited_new": 18,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureProjectionMassExamples"
+  ],
+  "theories": [
+    "StructureApertureMassUP",
+    "StructureBoundedProjectionBalls",
+    "StructureProjectionBorelMeasure",
+    "StructureImageRegularisationMass",
+    "ContainedCompactFiniteNet",
+    "StructureFiniteBallMass",
+    "StructureEuclideanFiniteRadon",
+    "StructureProjectionRegularisation",
+    "StructureCenteredMassLowerLimit",
+    "StructureCenteredMassComparison",
+    "StructureEuclideanMassComparison",
+    "StructurePureProjectionMass"
+  ],
+  "scope": "Complete Federer 3.3.7, p. 294: original arbitrary pure-source outer mass bounded by 2*84^m*lambda times actual Lebesgue outer measure of the original projection.",
+  "mathematical_statements": [
+    "Every original arbitrary purely (phi,m) unrectifiable A and admissible natural 0<=m<=n, standing closed-measurable outer measure, fixed original projection, 0<sigma<1 and lambda>0.",
+    "The full original positive-radius, small-aperture cone bound implies phi(A)<=2*84^m*lambda*Lebesgue(p(A)); no source or projected-image measurability or finite mass premise.",
+    "Actual bounded-source projected-ball estimates follow from 3.3.6 with infinite cutoff and a positive finite diameter upper bound.",
+    "Actual Borel regularisation of the original restricted pushforward has original-image mass equal to phi(A). Actual finite nets with centres in the original arbitrary projected subset give finite total mass in the bounded case; all Radon and class-M laws are derived.",
+    "Actual Euclidean ball covering, 2.9.15 exceptional-set decomposition and strict comparison underlying 2.9.7 yield the exact coefficient by a multiplicative error decreasing to one.",
+    "Original restriction phi to A is exhausted by closed Euclidean balls; continuity below and monotonicity of original projected images give the arbitrary unbounded case without summing overlapping image costs.",
+    "All finite nets, Borel regularisations, positive diameter padding, covering and exceptional sets remain local; no new global auxiliary choice or project axiom."
+  ],
+  "regressions": [
+    "Actual positive-length unit interval under line Lebesgue measure, purely (L^1,0), with projected degree-zero mass one and the complete theorem.",
+    "Actual nonmeasurable positive finite outer-mass subset of the unit interval from the proved 2.2.4 construction, retained as the original source in the complete theorem.",
+    "Actual whole line with zero original measure and identity projection, retaining infinite actual projected Lebesgue volume in the complete theorem."
+  ],
+  "proof_departures": [
+    "Use positive diameter padding and original-centre finite nets to discharge finite regularisation and every Radon premise, including empty and zero-diameter sources.",
+    "Use 2.9.15 and the strict measure comparison underlying 2.9.7 with a multiplicative error tending to one, rather than an ordinary-derivative integral representation. The exact printed coefficient and original hypotheses are unchanged.",
+    "Extend bounded sources using actual closed-ball exhaustion of phi restricted to the original A; do not add overlapping projected-image costs."
+  ]
+}

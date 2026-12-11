@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.7",
+  "theory_modules": 50,
+  "scope": "All four printed counterexamples with actual partial derivatives, counting fibres and integral relations. Prove bounded nonmeasurable sine weight with infinite target integral and nonmeasurable source; nonmeasurable pullback for the planar axis projection with both area integrals zero; exact printed oscillatory curve locally absolutely continuous and reciprocal-root weight globally summable, but no common signed substitution value; absolute-value map with identically zero signed fibre sum and nonintegrable actual source. Include the closed principal-branch endpoint regression for sine levels -1 and 1. The oscillatory proof derives actual level counts from disjoint cycles and proves weighted upper-integral divergence through disjoint squared dyadic bands.",
+  "audit": {
+    "changed_modules": 52,
+    "affected_modules": 52,
+    "entries": 17923,
+    "old_entries": 17783,
+    "audited": 219,
+    "audited_old": 79,
+    "audited_new": 140,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "qualifications": "Use exact scalar/R^1 adapters from 3.2.6 for the one-dimensional examples; express the printed real powers by square roots, complete the omitted g(0) as zero, and document narrow MathComp trigo/derive numeric background inside the private sealed trigonometric existence witness. No principal value or added regularity/multiplicity assumption is used."
+}

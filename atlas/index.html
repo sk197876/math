@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocq atlas — Federer, Allard, DPDRG, DPGPR: declarations and their references</title>
+<meta name="description" content="Map of the Rocq declarations of the repository math: Federer's Geometric Measure Theory, Allard 1972, De Philippis–De Rosa–Ghiraldin 2018 and De Philippis–Gennaioli–Pigati–Rindler 2026, with the references of statements and proofs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%232a78d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header id="top">
+  <button id="home" class="sigil" title="Show the whole map (0)" aria-label="Show the whole map">Θ</button>
+  <div class="titles">
+    <h1>Rocq atlas</h1>
+    <p>Federer 1969 · Allard 1972 · DPDRG 2018 · DPGPR 2026: declarations and their references</p>
+  </div>
+  <nav>
+    <button id="btnIndex">Index</button>
+    <button id="btnMethod">Method</button>
+    <button id="btnTheme" title="Switch between light and dark">Theme</button>
+  </nav>
+</header>
+
+<div id="filters" role="group" aria-label="Filters">
+  <label class="field">Scope
+    <select id="scope">
+      <option value="all">Whole repository</option>
+      <option value="proof">Proof of Theorem 1.6: everything it uses</option>
+      <option value="tree">Statement of Theorem 1.6: its tree of declarations</option>
+      <option value="unused">Not used by Theorem 1.6</option>
+      <option value="princ">Results of the papers numbered as in the sources</option>
+      <option value="lib0">DPGPR2026 only</option>
+      <option value="lib1">DPDRG2018 only</option>
+      <option value="lib2">Allard1972 only</option>
+      <option value="lib3">Federer library only</option>
+    </select>
+  </label>
+  <fieldset class="checks" id="kinds">
+    <legend>Declarations</legend>
+    <label><input type="checkbox" data-kind="thm" checked><span class="mark thm"></span>lemmas and theorems</label>
+    <label><input type="checkbox" data-kind="def" checked><span class="mark def"></span>definitions</label>
+    <label><input type="checkbox" data-kind="sig" checked><span class="mark sig"></span>sealed signatures</label>
+    <label><input type="checkbox" data-kind="inst" checked><span class="mark inst"></span>structure instances</label>
+  </fieldset>
+  <fieldset class="checks" id="links">
+    <legend>Links of the selection</legend>
+    <label><input type="checkbox" data-link="s" checked><span class="stroke s"></span>statement refers to</label>
+    <label><input type="checkbox" data-link="p" checked><span class="stroke p"></span>proof uses</label>
+    <label><input type="checkbox" data-link="u" checked><span class="stroke u"></span>used by</label>
+  </fieldset>
+  <span id="count" aria-live="polite"></span>
+</div>
+
+<main>
+  <section id="viewport" aria-label="Map of declarations. Drag to pan, scroll to zoom, click a declaration to inspect it.">
+    <canvas id="map" tabindex="0"></canvas>
+    <div id="zoom">
+      <button id="zin" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button id="zout" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <button id="zfit" title="Whole map (0)" aria-label="Whole map">⤢</button>
+    </div>
+    <div id="tip" role="tooltip" hidden></div>
+  </section>
+  <aside id="panel" aria-label="Inspector">
+    <div id="searchbox">
+      <input id="search" type="search" placeholder="Find a declaration: name or part of a name" autocomplete="off" spellcheck="false" aria-label="Find a declaration">
+      <kbd>/</kbd>
+      <ul id="results" hidden></ul>
+    </div>
+    <div id="content"></div>
+  </aside>
+</main>
+
+<dialog id="dlgIndex">
+  <header><h2>Index of declarations</h2><span id="indexCount"></span><button class="close" data-close>Close</button></header>
+  <div class="tablewrap"><table id="indexTable">
+    <thead><tr>
+      <th data-sort="n">Declaration</th><th data-sort="k">Kind</th><th data-sort="l">Library</th><th data-sort="f">File</th>
+      <th data-sort="ln" class="num">Line</th><th data-sort="os" class="num">Statement refers to</th>
+      <th data-sort="op" class="num">Proof uses</th><th data-sort="ub" class="num">Used by</th><th data-sort="pl" class="num">Proof lines</th>
+    </tr></thead><tbody></tbody></table></div>
+</dialog>
+
+<dialog id="dlgMethod">
+  <header><h2>Method and sources</h2><button class="close" data-close>Close</button></header>
+  <div class="prose">
+    <p>The atlas shows the Rocq declarations of the four libraries of the repository
+    <code>math</code>: the <b>Federer library</b> (Federer, <i>Geometric Measure Theory</i>),
+    <b>Allard1972</b> (Allard, On the first variation of a varifold), <b>DPDRG2018</b> (Appendix A of
+    De Philippis, De Rosa and Ghiraldin) and <b>DPGPR2026</b> (De Philippis, Gennaioli, Pigati and Rindler,
+    Theorems 1.1 and 1.6).</p>
+    <p id="methodCounts"></p>
+    <p><b>Extraction.</b> The Rocq compiler records the declaration denoted by every identifier of a source file. Only files
+    that are tracked in git, unmodified, and compiled from exactly their present text are used. A reference
+    in the statement of a declaration (for a definition: in its body) gives a link <i>statement refers to</i>;
+    a reference in the proof script gives a link <i>proof uses</i>. References through local abbreviations and
+    section variables are followed. A sealed module is one node: its signature is the statement, and the
+    references of its implementation count as proof references. Nothing is typed by hand; the code shown is
+    the text of the sources with comments removed.</p>
+    <p><b>Limits.</b> A proof reference is what the script names; lemmas found by automation or by canonical
+    structures do not appear. Structure instances are shown with what they refer to; their implicit uses
+    by Rocq are not links. A declaration is attributed to a section of Federer's book by the first item
+    number in its source comment, or else by the item most often named in its file.</p>
+    <p><b>Map.</b> Position carries no metric meaning. Each file of the three papers is a block; blocks are
+    grouped by the documentation page describing them and ordered from results to foundations. Declarations
+    of the Federer library are grouped by section and by numbered item of the book. The area of a lemma's
+    mark grows with the length of its proof.</p>
+    <p><b>Explanations.</b> The declarations in the statement tree of <code>dgpr_theorem_1_6</code> carry the
+    explanations of <code>DPGPR2026/blueprint/dgpr_theorem_1_6_statement.tex</code>; they are a reading of the
+    code and are not checked by Rocq. Other declarations show their source comment.</p>
+  </div>
+</dialog>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="macros.js"></script>
+<script src="data/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

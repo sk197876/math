@@ -1,0 +1,62 @@
+{
+  "item": "4.2.4 and 4.2.11",
+  "status": "complete",
+  "scope": "Federer 4.2.4, p. 401: for disjoint affine subspaces V, Y of R^n with dim V = n-m-1, dim Y = m < n, generating R^n, and c in V, the unique linear maps alpha and beta, the domain tau_c(R^n ~ ker alpha) and the formula f(x) = c + [alpha(x-c)]^(-1) beta(x-c) for the projection f with centre V onto Y (the literal relation of the book), and the coordinate case with D f(x) and ||D f(x)|| <= (1 + sum_(i=1)^m |x_i/x_(m+1)|)/|x_(m+1)|. Federer 4.2.11, pp. 408-409: if I^m_1(E) = 0 and 0 < m < n, then for gamma almost all n-m-1 dimensional affine subspaces V (2.7.16(7)), H^m[f(E cap dmn f)] = 0 for every projection f with centre V.",
+  "modules_in_dependency_order": [
+    "ProjectionNullImageChart",
+    "ProjectionNullImageRational",
+    "ProjectionNullImageParameter",
+    "ProjectionNullImageFubini",
+    "ProjectionNullImageCore",
+    "ProjectionNullImage",
+    "CentralProjectionDifferential",
+    "CentralProjectionCoordinate",
+    "CentralProjectionAlgebra",
+    "CentralProjectionRelation",
+    "CentralProjection",
+    "ProjectionNullImageCentral"
+  ],
+  "endpoints": [
+    "Federer.CentralProjection.federer_4_2_4",
+    "Federer.CentralProjection.federer_4_2_4_coordinate",
+    "Federer.CentralProjectionDifferential.central_projection_differential",
+    "Federer.CentralProjectionCoordinate.central_coordinate_formula",
+    "Federer.CentralProjectionCoordinate.central_coordinate_operator_bound",
+    "Federer.CentralProjectionRelation.central_relation_formula",
+    "Federer.CentralProjectionRelation.central_unique",
+    "Federer.ProjectionNullImageRational.rational_chart_null_image",
+    "Federer.ProjectionNullImageParameter.projection_parameter_null",
+    "Federer.ProjectionNullImageCore.projection_null_image_parameters",
+    "Federer.ProjectionNullImage.federer_4_2_11_central_image",
+    "Federer.ProjectionNullImageCentral.federer_4_2_11"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 12,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "CentralProjection and ProjectionNullImageCentral are the leaves of the 12 new modules; rocqchk checks their full closure."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 12,
+      "affected_modules": 12,
+      "entries": 36932,
+      "old_entries": 36920,
+      "audited": 12,
+      "audited_old": 0,
+      "audited_new": 12,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules, and none matches an old unqualified entry of tests/Assumptions.v. Section hypotheses (Hypothesis inside Section) are discharged at section end; the audit shows only the boolp axioms. The disjointness hypothesis of 4.2.4 is kept in federer_4_2_4 but not used; it follows from the dimension and generation hypotheses."
+}

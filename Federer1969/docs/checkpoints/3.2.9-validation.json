@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.9",
+  "theory_modules": 15,
+  "regressions": 2,
+  "scope": "Every continuous f:R^m to R^n has the printed countable Borel cover of its actual surjective-differential locus. Each piece carries p in O*(m,m-n), two globally Lipschitz maps u,v, and the exact laws u(x)=(f(x),p(x)), v(u(x))=x. All natural dimensions are covered, including empty full-rank locus for m<n and both zero-dimensional blocks. The proof follows the finite coordinate family, 1.7.4 kernel separation, 3.2.2 and sealed Kirszbraun extension.",
+  "audit": {
+    "changed_modules": 17,
+    "affected_modules": 17,
+    "entries": 17962,
+    "old_entries": 17929,
+    "audited": 115,
+    "audited_old": 82,
+    "audited_new": 33,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "qualifications": "Continuity is the only mathematical hypothesis. The Cartesian target uses the canonical isometric block identification. The independent kernel-frame specification is proved from existing opaque epimorphism charts; all selected witnesses remain local or sealed. No new external dependency, project axiom or private construction import."
+}

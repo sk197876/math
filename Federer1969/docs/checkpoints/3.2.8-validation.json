@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.8",
+  "theory_modules": 3,
+  "scope": "For global Lipschitz self-maps u,v of R^m, both actual differentials Du(x) and Dv(u(x)) exist and compose to identity almost everywhere on C={x:v(u(x))=x}. Cover every natural dimension m, retaining the zero-dimensional punctured-approximate-differential convention. Follow Rademacher, null-image transport under v, the chain rule and first-order density uniqueness. Two regressions show the necessary almost-everywhere qualification using the plane axis projection and recover the pointwise conclusion on unit-mass R^0 for arbitrary self-maps.",
+  "audit": {
+    "changed_modules": 5,
+    "affected_modules": 5,
+    "entries": 17929,
+    "old_entries": 17923,
+    "audited": 86,
+    "audited_old": 80,
+    "audited_new": 6,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "qualifications": "No extra inverse, injectivity, rank, measurable-domain or positive-dimensional hypothesis. The zero-dimensional case is direct equality of linear maps; the positive-dimensional density proof reuses the internal first-order uniqueness lemma. No new external dependency or selected witness."
+}

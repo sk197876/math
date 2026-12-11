@@ -1,0 +1,36 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.36",
+  "theory_modules": 87,
+  "public_exports": 87,
+  "regressions": 3,
+  "scope": "Whole Federer 3.2.36, pp. 272--273: actual compact-convex volume, joint projected-volume and intrinsic-volume continuity; full actual Cartesian intrinsic-volume convolution on arbitrary original nonempty bounded convex factors; actual finite elementary symmetric edge coefficients for every rectangular box; intrinsic-volume invariance on arbitrary original bounded convex sources and Q_1 invariance on every source subset under arbitrary metric isometric injections. Retain all natural admissible degrees and ambient blocks, zero widths, lower-dimensional and non-Borel convex sources, positive degree-zero atoms and infinite Q_1 values.",
+  "proof_route": "Actual Steiner tube bounds and exact compact projection-image laws give all three continuities. Actual squared product distance, whole first-distance fibres, the full rectifiable product theorem, zero-slice rectangle mass and distance coarea give the whole product tube formula. The existing actual ball-section profile and polar formula evaluate every radial coefficient; scalar singleton nullity removes the nonzero zero-section endpoint. Finite nonnegative integration and the internal positive-radius root count give the normalized original-set convolution. Independently specified elementary symmetric coefficient laws, actual interval bases, coordinate carrier products and actual frame isometries prove every box value. Polarization proves arbitrary isometric maps affine; local common-ambient orthogonal extensions, actual tube-volume invariance and point convolutions give intrinsic-volume invariance. Original all-set closure laws restore bounded convex sources. Both actual finite-cutoff closed-convex generator transports prove Q_1 invariance, with empty preimages contributing zero.",
+  "nonzero_endpoint_removed_by_scalar_nullity": true,
+  "degenerate_box_coefficients_regression": true,
+  "zero_section_endpoint_regression": true,
+  "audit": {
+    "changed_modules": 89,
+    "affected_modules": 89,
+    "entries": 20179,
+    "old_entries": 20039,
+    "audited": 288,
+    "audited_old": 148,
+    "audited_new": 140,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "no_new_source_correction": true,
+  "coverage_qualification": "All natural coordinate blocks and admissible existing projection degrees are retained. Q_1 alone is asserted invariant, as printed; positive-reach references remain historical. Apply the published typographic erratum. Keep 3.2.27/29 corrections and deferred 2.10.46. Items 3.2.37--3.2.49 remain pending; no open problem is assumed."
+}

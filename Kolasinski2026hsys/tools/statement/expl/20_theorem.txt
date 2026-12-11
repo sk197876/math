@@ -1,0 +1,286 @@
+
+@@ Kolasinski2026.HsysTheorem47 :: hsys_theorem_4_7
+> Theorem hsys_theorem_4_7
+The theorem is~\cite[4.7]{Kolasinski2026}. If $u$ is a~weak solution of the $H$-system
+of~\cite[2.4]{Kolasinski2026} and $|\uD u(x)|^n \le \kappa |\J u(x)|$ for $\LM^n$ almost all $x
+\in U$ with $|u(x)| > R_0$, where $U = \oball{0}{1}$, then $u$ is essentially bounded on every
+ball $\oball{0}{\rho}$ with $0 < \rho < 1$. The theorem holds for every field~`R` of real numbers and every natural
+number~$n$. The hypotheses of~\cite[4.7]{Kolasinski2026}, together with the standing hypothesis
+$n \ge 2$, are the premises of the proposition `hsys_theorem_4_7_statement`. The explanation
+of~\ref{@hsys_theorem_4_7_statement@} reads them and compares them with the manuscript.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (n : nat) :
+The number~$n$ is a~natural number; the maps of the theorem take $\R^n$ into $\R^{n+1}$. The
+standing hypothesis $n \ge 2$ of~\cite[2.1]{Kolasinski2026} is not imposed here; it is the first
+premise of `hsys_theorem_4_7_statement`.
+
+> @hsys_theorem_4_7_statement R n.
+The statement is the proposition `hsys_theorem_4_7_statement` of~\ref{@hsys_theorem_4_7_statement@}
+for the field~`R` and the number~$n$. The symbol \rc{\char64} before its name makes all its
+arguments explicit; they are `R` and~$n$.
+
+@@ ctx Kolasinski2026.HsysWeakSolution :: 1
+> Section WeakSolution.
+The section~\rc{WeakSolution} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number, the dimension of the domain~$\R^n$ of the maps.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Z := (R_n R n.+1).
+The abbreviation `Z` stands for the vector space~$\R^{n+1}$; the term `n.+1` is the successor
+$n + 1$ of~$n$.
+
+> Local Notation hX := (@euclidean_inner_productP R n).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hZ := (@euclidean_inner_productP R n.+1).
+The abbreviation `hZ` stands for the proof that the Euclidean inner product of~$\R^{n+1}$ is
+an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm $|x| = (x \bullet x)^{1/2}$ of~$\R^n$, the
+norm `inner_norm` of that inner product.
+
+> Local Notation NZ := (inner_norm hZ).
+The abbreviation `NZ` stands for the Euclidean norm of~$\R^{n+1}$.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^n$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`; subsets of~$\R^n$ are subsets of~`T`.
+
+> Local Notation TZ := (inner_metric_space hZ).
+The abbreviation `TZ` stands for~$\R^{n+1}$ as a~metric space with the Euclidean distance.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R n).
+The abbreviation `Leb` stands for the Lebesgue measure~$\LM^n$ over~$\R^n$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation dotZ := (@euclidean_inner_product R n.+1).
+The abbreviation `dotZ` stands for the Euclidean inner product $y \bullet z$ of~$\R^{n+1}$, given
+by `euclidean_inner_product`.
+
+
+@@ ctx Kolasinski2026.HsysWeakSolution :: 2
+> Local Notation U := (hsys_ball 0 1).
+The abbreviation `U` stands for the open unit ball $U = \oball{0}{1}$ of~$\R^n$
+of~\cite[2.1]{Kolasinski2026}, given by `hsys_ball`.
+
+> Local Notation hU := (@gt_ball_norm_domain_interior R n 0 1).
+The abbreviation `hU` stands for the proof that every point of~$U$ is an~interior point of~$U$.
+It is `gt_ball_norm_domain_interior` for the centre~$0$ and the radius~$1$; the ball $\{ x : |x
+- 0| < 1 \}$ of that lemma is~$U$ by the definition of `hsys_ball`. The Sobolev spaces on~$U$ of
+the subproject GT2001 take this proof as an~argument.
+
+> Local Notation mu := (measure_restrict Leb (U : set T)).
+The abbreviation `mu` stands for the measure $\LM^n \restrict U$, given by `measure_restrict`.
+The annotation `(U : set T)` states that~$U$ is a~subset of~`T`.
+
+> Local Notation integral f a :=
+> (is_measure_integral mu (real_total_integrand f) (a%:E)).
+The abbreviation `integral f a` states that the real function~$f$ on~$\R^n$ is $\LM^n \restrict
+U$ summable with $\textint{}{} f \ud (\LM^n \restrict U) = a$. Here `real_total_integrand f`
+is~$f$ regarded as an~integrand, `is_measure_integral` is the integral
+of~\cite[2.4.2]{Federer1969}, and `a%:E` is the real number~$a$ as an~extended real number. The
+integrals over~$U$ with respect to~$\LM^n$ in~\cite[2.4(1)]{Kolasinski2026} are written in this
+form.
+
+
+@@ Kolasinski2026.HsysWeakSolution :: hsys_ball
+> Definition hsys_ball
+The open ball $\oball{c}{r} = \{ x : |x - c| < r \}$ of~$\R^n$, in the notation
+of~\cite[2.8.1]{Federer1969} adopted in~\cite[2.1]{Kolasinski2026}.
+
+> (c : X)
+The centre~$c$ is a~point of~$\R^n$.
+
+> (r : R) : set T := [set x : T | NX (x - c) < r].
+The radius~$r$ is a~real number, and the value is the subset $\{ x : |x - c| < r \}$ of~`T`,
+where $|x - c|$ is the Euclidean norm `NX`. For $r \le 0$ the set is empty.
+
+@@ Kolasinski2026.HsysWeakSolution :: hsys_coefficient
+> Definition hsys_coefficient
+The hypotheses on the coefficient~$H$ in the first sentence of~\cite[2.4]{Kolasinski2026}, for
+the bound~$h$.
+
+> (h : R)
+The bound~$h$ is a~real number.
+
+> (H : Z -> R) :=
+The coefficient~$H$ is a~real function on~$\R^{n+1}$.
+
+> is_borel_function (fun y : TZ => (H y : real_line_metric R)) /\
+The function~$H$ is a~Borel function, by `is_borel_function`, from~$\R^{n+1}$ with the Euclidean
+distance, the type `TZ`, to~$\R$ with the distance $|s - t|$, the type `real_line_metric R`. The
+two type annotations select these topologies; the function itself is $[ y \mapsto H(y) ]$.
+
+> forall y : Z, `|H y| <= h.
+Moreover $|H(y)| \le h$ for $y \in \R^{n+1}$; the notation \rc{\`{}|H y|} is the absolute value
+of MathComp. The hypothesis $0 \le h$ of~\cite[2.4]{Kolasinski2026} is not part of the
+definition; it follows from $|H(0)| \le h$, and line~4 of~\ref{@hsys_theorem_4_7_statement@}
+states it again. The hypothesis $h < \infty$ holds because $h$ is a~real number.
+
+@@ Kolasinski2026.HsysWeakSolution :: hsys_essentially_bounded
+> Definition hsys_essentially_bounded
+The map~$\psi$ is essentially bounded on~$A$ with respect to~$\LM^n$. For a~map whose coordinates
+are $\LM^n \restrict A$ measurable this is the membership $\psi \in \Lp{\infty}(A,\R^{n+1})$.
+In~\ref{@hsys_weak_solution@} and~\ref{@hsys_theorem_4_7_statement@} the measurability is
+provided by `is_vector_sobolev_map`.
+
+> (A : set T)
+The set~$A$ is a~subset of~$\R^n$.
+
+> (psi : X -> Z) :=
+The map~$\psi$ maps $\R^n$ into $\R^{n+1}$.
+
+> exists C : R,
+> measure_almost_everywhere_on Leb A [set x : T | NZ (psi x) <= C].
+Some real number~$C$ satisfies $\LM^n ( A \without \{ x : |\psi(x)| \le C \} ) = 0$, by
+`measure_almost_everywhere_on`; that is, $|\psi(x)| \le C$ for $\LM^n$ almost all $x \in A$ in
+the sense of~\cite[2.3.1]{Federer1969}. Here $|\psi(x)|$ is the Euclidean norm `NZ`
+of~$\R^{n+1}$.
+
+@@ Kolasinski2026.HsysWeakSolution :: hsys_weak_solution
+> Definition hsys_weak_solution
+The map~$u$, with the weak differential~$\uD u$, is a~weak solution of the $H$-system
+of~\cite[2.4]{Kolasinski2026}, and the coefficient~$H$ satisfies the hypotheses of that
+definition with the bound~$h$.
+
+> (h : R)
+The bound~$h$ is a~real number.
+
+> (H : Z -> R)
+The coefficient~$H$ is a~real function on~$\R^{n+1}$.
+
+> (u : X -> Z)
+The map~$u$ maps $\R^n$ into $\R^{n+1}$. In~\cite[2.4]{Kolasinski2026} it is defined on~$U$;
+here it is defined on~$\R^n$, and its values outside~$U$ do not affect the conditions of lines
+6--14.
+
+> (Du : X -> Hom X Z) :=
+The map `Du`, written $\uD u$, assigns to each $x \in \R^n$ a~linear map $\uD u(x) \in
+\Hom(\R^n,\R^{n+1})$; line~7 makes it a~weak differential of~$u$.
+In~\cite[2.4]{Kolasinski2026} the symbol $\uD u$ denotes the weak differential of~$u$, which is
+determined up to $\LM^n$ null sets~\cite[section~7.3]{Gilbarg2001}; here a~representative is
+a~parameter.
+
+> hsys_coefficient h H /\
+First, $H$ is a~Borel function with $|H(y)| \le h$ for $y \in \R^{n+1}$, by `hsys_coefficient`.
+This is the first sentence of~\cite[2.4]{Kolasinski2026} without the condition $0 \le h$, which
+follows from it.
+
+> is_vector_sobolev_map hU n%:R u Du /\
+Second, $u \in W^{1,n}(U,\R^{n+1})$ with the weak differential~$\uD u$, by
+`is_vector_sobolev_map`: every coordinate function of~$u$ is weakly differentiable on~$U$ in the
+sense of~\cite[(7.16)]{Gilbarg2001}, its weak partial derivatives are the coordinates of
+$\uD u(x)(e_i)$, and all these functions belong to $\Lp{n}(\LM^n \restrict U)$. The exponent
+`n%:R` is the natural number~$n$ as a~member of~`R`, and `hU` is the proof that every point
+of~$U$ is an~interior point of~$U$.
+
+> forall (psi : X -> Z) (Dpsi : X -> Hom X Z),
+> is_vector_zero_trace_sobolev_map hU n%:R psi Dpsi ->
+> hsys_essentially_bounded U psi ->
+Third, the identity of lines 11--14 holds for every map $\psi : \R^n \to \R^{n+1}$ and every map
+`Dpsi`, written $\uD \psi$, of~$\R^n$ into $\Hom(\R^n,\R^{n+1})$ such that $\psi \in
+W^{1,n}_0(U,\R^{n+1})$ with the weak differential~$\uD \psi$, by
+`is_vector_zero_trace_sobolev_map`, and $\psi$ is essentially bounded on~$U$, by
+`hsys_essentially_bounded`. These conditions state $\psi \in W^{1,n}_0(U,\R^{n+1}) \cap
+\Lp{\infty}(U,\R^{n+1})$, as in~\cite[2.4]{Kolasinski2026}; the weak differential of~$\psi$ is
+again a~parameter.
+
+> exists a : R,
+There is a~real number~$a$ that is the integral of both sides of~\cite[2.4(1)]{Kolasinski2026}.
+By the abbreviation `integral` of the context, `integral f a` states that $f$ is $\LM^n \restrict
+U$ summable with $\textint{}{} f \ud (\LM^n \restrict U) = a$.
+
+> integral (fun x => hsys_hom_norm (Du x) ^+ (n - 2) *
+> hsys_hom_inner (Du x) (Dpsi x)) a /\
+The first integrand is $[ x \mapsto |\uD u(x)|^{n-2} \, \uD u(x) \bullet \uD \psi(x) ]$, with the
+norm `hsys_hom_norm` and the inner product `hsys_hom_inner` of~\cite[2.1]{Kolasinski2026}. The
+notation \rc{\^{}+} is the power with a~natural exponent. The exponent `n - 2` is a~difference of
+natural numbers, which is~$0$ if $n < 2$; for $n \ge 2$ it is $n - 2$.
+
+> integral (fun x => H (u x) * dotZ (hsys_map_J Du x) (psi x)) a.
+The second integrand is $[ x \mapsto H(u(x)) \, \J u(x) \bullet \psi(x) ]$, where `dotZ` is the
+Euclidean inner product of~$\R^{n+1}$ and `hsys_map_J Du x` is $\J u(x) = \J(\uD u(x))$
+of~\cite[2.3]{Kolasinski2026}. Hence
+\begin{displaymath}
+    \textint{U}{} |\uD u|^{n-2} \uD u \bullet \uD \psi \ud \LM^n = a =
+    \textint{U}{} H(u(x)) \, \J u(x) \bullet \psi(x) \ud \LM^n x \,,
+\end{displaymath}
+and both integrands are $\LM^n \restrict U$ summable. This is~\cite[2.4(1)]{Kolasinski2026},
+stated as the existence of a~common value of the two integrals. For $u$ and~$\psi$ as above both
+integrands are summable, by Hölder's inequality and~\cite[2.5(1)]{Kolasinski2026}; thus the
+existence of~$a$ adds no hypothesis to~\cite[2.4(1)]{Kolasinski2026}.
+
+@@ Kolasinski2026.HsysWeakSolution :: hsys_theorem_4_7_statement
+> Definition hsys_theorem_4_7_statement :=
+The proposition of~\cite[4.7]{Kolasinski2026}, for the field~`R` and the number~$n$ of the
+section; the theorem `hsys_theorem_4_7` of~\ref{@hsys_theorem_4_7@} proves it. Below, $U =
+\oball{0}{1}$ is the abbreviation `U` of the context, and the variable `Du` is written $\uD u$.
+
+> forall (h : R) (H : Z -> R) (u : X -> Z) (Du : X -> Hom X Z)
+> (R0 kappa : R),
+The proposition concerns all real numbers $h$, $R_0$ and~$\kappa$, every function $H : \R^{n+1}
+\to \R$, every map $u : \R^n \to \R^{n+1}$ and every map $\uD u : \R^n \to \Hom(\R^n,\R^{n+1})$.
+Since $h$, $R_0$ and~$\kappa$ are real numbers, the hypotheses $h < \infty$, $R_0 < \infty$ and
+$\kappa < \infty$ of~\cite[4.7]{Kolasinski2026} need no statement. In the manuscript $\uD u$ is
+the weak differential of~$u$; here it is a~parameter, which line~5 makes a~weak differential
+of~$u$. The maps $u$ and~$\uD u$ are defined on~$\R^n$, whereas~\cite[2.4]{Kolasinski2026}
+takes $u$ on~$U$; their values outside~$U$ do not affect the premises and the conclusion.
+
+> (2 <= n)%N -> 0 <= h ->
+The first two premises are $2 \le n$ and $0 \le h$; the suffix `%N` marks an~inequality between
+natural numbers. The inequality $n \ge 2$ is a~standing hypothesis of the manuscript, stated
+in~\cite[2.1]{Kolasinski2026}; here it is a~premise. The premise $0 \le h$ is the first
+hypothesis of~\cite[4.7]{Kolasinski2026}; it also follows from line~5, which gives $|H(0)| \le
+h$.
+
+> hsys_weak_solution h H u Du ->
+The premise `hsys_weak_solution h H u Du` of~\ref{@hsys_weak_solution@} is the hypothesis
+of~\cite[4.7]{Kolasinski2026} that $H$ and~$u$ are as in~\cite[2.4]{Kolasinski2026}. It states
+that $H$ is a~Borel function with $|H(y)| \le h$ for $y \in \R^{n+1}$, that $u \in
+W^{1,n}(U,\R^{n+1})$ with the weak differential~$\uD u$, and that~\cite[2.4(1)]{Kolasinski2026}
+holds whenever $\psi \in W^{1,n}_0(U,\R^{n+1}) \cap \Lp{\infty}(U,\R^{n+1})$. It differs
+from~\cite[2.4]{Kolasinski2026} in two points of form. First, the weak differential is the
+parameter~$\uD u$, a~representative of the weak differential, which is determined up to $\LM^n$
+null sets~\cite[section~7.3]{Gilbarg2001}; the other premises and the conclusion concern $u$
+and~$\uD u$ only up to $\LM^n$ null sets. Second, the identity~\cite[2.4(1)]{Kolasinski2026} is
+stated as the existence of a~common value of its two integrals with respect to $\LM^n \restrict
+U$.
+
+> 0 <= R0 -> Num.sqrt (n%:R) ^+ n <= kappa ->
+The next premises are $0 \le R_0$ and $n^{n/2} \le \kappa$. Here `n%:R` is the natural number~$n$
+as a~member of~`R`, `Num.sqrt` is the square root of MathComp, and \rc{\^{}+ n} is the $n$-th
+power; thus the left side of the second inequality is $(n^{1/2})^n = n^{n/2}$.
+
+> measure_almost_everywhere_on Leb (U `&` [set x | R0 < NZ (u x)])
+> [set x | hsys_hom_norm (Du x) ^+ n <= kappa * NZ (hsys_map_J Du x)] ->
+The distortion premise states, by `measure_almost_everywhere_on`, that
+\begin{displaymath}
+    \LM^n \bigl( ( U \cap \{ x : R_0 < |u(x)| \} ) \without \{ x : |\uD u(x)|^n \le \kappa
+    |\J u(x)| \} \bigr) = 0 \,,
+\end{displaymath}
+that is, $|\uD u(x)|^n \le \kappa |\J u(x)|$ for $\LM^n$ almost all $x \in U$ with $|u(x)| >
+R_0$, as in~\cite[4.7]{Kolasinski2026}. Here \rc{\`{}\&\`{}} is the intersection of sets, `NZ` is
+the Euclidean norm of~$\R^{n+1}$, `hsys_hom_norm` is the norm $|A| = (A \bullet A)^{1/2}$
+of~\cite[2.1]{Kolasinski2026} on $\Hom(\R^n,\R^{n+1})$, and `hsys_map_J Du x` is $\J u(x) =
+\J(\uD u(x))$ of~\cite[2.3]{Kolasinski2026}.
+
+> forall rho : R, 0 < rho < 1 ->
+The conclusion holds for every real number~$\rho$ with $0 < \rho < 1$; the condition `0 < rho <
+1` is the conjunction of $0 < \rho$ and $\rho < 1$.
+
+> hsys_essentially_bounded (hsys_ball 0 rho) u.
+By `hsys_essentially_bounded` and `hsys_ball`, some real number~$C$ satisfies $|u(x)| \le C$ for
+$\LM^n$ almost all $x \in \oball{0}{\rho}$. This is the conclusion $u \in
+\Lp{\infty}(\oball{0}{\rho},\R^{n+1})$ of~\cite[4.7]{Kolasinski2026}. The measurability that this
+membership also requires follows from line~5, by which the coordinates of~$u$ are $\LM^n
+\restrict U$ measurable.

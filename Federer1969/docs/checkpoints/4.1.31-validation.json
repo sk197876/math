@@ -1,0 +1,47 @@
+{
+  "item": "4.1.31",
+  "status": "passed",
+  "scope": "Orientations and integration currents of submanifolds, component constancy and multiplicities, the nonflat segment example, transport by diffeomorphisms, and the Gauss–Green and Stokes formulas.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 254,
+    "affected_modules": 254,
+    "entries": 35697,
+    "old_entries": 35171,
+    "audited": 526,
+    "audited_old": 0,
+    "audited_new": 526,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 35171,
+  "new_theories": 253,
+  "kernel_consumers": [
+    "Federer.ReciprocalSineComponentIntegralObstruction",
+    "Federer.ReciprocalSineOriginalComponentCounterexample",
+    "Federer.SubmanifoldCurrents",
+    "FedererTests.GaussGreenLocalEndpointExamples"
+  ],
+  "reader_source_corrections": [
+    "The current on the boundary of a bounded subgraph of sin(1/x) satisfies the printed support hypotheses. The graph has infinite length in a compact set. Its ordinary oriented integral fails to exist for a compact test on the ambient open set.",
+    "On p. 391 the product of the m standard basis vectors orients R^m. The first line prints R^n."
+  ],
+  "coverage_qualification": [
+    "The component comparison always holds locally. The global comparison assumes that the component integral exists on the ambient open set."
+  ]
+}

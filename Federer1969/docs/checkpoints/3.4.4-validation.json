@@ -1,0 +1,90 @@
+{
+  "item_code": "344",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 43,
+        "affected_modules": 43,
+        "entries": 23534,
+        "old_entries": 23444,
+        "audited": 90,
+        "audited_old": 0,
+        "audited_new": 90,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.CriticalValueSharpnessExamples"
+  ],
+  "theories": [
+    "BinaryCantorAddressCoordinates",
+    "BinaryCantorCodingUP",
+    "BinaryCantorCodingExistence",
+    "BinaryCantorMatchingUP",
+    "BinaryCantorCodingLaws",
+    "BinaryCantorAddressUniqueness",
+    "BinaryCantorMatchingExistence",
+    "BinaryCantorMatchingUniqueness",
+    "BinaryCantorFirstSplit",
+    "BinaryCantorScalePowers",
+    "BinaryCantorHolder",
+    "HolderPowerCutoff",
+    "HolderRelativeContinuity",
+    "BinaryCantorHomeomorphism",
+    "FlatWhitneyPolynomial",
+    "FlatWhitneyHolderJets",
+    "FlatWhitneyHolderExtension",
+    "BinaryCantorFlatExtension",
+    "BinaryCantorOrder",
+    "FirstZeroFormDifferential",
+    "BallGrowthProbabilityUP",
+    "CantorBallProbability",
+    "BallGrowthHausdorffLower",
+    "CriticalSharpnessParameters",
+    "CriticalSharpnessParameterLaws",
+    "CriticalSharpProductUP",
+    "EuclideanScalarCoordinateMaps",
+    "EuclideanScalarAssemblyClass",
+    "CriticalSharpProductClass",
+    "CriticalPrefixRank",
+    "CriticalSharpProductDifferential",
+    "CriticalSharpProductRank",
+    "CriticalSharpProductImage",
+    "EuclideanScalarLastProduct",
+    "CriticalSharpProductSourceBlocks",
+    "BallGrowthProduct",
+    "UnitCubeBallProbability",
+    "CriticalSharpProductProbability",
+    "CriticalSharpProductPositiveMass",
+    "InnerOwnNormRealHausdorff",
+    "CriticalValueSharpness",
+    "CriticalValueLeastDegree"
+  ],
+  "regressions": [
+    "critical_sharp_flat_cantor_quarters",
+    "critical_sharp_rank_one_plane",
+    "critical_sharp_zero_degree_excluded"
+  ],
+  "scope": {
+    "item": "3.4.4",
+    "additional_numbered_hypotheses": false,
+    "new_project_axioms": false,
+    "mathematical_source_correction": false,
+    "published_bibliographic_correction": "erratum p. 6; book p. 318 line 26"
+  }
+}

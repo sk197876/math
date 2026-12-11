@@ -1,0 +1,86 @@
+{
+  "item": "4.2.26, representative currents on pp. 430–431",
+  "status": "Validated",
+  "scope": "The representative condition and its metric density criterion, balanced integer multiplicities, the decomposition of every rectifiable current, the equality of ordinary and mod-nu mass and variation for each representative, and the Hausdorff measure inequality for arbitrary subsets of the positive-density locus. The proofs include degree zero.",
+  "modules_in_dependency_order": [
+    "NuRepresentativeDefinition",
+    "NuRepresentativeDensityBound",
+    "NuRepresentativeBalance",
+    "NuRepresentativeMultiplicity",
+    "NuRepresentativeMultiplicitySummable",
+    "NuRepresentativeReweightedCurrent",
+    "NuRepresentativeCarrierVariation",
+    "NuRepresentativePositiveDecomposition",
+    "NuRepresentativeSignedBalance",
+    "NuRepresentativeZeroPoints",
+    "NuRepresentativeZeroDecomposition",
+    "NuRepresentativeMetricDensity",
+    "NuRepresentativeZeroMetricDensity",
+    "NuRepresentativeDecomposition",
+    "NuMassPushBound",
+    "NuMassPushInverse",
+    "NuRepresentativeTopDensity",
+    "NuRepresentativeTopApproximation",
+    "NuRepresentativeTopComparison",
+    "NuRepresentativeTopMass",
+    "NuRepresentativeVariationApprox",
+    "NuRepresentativeVariation",
+    "NuRepresentativePlaneRestriction",
+    "NuRepresentativePlaneProjection",
+    "NuRepresentativePlaneFamily",
+    "NuRepresentativeFlatteningApproximation",
+    "NuRepresentativeFlatteningTolerance",
+    "NuRepresentativeLipschitzVariation",
+    "NuRepresentativeHausdorffAmplitude",
+    "NuRepresentativeRounding",
+    "NuRepresentativePolyhedralPlanes",
+    "NuRepresentativeMass",
+    "NuRepresentativeHausdorffComparison",
+    "NuRepresentativeHausdorffVariation",
+    "NuRepresentativeHausdorffInequality",
+    "NuRepresentativeHausdorffTheorem"
+  ],
+  "leaf_modules": [
+    "NuMassPushInverse",
+    "NuRepresentativeHausdorffTheorem"
+  ],
+  "endpoints": [
+    "Federer.NuRepresentativeDecomposition.federer_4_2_26_representative_density",
+    "Federer.NuRepresentativeDecomposition.federer_4_2_26_representative_decomposition",
+    "Federer.NuMassPushBound.federer_4_2_26_mass_pushforward_bound",
+    "Federer.NuMassPushInverse.federer_4_2_26_mass_pushforward_comparison",
+    "Federer.NuRepresentativeTopMass.federer_4_2_26_representative_top_mass",
+    "Federer.NuRepresentativePlaneFamily.federer_4_2_26_representative_affine_family_mass",
+    "Federer.NuRepresentativeMass.federer_4_2_26_representative_mass",
+    "Federer.NuRepresentativeVariation.federer_4_2_26_representative_ambient_variation_eq",
+    "Federer.NuRepresentativeHausdorffTheorem.federer_4_2_26_hausdorff_inequality"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theories_compiled": 36,
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 36,
+      "affected_modules": 36,
+      "entries": 37491,
+      "old_entries": 37482,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "note": "The leaf modules recursively cover all new sources. The F and NU compile locks were held throughout validation. The general mass equality applies 4.2.20 to an integral approximant and restricts the mapped representative to the finite affine support cover. An integer density gap controls the representative bound under the near-isometric map."
+}

@@ -1,0 +1,53 @@
+{
+  "item": "4.3.2 (part (6): slices by g o f); with this checkpoint item 4.3.2 is complete",
+  "status": "complete: parts (1) to (4) (checkpoints 4.3.2a, 4.3.2b and 4.3.2c), the first conclusion of part (7) (checkpoint 4.3.2d), part (5) (checkpoint 4.3.2e), the second conclusion of part (7) (checkpoint 4.3.2f) and part (6) (this checkpoint)",
+  "scope": "Federer 4.3.2 (6), p. 438, with its proof on p. 439, under the conditions of 4.3.1 (U open in R^N, f : U -> R^n locally Lipschitzian, K c U compact, m = k + n, T in F_(m,K)(U)), for a locally Lipschitzian g : R^n -> R^n: for L^n almost all z, g is differentiable at every point of g^-1{z}, there is a finite set F c g^-1{z} with <T,f,y> = 0 for y in g^-1{z} ~ F, and <T,g o f,z> = sum_(y in F) sign[det Dg(y)] <T,f,y> in D_k(U) (federer_4_3_2_6); for each test form psi, for L^n almost all z, <T,g o f,z>(psi) is the numerical sum (2.1.1) over g^-1{z} of sign[det Dg(y)] <T,f,y>(psi) (federer_4_3_2_6_test_form). Proof as Federer's: f#(T restricted psi) = L^n ^ xi_psi (4.1.18, current_top_flat_density), (g o f)# = g# o f# (4.1.14), 4.1.25 for g#(L^n ^ xi_psi) with H^n = L^n (slice_degree_density_field, slice_degree_density_fibre), the sign from top_degree_normalised_determinant (4.1.26). Supplied proof details: Federer's integration over Borel sets E followed by differentiation (2.9.8) is performed by federer_4_3_1_slice_limit_formula for f and for g o f; Lipschitzian maps carry L^n null sets to null sets (2.10.11, slice_degree_null_image), so the fibres of L^n almost all z avoid the exceptional sets (slice_degree_lipschitz_value, for Lipschitzian g); the library's 4.1.25 needs a Lipschitzian map, so g is replaced by g o P, P the nearest point retraction onto B(0,M+1), f(K) c B(0,M) (slice_degree_ball_lipschitz); the slices agree since the maps agree on spt T (4.1.15, slice_degree_slice_agreement); fibre points outside f(spt T) contribute 0 (spt <T,f,y> c f^-1{y} cap spt T, 4.3.1; slice_degree_slice_off_image); g is differentiable on the fibres of L^n almost all z (slice_degree_fibre_differentiable); one null set for all test forms via a countable F_K dense set (map_slice_test_flat_dense) and measure_almost_everywhere_countable; finiteness of g^-1{z} cap B(0,M) for L^n almost all z by 3.2.20 (euclidean_compact_multiplicity_finite, slice_degree_fibre_finite); <T,f,y> and <T,g o f,z> in F_(k,K)(U) by (4) (slice_degree_fibre_flat); a member of F_(k,K)(U) vanishing on an F_K dense set of test forms is 0 (slice_degree_dense_zero, slice_degree_dense_sum).",
+  "modules_in_dependency_order": [
+    "SlicePropertiesDegreeDensity",
+    "SlicePropertiesDegreeLipschitz",
+    "SlicePropertiesDegreeLocal",
+    "SlicePropertiesDegreeFinite",
+    "SlicePropertiesDegreeCurrents"
+  ],
+  "leaf_modules": [
+    "SlicePropertiesDegreeCurrents"
+  ],
+  "endpoints": [
+    "Federer.SlicePropertiesDegreeCurrents.federer_4_3_2_6",
+    "Federer.SlicePropertiesDegreeLocal.federer_4_3_2_6_test_form",
+    "Federer.SlicePropertiesDegreeDensity.slice_degree_density_field",
+    "Federer.SlicePropertiesDegreeDensity.slice_degree_density_fibre",
+    "Federer.SlicePropertiesDegreeLipschitz.slice_degree_lipschitz_value",
+    "Federer.SlicePropertiesDegreeFinite.slice_degree_fibre_finite",
+    "Federer.SlicePropertiesDegreeCurrents.slice_degree_dense_sum"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 5,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SlicePropertiesDegreeCurrents imports SlicePropertiesDegreeLocal and SlicePropertiesDegreeFinite, which import the other new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 5,
+      "affected_modules": 5,
+      "entries": 37373,
+      "old_entries": 37366,
+      "audited": 7,
+      "audited_old": 0,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 43 short names shared with registered modules are Local Notations of the new modules). None of the 67 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. All query names are section lemmas or theorems with public names Federer.<module>.<name>. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported. The audit shows only the boolp axioms. One new divergence row (interpretation) records the reading of the sum in (6) as a finite sum, with the differentiability of g on the fibre as part of the conclusion; the hypotheses are Federer's. The supplied proof details are recorded in docs/chapter4/4.3.md. No new error: the statement on p. 438 and the proof of (6) on p. 439 contain no misprint (p-455, p-456 and p-457 checked). The scope of federer-errors.tex now includes all of item 4.3.2. Item 4.3.2 is complete."
+}

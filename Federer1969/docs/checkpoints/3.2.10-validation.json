@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.10",
+  "theory_modules": 28,
+  "regressions": 3,
+  "scope": "Coarea on every Lebesgue-measurable subset B of a coordinate inverse piece E from 3.2.9, for Lipschitz f:R^m to R^n and m>n. Both actual integrals exist with the same possibly infinite value. Preserve the target-degree Jacobian partial domain and exact fibre identity for every y. The proof establishes the linear Jacobian identity internally, derives actual inverse differentials almost everywhere, applies 3.2.5, Fubini and the injective slice area theorem, and discharges all section measurability and integrability obligations.",
+  "audit": {
+    "changed_modules": 30,
+    "affected_modules": 30,
+    "entries": 18023,
+    "old_entries": 17962,
+    "audited": 145,
+    "audited_old": 84,
+    "audited_new": 61,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "qualifications": "Apply erratum p. 4, book p. 248 lines 21 and 25, both corrected complementary measure degrees m-n. Expand the printed orthogonal-kernel calculation through existing Chapter 1 contraction naturality, unit duality and determinants. The independent slice representative laws have proved local existence through existing opaque extension interfaces. No extra rank, finite-mass, measurable-derivative or slicing hypothesis, no new globally selected witness, private import or external dependency. Supporting block lemmas include zero blocks; the numbered integral theorem retains m>n."
+}

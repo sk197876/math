@@ -1,0 +1,72 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: narrow pyramid faces have
+    small area. Use height and physical transverse distance as source
+    coordinates, so the face parametrization has a uniform Lipschitz
+    bound independent of the small base half-width. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct
+  InnerMetric EuclideanRealPlane MetricCartesianProductUP RealMetricBackground
+  EuclideanScalarTripleGeometry LipschitzUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [square_pyramid_positive_face_map]: supporting physical
+    parametrization of one lateral triangle in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Source coordinates (t,s)
+    map to height h-t, first horizontal offset dt/h and second
+    offset s. The triangular source is bounded by 0<=t<=h and
+    |s|<=dt/h; the map itself is globally defined. *)
+Definition square_pyramid_positive_face_map (R : realType)
+    (a b d h : R)
+    (x : inner_metric_space (@euclidean_inner_productP R 2)) :
+    inner_metric_space (@euclidean_inner_productP R 3) :=
+  euclidean_scalar_triple (h-euclidean_real_plane_first x)
+    (a+(d/h)*euclidean_real_plane_first x) (b+euclidean_real_plane_second x).
+
+(** Source for [square_pyramid_positive_face_lipschitz]: supporting
+    width-times-height area bound in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. If d<=h, the actual physical face
+    parametrization has Lipschitz bound three on the whole Euclidean
+    plane, without a factor h/d. *)
+Theorem square_pyramid_positive_face_lipschitz (R : realType) (a b d h : R) :
+  0<=d -> 0<h -> d<=h ->
+  is_metric_lipschitz_bound setT (square_pyramid_positive_face_map a b d h) 3.
+Proof.
+move=> hd hh hdh; split; first exact: ler0n.
+move=> x y _ _.
+have hFirst := (metric_product_first_nonexpanding
+  (@euclidean_real_plane_is_metric_product R)).2 x y Logic.I Logic.I.
+have hSecond := (metric_product_second_nonexpanding
+  (@euclidean_real_plane_is_metric_product R)).2 x y Logic.I Logic.I.
+rewrite !mul1r !real_line_metric_distanceE in hFirst hSecond.
+have hq0 : 0<=d/h by rewrite divr_ge0 //; exact: ltW hh.
+have hq1 : d/h<=1 by rewrite ler_pdivrMr // mul1r.
+have hBound := @euclidean_scalar_triple_distance_sum_bound R
+  (h-euclidean_real_plane_first x) (a+(d/h)*euclidean_real_plane_first x)
+  (b+euclidean_real_plane_second x)
+  (h-euclidean_real_plane_first y) (a+(d/h)*euclidean_real_plane_first y)
+  (b+euclidean_real_plane_second y).
+have ht : (h-euclidean_real_plane_first x)-(h-euclidean_real_plane_first y)=
+    -(euclidean_real_plane_first x-euclidean_real_plane_first y) by ring.
+have hx : (a+(d/h)*euclidean_real_plane_first x)-(a+(d/h)*euclidean_real_plane_first y)=
+    (d/h)*(euclidean_real_plane_first x-euclidean_real_plane_first y) by ring.
+have hy : (b+euclidean_real_plane_second x)-(b+euclidean_real_plane_second y)=
+    euclidean_real_plane_second x-euclidean_real_plane_second y by ring.
+rewrite ht hx hy normrN normrM (ger0_norm hq0) in hBound.
+have hAbs := normr_ge0 (euclidean_real_plane_first x-euclidean_real_plane_first y).
+have hScaled : (d/h)*`|euclidean_real_plane_first x-euclidean_real_plane_first y|<=
+    `|euclidean_real_plane_first x-euclidean_real_plane_first y|.
+  have hb := ler_wpM2r hAbs hq1; by rewrite mul1r in hb.
+change (is_true (mdist
+  (euclidean_scalar_triple (h-euclidean_real_plane_first x)
+    (a+(d/h)*euclidean_real_plane_first x) (b+euclidean_real_plane_second x))
+  (euclidean_scalar_triple (h-euclidean_real_plane_first y)
+    (a+(d/h)*euclidean_real_plane_first y) (b+euclidean_real_plane_second y))
+  <=3*mdist x y)).
+lra.
+Qed.

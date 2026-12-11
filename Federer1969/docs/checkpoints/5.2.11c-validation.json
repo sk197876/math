@@ -1,0 +1,44 @@
+{
+  "item": "5.2.11 (third part)",
+  "status": "partial",
+  "scope": "Federer 5.2.11, pp. 548–549, third part: L(chi*E) = chi for chi Hölder with exponent 0 < delta <= 1 and compact support (existence of chi*E with the pairing (y,T) |-> T y of 5.2.7, class 2, L(chi*E) = chi), proved coordinatewise from L Lap^j(chi_l * H_(v_l)) = c(m) chi_l v_l; the remaining laws of E: D_s E(tx) = t^(2-m-|s|) D_s E(x) for every s if m is odd, D E(tx) = t^(1-m) D E(x) for every m >= 1, E(tx) = E(x) + c(2)^(-1) log(t) int_{O*(2,1)} S_xi^(-1) for m = 2 (corrected by the factor c(2)^(-1)), and E(x) = |x|/2 S_(e_1)^(-1) for m = 1. Pending: the weak equation and the estimates for Q*DE.",
+  "endpoints": [
+    "Federer.EllipticCoordinateDerivatives.elliptic_convolution_operator_value",
+    "Federer.EllipticConvolutionSolution.john_constant_neq0",
+    "Federer.EllipticConvolutionSolution.elliptic_operator_value_combination",
+    "Federer.EllipticConvolutionSolution.federer_5_2_11_convolution_solution",
+    "Federer.EllipticSolutionScaling.federer_5_2_11_solution_partials_homogeneous_odd",
+    "Federer.EllipticSolutionScaling.federer_5_2_11_solution_derivative_homogeneous",
+    "Federer.EllipticSolutionLogarithm.federer_5_2_11_solution_logarithmic",
+    "Federer.EllipticSolutionDimensionOne.sphere_mass_dimension_one",
+    "Federer.EllipticSolutionDimensionOne.federer_5_2_11_solution_dimension_one"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 7
+  },
+  "kernel": {
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 7,
+      "affected_modules": 7,
+      "entries": 36866,
+      "old_entries": 36857,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "source_correction": "Federer 5.2.11, p. 548: the law for m = 2 is stated with the factor c(2)^(-1) = (4 pi^2)^(-1) omitted in print; recorded in docs/divergences.md and docs/references/federer-errors.tex (misprints, Chapter 5).",
+  "note": "No public lemma name of the new modules recurs in other registered modules; only section-local Let names (hj, hm, hodd, hSepY, hK, hCR) recur."
+}

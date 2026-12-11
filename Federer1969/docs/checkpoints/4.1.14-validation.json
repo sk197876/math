@@ -1,0 +1,58 @@
+{
+  "item": "4.1.14",
+  "status": "passed",
+  "scope": "Every original mathematical assertion in 4.1.14, printed pp.370–372: the original arbitrary-family compact flat image, normal construction and sharp coefficients, opaque bounded linear extension, actual support-proper local image and all stated formal identities, continuous Lebesgue-AE differential variation and affine estimates with support-only segment containment and original-domain integrals, and the class-one identity on every continuous form. All choices and analytic approximation families are derived internally.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 215,
+    "affected_modules": 215,
+    "entries": 32821,
+    "old_entries": 32385,
+    "audited": 436,
+    "audited_old": 0,
+    "audited_new": 436,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 32385,
+  "new_theories": 212,
+  "kernel_consumers": [
+    "Federer.LipschitzCurrents",
+    "FedererTests.LipschitzAffineChainEndpointExamples",
+    "FedererTests.LipschitzCurrentEndpointExamples",
+    "FedererTests.LipschitzMajorantEndpointExamples",
+    "Federer.BanachDenseLinearExtensionSealed",
+    "Federer.BanachDenseLinearExtensionUniqueness",
+    "Federer.CurrentCompactMajorantApproximationSealed",
+    "Federer.CurrentFlatOpenRestrictionNorm",
+    "Federer.CurrentRelativelyCompactSmoothApproximation"
+  ],
+  "coverage_qualification": [
+    "All sixteen original source groups were reviewed against printed pp.370–372 and retained. No paragraph in this item was omitted.",
+    "The compact approximation law keeps every original representative, open support step, target compact neighbourhood and smooth family, with derivative caps only on the original K.",
+    "Normal images retain exact support f(K), the least Lipschitz mass coefficient, and the sharp flat coefficient. The bounded dense extension is specified independently and sealed after existence.",
+    "The actual local cutoff formula retains arbitrary locally flat inputs and support properness. Linearity, support, boundary, composition, identity and smooth compatibility are proved. Composite properness alone supplies intermediate properness.",
+    "Both positive and zero locally Lipschitz homotopy identities use the original A-open geometry and properness only on the closed support cylinder.",
+    "Continuous majorants bound actual endpoint differentials Lebesgue almost everywhere, not almost everywhere for the possibly singular current variation. The all-set variation inequality derives both representations from finite mass.",
+    "The actual opaque affine chain assumes segment containment only above spt T. Every neighbourhood and compact flat index is derived without asserting arbitrary flat membership with index spt T or using 4.1.15.",
+    "The affine mass and normal flat inequalities keep their original U variation integrals and exact support-segment compact C; degree zero retains its displacement and zeroth power.",
+    "Every continuous target form is admitted in the final class-one action identity; no compact support, smoothness, integrability or image finite-mass premise is added.",
+    "Actual zero-dimensional, degree-zero, zero-Lipschitz and empty endpoints are checked, including a nonzero affine unit segment with sigma zero and mass one.",
+    "All spaces retain their actual opaque interfaces and literal final test topology. No additional mathematical source error was found. Items 4.1.15–4.1.34 remain required."
+  ]
+}

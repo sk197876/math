@@ -1,0 +1,111 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: the physical face source is
+    precisely a triangle. This supporting minimality argument expresses
+    every source point as a subconvex combination of the two nonzero
+    vertices, using the project's proved finite-convex-combination law. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals topology lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric
+  EuclideanRealPlane EuclideanPhysicalRectangleArea MetricCartesianProductUP
+  InnerConvex ConvexFiniteCombinations PhysicalPlaneTriangleUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [physical_plane_triangle_convex_containment]: supporting
+    least-hull assertion for the actual face source in Federer 3.2.40,
+    p. 276; Kneser (1955), p. 387. Every convex set containing
+    (0,0),(h,-d),(h,d) contains the complete coordinate triangle,
+    including the apex and both closed edges. *)
+Theorem physical_plane_triangle_convex_containment (R : realType) (h d : R)
+    (W C : set (inner_metric_space (@euclidean_inner_productP R 2))) :
+  0<h -> 0<d -> is_physical_plane_triangle h d W -> is_inner_convex C ->
+  C (euclidean_real_plane_pair 0 0) ->
+  C (euclidean_real_plane_pair h (-d)) -> C (euclidean_real_plane_pair h d) ->
+  W `<=` C.
+Proof.
+move=> hh hd hW hConv hZero hLeft hRight x hx.
+have [hTx hCone] := (hW x).1 hx.
+pose t : R := euclidean_real_plane_first x.
+pose s : R := euclidean_real_plane_second x.
+have ht : 0<=t<=h := hTx.
+have hs : `|s|<=(d/h)*t := hCone.
+have hh0 : h!=0 by rewrite gt_eqF.
+have hd0 : d!=0 by rewrite gt_eqF.
+have hTwo : (2:R)!=0 by rewrite pnatr_eq0.
+have hRatio : `|s/d|<=t/h.
+  rewrite normf_div (ger0_norm (ltW hd)) ler_pdivrMr //.
+  have he : (t/h)*d=(d/h)*t by ring.
+  rewrite he; exact hs.
+move: hRatio; rewrite ler_norml=> /andP[hLow hHigh].
+pose c0 : R := (t/h-s/d)/2.
+pose c1 : R := (t/h+s/d)/2.
+have hc0 : 0<=c0.
+  apply: divr_ge0; last exact: ler0n.
+  by rewrite subr_ge0.
+have hc1 : 0<=c1.
+  have hn : 0<=t/h+s/d by lra.
+  exact: divr_ge0 hn (ler0n R 2).
+have hSum : c0+c1=t/h.
+  rewrite /c0 /c1 -mulrDl.
+  have he : (t/h-s/d)+(t/h+s/d)=(t/h)*2 by ring.
+  by rewrite he mulfK.
+have hDifference : c1-c0=s/d.
+  rewrite /c0 /c1 -mulrBl.
+  have he : (t/h+s/d)-(t/h-s/d)=(s/d)*2 by ring.
+  by rewrite he mulfK.
+pose u (i : 'I_2) : R_n R 2 := if i==ord0
+  then euclidean_real_plane_pair h (-d) else euclidean_real_plane_pair h d.
+pose c (i : 'I_2) : R := if i==ord0 then c0 else c1.
+have hu i : C (u i) by rewrite /u; case: (i==ord0).
+have hc i : 0<=c i by rewrite /c; case: (i==ord0).
+have hCoefficient : (\sum_(i<2) c i)=c0+c1.
+  by rewrite big_ord_recl big_ord1 /c eqxx lift_eqF.
+have hTotal : (\sum_(i<2) c i)<=1.
+  rewrite hCoefficient hSum ler_pdivrMr // mul1r; exact: (andP ht).2.
+have hCZero : C (0 : R_n R 2).
+  have hRepr := @metric_product_pair_coordinates R
+    [the metricType R of inner_metric_space (@euclidean_inner_productP R 2)]
+    [the metricType R of RealMetricBackground.real_line_metric R]
+    [the metricType R of RealMetricBackground.real_line_metric R]
+    (@euclidean_real_plane_pair R) (@euclidean_real_plane_first R)
+    (@euclidean_real_plane_second R) (@euclidean_real_plane_is_metric_product R)
+    (0 : R_n R 2).
+  rewrite euclidean_real_plane_first_coordinate euclidean_real_plane_second_coordinate
+    !ffunE in hRepr.
+  by rewrite -hRepr.
+have hC := @convex_subconvex_sum R (R_n R 2) C hConv hCZero 2 u c hu hc hTotal.
+have hValue : (\sum_(i<2) c i*:u i)=
+    c0*:euclidean_real_plane_pair h (-d)+c1*:euclidean_real_plane_pair h d.
+  by rewrite big_ord_recl big_ord1 /c /u eqxx lift_eqF.
+have hFirst (a b : R) : (euclidean_real_plane_pair a b) ord0=a.
+  by rewrite -euclidean_real_plane_first_coordinate
+    (metric_product_first_pair (@euclidean_real_plane_is_metric_product R)).
+have hSecond (a b : R) : (euclidean_real_plane_pair a b) ord_max=b.
+  by rewrite -euclidean_real_plane_second_coordinate
+    (metric_product_second_pair (@euclidean_real_plane_is_metric_product R)).
+have hFirstValue :
+    (c0*:euclidean_real_plane_pair h (-d)+c1*:euclidean_real_plane_pair h d) ord0=x ord0.
+  change (c0*((euclidean_real_plane_pair h (-d)) ord0)+
+    c1*((euclidean_real_plane_pair h d) ord0)=x ord0).
+  rewrite !hFirst -mulrDl hSum divfK //.
+  exact: euclidean_real_plane_first_coordinate.
+have hSecondValue :
+    (c0*:euclidean_real_plane_pair h (-d)+c1*:euclidean_real_plane_pair h d) ord_max=x ord_max.
+  change (c0*((euclidean_real_plane_pair h (-d)) ord_max)+
+    c1*((euclidean_real_plane_pair h d) ord_max)=x ord_max).
+  rewrite !hSecond.
+  have he : c0*(-d)+c1*d=(c1-c0)*d by ring.
+  rewrite he hDifference divfK //.
+  exact: euclidean_real_plane_second_coordinate.
+have hPoint : c0*:euclidean_real_plane_pair h (-d)+c1*:euclidean_real_plane_pair h d=x.
+  have hLast : lift (ord0 : 'I_2) (ord0 : 'I_1)=(ord_max : 'I_2).
+    apply: val_inj; by [].
+  apply/ffunP=> i; case: (unliftP ord0 i)=> [j ->|->].
+  - by rewrite (ord1 j) hLast.
+  - exact hFirstValue.
+by rewrite hValue hPoint in hC.
+Qed.

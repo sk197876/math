@@ -1,0 +1,769 @@
+% Section 9 of the blueprint: analogues for varifolds in a submanifold.
+% Allard asserts these analogues in his introduction and in 4.4 without stating them.
+
+\section{Varifolds in submanifolds}
+\label{sec:submanifolds}
+
+\begin{miniremark}
+    \label{mr:sec9}
+    Allard states the theorems of sections~5--8 for varifolds in an open subset of~$\R^{\adim}$ or
+    in~$\R^{\adim}$ itself, and asserts in~\cite[section~1]{Allard1972} and~\cite[4.4]{Allard1972}
+    that, because of~\ref{al:4.4}, they have naturally formulated analogues for varifolds in~$M$.
+    This section states these analogues and proves them by applying the theorems of
+    sections~\ref{sec:rectifiability}--\ref{sec:regularity} to~$i_\# V$. Lemma~\ref{new:h_continuous}
+    bounds the mean curvature vectors $h(M;x,S)$ on compact sets, \ref{new:inclusion} compares
+    a~varifold in~$M$ with its image in~$U$, \ref{new:extension} extends tangent vector fields
+    on~$M$ to vector fields on~$U$, and~\ref{new:first_variation_M} compares the two first
+    variations. The analogues concern the density and monotonicity~(\ref{new:M_5.1}),
+    rectifiability~(\ref{new:M_5.5}), lower semicontinuity of the total variation~(\ref{new:M_4.11}),
+    compactness~(\ref{new:M_compactness}), tangent cones~(\ref{new:M_6.5}), the isoperimetric
+    inequality~(\ref{new:M_7.1}, \ref{new:M_7.3}), and regularity (\ref{new:RT_open},
+    \ref{new:RT_M}, \ref{new:M_8.1(1)}); Lemma~\ref{new:Phi} treats the first variation with
+    respect to a~weight, which Allard discusses in~\cite[4.9]{Allard1972}. Throughout the section
+    $M$, $U$ and~$i$ are as in~\ref{mr:sec3}, $1 \le \vdim \le m$, $P(x) = \project{\Tan(M,x)}$
+    for $x \in M$, $\pi : \Gk{M} \to M$ is given by $\pi(x,S) = x$, and $u_1, \ldots, u_{\adim}$
+    is an orthonormal basis of~$\R^{\adim}$. In~\ref{new:RT_open}--\ref{new:M_8.1(1)}, $p$ and~$q$
+    are as in~\ref{mr:sec8}. The case $M = U$ is included; then $h(M;x,S) = 0$ for $(x,S) \in
+    \Gk{M}$.
+\end{miniremark}
+
+\begin{lemma}[new]
+    \label{new:h_continuous}
+    The map $P$ is smooth, and
+    \begin{equation}
+        \label{eq:h_continuous:1}
+        h(M;x,S) = (\id{\R^{\adim}} - P(x)) \Big( \textsum{j=1}{\adim} \uD P(x)(S(u_j))(S(u_j))
+        \Big) \quad \text{for $(x,S) \in \Gk{M}$} \,.
+    \end{equation}
+    The map $[\Gk{M} \ni (x,S) \mapsto h(M;x,S)]$ is continuous. For $A \subseteq M$ let
+    \begin{displaymath}
+        \bar h(M;A) = \sup \big( \{ 0 \} \cup \{ |h(M;x,S)| : (x,S) \in \Gk{M},\ x \in A \} \big)
+        \,;
+    \end{displaymath}
+    then $\bar h(M;K) < \infty$ for every compact subset~$K$ of~$M$.
+\end{lemma}
+
+\begin{proof}
+    The map~$P$ is smooth by~\ref{new:charts}. Suppose $(x,S) \in \Gk{M}$. Since $\im S \subseteq
+    \im P(x)$ and both maps are symmetric, $S = P(x) \circ S = S \circ P(x)$. Choose an
+    orthonormal basis $e_1, \ldots, e_{\adim}$ of~$\R^{\adim}$ such that $e_1, \ldots,
+    e_{\vdim}$ is a basis of $\im S$ and $e_1, \ldots, e_m$ is a basis of $\Tan(M,x)$. Each $P(y)$
+    is symmetric, hence so is $\uD P(x)(v)$ for $v \in \Tan(M,x)$. Since $S(u_j) = \textsum{a=1}{\vdim}
+    (u_j \bullet e_a) e_a$ and $\textsum{j=1}{\adim} (u_j \bullet e_a)(u_j \bullet e_b) = e_a
+    \bullet e_b$,
+    \begin{equation}
+        \label{eq:h_continuous:2}
+        \textsum{j=1}{\adim} \uD P(x)(S(u_j))(S(u_j)) = \textsum{a=1}{\vdim} \uD P(x)(e_a)(e_a) \,.
+    \end{equation}
+    Denote by $w$ the right side of~\eqref{eq:h_continuous:1}; then $w \in \Nor(M,x)$. Suppose $g
+    \in \VF^\perp(M)$. Then $P(y)(g(y)) = 0$ for $y \in M$, and differentiation of this product of
+    smooth maps on~$M$ at~$x$, by~\ref{al:2.5} and~\ref{new:charts}, gives
+    \begin{equation}
+        \label{eq:h_continuous:3}
+        \uD P(x)(v)(g(x)) + P(x)(\uD g(x)(v)) = 0 \quad \text{for $v \in \Tan(M,x)$} \,.
+    \end{equation}
+    Using $f \bullet S = \textsum{i=1}{\adim} f(e_i) \bullet S(e_i)$ for $f \in
+    \Hom(\R^{\adim},\R^{\adim})$, the symmetry of $P(x)$ and of $\uD P(x)(e_a)$,
+    \eqref{eq:h_continuous:3}, \eqref{eq:h_continuous:2} and $g(x) \in \Nor(M,x)$, we obtain
+    \begin{multline*}
+        (\uD g(x) \circ P(x)) \bullet S = \textsum{a=1}{\vdim} P(x)(\uD g(x)(e_a)) \bullet e_a =
+        - \textsum{a=1}{\vdim} \uD P(x)(e_a)(g(x)) \bullet e_a \\ = - g(x) \bullet
+        \textsum{a=1}{\vdim} \uD P(x)(e_a)(e_a) = - g(x) \bullet w \,.
+    \end{multline*}
+    The uniqueness assertion of~\ref{al:2.5(1)}(c) yields $h(M;x,S) = w$.
+
+    Suppose $(W,Y,\phi,\psi)$ is a chart of~$M$, and let
+    \begin{displaymath}
+        Q(x) = L(x) \circ (\transpose{L(x)} \circ L(x))^{-1} \circ \transpose{L(x)} \,, \qquad
+        L(x) = \uD \psi(\phi(x)) \,, \quad \text{for $x \in W$} \,.
+    \end{displaymath}
+    By~\ref{new:charts}, $Q \in \espace{W}{\Hom(\R^{\adim},\R^{\adim})}$ and $Q | M \cap W = P | M
+    \cap W$. Then $\uD P(x)(v) = \uD Q(x)(v)$ for $x \in M \cap W$ and $v \in \Tan(M,x)$,
+    and~\eqref{eq:h_continuous:1} shows that $h(M;\cdot,\cdot)$ is continuous on $\Gk{M} \cap \{
+    (x,S) : x \in W \}$, because $Q$ and $\uD Q$ are continuous. Since charts exist at each point
+    of~$M$, the function $h(M;\cdot,\cdot)$ is continuous on~$\Gk{M}$. Finally, if $K$ is a compact subset of~$M$, then $\pi^{-1}[K]$ is compact
+    by~\ref{al:3.1:lem}, and the continuous function $|h(M;\cdot,\cdot)|$ is bounded on it.
+\end{proof}
+
+\begin{lemma}[new]
+    \label{new:inclusion}
+    Suppose $V \in \Var{\vdim}(M)$. Then:
+    \begin{enumerate}
+        \item The set $\Gk{M}$ is closed in $\Gk{U} = U \times \pgrass{\adim}{\vdim}$, $i_\#
+            V(A) = V(A \cap \Gk{M})$ for $A \subseteq \Gk{U}$, the map $i_\#$ is injective on
+            $\Var{\vdim}(M)$, and
+            \begin{displaymath}
+                i_\#[\Var{\vdim}(M)] = \Var{\vdim}(U) \cap \{ W : W(\Gk{U} \without \Gk{M}) = 0
+                \} \,.
+            \end{displaymath}
+        \item The weight of $i_\# V$ is $i_\# \|V\|$, and $(i_\# V)^{(x)} = V^{(x)}$ for $x \in
+            M$, whenever one side is defined in~\ref{al:3.3}.
+        \item If $V_1, V_2, \ldots \in \Var{\vdim}(M)$, then $\lim_{j \to \infty} V_j = V$ in
+            $\Var{\vdim}(M)$ if and only if $\lim_{j \to \infty} i_\# V_j = i_\# V$ in
+            $\Var{\vdim}(U)$.
+        \item The varifold $V$ belongs to $\RVar{\vdim}(M)$ if and only if $i_\# V \in
+            \RVar{\vdim}(U)$, and to $\IVar{\vdim}(M)$ if and only if $i_\# V \in \IVar{\vdim}(U)$.
+        \item If $a \in M$ and $j : \Tan(M,a) \to \R^{\adim}$ is the inclusion map, then
+            $\VarTan(i_\# V, a) = j_\# [\VarTan(V,a)]$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    By~\ref{al:3.1:lem}, $\Gk{M}$ is closed in $M \times \pgrass{\adim}{\vdim}$, and $M$ is closed
+    in~$U$ by~\ref{mr:sec3}; hence $\Gk{M}$ is closed in $\Gk{U}$, and the Borel subsets
+    of~$\Gk{M}$ are the Borel subsets of~$\Gk{U}$ contained in~$\Gk{M}$. In~\ref{al:3.2} with $F =
+    i$ we have $L_i(x) = P(x)$, $J_i(x,S) = |\extpower{\vdim} S| = 1$, $\Gamma_i = \Gk{M}$ and
+    $i_\natural(x,S) = (x,S)$ for $(x,S) \in \Gk{M}$. Thus $i_\# V(A) = \inf \{ V(B \cap \Gk{M})
+    : A \subseteq B,\ B \text{ is a Borel subset of } \Gk{U} \}$ for $A \subseteq \Gk{U}$. If $C
+    \supseteq A \cap \Gk{M}$ is a Borel subset of~$\Gk{M}$, then $B = C \cup (\Gk{U} \without
+    \Gk{M})$ is a Borel set containing~$A$ with $V(B \cap \Gk{M}) = V(C)$; since $V$ is Borel
+    regular, $i_\# V(A) = V(A \cap \Gk{M})$. Since $i$ is proper, $i_\# V \in \Var{\vdim}(U)$
+    by~\ref{al:3.2(1)}, and $i_\# V$ determines~$V$. If $W \in \Var{\vdim}(U)$ and $W(\Gk{U}
+    \without \Gk{M}) = 0$, the restriction of~$W$ to the subsets of $\Gk{M}$ is a Borel regular
+    measure on~$\Gk{M}$, finite on compact sets, whose image under~$i_\#$ is~$W$. This proves~(a).
+
+    By~(a), $\|i_\# V\|(A) = V(\Gk{M} \cap \{ (x,S) : x \in A \}) = \|V\|(A \cap M)$ for $A
+    \subseteq U$, and the integrals and weights of balls in the definition of~\ref{al:3.3}
+    coincide for $V$ and $i_\# V$; this proves~(b).
+
+    The open subsets of~$\Gk{M}$ are the sets $G \cap \Gk{M}$ with $G$ open in~$\Gk{U}$, and the
+    compact subsets of~$\Gk{M}$ are the compact subsets of~$\Gk{U}$ contained in~$\Gk{M}$. By~(a),
+    $i_\# V_j(G) = V_j(G \cap \Gk{M})$ for open $G \subseteq \Gk{U}$, and $i_\# V_j(K) = V_j(K
+    \cap \Gk{M})$ for compact $K \subseteq \Gk{U}$, where $K \cap \Gk{M}$ is compact; the same
+    holds for~$V$. Hence the two criteria of~\ref{al:2.6(2)(a)}(c) for $\lim_{j \to \infty} V_j =
+    V$ and for $\lim_{j \to \infty} i_\# V_j = i_\# V$ are equivalent, which is~(c).
+
+    Suppose $E \subseteq M$ is as in~\ref{al:3.5}. Denote by $\var{M}(E)$ and $\var{U}(E)$ the
+    varifolds defined in~\ref{al:3.5} with respect to $M$ and to~$U$. By~\ref{al:3.5:lem} both
+    have weight $\HM^{\vdim} \restrict E$, so the domains of the two maps~$g_E$ of~\ref{al:3.5}
+    differ by an $\HM^{\vdim}$ null set, and~(a) gives $i_\# \var{M}(E) = \var{U}(E)$. Hence $i_\#
+    V \in \RVar{\vdim}(U)$ if $V \in \RVar{\vdim}(M)$, and $i_\# V \in \IVar{\vdim}(U)$ if $V \in
+    \IVar{\vdim}(M)$. Conversely, suppose $i_\# V = \textsum{l=1}{\infty} c_l \var{U}(E_l)$ with
+    $E_l \subseteq U$ as in~\ref{al:3.5}. By~(b), $c_l \HM^{\vdim}(E_l \without M) \le \|i_\#
+    V\|(U \without M) = 0$, hence $\var{U}(E_l) = \var{U}(E_l \cap M) = i_\#
+    \var{M}(E_l \cap M)$, the set $E_l \cap M$ satisfies the hypotheses of~\ref{al:3.5} with
+    respect to~$M$, and $i_\# V = i_\# \big( \textsum{l=1}{\infty} c_l \var{M}(E_l \cap M)
+    \big)$. The injectivity in~(a) yields~(d).
+
+    Suppose $a \in M$. If $C \in \VarTan(V,a)$, then $j_\# C \in \VarTan(i_\# V,a)$ by~\ref{al:3.4},
+    because $\textint{}{} \alpha(r(x-a),S) \ud V(x,S) = \textint{}{} \alpha(r(x-a),S) \ud (i_\#
+    V)(x,S)$ by~(a). Conversely, suppose $W \in \VarTan(i_\# V,a)$, with radii $r_1, r_2, \ldots$
+    as in~\ref{al:3.4}, and let $V_r$ be the measure on $\R^{\adim} \times \pgrass{\adim}{\vdim}$
+    given by $V_r(A) = r^{\vdim} V(\Gk{M} \cap \{ (x,S) : (r(x-a),S) \in A \})$, so that $W = \lim_{i
+    \to \infty} V_{r_i}$. Let $(W_0,Y,\phi,\psi)$ be a chart of~$M$ at~$a$. Taylor's
+    formula~\cite[3.1.11]{Federer1969} applied to~$\psi$ at $\phi(a)$, the equation $\im \uD
+    \psi(\phi(a)) = \Tan(M,a)$ of~\ref{new:charts} and the smoothness of $\phi$ and~$P$ yield
+    $0 < \rho_0 < \infty$ and $0 < c < \infty$ such that
+    \begin{equation}
+        \label{eq:inclusion:1}
+        \dist(x - a, \Tan(M,a)) \le c |x-a|^2 \,, \qquad \|P(x) - P(a)\| \le c |x-a| \quad
+        \text{for $x \in M \cap \cball{a}{\rho_0}$} \,.
+    \end{equation}
+    Let $Z = \Tan(M,a) \times (\pgrass{\adim}{\vdim} \cap \{ S : P(a) \circ S = S \})$. For $0 <
+    \epsilon < \infty$ and $0 < \rho < \infty$ let
+    \begin{displaymath}
+        O(\epsilon,\rho) = (\oball{0}{\rho} \times \pgrass{\adim}{\vdim}) \cap \{ (y,S) : \dist(y,
+        \Tan(M,a)) > \epsilon \text{ or } \|S - P(a) \circ S\| > \epsilon \} \,.
+    \end{displaymath}
+    Suppose $(x,S) \in \Gk{M}$, $|r(x-a)| < \rho$, $r \ge \rho/\rho_0$ and $r \ge c \epsilon^{-1}
+    \sup \{ \rho^2, \rho \}$. Then $|x - a| < \rho/r \le \rho_0$, and~\eqref{eq:inclusion:1} together
+    with $S = P(x) \circ S$ gives $\dist(r(x-a), \Tan(M,a)) \le c \rho^2/r \le \epsilon$ and $\|S -
+    P(a) \circ S\| \le \|P(x) - P(a)\| \le c \rho/r \le \epsilon$. Hence $V_r(O(\epsilon,\rho)) = 0$
+    for large~$r$, and $W(O(\epsilon,\rho)) \le \liminf_{i \to \infty} V_{r_i}(O(\epsilon,\rho)) =
+    0$ by~\ref{al:2.6(2)(a)}(c). Taking the union over $\epsilon = 1/l$ and $\rho = l$ for $l = 1,
+    2, \ldots$, we conclude $W((\R^{\adim} \times \pgrass{\adim}{\vdim}) \without Z) = 0$. Since
+    $\Tan(M,a)$ is an $m$~dimensional submanifold of~$\R^{\adim}$, closed in~$\R^{\adim}$, with
+    $\Gk{\Tan(M,a)} = Z$, part~(a) applied to $\Tan(M,a)$ and $\R^{\adim}$ in place of $M$ and~$U$
+    yields $C \in \Var{\vdim}(\Tan(M,a))$ with $j_\# C = W$, and $C \in \VarTan(V,a)$
+    by~\ref{al:3.4}. This proves~(e).
+\end{proof}
+
+\begin{lemma}[new]
+    \label{new:extension}
+    Suppose $g \in \VF(M)$, $G$ is an open subset of~$U$, $\spt g \subseteq G$, and $0 < \epsilon <
+    \infty$. Then there is $\tilde g \in \VF(U)$ with $\spt \tilde g \subseteq G$, $\tilde g | M =
+    g$, and $|\tilde g(y)| \le \sup \{ |g(x)| : x \in M \} + \epsilon$ for $y \in U$.
+\end{lemma}
+
+\begin{proof}
+    Let $c = \sup \{ |g(x)| : x \in M \}$. By~\ref{al:2.5} and the compactness of $\spt g$, there
+    are open subsets $W_1, \ldots, W_N$ of~$\R^{\adim}$ covering $\spt g$ and $G_j \in
+    \espace{W_j}{\R^{\adim}}$ with $G_j | M \cap W_j = g | M \cap W_j$ for $j = 1, \ldots, N$. Set
+    $O = \tbcup_{j=1}^N W_j$. The construction of~\cite[3.1.13]{Federer1969}, applied to the family
+    $\{ W_1, \ldots, W_N \}$, yields a locally finite family of nonnegative functions $\zeta_s \in
+    \espace{O}{\R}$, indexed by $s \in S$, with $\textsum{s \in S}{} \zeta_s(y) = 1$ for $y \in O$
+    and with each $\spt \zeta_s$ contained in $W_{j(s)}$ for some $j(s) \in \{ 1, \ldots, N \}$.
+    Let $G_0(y) = \textsum{s \in S}{} \zeta_s(y) G_{j(s)}(y)$ for $y \in O$, each summand being
+    extended by zero outside $W_{j(s)}$. Then $G_0 \in \espace{O}{\R^{\adim}}$ and $G_0 | M \cap O
+    = g | M \cap O$. The set
+    \begin{displaymath}
+        O' = O \cap G \cap \{ y : |G_0(y)| < c + \epsilon \}
+    \end{displaymath}
+    is open and contains the compact set $\spt g$. Choose $0 < \rho < \infty$ with $\R^{\adim} \cap
+    \{ y : \dist(y, \spt g) \le \rho \} \subseteq O'$. By~\ref{new:cutoff} there is $\zeta \in
+    \dspace{\R^{\adim}}{\R}$ with $0 \le \zeta \le 1$, $\spt \zeta \subseteq O'$ and $\zeta(x) = 1$
+    for $x \in \spt g$. Let $\tilde g(y) = \zeta(y) G_0(y)$ for $y \in O$ and $\tilde g(y) = 0$
+    for $y \in U \without O$. Then $\tilde g \in \VF(U)$, $\spt \tilde g \subseteq G$ and
+    $|\tilde g(y)| \le c + \epsilon$ for $y \in U$. If $x \in M \cap \spt g$, then $\tilde g(x) =
+    G_0(x) = g(x)$; if $x \in (M \cap O) \without \spt g$, then $\tilde g(x) = \zeta(x) g(x) = 0 =
+    g(x)$; if $x \in M \without O$, then $\tilde g(x) = 0 = g(x)$.
+\end{proof}
+
+\begin{lemma}[new]
+    \label{new:first_variation_M}
+    Suppose $V \in \Var{\vdim}(M)$. Then:
+    \begin{enumerate}
+        \item whenever $g \in \VF(U)$, the field $\Tan(M,g)$ belongs to $\VF(M)$, $\spt \Tan(M,g)
+            \subseteq M \cap \spt g$, $|\Tan(M,g)(x)| \le |g(x)|$ for $x \in M$, and
+            \begin{displaymath}
+                \delta(i_\# V)(g) \le \delta V(\Tan(M,g)) + \textint{}{} |g(x)| \, |h(M;x,S)| \ud
+                V(x,S) \,;
+            \end{displaymath}
+        \item $\|\delta V\|(G \cap M) \le \|\delta(i_\# V)\|(G)$ for every open subset~$G$
+            of~$U$;
+        \item $\|\delta(i_\# V)\|(G) \le \|\delta V\|(G \cap M) + \textint{\pi^{-1}[G \cap
+            M]}{} |h(M;x,S)| \ud V(x,S)$ for every open subset~$G$ of~$U$;
+        \item $\|\delta V\|$ is a Radon measure on~$M$ if and only if $\|\delta(i_\# V)\|$ is
+            a~Radon measure on~$U$;
+        \item if $\|\delta V\|$ is a Radon measure on~$M$, then, with the notation of~\ref{al:4.3},
+            \begin{displaymath}
+                \|\delta(i_\# V)\|(B) \le \|\delta V\|(B \cap M) + \textint{\pi^{-1}[B \cap M]}{}
+                |h(M;x,S)| \ud V(x,S) \quad \text{for Borel sets $B \subseteq U$}
+            \end{displaymath}
+            and, for $g \in \VF(U)$,
+            \begin{multline*}
+                \delta(i_\# V)(g) = - \textint{}{} g(x) \bullet h(V;x) \ud \|V\| x - \textint{}{}
+                g(x) \bullet h(M;x,S) \ud V(x,S) \\ + \textint{}{} g(x) \bullet \eta(V;x) \ud
+                \|\delta V\|_{\mathrm{sing}} x \,.
+            \end{multline*}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Suppose $g \in \VF(U)$. By~\ref{new:charts}, $\Tan(M,g) \in \VF(M)$ and $\Nor(M,g) \in
+    \VF^\perp(M)$; since $\Tan(M,g)(x)$ and $\Nor(M,g)(x)$ are orthogonal with sum~$g(x)$, both
+    have length at most $|g(x)|$, and both vanish where $g$ vanishes. The integrand
+    $|g(x)|\,|h(M;x,S)|$ is bounded and vanishes outside the compact set $\pi^{-1}[M \cap \spt g]$
+    by~\ref{new:h_continuous}. Thus~\ref{al:4.4} yields~(a).
+
+    Suppose $G$ is open in~$U$, $g \in \VF(M)$, $\spt g \subseteq G \cap M$, $|g| \le 1$ and $0 <
+    \epsilon < \infty$. Choose $\tilde g$ by~\ref{new:extension}. Then $\Tan(M,\tilde g) = g$,
+    $\Nor(M,\tilde g) = 0$, $\spt \tilde g \subseteq G$ and $|\tilde g| \le 1 + \epsilon$,
+    and~\ref{al:4.4} gives $\delta V(g) = \delta(i_\# V)(\tilde g) \le (1 + \epsilon)
+    \|\delta(i_\# V)\|(G)$. Letting $\epsilon \to 0+$, we obtain $\delta V(g) \le \|\delta(i_\#
+    V)\|(G)$. Taking the supremum over~$g$
+    in~\ref{al:4.2} gives~(b). If $g \in \VF(U)$, $\spt g \subseteq G$ and $|g| \le 1$, then~(a)
+    gives $\delta(i_\# V)(g) \le \|\delta V\|(G \cap M) + \textint{\pi^{-1}[G \cap M]}{}
+    |h(M;x,S)| \ud V(x,S)$, which yields~(c).
+
+    Suppose $\|\delta V\|$ is a Radon measure on~$M$ and $K \subseteq U$ is compact. Choose an
+    open set $G \supseteq K$ whose closure is a compact subset of~$U$; then $\Clos G \cap M$ is
+    compact, and~(c) gives $\|\delta(i_\# V)\|(K) \le \|\delta V\|(\Clos G \cap M) + \bar h(M;
+    \Clos G \cap M) \, \|V\|(\Clos G) < \infty$ by~\ref{new:h_continuous}. Conversely, suppose
+    $\|\delta(i_\# V)\|$ is a Radon measure on~$U$ and $K \subseteq M$ is compact. With $G$ as
+    before, (b) gives $\|\delta V\|(K) \le \|\delta(i_\# V)\|(G) < \infty$. Both measures are Borel
+    regular by~\ref{al:4.2:lem}, which proves~(d).
+
+    Suppose $\|\delta V\|$ is a Radon measure on~$M$, and let $\nu$ be the measure on~$U$ given by
+    $\nu(A) = \|\delta V\|(A \cap M) + \textint{\pi^{-1}[A \cap M]}{} |h(M;x,S)| \ud V(x,S)$ for
+    $A \subseteq U$, the integral being an upper integral. By~\cite[2.4.10]{Federer1969}
+    and~\ref{new:h_continuous}, $\nu$ is a measure over~$U$ for which the Borel sets are
+    measurable, and $\nu(K) < \infty$ for compact $K \subseteq U$. If $B$ is a Borel subset
+    of~$U$, then $\nu(B) = \inf \{ \nu(G) : B \subseteq G,\ G \text{ is open} \}$
+    by~\cite[2.2.2]{Federer1969}, and~(c) and the definition of $\|\delta(i_\# V)\|$
+    in~\ref{al:4.2} yield the inequality in~(e). Suppose $g \in \VF(U)$. Since $\Tan(M,g) \in \VF(M)$, \ref{al:4.3}\eqref{eq:4.3:5}
+    gives
+    \begin{displaymath}
+        \delta V(\Tan(M,g)) = - \textint{}{} \Tan(M,g)(x) \bullet h(V;x) \ud \|V\| x +
+        \textint{}{} \Tan(M,g)(x) \bullet \eta(V;x) \ud \|\delta V\|_{\mathrm{sing}} x \,.
+    \end{displaymath}
+    By~\ref{al:4.3}\eqref{eq:4.3:4} and~\eqref{eq:4.3:1}, $\Tan(M,g)(x) \bullet h(V;x) = g(x)
+    \bullet h(V;x)$ for $\|V\|$ almost all~$x$ and $\Tan(M,g)(x) \bullet \eta(V;x) = g(x) \bullet
+    \eta(V;x)$ for $\|\delta V\|_{\mathrm{sing}}$ almost all~$x$. Since $h(M;x,S) \in \Nor(M,x)$,
+    $\Nor(M,g)(x) \bullet h(M;x,S) = g(x) \bullet h(M;x,S)$ for $(x,S) \in \Gk{M}$. Inserting
+    these identities in~\ref{al:4.4} yields the formula in~(e).
+\end{proof}
+
+\begin{lemma}[new]
+    \label{new:M_4.11}
+    If $V, V_1, V_2, \ldots \in \Var{\vdim}(M)$ and $\lim_{j \to \infty} V_j = V$, then $\|\delta
+    V\|(G) \le \liminf_{j \to \infty} \|\delta V_j\|(G)$ for every open subset~$G$ of~$M$.
+\end{lemma}
+
+\begin{proof}
+    Suppose $g \in \VF(M)$, $\spt g \subseteq G$ and $|g| \le 1$. Each $a \in M$ has an open
+    neighbourhood~$W$ in~$\R^{\adim}$ with $G_W \in \espace{W}{\R^{\adim}}$ such that $G_W | M
+    \cap W = g | M \cap W$, and then $\uD g(x) \circ S = \uD G_W(x) \circ S$ for $(x,S) \in \Gk{M}$
+    with $x \in W$, by~\ref{al:2.5}. Hence $[(x,S) \mapsto (\uD g(x) \circ S) \bullet S]$ is
+    continuous on~$\Gk{M}$; it vanishes outside $\pi^{-1}[\spt g]$, which is compact
+    by~\ref{al:3.1:lem}. By~\ref{al:4.2} and the definition of the weak topology, $\delta V(g) =
+    \lim_{j \to \infty} \delta V_j(g) \le \liminf_{j \to \infty} \|\delta V_j\|(G)$.
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:M_5.1}
+    Suppose $V \in \Var{\vdim}(M)$ and $\|\delta V\|$ is a Radon measure on~$M$. Then:
+    \begin{enumerate}
+        \item $\density^{\vdim}(\|V\|,x)$ exists in~$\R$ for $\|V\|$ almost all $x \in M$, and
+            $\density^{\vdim}(\|V\|,\cdot)$ is $\|V\|$ measurable;
+        \item if $0 \le \Lambda < \infty$, $a \in M \cap \spt \|V\|$, $0 < R < \dist(a, \R^{\adim}
+            \without U)$, $\lambda = \bar h(M; M \cap \cball{a}{R})$ and $\|\delta V\|
+            \cball{a}{r} \le \Lambda \|V\| \cball{a}{r}$ for $0 < r < R$, then $[r \mapsto r^{-\vdim}
+            \|V\| \cball{a}{r} \exp((\Lambda + \lambda) r)]$ is nondecreasing on $\{ r : 0 < r <
+            R \}$, and $\density^{\vdim}(\|V\|,a) \in \R$;
+        \item if $V$ is stationary, then $\density^{\vdim}(\|V\|,x)$ exists in~$\R$ for every $x
+            \in M$, and $\density^{\vdim}(\|V\|,\cdot)$ is upper semicontinuous on~$M$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    By~\ref{new:first_variation_M}(d), $\|\delta(i_\# V)\|$ is a Radon measure on~$U$,
+    and by~\ref{new:inclusion}(b) the densities of $\|V\|$ and $\|i_\# V\|$ agree at the points
+    of~$M$. Thus~(a) follows from~\ref{al:5.1(4)} applied to $i_\# V$.
+
+    Under the hypotheses of~(b), suppose $0 < r < s < R$. By~\ref{new:first_variation_M}(c) with
+    $G = \oball{a}{s}$, and since $|h(M;x,S)| \le \lambda$ for $(x,S) \in \Gk{M}$ with $x \in
+    \cball{a}{R}$,
+    \begin{displaymath}
+        \|\delta(i_\# V)\| \cball{a}{r} \le \|\delta V\|(M \cap \oball{a}{s}) + \lambda \|V\|(M
+        \cap \oball{a}{s}) \,.
+    \end{displaymath}
+    Letting $s \to r+$, we obtain $\|\delta(i_\# V)\| \cball{a}{r} \le \|\delta V\| \cball{a}{r}
+    + \lambda \|V\| \cball{a}{r} \le (\Lambda + \lambda) \|V\| \cball{a}{r}$. Since $a \in \spt
+    \|i_\# V\|$, \ref{al:5.1(3)} applied to $i_\# V$ with $\Lambda + \lambda$ in place of~$\Lambda$
+    yields~(b).
+
+    Suppose $V$ is stationary. If $x \in M \without \spt \|V\|$, then $\density^{\vdim}(\|V\|,x) =
+    0$. If $x \in M \cap \spt \|V\|$, then~(b) with $\Lambda = 0$ shows that
+    $\density^{\vdim}(\|V\|,x)$ exists in~$\R$ and
+    \begin{equation}
+        \label{eq:M_5.1:1}
+        \density^{\vdim}(\|V\|,x) \unitmeasure{\vdim} \le r^{-\vdim} \|V\| \cball{x}{r}
+        \exp(\bar h(M; M \cap \cball{x}{R}) \, r) \quad \text{for $0 < r < R < \dist(x,
+        \R^{\adim} \without U)$} \,.
+    \end{equation}
+    Suppose $a \in M$ and $x_1, x_2, \ldots \in M$ with $\lim_{l \to \infty} x_l = a$. Choose $R$
+    with $0 < 2R < \dist(a, \R^{\adim} \without U)$ and let $\lambda = \bar h(M; M \cap
+    \cball{a}{2R})$. For large~$l$, $|x_l - a| < R$, so $\cball{x_l}{R} \subseteq \cball{a}{2R}$
+    and $R < \dist(x_l, \R^{\adim} \without U)$; hence~\eqref{eq:M_5.1:1}, valid also when $x_l
+    \notin \spt \|V\|$, gives
+    \begin{displaymath}
+        \density^{\vdim}(\|V\|,x_l) \unitmeasure{\vdim} \le r^{-\vdim} \|V\| \cball{a}{r + |x_l -
+        a|} \exp(\lambda r) \quad \text{for $0 < r < R$} \,.
+    \end{displaymath}
+    Letting first $l \to \infty$, using $\|V\| \cball{a}{r} = \lim_{s \to r+} \|V\| \cball{a}{s}$,
+    and then $r \to 0+$, we obtain $\limsup_{l \to \infty} \density^{\vdim}(\|V\|,x_l) \le
+    \density^{\vdim}(\|V\|,a)$, which proves~(c).
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:M_5.5}
+    Suppose $V \in \Var{\vdim}(M)$, $\|\delta V\|$ is a Radon measure on~$M$, and $P = M \cap \{ x
+    : \udensity^{\vdim}(\|V\|,x) > 0 \}$. Then, for $\|V\|$ almost all $a \in P$,
+    \begin{gather*}
+        0 < \density^{\vdim}(\|V\|,a) < \infty \,, \qquad (a, \Tan^{\vdim}(\|V\|,a)) \in \Gk{M} \,,
+        \\
+        V^{(a)}(\beta) = \beta(\Tan^{\vdim}(\|V\|,a)) \quad \text{for $\beta \in
+        \ccspace{\pgrass{\adim}{\vdim}}$} \,.
+    \end{gather*}
+    Moreover $V \restrict \pi^{-1}[P] \in \RVar{\vdim}(M)$, and $V \in \RVar{\vdim}(M)$ if and only
+    if there are sets $A_1, A_2, \ldots \subseteq M$ with $\HM^{\vdim}(A_l) < \infty$ for each~$l$
+    and $\|V\|(M \without \tbcup_{l=1}^\infty A_l) = 0$.
+\end{theorem}
+
+\begin{proof}
+    By~\ref{new:first_variation_M}(d), $\|\delta(i_\# V)\|$ is a Radon measure on~$U$. Since
+    $\|i_\# V\|(U \without M) = 0$ and $U \without M$ is open, $\udensity^{\vdim}(\|i_\#
+    V\|,x) = 0$ for $x \in U \without M$; hence~$P$ is the set of~\ref{al:5.5(1)} for $i_\# V$.
+    By~\ref{new:inclusion}(b), \ref{al:5.5(1)} applied to $i_\# V$ yields, for $\|V\|$ almost all $a
+    \in P$, the first and the third assertion and $\Tan^{\vdim}(\|V\|,a) \in
+    \pgrass{\adim}{\vdim}$. By~\ref{al:3.3}, $V^{(a)}(\pgrass{\adim}{\vdim} \without \{ S : \im S
+    \subseteq \Tan(M,a) \}) = 0$ for $\|V\|$ almost all~$a$, and for such $a \in P$ the Dirac
+    measure $V^{(a)}$ at $\Tan^{\vdim}(\|V\|,a)$ gives $\im \Tan^{\vdim}(\|V\|,a) \subseteq
+    \Tan(M,a)$. By~\ref{new:inclusion}(a), $i_\# (V \restrict \pi^{-1}[P]) = (i_\# V) \restrict (P
+    \times \pgrass{\adim}{\vdim})$, which belongs to $\RVar{\vdim}(U)$ by~\ref{al:5.5(1)}; hence $V
+    \restrict \pi^{-1}[P] \in \RVar{\vdim}(M)$ by~\ref{new:inclusion}(d). The last assertion follows
+    from~\ref{al:5.5(2)} applied to $i_\# V$ and~\ref{new:inclusion}(d), because sets $A_l \subseteq
+    U$ as in~\ref{al:5.5(2)} may be replaced by $A_l \cap M$, as $\|i_\# V\|(U \without M) = 0$.
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:M_compactness}
+    Suppose $G_1, G_2, \ldots$ are open subsets of~$U$ with $M \subseteq \tbcup_{l=1}^\infty G_l$,
+    $c_1, c_2, \ldots$ are nonnegative real numbers, and $\vartheta$ is a positive continuous
+    function on~$M$. Let $\mathcal{V}$ be the set of those $V \in \Var{\vdim}(M)$ for which
+    $(\|V\| + \|\delta V\|)(G_l \cap M) \le c_l$ for $l = 1, 2, \ldots$, and let
+    \begin{gather*}
+        \mathcal{R} = \RVar{\vdim}(M) \cap \mathcal{V} \cap \{ V : \density^{\vdim}(\|V\|,x) \ge
+        \vartheta(x) \text{ for $\|V\|$ almost all $x$} \} \,, \qquad \mathcal{I} =
+        \IVar{\vdim}(M) \cap \mathcal{V} \,.
+    \end{gather*}
+    Then $\mathcal{R}$ and $\mathcal{I}$ are compact subsets of $\Var{\vdim}(M)$.
+\end{theorem}
+
+\begin{proof}
+    Since $U$ is a metric space, it is normal, and $M$ is closed in~$U$. By Tietze's extension
+    theorem, which Federer invokes in~\cite[2.3.6]{Federer1969}, there is a continuous function
+    $\tilde\vartheta : U \to \R$ with $\tilde\vartheta | M = \vartheta$. Let
+    \begin{displaymath}
+        \vartheta'(y) = |\tilde\vartheta(y)| + \inf \{ 1, \dist(y,M) \} \quad \text{for $y \in U$}
+        \,,
+    \end{displaymath}
+    with $\dist(y,\varnothing) = \infty$. Then $\vartheta'$ is continuous, $\vartheta' | M =
+    \vartheta$, and $\vartheta'(y) > 0$ for $y \in U \without M$, because $U \without M$ is open.
+    Hence $\vartheta'$ is a positive continuous function on~$U$, and, since $\|i_\# V\|(U \without
+    M) = 0$ by~\ref{new:inclusion}(b), $\density^{\vdim}(\|i_\# V\|,x) \ge \vartheta'(x)$ for
+    $\|i_\# V\|$ almost all~$x$ if and only if $\density^{\vdim}(\|V\|,x) \ge \vartheta(x)$ for
+    $\|V\|$ almost all~$x$, whenever $V \in \Var{\vdim}(M)$.
+
+    Choose open subsets $W_1, W_2, \ldots$ of~$U$ with compact closures in~$U$ and $U =
+    \tbcup_{s=1}^\infty W_s$, and let $\lambda_s = \bar h(M; M \cap \Clos W_s)$, which is finite
+    by~\ref{new:h_continuous}. The family consisting of the sets $G_l \cap W_s$, with the bounds
+    $(1 + \lambda_s) c_l$, and of the set $U \without M$, with the bound~$0$, is a countable family
+    of open subsets of~$U$ whose union is~$U$. Suppose $V \in \mathcal{R} \cup \mathcal{I}$. Every
+    compact subset of~$M$ is covered by finitely many of the sets $G_l \cap M$, hence $\|\delta
+    V\|$ is a Radon measure on~$M$. By~\ref{new:inclusion}(b) and~\ref{new:first_variation_M}(c),
+    \begin{gather*}
+        (\|i_\# V\| + \|\delta(i_\# V)\|)(G_l \cap W_s) \le (\|V\| + \|\delta V\| + \lambda_s
+        \|V\|)(G_l \cap M) \le (1 + \lambda_s) c_l \,, \\
+        (\|i_\# V\| + \|\delta(i_\# V)\|)(U \without M) = 0 \,.
+    \end{gather*}
+    By~\ref{new:inclusion}(b)(d), $i_\# V$ therefore belongs to the set of~\ref{al:5.6} for this
+    family, these bounds and~$\vartheta'$ if $V \in \mathcal{R}$, and to the set of~\ref{al:6.4}
+    for this family and these bounds if $V \in \mathcal{I}$.
+
+    The sets $\pi^{-1}[G_l \cap M]$ are open and cover~$\Gk{M}$, and $V(\pi^{-1}[G_l \cap M]) \le
+    c_l$ for $V \in \mathcal{R} \cup \mathcal{I}$. By~\ref{al:2.6(2)(a)}(a) and~\ref{new:weak_metric},
+    $\mathcal{R}$ and~$\mathcal{I}$ lie in a compact metrisable subset of $\Var{\vdim}(M)$, so it
+    suffices to show that every sequence $V_1, V_2, \ldots$ in~$\mathcal{R}$, respectively
+    in~$\mathcal{I}$, has a subsequence converging to a member of~$\mathcal{R}$,
+    respectively~$\mathcal{I}$. By~\ref{al:5.6}, respectively~\ref{al:6.4}, we may assume that $W
+    = \lim_{j \to \infty} i_\# V_j$ exists and belongs to $\RVar{\vdim}(U)$ with
+    $\density^{\vdim}(\|W\|,x) \ge \vartheta'(x)$ for $\|W\|$ almost all~$x$, respectively to
+    $\IVar{\vdim}(U)$. Since $\Gk{U} \without \Gk{M}$ is open, \ref{al:2.6(2)(a)}(c) and~\ref{new:inclusion}(a)
+    give $W(\Gk{U} \without \Gk{M}) \le \liminf_{j \to \infty} i_\# V_j(\Gk{U} \without \Gk{M}) =
+    0$, so $W = i_\# V$ for some $V \in \Var{\vdim}(M)$. By~\ref{new:inclusion}(b)(c)(d), $\lim_{j
+    \to \infty} V_j = V$, the varifold~$V$ belongs to $\RVar{\vdim}(M)$, respectively to
+    $\IVar{\vdim}(M)$, and in the first case $\density^{\vdim}(\|V\|,x) \ge \vartheta(x)$ for
+    $\|V\|$ almost all~$x$. Since $\pi^{-1}[G_l \cap M]$ is open, \ref{al:2.6(2)(a)}(c)
+    and~\ref{new:M_4.11} give
+    \begin{displaymath}
+        (\|V\| + \|\delta V\|)(G_l \cap M) \le \liminf_{j \to \infty} \|V_j\|(G_l \cap M) +
+        \liminf_{j \to \infty} \|\delta V_j\|(G_l \cap M) \le c_l \quad \text{for $l = 1, 2,
+        \ldots$} \,. \qedhere
+    \end{displaymath}
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:M_6.5}
+    Suppose $V \in \Var{\vdim}(M)$, $\|\delta V\|$ is a Radon measure on~$M$, $a \in M$,
+    $\density^{\vdim}(\|V\|,a)$ exists and is finite, $\density^{\vdim-1}(\|\delta V\|,a) = 0$, $j
+    : \Tan(M,a) \to \R^{\adim}$ is the inclusion map, and $C \in \VarTan(V,a)$. Then:
+    \begin{enumerate}
+        \item if $\density^{\vdim}(\|V\|,a) > 0$, then for every $0 < R < \infty$ the varifold
+            $(j_\# C) \restrict (\oball{0}{R} \times \pgrass{\adim}{\vdim})$ satisfies the
+            hypotheses of~\ref{al:5.2(2)};
+        \item if $0 < d < \infty$ and $\density^{\vdim}(\|V\| \restrict \{ x :
+            \density^{\vdim}(\|V\|,x) < d \}, a) = 0$, then $C \in \RVar{\vdim}(\Tan(M,a))$ and
+            $\scale{r \#} (j_\# C) = j_\# C$ for $0 < r < \infty$;
+        \item if $V \in \IVar{\vdim}(M)$, then $C \in \IVar{\vdim}(\Tan(M,a))$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    By~\ref{new:first_variation_M}(d), $\|\delta(i_\# V)\|$ is a Radon measure on~$U$. Choose $R_0$
+    with $0 < R_0 < \dist(a, \R^{\adim} \without U)$ and let $\lambda = \bar h(M; M \cap
+    \cball{a}{R_0})$. As in the proof of~\ref{new:M_5.1}(b),
+    \begin{displaymath}
+        \|\delta(i_\# V)\| \cball{a}{r} \le \|\delta V\| \cball{a}{r} + \lambda \|V\| \cball{a}{r}
+        \quad \text{for $0 < r < R_0$} \,.
+    \end{displaymath}
+    Since $\density^{\vdim}(\|V\|,a) < \infty$, $\lim_{r \to 0+} r^{1-\vdim} \|V\| \cball{a}{r} =
+    0$, hence $\density^{\vdim-1}(\|\delta(i_\# V)\|,a) = 0$. By~\ref{new:inclusion}(e), $j_\# C \in
+    \VarTan(i_\# V,a)$, and by~\ref{new:inclusion}(b) the densities in the hypotheses of~(b) agree
+    for $V$ and $i_\# V$. Thus~\ref{al:6.5} applied to $i_\# V$ and $j_\# C$ yields~(a), $j_\# C \in
+    \RVar{\vdim}(\R^{\adim})$ and $\scale{r \#} (j_\# C) = j_\# C$ under the hypotheses of~(b), and
+    $j_\# C \in \IVar{\vdim}(\R^{\adim})$ under the hypothesis of~(c). Since $\Tan(M,a)$ is an
+    $m$~dimensional submanifold of~$\R^{\adim}$, closed in~$\R^{\adim}$, \ref{new:inclusion}(d)
+    applied to $\Tan(M,a)$ and $\R^{\adim}$ in place of $M$ and~$U$ yields~(b) and~(c).
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:M_7.1}
+    Suppose $V \in \Var{\vdim}(M)$, $\|\delta V\|$ is a Radon measure on~$M$, $\phi \in
+    \dspace{U}{\R}$, $\phi \ge 0$, and $A = M \cap \{ x : \phi(x) \udensity^{\vdim}(\|V\|,x) \ge
+    1 \}$. Then $A$ is a Borel set and
+    \begin{multline*}
+        \textint{A}{} \phi \ud \|V\| \le \mathbf{c}_1 \Big( \textint{}{} \phi \ud \|V\|
+        \Big)^{1/\vdim} \Big( \textint{}{} \phi \ud \|\delta V\| + \textint{}{} \phi(x) \,
+        |h(M;x,S)| \ud V(x,S) \\ + \textint{}{} |S(\grad \phi(x))| \ud V(x,S) \Big) \,,
+    \end{multline*}
+    where $\mathbf{c}_1$ is as in~\ref{mr:sec7}.
+\end{theorem}
+
+\begin{proof}
+    By~\ref{new:first_variation_M}(d), $\|\delta(i_\# V)\|$ is a Radon measure on~$U$. Since
+    $\udensity^{\vdim}(\|i_\# V\|,x) = 0$ for $x \in U \without M$, the set~$A$ is the set
+    of~\ref{al:7.1} for $i_\# V$; hence $A$ is a Borel set. Let $\nu$ be as in the proof
+    of~\ref{new:first_variation_M}(e). By~\ref{new:first_variation_M}(e), $\|\delta(i_\# V)\|(B)
+    \le \nu(B)$ for Borel sets $B \subseteq U$. Approximating the continuous function~$\phi$ from
+    below by an increasing sequence of nonnegative Borel step functions and applying Lebesgue's
+    increasing convergence theorem~\cite[2.4.7]{Federer1969} to both measures, we obtain
+    \begin{displaymath}
+        \textint{}{} \phi \ud \|\delta(i_\# V)\| \le \textint{}{} \phi \ud \nu = \textint{}{} \phi
+        \ud \|\delta V\| + \textint{}{} \phi(x) \, |h(M;x,S)| \ud V(x,S) \,,
+    \end{displaymath}
+    the equality by~\cite[2.4.10, 2.4.18]{Federer1969}. By~\ref{new:inclusion}(a)(b), the
+    integrals with respect to $\|i_\# V\|$ and $i_\# V$ in~\ref{al:7.1} equal those with respect to
+    $\|V\|$ and~$V$. Thus~\ref{al:7.1} applied to $i_\# V$ yields the conclusion.
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:M_7.3}
+    Suppose $V \in \Var{\vdim}(M)$, $0 \le \alpha < \infty$, $f \in \dspace{U}{\R}$, $\beta =
+    \vdim/(\vdim-1)$ if $\vdim > 1$, $\udensity^{\vdim}(\|V\|,x) \ge 1$ for $\|V\|$ almost all $x
+    \in M$,
+    \begin{gather*}
+        \delta V(g) \le \alpha \sup \{ |g(x)| : x \in M \} \quad \text{for $g \in \VF(M)$, in case
+        $\vdim = 1$} \,, \\
+        \delta V(g) \le \alpha \Big( \textint{}{} |g|^\beta \ud \|V\| \Big)^{1/\beta} \quad
+        \text{for $g \in \VF(M)$, in case $\vdim > 1$} \,,
+    \end{gather*}
+    and let
+    \begin{gather*}
+        \alpha' = \alpha + \textint{}{} |h(M;x,S)| \ud V(x,S) \quad \text{in case $\vdim = 1$} \,,
+        \\
+        \alpha' = \alpha + \Big( \textint{}{} |h(M;x,S)|^{\vdim} \ud V(x,S) \Big)^{1/\vdim}
+        \quad \text{in case $\vdim > 1$} \,.
+    \end{gather*}
+    Then, with $\mathbf{c}_1$ as in~\ref{mr:sec7},
+    \begin{gather*}
+        (1 - \mathbf{c}_1 \alpha') \sup \{ |f(x)| : x \in \spt \|V\| \} \le \mathbf{c}_1
+        \textint{}{} |S(\grad f(x))| \ud V(x,S) \quad \text{in case $\vdim = 1$} \,, \\
+        (1 - \mathbf{c}_1 \alpha') \Big( \textint{}{} |f|^\beta \ud \|V\| \Big)^{1/\beta} \le
+        \mathbf{c}_1 \textint{}{} |S(\grad f(x))| \ud V(x,S) \quad \text{in case $\vdim > 1$} \,.
+    \end{gather*}
+\end{theorem}
+
+\begin{proof}
+    If $\alpha' = \infty$, there is nothing to prove; suppose $\alpha' < \infty$, and suppose $g \in
+    \VF(U)$. In case $\vdim > 1$, \ref{new:first_variation_M}(a), the hypothesis applied to
+    $\Tan(M,g)$, H\"older's inequality~\cite[2.4.14]{Federer1969} with the exponents $\beta$
+    and~$\vdim$ on~$\Gk{M}$, and $\textint{}{} |g(x)|^\beta \ud V(x,S) = \textint{}{} |g|^\beta \ud
+    \|V\|$~\cite[2.4.18]{Federer1969} give
+    \begin{multline*}
+        \delta(i_\# V)(g) \le \alpha \Big( \textint{}{} |g|^\beta \ud \|V\| \Big)^{1/\beta} +
+        \Big( \textint{}{} |g|^\beta \ud \|V\| \Big)^{1/\beta} \Big( \textint{}{}
+        |h(M;x,S)|^{\vdim} \ud V(x,S) \Big)^{1/\vdim} \\ = \alpha' \Big( \textint{}{} |g|^\beta \ud
+        \|i_\# V\| \Big)^{1/\beta} \,.
+    \end{multline*}
+    In case $\vdim = 1$, the same argument with $|g(x)| \le \sup \{ |g(y)| : y \in U \}$ in place
+    of H\"older's inequality gives $\delta(i_\# V)(g) \le \alpha' \sup \{ |g(y)| : y \in U \}$.
+    By~\ref{new:inclusion}(a)(b), the density hypothesis, the support and the integrals
+    in~\ref{al:7.3} are the same for $i_\# V$ as for~$V$. Thus~\ref{al:7.3} applied to $i_\# V$
+    with $\alpha'$ in place of~$\alpha$ yields the conclusion.
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:RT_open}
+    Corresponding to every $\epsilon$ with $0 < \epsilon < 1$ there is $\eta > 0$ with the
+    following property. Suppose $U$ is an open subset of~$\R^{\adim}$, $0 < R < \infty$, $0 < d <
+    \infty$, $V \in \Var{\vdim}(U)$, $a \in \spt \|V\|$, $\oball{a}{R} \subseteq U$,
+    \begin{gather*}
+        \udensity^{\vdim}(\|V\|,x) \ge d \quad \text{for $\|V\|$ almost all $x \in \oball{a}{R}$}
+        \,, \qquad \|V\| \oball{a}{R} \le (1 + \eta) d \unitmeasure{\vdim} R^{\vdim} \,, \\
+        \delta V(g) \le \eta d^{1/p} R^{\vdim/p - 1} \Big( \textint{}{} |g|^q \ud \|V\| \Big)^{1/q}
+        \quad \text{for $g \in \VF(U)$ with $\spt g \subseteq \oball{a}{R}$} \,.
+    \end{gather*}
+    Then there are $T \in \pgrass{\adim}{\vdim}$ and a~continuously differentiable map $F : \im T
+    \to \R^{\adim}$ such that $T \circ F = \id{\im T}$,
+    \begin{gather*}
+        \|\uD F(y) - \uD F(z)\| \le \epsilon (|y - z|/R)^{1 - \vdim/p} \quad \text{for $y, z \in \im
+        T$} \,, \\
+        \oball{a}{(1 - \epsilon) R} \cap \spt \|V\| = \oball{a}{(1 - \epsilon) R} \cap \im F \,.
+    \end{gather*}
+\end{theorem}
+
+\begin{proof}
+    Let $\eta$ be as in~\ref{al:8.RT} for~$\epsilon$. Let $O = \oball{a}{R} \times
+    \pgrass{\adim}{\vdim}$ and let $W$ be the measure on $\R^{\adim} \times \pgrass{\adim}{\vdim}$
+    given by $W(A) = V(A \cap O)$ for $A \subseteq \R^{\adim} \times \pgrass{\adim}{\vdim}$. If $A
+    \subseteq \R^{\adim} \times \pgrass{\adim}{\vdim}$ and $B$ is a Borel subset of $U \times
+    \pgrass{\adim}{\vdim}$ with $A \cap O \subseteq B$ and $V(B) = V(A \cap O)$, then $B \cup
+    ((\R^{\adim} \times \pgrass{\adim}{\vdim}) \without O)$ is a Borel set containing~$A$ whose
+    $W$~measure is at most $W(A)$; hence $W$ is Borel regular. Since $W(\R^{\adim} \times
+    \pgrass{\adim}{\vdim}) = \|V\| \oball{a}{R} < \infty$, $W \in \Var{\vdim}(\R^{\adim})$, and
+    $\|W\|(A) = \|V\|(A \cap \oball{a}{R})$ for $A \subseteq \R^{\adim}$. Since $\oball{a}{R}$ is
+    open, $\oball{a}{R} \cap \spt \|W\| = \oball{a}{R} \cap \spt \|V\|$, $a \in \spt \|W\|$, and
+    $\udensity^{\vdim}(\|W\|,x) = \udensity^{\vdim}(\|V\|,x)$ for $x \in \oball{a}{R}$. If $g \in
+    \VF(\R^{\adim})$ and $\spt g \subseteq \oball{a}{R}$, then $g | U \in \VF(U)$ and the integrands
+    in~\ref{al:4.2:lem} vanish outside $\spt g \times \pgrass{\adim}{\vdim} \subseteq O$, so
+    $\delta W(g) = \delta V(g | U)$ and $\textint{}{} |g|^q \ud \|W\| = \textint{}{} |g|^q \ud
+    \|V\|$. Thus $W$ satisfies the hypotheses of~\ref{al:8.RT}, and its conclusion for~$W$ is the
+    conclusion for~$V$, because $\oball{a}{(1-\epsilon)R} \subseteq \oball{a}{R}$.
+\end{proof}
+
+\begin{theorem}[new]
+    \label{new:RT_M}
+    Corresponding to every $\epsilon$ with $0 < \epsilon < 1$ there is $\eta > 0$ with the
+    following property. Suppose $0 < R < \infty$, $0 < d < \infty$, $V \in \Var{\vdim}(M)$, $a \in
+    \spt \|V\|$, $\oball{a}{R} \subseteq U$,
+    \begin{gather*}
+        \udensity^{\vdim}(\|V\|,x) \ge d \quad \text{for $\|V\|$ almost all $x \in M \cap
+        \oball{a}{R}$} \,, \qquad \|V\| \oball{a}{R} \le (1 + \eta) d \unitmeasure{\vdim}
+        R^{\vdim} \,, \\
+        \delta V(g) \le \eta d^{1/p} R^{\vdim/p - 1} \Big( \textint{}{} |g|^q \ud \|V\| \Big)^{1/q}
+        \quad \text{for $g \in \VF(M)$ with $\spt g \subseteq \oball{a}{R}$} \,, \\
+        R \, \bar h(M; M \cap \oball{a}{R}) \le \eta \,.
+    \end{gather*}
+    Then there are $T \in \pgrass{\adim}{\vdim}$ and a~continuously differentiable map $F : \im T
+    \to \R^{\adim}$ such that $T \circ F = \id{\im T}$,
+    \begin{gather*}
+        \|\uD F(y) - \uD F(z)\| \le \epsilon (|y - z|/R)^{1 - \vdim/p} \quad \text{for $y, z \in \im
+        T$} \,, \\
+        \oball{a}{(1 - \epsilon) R} \cap \spt \|V\| = \oball{a}{(1 - \epsilon) R} \cap \im F \,.
+    \end{gather*}
+\end{theorem}
+
+\begin{proof}
+    Let $\eta_0$ be the number~$\eta$ of~\ref{new:RT_open} for~$\epsilon$, and let
+    \begin{displaymath}
+        \eta = \inf \{ 1, \eta_0 \} \big/ \big( 1 + (2 \unitmeasure{\vdim})^{1/p} \big) \,.
+    \end{displaymath}
+    Suppose $V$ satisfies the hypotheses with this~$\eta$, and let $\lambda = \bar h(M; M \cap
+    \oball{a}{R})$, so that $R \lambda \le \eta$. Suppose $g \in \VF(U)$ and $\spt g \subseteq
+    \oball{a}{R}$. By~\ref{new:first_variation_M}(a), $\Tan(M,g) \in \VF(M)$, $\spt \Tan(M,g)
+    \subseteq \oball{a}{R}$ and $|\Tan(M,g)| \le |g|$, and $|g(x)| \, |h(M;x,S)| \le \lambda
+    |g(x)|$ for $(x,S) \in \Gk{M}$ with $x \in \oball{a}{R}$. H\"older's
+    inequality~\cite[2.4.14]{Federer1969} and $\|V\| \oball{a}{R} \le 2 d \unitmeasure{\vdim}
+    R^{\vdim}$ give
+    \begin{displaymath}
+        \textint{\oball{a}{R}}{} |g| \ud \|V\| \le \Big( \textint{}{} |g|^q \ud \|V\| \Big)^{1/q}
+        (2 d \unitmeasure{\vdim} R^{\vdim})^{1/p} \,.
+    \end{displaymath}
+    Hence, by~\ref{new:first_variation_M}(a) and~\cite[2.4.18]{Federer1969},
+    \begin{multline*}
+        \delta(i_\# V)(g) \le \big( \eta + R \lambda (2 \unitmeasure{\vdim})^{1/p} \big) d^{1/p}
+        R^{\vdim/p - 1} \Big( \textint{}{} |g|^q \ud \|V\| \Big)^{1/q} \\ \le \eta_0 d^{1/p}
+        R^{\vdim/p - 1} \Big( \textint{}{} |g|^q \ud \|i_\# V\| \Big)^{1/q} \,.
+    \end{multline*}
+    By~\ref{new:inclusion}(b), $a \in \spt \|i_\# V\|$, the density hypothesis holds for $\|i_\#
+    V\|$ almost all $x \in \oball{a}{R}$, because $\udensity^{\vdim}(\|i_\# V\|,x) =
+    \udensity^{\vdim}(\|V\|,x)$ for $x \in M$ and $\|i_\# V\|(U \without M) = 0$, and $\|i_\# V\|
+    \oball{a}{R} \le (1 + \eta_0) d \unitmeasure{\vdim} R^{\vdim}$. Thus~\ref{new:RT_open} applied
+    to $i_\# V$ yields the conclusion, since $\spt \|i_\# V\| = \spt \|V\|$.
+\end{proof}
+
+\begin{corollary}[new]
+    \label{new:M_8.1(1)}
+    Suppose $V \in \Var{\vdim}(M)$, $G$ is an open subset of~$U$, $0 \le \alpha < \infty$, $0 < d
+    < \infty$,
+    \begin{displaymath}
+        \delta V(g) \le \alpha \Big( \textint{}{} |g|^q \ud \|V\| \Big)^{1/q} \quad \text{for $g \in
+        \VF(M)$ with $\spt g \subseteq G$} \,,
+    \end{displaymath}
+    and $\udensity^{\vdim}(\|V\|,x) \ge d$ for $\|V\|$ almost all $x \in G \cap M$. Then the set
+    of those $b \in G \cap \spt \|V\|$ for which there are $T \in \pgrass{\adim}{\vdim}$, $0 < R <
+    \infty$ and a~continuously differentiable map $F : \im T \to \R^{\adim}$ with $T \circ F =
+    \id{\im T}$,
+    \begin{displaymath}
+        \|\uD F(y) - \uD F(z)\| \le (|y - z|/R)^{1 - \vdim/p} \quad \text{for $y, z \in \im T$} \,,
+        \qquad \oball{b}{R} \cap \spt \|V\| = \oball{b}{R} \cap \im F \,,
+    \end{displaymath}
+    is dense in $G \cap \spt \|V\|$.
+\end{corollary}
+
+\begin{proof}
+    Suppose $b_0 \in G \cap \spt \|V\|$ and $0 < \rho < \infty$ with $\cball{b_0}{\rho} \subseteq
+    G$. Let $G' = \oball{b_0}{\rho}$, $\lambda = \bar h(M; M \cap \cball{b_0}{\rho})$, which is
+    finite by~\ref{new:h_continuous}, and $\alpha' = \alpha + \lambda \|V\|(\cball{b_0}{\rho})^{1/p}$.
+    If $g \in \VF(U)$ and $\spt g \subseteq G'$, then~\ref{new:first_variation_M}(a), the
+    hypothesis applied to $\Tan(M,g)$, and H\"older's inequality~\cite[2.4.14, 2.4.18]{Federer1969}
+    give
+    \begin{displaymath}
+        \delta(i_\# V)(g) \le \alpha \Big( \textint{}{} |g|^q \ud \|V\| \Big)^{1/q} + \lambda
+        \textint{G'}{} |g| \ud \|V\| \le \alpha' \Big( \textint{}{} |g|^q \ud \|i_\# V\|
+        \Big)^{1/q} \,.
+    \end{displaymath}
+    Let $W \in \Var{\vdim}(\R^{\adim})$ be obtained from $i_\# V$ and~$G'$ as $W$ is obtained
+    from~$V$ and $\oball{a}{R}$ in the proof of~\ref{new:RT_open}. Then $G' \cap \spt \|W\| = G'
+    \cap \spt \|V\|$, $\udensity^{\vdim}(\|W\|,x) \ge d$ for $\|W\|$ almost all $x \in G'$, and
+    $\delta W(g) \le \alpha' (\textint{}{} |g|^q \ud \|W\|)^{1/q}$ for $g \in \VF(\R^{\adim})$ with
+    $\spt g \subseteq G'$. Let $\eta$ be as in~\ref{al:8.RT} for $\epsilon = 1/2$.
+    By~\ref{al:8.1(1)} applied to $W$, $G'$ and~$\alpha'$, there are $b \in G' \cap \spt \|V\|$,
+    $0 < R_1 < \infty$ and $0 < d' < \infty$ such that the hypotheses of~\ref{al:8.RT} hold for~$W$
+    with $a$, $R$, $d$ replaced by $b$, $R_1$, $d'$. By~\ref{al:8.RT} there are $T$ and~$F$ with
+    $T \circ F = \id{\im T}$, $\|\uD F(y) - \uD F(z)\| \le 2^{-1} (|y-z|/R_1)^{1 - \vdim/p}$ for
+    $y, z \in \im T$, and $\oball{b}{R_1/2} \cap \spt \|W\| = \oball{b}{R_1/2} \cap \im F$. Let $R
+    = \inf \{ R_1/2, \rho - |b - b_0| \}$. Then $\oball{b}{R} \subseteq G'$, so $\oball{b}{R} \cap
+    \spt \|V\| = \oball{b}{R} \cap \im F$, and $(|y - z|/R_1)^{1 - \vdim/p} \le (|y - z|/R)^{1 -
+    \vdim/p}$. Hence $b$ belongs to the set of the conclusion, and $|b - b_0| < \rho$. Since
+    $\rho$ may be arbitrarily small, the conclusion follows.
+\end{proof}
+
+\begin{lemma}[new]
+    \label{new:Phi}
+    Suppose $\Phi$, $V$, $\delta(V,\Phi)$ and $V_\Phi$ are as in~\ref{al:4.9}, and let
+    $\|\delta(V,\Phi)\|$ be defined from $\delta(V,\Phi)$ as $\|\delta V\|$ is defined from $\delta
+    V$ in~\ref{al:4.2}. Then:
+    \begin{enumerate}
+        \item $\|\delta V_\Phi\|(G) \le \|\delta(V,\Phi)\|(G) + \textint{G}{} |\grad \Phi| \ud
+            \|V\|$ and $\|\delta(V,\Phi)\|(G) \le \|\delta V_\Phi\|(G) + \textint{G}{} |\grad
+            \Phi| \ud \|V\|$ for every open subset~$G$ of~$M$; in particular $\|\delta
+            (V,\Phi)\|$ is a Radon measure on~$M$ if and only if $\|\delta V_\Phi\|$ is;
+        \item for $x \in M$, $\udensity^{\vdim}(\|V_\Phi\|,x) = \Phi(x)
+            \udensity^{\vdim}(\|V\|,x)$, $\Tan^{\vdim}(\|V_\Phi\|,x) = \Tan^{\vdim}(\|V\|,x)$,
+            $\density^{\vdim}(\|V_\Phi\|,x) = \Phi(x) \density^{\vdim}(\|V\|,x)$ whenever the
+            right side exists, and $V_\Phi^{(x)} = V^{(x)}$ whenever the right side is defined
+            in~\ref{al:3.3};
+        \item $V \in \RVar{\vdim}(M)$ if and only if $V_\Phi \in \RVar{\vdim}(M)$;
+        \item if $\|\delta(V,\Phi)\|$ is a Radon measure on~$M$ and $P = M \cap \{ x :
+            \udensity^{\vdim}(\|V\|,x) > 0 \}$, then $V \restrict \pi^{-1}[P] \in \RVar{\vdim}(M)$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    By~\ref{al:4.9(1)}, $\delta V_\Phi(g) = \delta(V,\Phi)(g) - \textint{}{} g(x) \bullet \grad
+    \Phi(x) \ud \|V\| x$ for $g \in \VF(M)$, and $|g(x) \bullet \grad \Phi(x)| \le |\grad \Phi(x)|$
+    whenever $|g| \le 1$; taking suprema as in~\ref{al:4.2} gives the inequalities of~(a). Since
+    $\grad \Phi$ is continuous, $\textint{K}{} |\grad \Phi| \ud \|V\| < \infty$ for compact $K
+    \subseteq M$, which yields the last assertion of~(a). By~\ref{al:4.9}, $\|V_\Phi\| = \|V\|
+    \restrict \Phi$. Suppose $x \in M$, and let $\Phi_-(r)$ and $\Phi_+(r)$ be the infimum and the
+    supremum of~$\Phi$ on $M \cap \cball{x}{r}$; by continuity, both tend to $\Phi(x) > 0$ as $r
+    \to 0+$. For $A \subseteq U$, $0 < r < \dist(x, \R^{\adim} \without U)$ and $\beta \in
+    \ccspace{\pgrass{\adim}{\vdim}}$ with $\beta \ge 0$,
+    \begin{gather*}
+        \Phi_-(r) \, (\|V\| \restrict A) \cball{x}{r} \le (\|V_\Phi\| \restrict A) \cball{x}{r}
+        \le \Phi_+(r) \, (\|V\| \restrict A) \cball{x}{r} \,, \\
+        \Phi_-(r) \textint{\pi^{-1}[\cball{x}{r}]}{} \beta(S) \ud V(y,S) \le
+        \textint{\pi^{-1}[\cball{x}{r}]}{} \beta(S) \ud V_\Phi(y,S) \le \Phi_+(r)
+        \textint{\pi^{-1}[\cball{x}{r}]}{} \beta(S) \ud V(y,S) \,.
+    \end{gather*}
+    The first line with $A = U$ gives the assertions on $\udensity^{\vdim}$ and $\density^{\vdim}$.
+    With $A = U \without S$ for $S \subseteq U$, it shows that $\density^{\vdim}(\|V_\Phi\|
+    \restrict U \without S, x) = 0$ if and only if $\density^{\vdim}(\|V\| \restrict U \without S,
+    x) = 0$, whence $\Tan^{\vdim}(\|V_\Phi\|,x) = \Tan^{\vdim}(\|V\|,x)$ by~\ref{al:2.8(1)}. The
+    two lines together, and the decomposition $\beta = \sup \{ \beta, 0 \} - \sup \{ -\beta, 0
+    \}$, give $V_\Phi^{(x)} = V^{(x)}$ whenever $V^{(x)}$ is defined. This proves~(b). Part~(c) follows from~(b) and the criterion~\ref{al:3.5(1)}(a), since $\|V\|$
+    and $\|V_\Phi\|$ have the same null sets. Under the hypotheses of~(d), $\|\delta V_\Phi\|$ is a
+    Radon measure by~(a), $P = M \cap \{ x : \udensity^{\vdim}(\|V_\Phi\|,x) > 0 \}$ by~(b),
+    and~\ref{new:M_5.5} gives $V_\Phi \restrict \pi^{-1}[P] \in \RVar{\vdim}(M)$. Since $V
+    \restrict \pi^{-1}[P] = (V_\Phi \restrict \pi^{-1}[P])_{1/\Phi}$, part~(c) applied with $1/\Phi$
+    in place of~$\Phi$ yields~(d).
+\end{proof}
+
+\begin{remark}
+    \label{rem:sec9}
+    Allard asserts in~\cite[section~1]{Allard1972} that, by the isometric embedding theorem of
+    Nash, the theorems of the paper hold, suitably reformulated, for varifolds in a~Riemannian
+    manifold. This generality lies outside the aim of the present note, which treats varifolds in
+    submanifolds of~$\R^{\adim}$ in the sense of~\cite[3.1.19]{Federer1969}. The lemmas \ref{al:5.2(1)}--\ref{al:5.4},
+    \ref{al:6.1}--\ref{al:6.3}, \ref{al:7.5(1)}--\ref{al:7.5(6)} and~\ref{al:8.2}--\ref{al:8.19},
+    and the corollaries~\ref{al:8.1(3)} and~\ref{al:8.1(5)}, serve the proofs of the principal
+    theorems or concern subsets and varifolds of~$\R^{\adim}$; their analogues in~$M$ follow
+    from~\ref{new:first_variation_M} in the same way, but are not needed for the entries of this
+    section and are not stated. Allard's assertion in~\cite[4.9]{Allard1972} that the theory
+    applies to $\delta(\cdot,\Phi)$ with obvious adjustments is made precise by~\ref{new:Phi}: each
+    entry of this section applies to $V_\Phi$, whose density, tangent measures and rectifiability
+    determine those of~$V$.
+\end{remark}

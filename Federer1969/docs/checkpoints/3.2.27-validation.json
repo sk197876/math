@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.27",
+  "theory_modules": 19,
+  "public_exports": 19,
+  "regressions": 2,
+  "regression_support_lemmas": 1,
+  "scope": "Federer 3.2.27, pp. 262–263, with a necessary local correction to its upper bound. The actual finite coordinate projection masses satisfy the square-root sum-of-squares lower bound and coordinate-sum upper bound on every Hausdorff-measurable finite (H^m,m)-rectifiable W in R^n, m<=n, in all natural degrees. The lower bound keeps arbitrary-source scope whenever the displayed actual integrals exist; their nonnegativity and finiteness are derived. A genuinely one-rectifiable nonmeasurable two-sheet set with finite outer length has actual coordinate masses one and zero but outer length greater than one, disproving the printed unrestricted upper bound.",
+  "proof_route": "Specify the actual coordinate counting integral laws independently. State absolute orthonormal-coordinate replacement laws and prove a local witness by finite basis synthesis, norm preservation by Parseval and contraction by coordinate absolute value. Finite source mass proves L1 membership; existing opaque vector integration and continuous dual evaluation give actual finite masses and both bounds. Identify coordinate projection norms through the actual injection, exterior adjoint and one-dimensional target top power. Extend actual projection multiplicity integrability to completed measurable sources using a Borel sandwich and exact fibres outside its null projected excess. Apply the actual 3.2.20 area formula and 3.2.25 orientation. For the arbitrary-source lower bound and finiteness, use true rectifiable Borel measure hulls and actual fibre monotonicity without assuming hull differences null. Prove the local upper-bound counterexample using 2.2.4 on the unit interval, complementary subsets on two parallel segments, closed-segment measure splitting, strict finite regular-measure split excess, actual univalent horizontal fibres and vertical counts supported on two null target points.",
+  "source_correction": "No working-erratum entry corrects the statement of 3.2.27. The Hausdorff-measurability condition on the upper bound is a proved local correction, justified by the actual two-sheet counterexample. The preceding p. 262 line 14 correction to 3.2.20 is retained in the area-formula adapters.",
+  "audit": {
+    "changed_modules": 21,
+    "affected_modules": 21,
+    "entries": 19136,
+    "old_entries": 19084,
+    "audited": 179,
+    "audited_old": 127,
+    "audited_new": 52,
+    "unresolved_names": 0,
+    "closed": 3,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "coverage_qualification": "The deferred 2.10.46 remains deferred. Items 3.2.28–3.2.49 remain pending; unregistered drafts are not certified here."
+}

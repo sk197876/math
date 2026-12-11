@@ -1,0 +1,47 @@
+{
+  "item": "2.10.27",
+  "scope": "Original sharp Euclidean spherical section inequality in all nonnegative real degrees; cited Ward example remains pending",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 30,
+    "affected_modules": 30,
+    "entries": 28100,
+    "old_entries": 28039,
+    "audited": 61,
+    "audited_old": 0,
+    "audited_new": 61,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 29,
+  "new_regressions": 3,
+  "source_route": [
+    "specify the exact real-degree profile values before existence and opaque selection",
+    "reuse Gaussian product integrability to prove finite coordinate-power ball integrability",
+    "reuse the original polar formula and actual sphere-coordinate Gamma moment from 3.2.13",
+    "prove the radial and symmetric scalar power integrals at zero by increasing finite segments and reflection",
+    "reuse scalar-coordinate product measure and function Fubini",
+    "reuse actual Gamma recurrence and original alpha normalization",
+    "reuse Lebesgue translation and positive homothety for arbitrary centres and radii",
+    "reuse the natural-degree profile at degree zero and exact values at radius zero",
+    "reuse positive-radius tangent enlargement, actual source-ball diameter, indexed cover sums and increasing cutoffs"
+  ],
+  "coverage_qualification": "All three original section and product inequalities now hold in the full nonnegative real degree range. The two Hausdorff inequalities were registered and validated with 2.10.45. This supplement completes the sharp spherical inequality with constant one, every natural coordinate dimension, arbitrary source sets and infinite masses. The cited Ward counterexample remains pending, so the whole item is not declared complete. Explicit user omissions remain.",
+  "source_correction_added": false
+}

@@ -1,0 +1,58 @@
+{
+  "item": "4.2.7 and 4.2.12",
+  "status": "complete",
+  "scope": "Federer 4.2.7, pp. 404-405, with 0^{-m} = oo also for m = 0: (1) for a Radon measure rho over R^n, int_A int (u_m o tau_a)^{-m} drho dL^n a = C(n,m) rho(R^n) L^n(A); (2) for Radon measures rho_i and integers 0 <= m_i <= n (i = 1, ..., k), the set of the a in A with int (u_(m_i) o tau_a)^{-m_i} drho_i <= k C(n,m_i) rho_i(R^n) for every i has positive L^n measure. Federer 4.2.12, p. 409: if E is a subset of R^n, I^m_1(E) = 0 and 0 < m < n, then H^m(sigma_m[g(E) n dmn sigma_m]) = 0 for theta_n x L^n almost all isometries g = tau_a o t.",
+  "modules_in_dependency_order": [
+    "CubicalProjectionNullHaar",
+    "CubicalProjectionNullPullback",
+    "CubicalProjectionNullChamber",
+    "CubicalProjectionNull",
+    "CubicalRetractionIntegralWeight",
+    "CubicalRetractionIntegralSimplex",
+    "CubicalRetractionIntegralChamber",
+    "CubicalRetractionIntegralCube",
+    "CubicalRetractionIntegralPeriodic",
+    "CubicalRetractionIntegralThreshold",
+    "CubicalRetractionIntegral"
+  ],
+  "leaf_modules": [
+    "CubicalProjectionNull",
+    "CubicalRetractionIntegral"
+  ],
+  "endpoints": [
+    "Federer.CubicalRetractionIntegralPeriodic.cubical_periodic_weight_integral",
+    "Federer.CubicalRetractionIntegralThreshold.measure_threshold_strict_integral",
+    "Federer.CubicalRetractionIntegral.federer_4_2_7_1",
+    "Federer.CubicalRetractionIntegral.federer_4_2_7_2",
+    "Federer.CubicalProjectionNull.federer_4_2_12"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 11,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The two leaves, found with rocq dep, close over all 11 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 11,
+      "affected_modules": 11,
+      "entries": 37042,
+      "old_entries": 37037,
+      "audited": 5,
+      "audited_old": 0,
+      "audited_new": 5,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in other registered modules, and none matches an old unqualified entry of tests/Assumptions.v; the short names shared with registered modules are Local Notation. Every declaration of the new modules carries a Source for comment. The audit shows only the boolp axioms. The build used make -j2 and the audit one worker because of the memory limits of the machine. The checkpoint records no correction of the printed text of 4.2.7 or 4.2.12."
+}

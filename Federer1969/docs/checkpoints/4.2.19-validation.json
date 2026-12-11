@@ -1,0 +1,67 @@
+{
+  "item": "4.2.19",
+  "status": "complete, unconditional",
+  "scope": "Federer 4.2.19, pp. 415-417, the straightening lemma: for R in I_m(R^n), delta > 0, and m = 0 or dR in P_(m-1)(R^n), there are S in I_(m+1)(R^n) and a diffeomorphism g of class 1 of R^n onto R^n with g# R - dS in P_m(R^n), N(S) < delta, spt S in {x : dist(x, spt R) <= delta}, Lip(g) <= 1 + delta, Lip(g^-1) <= 1 + delta, |g(x) - x| <= delta, and g(x) = x for x in spt dR or dist(x, spt R) >= delta. The statement is polyhedral_straightening_4_2_19_statement, split by degree; federer_4_2_19_of_deformation proves it under the statement of 4.2.9 in degree m, and federer_4_2_19 m : polyhedral_straightening_4_2_19_statement h2 n m discharges that hypothesis by federer_4_2_9. The proof follows pp. 416-417: the local step at ||R|| almost all points (4.1.28, 3.2.29, 2.10.19(4), 3.1.23 and a support-controlled form of corollary (b) of 4.2.10), a finite disjoint family of balls from 2.8.18, the composite of the local diffeomorphisms, and the final application of 4.2.9 (1), (2), (4), (6) and (8).",
+  "comment_corrections": [
+    {
+      "consumers": "no registered module imports it; the new modules PolyhedralStraighteningFinal and PolyhedralStraighteningPlane do, and were compiled in the same build"
+    }
+  ],
+  "modules_in_dependency_order": [
+    "PolyhedralStraighteningStatement",
+    "PolyhedralStraighteningZero",
+    "PolyhedralStraighteningFinal",
+    "PolyhedralStraighteningReduction",
+    "PolyhedralStraighteningGluing",
+    "PolyhedralStraighteningPlane",
+    "PolyhedralStraighteningLocalStatement",
+    "PolyhedralStraighteningFamily",
+    "PolyhedralStraighteningCovering",
+    "PolyhedralStraighteningGoodPoints",
+    "PolyhedralStraighteningDensity",
+    "PolyhedralStraighteningLocalBall",
+    "PolyhedralStraighteningLocalStep",
+    "PolyhedralStraighteningTheorem"
+  ],
+  "leaf_modules": [
+    "PolyhedralStraighteningTheorem"
+  ],
+  "endpoints": [
+    "Federer.PolyhedralStraighteningTheorem.federer_4_2_19",
+    "Federer.PolyhedralStraighteningTheorem.federer_4_2_19_of_deformation",
+    "Federer.PolyhedralStraighteningZero.federer_4_2_19_zero",
+    "Federer.PolyhedralStraighteningReduction.polyhedral_straightening_of_covering",
+    "Federer.PolyhedralStraighteningCovering.polyhedral_straightening_covering_of_local",
+    "Federer.PolyhedralStraighteningLocalStep.straightening_local_step",
+    "Federer.PolyhedralStraighteningPlane.straightening_affine_plane_ball_approximation"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 15,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 14 new modules and over IntegralIsoperimetricClosure."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 15,
+      "affected_modules": 15,
+      "entries": 37098,
+      "old_entries": 37091,
+      "audited": 10,
+      "audited_old": 3,
+      "audited_new": 7,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 47 short names shared with registered modules are Local Notation in the new modules), and none matches an old unqualified entry of tests/Assumptions.v. Every Definition, Lemma, Theorem and Record of the new modules carries a Source for comment. The audit shows only the boolp axioms."
+}

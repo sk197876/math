@@ -1,0 +1,622 @@
+@@ Federer.MeasureAlmostUP :: measure_almost_everywhere_on
+> Definition measure_almost_everywhere_on
+The proposition `measure_almost_everywhere_on mu A P` states that $\mu$~almost all points of~$A$
+belong to~$P$~\cite[2.3.1]{Federer1969}. In~\ref{@hsys_essentially_bounded@}
+and~\ref{@hsys_theorem_4_7_statement@} it expresses assertions for $\LM^n$~almost all points of
+a~set.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A P : set X) : Prop := mu (A `\` P) = 0.
+For subsets $A$ and~$P$ of~$X$ the proposition states that $\mu ( A \without P ) = 0$. No
+measurability is required.
+
+@@ Federer.TotalScalarLpUP :: total_scalar_function
+> Definition total_scalar_function
+A~function $f : X \to \R$ as an~everywhere defined partial function with values in~$\R$, normed
+by the absolute value.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (f : X -> R) :
+The function~$f$ maps~$X$ into~`R`.
+
+> partial_function X (real_norm_metric_space (scalar_absolute_value_norm R)) :=
+The value is a~partial function of~$X$ into `real_norm_metric_space (scalar_absolute_value_norm
+R)`, which is~$\R$ with the distance $|x - y|$ of the norm $[ x \mapsto |x| ]$.
+
+> partial_function_total f.
+The value is `partial_function_total f`, the partial function with the graph $\{ (x,y) : f(x) = y
+\}$.
+
+@@ Federer.TotalScalarLpUP :: total_scalar_lp_norm
+> Definition total_scalar_lp_norm
+The number $\Lpnorm{\mu}{p}{f}$ of~\cite[2.4.12]{Federer1969} for a~function $f : X \to \R$ and
+an~extended real exponent~$p$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (p : \bar R)
+The exponent~$p$ is an~extended real number.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> measure_exponent_norm mu (total_scalar_function f) p.
+The value is the extended real number `measure_exponent_norm` of~$f$, regarded as a~partial
+function by `total_scalar_function`, with the exponent~$p$.
+
+@@ Federer.TotalScalarLpUP :: total_scalar_lp
+> Definition total_scalar_lp
+The set of the functions $f : X \to \R$ belonging to the Lebesgue space $\Lp{p}(\mu) = \mathbf{A}(\mu,\R)
+\cap \{ f : \text{$\Lpnorm{\mu}{p}{f} < \infty$ and $f$ is countably $\mu$~measurable} \}$
+of~\cite[2.4.12]{Federer1969}. Only functions defined at every point of~$X$ are considered;
+Federer's list of errata replaces $\Lp{p}(\mu)$ by $\Lp{p}(\mu) \cap \{ f : \dmn f = X \}$
+in~\cite[2.5.7]{Federer1969}. The set enters the Sobolev spaces of~\ref{@is_sobolev_derivative_family@}
+and~\ref{@is_vector_sobolev_map@}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (p : \bar R) : set (X -> R) :=
+The exponent~$p$ is an~extended real number, and the value is a~set of functions of~$X$
+into~`R`.
+
+> [set f | 1 <= p /\ is_measure_measurable_function mu (total_scalar_function f) /\
+> total_scalar_lp_norm mu p f < +oo /\
+> is_countably_measure_measurable_function mu
+> (0%R : real_norm_metric_space (scalar_absolute_value_norm R)) (total_scalar_function f)].
+The function~$f$ belongs to the set if and only if $1 \le p$, $f$ is $\mu$~measurable
+(`is_measure_measurable_function`), $\Lpnorm{\mu}{p}{f} < \infty$ (`total_scalar_lp_norm`), and
+$f$ is countably $\mu$~measurable (`is_countably_measure_measurable_function`). Here $f$ is
+regarded as a~partial function by `total_scalar_function`, and the argument \rc{0\%R} is the
+zero of~$\R$, as a~point of `real_norm_metric_space (scalar_absolute_value_norm R)`. The
+condition $1 \le p$ gives the range $1 \le p \le \infty$ of~\cite[2.4.12]{Federer1969}; Federer
+notes there that the last condition is redundant in case $p < \infty$.
+
+@@ Federer.CountablyMeasurableUP :: measure_countably_measurable
+> Definition measure_countably_measurable
+The set~$A$ is countably $\mu$~measurable~\cite[2.3.4]{Federer1969}: it is the union of
+a~countable family of $\mu$~measurable sets with finite $\mu$~measure.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A : set X) :=
+The set~$A$ is a~subset of~$X$.
+
+> exists C : set (set X), countable C /\ A = \bigcup_(B in C) B /\
+> forall B, C B -> measure_measurable mu B /\ mu B < +oo.
+The proposition states that there is a~countable family~$C$ of subsets of~$X$ with $A = \tbcup
+C$ such that every $B \in C$ is $\mu$~measurable (`measure_measurable`) and satisfies $\mu(B) <
+\infty$. The empty family is admitted; hence $\varnothing$ is countably $\mu$~measurable.
+
+@@ Federer.CountablyMeasurableUP :: partial_function_nonzero_locus
+> Definition partial_function_nonzero_locus
+The set $\{ x : f(x) \ne 0 \}$ of~\cite[2.3.4]{Federer1969} for a~partial function~$f$ and
+a~distinguished value~$0$: the points of $\dmn f$ at which $f$ takes a~value other than~$0$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (zero : Y)
+The member `zero` of~$Y$ takes the place of~$0$.
+
+> (f : partial_function X Y) :=
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> partial_function_preimage f [set y | y <> zero].
+The value is the inverse image $f^{-1} [ Y \without \{ 0 \} ]$, given by
+`partial_function_preimage`. The points outside $\dmn f$ do not belong to it.
+
+@@ Federer.CountablyMeasurableUP :: is_countably_measure_measurable_function
+> Record is_countably_measure_measurable_function
+A~countably $\mu$~measurable function~\cite[2.3.4]{Federer1969}: a~$\mu$~measurable function~$f$
+for which $\{ x : f(x) \ne 0 \}$ is countably $\mu$~measurable. Federer's functions take values
+in a~topological vector space; only its zero is used, and it is given here as a~distinguished
+point of a~topological space~$Y$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : topologicalType)
+The type~$Y$ is a~topological space.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (zero : Y)
+The point `zero` of~$Y$ takes the place of~$0$.
+
+> (f : partial_function X Y) : Prop := {
+The partial function~$f$ maps a~subset of~$X$ into~$Y$; the fields of the record follow.
+
+> countably_measurable_function_measurable : is_measure_measurable_function mu f;
+The first field states that $f$ is $\mu$~measurable (`is_measure_measurable_function`).
+
+> countably_measurable_function_locus : measure_countably_measurable mu (partial_function_nonzero_locus zero f)
+> }.
+The second field states that the set $\{ x : f(x) \ne 0 \}$, given by
+`partial_function_nonzero_locus`, is countably $\mu$~measurable (`measure_countably_measurable`).
+
+@@ Federer.ExtendedPositivePower :: extended_positive_power
+> Definition extended_positive_power
+The power~$x^p$ of an~extended real number~$x$ with a~real exponent~$p$, with $\infty^p = \infty$.
+It is meaningful for $x \ge 0$ and $p > 0$, and serves the roots $\bigl( \textint{}{} |f|^p \ud
+\mu \bigr)^{1/p}$ of~\cite[2.4.12]{Federer1969}, which may be infinite. The value~$0$ at
+$-\infty$ is a~convention without mathematical content.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (x : \bar R)
+The base~$x$ is an~extended real number.
+
+> (p : R) : \bar R :=
+The exponent~$p$ is a~real number, and the value is an~extended real number.
+
+> match x with EFin r => (real_power r p)%:E | +oo => +oo | -oo => 0 end.
+The definition is by cases on~$x$. A~real number~$r$, written \rc{EFin r}, gives the power~$r^p$
+of `real_power`, as an~extended real number. The value at~$\infty$ is~$\infty$, and the value at
+$-\infty$ is~$0$.
+
+@@ Federer.MeasureExponentDomain :: measure_exponent_norm
+> Definition measure_exponent_norm
+The number $\Lpnorm{\mu}{p}{f}$ of~\cite[2.4.12]{Federer1969} for a~real valued partial
+function~$f$ and an~extended real exponent~$p$: the integral norm `measure_lp_norm` for real~$p$,
+and the essential norm `measure_essential_norm` for $p = \infty$. The exponents
+of~\cite[2.4.12]{Federer1969} satisfy $1 \le p \le \infty$; the value~$0$ for $p = -\infty$ is
+a~convention.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (real_norm_metric_space (scalar_absolute_value_norm R)))
+The partial function~$f$ maps a~subset of~$X$ into `real_norm_metric_space
+(scalar_absolute_value_norm R)`, which is~$\R$ with the norm $[ y \mapsto |y| ]$.
+
+> (p : \bar R) :=
+The exponent~$p$ is an~extended real number.
+
+> match p with
+The definition is by cases on~$p$.
+
+> | EFin q => measure_lp_norm mu (fun y : R => `|y|%R) q f
+For a~real number~$q$, written \rc{EFin q}, the value is `measure_lp_norm` with the absolute value
+$[ y \mapsto |y| ]$ as the norm and the exponent~$q$. If $\mu$ is a~measure, $q \ge 1$ and $f$ is
+$\mu$~measurable, then this value is $\Lpnorm{\mu}{q}{f} = \bigl( \textint{}{} |f|^q \ud \mu
+\bigr)^{1/q}$.
+
+> | +oo => measure_essential_norm mu (fun y : R => `|y|%R) f
+For $p = \infty$ the value is $\Lpnorm{\mu}{\infty}{f}$, given by `measure_essential_norm` with
+the absolute value as the norm.
+
+> | -oo => 0
+> end.
+For $p = -\infty$ the value is~$0$.
+
+@@ Federer.MeasureSubsetIntegral :: is_measure_subset_integral
+> Definition is_measure_subset_integral
+The proposition `is_measure_subset_integral mu A f a` states that $\textint{A}{} f \ud \mu = a$
+in the sense of~\cite[2.4.10]{Federer1969}: the function~$f_A$, equal to~$f$ on~$A$ and to~$0$ on
+$X \without A$, is $\mu$~integrable with integral~$a$. In~\ref{@has_weak_derivative@} it gives
+the integrals over~$U$ with respect to~$\LM^n$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> is_measure_integral mu (partial_function_zero_extension (0 : extended_real_line R) A f) a.
+The proposition is `is_measure_integral` for the function~$f_A$, given by
+`partial_function_zero_extension` with the distinguished value~$0$ of `extended_real_line R`.
+
+@@ Federer.MeasureEssentialNorm :: measure_essential_norm
+> Definition measure_essential_norm
+The essential norm
+\begin{displaymath}
+    \Lpnorm{\mu}{\infty}{f} = \inf \{ r : \text{$0 \le r \le \infty$ and $\mu ( \dmn f \cap \{ x :
+    N(f(x)) > r \} ) = 0$} \}
+\end{displaymath}
+of~\cite[2.4.12]{Federer1969} for a~partial function~$f$ and a~function~$N$ in the role of the
+norm, as the member `value` of the sealed module `MeasureEssentialNorm`. The condition $r \ge 0$
+is explained at `measure_essential_norm_feasible`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : Type)
+The type~$Y$ contains the values.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (f : partial_function X Y) :=
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> MeasureEssentialNorm.value mu N f.
+The value is the member `value` of `MeasureEssentialNorm` applied to $\mu$, $N$ and~$f$.
+
+@@ Federer.MeasureLpNorm :: measure_lp_norm
+> Definition measure_lp_norm
+The number
+\begin{displaymath}
+    \Lpnorm{\mu}{p}{f} = \bigl( \textint{}{} ( N \circ f )^p \ud \mu \bigr)^{1/p}
+\end{displaymath}
+of~\cite[2.4.12]{Federer1969} for a~partial function~$f$, a~function~$N$ in the role of the norm
+and a~real exponent~$p$, as the member `value` of the sealed module `MeasureLpNorm`. The laws of
+that module give this formula when $\mu$ is a~measure, $N$ is a~norm, $p \ge 1$ and $f$ is
+$\mu$~measurable.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : Type)
+The type~$Y$ contains the values.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (p : R)
+The exponent~$p$ is a~real number.
+
+> (f : partial_function X Y) :=
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> MeasureLpNorm.value mu N p f.
+The value is the member `value` of `MeasureLpNorm` applied to $\mu$, $N$, $p$ and~$f$.
+
+@@ Federer.PartialZeroExtension :: partial_function_zero_extension
+> Definition partial_function_zero_extension
+The function~$f_A$ of~\cite[2.4.10]{Federer1969}, with $f_A(x) = f(x)$ for $x \in A$ and $f_A(x)
+= 0$ for $x \in X \without A$, as the member `value` of the sealed module `PartialZeroExtension`.
+The value~$0$ is a~distinguished member `zero` of~$Y$. At the points of $A \without \dmn f$ the
+function~$f_A$ is undefined.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (zero : Y)
+The member `zero` of~$Y$ takes the place of~$0$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : partial_function X Y) := PartialZeroExtension.value zero A f.
+The partial function~$f$ maps a~subset of~$X$ into~$Y$. The value is the member `value` of
+`PartialZeroExtension` applied to `zero`, $A$ and~$f$.
+
+@@ Federer.SummableRealFunctionUP :: summable_real_functions
+> Definition summable_real_functions
+The set of the $\mu$~summable functions $f : X \to \R$, one of the examples of lattices of
+functions in~\cite[2.5.1]{Federer1969}. In~\ref{@locally_integrable@} it is formed with the
+measures $\LM^n \restrict K$ for compact sets~$K$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> [set f : X -> R | is_measure_summable mu (real_total_integrand f)].
+The function $f : X \to \R$ belongs to the set if and only if it is $\mu$~summable in the sense
+of `is_measure_summable`, as an~integrand given by `real_total_integrand`.
+
+@@ Federer.MeasureEssentialNormSealed :: MEASURE_ESSENTIAL_NORM
+> Module Type MEASURE_ESSENTIAL_NORM.
+The signature of the sealed module `MeasureEssentialNorm`. It declares the object `value` and one
+law. Since `is_measure_essential_norm` characterises a~greatest lower bound in the extended real
+numbers, the law determines `value`.
+
+> Parameter value : forall (R : realType) (X : choiceType) (Y : Type),
+> (set X -> \bar R) -> (Y -> R) -> partial_function X Y -> \bar R.
+The object `value` assigns an~extended real number to every field~`R` of real numbers, every
+type~$X$ with a~choice function, every type~$Y$, every function~$\mu$ assigning an~extended real
+number to every subset of~$X$, every function $N : Y \to \R$ and every partial function~$f$
+of~$X$ into~$Y$.
+
+> Parameter laws : forall (R : realType) (X : choiceType) (Y : Type)
+> (mu : set X -> \bar R) (N : Y -> R) (f : partial_function X Y),
+> is_measure_essential_norm mu N f (@value R X Y mu N f).
+> End MEASURE_ESSENTIAL_NORM.
+The law states that, for all these data, `value mu N f` satisfies `is_measure_essential_norm mu
+N f`. The last line closes the signature.
+
+@@ Federer.MeasureIntegralUP :: is_measure_summable
+> Definition is_measure_summable
+The partial function~$f$ is $\mu$~summable~\cite[2.4.2]{Federer1969}: it is $\mu$~integrable,
+and its integral is a~real number.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) := exists a : R, is_measure_integral mu f a%:E.
+For a~partial function~$f$ of~$X$ into the extended real numbers, regarded as the topological
+space `extended_real_line R`, the proposition states that $\textint{}{} f \ud \mu = a$ in the
+sense of `is_measure_integral` for some real number~$a$. The notation \rc{a\%:E} is~$a$ as
+an~extended real number.
+
+@@ Federer.MeasureLpNormSealed :: MeasureLpNormSignature
+> Module Type MeasureLpNormSignature.
+The signature of the sealed module `MeasureLpNorm`. It declares the object `value` and one law.
+Since a~function has at most one integral, the law determines `value mu N p f` when $\mu$ is
+a~measure, $N$ is a~norm on a~vector space~$V$, $p \ge 1$, and $f$ is a~$\mu$~measurable partial
+function with values in~$V$. When these hypotheses fail, nothing is known about `value`. In
+`measure_exponent_norm` the norm is the absolute value of~$\R$; there the law applies whenever
+$\mu$ is a~measure, $p \ge 1$ and $f$ is $\mu$~measurable.
+
+> Parameter value : forall (R : realType) (X : choiceType) (Y : Type),
+> (set X -> \bar R) -> (Y -> R) -> R -> partial_function X Y -> \bar R.
+The object `value` assigns an~extended real number to every field~`R` of real numbers, every
+type~$X$ with a~choice function, every type~$Y$, every function~$\mu$ assigning an~extended real
+number to every subset of~$X$, every function $N : Y \to \R$, every real number~$p$ and every
+partial function~$f$ of~$X$ into~$Y$.
+
+> Parameter laws : forall (R : realType) (X : choiceType) (V : lmodType R)
+> (N : V -> R) (hN : is_real_norm N) (mu : set X -> \bar R)
+> (p : R) (f : partial_function X (real_norm_metric_space hN)),
+> is_measure mu -> (1 <= p)%R -> is_measure_measurable_function mu f ->
+> is_measure_lp_norm mu N p f (@value R X (real_norm_metric_space hN) mu N p f).
+> End MeasureLpNormSignature.
+The law concerns a~vector space~$V$ over~`R` with a~norm~$N$, certified by `hN`, and a~partial
+function~$f$ of~$X$ into~$V$, regarded as the metric space `real_norm_metric_space hN`. If $\mu$
+is a~measure (`is_measure`), $p \ge 1$, and $f$ is $\mu$~measurable
+(`is_measure_measurable_function`), then `value mu N p f` satisfies `is_measure_lp_norm mu N p
+f`. The suffix \rc{\%R} marks an~inequality between real numbers. The last line closes the
+signature.
+
+@@ Federer.PartialZeroExtensionSealed :: PartialZeroExtensionSignature
+> Module Type PartialZeroExtensionSignature.
+The signature of the sealed module `PartialZeroExtension`. It declares the object `value` and one
+law. The law prescribes the graph of `value zero A f`, and thus determines `value`.
+
+> Parameter value : forall (X Y : Type), Y -> set X -> partial_function X Y -> partial_function X Y.
+The object `value` assigns a~partial function of~$X$ into~$Y$ to all types $X$ and~$Y$, every
+member `zero` of~$Y$, every subset~$A$ of~$X$ and every partial function~$f$ of~$X$ into~$Y$.
+
+> Parameter laws : forall (X Y : Type) (zero : Y) (A : set X) (f : partial_function X Y),
+> is_partial_function_zero_extension zero A f (@value X Y zero A f).
+> End PartialZeroExtensionSignature.
+The law states that, for all these data, `value zero A f` satisfies
+`is_partial_function_zero_extension zero A f`. The last line closes the signature.
+
+@@ Federer.MeasureEssentialNormUP :: measure_essential_norm_feasible
+> Definition measure_essential_norm_feasible
+The extended real number~$r$ is an~admissible bound in the definition of
+$\Lpnorm{\mu}{\infty}{f}$: $r \ge 0$ and $\mu ( \dmn f \cap \{ x : N(f(x)) > r \} ) = 0$. The
+condition $r \ge 0$ is not stated in~\cite[2.4.12]{Federer1969}; without it the infimum would be
+$-\infty$ for the measure which vanishes on all sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : Type)
+The type~$Y$ contains the values.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (f : partial_function X Y) r :=
+The partial function~$f$ maps a~subset of~$X$ into~$Y$; the candidate~$r$ is an~extended real
+number.
+
+> 0 <= r /\ mu (partial_norm_superlevel N f r) = 0.
+The proposition states that $0 \le r$ and that $\mu$ vanishes on the set `partial_norm_superlevel
+N f r` of the points $x \in \dmn f$ with $N(f(x)) > r$.
+
+@@ Federer.MeasureEssentialNormUP :: is_measure_essential_norm
+> Definition is_measure_essential_norm
+The extended real number~$a$ is $\Lpnorm{\mu}{\infty}{f}$~\cite[2.4.12]{Federer1969}: the
+greatest lower bound of the admissible bounds of `measure_essential_norm_feasible`. If no bound
+is admissible, then $a = \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : Type)
+The type~$Y$ contains the values.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (f : partial_function X Y) a :=
+The partial function~$f$ maps a~subset of~$X$ into~$Y$; the candidate~$a$ is an~extended real
+number.
+
+> (forall r, measure_essential_norm_feasible mu N f r -> a <= r) /\
+The number~$a$ is a~lower bound: $a \le r$ for every admissible bound~$r$.
+
+> (forall b, (forall r, measure_essential_norm_feasible mu N f r -> b <= r) -> b <= a).
+Every lower bound~$b$ of the admissible bounds satisfies $b \le a$.
+
+@@ Federer.MeasureLpNormUP :: is_measure_lp_norm
+> Definition is_measure_lp_norm
+The extended real number~$a$ is $\Lpnorm{\mu}{p}{f} = \bigl( \textint{}{} ( N \circ f )^p \ud
+\mu \bigr)^{1/p}$~\cite[2.4.12]{Federer1969} for a~real exponent $p \ge 1$: the integral exists,
+possibly infinite, and $a$ is its root of order~$p$. Since a~function has at most one integral,
+there is at most one such~$a$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : Type)
+The type~$Y$ contains the values.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (p : R)
+The exponent~$p$ is a~real number.
+
+> (f : partial_function X Y) a :=
+The partial function~$f$ maps a~subset of~$X$ into~$Y$; the candidate~$a$ is an~extended real
+number.
+
+> (1 <= p)%R /\ exists b, is_measure_integral mu (partial_norm_power N p f) b /\
+> a = extended_positive_power b p^-1.
+The proposition states that $1 \le p$ and that some extended real number~$b$ satisfies $b =
+\textint{}{} ( N \circ f )^p \ud \mu$ in the sense of `is_measure_integral` and $a = b^{1/p}$.
+The integrand $( N \circ f )^p$ is the partial function `partial_norm_power N p f`, and $b^{1/p}$
+is `extended_positive_power` with the exponent \rc{p\^{}-1}, which is $1/p$.
+
+@@ Federer.PartialZeroExtensionUP :: is_partial_function_zero_extension
+> Definition is_partial_function_zero_extension
+The partial function~$g$ is the function~$f_A$ of~\cite[2.4.10]{Federer1969}: it agrees with~$f$
+on~$A$ and equals~$0$ on $X \without A$. At the points of $A \without \dmn f$ it is undefined.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (zero : Y)
+The member `zero` of~$Y$ takes the place of~$0$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f g : partial_function X Y) :=
+The partial functions $f$ and~$g$ map subsets of~$X$ into~$Y$.
+
+> forall x y, partial_function_graph g x y <->
+> (A x /\ partial_function_graph f x y) \/ (~ A x /\ y=zero).
+The proposition states, for every $x \in X$ and every $y \in Y$, that $g(x) = y$ if and only if
+either $x \in A$ and $f(x) = y$, or $x \notin A$ and $y = 0$.
+
+@@ Federer.PartialNormPower :: partial_norm_power
+> Definition partial_norm_power
+The partial function $( N \circ f )^p$, sending~$x$ to $N(f(x))^p$, with values in the extended
+real numbers. It is the integrand $|f|^p$ of~\cite[2.4.12]{Federer1969}, and its domain is $\dmn
+f$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values of~$f$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (p : R)
+The exponent~$p$ is a~real number.
+
+> (f : partial_function X Y) : partial_function X (extended_real_line R) :=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~partial function of~$X$ into the
+extended real numbers, regarded as the topological space `extended_real_line R`.
+
+> partial_function_postcompose f (fun y => (real_power (N y) p)%:E).
+It is the composition, by `partial_function_postcompose`, of~$f$ with the function sending~$y$ to
+the power $N(y)^p$ of `real_power`, as an~extended real number.
+
+@@ Federer.MeasureGauge :: partial_norm_superlevel
+> Definition partial_norm_superlevel
+The set $\dmn f \cap \{ x : N(f(x)) > r \}$ for a~partial function~$f$, a~function~$N$ in the
+role of the norm and an~extended real number~$r$. Federer's sets $\{ x : |f(x)| > r \}$
+of~\cite[2.3.8]{Federer1969} and~\cite[2.4.12]{Federer1969} have this form.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values of~$f$.
+
+> (N : Y -> R)
+The function~$N$ assigns a~real number to every member of~$Y$; it takes the place of the norm.
+
+> (f : partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (r : \bar R) :=
+The threshold~$r$ is an~extended real number.
+
+> partial_function_preimage f [set y | r < (N y)%:E].
+The value is the inverse image $f^{-1} [ \{ y : N(y) > r \} ]$, given by
+`partial_function_preimage`; the notation \rc{(N y)\%:E} is $N(y)$ as an~extended real number.

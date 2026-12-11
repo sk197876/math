@@ -1,0 +1,56 @@
+{
+  "item": "4.2.26 (the variation measure ||T||^nu as a weak limit)",
+  "status": "complete for the basic theory of flat chains modulo nu on pp. 423-426 (checkpoints 4.2.26a and 4.2.26b), for M^nu and N^nu (checkpoint 4.2.26c), for the limits on the sublevel sets (p. 427) and the approximation of the boundary (p. 429) (checkpoint 4.2.26d), and for the weak convergence of the Daniell integrals ||R_i|| to a Daniell integral ||T||^nu (p. 427) (this checkpoint); the example in R^6 (p. 426) and the example of a Moebius band (p. 432) are intentionally omitted (user instruction of 29 November 2026, docs/checkpoints/4.2.26-examples-omission.md); still open: the independence of ||T||^nu of the approximating sequence and of the congruence class modulo nu, ||T||^nu(U) = M^nu(T), spt ||T||^nu = spt^nu(T), the splitting (T)^nu restricted A of p. 428, slicing modulo nu with its mass integral (p. 429), and the rest of the item to p. 432",
+  "scope": "Federer 4.2.26, p. 427. For an open U in R^n, a nonnegative integer nu, compact sets K and C with K c Int C (C a parameter), T in F_m(U) with spt T c Int K and M^nu(T) < oo, an approximating sequence R_i of T (nu_approximating_sequence), a Lipschitzian u, E_r = {x: u(x) <= r}, g_i(r) = M(R_i restricted E_r), and a < b with a < u(x) < b for x in K. Proved: for a Radon measure mu carried by a compact set on which a < w < b, w continuous, int w dmu = b g(b) - int_[a,b) g dalpha with g(r) = mu{w <= r} and alpha = L^1 restricted [a,b] (nu_layer_formula, 2.4.18 and 2.6.7); for Y in R_(m,K)(U) and a <= b, int u d||Y|| = b M(Y) - J with J the alpha integral over [a,b) of r |-> M(Y restricted E_r) (federer_4_2_26_variation_identity); the function r |-> M^nu(S_r), defined as the real limit of g_i(r) (nu_variation_profile_limit), has an alpha integral J, for L^1 almost all r in ]a,b[ the currents R_i restricted E_r have an F^nu_C limit S in F_(m,C)(U), the function equals M^nu(S) at r for every such S, and int u d||R_i|| -> b M^nu(T) - J (federer_4_2_26_variation_limit; measurability from the upper limit of 2.3.2, nu_upper_limit_graph; 2.4.9 applied to the shifted sequence, dominated by M^nu(T) + 1); every function in K(U) is the uniform limit on U of Lipschitzian functions on R^n (federer_4_2_26_lipschitz_density, by the inf-convolution nu_compact_lipschitz_approximation and the extension by zero); the Daniell integrals ||R_i|| on K(U) (nu_variation_daniell) converge pointwise and in the weak topology of 2.5.19 to the monotone Daniell integral ||T||^nu = nu_weak_variation_limit (federer_4_2_26_weak_variation_limit).",
+  "modules_in_dependency_order": [
+    "FlatChainsModNuVariationLayer",
+    "FlatChainsModNuVariationIdentity",
+    "FlatChainsModNuRealLimits",
+    "FlatChainsModNuVariationLimit",
+    "FlatChainsModNuLipschitzDensity",
+    "FlatChainsModNuWeakVariation"
+  ],
+  "leaf_modules": [
+    "FlatChainsModNuWeakVariation"
+  ],
+  "endpoints": [
+    "Federer.FlatChainsModNuVariationLayer.nu_layer_formula",
+    "Federer.FlatChainsModNuVariationIdentity.federer_4_2_26_variation_identity",
+    "Federer.FlatChainsModNuRealLimits.nu_upper_limit_graph",
+    "Federer.FlatChainsModNuVariationLimit.nu_variation_profile_limit",
+    "Federer.FlatChainsModNuVariationLimit.federer_4_2_26_variation_limit",
+    "Federer.FlatChainsModNuLipschitzDensity.nu_compact_lipschitz_approximation",
+    "Federer.FlatChainsModNuLipschitzDensity.federer_4_2_26_lipschitz_density",
+    "Federer.FlatChainsModNuWeakVariation.nu_variation_daniell",
+    "Federer.FlatChainsModNuWeakVariation.nu_weak_variation_limit",
+    "Federer.FlatChainsModNuWeakVariation.federer_4_2_26_weak_variation_limit"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 6,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf FlatChainsModNuWeakVariation reaches FlatChainsModNuRealLimits, FlatChainsModNuVariationLimit and FlatChainsModNuLipschitzDensity directly and, through FlatChainsModNuVariationLimit, FlatChainsModNuVariationLayer, FlatChainsModNuVariationIdentity and the changed FlatChainsModNuSublevelLimit."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 7,
+      "affected_modules": 7,
+      "entries": 37324,
+      "old_entries": 37314,
+      "audited": 14,
+      "audited_old": 4,
+      "audited_new": 10,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "item": "4.3.2 (part (2): the first three conclusions)",
+  "status": "in progress: parts (1), (3) and (4) are complete (checkpoint 4.3.2a); from part (2) the inequality for the upper integral of M<T,f,y> over an L^n measurable set (checkpoint 4.3.2a) and the first three conclusions (this checkpoint) are complete; the fourth conclusion of (2), int ||<T,f,y>||(v) dL^n y = ||T restricted f^# Omega||(v) for bounded Baire v on U, and parts (5), (6) and (7) are open",
+  "scope": "Federer 4.3.2 (2), p. 438, proof pp. 438-439, under the conditions of 4.3.1 (U open in R^N, f : U -> R^n locally Lipschitzian with least Lipschitz constant L = Lip(f|K) on K, K c U compact, m = k + n, T in F_(m,K)(U) with M(T) < oo, S = T restricted f^# Omega). Proved: for every Borel set B c R^n, T restricted f^#(1_B ^ Omega) = S restricted f^-1 B (slice_indicator_restriction), from the carried variation measures of T restricted f^#(1_B ^ Omega) and T restricted f^#((1 - 1_B) ^ Omega) (measure estimate of 4.3.1, p. 436); for every bounded real valued Baire function Phi on R^n, T restricted f^#(Phi ^ Omega) = S restricted (Phi o f), the right side stated by the 4.1.7 multiplier predicate is_current_measurable_multiplier with field Phi o f (federer_4_3_2_2_restriction), by linearity in Phi and uniform approximation by Borel step functions (2.3.3); with nu = f# ||S||, M(T restricted f^#[B(y,r) ^ Omega]) = nu B(y,r) (slice_ball_contraction_mass), M<T,f,y> <= Theta^n(nu,y) for L^n almost all y (slice_mass_image_density) and the upper integral of M<T,f,y> is at most M(S) (slice_mass_upper_integral_image, 2.9.7); the upper and lower integrals of y |-> |Phi(y)| M<T,f,y> both equal M[T restricted f^#(Phi ^ Omega)], and M[T restricted f^#(Phi ^ Omega)] <= L^n ||T||(|Phi| o f), the latter the upper integral of |Phi o f| with respect to ||T|| (federer_4_3_2_2_mass); a total function X -> R-bar whose upper and lower integrals with respect to a measure mu agree and are finite is mu measurable (measure_bounds_equal_measurable, 2.3.2 and 2.4.2); hence the second and third conclusions with the integral of 2.4.2 (federer_4_3_2_2_mass_integral).",
+  "modules_in_dependency_order": [
+    "SlicePropertiesRestriction",
+    "SlicePropertiesRestrictionFunction",
+    "SlicePropertiesImageMass",
+    "SlicePropertiesMassIdentity",
+    "SlicePropertiesBoundsMeasurability",
+    "SlicePropertiesMassIntegral"
+  ],
+  "leaf_modules": [
+    "SlicePropertiesMassIntegral"
+  ],
+  "endpoints": [
+    "Federer.SlicePropertiesRestriction.slice_indicator_restriction",
+    "Federer.SlicePropertiesRestrictionFunction.federer_4_3_2_2_restriction",
+    "Federer.SlicePropertiesImageMass.slice_ball_contraction_mass",
+    "Federer.SlicePropertiesImageMass.slice_mass_image_density",
+    "Federer.SlicePropertiesImageMass.slice_mass_upper_integral_image",
+    "Federer.SlicePropertiesMassIdentity.federer_4_3_2_2_mass",
+    "Federer.SlicePropertiesBoundsMeasurability.measure_bounds_equal_measurable",
+    "Federer.SlicePropertiesMassIntegral.federer_4_3_2_2_mass_integral"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 6,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf SlicePropertiesMassIntegral, found from the imports of the new modules, reaches all 6 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 6,
+      "affected_modules": 6,
+      "entries": 37314,
+      "old_entries": 37306,
+      "audited": 8,
+      "audited_old": 0,
+      "audited_new": 8,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 45 short names shared with registered modules are Local Notations of the new modules). None of the 101 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported. The audit shows only the boolp axioms. Five new divergence rows record the proof routes of the first relation and of the mass identity, the multiplier predicate, the measurability of the integrand and the reading of ||T||(|Phi| o f) and Lip(f|K); the 4.3.2a row on the partial state of (2) was updated. No new error: pp. 438-439 contain no misprint. The scope of federer-errors.tex now includes the first three conclusions of part (2)."
+}

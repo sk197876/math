@@ -1,0 +1,75 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph;
+    Kneser (1955), Satz 5, p. 387: the finite levels of the
+    pyramidal graph converge uniformly as their heights tend to zero.
+    This supporting algebra uses only disjoint-piece and zero-outside
+    laws. Existence and continuity are separate conclusions. *)
+From mathcomp Require Import all_boot all_order all_algebra boolp classical_sets
+  reals lra.
+From Federer Require Import DisjointFunctionGluingUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+Section Tail.
+Variable R : realType.
+Variable X : Type.
+Variable Q : nat -> set X.
+Variable g : nat -> X -> R.
+Hypothesis hDisjoint : forall i j, i<>j -> forall x, Q i x -> Q j x -> False.
+Hypothesis hZero : forall j x, ~Q j x -> g j x=0.
+
+(** Source for [disjoint_gluing_prefix_on_piece]: supporting exact
+    finite-prefix sum for the graph in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. At a point of the j-th piece every
+    other summand vanishes, including at original piece boundaries. *)
+Lemma disjoint_gluing_prefix_on_piece N j x : Q j x ->
+  (\sum_(k<N) g k x) = if (j<N)%N then g j x else 0.
+Proof.
+move=> hx.
+have hOther k : k<>j -> g k x=0.
+  move=> hkj; apply: hZero=> hk; exact: (@hDisjoint k j hkj x hk hx).
+case hjN : (j<N)%N.
+- pose u : 'I_N := Ordinal hjN.
+  rewrite (bigD1 u) //=.
+  have hRest : (\sum_(k<N | k!=u) g k x)=0.
+    apply: big1=> k hk; apply: hOther=> hkj.
+    have hku : k=u by apply: val_inj; exact hkj.
+    by rewrite hku eqxx in hk.
+  by rewrite hRest addr0.
+- apply: big1=> k _; apply: hOther=> hkj.
+  have hk := ltn_ord k; by rewrite hkj hjN in hk.
+Qed.
+
+(** Source for [disjoint_gluing_uniform_tail_bound]: supporting
+    uniform approximation of the graph in Federer 3.2.40, p. 276;
+    Kneser (1955), p. 387. If level heights decrease, the whole
+    tail is bounded by the first omitted height, rather than the sum
+    of infinitely many estimates. The actual glued values are retained. *)
+Theorem disjoint_gluing_uniform_tail_bound (h : nat -> R) (f : X -> R) :
+  (forall j, 0<=h j) ->
+  (forall i j, (i<=j)%N -> h j<=h i) ->
+  (forall j x, Q j x -> 0<=g j x<=h j) ->
+  is_disjoint_function_gluing setT Q g f ->
+  forall N x, `|f x-\sum_(k<N) g k x|<=h N.
+Proof.
+move=> hNonnegative hAntitone hBound hGlue N x.
+case: (pselect (exists j, Q j x))=> [[j hj]|hNone].
+- have hf : f x=g j x := hGlue.1 j x Logic.I hj.
+  rewrite hf (disjoint_gluing_prefix_on_piece N hj).
+  case hjN : (j<N)%N.
+  + by rewrite subrr normr0.
+  + rewrite subr0 (ger0_norm (andP (hBound j x hj)).1).
+    have hNj : (N<=j)%N by rewrite leqNgt hjN.
+    exact: le_trans (andP (hBound j x hj)).2 (hAntitone N j hNj).
+- have hf : f x=0.
+    have hOutside : ~(\bigcup_(j in @setT nat) Q j) x.
+      move=> [j _ hj]; apply: hNone; by exists j.
+    exact: (hGlue.2 x hOutside).
+  have hPrefix : (\sum_(k<N) g k x)=0.
+    apply: big1=> k _; apply: hZero=> hk; apply: hNone; by exists k.
+  by rewrite hf hPrefix subrr normr0.
+Qed.
+End Tail.

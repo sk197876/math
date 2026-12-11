@@ -1,0 +1,61 @@
+{
+  "item": "4.2.25 (d)",
+  "status": "complete for part (d); parts (a)-(c) complete earlier (4.2.25a); item 4.2.25 in progress",
+  "scope": "Federer 4.2.25, p. 421, part (d): for every indecomposable T in I_1(R^n) there exists f : R -> R^n with Lip(f) <= 1, f#[0, M(T)] = T and f|{t : 0 <= t < M(T)} univalent; moreover dT = 0 if and only if f(0) = f[M(T)] (federer_4_2_25_curve : indecomposable_curve_statement). Here f#[a, b] is (f o p)#[a, b] with the coordinate p : R^1 -> R of 2.6.5, p. 119 (indecomposable_path); M(T) is the real number fine M(T), finite on I_1(R^n); Lip(f) <= 1 is the inequality |f(s) - f(t)| <= |s - t| for all s, t; univalence is injectivity on {t : 0 <= t < M(T)}; T = 0 is covered by a constant f. The polyhedral case T in P_1(R^n) (\"a simple combinatorial argument\") is proved with representations by arcs: every T in P_1(R^n) is a sum of segments by 4.1.32 (indecomposable_polyhedral_segments), arcs with a common end point are joined, and a representation with the least number of members has sum N(arcs) <= N(T) (indecomposable_polyhedral_separated_family). The extension to I_1(R^n) (\"by use of 4.2.19, 2.10.21 and the preceding paragraph\") uses 4.2.19 through its corollary 4.2.21, p. 418 (indecomposable_approximation_sequence), 2.10.21 along one free ultrafilter instead of repeated subsequences (indecomposable_free_ultrafilter, indecomposable_ulim_uniform, indecomposable_arc_limit), the flat estimate F_K(g#[a, b] - f#[a, b]) <= delta (b - a + 2) (indecomposable_path_flat_bound), the observation (b) for m = 1 for the small arcs (indecomposable_small_arcs) and the lower semicontinuity of N (indecomposable_ulim_normal_mass, indecomposable_finite_parts); every indecomposable T != 0 is f#[0, L] for an arc (f, L) with L = M(T) (indecomposable_curve_representation). All theorems are unconditional. The naming sentence (oriented simple curve with finite length; closed curve if dT = 0) introduces terminology only and is not formalised. The rest of 4.2.25 (the submanifold currents (H^m restricted to B) wedge zeta, the example in R^3, the irreducible members of I_n(R^n) by 4.5.9(13)) is not part of this checkpoint.",
+  "modules_in_dependency_order": [
+    "IndecomposableCurveSegment",
+    "IndecomposableCurveCurrent",
+    "IndecomposableCurvePath",
+    "IndecomposableCurveCell",
+    "IndecomposableCurveMerge",
+    "IndecomposableCurveBoundaryTest",
+    "IndecomposableCurveFlatBound",
+    "IndecomposableCurveApproximation",
+    "IndecomposableCurveUltrafilter",
+    "IndecomposableCurveLimit",
+    "IndecomposableCurveRepresentation",
+    "IndecomposableCurveTheorem"
+  ],
+  "leaf_modules": [
+    "IndecomposableCurveTheorem"
+  ],
+  "endpoints": [
+    "Federer.IndecomposableCurveTheorem.federer_4_2_25_curve",
+    "Federer.IndecomposableCurveRepresentation.indecomposable_curve_representation",
+    "Federer.IndecomposableCurvePath.indecomposable_path_boundary",
+    "Federer.IndecomposableCurvePath.indecomposable_path_mass",
+    "Federer.IndecomposableCurvePath.indecomposable_path_add",
+    "Federer.IndecomposableCurvePath.indecomposable_path_integral",
+    "Federer.IndecomposableCurveBoundaryTest.indecomposable_polyhedral_separated_family",
+    "Federer.IndecomposableCurveApproximation.indecomposable_approximation_sequence",
+    "Federer.IndecomposableCurveLimit.indecomposable_arc_limit"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 12,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found from the imports of the new modules, closes over all 12 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 12,
+      "affected_modules": 12,
+      "entries": 37160,
+      "old_entries": 37151,
+      "audited": 9,
+      "audited_old": 0,
+      "audited_new": 9,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

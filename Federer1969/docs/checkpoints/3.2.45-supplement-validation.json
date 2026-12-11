@@ -1,0 +1,45 @@
+{
+  "item": "3.2.45",
+  "scope": "Refute the printed normalized-ratio estimate with actual original projection constants and an actual rectifiable segment; prove the valid convex secant implication. Positive continuity, full mixed-volume and Gillespie assertions remain pending.",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 6,
+    "affected_modules": 6,
+    "entries": 28113,
+    "old_entries": 28100,
+    "audited": 13,
+    "audited_old": 0,
+    "audited_new": 13,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 5,
+  "new_regressions": 2,
+  "source_route": [
+    "reuse the original Gamma projection-moment formula and Gamma recurrence",
+    "reuse bounded coordinate parametrizations, exact coordinate-line Hausdorff mass and finite rectifiable mass",
+    "apply the full original rectifiable equality of 3.2.26 for every exponent",
+    "use original beta-infinity normalization and exact finite moment identities",
+    "derive the valid chord bound from the existing independent convex-function laws"
+  ],
+  "coverage_qualification": "This supplement validates a source correction and the valid convex-function step only. The full 3.2.45 continuity theorem, mixed-volume section comparisons, Q-infinity versus Q-one refinement and Gillespie assertions remain pending. The counterexamples refute the printed quantitative estimate, not continuity. Explicit user omissions remain.",
+  "source_correction": {
+    "item": "3.2.45, p. 279"
+  }
+}

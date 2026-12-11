@@ -1,0 +1,44 @@
+{
+  "item": "4.1.3",
+  "scope": "The complete original canonical coordinate test tensor map and dense image assertion in Federer 4.1.3, printed p. 348, for arbitrary Banach targets, including nonseparable targets and dimension zero. Actual normalized product kernel and finite Borel sums close all approximation premises.",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 42,
+    "affected_modules": 42,
+    "entries": 29026,
+    "old_entries": 28977,
+    "audited": 49,
+    "audited_old": 0,
+    "audited_new": 49,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 41,
+  "coverage_qualification": [
+    "The target is an arbitrary Banach space. Continuous input ranges supply essential separability; separability of the whole target or dual is not assumed.",
+    "The actual family and binary tensor universal properties give the independently specified canonical map. Its value is opaque. The omitted general item 1.1.3 is not resumed.",
+    "One actual scalar test produces the normalized product kernel. The existing one-dimensional kernel, dilation and finite-coordinate Fubini retain every normalization and the zero-dimensional endpoint.",
+    "The original finite Borel sums lie in the tensor image and approximate each smoothing in a common compact support step. Positive-parameter test convergence proves density in Federers literal final topology, without joint vector continuity or replacing it by the locally convex topology.",
+    "Later items 4.1.4–4.1.34 remain required, including 4.1.33 and 4.1.34; pure historical remarks and external pointers are excluded by user scope."
+  ],
+  "regressions": [
+    "FedererTests.TensorTestExamples.separated_zero_source_kernel_regression",
+    "FedererTests.TensorTestExamples.tensor_zero_source_evaluation_regression"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "item": "2.10.28",
+  "scope": "Canonical Gamma-normalized real-degree Hausdorff identification and complete power Cantor application",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 2,
+    "affected_modules": 2,
+    "entries": 27837,
+    "old_entries": 27832,
+    "audited": 5,
+    "audited_old": 0,
+    "audited_new": 5,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 1,
+  "new_regressions": 2,
+  "source_route": [
+    "2.10.2 actual Gamma-normalized nonnegative real-degree measure",
+    "existing unrestricted and compact-interval power-cover agreement",
+    "existing sealed Cantor recurrence and cumulative-function properties",
+    "instantiate the positive coefficient at the canonical normalizer without repeating a construction"
+  ],
+  "coverage_qualification": "All original power Cantor conclusions are retained. The earlier corrected single-root and nondegenerate-parent conditions remain. Explicit user deferrals remain."
+}

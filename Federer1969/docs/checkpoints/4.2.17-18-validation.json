@@ -1,0 +1,60 @@
+{
+  "item": "4.2.17 and 4.2.18",
+  "status": "complete",
+  "scope": "Federer 4.2.17, pp. 414-415 (compactness theorem): if K is a compact Lipschitz neighbourhood retract in R^n (4.1.29), m is a nonnegative integer and 0 <= c < oo, then (1) N_(m,K)(R^n) n {T : N(T) <= c} is F_K compact and (2) I_(m,K)(R^n) n {T : N(T) <= c} is script-F_K compact. Compactness is that of the sets in the normed space F_(m,K)(R^n) of 4.1.12 with the norm F_K and in script-F_(m,K)(R^n) of 4.1.24 with the metric of script-F_K (federer_4_2_17_1, federer_4_2_17_2), and also in sequential form (federer_4_2_17_1_sequence, federer_4_2_17_2_sequence); federer_4_2_17 collects the four. The proof establishes completeness of the spaces, closedness of the sets (lower semicontinuity of N; 4.2.16(3), (2)) and total boundedness in ultrafilter form (metric_ultrafilter_cauchy_compact), with 4.2.9, bounded coefficients of the chains P with respect to finitely many fixed normal currents, and a Kirszbraun extension of the retraction of 4.1.29 (flat_compactness_retraction_exists). Federer 4.2.18, p. 415 (corollary): for K as in 4.2.17 and T in script-F_(m,K)(R^n), script-F_K(T) is the least number in {M(T - dS) + M(S) : S in script-R_(m+1,K)(R^n), T - dS in script-R_(m,K)(R^n)}: some admissible S attains script-F_K(T), and every admissible S gives a value >= script-F_K(T) (federer_4_2_18, through a minimising sequence, the sequential form of 4.2.17(2) in degree m + 1 and the lower semicontinuity of M). The currents are those of the whole space R^n. Both theorems are unconditional; they rest on the registered federer_4_2_9 and 4.2.16.",
+  "modules_in_dependency_order": [
+    "FlatCompactnessFilters",
+    "FlatCompactnessStatement",
+    "FlatCompactnessRetraction",
+    "FlatCompactnessCubes",
+    "FlatCompactnessDeformation",
+    "FlatCompactnessLimits",
+    "FlatCompactnessCauchy",
+    "FlatCompactnessTheorem",
+    "FlatCompactnessCorollary"
+  ],
+  "leaf_modules": [
+    "FlatCompactnessCorollary"
+  ],
+  "endpoints": [
+    "Federer.FlatCompactnessFilters.metric_ultrafilter_cauchy_compact",
+    "Federer.FlatCompactnessRetraction.flat_compactness_retraction_exists",
+    "Federer.FlatCompactnessLimits.flat_compactness_normal_limit",
+    "Federer.FlatCompactnessLimits.flat_compactness_integral_limit",
+    "Federer.FlatCompactnessCauchy.flat_compactness_coefficients",
+    "Federer.FlatCompactnessTheorem.federer_4_2_17_1",
+    "Federer.FlatCompactnessTheorem.federer_4_2_17_2",
+    "Federer.FlatCompactnessTheorem.federer_4_2_17_1_sequence",
+    "Federer.FlatCompactnessTheorem.federer_4_2_17_2_sequence",
+    "Federer.FlatCompactnessTheorem.federer_4_2_17",
+    "Federer.FlatCompactnessCorollary.federer_4_2_18"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 9,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found from the imports of the new modules, closes over all 9 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 9,
+      "affected_modules": 9,
+      "entries": 37131,
+      "old_entries": 37120,
+      "audited": 11,
+      "audited_old": 0,
+      "audited_new": 11,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

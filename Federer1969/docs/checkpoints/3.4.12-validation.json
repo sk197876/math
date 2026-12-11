@@ -1,0 +1,54 @@
+{
+  "item_code": "3412",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 786,
+        "affected_modules": 786,
+        "entries": 27787,
+        "old_entries": 26403,
+        "audited": 1385,
+        "audited_old": 1,
+        "audited_new": 1384,
+        "unresolved_names": 0,
+        "closed": 54,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.HolomorphicGeometryExamples"
+  ],
+  "mathematical_scope": "Original complex analytic extension of 3.4.5–11 in 3.4.12, pp. 338–339, with local holomorphic covering qualification, exact independent real/complex dimension comparison, all doubled Hausdorff degrees, global geometry and tangent majorants.",
+  "registered_theories": 785,
+  "actual_regressions": [
+    "holomorphic_ball_all_radii_regression",
+    "holomorphic_whole_plane_uniform_ball_regression",
+    "holomorphic_plane_real_dimension_regression",
+    "holomorphic_negative_base_square_cover_regression"
+  ],
+  "additional_numbered_theorem_hypotheses": false,
+  "source_corrections": [
+    "p. 339: reverse the final dimension factor to dim_R=2 dim_C.",
+    "p. 339, adapting 3.4.8(10): retain a finite holomorphic covering with local sections; a connected component need not project injectively."
+  ],
+  "proof_adaptations": [
+    "Reuse generic finite-module, fraction-field, content, Gauss and unique-division arguments, with actual complex coordinates and higher complex derivatives.",
+    "Use actual paired real coordinates and squared-modulus equations for finite component counts and real measure comparisons, as permitted by the book.",
+    "Prove both original ideal-depth dimension inequalities independently; complex dimension is not defined as half real dimension.",
+    "Reuse the real analytic sphere cut for all-radius component arguments without asserting that a sphere is a holomorphic variety.",
+    "Expose the existing vector-valued Taylor and tangent remainder arguments, then use actual unitary Haar comparison and original complex depth."
+  ]
+}

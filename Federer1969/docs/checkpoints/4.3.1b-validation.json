@@ -1,0 +1,66 @@
+{
+  "item": "4.3.1 (second half: the slices <T,f,y>)",
+  "status": "complete; with checkpoint 4.3.1a this completes item 4.3.1 (pp. 435-437)",
+  "scope": "Federer 4.3.1, p. 437: the slices <T,f,y>. For an open subset U of R^N, a locally Lipschitzian map f : U -> R^n, a compact K c U and T in F_{m,K}(U) with m = k + n, the quotient currents T restricted f^#[B(y,rho) ^ Omega]/[alpha(n) rho^n] (map_slice_ball_quotient), where B(y,rho) ^ Omega is Omega = DY_1 ^ ... ^ DY_n on the closed ball B(y,rho) and 0 elsewhere (map_slice_ball_form, a bounded Baire form); the predicate is_map_slice_at (the limit as rho -> 0+ exists for every psi in D^{m-n}(U) and is the value of the current Z) and the slice map_slice, chosen by xget among such Z and 0 where none exists. Proved: the formula of 2.9.8 for each psi and L^n almost all y (federer_4_3_1_slice_limit_formula); with S as in 4.1.24 and mu = f_#(||T - dS|| + ||S||), a finite Borel regular measure with mu(R^n) = F_K(T) (map_slice_density_measure), the existence of <T,f,y> for L^n almost all y, with spt <T,f,y> c K, Theta^n(mu,y) both the derivate D(mu,L^n,y) for centred closed balls and the radial limit of mu B(y,rho)/[alpha(n) rho^n], F_K<T,f,y> <= Lip(f|K)^n Theta^n(mu,y), and the integral c of the derivate (2.9.7) with c <= mu(R^n) (federer_4_3_1_slice_existence); the upper integral of F_K<T,f,y> is at most Lip(f|K)^n F_K(T) (federer_4_3_1_slice_flat_upper_integral); spt <T,f,y> c f^{-1}{y} cap spt T (federer_4_3_1_slice_support); for m = j + 1 + n, the existence of <dT,f,y> and d<T,f,y> = (-1)^n <dT,f,y> (federer_4_3_1_slice_boundary); for beta in D^a(U) and m - n = a + j, the existence of <T restricted beta,f,y> and <T restricted beta,f,y> = (-1)^{na} <T,f,y> restricted beta (federer_4_3_1_slice_contraction, from (T restricted beta) restricted psi = T restricted (beta ^ psi), map_slice_contraction_compose); for R in F^loc_m(U), the predicate is_map_slice_local_at (for every beta in D^0(U) the slice <R restricted beta,f,y> exists and equals Z restricted beta) and the current map_slice_local, with existence and uniqueness for L^n almost all y (federer_4_3_1_slice_locally_flat) and agreement with map_slice for every flat chain wherever the latter exists (federer_4_3_1_slice_locally_flat_agreement). Supporting: the dual form of the F_K estimate for the quotient currents (map_slice_ball_flat_bound, map_slice_functional_ball_value_bound), a countable F_K dense set of test forms from 2.5.20 as in 4.1.29, where Federer cites 4.1.2 (map_slice_test_flat_dense), and the extension of the limit from a dense set (map_slice_limit_extension). Federer gives no argument for the existence of <R,f,y>; it is reconstructed from a compact exhaustion (4.1.1), cutoff functions (4.1.7), the contraction law with k = 0, a countable union of null sets and the gluing of local test actions by 4.1.14. The rest of Section 4.3 is not part of this checkpoint.",
+  "modules_in_dependency_order": [
+    "MapSliceBallForm",
+    "MapSliceDensityMeasure",
+    "MapSliceLimitExtension",
+    "MapSliceDefinition",
+    "MapSliceSliceLaws",
+    "MapSliceContractionLaw",
+    "MapSliceTestDense",
+    "MapSliceExistence",
+    "MapSliceLocalFlat"
+  ],
+  "leaf_modules": [
+    "MapSliceLocalFlat"
+  ],
+  "endpoints": [
+    "Federer.MapSliceLimitExtension.map_slice_limit_extension",
+    "Federer.MapSliceDefinition.map_slice_ball_quotient",
+    "Federer.MapSliceDefinition.is_map_slice_at",
+    "Federer.MapSliceDefinition.map_slice",
+    "Federer.MapSliceDefinition.federer_4_3_1_slice_limit_formula",
+    "Federer.MapSliceSliceLaws.federer_4_3_1_slice_support",
+    "Federer.MapSliceSliceLaws.federer_4_3_1_slice_boundary",
+    "Federer.MapSliceContractionLaw.map_slice_contraction_compose",
+    "Federer.MapSliceContractionLaw.federer_4_3_1_slice_contraction",
+    "Federer.MapSliceTestDense.map_slice_test_flat_dense",
+    "Federer.MapSliceExistence.federer_4_3_1_slice_existence",
+    "Federer.MapSliceExistence.federer_4_3_1_slice_flat_upper_integral",
+    "Federer.MapSliceLocalFlat.is_map_slice_local_at",
+    "Federer.MapSliceLocalFlat.map_slice_local",
+    "Federer.MapSliceLocalFlat.federer_4_3_1_slice_locally_flat",
+    "Federer.MapSliceLocalFlat.federer_4_3_1_slice_locally_flat_agreement"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 9,
+    "warnings": "two inconsistent-scopes warnings (arguments a and j): MapSliceContractionLaw.v line 128, in a Local Notation; the build has no warning gate"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf MapSliceLocalFlat, found from the imports of the new modules, closes over all 9 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 9,
+      "affected_modules": 9,
+      "entries": 37276,
+      "old_entries": 37260,
+      "audited": 16,
+      "audited_old": 0,
+      "audited_new": 16,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "note": "No module or public declaration name of the new modules occurs in theories/ (the 57 short names shared with registered modules are Local Notations of the new modules). None of the 133 names in the glob files of the new modules (kinds def, prf, thm, lem, ax, ind, constr, rec, proj, inst, class, coe, abbrev, syndef, scheme, canonstruc) matches one of the 1950 unqualified Print Assumptions entries of tests/Assumptions.v, so the targeted audit re-audited no old entry. Every Definition, Lemma and Theorem of the new modules carries a Source for comment, and the modules import only registered public modules and each other; no Construction module is imported. The audit shows only the boolp axioms. Eleven divergence rows record the conventions and the proof routes of the slices. No new error: the misprint on p. 437, line 21 ('for every psi in D^{n-m}(U)' for D^{m-n}(U)) was recorded in checkpoint 4.3.1a; its Rocq references now name is_map_slice_at and federer_4_3_1_slice_existence. The scope of federer-errors.tex now covers all of 4.3.1. The section guide docs/chapter4/4.3.md marks 4.3.1 complete."
+}

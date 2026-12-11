@@ -1,0 +1,178 @@
+
+@@ ctx DPGPR.DgprTheorem16 :: 1
+> Section Theorem16.
+The section contains `dgpr_theorem_1_6`. Its variables and its hypothesis on lines 2--4 become
+parameters of the theorem when the section ends. The abbreviations of lines 5--11 recur in most
+files of the three subprojects, together with `hbn` for the proof that the standard basis is
+a~basis, `NH` for the norm $|A| = (A \bullet A)^{1/2}$ of $\Hom(\R^{\adim},\R^{\adim})$, `HI` for
+the corresponding inner product, `N1` for the absolute value on~$\R$, and `G` for
+$\pgrass{\adim}{\vdim}$.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The natural numbers $\adim$ and~$\vdim$ are the dimensions of the space $\R^{\adim}$ and of the
+varifolds.
+
+> Hypothesis hk : (0 < k <= n)%N.
+The proof `hk` certifies $0 < \vdim \le \adim$. The suffix \rc{\%N} marks an~inequality between
+natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is
+an~inner product. Proofs such as `hBn` are arguments of the objects depending on the structure
+they certify.
+
+> Local Notation Nn := (inner_norm hBn).
+The abbreviation `Nn` stands for the Euclidean norm of~$\R^{\adim}$, the norm of that inner
+product.
+
+> Local Notation hNn := (inner_norm_real_norm hBn).
+The abbreviation `hNn` stands for the proof that `Nn` is a~norm.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation HK := (@hausdorff_measure R RnM k).
+The abbreviation `HK` stands for the Hausdorff measure~$\HM^{\vdim}$ over the metric space `RnM`.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+@@ DPGPR.DgprTheorem16 :: dgpr_theorem_1_6
+> Theorem dgpr_theorem_1_6
+The theorem holds for all data of the section, namely the field~`R` and the numbers $\adim$,
+$\vdim$ with $0 < \vdim \le \adim$, and for all parameters of lines 2--8.
+
+> (F : Hom Rn Rn -> R)
+The integrand~$F$ is a~function on $\Hom(\R^{\adim},\R^{\adim})$ with values in~`R`.
+
+> (l L : R)
+The parameters $l$ and~$L$ are real numbers; lines 11 and~12 identify them with $\lambda(F)$
+and~$\Lambda(F)$.
+
+> (E : lmodType R)
+The type~`E` is a~vector space over~`R`, a~structure `lmodType` of MathComp. With `ev` and `hE`
+of lines 5 and~6 it is a~model of the space $\espace{\R^{\adim}}{\R^{\adim}}$.
+
+> (ev : E -> Rn -> Rn)
+The evaluation map `ev` assigns to every member of~`E` a~function of $\R^{\adim}$
+into~$\R^{\adim}$.
+
+> (hE : is_smooth_function_space hNn hNn setT ev)
+The proof `hE` certifies that `E` with the evaluation map `ev` is a~model of
+$\espace{\R^{\adim}}{\R^{\adim}}$ in the sense of `is_smooth_function_space`. The open set is the
+whole space `setT`, and the two arguments `hNn` give the Euclidean norm on the domain and on the
+target.
+
+> (V : set GB -> \bar R)
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$. The type `\bar R` is that of the extended real numbers.
+
+> (nu : set (real_norm_metric_space hNn) -> \bar R) :
+The function~$\nu$ assigns an~extended real number to every subset of
+`real_norm_metric_space hNn`, which is~$\R^{\adim}$ with the Euclidean distance.
+
+After the colon come eleven hypotheses, each followed by \rc{->}, and the conclusion.
+
+> dgpr_integrand k F ->
+The hypothesis `dgpr_integrand k F` states that the integrand~$F$ is of class~$1$ relative to
+$\pgrass{\adim}{\vdim}$ and that $F(S) > 0$ for $S \in \pgrass{\adim}{\vdim}$.
+
+> dgpr_AC1 k F ->
+The hypothesis `dgpr_AC1 k F` is the condition (AC1): every $A \in K_F$ satisfies $\dim \im A \ge
+\vdim$, where the set~$K_F$ is given by `dgpr_KF`.
+
+> is_dgpr_lambda hk F l ->
+The hypothesis `is_dgpr_lambda hk F l` identifies~$l$ with $\lambda(F) = \inf \{ \sv{\vdim}(A) : A
+\in K_F \}$.
+
+> is_dgpr_Lambda k F L ->
+The hypothesis `is_dgpr_Lambda k F L` identifies~$L$ with $\Lambda(F) = \sup \{ |A| : A \in K_F
+\}$.
+
+> is_rectifiable_varifold V ->
+The hypothesis `is_rectifiable_varifold V` states that $V$ is a~rectifiable varifold, $V \in
+\RVar{\vdim}(\R^{\adim})$.
+
+> (V setT < +oo)%E ->
+Since `setT` is the set of all points, the inequality \rc{V setT < +oo} reads $V ( \R^{\adim}
+\times \pgrass{\adim}{\vdim} ) < \infty$, that is, $\|V\|(\R^{\adim}) < \infty$. The suffix
+\rc{\%E} marks an~expression read in the extended real numbers.
+
+> measure_almost_everywhere (varifold_weight V)
+> [set x | exists t : \bar R,
+> partial_function_graph (@metric_density R RnM k (varifold_weight V)) x t /\ (1 <= t)%E] ->
+The density hypothesis states, by `measure_almost_everywhere`, that the complement of the set of
+the points~$x$ for which some extended real number~$t$ satisfies $\density^{\vdim}(\|V\|,x) = t$
+and $1 \le t$ has $\|V\|$~measure zero. Here `varifold_weight V` is~$\|V\|$, `metric_density` is
+the density as a~partial function on the metric space `RnM`, and `partial_function_graph` is its
+graph.
+
+> is_measure nu ->
+The function~$\nu$, which takes the place of $\| \delta_F V \|$, is a~measure in the sense of
+`is_measure`.
+
+> is_radon_measure nu ->
+The measure~$\nu$ is a~Radon measure in the sense of `is_radon_measure`.
+
+> (forall f, positive_function_lattice
+> (@compactly_supported_continuous_functions R (real_norm_metric_space hNn)) f ->
+> exists b : R, is_distribution_variation_value Nn (smooth_test_values_hom hE)
+> (dgpr_first_variation_functional hE V F) f b%:E /\
+> is_measure_integral nu (real_total_integrand f) b%:E) ->
+In the hypothesis on the first variation the variable~$f$ ranges over
+$\ccspace{\R^{\adim}}^+$: by `compactly_supported_continuous_functions`, the set
+$\ccspace{\R^{\adim}}$ consists of the continuous functions $f : \R^{\adim} \to \R$ with compact
+support, and `positive_function_lattice` selects its nonnegative members. For every such~$f$
+there is a~real number~$b$ such that
+\begin{displaymath}
+    \| \delta_F V \| (f) = b \quad \text{and} \quad \textint{}{} f \ud \nu = b \,.
+\end{displaymath}
+In the first equation, `dgpr_first_variation_functional hE V F` is the linear functional
+$\delta_F V$ on $\dspace{\R^{\adim}}{\R^{\adim}}$, and `is_distribution_variation_value` takes
+the Euclidean norm `Nn` on the values of test functions and the map `smooth_test_values_hom hE`
+from test functions to their values. The second is
+`is_measure_integral` for the integrand `real_total_integrand f`, which is~$f$ regarded as an~integrand.
+The notation \rc{b\%:E} is the real number~$b$ as an~extended real number. Hence
+\begin{displaymath}
+    \| \delta_F V \| (f) = \textint{}{} f \ud \nu < \infty \quad \text{for $f \in
+    \ccspace{\R^{\adim}}^+$} \,.
+\end{displaymath}
+
+> (nu setT < +oo)%E ->
+The last hypothesis reads $\nu(\R^{\adim}) < \infty$.
+
+> (varifold_weight V setT <=
+The conclusion is the conjunction of lines 26--28 and lines 29--31. The left side of its first
+part is $\|V\|(\R^{\adim})$.
+
+> (dgpr_compact_case_constant n (dgpr_upper_entropy_constant n l L) *
+The first factor of the right side is the real number
+$C = {}$ `dgpr_compact_case_constant n (dgpr_upper_entropy_constant n l L)`.
+
+> real_power (fine (HK (dgpr_MS_set k (varifold_weight V)))) k%:R^-1)%:E * nu setT)%E /\
+With $M = {}$ `dgpr_MS_set k (varifold_weight V)`, the second factor is $\HM^{\vdim}(M)^{1/\vdim}$:
+here `HK` is~$\HM^{\vdim}$, `fine` turns the extended real number $\HM^{\vdim}(M)$ into a~real
+number, `real_power` is the power with a~real exponent, and \rc{k\%:R\^{}-1} is the inverse
+of~$\vdim$ in~`R`. Hence the first part reads
+\begin{displaymath}
+    \|V\|(\R^{\adim}) \le \bigl( C \, \HM^{\vdim}(M)^{1/\vdim} \bigr) \, \nu(\R^{\adim}) \,.
+\end{displaymath}
+
+> ((1 < k)%N ->
+The second part assumes $1 < \vdim$; the condition \rc{(1 < k)\%N} is an~inequality between
+natural numbers.
+
+> ((real_power (fine (varifold_weight V setT)) ((k%:R - 1) / k%:R))%:E <=
+The left side of its inequality is $\|V\|(\R^{\adim})^{(\vdim - 1)/\vdim}$.
+
+> (dgpr_compact_case_constant n (dgpr_upper_entropy_constant n l L))%:E * nu setT)%E).
+The right side is $C \, \nu(\R^{\adim})$. Hence the second part reads
+\begin{displaymath}
+    \|V\|(\R^{\adim})^{(\vdim - 1)/\vdim} \le C \, \nu(\R^{\adim}) \quad \text{if $1 < \vdim$} \,.
+\end{displaymath}

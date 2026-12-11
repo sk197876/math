@@ -1,0 +1,48 @@
+{
+  "item": "4.1.16",
+  "status": "passed",
+  "scope": "Every original mathematical assertion in 4.1.16, printed pp.373–374: the exact nearest relation on arbitrary nonempty closed convex C, opaque existence and uniqueness, both printed segment displays, all variational and nonexpansion inequalities, the precise compact convex hull of actual flat-current support, and every exact containing-index flat-norm equality. Empty support, dimension zero and infinite input mass are retained. The published ambient-space correction is explicit.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 13,
+    "affected_modules": 13,
+    "entries": 33001,
+    "old_entries": 32960,
+    "audited": 41,
+    "audited_old": 0,
+    "audited_new": 41,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 32960,
+  "new_theories": 12,
+  "kernel_consumers": [
+    "Federer.ConvexCurrentSupport",
+    "FedererTests.ConvexCurrentSupportEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "All six source groups and every declaration context were reviewed against printed pp.373–374. Only the outside-source positive-reach parenthesis remains prose.",
+    "The original minimizing relation is independently specified, proved to exist and unique under convexity, then sealed. Retraction and nonexpansion are derived public laws.",
+    "The nonempty closed convex C need not be bounded or compact. The exact distance graph, both original segment displays, both variational inequalities and their pair consequence are retained.",
+    "The current index is precisely conv(spt T), proved compact from original flat membership. Empty support is handled before choosing a nearest point; no artificial point is adjoined.",
+    "Every original flat current lies in its exact convex-hull compact class, and F_K(T)=F_C(T) for every compact K containing C. No finite mass or normality is added.",
+    "The nonexpanding image estimate compares the actual least Lipschitz constant with one, retaining zero constants and degree zero.",
+    "Actual endpoint consumers check the full potentially unbounded Euclidean target, the empty-support zero current in every dimension and degree, and the nonzero R0 Dirac current with convex-hull flat norm one.",
+    "The published erratum corrects the ambient space at book p.373 line29 to R^n. No new local mathematical source error was found."
+  ]
+}

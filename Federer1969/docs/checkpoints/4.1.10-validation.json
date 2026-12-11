@@ -1,0 +1,50 @@
+{
+  "item": "4.1.10",
+  "status": "passed",
+  "scope": "Every in-book mathematical assertion on printed p.364: original affine contraction and endpoints; the compact-test Poincare identity and literal velocity primitive; all compact-current endpoint pushforwards; currents above dimension; closed positive compact cone filling; vanishing of closed positive top-dimensional compact currents; the exact separate zero-current formula on every star-shaped open set.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 22,
+    "affected_modules": 22,
+    "entries": 31321,
+    "old_entries": 31262,
+    "audited": 59,
+    "audited_old": 0,
+    "audited_new": 59,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 31262,
+  "new_theories": 21,
+  "kernel_consumers": [
+    "Federer.CurrentCones",
+    "FedererTests.ConeCurrentEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "All spaces and operators are the actual sealed original test and current spaces; the literal final topology is unchanged.",
+    "The affine homotopy is used into the full Euclidean ambient space. No uniform enlargement of the time interval mapping all U into U is assumed.",
+    "The original compact test is zero extended, and the preceding actual transgression gives a smooth primitive on U. The primitive is not claimed compactly supported.",
+    "The published erratum corrects D_j to D^j in the p.364 line11 test-form assertion. The exact original test class and the velocity integral are retained.",
+    "The open cone is specified independently by its action on every original compact test, proved to exist by open restriction and sealed.",
+    "Exact support lies in the original compact segment union. Star-shapedness puts that union inside U and proves compact support of the open cone.",
+    "The positive-current identity requires positive input degree; the positive top-dimensional vanishing theorem excludes the nonzero degree-zero R^0 boundary.",
+    "The separate zero-current formula keeps the T(1) delta_u term, including the actual nonzero R^0 point-current regression.",
+    "No new mathematical source error was found. The closing pointer to later homology is source commentary.",
+    "Items 4.1.11–4.1.34 remain required and pending."
+  ]
+}

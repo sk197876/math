@@ -1,0 +1,58 @@
+{
+  "item": "4.2.16 (conditional)",
+  "status": "proved under the statement of 4.2.10",
+  "scope": "Federer 4.2.16, pp. 413-414, closure theorem: for a compact Lipschitz neighbourhood retract K in R^n and m >= 0, (1) I_(m,K)(R^n) is F_K closed in N_(m,K)(R^n); (2) R_(m+1,K)(R^n) n {S: M(dS) < oo} = I_(m+1,K)(R^n); (3) F_(m,K)(R^n) n {T: M(T) < oo} = R_(m,K)(R^n). The endpoints assume integral_closure_isoperimetric_hypotheses m, the statement of 4.2.10 (isoperimetric_4_2_10_statement) in every degree j < m in R^n and in R^(j+1); the degree-0 assertions have no such hypothesis. Unconditional once 4.2.10 is registered.",
+  "modules_in_dependency_order": [
+    "IntegralClosureStatements",
+    "IntegralClosureAlmost",
+    "IntegralClosureZeroTotal",
+    "IntegralClosureZeroSlice",
+    "IntegralClosureZeroAtoms",
+    "IntegralClosureBall",
+    "IntegralClosureCycle",
+    "IntegralClosurePositive",
+    "IntegralClosureTheorem"
+  ],
+  "leaf_modules": [
+    "IntegralClosureTheorem"
+  ],
+  "endpoints": [
+    "Federer.IntegralClosureTheorem.federer_4_2_16_1",
+    "Federer.IntegralClosureTheorem.federer_4_2_16_2",
+    "Federer.IntegralClosureTheorem.federer_4_2_16_3",
+    "Federer.IntegralClosureTheorem.federer_4_2_16",
+    "Federer.IntegralClosureZeroAtoms.integral_closure_flat_zero",
+    "Federer.IntegralClosureZeroAtoms.integral_closure_boundary_zero",
+    "Federer.IntegralClosureZeroAtoms.integral_closure_mass_zero",
+    "Federer.IntegralClosureCycle.integral_closure_cycle_rectifiable",
+    "Federer.IntegralClosurePositive.integral_closure_flat_step"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "theory_modules": 9,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "note": "The leaf, found with rocq dep, closes over all 9 new modules."
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 18,
+      "affected_modules": 18,
+      "entries": 37064,
+      "old_entries": 37042,
+      "audited": 22,
+      "audited_old": 0,
+      "audited_new": 22,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.39",
+  "theory_modules": 28,
+  "public_exports": 28,
+  "regressions": 3,
+  "scope": "Whole Federer 3.2.39, pp. 275--276: common Minkowski content and both full-radius contents equal actual Hausdorff mass of every closed genuinely m-rectifiable original W in R^n, for all natural m<=n. Finite mass is derived. Retain empty sources, finite multipoint degree-zero sets, zero ambient dimensions and zero normal blocks.",
+  "proof_route": "For positive degree, an opaque same-bound extension and the compact closure of the bounded original parameter domain give an exact compact preimage parametrization. Actual area and continuous Suslin multiplicity identify Jacobian density with image-cost Caratheodory measure on Borel sets. Full Borel-partition and finite-subsum laws give a finite disjoint approximation. Restrict Hausdorff measure to the actual finite compact image before compact source image approximation. Disjoint compact cores and a fine null-face coordinate grid give the finite compact source cover, exact Jacobian sum and nearly full image cost. Independent finite layer laws precede local existence. Finite-list recursion proves compactness; actual characteristic integration gives equal layer and image mass sums and the pointwise tube-count inequality. Positive normalization and a finite common cutoff prove the mixed full-real-radius limit comparison. Earlier 3.2.38 bounds compact images, while 3.2.26 and 3.2.37 bound layers below. Proved finite scalar cancellation removes the single approximation error. Degree zero follows independently from actual counting identities.",
+  "original_closed_rectifiable_source": true,
+  "two_line_atom_regression": true,
+  "zero_ambient_atom_regression": true,
+  "actual_unit_segment_whole_theorem_regression": true,
+  "duplicated_image_layer_mass_regression": true,
+  "proof_departures": [
+    "Expand the cited finite closed-family step by the actual image-cost measure, finite Borel approximation, compact source cores and fine null-face grids.",
+    "Handle finite multipoint degree-zero sets separately by counting, since one R^0 map cannot parametrize several atoms.",
+    "Expand actual finite layer integration and mixed upper/lower limits over every positive real radius, with only proved finite scalar cancellations."
+  ],
+  "audit": {
+    "changed_modules": 30,
+    "affected_modules": 30,
+    "entries": 20393,
+    "old_entries": 20344,
+    "audited": 206,
+    "audited_old": 157,
+    "audited_new": 49,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "no_new_project_axiom": true,
+  "coverage_qualification": "Complete original closed genuinely rectifiable theorem in all admissible natural dimensions. No new source correction. Keep 3.2.27/29 corrections, 3.2.37 degree-zero qualification, 3.2.38 omitted Steiner-term correction and deferred 2.10.46. Items3.2.40--3.2.49 remain pending."
+}

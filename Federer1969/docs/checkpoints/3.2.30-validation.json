@@ -1,0 +1,32 @@
+{
+  "exit_code": 0,
+  "roots": [
+    "Federer.Rectifiability",
+    "FedererTests.DifferentialExamples",
+    "FedererTests.InverseFunctionExamples"
+  ],
+  "warnings_or_errors": false,
+  "item": "3.2.30",
+  "theory_modules": 4,
+  "public_exports": 4,
+  "regressions": 2,
+  "scope": "Whole Federer 3.2.30, p. 268: both linear exterior-diameter and Hausdorff image bounds hold for every positive integer degree and arbitrary source sets, with the actual exterior operator norm. No measurability, boundedness, finite-mass or source/target degree-bound premise is imposed.",
+  "proof_route": "The actual exterior functor and operator norm control endpoint words. Independent supremum laws give the exterior diameter and shared normalization gives the cost bound. The finite ordinary linear norm supplies a positive Lipschitz cutoff factor. Positive exterior norm permits the existing scaled Caratheodory transport. At zero exterior norm, every nonempty image generator has zero actual cost; a countable small-diameter cover of the Euclidean source gives zero image mass at every positive target cutoff, including unbounded sources. The independent H<=S, 2.10.39 and T<=H comparisons then give the printed Hausdorff coefficient.",
+  "audit": {
+    "changed_modules": 6,
+    "affected_modules": 6,
+    "entries": 19587,
+    "old_entries": 19577,
+    "audited": 145,
+    "audited_old": 135,
+    "audited_new": 10,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "coverage_qualification": "Retain the source corrections of 3.2.27 and 3.2.29 and the deferred 2.10.46. Items 3.2.31–3.2.49 remain pending; unregistered item31 supporting drafts are not certified by this release."
+}

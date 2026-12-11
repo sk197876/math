@@ -1,0 +1,579 @@
+Verification records
+====================
+
+These accounts record the scope and results of the validation of each
+Allard item.
+
+Allard 3.5(2) and integral varifolds of 3.5 — PASSED
+
+The ordinary build (make -j1) compiled AllardRectifiableSeries.v and
+tests/Assumptions.v without warnings. The recursive kernel check
+(make check) of all 33 Allard modules and their Federer dependencies
+passed. The assumptions audit (make audit) reports, for each of the
+117 queries, only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+rectifiable_indexed_sum_iterated, allard_3_5_2,
+integral_varifold_rectifiable and allard_3_5_2_integral; the results of
+the 113 earlier queries are unchanged.
+
+Allard 2.5 and new:charts, the smooth tangent projector — PASSED
+
+The ordinary build (make -j1) compiled AllardProjectionSmooth.v and
+tests/Assumptions.v without warnings. The recursive kernel check
+(make check) of all 34 Allard modules and their Federer dependencies
+passed. The assumptions audit (make audit) reports, for each of the
+121 queries, only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+projection_formula_norm_class, projection_formula_norm_class_all_orders,
+smooth_euclidean_raw_differential and
+allard_chart_tangent_projector_smooth; the results of the 117 earlier
+queries are unchanged.
+
+Allard 2.8(1)–(3) — PASSED
+
+The ordinary build (make -j4) compiled AllardRectifiabilityPreliminaries.v
+and tests/Assumptions.v without warnings. The recursive kernel check
+(make check) of all 35 Allard modules and their Federer dependencies
+passed. The assumptions audit (make audit) reports, for each of the 127
+queries, only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+allard_hausdorff_measure_preimage, allard_2_8_1_borel_regular,
+allard_metric_ball_density_formula, allard_2_8_2_a, allard_2_8_2_b and
+allard_2_8_2_c; the results of the 121 earlier queries are unchanged.
+All three stages ran under the full-resource exception granted by the
+user for .
+
+Allard 2.8(4), new:rectifiable_equiv and 2.8(4)(a)(b) — PASSED
+
+The ordinary build (make -j4) compiled AllardClassOneSectionExtension.v,
+AllardRectifiabilityEquivalence.v and tests/Assumptions.v without
+warnings. The recursive kernel check (make check) of all 37 Allard modules
+and their Federer dependencies passed. The assumptions audit (make audit)
+reports, for each of the 135 queries, only
+boolp.propositional_extensionality, boolp.functional_extensionality_dep
+and boolp.constructive_indefinite_description. The new queries are
+class_one_section_family, allard_section_image_countably_rectifiable,
+allard_rectifiable_measure_rectifiable, submanifold_allard_sections,
+measure_rectifiable_allard_rectifiable, new_rectifiable_equiv,
+allard_2_8_4_a and allard_2_8_4_b; the results of the 127 earlier queries
+are unchanged. All three stages ran under the full-resource exception
+granted by the user for .
+
+Allard 2.6(2), rem:2.6(2) and 2.6(2)(a)–(d) — PASSED
+
+The ordinary build (make -j4) compiled AllardExtendedLimits.v,
+AllardWeakTopology.v, AllardWeakConvergence.v and tests/Assumptions.v
+without warnings. The recursive kernel check (make check) of all 40 Allard
+modules and their Federer dependencies passed. The assumptions audit
+(make audit) reports, for each of the 146 queries, only
+boolp.propositional_extensionality, boolp.functional_extensionality_dep
+and boolp.constructive_indefinite_description. The new queries are
+radon_value_unique, radon_value_representation,
+allard_2_6_2_weak_topology, allard_radon_value_unique,
+allard_radon_value_representation, allard_radon_open_supremum,
+allard_2_6_2_a, allard_2_6_2_b, allard_weak_cvg_nonnegative,
+allard_2_6_2_c and allard_2_6_2_d; the results of the 135 earlier queries
+are unchanged. All three stages ran under the full-resource exception
+granted by the user for .
+
+new:countable_dense, Allard 2.6(3) and new:weak_metric — PASSED
+
+The ordinary build (make -j4) compiled AllardCountableDense.v,
+AllardMeasureDerivative.v, AllardWeakMetric.v and tests/Assumptions.v
+without warnings. The recursive kernel check (make check) of all 43 Allard
+modules and their Federer dependencies passed. The assumptions audit
+(make audit) reports, for each of the 160 queries, only
+boolp.propositional_extensionality, boolp.functional_extensionality_dep
+and boolp.constructive_indefinite_description. The new queries are
+allard_tent_sum_approx, allard_tent_cutoff, new_countable_dense,
+radon_value_measure_mono, allard_family_ae, allard_derivative_exists,
+allard_2_6_3, allard_weak_metric_triangle,
+new_countable_dense_enumeration, allard_weak_metric_value,
+allard_weak_metric_nbhs, allard_weak_metric_ball, allard_weak_metric_eq
+and new_weak_metric; the results of the 146 earlier queries are unchanged.
+The three new modules were then wrapped to 80 columns; the wrapping
+changed whitespace only, and the token sequences were compared with the
+validated sources. All three stages were repeated on the final files with
+the same results. All stages ran under the full-resource exception
+granted by the user for .
+
+Allard 2.7(2) and rem:2.7(2) — PASSED
+
+The ordinary build (make -j4) compiled AllardBesicovitchMeasures.v and
+tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 44 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 164 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+allard_2_7_2_estimate, allard_weak_limit_in_open,
+allard_support_complement_null and allard_2_7_2; the results of the 160
+earlier queries are unchanged. All three stages ran under the
+full-resource exception granted by the user for .
+
+Allard rem:2.8(3), 2.8(5) and rem:2.8(5) — PASSED
+
+The ordinary build (make -j4) compiled AllardApproximateTangentCones.v,
+AllardDensityIdentification.v, AllardRectifiabilityCriterion.v and
+tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 47 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 179 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+allard_tangent_cone_outside, allard_restricted_density_transfer,
+allard_rem_2_8_3_tangent, allard_rem_2_8_3_compact,
+allard_rem_2_8_3_mono, allard_relative_derivate_metric_density_one,
+allard_carrier_metric_density_identification,
+allard_finite_absolute_continuous_density, allard_cone_zero_density,
+allard_stratum_rectifiable, allard_piece_density, allard_piece_agreement,
+allard_2_8_5_a, allard_2_8_5_b and allard_2_8_5_c; the results of the
+164 earlier queries are unchanged. The three new modules were pruned to
+the imports they need and wrapped to 80 columns before the three stages.
+After corrections to comments of AllardRectifiabilityCriterion.v, the
+three stages were repeated on the final files with the same results. All
+stages ran under the full-resource exception granted by the user for
+.
+
+Allard 3.3 — PASSED
+
+The ordinary build (make -j4) compiled AllardWeightDerivative.v,
+AllardDisintegration.v and tests/Assumptions.v without warnings. The
+recursive kernel check (make check) of all 49 Allard modules and their
+Federer dependencies passed. The assumptions audit (make audit) reports,
+for each of the 190 queries, only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+allard_weight_positive_balls, allard_weight_derivative,
+allard_weight_derivative_limit, allard_weight_cut_integral,
+allard_ball_integral_exists, allard_quotient_limit,
+allard_disintegration_cvg, allard_disintegration_radon,
+allard_disintegration_unit_integral, allard_disintegration_integral and
+allard_3_3; the results of the 179 earlier queries are unchanged. The two
+new modules were pruned to the imports they need and wrapped to 80
+columns before the three stages. All stages ran under the full-resource
+exception granted by the user for .
+
+Allard 3.5(1)(a) — PASSED
+
+The ordinary build (make -j4) compiled AllardRectifiableDisintegration.v
+and tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 50 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 197 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+allard_ball_mean_limit, allard_graph_pushforward_varifold,
+allard_disintegration_pushforward, allard_3_5_1_a_disintegration,
+allard_rectifiable_sum_weight, allard_3_5_1_a_if and allard_3_5_1_a; the
+results of the 190 earlier queries are unchanged. The new module was
+pruned to the imports it needs and wrapped to 80 columns before the three
+stages. All stages ran under the full-resource exception granted by the
+user for .
+
+Allard 3.5(1)(c) — PASSED
+
+The ordinary build (make -j4) compiled AllardIntegralDensity.v and
+tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 51 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 204 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+allard_natural_sum, allard_natural_prefix_sum, allard_3_5_1_c_only_if,
+allard_density_cell_bound, allard_density_sum_varifold, allard_3_5_1_c_if
+and allard_3_5_1_c; the results of the 197 earlier queries are unchanged.
+The new module was pruned to the imports it needs and wrapped to 80
+columns before the three stages. All stages ran under the full-resource
+exception granted by the user for .
+
+Allard 3.4 and 3.4(1)–(3) — PASSED
+
+The ordinary build (make -j4) compiled AllardVarifoldBlowup.v,
+AllardVarifoldTangents.v and tests/Assumptions.v without warnings. The
+recursive kernel check (make check) of all 53 Allard modules and their
+Federer dependencies passed. The assumptions audit (make audit) reports,
+for each of the 217 queries, only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+varifold_blowup_integral, varifold_blowup_radon_value,
+varifold_blowup_weight, varifold_weight_weak_cvg,
+varifold_tangents_blowup, varifold_blowup_ball_bound,
+varifold_blowup_density_cvg, allard_3_4_1, allard_3_4_2,
+tangent_ball_cutoff_bound, varifold_blowup_ball_integral,
+allard_3_4_3_limit and allard_3_4_3; the results of the 204 earlier
+queries are unchanged. The two new modules were pruned to the imports
+they need and wrapped to 80 columns before the three stages. All stages
+ran under the full-resource exception granted by the user for
+.
+
+Allard 4.2 — PASSED
+
+The ordinary build (make -j4) compiled AllardFirstVariationFunctional.v
+and tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 54 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 231 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+first_variation_integrand_K, first_variation_integral, test_field_product,
+first_variation_add, first_variation_scale, first_variation_measure_scale,
+total_first_variation_open, first_variation_open_mass_cover,
+total_first_variation_is_measure, total_first_variation_borel_regular,
+total_first_variation_largest, first_variation_bound,
+stationary_first_variation_zero and stationary_total_first_variation; the
+results of the 217 earlier queries are unchanged. The new module was
+pruned to the imports it needs and wrapped to 80 columns before the three
+stages. All stages ran under the full-resource exception granted by the
+user for .
+
+Allard 4.3(2) — PASSED
+
+The ordinary build (make -j6) compiled AllardFirstVariationRepresentation.v
+and tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 55 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 241 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+test_space_field, test_field_lift, first_variation_distribution_field,
+first_variation_distribution_finite,
+first_variation_distribution_representation, representation_measure_eq,
+representation_field_unit, representation_field_measurable,
+representation_integral and allard_4_3_2; the results of the 231 earlier
+queries are unchanged. The new module was pruned to the imports it needs
+and wrapped to 80 columns before the three stages. All stages ran under
+the full-resource exception granted by the user for .
+
+Allard 4.3: uniqueness of η and 4.3(3)–(5) — PASSED
+
+The ordinary build (make -j6) compiled AllardFirstVariationUniqueness.v,
+AllardFirstVariationDerivative.v, AllardMeanCurvature.v and
+tests/Assumptions.v without warnings. The recursive kernel check (make
+check) of all 58 Allard modules and their Federer dependencies passed.
+The assumptions audit (make audit) reports, for each of the 256 queries,
+only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+polar_field_measurable, competitor_action, competitor_density_unique,
+representation_field_unique, allard_4_3_2_unique,
+euclidean_radon_centered_vitali, radon_derivation_context,
+first_variation_weight_null_open, allard_4_3_3_finite,
+allard_4_3_3_singular_null, allard_4_3_3_measurable,
+allard_4_3_3_decomposition, first_variation_borel_version, allard_4_3_4
+and allard_4_3_5; the results of the 241 earlier queries are unchanged.
+The new modules were pruned to the imports they need and wrapped to 80
+columns before the three stages. All stages ran under the full-resource
+exception granted by the user for .
+
+Allard 2.5 and new:charts with Federer's charts — PASSED
+
+The ordinary build (make -j4) compiled AllardSubmanifoldCharts.v,
+AllardSubmanifoldProjector.v and tests/Assumptions.v without warnings.
+The recursive kernel check (make check) of all 60 Allard modules and
+their Federer dependencies passed. The assumptions audit (make audit)
+reports, for each of the 267 queries, only
+boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+submanifold_chart_exists, submanifold_chart_open_domain,
+submanifold_chart_open_parameters, submanifold_chart_base_inverse,
+submanifold_chart_homeomorphism, submanifold_chart_tangent,
+submanifold_chart_differential_left_inverse,
+submanifold_smooth_map_coordinates, submanifold_chart_local_extension,
+submanifold_smooth_mapP and submanifold_chart_tangent_projector_smooth;
+the results of the 256 earlier queries are unchanged. The new modules
+are wrapped to 80 columns; their imports are not yet pruned. All stages
+ran through tools/rocq_run.sh, .
+
+Allard 2.5(a)-(d) and 2.5(1)-(3) — PASSED
+
+The ordinary build (make -j4) compiled AllardSubmanifoldFields.v,
+AllardSecondFundamentalForm.v and tests/Assumptions.v without warnings.
+The recursive kernel check (make check) of all 62 Allard modules and
+their Federer dependencies passed. The assumptions audit (make audit)
+reports, for each of the 276 queries, only
+boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+submanifold_tangent_projector_unique,
+submanifold_tangent_projector_local, submanifold_tangent_part_exists,
+allard_2_5_c, derivative_field_symmetric,
+submanifold_normal_field_value, allard_2_5_1_a, allard_2_5_1_b and
+allard_2_5_1_c; the results of the 267 earlier queries are unchanged.
+The new modules are wrapped to 80 columns; their imports are not yet
+pruned. All stages ran through tools/rocq_run.sh, .
+
+Allard 2.5 and new:charts, the converse and the equivalence — PASSED
+
+The ordinary build (make -j4) compiled AllardSubmanifoldEquivalence.v
+and tests/Assumptions.v without warnings. The recursive kernel check
+(make check) of all 63 Allard modules and their Federer dependencies
+passed. The assumptions audit (make audit) reports, for each of the 279
+queries, only boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. The new queries are
+smooth_submanifold_local_graph, federer_implies_allard_smooth and
+allard_federer_smooth_equiv; the results of the 276 earlier queries are
+unchanged. The new module is wrapped to 80 columns; its imports are not
+yet pruned. All stages ran through tools/rocq_run.sh, .
+
+Allard 2.5: imports of the new modules pruned — PASSED
+
+The imports of AllardSubmanifoldFields.v, AllardSecondFundamentalForm.v
+and AllardSubmanifoldEquivalence.v were pruned to the modules their
+proofs reference. The ordinary build (make -j4) compiled them without
+warnings, the recursive kernel check (make check) of all 63 Allard
+modules and their Federer dependencies passed, and the assumptions
+audit (make audit) is unchanged: each of the 279 queries reports only
+boolp.propositional_extensionality,
+boolp.functional_extensionality_dep and
+boolp.constructive_indefinite_description. All stages ran through
+tools/rocq_run.sh, .
+
+Allard 2.5(1): class-two local second fundamental form for MK2
+
+The three
+new assumption queries reported only the permitted MathComp boolp
+assumptions. Recursive kernel checking passed for the finite-class
+second fundamental form and its dependencies on the pinned switch.
+
+Allard 4.11, lower semicontinuity on open sets
+
+The compiled source
+digest matches. Recursive kernel checking passed for the new module
+and its dependencies. The assumption query for allard_4_11 reported
+only the three permitted MathComp boolp assumptions. The build, kernel
+check and assumption query used tools/rocq_run.sh .
+
+Allard 4.12(1), dilation of the first-variation measure
+
+Both
+compiled source digests match. The recursive kernel check passed and
+the three assumption queries reported only the permitted MathComp boolp
+assumptions. All checks used tools/rocq_run.sh .
+
+Allard 5.1(1), the radial test calculation
+
+The compiled source digest matches. Recursive kernel checking passed. The three assumption queries reported
+only the permitted MathComp boolp assumptions. All checks used
+tools/rocq_run.sh .
+
+Allard 4.12(2), stationarity of tangent varifolds
+
+The compiled source digest matches. Recursive kernel checking passed. The two new assumption queries
+reported only the permitted MathComp boolp assumptions. The checks
+used the pinned switch .
+
+Allard 3.5(1)(b)–(c), natural multiplicity on the rectifiable carrier
+
+The compiled source digest matches. Recursive kernel checking passed. The new assumption query reported
+only the permitted MathComp boolp assumptions. The checks used the
+pinned switch .
+
+Allard 5.1(1), radial Stieltjes identity for profiles constant near zero
+
+The registered focused build compiled the polar-field formulation, the
+radial measures, and AllardRadialStieltjesIdentity.v in the private
+Allard tree. The five changed source digests match. Recursive kernel
+checking of the identity passed and the focused assumption queries
+reported only the permitted MathComp boolp assumptions. The checks
+used the pinned switch .
+
+Allard 5.1(1), smooth radial tests and signed integration by parts
+
+The registered focused build compiled AllardRadialSmoothTest.v and
+AllardRadialStieltjesParts.v in the private Allard tree. Both compiled
+source digests match and recursive kernel checking passed. The focused
+assumption queries reported only the permitted MathComp boolp
+assumptions on the pinned switch .
+
+Allard 3.5(1)(b)–(c), measurable carrier data and its restricted tangent
+
+Both compiled source digests match and recursive kernel checking
+passed. The three assumption queries reported only the permitted
+MathComp boolp assumptions. The checks used the pinned switch .
+
+Allard 5.1(1), scalar cutoff approximation and derivative primitives
+
+The registered focused build compiled AllardRadialScalarCutoff.v,
+AllardRadialProfileFlattening.v, AllardRadialFlattenedTests.v,
+AllardRadialDerivativePrimitive.v and AllardRadialDerivativeCumulative.v
+in the private Allard tree. All five compiled source digests match.
+Recursive kernel checking passed. The eight focused assumption queries
+reported only the permitted MathComp boolp assumptions. The checks
+used the pinned switch .
+
+Allard 5.1(1), compact profile and normal integral error bounds
+
+The registered focused build compiled AllardRadialScalarRegularity.v,
+AllardRadialCompactError.v and AllardRadialNormalError.v in the private
+Allard tree. All three compiled source digests match. Recursive kernel
+checking passed. The four focused assumption queries reported only
+the permitted MathComp boolp assumptions. The checks used the pinned
+switch .
+
+Allard 5.1(1), Stieltjes tests of closed-ray cumulative functions
+
+The registered focused build compiled AllardRadialCompactParts.v,
+AllardRadialCumulativeFiniteness.v and AllardRadialCumulativeTest.v
+in the private Allard tree. All three compiled source digests match.
+Recursive kernel checking passed. The four focused assumption queries
+reported only the permitted MathComp boolp assumptions. The checks
+used the pinned switch .
+
+Allard 5.1(1), cumulative densities and signed variation bound
+
+The registered focused build compiled AllardRadialCumulativeDensity.v
+and AllardRadialVariationBound.v with the exported scalar Lebesgue
+Radon lemma. The three changed source digests match and recursive
+kernel checking passed. The six focused assumption queries reported
+only the permitted MathComp boolp assumptions. The checks used the
+pinned switch .
+
+Allard 5.1(1), the radial cumulative measures
+
+Both compiled source digests match. Recursive kernel checking passed. The four new assumption queries reported only the permitted MathComp
+boolp assumptions. The checks used the pinned switch .
+
+Allard 3.1 and 4.2, localisation on an open domain
+
+All compiled source digests match. Recursive
+kernel checking passed. The five new assumption queries reported only
+the permitted MathComp boolp assumptions. The checks used the pinned
+switch .
+
+Allard 5.1(1), the first radial integral identity
+
+The compiled source digest matches
+and recursive kernel checking passed. The two new assumption queries
+reported only the permitted MathComp boolp assumptions. The checks
+used the pinned switch .
+
+Allard 6.4, passage of the open-cover bounds to the weak limit
+
+The compiled source digest matches
+and recursive kernel checking passed. The new assumption query reported
+only the permitted MathComp boolp assumptions. The checks used the
+pinned switch .
+
+Five focused Print Assumptions statements
+  reported only the MathComp classical logic axioms. The radial
+  identity now holds for general compact smooth profiles and gives
+  the derivative balance used before applying Federer 4.1.4.
+
+Five
+  focused assumption queries reported only the MathComp classical logic
+  axioms. The open-domain and Stieltjes endpoint steps remain separate.
+
+Five focused Print Assumptions statements
+  reported only the MathComp classical logic axioms. The signed
+  distribution argument uses Federer 4.1.4 and a unit test supported
+  on negative radii. The weighted density laws use the original
+  radial measures and retain the compact test integral values.
+
+Three focused assumption reports contain only the MathComp classical
+  logic axioms. The balance uses the actual signed polar moment and
+  the two Stieltjes measures. The quotient bound uses the mass of the
+  inner closed ball and the variation of the outer closed ball.
+
+The four focused assumption queries
+  reported only the MathComp classical logic axioms. The endpoint
+  calculation takes the two interval integral identities as inputs.
+
+Five focused assumption queries reported only the MathComp
+  classical logic axioms. The normal integral is over (r,s], with the
+  exact normal-projection integrand from the printed formula.
+
+Allard 4.3(2) and 5.1(1), the polar representation in the radial identity
+  The five radial identity modules rebuilt with the representing
+  property of the polar field in their conclusions. Their compiled
+  source digests matched and the recursive check of
+  AllardRadialDistributionBalance passed. The five focused
+  assumption queries reported only the MathComp classical logic axioms.
+
+Allard 4.2 and 5.1(1), the logarithmic primitive and smooth weighting
+  AllardRadialLogPrimitive.v constructs the absolutely continuous
+  primitive of the summable rate, with the actual prefix integrals
+  and derivative almost everywhere. AllardWeightedFirstVariation.v
+  constructs the weighted varifold and gives the variation on a
+  compact test field by the product rule. Both source digests matched
+  and the recursive check passed. The three focused assumption
+  queries reported only the MathComp classical logic axioms.
+
+Allard 5.1(1), the half-open cutoff and the actual factor derivative
+  AllardRadialIntervalCutoff.v constructs compact continuous tests
+  that eventually equal the half-open indicator at each radius.
+  AllardRadialFactorDerivative.v identifies the derivative of the
+  weighted factor from the almost-everywhere derivative of its
+  primitive. Both compiled source digests matched and the recursive
+  check passed. The three assumption reports contained only the
+  MathComp classical logic axioms.
+
+Allard 5.1(1), the weighted primitive and integration on (r,s]
+  AllardRadialFactorPrimitive.v applies Federer 2.9.20 to the
+  weighted factor on the closed interval. AllardRadialCompactFactor.v
+  extends the factor with compact support by clamping the radius and
+  multiplying by a cutoff. AllardRadialIntervalParts.v applies Federer
+  2.6.7 to the positive and negative derivative measures separately.
+  The cumulative mass includes an atom at the right endpoint and the
+  integrated mass measure excludes an atom at the left endpoint.
+  The registered source digests matched and the recursive check
+  passed. The five assumption reports contained only the MathComp
+  classical logic axioms.
+
+Allard 5.1(1), the radial field and annulus test
+  AllardRadialKappa.v constructs the bounded Borel radial field and
+  computes its integral against the polar first variation. The two
+  half-open modules test the signed distribution on (r,s], with the
+  same cutoff limit for all five Radon components. The measure-data
+  and derivative-measure modules give the Radon measures and the
+  bounded density of the weighted factor used in the interval
+  calculation. AllardRadialPrimitiveBound.v gives the Lipschitz bound
+  for the prefix integrals. AllardWeightedVarifoldPlateau.v identifies
+  the varifold, weight and variation wherever the smooth cutoff is
+  one. Eight compiled source digests matched and the recursive check
+  passed. The ten focused queries reported only the MathComp
+  classical logic axioms.
+
+The compiled source digest matched and the
+  recursive Rocq check passed. The focused assumption query reported
+  only the three MathComp classical logic axioms.
+
+Both compiled source
+  digests matched and the recursive Rocq check passed. The two
+  focused queries reported only the MathComp classical logic axioms.
+
+The compiled source digest matched and the recursive
+  Rocq check passed. The two focused assumption queries reported
+  only the three MathComp classical logic axioms.
+
+Both compiled source
+  digests matched and the recursive Rocq check passed. The two
+  focused assumption queries reported only the MathComp classical
+  logic axioms.
+
+Its compiled source digest matched, the
+  recursive Rocq check passed, and the focused assumption query
+  reported only the three MathComp classical logic axioms.
+
+The 50 new or changed module
+  digests matched their sources. Rocq recursively checked the two
+  endpoint modules and their dependencies. Both focused assumption
+  queries reported only the MathComp classical logic axioms.
+
+All 18 new module digests
+  matched their checked sources. Rocq recursively checked the
+  endpoint module, and both focused assumption queries reported
+  only the MathComp classical logic axioms.
+
+Rocq recursively kernel-checked the closure theorem and the
+  finite ambient extension. Four focused assumption queries reported
+  only the MathComp classical logic axioms.
+
+Rocq recursively checked the module, and the four
+  focused assumption queries reported only the MathComp classical logic
+  axioms.

@@ -1,0 +1,46 @@
+{
+  "item": "4.1.2",
+  "scope": "All mathematical assertions of original regularisation in Federer 4.1.2, printed pp. 346–348: exact kernel dilation, actual separable Banach convolution, all kernel and input derivatives, every original Lebesgue point, original test topology and distribution limits, full locally Lipschitz/reflexive clause, smooth dual density, finite partition interchange and arbitrary-open joint approximation. Later 4.1.3–4.1.34 are not certified.",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 167,
+    "affected_modules": 167,
+    "entries": 28977,
+    "old_entries": 28722,
+    "audited": 256,
+    "audited_old": 1,
+    "audited_new": 255,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 166,
+  "coverage_qualification": [
+    "The original separable Banach target and local norm-integrability hypotheses are retained for the analytic integral statements. Continuous higher differential fields use their actual separable ranges, not separability of the whole operator space.",
+    "The original conull partial inputs and full actual partial derivative domains are preserved. Every original Lebesgue point is covered.",
+    "The literal final test topology is retained; no joint vector continuity is assumed. Positive-parameter weak convergence and arbitrary-open joint weak convergence are proved through their actual neighbourhoods.",
+    "Kernel differentiation uses compact-uniform Taylor quotients and L1 bounds in place of the printed intermediate fundamental-theorem-of-calculus calculation. Distribution/integral interchange follows the actual finite Borel partition argument.",
+    "All later in-book mathematical items of 4.1 remain required, including 4.1.33 and 4.1.34. Pure historical and external pointers are excluded by user scope."
+  ],
+  "regressions": [
+    "FedererTests.SmoothingExamples.smoothing_scale_one_regression",
+    "FedererTests.SmoothingExamples.smoothing_zero_source_regression",
+    "FedererTests.SmoothingExamples.smoothing_zero_input_regression",
+    "FedererTests.SmoothingExamples.smoothing_empty_domain_cutoff_regression"
+  ]
+}

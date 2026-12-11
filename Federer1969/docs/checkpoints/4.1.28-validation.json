@@ -1,0 +1,51 @@
+{
+  "item": "4.1.28",
+  "status": "passed",
+  "scope": "The five characterisations of compactly supported rectifiable currents in positive degree, approximation at every interior compact index, integral representation and the original variation on all sets. The proofs include the rapidly converging series, its tangent fields, the decomposition by multiplicity and the positive-density witnesses for the last implication.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 183,
+    "affected_modules": 183,
+    "entries": 34913,
+    "old_entries": 34582,
+    "audited": 331,
+    "audited_old": 0,
+    "audited_new": 331,
+    "unresolved_names": 0,
+    "closed": 2,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 34582,
+  "new_theories": 182,
+  "kernel_consumers": [
+    "Federer.CurrentRectifiableSimpleDensityFlat",
+    "Federer.NormedIntegerLineSumFinite",
+    "Federer.RectifiableCurrentCharacterisation",
+    "Federer.RectifiableLargeChartResidualMass",
+    "Federer.RectifiableMultiplicityLevelSeries",
+    "Federer.RectifiableUnitSignedApproximation",
+    "Federer.SingleChartLocalisation",
+    "Federer.UnsignedZeroChartApproximationEndpoint",
+    "FedererTests.RectifiableZeroExtensionEndpointExamples"
+  ],
+  "reader_source_corrections": [
+    "Erratum, book p. 386. The rapid estimate begins at the second summand. On the union of the carriers the limiting multiplicity may vanish through cancellation."
+  ],
+  "coverage_qualification": [
+    "The original approximate tangent is defined for positive degree. Under the project’s degree-zero extension, a negative unit point mass, two distinct positive unit point masses and one positive double point distinguish the printed conditions."
+  ]
+}

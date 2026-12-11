@@ -1,0 +1,70 @@
+{
+  "item_code": "3310",
+  "status": "passed",
+  "stages": {
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 18,
+        "affected_modules": 18,
+        "entries": 22317,
+        "old_entries": 22279,
+        "audited": 38,
+        "audited_old": 0,
+        "audited_new": 38,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    },
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructurePureStructureExamples"
+  ],
+  "theories": [
+    "StructureIncidenceSets",
+    "StructureGrassmannMeasureFacts",
+    "StructureKernelOnto",
+    "StructurePlaneCostOrder",
+    "StructurePlaneGrowthReciprocals",
+    "StructureProjectionAlternativesBorel",
+    "StructureIncidenceSuslin",
+    "InitialCountableOpenBase",
+    "StructureGrassmannCountableBase",
+    "StructureProductClosedMeasurable",
+    "StructureIncidenceProductBackground",
+    "StructureAffineFibreInfinite",
+    "StructureFixedProjectionAssertions",
+    "StructureProductNullSections",
+    "StructureIncidenceProductNull",
+    "StructureKernelAlmostTransport",
+    "StructurePureStructure"
+  ],
+  "scope": "Complete Federer 3.3.10, p. 296: both original product-nullity identities, all three fixed-projection assertions and the actual almost-every-projection structure theorem.",
+  "mathematical_statements": [
+    "Original purely (phi,m) unrectifiable Suslin A of finite outer mass, standing closed-measurable outer measure and all natural 0<=m<=n.",
+    "Independent original S1, S2 and S3 definitions use ordinary zero growth, infinite upper growth and punctured original affine-plane accumulation, respectively.",
+    "The original incidence sets are Suslin: actual kernel-map lifts are Suslin in the complete separable metric projection product; the continuous actual kernel map is onto and its exact images are S_i.",
+    "Actual initial Grassmann topology has a countable base. Factor closed measurability gives product closed measurability and hence original Suslin incidence measurability, without Borel regularity of phi. All relevant sets lie in the actual finite parent rectangle A times the whole Grassmann space.",
+    "Every projection has phi-null S1 section, Lebesgue-null projected S2 section, and original S3 projected section contained in the original infinite-fibre locus.",
+    "Actual product Fubini and the original Grassmann trichotomy prove both printed product-nullity identities. Actual nonnegative zero integrals and all-set kernel probability transfer prove the final theta-star almost-everywhere assertion for the original source."
+  ],
+  "regressions": [
+    "Nonempty actual R^0 source under the zero outer measure, retaining both zero dimensions and every conclusion.",
+    "Actual closed unit-length line interval under original Lebesgue measure, source mass one and degree zero. Finite-set nullity proves purity before applying every conclusion of the complete theorem.",
+    "Actual weighted atomic line measure, zero at the origin and infinite at every other singleton; actual whole mass infinity, original A={0}, m=n=1. All original conclusions hold without local finiteness or finite whole mass."
+  ],
+  "proof_departures": [
+    "Expand the printed Suslin/product-measurability and Fubini premises using actual kernel lifts, countable bases, closed-set measurability and the actual finite original parent rectangle; original phi is not assumed Borel regular."
+  ]
+}

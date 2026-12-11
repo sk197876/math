@@ -1,0 +1,41 @@
+{
+  "item": "2.10.17",
+  "scope": "Original partial-quotient assertion of 2.10.17(3), retaining every printed hypothesis",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 2,
+    "affected_modules": 2,
+    "entries": 27832,
+    "old_entries": 27827,
+    "audited": 5,
+    "audited_old": 0,
+    "audited_new": 5,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "new_theories": 1,
+  "new_regressions": 2,
+  "source_route": [
+    "2.10.1 singleton-generator cover gives uncut measure at most cost",
+    "zero cost therefore gives zero restricted uncut mass",
+    "a strict original upper limit below one transfers to the existing auxiliary quotient",
+    "reuse the existing subcritical null-locus theorem"
+  ],
+  "coverage_qualification": "The original quotient remains partial. The proved counterexample to original part (2) and its corrected variant remain unchanged. Explicit user deferrals remain."
+}

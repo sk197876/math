@@ -1,0 +1,48 @@
+{
+  "item": "4.1.23",
+  "status": "passed",
+  "scope": "The original polyhedral approximation theorem 4.1.23 on printed pp. 379–380: arbitrary compact K,C in the original open U with K contained in Int C and an actual flat current supported in K admit P in the original polyhedral class for C, with F_C(T-P)<=epsilon and M(P)<=M(T)+epsilon. Every natural degree and infinite input mass are retained; no normality or convexity premise is added.",
+  "stages": {
+    "kernel": {
+      "stage": "kernel",
+      "status": "passed"
+    },
+    "audit": {
+      "stage": "audit-targeted",
+      "status": "passed"
+    }
+  },
+  "audit": {
+    "changed_modules": 77,
+    "affected_modules": 77,
+    "entries": 34052,
+    "old_entries": 33918,
+    "audited": 134,
+    "audited_old": 0,
+    "audited_new": 134,
+    "unresolved_names": 0,
+    "closed": 0,
+    "assumptions": [
+      "boolp.constructive_indefinite_description",
+      "boolp.functional_extensionality_dep",
+      "boolp.propositional_extensionality"
+    ]
+  },
+  "earlier_assumption_sets_preserved": true,
+  "earlier_assumption_results_compared": 33918,
+  "new_theories": 76,
+  "kernel_consumers": [
+    "Federer.PolyhedralApproximation",
+    "FedererTests.PolyhedralApproximationEndpointExamples"
+  ],
+  "coverage_qualification": [
+    "The original compact K and C lie in arbitrary open U, with K contained in Int C. The sets K, C and U may be nonconvex.",
+    "The independently specified opaque approximant belongs to the literal polyhedral class indexed by C. Its two bounds are F_C(T-P)<=epsilon and M(P)<=M(T)+epsilon.",
+    "Finite mass is not assumed. The proof uses normal approximation for the finite-mass step and the original flat closure for arbitrary input mass.",
+    "Actual compact L1 densities are approximated by finite measurable cells with their exact integrated vector costs. Simple-vector decomposition, scalar signs and orthogonal rotation retain the sharp mass accounting.",
+    "Convex coordinate cells and complete simplex hulls are local supporting geometry only. Actual transverse tags, diameters and the original cone estimate control the flat error.",
+    "The complete proof includes degree-zero scalar rectangles, arbitrary higher-degree rotations and reassembly, original-open transport, and the actual nonzero R^0 opaque approximant, empty-open and above-dimensional endpoint assertions.",
+    "The independent base review binds 77 complete source bodies and 128 closed proof blocks, 37 principal headers and 17 scope groups. Its 76 independent sources are supplemented by a separate independent four-proof review of the self-authored orthogonal characteristic-current helper. Every final source delta is reviewed and bound in the immutable final contract.",
+    "The 37 original principal mathematical scopes are preserved: 36 principal headers are literal and one explicitly supplies the intended existing norm metric. Of 136 all-source headers and definitions, 133 are literal, one supplies the intended norm metric, and two scope the existing dimension additions as natural numbers. The exact before/after headers and their independent reviews are bound, and all three final registered headers match the approved annotations. The 131 author manifest records are a source/kind/name inventory, separate from header text. Public assumptions names are derived separately from final ordinary compiler globs and checked by actual name and signature preflight."
+  ]
+}

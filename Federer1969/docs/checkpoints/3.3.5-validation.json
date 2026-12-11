@@ -1,0 +1,59 @@
+{
+  "item_code": "335",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 8,
+        "affected_modules": 8,
+        "entries": 22205,
+        "old_entries": 22191,
+        "audited": 14,
+        "audited_old": 0,
+        "audited_new": 14,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureConeSectionExamples"
+  ],
+  "theories": [
+    "StructureConeAvoidance",
+    "StructureGraphSectionUP",
+    "StructureNormalGraphBounds",
+    "StructureSharpGraphBound",
+    "StructureConeSectionExistence",
+    "StructureLocalSectionsRectifiable",
+    "StructureConeAvoidanceTheorem"
+  ],
+  "scope": "Complete Federer 3.3.5, p. 292: global sharp Lipschitz sections on every small original subset and countable rectifiability of original cone-avoiding E.",
+  "mathematical_statements": [
+    "Original arbitrary E and every S subset E of diameter less than the positive extended radius r, including infinity; all natural 0<=m<=n, empty sets and both dimension endpoints.",
+    "Independent global section laws precede proved existence. Original cone avoidance gives the inverse Lipschitz bound, with no supplied inverse or graph hypothesis.",
+    "Existing sealed actual orthogonal projection charts give normal/base square norms and the exact transverse inverse bound. Kirszbraun extends only normal coordinates; the actual graph restores base coordinates and the sharp s inverse bound.",
+    "A positive finite rational radius below r and the actual countable Euclidean small cover prove countable m rectifiability, with no measure or measurability premise.",
+    "Every auxiliary chart, inverse, root and extension remains local; no selected section is made a new global object."
+  ],
+  "regressions": [
+    "The whole nonempty R^0 source with infinite radius has an actual global section and is countably zero rectifiable.",
+    "The actual identity line projection retains a noncentral source singleton and the whole-line countable rectifiability conclusion.",
+    "An actual graph of slope square root three has global Lipschitz bound two and attains distance ratio exactly two."
+  ],
+  "proof_departures": [
+    "Use the already sealed actual orthogonal projection chart for the local normal projection. The printed transverse Kirszbraun extension and sharp orthogonal sum of squares are retained; no extra numbered-statement hypothesis."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "item_code": "333",
+  "status": "passed",
+  "stages": {
+    "kernel": {
+      "exit_code": 0,
+      "warnings_or_errors": false
+    },
+    "audit": {
+      "exit_code": 0,
+      "warnings_or_errors": false,
+      "audit": {
+        "changed_modules": 4,
+        "affected_modules": 4,
+        "entries": 21941,
+        "old_entries": 21931,
+        "audited": 10,
+        "audited_old": 0,
+        "audited_new": 10,
+        "unresolved_names": 0,
+        "closed": 0,
+        "assumptions": [
+          "boolp.constructive_indefinite_description",
+          "boolp.functional_extensionality_dep",
+          "boolp.propositional_extensionality"
+        ]
+      }
+    }
+  },
+  "kernel_scope": "Complete recursive checking of the new item example root and every transitive dependency; earlier proof sources remain byte-identical to the preceding validated release. make check includes the new root for future full-project runs.",
+  "kernel_roots": [
+    "FedererTests.StructureFibreExamples"
+  ],
+  "theories": [
+    "StructureFibreAccumulation",
+    "StructureFibreIncidence",
+    "StructureFibreSuslin"
+  ],
+  "scope": "Complete Federer 3.3.3, p. 288: for the original Suslin A, the locus where a is an accumulation point of its actual punctured affine kernel fibre is Suslin.",
+  "mathematical_statements": [
+    "Original plane-membership closure predicate equals the original projection-equality description by actual kernel laws and linearity.",
+    "Positive reciprocal metric radii are cofinal among all neighbourhoods and retain original noncentral source points.",
+    "Each near-fibre incidence is a continuous Suslin preimage intersected with an open positive norm band and a closed actual projection equation.",
+    "The actual Euclidean/projection product is complete and separable. Its continuous incidence projections are Suslin, and their countable intersection equals the original accumulation locus.",
+    "No measure hypothesis, source-closedness, finite mass or measurable hull is assumed; all admissible natural dimensions remain."
+  ],
+  "regressions": [
+    "Original empty source has empty accumulation locus.",
+    "Actual whole nonempty R^0 source has no punctured accumulation at its sole point.",
+    "Actual whole-line fibre of the projection to R^0 has positive reciprocal half-scale source points accumulating at zero, and its whole locus is Suslin."
+  ]
+}

@@ -1,0 +1,29 @@
+(** Federer (1969), 3.2.40, printed p. 276, second paragraph:
+    the compact surface is a countable union of triangles. This supporting
+    specification uses the least-convex-superset laws of 1.8.1, p. 38,
+    and requires two independent edges, so the triangles are nondegenerate.
+    It does not define a triangle by a chosen parametrization. *)
+From mathcomp Require Import all_boot all_order all_algebra classical_sets.
+From Federer Require Import IndependentPair ConvexHullUP.
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import GRing.Theory.
+Local Open Scope ring_scope.
+Local Open Scope classical_set_scope.
+
+(** Source for [is_closed_triangle]: supporting triangle specification
+    for Federer 3.2.40, p. 276. The three vertices have independent
+    edges based at the first vertex, and their closed triangle is their
+    convex hull. Finite-dimensional compactness is a proved consequence. *)
+Record is_closed_triangle (R : realFieldType) (V : lmodType R)
+    (v : 'I_3 -> V) (T : set V) : Prop := {
+  (** Source for [closed_triangle_independent_law]: supporting
+      nondegeneracy of the triangles in Federer 3.2.40, p. 276. *)
+  closed_triangle_independent_law :
+    independent_pair (v (lift ord0 ord0)-v ord0) (v ord_max-v ord0);
+  (** Source for [closed_triangle_hull_law]: supporting least-convex-
+      superset characterization of each triangle in Federer 3.2.40,
+      p. 276, using 1.8.1, p. 38. *)
+  closed_triangle_hull_law : ConvexHullUP.is_convex_hull (v @` setT) T
+}.

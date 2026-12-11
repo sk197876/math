@@ -1,0 +1,37 @@
+{
+  "item": "5.1.1 and 5.1.9, parametric and nonparametric area integrands",
+  "status": "Validated",
+  "scope": "The exterior Hilbert norm as a positive parametric integrand, the construction of the nonparametric integrand, and the graph area formula by the Gram determinant and exterior traces.",
+  "modules_in_dependency_order": [
+    "ParametricAreaIntegrand",
+    "EuclideanExteriorGramTrace",
+    "NonparametricAreaIntegrand",
+    "AreaIntegrandExamples"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "warnings": 0
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "result": {
+      "changed_modules": 4,
+      "affected_modules": 4,
+      "entries": 37566,
+      "old_entries": 37560,
+      "audited": 6,
+      "audited_old": 0,
+      "audited_new": 6,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ]
+    }
+  },
+  "kernel": {
+    "status": "passed"
+  }
+}
