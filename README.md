@@ -2,6 +2,14 @@
 
 These libraries formalise results in geometric measure theory and elliptic partial differential equations. The H-system theorem uses the anisotropic Michael–Simon inequality to prove local boundedness of weak solutions whose distortion is bounded where the solution is large.
 
+## Interactive atlases
+
+- [Open the geometric measure theory atlas](https://sk197876.github.io/math/atlas/)
+- [Open the anisotropic Michael–Simon atlas](https://sk197876.github.io/math/DPGPR2026/atlas/)
+- [Open the H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/)
+
+## Libraries
+
 | Library | Source and coverage |
 | --- | --- |
 | [Federer1969](Federer1969/README.md) | Herbert Federer, *Geometric Measure Theory*. The [section guides](Federer1969/docs/toc.md) record the scope, corrections and omissions for each item. |
