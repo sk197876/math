@@ -4,6 +4,8 @@ This subproject develops Enrico Giusti's *Direct Methods in the Calculus
 of Variations* prerequisites for Menne (2012), Lemma 7.6, and Menne
 (2013), Theorem 3.2.
 
+The [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) shows which results from Giusti enter the proof of local boundedness.
+
 | Source | Rocq development |
 | --- | --- |
 | Definition 2.4 and Remark 2.2, pp. 48–49 | [CampanatoMean.v](theories/CampanatoMean.v) gives the quadratic oscillation integrals about a constant and the mean on a finite neighborhood. For exponent two the difference is exactly the mass of the neighborhood times the squared distance between the constants. |

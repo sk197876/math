@@ -8,6 +8,8 @@ sphere `∂B(a, r)` consists of Lebesgue points of `u`, and the approximately
 continuous representative of `u` is Hölder continuous on it. It is needed for
 Lemma 3.6 of [Kolasinski2026hsys](../Kolasinski2026hsys/README.md).
 
+The [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) shows where the proof of local boundedness uses continuity on spheres.
+
 The blueprint is `blueprint/gms_blueprint.tex`; the departures from the book
 are listed in [docs/divergences.md](docs/divergences.md).
 

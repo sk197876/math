@@ -7,6 +7,8 @@ co-area formula and related topics”, in *Proceedings on Analysis and Geometry
 `n ≤ m`, together with the closed sets on which the map is Lipschitzian. It is
 needed for Lemma 3.10 of [Kolasinski2026hsys](../Kolasinski2026hsys/README.md).
 
+The [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) shows where the proof of local boundedness uses the area formula.
+
 ## Contents
 
 The blueprint is `blueprint/hajlasz_blueprint.tex`; deviations from the

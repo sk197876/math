@@ -6,6 +6,8 @@ varifold”, *Ann. of Math. (2)* 95 (1972), 417–491,
 (bibliography key `Allard1972`). It builds on the Federer library of
 [Federer1969/](../Federer1969/README.md).
 
+The [geometric measure theory atlas](https://sk197876.github.io/math/atlas/) maps the Allard library. The [anisotropic Michael–Simon atlas](https://sk197876.github.io/math/DPGPR2026/atlas/) traces the Allard declarations used in the proof of the inequality.
+
 The folder [blueprint/](blueprint/) holds the LaTeX blueprint of the
 formalisation of the whole paper, sections 2–8, in Allard's generality:
 varifolds in a smooth submanifold M of an open set U in sections 3–4, in an

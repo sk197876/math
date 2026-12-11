@@ -5,6 +5,8 @@ H-systems of bounded distortion* (manuscript, 2026). The
 theorem asserts local boundedness of weak solutions of the H-system whose
 distortion is bounded where the solution is large.
 
+The [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) traces the declarations used by Theorem 4.7. Its geometric measure theory input is mapped in the [anisotropic Michael–Simon atlas](https://sk197876.github.io/math/DPGPR2026/atlas/).
+
 The plan, with the dependency graph of the manuscript and the external results,
 is [PLAN.md](PLAN.md). The proof uses the anisotropic Michael–Simon inequality
 of De Philippis, Gennaioli, Pigati and Rindler in the form formalised in

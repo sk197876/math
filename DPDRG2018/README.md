@@ -8,6 +8,8 @@ Appl. Math.* 71 (2018), no. 6, 1123–1148 (bibliography key
 [Federer1969/](../Federer1969/README.md) and on
 [Allard1972/](../Allard1972/README.md).
 
+The [geometric measure theory atlas](https://sk197876.github.io/math/atlas/) maps this library alongside Federer and Allard. The [anisotropic Michael–Simon atlas](https://sk197876.github.io/math/DPGPR2026/atlas/) traces the use of Appendix A in the proof of the inequality.
+
 The subproject [DPGPR2026/](../DPGPR2026/README.md) needs Appendix A of
 the paper, for integrands that do not depend on the point:
 

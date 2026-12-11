@@ -16,6 +16,8 @@ The original real auxiliary compact-union assertion of 3.4.8(5) also has a
 validated supplement for arbitrary proper ideals.
 All 34 items of §4.1 are complete.
 
+The [geometric measure theory atlas](https://sk197876.github.io/math/atlas/) maps the Federer library. The [anisotropic Michael–Simon atlas](https://sk197876.github.io/math/DPGPR2026/atlas/) and the [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) show which Federer declarations the two theorems use.
+
 ## Sources and principles
 
 [Federer1969](docs/bibliography.md#federer1969) is the primary source, read

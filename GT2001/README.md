@@ -5,6 +5,8 @@ This subproject formalises material from David Gilbarg and Neil S. Trudinger,
 The initial scope is the Sobolev theory needed for the adjoint Dirichlet
 estimate in Kolasiński, `hor.tex`, Lemma 6.11.
 
+The [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) shows which results from Gilbarg and Trudinger enter the proof of local boundedness.
+
 | Source | Rocq development |
 | --- | --- |
 | §7.3, (7.16), pp. 149–150 | `WeakDerivative.v` gives the weak derivative, its distributional interpretation and addition. [WeakDensityPoints.v](theories/WeakDensityPoints.v) uses the translated mollifier tests to show that a zero test action forces the density to vanish at each Lebesgue point. [WeakDensitySummable.v](theories/WeakDensitySummable.v) gives the almost-everywhere result for summable fields, and [WeakDerivativeUniqueness.v](theories/WeakDerivativeUniqueness.v) applies it to the difference of two derivative representatives. [WeakDerivativeRepresentative.v](theories/WeakDerivativeRepresentative.v) preserves (7.16) when the derivative is replaced by a locally integrable representative equal almost everywhere. [WeakDensityLocal.v](theories/WeakDensityLocal.v) uses a compact exhaustion for the locally summable result. Smooth plateau tests also recover local summability directly from the signed test integrals. [SobolevWeakFiniteSum.v](theories/SobolevWeakFiniteSum.v) adds the signed weak derivative identity over a finite family of Sobolev factors. |
