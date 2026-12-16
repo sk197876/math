@@ -1,0 +1,103 @@
+%% key: OpenAI2026aer.CurvedVariation :: aer_curved_variation
+%% item: Lemma 2.2
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.2]{OpenAI2026}, the
+    theorem~\ref{@aer_curved_variation@} has the following form. Let $S$ be an $m$
+    dimensional submanifold of class $3$ of $\R^n$, with $m\le n$, and let $\pi$ be
+    nearest-point projection on an admissible tube $U$ over $S$, with curvature bound $k$.
+    Let $\Xi$ be the reference tensor and let $D$ represent a tangential derivative of its mean
+    curvature. Separately, every admissible local differential $L$ of $\Xi$ satisfies
+    $|L(v,a,w)|\le k^2|v|\,|a|\,|w|$ for every tangent vector $v$ and all ambient vectors $a,w$;
+    this is not a bound on $D$. A Boolean selects the curved or flat reference weight; when the
+    flat case is selected, $\Xi$ vanishes on $S$.
+    Let $X$ be an ambient field of class $1$, tangent to $S$, with differential $DX$, and let
+    $X$ vanish off a compact $K\subseteq S$ on $S$. Finally, let $V$ be a stationary local
+    varifold on the tube, proper on its support over $S$, and write $\nu=\pi_\#\|V\|$.
+
+    For an arbitrary real number $Q$, the theorem produces real values $a,b,u$ with the
+    following meanings and properties. The value $a$ represents the signed divergence mass
+    \begin{displaymath}
+        a=\int\operatorname{Div}_SX\,\ud\nu-Q\int_S\operatorname{Div}_SX\,\ud\HM^m,
+    \end{displaymath}
+    with both integrals asserted to exist. The value $b$ is the integral over $V$ of the
+    horizontal tilt test
+    \begin{displaymath}
+        \left\langle\tau_y\circ(I-T)\circ\tau_y,
+        \tau_y\circ DX(y)\circ\tau_y\right\rangle_{\mathrm{HS}},
+    \end{displaymath}
+    where $y=\pi(q)$ and $\tau_y$ is orthogonal projection onto $\Tan(S,y)$. The value $u$
+    is the integral of the nonnegative pointwise error
+    \begin{displaymath}
+        4kreG+\left(hr+2mk^3r^2+6\sqrt m\,k^2\sqrt e\,r\right)|X(y)|,
+    \end{displaymath}
+    where $r=|q-y|$, $e$ is the tube tilt at $(q,T)$,
+    $G=|\tau_y\circ DX(y)\circ\tau_y|_{\mathrm{op}}$, and $h$ is the operator norm of the
+    encoded normal derivative of mean curvature. The main conclusion is
+    \begin{displaymath}
+        |a-b|\le u.
+    \end{displaymath}
+    Moreover, if $\Xi$ vanishes on $S$, independently of the Boolean, then $a=b$.
+
+    The scaled conclusion applies whenever $l>0$, $t\ge0$, and every support point $q\in U$ of
+    $\|V\|$ whose base $\pi(q)$ lies in $K$ satisfies $r\le t$. Define the reference weight
+    $\lambda$ to be zero in the flat case and, in the curved case, by
+    \begin{displaymath}
+        \lambda=r^2+|H_S(y)|^2+|\nabla^\perp H_S(y)|_{\mathrm{HS}}^2.
+    \end{displaymath}
+    There is then a real integral value $v$ of
+    $(e+\lambda)(G+l^{-1}|X(y)|)$ over $V$ such that
+    \begin{displaymath}
+        |a-b|\le c(l+t)v,\qquad
+        c=\max\left\{4k,\frac12+2mk^3+3\sqrt m\,k^2\right\}.
+    \end{displaymath}
+    These are respectively the integrated curved variation, the flat identity and the scaled
+    variation estimate.
+\end{miniremark}
+
+\begin{miniremark}
+    The first comparison gives the estimate of~\cite[Lemma~2.2]{OpenAI2026} in an existential
+    integral-value form. The mass-excess declaration identifies $a$ with the action of
+    $\nu-Q\HM^m$ on $\operatorname{Div}_SX$; its proof also shows that the reference divergence integral is
+    zero. The tilt-test integral is the term subtracted from the divergence mass in the
+    manuscript. The error $u$ has explicit coefficients and separates the derivative norm,
+    height, tilt and field length, rather than using one generic constant $C$.
+
+    The equality for a vanishing reference tensor makes the flat case explicit, although the
+    manuscript states it within the proof rather than as a separate conclusion. The scaled
+    estimate is also present in full. The role of $\gamma=l+\sup|z_{\rm phys}|$ is played by
+    $l+t$, with $t$ a uniform height bound only on the support over the compact patch. The
+    factor $G+l^{-1}|X|$ records the scaled derivative and zeroth-order field contributions;
+    multiplication by $l$ gives the dimensionless form used in the manuscript.
+
+    There are several differences of formulation. The real parameter $Q$ is arbitrary rather
+    than an explicitly natural integer count. The formal hypothesis is
+    `allard_local_varifold`, with stationarity and properness, rather than explicit
+    integrality through `is_local_integral_varifold`. The statement requires $S$ only of
+    class $3$ and does not repeat the larger standing regularity order of the manuscript. It
+    proves existence of the real integrals as part of the conclusion, but does not itself
+    display the nearest-point derivative, the four lift blocks or Codazzi's identity; those
+    calculations occur in the auxiliary developments used by its proof.
+\end{miniremark}
+
+\begin{miniremark}
+    The nearest-point map is a total function associated with the closure of $S$, with
+    uniqueness supplied by the tube record. The field $X$ and its proposed derivative are
+    total functions on the ambient finite-coordinate Euclidean space. Compactness of $K$,
+    tangency and vanishing off $K$ are separate hypotheses. Orthogonal projections are
+    encoded as linear maps, and $T$ is a metric Grassmann representative of the varifold
+    tangent plane.
+
+    The divergence and tilt pairings use the Hilbert--Schmidt inner product, while $G$ in the
+    pointwise error is an operator norm. The normal derivative of mean curvature is extended
+    by zero in the normal direction for the Hilbert--Schmidt contribution to $\lambda$. The
+    Boolean makes the reference weight zero in the flat case. No matrices are used: determinants,
+    projections and shape operators in the supporting arguments are operations on linear maps.
+
+    The integral notation in the theorem is graph-based. The values $a,b,u,v$ are real numbers
+    accompanied by assertions that the corresponding real total integrands have those extended
+    integral values over $V$. The mass-excess predicate separately names the projected and
+    reference integrals before forming their difference. Properness is used to establish the
+    required summability on compact patches. Radon support almost-everywhere reasoning lets the
+    scaled proof apply a pointwise height bound only at genuine support points; away from the
+    patch, zero-extension lemmas make the error vanish.
+\end{miniremark}

@@ -1,0 +1,46 @@
+%% proof: 2.2
+%% decls: OpenAI2026aer.CurvedVariation :: aer_curved_variation
+The proof of `aer_curved_variation` first establishes the three real integrals independently.
+The declarations `aer_divergence_summable`, `aer_tilt_test_summable` and
+`aer_variation_summable` use continuity, compactness of the patch and properness on the
+support to integrate the divergence pairing, the horizontal tilt test and the pointwise
+variation error. Their values become $a$, $b$ and $u$ in the existential conclusion.
+
+The main inequality is supplied by `aer_variation_bound_integral`. Its auxiliary identity,
+`aer_variation_integrated`, obtains an actual class $1$ lift and its differential using
+`aer_stationary_lift`. Subtracting the three integrals expresses $a-b$ as the integral of the
+divergence pairing minus the tilt test minus the contraction of the lift's differential with
+the varifold plane. The pointwise theorem `aer_lift_error` dominates this remainder by
+`aer_variation_density`. Integration over the support, using
+`aer_integral_bound_on_support`, therefore yields $|a-b|\le u$. This packages the
+nearest-point derivative, lift-block, shape-operator and Codazzi calculations carried out in
+the earlier modules, rather than repeating them in the final theorem.
+
+The identification with signed mass is separate. The declaration `aer_divergence_mass`
+pushes the divergence pairing forward to the base and applies `aer_mass_excess` with the
+arbitrary coefficient $Q$. The reference integral of $\operatorname{Div}_SX$ over $S$ is zero
+by the divergence theorem, so the value of the signed mass on this test is the original
+integral $a$. This is why one value can serve both the bundle error estimate and the
+mass-excess formula in the manuscript.
+
+For the flat assertion, `aer_flat_variation` uses the same integrated-lift identity, but
+`aer_flat_lift_identity` makes its remainder zero pointwise when the reference tensor
+vanishes. Uniqueness of the zero integral forces $a=b$. No error estimate or height bound is
+needed in this case.
+
+The scaled conclusion begins with `aer_scaled_summable`, which supplies the integral value
+$v$. The proof then distinguishes the curved and flat values of the Boolean. In the curved
+case, $|a-b|\le u$ is chained with `aer_scaled_integral_bound`. That result multiplies the
+scaled integral by $c(l+t)$ and compares integrands almost everywhere on the support. Over
+the patch, `aer_curved_scale_bound` applies `aer_variation_scale`: Young's inequality absorbs
+the mixed curvature and tilt terms, the height bound supplies $r\le t$, and the normal
+derivative is charged to the reference weight. Off the patch, `aer_variation_density_off`
+makes the unscaled error zero, while nonnegativity of tilt, reference weight and the scaled
+integrand gives the required inequality without any height estimate there.
+
+In the flat case, the exact identity gives $|a-b|=0$. The remaining scaled integral is
+nonnegative by `aer_scaled_density_nonnegative`, and the product $c(l+t)$ is nonnegative
+because $c\ge0$ when $k\ge0$, $l>0$ and $t\ge0$. Thus the flat scaled estimate follows
+without introducing a separate geometric error. The final assembly places the mass identity, the main bound, the flat identity and
+the scaled alternative in one conjunction, preserving the common values $a$ and $b$ used
+throughout the proof of~\cite[Lemma~2.2]{OpenAI2026}.

@@ -1,0 +1,99 @@
+%% key: OpenAI2026aer.FrequencyTube :: aer_frequency_tube
+%% item: Lemma 8.2
+\begin{miniremark}
+  The theorem~\ref{@aer_frequency_tube@} is the full fixed-radius geometric form of the frequency
+  inequalities~\cite[(8.12)--(8.14)]{OpenAI2026}. Fix a nearest-point tube over a class-three
+  $m$ dimensional submanifold $S\subseteq\R^n$, with $m\leq n$, base-distance data, a local
+  varifold~$V$ which is stationary in~$U$, properness of nearest-point projection on its support,
+  an open set~$W$, and a compact set $K$ with $K\subseteq S$ and $K\subseteq W$. The reference
+  tensor, the derivative of its mean-curvature
+  field, and their tensor-derivative bounds are supplied. The horizontal radial field~$Z_0$ is
+  class one, tangent to~$S$, and equals $\rho u$ on the centre; its derivative determines the
+  horizontal test. The hypotheses also require $p\geq4$, $0<r\leq1$, $0\leq d\leq1$, and
+  $Q,c,C_0,D_0,t_0\geq0$, as well as nonnegativity of the measure normalisation~$a$ and collar
+  coefficient~$g$. The cutoff is supported inside~$K$ by the `outside` and `far` conditions. On
+  the support inside the radius, normal displacement is bounded by $dr$ and by $D_0\rho$; the
+  horizontal test and its difference from the tangent projector have the stated $Q$ and $Qr^2$
+  operator-norm bounds. Weighted curvature comparison is assumed.
+
+  In the intended application $a=r^{-m}$. The real inputs $A,M,B_0,E,H,R_0,J_0$ are identified by
+  integral predicates with the signed masses of $r^2a\phi$ and $a\psi\rho^2$, the signed mass of
+  $r^2a\phi$ times $\operatorname{div}_TZ_0-m$, the tilt energy, height, radial energy and
+  height-rate integral of~\cite[(8.1)]{OpenAI2026}. They satisfy $E,R_0\geq0$ and $H>0$. Define
+  \begin{displaymath}
+    d_A=(2-m)A+M,\qquad d_H=J_0-mH.
+  \end{displaymath}
+  The two collar estimates and the defect-multiplier estimate are assumed in the form
+  \begin{gather}
+    |A|\leq c_1(E+r^2H)+e_1R_0,\\
+    2A\leq E+c_1g(E+H)+c_1r^2H+e_1R_0,\\
+    |B_0|\leq r^2\bigl[c(E+r^2H)+t_0R_0\bigr].
+  \end{gather}
+
+  Put $\omega_c=\operatorname{tc}(m,k)(1+C_0)$, where $\operatorname{tc}$ is
+  `aer_trace_coefficient`, and $\epsilon=\omega_cr^2d^2+2kdr$. Let $\operatorname{lc}$ denote
+  `aer_horizontal_constant`, put $\operatorname{cost}=3k\sqrt m$ and
+  \begin{displaymath}
+    \operatorname{hl}=(m+6)(24k)+(4m+8)(26k+4Q).
+  \end{displaymath}
+  The remaining hypotheses are exactly
+  \begin{gather}
+    c_1\leq C,\qquad \omega_c\leq C,\qquad \operatorname{cost}\leq C,\qquad
+    c+\operatorname{lc}(1+C_0)+\operatorname{lc}+Q\leq C,\\
+    \operatorname{hl}+2\omega_cr\leq C,\qquad e_1\leq\eta,\qquad \epsilon\leq\eta,\\
+    t_0+4kQdr+\operatorname{cost}\,rd(2p+4)\leq\eta,\\
+    2\epsilon+(m+\operatorname{hl}\,r)d^2(2p+4)\leq\eta.
+  \end{gather}
+  With $P=A/H$, $N=E/H$, $w=(R_0/H)^{1/2}$, $v=d_A/H$ and $h=d_H/H$, the conclusion is
+  $N,w\geq0$ and
+  \begin{gather}
+    |P|\leq C(N+r^2)+\eta w^2,\qquad
+    2P\leq N+Cg(N+1)+Cr^2+\eta w^2,\\
+    N\leq w+Cr^2+\eta N,\\
+    |v-(2P-N+w^2)|\leq C(rw+r^2(1+N))+\eta(N+w^2),\\
+    -m\leq h\leq2N+Cr+\eta(N+w^2).
+  \end{gather}
+  The final three inequalities are respectively the normal, horizontal and height frequency
+  estimates. The first line also retains the two collar conclusions required by the bootstrap.
+\end{miniremark}
+
+\begin{miniremark}
+  The formal normalisation agrees with the manuscript: $N=n_*$, $w^2=q_*$, $v$ represents
+  $\dot A/H$, and $h$ represents $\dot H/H$. In contrast to the manuscript's informal constants,
+  the hypotheses retain separate unit-collar error~$e_1$, defect-multiplier error~$t_0$ and
+  normal-flux error~$\epsilon$ before enlarging them to~$\eta$. The explicit bounds involving
+  $\omega_c$, $\operatorname{cost}$ and $\operatorname{hl}$ record every geometric absorption;
+  no multiplier norm that grows as $r\downarrow0$ is absorbed without an assumption.
+
+  The statement is local at one radius and includes its geometric hypotheses explicitly, whereas
+  the manuscript inherits them from the fixed centre. The ordinary parameters $d_A,d_H$ are not
+  derivatives merely by virtue of this theorem. Their derivative meaning and almost-everywhere or
+  pointwise interpretation come from radial differentiation of the moments. The amplitude~$a$ and
+  coefficient~$g$ are also arbitrary in this fixed-radius statement; the intended identifications
+  $a=r^{-m}$ and $g=T^{-20}$ are imposed in the inward system.
+
+  The conclusion includes more than the three assertions printed in
+  \cite[Lemma~8.2]{OpenAI2026}: it also packages nonnegativity and the two normalised collar
+  estimates needed as a single record. These additional fields are not new geometric claims, but
+  are the interface to Proposition~8.3. The geometric proofs of all three manuscript inequalities
+  are present in `aer_frequency_tube` and its direct dependencies; this declaration is not merely
+  the scalar division performed by `aer_frequency_ratios`.
+\end{miniremark}
+
+\begin{miniremark}
+  The varifold is an extended-real measure on the local Grassmann bundle, and its tangent planes
+  are orthogonal projectors. The signed mass `aer_mass_excess` is not an unsigned measure.
+  `is_measure_integral` predicates select real integral values for the energy, height and radial
+  terms, while underlying measure values remain extended real. Base functions are pulled back by
+  nearest-point projection, following the manuscript's convention.
+
+  The radial defect `aer_radial_defect` is the squared component normal to the varifold tangent
+  plane, and `aer_radial_factor` encodes $h_r=1-b/|v|^2$ using total real division. The square
+  root in~$w$ is total and nonnegative; positivity of~$H$ makes all displayed quotients genuine
+  real quotients. Horizontal tests are measured by operator norms, not matrices.
+
+  `aer_frequency_estimates` has separate fields for the two nonnegativity conditions, two collar
+  bounds, normal and horizontal frequency, and lower and upper height frequency. It contains no
+  derivative or measurability field. This is why `aer_tube_inward` can use the theorem at every
+  inward time and then pass the resulting scalar record to the real-analytic bootstrap.
+\end{miniremark}

@@ -1,0 +1,19 @@
+%% proof: 8.2-1
+%% decls: MK2.Section8Lemma :: mk2_8_2
+The theorem~\ref{@mk2_8_2@} is proved by applying the assembly `mk2_8_2_of` to the formalisation
+of~\cite[Lemma~5.7]{Menne2012a} in the Menne2012 subproject (`menne2012_5_7`); the assembly takes the
+statement of that lemma as a hypothesis. The Lipschitz bound is `mk2_8_2_lipschitz_core`, and it
+follows the manuscript. The number~$\varepsilon$ is chosen by `mk2_8_2_epsilon_choice`
+from~\cite[Lemma~5.7]{Menne2012a} with $\delta_1 = \cdots = \delta_5 = \delta$. The number
+$\varepsilon$ of the formal statement is the minimum of this number and of the number supplied for
+the part~(t) by `mk2_8_2_t_of`.
+
+The restriction $V' = V \restrict (U_0 \times \grass{n}{d})$ is formed by the restriction of
+varifolds to open sets of~\cite[3.1]{Allard1972}. The inclusion $\cball z\rho \subseteq U_0$ for $z
+\in \cylinder T0rh$ and $0 < \rho < 2r$ is `mk2_8_2_ball_U0`. The agreement of $\|V'\|$, $\|\delta
+V'\|$, the tilt measure and the densities with those of~$V$ is `mk2_8_2_restriction_agreement`,
+with~\cite[3.1, 4.2]{Allard1972}. The sets $B$ and~$X$ are unchanged
+by `mk2_8_2_restriction_bad_set` and `mk2_8_2_X_congr`. The hypotheses
+of~\cite[Lemma~5.7]{Menne2012a} for~$V'$ are verified in `mk2_8_2_restricted_hypotheses`, and
+`mk2_8_2_menne_conclusion` collects its conclusions; the Lipschitz bound is the
+part~\cite[Lemma~5.7(4)]{Menne2012a}.

@@ -1,0 +1,18 @@
+%% proof: 5.4
+%% decls: MK2.GraphHeightComparison :: mk2_5_4_height_comparison
+The Rocq proof follows the manuscript without the second projection~$q$ and the function $h = q
+\circ f$. It works with $u = p(a-c)$, $v = (a - c) - p^*(u)$ and $w = (b-c) - p^*(u)$, so that $v$
+and $w$ lie in $\ker p$, and with the Lipschitz bound for $f - p^*$ directly; the identity $|a-c|^2
+= |u|^2 + |v|^2$ is proved from $p \circ p^* = \mathbf 1_{\R^d}$ and the adjointness of~$p$
+and~$p^*$. The case $a = c$ is treated first, as in the manuscript.
+
+At $x_0 = p(c)$ the differential $L = \uD f(x_0)$ satisfies $p \circ L = \mathbf 1_{\R^d}$ and $\| L -
+p^* \| \leq \gamma$ (`mk2_5_2_original_graph_derivative_bound`). The vanishing of $(a-c) \bullet
+L(\xi)$ is obtained from the rule that the differential vanishes at a local maximum, applied to
+$[ x \mapsto -|a - f(x)|^2 ]$, whose differential at~$x_0$ is computed by the product rule. Instead
+of the formula $u = -\uD h(x_0)^* v$, the proof derives $|u|^2 = - v \bullet (L - p^*)(u)$ and
+obtains $|u| \leq \gamma |v|$ by the Cauchy--Schwarz inequality. Inequality~(1) and the
+Cauchy--Schwarz inequality in the plane used for $|a-b|$ are the real computations in
+`mk2_5_4_split_height_scalars`. The bound on $|b-c|$ uses $|b - c|^2 = |u|^2 + |w|^2$ and $|w|
+\leq \gamma |u|$; the bound on $|a-b|$ uses $a - b = v - w$. The Rocq statement records~(1) as an
+additional conclusion.

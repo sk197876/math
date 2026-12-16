@@ -1,0 +1,164 @@
+%% key: OpenAI2026aer.ExcessBandChoice :: aer_excess_band_choice
+%% item: Lemma 5.5
+\begin{miniremark}
+    The theorem~\ref{@aer_excess_band_choice@} constructs the numerical bands
+    of~\cite[Lemma~5.5]{OpenAI2026}. Here the formal
+    integer $Q$ is one less than the multiplicity of the manuscript, so there are $Q+1$ bands,
+    indexed from zero. Fix a natural number $N$, real numbers $c,\varepsilon$ with
+    $\varepsilon>0$, and write $F_j$ for `aer_signed_rate`. Put
+    \begin{displaymath}
+        b_Q(t)=1+(\log t)^{201}+4F_Q^{-1}((\log t)^3),
+    \end{displaymath}
+    where the formal inverse is `aer_rate_preimage`. There is $T_0>1$ such that, for every
+    $T\ge T_0$, there are numbers $B_0,\ldots,B_Q$ with the following properties, where
+    $x=F_{Q+1}(T)$ and $a_0=x^2$. One has
+    \begin{displaymath}
+        2a_0<B_0, \qquad 2x^3\le B_0^{1/10}, \qquad 2B_Q<T/2,
+    \end{displaymath}
+    $B_i>0$ for every $i\le Q$, and $2B_i<B_{i+1}$ whenever $i<Q$. If $Q>0$, then
+    $b_Q(T)+b_Q(a_0)\le2\sqrt{a_0}$, and for every $0\le d\le c$,
+    \begin{displaymath}
+        \exp(d\,b_Q(a_0))\le B_0^{\varepsilon/2}, \qquad
+        \exp(d\,b_Q(2B_i))\le B_{i+1}^{\varepsilon/2}
+        \quad \text{whenever $i<Q$}.
+    \end{displaymath}
+    If $Q=0$, the additional conclusion is $x^N\le B_0^\varepsilon$. These conditions are exactly
+    `aer_band_spacing` with exponent $\varepsilon/2$, together with the one-band first-price
+    estimate.
+
+    The theorem~\ref{@aer_excess_bands@} is an abstract propagation and traversal statement in
+    logarithmic time. Keep $Q$, $T$, $B_i$, $x$, $a_0$ and $b_Q$ as above, and fix also $N$ and
+    real numbers $H,C,d,\varepsilon$. Suppose $\varepsilon>0$, $H,C,d\ge0$, $3C+2d\le H$, $x\ge2$, and the bands
+    satisfy the preceding spacing conditions with coefficient $4^QH$ and exponent
+    $\varepsilon/2$. If $Q=0$, suppose $x^N\le B_0^\varepsilon$. Put
+    $S_i=\exp(d\,b_Q(2B_i))$, $M_0=32(L_1+1)$ and $\operatorname{err}(t)=a(t)^{-20}I(t)$, with
+    $a(t)=2t-\log I(t)$.
+
+    The path data consist of functions $I,A,Z,dA,f,D,Y,R_0,J$, a further function $W$, and real
+    parameters $u,v,z,e,L_0,L_1,C_0,c_0,Q_0,h$. The record `aer_excess_run` requires $v<e\le z$
+    and $I(e)>0$. It requires $I$ to be continuous and, with attainment of a nonendpoint maximiser,
+    \begin{displaymath}
+        I(t)=\max\left\{e^{10(t-e)}I(e),
+            \sup\{e^{10(t-r)}A(r):t\le r\le e\}\right\}.
+    \end{displaymath}
+    It also requires $a(v)\le a_0+\log L_0$, $a(e)=T/2$, $a_0\le a(t)\le
+    T/2$ and $t+x<z$ throughout $[v,e]$, and
+    \begin{displaymath}
+        W(r)\le e^{10(r-t)}L_0I(t)
+        \quad \text{whenever $v\le t\le e$ and $t\le r\le z$}.
+    \end{displaymath}
+    The record `aer_excess_balance`, on $[u,z]$ with coefficient $Q_0$, requires $A$ and $Z$ to
+    have derivatives $dA$ and $f$, $Z(u)=0$, $f(u)\ge0$, nonnegativity of $Z,D,Y,R_0,J$, and
+    \begin{displaymath}
+        f=2A-D-Q_0Y-J, \qquad |dA-(2A-D+R_0)|\le J.
+    \end{displaymath}
+    The remaining scalar hypotheses are $u\le v$, $64\le a_0$, $\log L_0\le a_0$, $L_1\ge0$,
+    $M_0\le a_0$, $h>0$, $1\le\log a_0$ and $\exp_{2Q}(0)\le(\log a_0)^3$. On $[v,e]$, one
+    assumes $|f|\le L_1I$, $J\le\operatorname{err}$, $J\le I/4$, Lipschitz constant $L_1$ for
+    both $a$ and $f/I$, and $A\le C_0(D+Y)+\operatorname{err}$. For every applicable band index
+    one assumes $4h<S_i$ and $B_i^\varepsilon\le T$ whenever $1<B_i\le T$.
+
+    The height data consist of a metric space $X$, moments $U(V,t)$ indexed by finite lists $V$,
+    configuration sets $\operatorname{lists}(t)$ and a predicate \rc{ready}. A valid list is
+    nonempty, has distinct entries and has length at most $Q+1$. The moments of valid lists are
+    nonnegative and continuous in time. The transport hypothesis says that if every old well is
+    matched to a shorter valid list $V_0$ within $sp\sqrt{I(t)}$, where $s,p\ge1$, then
+    \begin{displaymath}
+        U(V_0,t)\le C\bigl(U(V,t)+s^2p^2I(t)\bigr).
+    \end{displaymath}
+    The overlap hypothesis gives, for every $p\ge M_0$ and each time, a neighbourhood on which
+    entries of the old and new configuration sets match in both directions within
+    $ph\sqrt{I(t)}$. The covering hypothesis says that if $M_0\le p\le T$ and
+    $U(V,t)\le2pI(t)$, then every configuration entry is within $ph\sqrt{I(t)}$ of a well.
+
+    The \rc{moment} hypothesis is the supplied differential input. For every valid $V$, every
+    band index $i$ with $1<B_i\le T$ and $a(t)\le2B_i$, and every $M_0\le p\le B_i^\varepsilon$,
+    suppose distinct wells of $V$ are at least $S_ip\sqrt{I(t)}$ apart, $U(V,t)\le2pI(t)$, and
+    every well is within $ph\sqrt{I(t)}$ of a configuration entry. Then there are $dU,H_0$ with
+    $0\le H_0\le D(t)$ such that $U(V,\cdot)$ has derivative $dU$ at $t$ and, with
+    $w_p(t)=(p-a(t)^{-1})^{-1}$,
+    \begin{gather}
+        dU\le2D(t)+10H_0+\operatorname{err}(t),\\
+        4w_p(t)D(t)\le R_0(t)+4w_p(t)^2U(V,t)
+            +2w_p(t)(10H_0+\operatorname{err}(t)).
+    \end{gather}
+    If there is one well, $H_0=0$. If there are several, then
+    $G(t)=c_0(\log a(t))^2/a(t)$ satisfies $G(t)\ge0$, $40\le(a(t)/64)G(t)$ and
+    $f(t)+G(t)H_0\le\operatorname{err}(t)$. In both cases \rc{ready} holds at
+    $(B_i,t,H_0)$.
+
+    Initially, suppose there are a valid $V$ and $p$ with $M_0\le p$ and $p\le\operatorname{cap}(0)$,
+    every well within $ph\sqrt{I(v)}$ of an initial configuration entry, and a nonnegative
+    `aer_excess_barrier`. The latter is
+    \begin{displaymath}
+        (p-a(v)^{-1})(I(v)-Z(v))-U(V,v)-o_V(a(v))Z(v),
+    \end{displaymath}
+    where $o_V(a)=a/64$ for several wells and $o_V(a)=-2-a^{-2}$ for one well. With several wells
+    the initial state also requires $Z(v)\le a_0^{-20}I(v)$. At a later state with several wells,
+    situated at time $r_0$, its history field requires $f(q)\le\operatorname{err}(q)$ whenever
+    $v\le q<r_0$. The initial cap is $\exp(Hb_Q(a_0))$ if $Q>0$ and
+    $x^N$ if $Q=0$.
+
+    The conclusion selects $i\le Q$ with $a(v)\le B_i/2$, a Boolean multiplicity flag, times
+    $s,t$ with $t\le e$, and a function $J_0$ such that `aer_excess_path` holds with exponent $20$,
+    envelope exponent $10$ and band $B_i$. Thus $v\le s<t$, $a(s)=B_i$, $a(t)=2B_i$, and
+    $B_i\le a\le2B_i$ on $[s,t]$. On $[v,t]$ the record asserts $a\ge a_0/2$, $0\le Z\le A\le I$,
+    $I(r)=e^{2r-a(r)}$, continuity of $a$ and $I$, the stated derivatives, $f\le dA$, Lipschitz
+    estimates for $a$ and $f/I$, the local exponential law away from $I=A$, and the history
+    alternative $I(r_1)\le I(r_2)$ or $I(r_1)\le A(r_3)$ for some $r_3\in[r_1,r_2]$, whenever
+    $v\le r_1\le r_2\le t$. On the
+    traversal it asserts nonnegativity of $D,Y,J_0$, $f\le2A-D-Q_0Y$, $2A-D-I/4\le dA$, and the
+    scalar bound with error $\operatorname{err}$. For several wells it also asserts the small
+    initial $Z$, $f\le\operatorname{err}$ on the whole preceding path, and
+    $f+c_0((\log a)^2/a)J_0\le\operatorname{err}$ on the traversal. For one well $J_0=0$ on the
+    traversal, and in either case \rc{ready} holds for every $(B_i,r,J_0(r))$ with $s\le r\le t$.
+\end{miniremark}
+
+\begin{miniremark}
+    The band constructor represents the spacing part of~\cite[Lemma~5.5]{OpenAI2026} with a shift
+    of index. The conditions $2B_i<B_{i+1}$ make the bands ordered and disjoint, while
+    $2a_0<B_0$ and $2B_Q<T/2$ place them in the required interval. The explicit inequality
+    $2x^3\le B_0^{1/10}$ is a uniform form of the $\gg$ relation in~\cite[(5.27)]{OpenAI2026}. The exponent
+    $\varepsilon/2$ leaves the margin later used to obtain the price with exponent $\varepsilon$.
+    The one-band assertion supplies the initial power $x^N$ that the general spacing condition,
+    which is activated only for $Q>0$, does not include.
+
+    The traversal theorem is conditional and abstract. It encodes much of the path output
+    of~\cite[Lemma~5.5]{OpenAI2026}, but its geometric and differential inputs are hypotheses, not
+    conclusions obtained
+    from the manuscript's varifold. The initial state and the \rc{moment} interface replace the
+    actual initialisation, first-variation estimates and barrier verification. Unlike the
+    manuscript, the conclusion retains neither the well list nor a literal coefficient $k$ and its
+    lower bound $B_i^{-\varepsilon_0}$. Those data are used internally and their required
+    consequences are transferred to the path record and \rc{ready}. Nor does the record itself
+    count mergers; absence of mergers is a fact about the selected stage in the construction.
+
+    There are also normalisation changes from~\cite[Proposition~5.4]{OpenAI2026}. The offset is
+    $a/64$ rather than
+    $C_1a/\log a$ for several wells and $-2-a^{-2}$ rather than $-2-(1-4k)a^{-2}$ for one well.
+    The fixed inverse-power error is $a^{-20}I$, and the envelope exponent is $10$. The run record
+    uses the stronger lower level $a\ge a_0$, whereas the output path record retains only
+    $a\ge a_0/2$. These choices are internal to the abstract theorem and must not be substituted
+    silently into the manuscript's formulas.
+\end{miniremark}
+
+\begin{miniremark}
+    Iterated exponentials and logarithms, real powers and the formal rate preimage are total
+    constructions on the MathComp real field. Their useful identities require the size and domain
+    hypotheses listed above. The notation $\exp_{2Q}$ here refers to `aer_iterated_exp`. Values of
+    $B$ outside the indices $0,\ldots,Q$ are irrelevant to the spacing predicate.
+
+    The time-dependent objects are ordinary real functions on `real_line_metric`, not extended-real
+    measures. Configuration wells form finite lists in an arbitrary metric space, with \rc{uniq}
+    replacing distinctness of a set. The identity $\sqrt{I(t)}=s\,e^{-a(t)/2}$ when $t=\log s$ and
+    $I=s^2e^{-a}$ explains the tolerance $ph\sqrt{I(t)}$ and its relation to the merger scale
+    of~\cite[(5.21)]{OpenAI2026}. Multiplicity is a Boolean computed from list length, permitting immediate
+    repeated mergers without changing the type of the state.
+
+    The records `aer_excess_run`, `aer_excess_balance`, `aer_excess_state` and `aer_excess_path`
+    are explicit packages of hypotheses and conclusions. They are not proofs that the geometric
+    varifold supplies these fields. The arbitrary predicate \rc{ready} is intentional: downstream
+    declarations may retain a coefficient estimate or other information without enlarging the
+    common path record. This separation is why the two roots together should be described as an
+    abstract band-spacing and traversal theorem, not as the complete manuscript lemma.
+\end{miniremark}

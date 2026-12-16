@@ -1,0 +1,472 @@
+From Menne2012 Require Import ConstantCoefficientSystem AdjointTestLimit AdjointSmoothingBounds.
+From Menne2012 Require Import AdjointContraction AdjointContractionLp
+  AdjointContractionSmoothing AdjointBoundedLpError.
+From Menne2012 Require Import AdjointContractionGradient AdjointWeakConvolution
+  AdjointBoundedGradientTests.
+From Menne2012 Require Import AdjointContractionError AdjointContractionLimit.
+From Menne2012 Require Import AdjointSmoothingMass AdjointSmoothingLoneBound
+  AdjointSmoothingError AdjointSmoothingLimit AdjointSmoothingContractionLimit.
+From Menne2012 Require Import AdjointSmoothFieldApproximation AdjointTestApproximation.
+From Menne2012 Require Import AdjointEssentialLpError AdjointTestSequence AdjointTestEnergy.
+From Menne2012 Require Import AdjointReverseEnergy AdjointTestedPairing.
+
+From Menne2012 Require Import AdjointLoneDensity AdjointSummableTests.
+
+Print Assumptions menne_7_1_bilinear_bound.
+Print Assumptions menne_7_8_adjoint_test_limit.
+Print Assumptions menne_7_8_contracted_smoothing_tests.
+Print Assumptions menne_adjoint_contraction_integral.
+Print Assumptions menne_7_8_contracted_gradient_almost_bound.
+Print Assumptions menne_adjoint_contraction_lp_norm.
+Print Assumptions menne_7_8_smoothed_contraction_exists.
+Print Assumptions menne_7_8_bounded_lone_error_power.
+Print Assumptions menne_7_8_contracted_weak_gradient.
+Print Assumptions menne_7_8_weak_convolution_gradient.
+Print Assumptions menne_7_8_smoothed_contraction_gradient_bound.
+Print Assumptions menne_adjoint_contraction_lipschitz_lone.
+Print Assumptions menne_adjoint_contraction_lone_limit.
+Print Assumptions menne_adjoint_scalar_smoothing_mass.
+Print Assumptions menne_adjoint_smoothing_lone_bound.
+Print Assumptions menne_adjoint_smoothing_lone_limit.
+Print Assumptions menne_adjoint_smoothed_contraction_lone_limit.
+Print Assumptions menne_adjoint_compact_class_one_field.
+Print Assumptions menne_7_8_adjoint_test_approximation.
+Print Assumptions menne_7_8_essential_lone_error_power.
+Print Assumptions menne_7_8_adjoint_test_sequence.
+Print Assumptions menne_7_8_adjoint_energy_from_approximations.
+Print Assumptions menne_7_8_reverse_adjoint_test_limit.
+Print Assumptions menne_7_8_adjoint_pairing_bound_from_approximations.
+Print Assumptions menne_7_8_smooth_test_compact_lipschitz.
+Print Assumptions menne_7_8_compact_lipschitz_lone_dense.
+Print Assumptions menne_7_8_summable_adjoint_test_approximation.
+
+From Menne2012 Require Import AdjointCoordinateGradient AdjointTestValueBound AdjointLpApproximation AdjointDirichletExtension AdjointBallZeroTrace AdjointLaplaceDirichlet.
+Print Assumptions menne_7_8_weak_gradient_from_coordinates.
+Print Assumptions menne_7_8_ball_test_value_bound.
+Print Assumptions menne_7_8_bounded_gradient_lp_approximants.
+Print Assumptions menne_7_8_dirichlet_extension_summable_norm.
+Print Assumptions menne_7_8_dirichlet_extension_essential_norm.
+Print Assumptions menne_7_6_ball_dirichlet_coordinate_zero_trace.
+Print Assumptions menne_7_6_unit_ball_laplace_adjoint.
+
+From Menne2012 Require Import AdjointBoundedValueApproximation.
+Print Assumptions menne_7_8_bounded_value_test_approximants.
+
+From Menne2012 Require Import MultiplePointAverage MultiplePointTranslation.
+From Menne2012 Require Import MultiplePointAverageDifferential.
+Print Assumptions menne_multiple_point_averageE.
+Print Assumptions menne_multiple_point_average_lipschitz.
+Print Assumptions menne_multiple_point_average_sharp.
+Print Assumptions menne_2_3_average_affine_model.
+Print Assumptions menne_2_3_average_of_approximate_affine_model.
+Print Assumptions menne_2_3_approximate_differential_of_average.
+Print Assumptions menne_2_3_differential_of_average.
+Print Assumptions menne_translate_pointE.
+Print Assumptions menne_translate_point_support.
+Print Assumptions menne_translate_point_mass.
+
+From Menne2012 Require Import UniversalMeasurability.
+Print Assumptions menne_universally_measurable_family.
+Print Assumptions menne_5_2_1.
+Print Assumptions menne_5_2_2.
+Print Assumptions menne_5_2_3.
+Print Assumptions menne_5_2_4.
+
+From Menne2012 Require Import NaturalFibreMultiplicity.
+Print Assumptions menne_natural_fibre_sumE.
+Print Assumptions menne_5_5_natural.
+
+From Menne2012 Require Import BadFibreRegions.
+Print Assumptions menne_5_7_6.
+
+From Menne2012 Require Import BadBallMeasurability ApproximationBadSet.
+Print Assumptions menne_bad_ball_locus_borel.
+Print Assumptions menne_bad_good_sets_borel.
+
+From Menne2012 Require Import GoodFibreMeasurability.
+Print Assumptions menne_fibre_all_naturalE.
+Print Assumptions menne_good_fibre_sets_measurable.
+
+From Menne2012 Require Import NaturalDensityStrata FibreDensityMeasurability.
+Print Assumptions menne_lower_metric_density_sublevel_borel.
+Print Assumptions menne_natural_density_stratum_borel.
+Print Assumptions menne_natural_density_valueE.
+Print Assumptions menne_good_fibre_density_measurable.
+
+From Menne2012 Require Import NaturalFibreExceptionNull FibrePartitionFromBound.
+Print Assumptions menne_natural_fibre_exception_null.
+Print Assumptions menne_natural_fibre_sum_gap.
+Print Assumptions menne_good_fibre_partition_null.
+
+From Menne2012 Require Import FivefoldDefectCover DefectMassArithmetic.
+Print Assumptions menne_fivefold_defect_cover.
+Print Assumptions menne_defect_large_bad_mass.
+Print Assumptions menne_positive_full_fibre_volume.
+Print Assumptions menne_shifted_ball_volume_bound.
+Print Assumptions menne_defect_small_bad_mass.
+
+From Menne2012 Require Import ProjectionJacobianEstimate.
+Print Assumptions menne_2012_3_13.
+Print Assumptions menne_projection_jacobian_lower_bound.
+
+From Menne2012 Require Import DefectProjectionJacobian DefectCoareaBound.
+Print Assumptions menne_defect_bundle_jacobian_lower.
+Print Assumptions menne_defect_bundle_jacobian_bounds.
+Print Assumptions menne_defect_jacobian_measure_radon.
+Print Assumptions menne_defect_coarea_upper.
+
+From Menne2012 Require Import NaturalFibreMultiplicity DefectWeightedCoarea.
+From Menne2012 Require Import DefectIntegralCoarea.
+Print Assumptions menne_defect_integral_weighted_coarea_carrier.
+Print Assumptions menne_defect_integral_weighted_coarea.
+From Menne2012 Require Import DefectFibreNullReplacement DefectAmbientCoarea.
+Print Assumptions menne_natural_fibre_null_replacement.
+Print Assumptions menne_defect_integral_ambient_coarea.
+Print Assumptions menne_natural_fibre_counting_integral.
+Print Assumptions menne_defect_weighted_coarea.
+
+From Menne2012 Require Import DefectApproximateJacobian DefectGoodPlaneTilt.
+Print Assumptions menne_defect_approximate_projection_jacobian.
+Print Assumptions menne_good_plane_tilt.
+
+From Menne2012 Require Import DefectGoodSetTilt DefectGoodJacobianBound DefectGoodRegionJacobian.
+Print Assumptions menne_good_set_plane_tilt.
+Print Assumptions menne_defect_jacobian_good_lower.
+Print Assumptions menne_defect_plane_tilt_test.
+Print Assumptions menne_defect_good_region_jacobian.
+Print Assumptions menne_defect_coarea_upper_from_mass.
+
+From Menne2012 Require Import DefectCoareaFibreIntegral DefectCoareaForCylinder
+  DefectCoareaBorelExtension.
+Print Assumptions menne_defect_coarea_fibre_integral_bound.
+Print Assumptions menne_defect_coarea_for_cylinder.
+Print Assumptions menne_defect_coarea_borel_extension.
+
+From Menne2012 Require Import DefectBaseMeasures.
+Print Assumptions menne_defect_bad_image_radon.
+Print Assumptions menne_defect_base_restriction_regular.
+
+From Menne2012 Require Import DefectCoareaAllBases.
+Print Assumptions menne_defect_coarea_all_bases.
+
+From Menne2012 Require Import ShiftedDefectBalls ShiftedDefectVolume
+  ShiftedDefectSelection.
+Print Assumptions menne_shifted_ball_volume_increment.
+Print Assumptions menne_shifted_defect_volume_continuous.
+Print Assumptions menne_shifted_defect_ball_selection.
+
+From Menne2012 Require Import Lemma57Statement Lemma314Statement Lemma57Approximation.
+Print Assumptions menne2012_uniform_epsilon.
+Print Assumptions menne2012_5_7_hypotheses_mono.
+Print Assumptions menne2012_5_7_choice_3_14.
+Print Assumptions menne2012_5_7_4_of.
+From Menne2012 Require Import Approximation315Balls.
+Print Assumptions menne_3_4_open.
+Print Assumptions menne2009_2_5_open.
+Print Assumptions menne_3_15_A_density.
+Print Assumptions menne_3_15_A_in_H.
+
+From Menne2012 Require Import ProjectionPairGeometry Lemma57Geometry Lemma57Coarea
+  Lemma57ShiftedMass.
+Print Assumptions menne_projection_norms.
+Print Assumptions menne_projection_orthogonal.
+Print Assumptions menne_cylinder_projections.
+Print Assumptions menne2012_5_7_cylinder_sub.
+Print Assumptions menne2012_5_7_cone_inclusion.
+Print Assumptions menne2012_5_7_coarea.
+Print Assumptions menne2012_5_7_bad_projection.
+Print Assumptions menne2012_5_7_shifted_mass.
+From Menne2012 Require Import Lemma57Part7 Lemma57Part3 Lemma57Proof.
+Print Assumptions menne2012_5_7_partition.
+Print Assumptions menne2012_5_7_7.
+Print Assumptions menne2012_upper_density_support.
+Print Assumptions menne2012_5_7_cone_flat.
+Print Assumptions menne2012_5_7_axis_cone.
+Print Assumptions menne2012_5_7_3.
+Print Assumptions menne2012_fibre_sum_natural.
+Print Assumptions menne2012_5_7_1_measurable.
+Print Assumptions menne2012_5_7_6.
+Print Assumptions menne2012_5_7_of.
+From Menne2012 Require Import Approximation315Height Approximation315Function Approximation315Graph.
+Print Assumptions menne_3_11_open.
+Print Assumptions menne_3_15_height.
+Print Assumptions menne_3_15_counting.
+Print Assumptions menne_3_15_f_lipschitz.
+Print Assumptions menne_3_15_1.
+Print Assumptions menne_3_15_2_fibres.
+Print Assumptions menne_3_15_f_requirement.
+Print Assumptions menne_3_15_Y_X1.
+Print Assumptions menne_3_2_open.
+Print Assumptions menne_3_12_open.
+Print Assumptions menne_3_15_4_first.
+Print Assumptions menne_3_15_4_graph.
+From Menne2012 Require Import Approximation315Borel.
+Print Assumptions menne_tilt_measure_derivation.
+Print Assumptions menne_bad_ball_witnessE.
+Print Assumptions menne_cylinder_borel.
+Print Assumptions menne_3_15_bad_set_borel.
+Print Assumptions menne_3_15_good_set_borel.
+From Menne2012 Require Import Lemma57Gamma.
+Print Assumptions menne2012_isoperimetric_constants_of_gamma.
+Print Assumptions menne2012_5_7_of_gamma.
+From Menne2012 Require Import Approximation315Null.
+Print Assumptions menne_local_positive_density_hausdorff_null.
+Print Assumptions menne_3_15_YZ_disjoint.
+Print Assumptions menne_3_15_N_bad.
+Print Assumptions menne_3_15_N_null.
+Print Assumptions menne_3_15_5_closure_N.
+Print Assumptions menne_3_15_5_leb.
+Print Assumptions menne_3_15_YE.
+Print Assumptions menne_3_15_ZE.
+Print Assumptions menne_3_15_YZ_measurable.
+From Menne2012 Require Import Approximation315CoareaCompact Approximation315Coarea.
+Print Assumptions menne_3_15_compact_partition.
+Print Assumptions menne_3_15_local_jacobian_measure_laws.
+Print Assumptions menne_3_15_local_jacobian_cut.
+Print Assumptions menne_3_15_coarea_compact.
+Print Assumptions menne_3_15_coarea.
+Print Assumptions menne_3_15_coarea_null_preimage.
+From Menne2012 Require Import Approximation315JacobianBound Approximation315GoodJacobian
+  Approximation315CoareaEstimate Approximation315CylinderCoarea.
+Print Assumptions menne_3_15_jacobian_compact_lower.
+Print Assumptions menne_3_15_jacobian_lower.
+Print Assumptions menne_3_15_good_set_jacobian_lower.
+Print Assumptions menne_3_15_5_null_lift.
+Print Assumptions menne_3_15_coarea_estimate.
+Print Assumptions menne_3_15_cylinder_coarea_bound.
+From Menne2012 Require Import Approximation315ClosureGeometry Approximation315GoodLimit
+  Approximation315FibreMass Approximation315FibreMassLimit Approximation315FiniteDensity
+  Approximation315LimitFibre Approximation315ClosureShort Approximation315ClosureNull.
+Print Assumptions menne_3_15_H_closure_approach.
+Print Assumptions menne_3_15_good_limit.
+Print Assumptions menne_3_15_full_fibre_cone_mass.
+Print Assumptions menne_3_15_full_fibre_ball_mass.
+Print Assumptions menne_3_15_fibre_mass_through_limit.
+Print Assumptions menne_3_15_finite_fibre_density.
+Print Assumptions menne_3_15_limit_fibre.
+Print Assumptions menne_3_15_closure_excludes_short.
+Print Assumptions menne_3_15_5_of_fibre_bounds.
+From Menne2012 Require Import Approximation315CoordinateSections Approximation315ExtendedSheets
+  Approximation315SheetChart Approximation315SheetDerivatives Approximation315ChartTangent
+  Approximation315SheetTangents Approximation315Tangent.
+Print Assumptions menne_3_14_coordinate_sections.
+Print Assumptions menne_3_15_extended_sheets.
+Print Assumptions menne_3_15_sheet_chart_differential.
+Print Assumptions menne_3_15_ordinary_sheet_derivative.
+Print Assumptions menne_3_15_chart_tangent.
+Print Assumptions menne_3_15_7_ab_of_graph.
+Print Assumptions menne_3_15_7_ab.
+From Menne2012 Require Import Approximation315BadProjection Approximation315BallSelection
+  Approximation315ShortCover Approximation315ShortBallCost Approximation315ShiftedMass
+  Approximation315DefectEstimate Approximation315ShortBall Approximation315Defect.
+Print Assumptions menne_3_15_bad_projection.
+Print Assumptions menne_3_15_disjoint_fivefold_balls.
+Print Assumptions menne_3_15_short_cover_bound.
+Print Assumptions menne_3_15_short_ball_cost.
+Print Assumptions menne_3_15_shifted_full_fibre_mass.
+Print Assumptions menne_3_15_full_base_positive.
+Print Assumptions menne_3_15_short_ball.
+Print Assumptions menne_3_15_3_of_fibre_bounds.
+From Menne2012 Require Import Approximation315HalfBalls Approximation315HalfCover
+  Approximation315HeightDistribution Approximation315HeightNear Approximation315EssentialHeight
+  Lemma57ComparisonDistance Lemma57ComparisonHeight.
+Print Assumptions menne_3_15_half_ball.
+Print Assumptions menne_3_15_disjoint_half_cover.
+Print Assumptions menne_3_15_height_distribution.
+Print Assumptions menne_3_15_height_near_geometry.
+Print Assumptions menne_3_15_height_near.
+Print Assumptions menne_3_15_near_essential_point.
+Print Assumptions menne2012_5_7_8_distance_exists.
+Print Assumptions menne2012_5_7_8_height_lipschitz.
+From Menne2012 Require Import Approximation315HalfCoverMass Approximation315HeightMass
+  Approximation315HeightSupremum Approximation315PlaneSupremum.
+Print Assumptions menne_3_15_half_cover_mass.
+Print Assumptions menne_3_15_height_fibre_mass.
+Print Assumptions menne_3_15_height_supremum_of_near_estimate.
+Print Assumptions menne_3_15_6_plane_supremum.
+From Menne2012 Require Import Approximation315SheetTangents Approximation315Tangent
+  Approximation315SheetGap Approximation315TangentSlope Approximation315TangentAll.
+Print Assumptions menne_3_15_7_ab_of_graph.
+Print Assumptions menne_3_15_7_ab.
+Print Assumptions menne_3_15_7_ab_of_graph_with_base.
+Print Assumptions menne_3_15_sheet_projection_gap.
+Print Assumptions menne_3_15_7_cd_at.
+Print Assumptions menne_3_15_7.
+From Menne2012 Require Import Approximation315FullHeightCoarea Approximation315HeightConstants
+  Approximation315HeightCoverCases Approximation315HeightCoverGeometry Approximation315HeightPlaneCover
+  Approximation315HeightStep Approximation315HeightStepBound Approximation315FiniteHeight
+  Lemma57ComparisonNear Lemma57HeightCoverCases.
+Print Assumptions menne_3_15_good_coarea_bound.
+Print Assumptions menne_3_15_height_full_superlevel.
+Print Assumptions menne_3_15_height_constants.
+Print Assumptions menne_3_15_height_high_superlevel.
+Print Assumptions menne_3_15_height_low_superlevel.
+Print Assumptions menne_3_15_height_plane_full_fibre.
+Print Assumptions menne_3_15_height_plane_cover.
+Print Assumptions menne_3_15_height_balanced_step.
+Print Assumptions menne_3_15_finite_height_of_superlevels.
+Print Assumptions menne2012_5_7_8_comparison_near.
+Print Assumptions menne2012_5_7_8_high_superlevel.
+Print Assumptions menne2012_5_7_8_low_superlevel.
+From Menne2012 Require Import Approximation315PlaneHeight Approximation315HeightCoverNorm
+  HeightCoverRegions HeightMeasurability.
+Print Assumptions menne_height_cover_regions.
+Print Assumptions menne_height_restricted_lipschitz_measurable.
+Print Assumptions menne_3_15_finite_height_of_half_ball_estimates.
+Print Assumptions menne_3_15_6_plane_height.
+From Menne2012 Require Import Lemma314HeightTransfer.
+Print Assumptions menne2012_f_requirement_unique.
+Print Assumptions menne2012_3_14_5_6_of_3_15.
+From Menne2012 Require Import HeightBoundedNorm HeightCarriedCutoff Lemma57ComparisonCylinder
+  Lemma57HeightLipschitz Lemma57HeightConstants Lemma57HeightFinite Lemma57HeightStep
+  Lemma57HeightCoverGeometry Lemma57HeightCoverNorm Lemma57HeightInfinity
+  Lemma57HeightAllExponents Lemma57HeightEstimate.
+Print Assumptions menne_bounded_height_norms.
+Print Assumptions menne_height_carried_cutoff.
+Print Assumptions menne2012_5_7_8_atoms_in_cylinder.
+Print Assumptions menne2012_5_7_8_graph_height.
+Print Assumptions menne2012_5_7_8_defined_heights_lipschitz.
+Print Assumptions menne2012_5_7_8_height_constants.
+Print Assumptions menne2012_5_7_8_finite_of_superlevels.
+Print Assumptions menne2012_5_7_8_balanced_step.
+Print Assumptions menne2012_5_7_8_enlarged_ball.
+Print Assumptions menne2012_5_7_8_finite_of_half_ball_estimates.
+Print Assumptions menne2012_5_7_8_height_infinity_of_finite.
+Print Assumptions menne2012_5_7_8_all_of_finite.
+Print Assumptions menne2012_5_7_8_of_fibre_estimates.
+
+From Menne2012 Require Import GraphVariationTrace GraphVariationDeterminant
+  GraphVariationCoordinates GraphVariationAreaDerivative GraphVariationProjection.
+Print Assumptions menne2012_2_6_graph_vertical_trace.
+Print Assumptions menne2012_2_6_determinant_linear_coefficient.
+Print Assumptions menne2012_2_6_matrix_graph_gram.
+Print Assumptions menne2012_2_6_sqrt_gram_differential.
+Print Assumptions menne2012_2_6_chart_projector_matrix.
+
+From Menne2012 Require Import GraphVariationEnergy GraphVariationWeightedTrace.
+Print Assumptions menne2012_2_6_vertical_graph_area_differential.
+Print Assumptions menne2012_2_6_graph_area_differential_value.
+Print Assumptions menne2012_2_6_graph_projector_coordinates.
+Print Assumptions menne2012_2_6_graph_variation_integrand.
+
+From Menne2012 Require Import Approximation315FibreEstimates Approximation315CylinderCoarea Approximation315.
+Print Assumptions menne_3_15_1_2_3_fibre_estimates.
+Print Assumptions menne_3_15_4_5_nearby_fibres.
+Print Assumptions menne_3_15_cylinder_coarea_bound.
+Print Assumptions menne_3_15_full_fibre_coarea_bound.
+Print Assumptions menne_3_15_canonical_fibres_of_multilayer_bounds.
+Print Assumptions menne_3_15_of_canonical_fibres.
+Print Assumptions menne_3_15_with_canonical_fibres.
+Print Assumptions menne_3_15.
+
+From Menne2012 Require Import Lemma314HeightTransfer Lemma314 Lemma57Gamma.
+Print Assumptions menne2012_3_14_lipschitz_tangent_of_canonical_fibres.
+Print Assumptions menne2012_3_14_exceptional_set.
+Print Assumptions menne2012_3_14_of_canonical_fibres.
+Print Assumptions menne2012_3_14.
+Print Assumptions menne2012_5_7.
+
+From Menne2012 Require Import Lemma57HeightEstimate Lemma57Height.
+Print Assumptions menne2012_5_7_8_of_fibre_estimates_on_subset.
+Print Assumptions menne2012_5_7_8_of_fibre_estimates.
+Print Assumptions menne2012_5_7_8.
+
+From Menne2012 Require Import InterpolationBallIntersection.
+Print Assumptions menne_6_2_ball_intersection.
+
+From Menne2012 Require Import InterpolationWeakDerivativeBand.
+Print Assumptions menne_6_1_weak_derivative_band.
+Print Assumptions menne_6_1_band_zero.
+Print Assumptions menne_6_1_band_top.
+
+From Menne2012 Require Import InterpolationEndpointSummation InterpolationEndpointIntegral.
+Print Assumptions menne_6_1_endpoint_band_sum.
+Print Assumptions menne_6_1_endpoint_dyadic_power.
+Print Assumptions menne_6_1_endpoint_integral_bound.
+Print Assumptions menne_6_1_endpoint_remove_lower_level.
+
+From Menne2012 Require Import InterpolationWeakPotential InterpolationKernelMeasurability InterpolationEndpointBandCost.
+From Menne2012 Require Import InterpolationSmoothWeakMean.
+Print Assumptions menne_6_1_smooth_weak_mean.
+From Menne2012 Require Import InterpolationVectorMeanPotential.
+Print Assumptions menne_6_1_smooth_vector_mean_potential.
+Print Assumptions menne_6_1_smooth_vector_weak_mean.
+From Menne2012 Require Import InterpolationStrongPotential InterpolationSquareIntegralNorm
+  InterpolationSmoothStrongMean InterpolationVectorStrongMean InterpolationStrongLoneLimit.
+Print Assumptions menne_6_1_strong_mean_potential.
+Print Assumptions menne_6_1_ltwo_from_square_integral.
+Print Assumptions menne_6_1_ltwo_from_square_bound.
+Print Assumptions menne_6_1_smooth_strong_mean.
+Print Assumptions menne_6_1_smooth_strong_mean_norm.
+Print Assumptions menne_6_1_smooth_vector_strong_mean.
+Print Assumptions menne_6_1_ltwo_bound_at_lone_limit.
+From Menne2012 Require Import InterpolationWeakLimit.
+Print Assumptions menne_6_1_weak_distribution_limit.
+From Menne2012 Require Import InterpolationMeanLone.
+Print Assumptions menne_6_1_lone_mean_stability.
+From Menne2012 Require Import InterpolationSmoothedGradient.
+Print Assumptions menne_6_1_smoothed_gradient_bound.
+From Menne2012 Require Import InterpolationWeakRegularisation InterpolationInteriorConvex.
+Print Assumptions menne_6_1_lone_weak_regularisation.
+Print Assumptions menne_6_1_lone_weak_regularisation_with_integral.
+From Menne2012 Require Import InterpolationWeakLpRegularisation.
+Print Assumptions menne_6_1_lp_weak_regularisation.
+Print Assumptions menne_6_1_interior_nested.
+Print Assumptions menne_6_1_interior_subset.
+Print Assumptions menne_6_1_interior_convex.
+Print Assumptions menne_6_1_interior_open.
+Print Assumptions menne_6_1_interior_exhaustion.
+From Menne2012 Require Import InterpolationWeakInterior InterpolationInteriorMass InterpolationExhaustedMean.
+Print Assumptions menne_6_1_lone_centred_superlevels.
+Print Assumptions menne_6_1_lone_weak_on_interior.
+Print Assumptions menne_6_1_interior_averaging_mass.
+Print Assumptions menne_6_1_mean_on_large_subset.
+From Menne2012 Require Import InterpolationWeakConvex InterpolationDisjointBands.
+Print Assumptions menne_6_1_lone_weak_on_convex.
+From Menne2012 Require Import InterpolationWeakStrongInterior InterpolationWeakStrongConvex.
+Print Assumptions menne_6_1_ltwo_weak_on_interior.
+Print Assumptions menne_6_1_ltwo_weak_on_convex.
+Print Assumptions menne_6_1_lone_dyadic_band_costs.
+From Menne2012 Require Import InterpolationEndpointStrongZero.
+From Menne2012 Require Import InterpolationEndpointCenteredCutoff.
+From Menne2012 Require Import InterpolationEndpointCenteredLevel.
+Print Assumptions menne_6_1_lone_centered_level.
+From Menne2012 Require Import InterpolationEndpointCentered.
+Print Assumptions menne_6_1_lone_strong_centered_bounded.
+From Menne2012 Require Import InterpolationEndpointPatch.
+Print Assumptions menne_6_3_lone_scalar_patch.
+Print Assumptions menne_6_1_lone_strong_zero_average.
+Print Assumptions menne_6_1_lone_strong_zero_average_norm.
+Print Assumptions menne_6_1_centered_cutoff.
+Print Assumptions menne_6_1_weak_mean_potential.
+Print Assumptions menne_6_1_weak_level_bound.
+Print Assumptions menne_6_1_truncated_kernel_borel.
+Print Assumptions menne_6_1_convolution_measurable.
+Print Assumptions menne_6_1_endpoint_band_weak_cost.
+
+From Menne2012 Require Import InterpolationBallPacking InterpolationBallCover.
+Print Assumptions menne_6_3_inset_overlap_bound.
+Print Assumptions menne_6_3_maximal_inset_cover.
+Print Assumptions menne_6_3_inset_cover.
+
+From Menne2012 Require Import InterpolationCoverScale InterpolationPatchMass.
+From Menne2012 Require Import InterpolationPatchConstants.
+Print Assumptions menne_6_3_patch_constants.
+Print Assumptions menne_6_3_cover_scale_calculation.
+Print Assumptions menne_6_3_patch_measure_bounds.
+
+From Menne2012 Require Import InterpolationCoverIntegral InterpolationCoverNorm.
+Print Assumptions menne_6_3_cover_integral_bounds.
+Print Assumptions menne_6_3_cover_norm_bound.
+
+From Menne2012 Require Import InterpolationFiniteMeasureHolder InterpolationCoverLp.
+From Menne2012 Require Import InterpolationScalarStrongPatch InterpolationEndpointLtwoPatch InterpolationBallNormAssembly
+  InterpolationWeakStrongBall InterpolationWeakEndpointBall.
+Print Assumptions menne_6_3_ltwo_scalar_strong_patch.
+Print Assumptions menne_6_3_ltwo_scalar_endpoint_patch.
+Print Assumptions menne_6_3_ltwo_ball_from_patches.
+Print Assumptions menne_6_3_ltwo_weak_scalar_ball_from_convex.
+Print Assumptions menne_6_3_ltwo_weak_scalar_ball.
+Print Assumptions menne_6_3_ltwo_endpoint_scalar_ball.
+Print Assumptions menne_6_3_finite_measure_holder.
+Print Assumptions menne_6_3_cover_scalar_lp_bounds.

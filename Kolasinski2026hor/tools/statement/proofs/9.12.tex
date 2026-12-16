@@ -1,0 +1,16 @@
+%% proof: 9.12
+%% decls: MK2.DecayCommonComparisonDerivatives :: mk2_9_12_common_comparison_derivative_bounds
+The Rocq proof follows the manuscript. It has two steps. The first,
+`mk2_9_12_stationary_comparison_gradient_energy`, bounds $\norm{\uD g}{2}{0,2^5 s}$ by the
+part~(t) of~\cite[8.2]{Kolasinski2026hor} and expresses the bound through $\tau(T,0,2^8 s)$
+(`mk2_9_12_gradient_energy_from_approximation`, `mk2_9_12_tau_upper`). It also gives $\tau(T,0,2^8 s)
+\leq \varepsilon$; as in the manuscript, this bound is derived from 9.2(10) on a ball enclosing the
+cylinder (`mk2_9_7_closed_cylinder_enclosing_ball`).
+
+The second step, `mk2_9_12_slopes_of_common_comparison_solution`, applies to the solution~$v_s$
+taken from the common family of~\cite[9.23]{Kolasinski2026hor}. The bounds (1) and~(2) come from
+7.6(4) and~7.6(5) with $k = 2$ (`mk2_9_12_comparison_solution_slopes`). The pinning bound~(3) is
+`mk2_9_12_comparison_pinning_from_energy_comparison`; as in the manuscript, it combines the
+Poincar\'e inequality for zero trace, 7.6(3) with $w = 0$, the choice of a point~$y$
+of~$\oball 0{2s}$ and the Lipschitz bound from~(1). The theorem also records the bound of
+$\norm{\uD g}{2}{0,2^5 s}$ obtained in the first step.

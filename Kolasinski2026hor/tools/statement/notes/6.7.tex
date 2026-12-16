@@ -1,0 +1,47 @@
+%% key: MK2.Ellipticity :: mk2_6_7_strongly_elliptic
+%% item: Definition 6.7
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_6_7_strongly_elliptic@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$ and $\Xi \in \bigodot^2 H$. A~real number~$c$ is an~ellipticity bound
+    for~$\Xi$ (\ref{@is_strong_ellipticity_bound@}) if and only if $c > 0$ and, for every $\theta
+    \in \dspace{\R^d}{\R^{n-d}}$, there are real numbers $b$ and~$s$ with
+    \begin{displaymath}
+        b = \textint{}{} \langle \uD\theta(x) \odot \uD\theta(x), \Xi \rangle \ud \LM^d x \,, \qquad
+        s = \textint{}{} |\uD\theta(x)|^2 \ud \LM^d x \,, \qquad
+        c s \le b \,,
+    \end{displaymath}
+    the integrands being $\LM^d$ summable. The form~$\Xi$ is strongly elliptic if and only if it
+    has an~ellipticity bound (\ref{@is_strongly_elliptic_form@}). Here
+    $\dspace{\R^d}{\R^{n-d}}$ is the space of~\cite[4.1.1]{Federer1969}, given as the set of
+    functions of class~$\infty$ on~$\R^d$ vanishing outside a~compact set
+    (\ref{@is_elliptic_system_test@}), and $|\sigma|$ is the norm of the inner product
+    of~\cite[1.7.9]{Federer1969} on~$H$.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[6.7]{Kolasinski2026hor} calls~$\Xi$ strongly elliptic if there is $c >
+    0$ with $\int \langle \uD\theta \odot \uD\theta, \Xi \rangle \ud \LM^d \ge c \int |\uD\theta|^2
+    \ud \LM^d$ for all $\theta \in \dspace{\R^d}{\R^{n-d}}$, and calls every such~$c$
+    an~ellipticity bound for~$\Xi$. The Rocq statement differs from it in the following respects.
+
+    The definition~\ref{@mk2_6_7_strongly_elliptic@} is the strong ellipticity
+    of~\cite[5.2.3]{Federer1969}, `is_strongly_elliptic_form` of the Federer library, under
+    a~name of the manuscript; the notion of ellipticity bound is the definition
+    `is_strong_ellipticity_bound` of the library. The inequality is stated with the values $b$
+    and~$s$ of the two integrals, whose existence is part of the condition; for a~test~$\theta$
+    both integrands are continuous with compact support, so the integrals exist, and the
+    formulation is equivalent to that of the manuscript.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The value $\langle \uD\theta(x) \odot \uD\theta(x), \Xi \rangle$ is $\Xi(\uD\theta(x),
+    \uD\theta(x))$ (`elliptic_form_value`), and the first integral is formed with the constant
+    field $[ x \mapsto \Xi ]$ in `is_elliptic_energy`. A~test is a~total function on~$\R^d$, and
+    $\uD\theta$ is `current_map_differential` relative to~$\R^d$. The tests are those of the
+    whole space~$\R^d$, so the definition does not depend on an~open set. The norm $|\sigma|$ on~$H$
+    is the Euclidean norm, as in~\cite[5.2.3]{Federer1969}.
+\end{miniremark}

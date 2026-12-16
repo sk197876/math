@@ -1,0 +1,1138 @@
+
+@@ ctx MK2.HeightCurvatureSecondForm :: 1
+> Section HeightCurvatureSecondForm.
+The section~\rc{HeightCurvatureSecondForm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation Tan M z := (norm_tangent_cone N M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+> Local Notation kappa := (@mk2_height_curvature_bound R n m).
+The abbreviation `kappa` stands for `mk2_height_curvature_bound`: `kappa M` is the number
+$\kappa_M$ of~\cite[4.1]{Kolasinski2026hor}, an~extended real number.
+
+> Local Notation isForm M x := (@is_local_second_fundamental_form R n M x).
+The abbreviation `isForm M x` stands for `is_local_second_fundamental_form` on~$\R^n$: `isForm M x
+b` states that $b$ is the second fundamental form $\mathbf{b}(M,x)$, characterised on $\Tan(M,x)$
+as in~\cite[2.5(1)]{Allard1972}.
+
+
+@@ MK2.HeightCurvatureSecondForm :: mk2_height_second_form_bound
+> Definition mk2_height_second_form_bound
+The number $\sup \{ \|\mathbf{b}(M,x)\| : x \in M \}$ of~\cite[4.2]{Kolasinski2026hor}, with the
+value~$0$ adjoined to the set so that the supremum is~$0$ for empty~$M$.
+
+> (M : set X) : \bar R :=
+The set~$M$ is a~subset of~$\R^n$; the value is an~extended real number.
+
+> ereal_sup [set r | r = 0%E \/
+> exists x B, M x /\ isForm M x B /\ r = mk2_second_fundamental_form_norm (Tan M x) B].
+The supremum `ereal_sup` of the set of the extended real numbers~$r$ such that $r = 0$, or there
+are $x \in M$ and a~bilinear map~$B$ such that $B$ is the second fundamental form
+$\mathbf{b}(M,x)$ (`isForm`) and $r = \|B\|$, the norm `mk2_second_fundamental_form_norm` on
+$\Tan(M,x)$.
+
+@@ MK2.HeightCurvatureSecondForm :: mk2_4_2_curvature_second_form
+> Theorem mk2_4_2_curvature_second_form
+The last display of Remark~4.2 of the manuscript, \cite[4.2]{Kolasinski2026hor}: for an~$m$~dimensional
+submanifold~$M$ of class~$2$ of~$\R^n$,
+\begin{displaymath}
+    \kappa_M = \sup \{ \|\mathbf{b}(M,x)\| : x \in M \} \,.
+\end{displaymath}
+The manuscript assumes $\kappa_M < \infty$ throughout section~4; this statement does not.
+
+> (M : set X) :
+The set~$M$ is a~subset of~$\R^n$.
+
+> @is_euclidean_submanifold R n m 2 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$.
+
+> kappa M = mk2_height_second_form_bound M.
+The number $\kappa_M$ of~\ref{@mk2_height_curvature_bound@} equals the supremum
+of~\ref{@mk2_height_second_form_bound@}.
+
+@@ ctx MK2.HeightCylindricalTilt :: 1
+> Section HeightCylindricalTilt.
+The section~\rc{HeightCylindricalTilt} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation E := (inner_metric_space hP).
+The abbreviation `E` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation G := (projection_grassmann R n m).
+The abbreviation `G` stands for $\pgrass{n}{m}$, the set of the orthogonal projections of~$\R^n$
+of trace~$m$ regarded as a~metric space, given by `projection_grassmann`.
+
+> Local Notation C := (@mk2_closed_cylinder R n m).
+The abbreviation `C` stands for `mk2_closed_cylinder`: `C T a r s` is the closed cylinder
+$\cylinder{T}{a}{r}{s}$ of~\cite[4.9]{Kolasinski2026hor}.
+
+> Local Notation reach := (@federer1959_reach R n).
+The abbreviation `reach` stands for the reach of subsets of~$\R^n$ of~\cite[4.1]{Federer1959},
+given by `federer1959_reach`.
+
+> Local Notation D := (@federer1959_distance R n).
+The abbreviation `D` stands for the distance function of~\cite[4.1]{Federer1959}: `D A x` is
+$\dist(x,A) = \inf \{ |x - a| : a \in A \}$, an~extended real number, given by
+`federer1959_distance`.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation rad := (@mk2_height_curvature_radius R n m).
+The abbreviation `rad` stands for `mk2_height_curvature_radius`: `rad M` is $\kappa_M^{-1}$, equal
+to~$\infty$ if $\kappa_M = 0$.
+
+> Local Notation root a := (extended_positive_power a (1/2)).
+The abbreviation `root a` stands for the square root $a^{1/2}$ of an~extended real number~$a$,
+given by `extended_positive_power`.
+
+
+@@ MK2.HeightCylindricalTilt :: mk2_4_9_cylindrical_tilt_height
+> Theorem mk2_4_9_cylindrical_tilt_height
+The conclusions of Remark~4.9 of the manuscript, \cite[4.9]{Kolasinski2026hor}: the radius bound
+4.9(1) and the final estimate. With $T = q$, $C(s) = \cylinder{T}{a}{s}{s}$ and $G =
+\Int C(2r)$, the statement reads: if $0 < m < n$, $0 < r < \infty$, $M$ is a~nonempty
+$m$~dimensional submanifold of class~$2$ of~$\R^n$ with $\kappa_M < \infty$, $V$ is an~$m$~dimensional
+varifold stationary in an~open set~$W$ containing $C(2r)$, $\dist(x,M) \le \frac12 \reach(M)$ and
+$\mathbf{h}(M,\npp{M}(x)) = 0$ for $x \in G$, then $4r \le \reach(M) \le \kappa_M^{-1}$ and
+\begin{displaymath}
+    \Bigl( \textint{C(r) \times \pgrass{n}{m}}{} \| S - \tau(\npp{M}(x)) \|^2 \ud V(x,S) \Bigr)^{1/2}
+    \le \frac{4 + n}{r} \Bigl( \textint{C(2r)}{} \dist(x,M)^2 \ud \|V\|(x) \Bigr)^{1/2} \,.
+\end{displaymath}
+The test function~$\varphi$ and the number~$\varepsilon$ of the manuscript do not occur; the
+varifold is defined on all of~$\R^n \times \pgrass{n}{m}$ and stationary in~$W$.
+
+> (V : set GB -> \bar R)
+The function~$V$ assigns an~extended real number to every subset of the Grassmann bundle
+$\R^n \times \pgrass{n}{m}$ (`GB`).
+
+> (M W : set E)
+The sets $M$ and~$W$ are subsets of the metric space `E`, that is, of~$\R^n$.
+
+> (q : G)
+The plane~$T$ is given as its orthogonal projection~$q$, a~member of `projection_grassmann`.
+
+> (a : E)
+The point~$a$ belongs to~$\R^n$.
+
+> (r : R) :
+The radius~$r$ is a~real number.
+
+> (0<m<n)%N ->
+The hypothesis $0 < m < n$ on the natural numbers.
+
+> 0<r ->
+The hypothesis $0 < r$.
+
+> M !=set0 ->
+The set~$M$ is nonempty.
+
+> @mk2_4_1_height_setup R n m M ->
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}, by~\ref{@mk2_4_1_height_setup@}.
+
+> open W ->
+The set~$W$ is open.
+
+> C q a (2*r) (2*r) `<=` W ->
+The closed cylinder $C(2r) = \cylinder{T}{a}{2r}{2r}$, given by `mk2_closed_cylinder`, is contained
+in~$W$.
+
+> is_varifold V ->
+The function~$V$ is an~$m$~dimensional varifold in~$\R^n$, by `is_varifold`.
+
+> is_stationary_in V W ->
+The varifold~$V$ is stationary in~$W$: its total first variation in~$W$ vanishes, by
+`is_stationary_in`.
+
+> let G0 := interior (C q a (2*r) (2*r)) in
+The local name `G0` denotes the interior~$G$ of $C(2r)$.
+
+> (forall x, G0 x -> (D M x<=(1/2:R)%:E*reach M)%E) ->
+For $x \in G$, $\dist(x,M) \le \frac12 \reach(M)$, with the distance and the reach of~\cite[4.1]{Federer1959}.
+
+> (forall x, G0 x -> @allard_is_finite_mean_curvature R n m M (npp M x) 0) ->
+For $x \in G$, the mean curvature vector $\mathbf{h}(M,\npp{M}(x))$ is~$0$, in the sense of
+`allard_is_finite_mean_curvature`.
+
+> [ /\ ((4*r)%:E<=reach M)%E,
+> (reach M<=rad M)%E &
+> exists t h : \bar R,
+> is_measure_integral V (real_total_integrand (mk2_tilt_on_closed M (C q a r r))) t /\
+> is_measure_integral (varifold_weight V)
+> (real_total_integrand (mk2_height_on_closed M (C q a (2*r) (2*r)))) h /\
+> (root t<=((4+n%:R)/r)%:E*root h)%E ].
+The three conclusions: $4r \le \reach(M)$; $\reach(M) \le \kappa_M^{-1}$, where `rad M` is
+$\kappa_M^{-1}$ (`mk2_height_curvature_radius`, equal to~$\infty$ if $\kappa_M = 0$); and there are
+extended real numbers $t$ and~$h$ such that $t$ is the $V$~integral of the function
+`mk2_tilt_on_closed`, which is $\|S - \tau(\npp{M}(x))\|^2$ at $(x,S)$ with $x \in C(r)$ and $0$
+elsewhere, $h$ is the $\|V\|$~integral of the function `mk2_height_on_closed`, which is
+$\dist(x,M)^2$ for $x \in C(2r)$ and $0$ elsewhere, and $t^{1/2} \le ((4 + n)/r) h^{1/2}$. Here
+`root` is the square root of an~extended real number.
+
+@@ ctx MK2.HeightDisplacementDifferential :: 1
+> Section HeightDisplacementDifferential.
+The section~\rc{HeightDisplacementDifferential} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation Tan M z := (norm_tangent_cone N M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+> Local Notation nu := (@allard_finite_normal_projector R n m).
+The abbreviation `nu` stands for the normal projection: `nu M x` is $\nu(x) = \mathbf{1}_{\R^n} -
+\tau(x)$, given by `allard_finite_normal_projector`.
+
+> Local Notation dtau := (@mk2_height_tangent_projector_differential R n m).
+The abbreviation `dtau` stands for `mk2_height_tangent_projector_differential`: `dtau M` is the
+differential $\uD\tau$ relative to~$M$, a~partial function.
+
+> Local Notation kappa := (@mk2_height_curvature_bound R n m).
+The abbreviation `kappa` stands for `mk2_height_curvature_bound`: `kappa M` is the number
+$\kappa_M$ of~\cite[4.1]{Kolasinski2026hor}, an~extended real number.
+
+> Local Notation U := (@mk2_height_tube R n m).
+The abbreviation `U` stands for `mk2_height_tube`: `U M` is the set $\{ x : \dist(x,M) < \min \{
+\kappa_M^{-1}, \reach(M) \} \}$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation alpha := (@mk2_height_normal_displacement R n).
+The abbreviation `alpha` stands for `mk2_height_normal_displacement`: `alpha M x` is $\alpha(x) = x
+- \npp{M}(x)$.
+
+
+@@ MK2.HeightDisplacementDifferential :: mk2_4_4_normal_displacement_differential
+> Theorem mk2_4_4_normal_displacement_differential
+Lemma~4.4 of the manuscript, \cite[4.4]{Kolasinski2026hor}, together with the bound $\|\gamma(x)\|
+\le \kappa_M |\alpha(x)|$ of~\cite[4.5]{Kolasinski2026hor}. With $a = \npp{M}(x)$ the statement
+reads: if $M$ satisfies the hypotheses of~\cite[4.1]{Kolasinski2026hor} and $x \in U$, then the
+differential $\uD\tau(a)$ relative to~$M$ exists, the map $\gamma(x) = \uD [ M \ni y \mapsto
+\tau(y) \alpha(x) ](a) \circ \tau(a)$ satisfies $\im \gamma(x) \subseteq \Tan(M,a)$ and
+$\|\gamma(x)\| \le \kappa_M |\alpha(x)|$, $\beta(x) = \tau(a) - \gamma(x)$ has an~inverse on
+$\Tan(M,a)$, and
+\begin{displaymath}
+    \uD \alpha(x) u = - \beta(x)^{-1} \circ \gamma(x) u + \nu(a) u \quad \text{for $u \in
+    \R^n$} \,.
+\end{displaymath}
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (x : X) :
+The point~$x$ belongs to~$\R^n$.
+
+> @mk2_4_1_height_setup R n m M ->
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}, by~\ref{@mk2_4_1_height_setup@}.
+
+> U M x ->
+The point~$x$ belongs to the set~$U$ of~\cite[4.4]{Kolasinski2026hor}, `mk2_height_tube`.
+
+> let a := npp M x in
+The local name~$a$ denotes $\npp{M}(x)$.
+
+> exists (d : partial_function X H) (D : Hom X H) (gamma inv Da : H),
+> partial_function_graph (dtau M) a d /\
+> (forall u, partial_function_graph d (tau M a u) (D u) /\ gamma u = D u (alpha M x)) /\
+> (forall u, Tan M a (gamma u)) /\
+> ((ON gamma)%:E <= kappa M * (N (alpha M x))%:E)%E /\
+> (forall u, Tan M a u -> Tan M a (inv u) /\
+> inv ((tau M a-gamma) u) = u /\ (tau M a-gamma) (inv u) = u) /\
+> has_norm_differential N N (U M) (alpha M) x Da /\
+> (forall u, Da u = -inv (gamma u) + nu M a u).
+There are: a~partial function~$d$, which is $\uD
+\tau(a)$, the differential of~$\tau$ at~$a$ relative to~$M$ (`dtau`); a~linear map $D \in
+\Hom(\R^n,\Hom(\R^n,\R^n))$ with $D(u) = d(\tau(a) u)$; and $\gamma$, `inv`, $\uD\alpha(x)$ (named
+`Da`) in $\Hom(\R^n,\R^n)$ such that: $\gamma(u) = D(u)(\alpha(x))$, that is, $\gamma = \gamma(x)$;
+$\gamma(u) \in \Tan(M,a)$ for all~$u$; $\|\gamma\| \le \kappa_M |\alpha(x)|$, with the operator
+norm~`ON`; `inv` maps $\Tan(M,a)$ into itself and inverts $\beta(x) = \tau(a) - \gamma$ there;
+$\uD\alpha(x)$ is the differential of~$\alpha$ at~$x$, with $\alpha$ considered on~$U$; and
+$\uD\alpha(x)(u) = -\mathrm{inv}(\gamma(u)) + \nu(a)(u)$ for all~$u$.
+
+@@ ctx MK2.HeightDisplacementSeries :: 1
+> Section HeightDisplacementSeries.
+The section~\rc{HeightDisplacementSeries} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation J := (Hom X H).
+The abbreviation `J` stands for the space $\Hom(X,H)$ of linear maps of~`X` into~`H`.
+
+> Local Notation N := (inner_norm (@euclidean_inner_productP R n)).
+The abbreviation `N` stands for the Euclidean norm of~$\R^n$, given by `inner_norm`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation O := (real_norm_metric_space (@euclidean_operator_norm_is_norm R n n)).
+The abbreviation `O` stands for $\Hom(\R^n,\R^n)$ regarded as a~metric space with the distance
+$\|L - L'\|$ of the operator norm, given by `real_norm_metric_space`.
+
+> Local Notation A := (@euclidean_endomorphism_algebra R n).
+The abbreviation `A` stands for `euclidean_endomorphism_algebra`, the algebra of the linear maps
+of~$\R^n$ into itself with composition as product.
+
+> Local Notation U := (@mk2_height_tube R n m).
+The abbreviation `U` stands for `mk2_height_tube`: `U M` is the set $\{ x : \dist(x,M) < \min \{
+\kappa_M^{-1}, \reach(M) \} \}$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation alpha := (@mk2_height_normal_displacement R n).
+The abbreviation `alpha` stands for `mk2_height_normal_displacement`: `alpha M x` is $\alpha(x) = x
+- \npp{M}(x)$.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+> Local Notation nu := (@allard_finite_normal_projector R n m).
+The abbreviation `nu` stands for the normal projection: `nu M x` is $\nu(x) = \mathbf{1}_{\R^n} -
+\tau(x)$, given by `allard_finite_normal_projector`.
+
+> Local Notation dtau := (@mk2_height_tangent_projector_differential R n m).
+The abbreviation `dtau` stands for `mk2_height_tangent_projector_differential`: `dtau M` is the
+differential $\uD\tau$ relative to~$M$, a~partial function.
+
+> Local Notation kappa := (@mk2_height_curvature_bound R n m).
+The abbreviation `kappa` stands for `mk2_height_curvature_bound`: `kappa M` is the number
+$\kappa_M$ of~\cite[4.1]{Kolasinski2026hor}, an~extended real number.
+
+> Local Notation Tan M z := (norm_tangent_cone N M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+
+@@ MK2.HeightDisplacementSeries :: mk2_4_5_normal_displacement_inverse_series
+> Theorem mk2_4_5_normal_displacement_inverse_series
+Remark~4.5 of the manuscript, \cite[4.5]{Kolasinski2026hor}, together with the conclusions
+of~\ref{@mk2_4_4_normal_displacement_differential@}. In addition to these it states
+\begin{displaymath}
+    \beta(x)^{-1} \circ \gamma(x) = \textsum{j=1}{\infty} \gamma(x)^j \,,
+\end{displaymath}
+the series converging in the operator norm.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (x : X) :
+The point~$x$ belongs to~$\R^n$.
+
+> @mk2_4_1_height_setup R n m M ->
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}, by~\ref{@mk2_4_1_height_setup@}.
+
+> U M x ->
+The point~$x$ belongs to the set~$U$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> let a := npp M x in
+The local name~$a$ denotes $\npp{M}(x)$.
+
+> exists (d : partial_function X H) (D : J) (gamma inv Da : H),
+> partial_function_graph (dtau M) a d /\
+> (forall u, partial_function_graph d (tau M a u) (D u) /\ gamma u = D u (alpha M x)) /\
+> (forall u, Tan M a (gamma u)) /\
+> ((ON gamma)%:E <= kappa M * (N (alpha M x))%:E)%E /\
+> (forall u, Tan M a u -> Tan M a (inv u) /\
+> inv ((tau M a-gamma) u) = u /\ (tau M a-gamma) (inv u) = u) /\
+> has_norm_differential N N (U M) (alpha M) x Da /\
+> (forall u, Da u = -inv (gamma u) + nu M a u) /\
+> (fun k : nat => (\sum_(i<k) @algebra_power R A gamma i.+1 : O)) @ \oo -->
+> (hom_comp inv gamma : O).
+Lines 7--15 repeat the conclusion
+of~\ref{@mk2_4_4_normal_displacement_differential@}. Lines 16--17 state that the partial sums
+$\textsum{i=0}{k-1} \gamma^{i+1}$, computed by `algebra_power` in the algebra `A` of the
+endomorphisms of~$\R^n$ under composition, converge as $k \to \infty$ to $\mathrm{inv} \circ \gamma
+= \beta(x)^{-1} \circ \gamma(x)$ in the metric space `O`, that is, in the operator norm.
+
+@@ ctx MK2.HeightNearestProjector :: 1
+> Section HeightNearestProjector.
+The section~\rc{HeightNearestProjector} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation J := (Hom X H).
+The abbreviation `J` stands for the space $\Hom(X,H)$ of linear maps of~`X` into~`H`.
+
+> Local Notation N d := (inner_norm (@euclidean_inner_productP R d)).
+The abbreviation `N d` stands, for each natural number~$d$, for the Euclidean norm of~$\R^d$.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+> Local Notation dtau := (@mk2_height_tangent_projector_differential R n m).
+The abbreviation `dtau` stands for `mk2_height_tangent_projector_differential`: `dtau M` is the
+differential $\uD\tau$ relative to~$M$, a~partial function.
+
+> Local Notation Tan M z := (norm_tangent_cone (N n) M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969}
+in~$\R^n$, given by `norm_tangent_cone`.
+
+> Local Notation Unp := (@federer1959_unp R n).
+The abbreviation `Unp` stands for `federer1959_unp`: `Unp A` is the set of the points having
+a~unique nearest point in~$A$~\cite[4.1]{Federer1959}.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+
+@@ MK2.HeightNearestProjector :: mk2_4_2_nearest_projector
+> Theorem mk2_4_2_nearest_projector
+The first and the third identity of Remark~4.2 of the manuscript, \cite[4.2]{Kolasinski2026hor}:
+for $a \in M$,
+\begin{displaymath}
+    \tau(a) = \uD \npp{M}(a) \,, \quad \langle v, \uD\tau(a) u \rangle = \langle u \odot v,
+    \uD^2 \npp{M}(a) \rangle \quad \text{for $u \in \Tan(M,a)$ and $v \in \R^n$} \,,
+\end{displaymath}
+with the existence of the differentials. The second identity, $\langle u, \uD\tau(a) w \rangle \in
+\Nor(M,a)$, and the self-adjointness of~$\tau(a)$
+(\ref{@mk2_4_2_tangent_projector_self_adjoint@}) are not part of this statement.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (a : X) :
+The point~$a$ belongs to~$\R^n$.
+
+> @mk2_4_1_height_setup R n m M ->
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}, by~\ref{@mk2_4_1_height_setup@}.
+
+> M a ->
+The point~$a$ belongs to~$M$.
+
+> exists (A : set X) (Dp : X -> H) (Hess : J) (d : partial_function X H),
+> A a /\ (forall x, A x -> Unp M x) /\
+> is_norm_class_one_field (N n) (N n) A (npp M) Dp /\
+> Dp a = tau M a /\ has_norm_differential (N n) ON A Dp a Hess /\
+> (forall u v, Hess u v = Hess v u) /\
+> partial_function_graph (dtau M) a d /\
+> (forall u, Tan M a u -> partial_function_graph d u (Hess u)).
+There are a~set~$A$ containing~$a$, contained in the set `Unp M` of the points with a~unique
+nearest point in~$M$, a~map $\uD\npp{M}$ (named `Dp`), a~linear map `Hess` and a~partial
+function~$d$ such that: $\npp{M}$ is of class~$1$ on~$A$ with differential `Dp`
+(`is_norm_class_one_field`); $\uD\npp{M}(a) = \tau(a)$; `Hess` is the differential of `Dp` at~$a$,
+with the operator norm on $\Hom(\R^n,\R^n)$, so that `Hess` is $\uD^2\npp{M}(a)$; it is symmetric;
+$d$ is $\uD\tau(a)$, the differential of~$\tau$ at~$a$ relative to~$M$; and $d(u) = \mathrm{Hess}(u)$
+for $u \in \Tan(M,a)$, which gives $\langle v, \uD\tau(a) u \rangle = \uD^2\npp{M}(a)(u,v)$.
+
+@@ ctx MK2.HeightProjectorPairings :: 1
+> Section HeightProjectorPairings.
+The section~\rc{HeightProjectorPairings} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation Tan M z := (norm_tangent_cone N M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+> Local Notation Nor M z := (inner_normal_cone N P M z).
+The abbreviation `Nor M z` stands for the normal cone $\Nor(M,z)$ of~\cite[3.1.21]{Federer1969}, the
+set of the vectors~$u$ with $u \bullet v \le 0$ for $v \in \Tan(M,z)$, given by `inner_normal_cone`.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+
+> Local Notation dtau := (@mk2_height_tangent_projector_differential R n m).
+The abbreviation `dtau` stands for `mk2_height_tangent_projector_differential`: `dtau M` is the
+differential $\uD\tau$ relative to~$M$, a~partial function.
+
+
+@@ MK2.HeightProjectorPairings :: mk2_4_2_tangent_projector_self_adjoint
+> Lemma mk2_4_2_tangent_projector_self_adjoint
+The fourth identity of Remark~4.2 of the manuscript, \cite[4.2]{Kolasinski2026hor}: $\tau(x)$ is
+self-adjoint for $x \in M$.
+
+> (M : set X) x :
+The set~$M$ is a~subset of~$\R^n$, and $x$ is a~point.
+
+> @is_euclidean_submanifold R n m 2 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$.
+
+> M x ->
+The point~$x$ belongs to~$M$.
+
+> forall u v, P (tau M x u) v = P u (tau M x v).
+For all $u, v \in \R^n$, $\tau(x)(u) \bullet v = u \bullet \tau(x)(v)$, where `tau` is the
+tangent projection `allard_finite_tangent_projector`.
+
+@@ ctx MK2.HeightTestVectorEstimate :: 1
+> Section HeightTestVectorEstimate.
+The section~\rc{HeightTestVectorEstimate} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation bP := (@coordinate_basisP R n).
+The abbreviation `bP` stands for the proof `coordinate_basisP` that the standard basis vectors
+of~$\R^n$ form a~basis.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NX := (inner_norm_real_norm hP).
+The abbreviation `NX` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation NR := (fun x : R^o=>`|x|).
+The abbreviation `NR` stands for the absolute value $[ x \mapsto |x| ]$, the norm of the real line.
+
+> Local Notation hNR := (@scalar_absolute_value_norm R).
+The abbreviation `hNR` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation E := (real_norm_metric_space NX).
+The abbreviation `E` stands for~$\R^n$ regarded as a~metric space with the distance of the norm
+certified by `NX`, given by `real_norm_metric_space`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation IP := (hom_inner hP hP bP).
+The abbreviation `IP` stands for the inner product $A \bullet B$ of $\Hom(\R^n,\R^n)$
+of~\cite[1.7.9]{Federer1969}, given by `hom_inner` with the standard basis.
+
+> Local Notation U := (@mk2_height_tube R n m).
+The abbreviation `U` stands for `mk2_height_tube`: `U M` is the set $\{ x : \dist(x,M) < \min \{
+\kappa_M^{-1}, \reach(M) \} \}$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation alpha := (@mk2_height_normal_displacement R n).
+The abbreviation `alpha` stands for `mk2_height_normal_displacement`: `alpha M x` is $\alpha(x) = x
+- \npp{M}(x)$.
+
+> Local Notation kappa := (@mk2_height_curvature_bound R n m).
+The abbreviation `kappa` stands for `mk2_height_curvature_bound`: `kappa M` is the number
+$\kappa_M$ of~\cite[4.1]{Kolasinski2026hor}, an~extended real number.
+
+> Local Notation proj t := (is_orthogonal_projector hP bP m t).
+The abbreviation `proj t` states that $t$ is an~orthogonal projection of~$\R^n$ of trace~$m$, by
+`is_orthogonal_projector`; such projections represent the members of $\grass{n}{m}$.
+
+
+@@ MK2.HeightTestVectorEstimate :: mk2_4_7_height_test_vector_estimate
+> Theorem mk2_4_7_height_test_vector_estimate
+Lemma~4.7 of the manuscript, \cite[4.7]{Kolasinski2026hor}. With $a = \npp{M}(x)$, $g(y) =
+\varphi(y)^2 \alpha(y)$ and $\kappa = \kappa_M$, the statement reads: if $m \le n$, $M$ satisfies
+the hypotheses of~\cite[4.1]{Kolasinski2026hor}, $G \subseteq U$ is open, $0 < A < \infty$,
+$\varphi \in \dspace{G}{\R}$, $|\varphi| \le 1$ and $\|\uD\varphi(x)\| \le A$ for $x \in G$, then
+for $x \in G$ the mean curvature vector $\mathbf{h}(M,a)$ and $\uD g(x)$ exist and
+\begin{multline*}
+    \varphi(x)^2 \| S - \tau(a) \|^2 \le \uD g(x) \bullet S + |\varphi(x)| \, |\alpha(x)|
+    \, \| S - \tau(a) \| (2A + n\kappa) \\
+    + \varphi(x)^2 |\mathbf{h}(M,a)| \, |\alpha(x)| + \frac{m \kappa^2 |\alpha(x)|^2}{1 - \kappa
+    |\alpha(x)|}
+\end{multline*}
+for every $S \in \pgrass{n}{m}$, that is, every orthogonal projection of trace~$m$. The
+hypothesis $m \le n$ is stated explicitly.
+
+> (M G : set X)
+The sets $M$ and~$G$ are subsets of~$\R^n$.
+
+> (phi : X -> R)
+The function~$\varphi$ (named `phi`) maps~$\R^n$ into~$\R$.
+
+> (Dphi : X -> Hom X R^o)
+The map `Dphi` assigns to each point a~linear map of~$\R^n$ into~$\R$; it is $\uD\varphi$.
+
+> (A : R) :
+The number~$A$ is real.
+
+> (m<=n)%N ->
+The hypothesis $m \le n$.
+
+> @mk2_4_1_height_setup R n m M ->
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}, by~\ref{@mk2_4_1_height_setup@}.
+
+> open (G : set E) ->
+The set~$G$ is open in~$\R^n$.
+
+> G `<=` U M ->
+The set~$G$ is contained in the set~$U$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> 0<A ->
+The hypothesis $0 < A$.
+
+> norm_class_all_orders NX hNR G phi ->
+The function~$\varphi$ is of class~$\infty$ on~$G$, by `norm_class_all_orders`.
+
+> compact (@real_function_support R E phi) ->
+The support $\spt \varphi$, given by `real_function_support`, is compact
+
+> @real_function_support R E phi `<=` G ->
+and contained in~$G$; with the preceding lines, $\varphi \in \dspace{G}{\R}$.
+
+> (forall x, G x -> `|phi x|<=1) ->
+The bound $|\varphi(x)| \le 1$ for $x \in G$.
+
+> (forall x, G x -> has_norm_differential N NR G phi x (Dphi x)) ->
+For $x \in G$, `Dphi x` is the differential $\uD\varphi(x)$.
+
+> (forall x u, G x -> `|Dphi x u|<=A*N u) ->
+The bound $|\uD\varphi(x)(u)| \le A |u|$ for $x \in G$ and $u \in \R^n$, that is,
+$\|\uD\varphi(x)\| \le A$.
+
+> forall x, G x ->
+The conclusion holds for every $x \in G$.
+
+> let a := npp M x in
+> let v := alpha M x in
+> let k := fine (kappa M) in
+> exists (h : X) (Dg : H), @allard_is_finite_mean_curvature R n m M a h /\
+> has_norm_differential N N G (fun y=>phi y^+2*:alpha M y) x Dg /\
+> forall s : H, proj s ->
+The local names $a$, $v$ and~$k$ denote $\npp{M}(x)$, $\alpha(x)$ and~$\kappa_M$, the latter
+as a~real number by `fine`. There are $h \in \R^n$, the mean curvature vector $\mathbf{h}(M,a)$ in
+the sense of `allard_is_finite_mean_curvature`, and $\uD g(x)$ (named `Dg`), the differential at~$x$
+of $g = [ y \mapsto \varphi(y)^2 \alpha(y) ]$ on~$G$, such that for every orthogonal projection~$s$
+of trace~$m$ (`proj s`)
+
+> phi x^+2*ON (s-tau M a)^+2 <= IP Dg s +
+> `|phi x|*N v*ON (s-tau M a)*(2*A+n%:R*k) +
+> phi x^+2*N h*N v + m%:R*k^+2*N v^+2/(1-k*N v).
+the inequality of the lemma holds, with $S = s$, the operator norm~`ON` for $\|\cdot\|$ and the
+inner product `IP` of $\Hom(\R^n,\R^n)$ for $\uD g(x) \bullet S$.
+
+@@ ctx MK2.HeightTiltCorollary :: 1
+> Section HeightTiltCorollary.
+The section~\rc{HeightTiltCorollary} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NX := (inner_norm_real_norm hP).
+The abbreviation `NX` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation NR := (fun x : R^o=>`|x|).
+The abbreviation `NR` stands for the absolute value $[ x \mapsto |x| ]$, the norm of the real line.
+
+> Local Notation hNR := (@scalar_absolute_value_norm R).
+The abbreviation `hNR` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation E := (real_norm_metric_space NX).
+The abbreviation `E` stands for~$\R^n$ regarded as a~metric space with the distance of the norm
+certified by `NX`, given by `real_norm_metric_space`.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation U := (@mk2_height_tube R n m).
+The abbreviation `U` stands for `mk2_height_tube`: `U M` is the set $\{ x : \dist(x,M) < \min \{
+\kappa_M^{-1}, \reach(M) \} \}$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation kappa := (@mk2_height_curvature_bound R n m).
+The abbreviation `kappa` stands for `mk2_height_curvature_bound`: `kappa M` is the number
+$\kappa_M$ of~\cite[4.1]{Kolasinski2026hor}, an~extended real number.
+
+> Local Notation dist := (@federer1959_distance R n).
+The abbreviation `dist` stands for the distance function of~\cite[4.1]{Federer1959}: `dist A x` is
+$\dist(x,A) = \inf \{ |x - a| : a \in A \}$, an~extended real number, given by
+`federer1959_distance`.
+
+> Local Notation tilt := (@mk2_height_tilt_field R n m).
+The abbreviation `tilt` stands for `mk2_height_tilt_field`.
+
+> Local Notation I := (@has_simplified_first_variation_value R n m).
+The abbreviation `I` stands for `has_simplified_first_variation_value`: `I V Dg a` states that
+the integral of $[ (x,S) \mapsto \uD g(x) \bullet S ]$ with respect to~$V$ equals~$a$, the first
+variation $\delta V(g)$ of~\cite[4.2]{Allard1972}.
+
+> Local Notation Ext := (@mk2_height_extend_differential R n).
+The abbreviation `Ext` stands for `mk2_height_extend_differential`: `Ext G D` agrees with~$D$
+on~$G$ and vanishes elsewhere.
+
+
+@@ MK2.HeightTiltCorollary :: mk2_4_8_height_to_tilt
+> Theorem mk2_4_8_height_to_tilt
+Corollary~4.8 of the manuscript, \cite[4.8]{Kolasinski2026hor}. The statement reads: under the
+hypotheses of~\ref{@mk2_4_7_height_test_vector_estimate@} on $M$, $G$, $\varphi$ and~$A$, if
+$\mathbf{h}(M,\npp{M}(x)) = 0$ and $\kappa_M \dist(x,M) \le \frac12$ for $x \in G$, and $V$ is
+an~$m$~dimensional varifold in~$G$ with $\delta V = 0$, then
+\begin{displaymath}
+    \Bigl( \textint{}{} \varphi(x)^2 \| S - \tau(\npp{M}(x)) \|^2 \ud V(x,S) \Bigr)^{1/2} \le
+    \Gamma \Bigl( \textint{G}{} \dist(x,M)^2 \ud \|V\|(x) \Bigr)^{1/2} \,, \quad \Gamma = 2(2A +
+    n\kappa_M) \,.
+\end{displaymath}
+The varifold is a~measure over $\R^n \times \pgrass{n}{m}$ that is Borel regular and finite on the
+sets $\{ (x,S) : x \in C \}$ for compact $C \subseteq G$; the integrands vanish for $x \notin G$.
+
+> (V : set GB -> \bar R)
+The function~$V$ assigns an~extended real number to every subset of $\R^n \times \pgrass{n}{m}$.
+
+> (M G : set X)
+The sets $M$ and~$G$ are subsets of~$\R^n$.
+
+> (phi : X -> R)
+The function~$\varphi$ (named `phi`) maps~$\R^n$ into~$\R$.
+
+> (Dphi : X -> Hom X R^o)
+The map `Dphi` is $\uD\varphi$.
+
+> (A : R) :
+The number~$A$ is real.
+
+> (m<=n)%N ->
+The hypothesis $m \le n$.
+
+> @mk2_4_1_height_setup R n m M ->
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}, by~\ref{@mk2_4_1_height_setup@}.
+
+> open (G : set EM) ->
+The set~$G$ is open in~$\R^n$.
+
+> G `<=` U M ->
+The set~$G$ is contained in the set~$U$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> 0<A ->
+The hypothesis $0 < A$.
+
+> norm_class_all_orders NX hNR G phi ->
+The function~$\varphi$ is of class~$\infty$ on~$G$.
+
+> compact (@real_function_support R E phi) ->
+The support of~$\varphi$ is compact
+
+> @real_function_support R E phi `<=` G ->
+and contained in~$G$.
+
+> (forall x, G x -> `|phi x|<=1) ->
+The bound $|\varphi(x)| \le 1$ for $x \in G$.
+
+> (forall x, G x -> has_norm_differential N NR G phi x (Dphi x)) ->
+For $x \in G$, `Dphi x` is the differential $\uD\varphi(x)$.
+
+> (forall x u, G x -> `|Dphi x u|<=A*N u) ->
+The bound $\|\uD\varphi(x)\| \le A$ for $x \in G$.
+
+> (forall x, G x -> @allard_is_finite_mean_curvature R n m M (npp M x) 0) ->
+The hypothesis $\mathbf{h}(M,\npp{M}(x)) = 0$ for $x \in G$.
+
+> (forall x, G x -> (kappa M*dist M x<=(1/2:R)%:E)%E) ->
+The hypothesis $\kappa_M \dist(x,M) \le \frac12$ for $x \in G$, in the extended real numbers.
+
+> is_measure V ->
+The function~$V$ is a~measure.
+
+> (forall B, borel_set B -> measure_measurable V B) ->
+Every Borel set is $V$~measurable.
+
+> (forall C : smooth_compact_set NX G, measure_measurable V (pi @^-1` smooth_compact_carrier C) /\
+> V (pi @^-1` smooth_compact_carrier C) \is a fin_num) ->
+For every compact subset~$C$ of~$G$ (a~member of `smooth_compact_set`), the set $\{ (x,S) : x \in
+C \}$, the preimage of~$C$ under the projection~`pi`, is $V$~measurable and has finite
+$V$~measure; \rc{fin\_num} is the predicate of finite extended real numbers.
+
+> (forall f Df, @is_first_variation_test_field R n G f Df -> I V (Ext G Df) 0%E) ->
+The first variation of~$V$ vanishes on~$G$: for every test field~$f$ with differential `Df`
+(`is_first_variation_test_field`: $G$ open, $f$ of class~$\infty$ with compact support in~$G$),
+the integral of $\uD f(x) \bullet S$ with respect to~$V$ equals~$0$, by
+`has_simplified_first_variation_value`; `Ext G Df` extends `Df` by~$0$ outside~$G$.
+
+> exists (t : R) (h : \bar R),
+> is_measure_integral V (real_total_integrand (fun z=>(tilt M G phi z)^+2)) t%:E /\
+> is_measure_integral (varifold_weight V) (real_total_integrand
+> (fun x=>(if `[<G x>] then fine (dist M x) else 0)^+2)) h /\
+> ((Num.sqrt t)%:E <= (2*(2*A+n%:R*fine (kappa M)))%:E * extended_positive_power h (1/2))%E.
+There are a~real number~$t$ and an~extended real number~$h$ such that $t$ is the $V$~integral of
+the square of the function `mk2_height_tilt_field`, which is $\varphi(x)^2 \|S -
+\tau(\npp{M}(x))\|^2$ at $(x,S)$ with $x \in G$ and $0$ elsewhere; $h$ is the $\|V\|$~integral of
+$\dist(x,M)^2$ over~$G$; and $t^{1/2} \le 2(2A + n\kappa_M) h^{1/2}$.
+
+@@ ctx MK2.HeightCurvatureBound :: 1
+> Section HeightCurvatureBound.
+The section~\rc{HeightCurvatureBound} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation GN := (inner_norm_real_norm hP).
+The abbreviation `GN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation GO := (@euclidean_operator_norm_is_norm R n n).
+The abbreviation `GO` stands for the proof `euclidean_operator_norm_is_norm` that the operator
+norm on $\Hom(\R^n,\R^n)$ is a~norm.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+> Local Notation Tan M x := (norm_tangent_cone N M x).
+The abbreviation `Tan M x` stands for the tangent cone $\Tan(M,x)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+
+@@ MK2.HeightCurvatureBound :: mk2_height_tangent_projector_differential
+> Definition mk2_height_tangent_projector_differential
+The differential $\uD\tau$ of the tangent projection $\tau$ relative to~$M$,
+\cite[3.1.22]{Federer1969}: a~partial function assigning to $x$ the differential $\uD\tau(x)$,
+itself a~partial function on $\Tan(M,x)$ with values in $\Hom(\R^n,\R^n)$.
+
+> (M : set X) :=
+The set~$M$ is a~subset of~$\R^n$.
+
+> @relative_norm_differential R X H N ON GN GO M M (tau M).
+The value is `relative_norm_differential` for the map `tau M` of~$\R^n$ into $\Hom(\R^n,\R^n)$,
+with the Euclidean norm on~$\R^n$, the operator norm on $\Hom(\R^n,\R^n)$, and~$M$ as the domain
+and as the reference set.
+
+@@ MK2.HeightCurvatureBound :: mk2_height_curvature_bound
+> Definition mk2_height_curvature_bound
+The number
+\begin{displaymath}
+    \kappa_M = \sup \{ |\langle v, \uD\tau(y) u \rangle| : y \in M, u \in \Tan(M,y), v \in \R^n,
+    |u| = |v| = 1 \}
+\end{displaymath}
+of~\cite[4.1]{Kolasinski2026hor}, with the value~$0$ adjoined to the set.
+
+> (M : set X) : \bar R :=
+The set~$M$ is a~subset of~$\R^n$; the value is an~extended real number.
+
+> ereal_sup [set r | r=0%E \/
+> exists (x u v:X) (D:partial_function X H) (L:H),
+> M x /\ Tan M x u /\ N u = 1 /\ N v = 1 /\
+> partial_function_graph (mk2_height_tangent_projector_differential M) x D /\
+> partial_function_graph D u L /\ r=(N (L v))%:E].
+The supremum of the set of the extended real numbers~$r$ such that $r = 0$, or there are $x \in
+M$, $u \in \Tan(M,x)$ and $v$ with $|u| = |v| = 1$ such that $\uD\tau(x)$ exists as the partial
+function~$D$ of~\ref{@mk2_height_tangent_projector_differential@}, $L = D(u)$, and $r = |L(v)| =
+|\langle v, \uD\tau(x) u \rangle|$.
+
+@@ MK2.HeightCurvatureBound :: mk2_4_1_height_setup
+> Definition mk2_4_1_height_setup
+The standing hypotheses of~\cite[4.1]{Kolasinski2026hor}: $M$ is an~$m$~dimensional submanifold of
+class~$2$ of~$\R^n$ and $\kappa_M < \infty$.
+
+> (M : set X) :=
+The set~$M$ is a~subset of~$\R^n$.
+
+> @is_euclidean_submanifold R n m 2 M /\ (mk2_height_curvature_bound M < +oo)%E.
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$, by `is_euclidean_submanifold`, and
+$\kappa_M < \infty$, with $\kappa_M$ as in~\ref{@mk2_height_curvature_bound@}.
+
+@@ ctx MK2.HeightNearestClass :: 1
+> Section HeightNearestClass.
+The section~\rc{HeightNearestClass} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation GN d := (inner_norm_real_norm (@euclidean_inner_productP R d)).
+The abbreviation `GN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation U := (@mk2_height_tube R n m).
+The abbreviation `U` stands for `mk2_height_tube`: `U M` is the set $\{ x : \dist(x,M) < \min \{
+\kappa_M^{-1}, \reach(M) \} \}$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+
+
+@@ MK2.HeightNearestClass :: mk2_height_normal_displacement
+> Definition mk2_height_normal_displacement
+The normal displacement $\alpha(x) = x - \npp{M}(x)$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (x : X) : X := x-npp M x.
+For $x \in \R^n$ the value is $x - \npp{M}(x)$, where `npp M` is the nearest point projection
+$\npp{M}$ of~\cite[4.1]{Federer1959}, extended to all of~$\R^n$.
+
+@@ ctx MK2.HeightTiltFieldMeasurability :: 1
+> Section HeightTiltFieldMeasurability.
+The section~\rc{HeightTiltFieldMeasurability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+
+@@ MK2.HeightTiltFieldMeasurability :: mk2_height_tilt_field
+> Definition mk2_height_tilt_field
+The function $[ (x,S) \mapsto |\varphi(x)| \, \|S - \tau(\npp{M}(x))\| ]$ on $G \times \pgrass{n}{m}$,
+extended by~$0$; its square is the integrand of~\cite[4.8]{Kolasinski2026hor}.
+
+> (M G : set X)
+The sets $M$ and~$G$ are subsets of~$\R^n$.
+
+> (phi : X -> R)
+The function~$\varphi$ maps~$\R^n$ into~$\R$.
+
+> (z : GB) : R :=
+The point~$z$ of $\R^n \times \pgrass{n}{m}$ is the pair $(x,S) = (z.1, z.2)$; the value is real.
+
+> if `[<G z.1>] then `|phi z.1|*ON ((set_val z.2 : H)-tau M (npp M z.1)) else 0.
+If $x \in G$, the value is $|\varphi(x)| \, \|S - \tau(\npp{M}(x))\|$, with the operator norm and
+`set_val` giving~$S$ as a~member of $\Hom(\R^n,\R^n)$; otherwise it is~$0$.
+
+@@ MK2.HeightNearestClass :: mk2_height_nearest_class_one
+> Theorem mk2_height_nearest_class_one
+The assertion of the miniremark~\cite[4.3]{Kolasinski2026hor} that the nearest point projection onto
+a~submanifold of class~$2$ is of class~$1$ within the reach, on the open set~$U$
+of~\cite[4.4]{Kolasinski2026hor}; the normal displacement $\alpha = [ x \mapsto x - \npp{M}(x) ]$
+of~4.4 is then of class~$1$ on~$U$ too.
+
+> (M : set X) :
+The set~$M$ is a~subset of~$\R^n$.
+
+> @mk2_4_1_height_setup R n m M ->
+The hypotheses of~4.1 by~\ref{@mk2_4_1_height_setup@}: $M$ is an~$m$~dimensional submanifold of
+class~$2$ of~$\R^n$ and $\kappa_M < \infty$.
+
+> norm_class (GN n) (GN n) (U M) (npp M) 1%N /\
+The map $\npp{M}$ (`npp M`) is of class~$1$ on $U = \{ x : \dist(x,M) < \min \{ \kappa_M^{-1},
+\reach(M) \} \}$ (`U M`), in the sense of `norm_class`~\cite[3.1.11]{Federer1969},
+
+> norm_class (GN n) (GN n) (U M) (mk2_height_normal_displacement M) 1%N.
+and so is the normal displacement~$\alpha$ of~\ref{@mk2_height_normal_displacement@}.
+
+@@ MK2.HeightProjectorPairings :: mk2_4_2_projector_differential_pairings
+> Lemma mk2_4_2_projector_differential_pairings
+The second identity of~\cite[4.2]{Kolasinski2026hor}, $\langle u, \uD\tau(x) w \rangle \in \Nor(M,x)$
+for $u, w \in \Tan(M,x)$, and the identities of the chain after ``hence'' in~4.2, with the
+differential $\uD\tau(x)$ relative to~$M$ represented by a~linear map~$D$ of~$\R^n$ into $\Hom(\R^n,\R^n)$
+whose restriction to $\Tan(M,x)$ is $\uD\tau(x)$. The identity with $\uD^2 \npp{M}(x)$ is not
+part of the statement.
+
+> (M : set X) x :
+The set~$M$ is a~subset of~$\R^n$, and $x$ is a~point.
+
+> @is_euclidean_submanifold R n m 2 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$.
+
+> M x ->
+The point~$x$ belongs to~$M$.
+
+> exists (d : partial_function X H) (D : Hom X H),
+> partial_function_graph (dtau M) x d /\
+> (forall u, Tan M x u -> partial_function_graph d u (D u)) /\
+> (forall u v w, P (D u v) w = P v (D u w)) /\
+> (forall u w, Tan M x u -> Tan M x w -> Nor M x (D u w) /\ D u w = D w u) /\
+> (forall u w v, Tan M x u -> Tan M x w -> P (D u v) w = P v (D w u)).
+There are a~partial function~$d$ of~$\R^n$ into $\Hom(\R^n,\R^n)$ and $D \in \Hom(\R^n,
+\Hom(\R^n,\R^n))$ such that $d = \uD\tau(x)$, the value at~$x$ of the partial function `dtau M`
+of~\ref{@mk2_height_tangent_projector_differential@}; $d(u) = D(u)$ for $u \in \Tan(M,x)$; $D(u)$
+is self-adjoint, $D(u)(v) \bullet w = v \bullet D(u)(w)$, for all $u, v, w \in \R^n$; $D(u)(w) \in
+\Nor(M,x)$ and $D(u)(w) = D(w)(u)$ for $u, w \in \Tan(M,x)$; and
+\begin{displaymath}
+    D(u)(v) \bullet w = v \bullet D(w)(u) \quad \text{for $u, w \in \Tan(M,x)$ and $v \in \R^n$} \,.
+\end{displaymath}
+With $D(u)(v) = \langle v, \uD\tau(x) u \rangle$, the last identity is the equality of the first
+and last members of the chain in~4.2.
+

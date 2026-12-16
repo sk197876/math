@@ -1,0 +1,53 @@
+%% key: OpenAI2026aer.CentreUniform :: aer_centre_control
+%% item: Proposition 7.4
+\begin{miniremark}
+    The predicate \ref{@aer_centre_control@} contains the centre estimates of~\cite[Proposition~7.4]{OpenAI2026}, together with the off-influence and small-density assertions used in the continuation. Let $V$ be a local integral $m$-varifold on an open set $U\subseteq\R^n$ with $\|\delta V\|(U)=0$, where $0<m\le n$. Let $\pi$ be nearest-point projection onto $\overline S$, and let `aer_base_distance` supply squared base distance $s=\rho^2$ and a radial field on a domain $W$. The nearest-point differential has a class-one bound on $U$, and `aer_proper_on_support` holds. Put
+    \begin{displaymath}
+        t(X)=s(\pi X),\qquad z(X)=|X-\pi X|,
+    \end{displaymath}
+    and let $\delta(r)$ be $r^{-1}$ times the supremum of $z$ over $U\cap\spt\|V\|\cap\{t<r^2\}$. The reference surface $S$ has class $3$, with a reference tensor and a tangential derivative of its mean-curvature field; write $\Gamma$ for the sum of the mean-curvature norm and the normal-derivative norm. The kernel exponent $p$ is at least $4$.
+
+    The standing centre data are as follows. The point $b$ belongs to $U\cap\spt\|V\|$ and satisfies $t(b)=0$, and is assumed not to belong to `aer_regular_points`. The set $K$ is compact and contained in $S\cap W$. A coordinate map identifies $t(X)$ with the squared norm of the base coordinates of $\pi X$ on $U$. The positive parameters $a_0,b_0,c,C,A$ and an integer $j\ge m+4$ control failures. A failure family $F$ satisfies `aer_failure_limits` with bound $K_0>1$, and all its scales are at most $1$. For the tent $T(X)=\operatorname{tent}_F(h(\pi X))$ in horizontal coordinates $h$, the support height and curvature satisfy
+    \begin{displaymath}
+        z(X)\le C T(X)^j,\qquad \Gamma(\pi X)\le C T(X)^{2j-4}
+    \end{displaymath}
+    in the appropriate support and tube domains. Horizontal and ambient displacement satisfy $|h(\pi X)|\le A\rho(\pi X)$ and $|\pi X-b|\le A\rho(\pi X)$ respectively. Nearby failures supply `aer_failed_balls` at the required scale. Finally, a local graph inverse is $L_0$-Lipschitz, and on every sufficiently small geodesic base ball it returns the horizontal coordinate and bounds its norm by the corresponding multiple of the radius.
+
+    For a set $E$, `aer_centre_control` first asserts that if $X\in U\cap\spt\|V\|$ and $\pi X\notin E$, then $X=\pi X$. In the application $E$ is the preimage of the influence region of $F$ under horizontal coordinates. Secondly, for every $l,e>0$ there is $\delta_0>0$ such that, whenever $0<r_0\le\delta_0$,
+    \begin{displaymath}
+        \HM^m\bigl((S\cap\{s<(lr_0)^2\})\cap E\bigr)\le e r_0^m .
+    \end{displaymath}
+
+    Thirdly, there are positive $d_0\le1,D_0,C_0,B_1$ such that the following holds for every logarithmic scale $w$ with $r=e^{-w}\le d_0$: if all points of $S$ outside $K$ satisfy $s\ge r^2$, and `aer_tube_values` supplies its admissible weighted first-variation quantities $A_0,H_0,E_0,R_0,M,J_0$, then `aer_centre_estimates` holds. In particular,
+    \begin{gather}
+        0<H_0,\qquad |A_0|\le B_1r^2,\qquad 0<\delta(r)\le1,\qquad \delta(r)\le B_1r,\\
+        H_0/r^2\le B_1\delta(r)^2,\qquad
+        \delta(r)^{\J_0}\le B_1H_0/r^2,
+    \end{gather}
+    where $\J_0=2+(m+p-1)$, and there is a weighted curvature comparison with coefficient $C_0$ and kernel exponent $p$. Moreover, whenever $X\in U$ and $t(X)<r^2$,
+    \begin{displaymath}
+        \Gamma(\pi X)\le B_1\delta(r)r,\\
+        z(X)\le\delta(r)r,\qquad z(X)\le D_0\rho(\pi X)
+        \quad\text{if $X\in\spt\|V\|$}.
+    \end{displaymath}
+
+    The theorem \ref{@aer_centre_uniform@} proves this entire predicate for the influence region $E=h^{-1}[\{T_F>0\}]$ under the hypotheses above. It additionally allows a nonnegative reference coefficient $q$, used in the tube mass values. Its singular-centre hypothesis excludes the regular alternative; it is not a hypothesis of the definition itself.
+\end{miniremark}
+
+\begin{miniremark}
+    The weighted conclusions correspond to the second alternative of~\cite[Proposition~7.4]{OpenAI2026}. The inequalities $|A_0|\le B_1r^2$ and the extra displacement bound $z(X)\le D_0\rho(\pi X)$ prepare the signed comparison and the later inward argument. Added scaling gives $\delta(r)\le1$ as well as $\delta(r)\le B_1r$. The inequalities $H_0/r^2\le B_1\delta(r)^2$ and $\delta(r)^{\J_0}\le B_1H_0/r^2$ are the source's upper and lower height relations, with reciprocals of the constants absorbed into one $B_1$. The value $\J_0=2+(m+p-1)$ is a permitted sufficiently large exponent after changing the lower constant; it is not asserted to be the smallest exponent allowed by $k_0$. The weighted comparison contains both the mean-curvature square and its normal-derivative square. Pointwise curvature is bounded by $B_1\delta(r)r$ throughout the base ball, exactly in the form needed for the source estimate.
+
+    The first two conclusions also separate two assertions that are easy to conflate. Vanishing height outside the influence region places those support points on $S$. The second conclusion transports the small horizontal influence volume to an $\HM^m$-statement on the geodesic reference ball, with an arbitrary fixed enlargement factor $l$ before the normalising radius $r_0$. These conclusions continue the influence-region analysis of~\cite[Proposition~7.3]{OpenAI2026}; they are not substitutes for the weighted inequalities.
+
+    The disjunction in the manuscript is represented through the proof context rather than by putting an explicit disjunction in `aer_centre_control`. The theorem `aer_centre_uniform` assumes that the given centre is not regular. If support already lay on the centre locally, the constancy-and-regularity argument would exclude that hypothesis. Under this singular branch, `aer_centre_estimates` supplies positive $\delta(r)$ and $H_0$ and the required lower and upper bounds. The declaration is therefore the central weighted package for the noncontainment alternative, while its off-influence conclusion still gives the support-on-$S$ statement away from failures.
+
+    The hypotheses are stronger and more explicit than the informal statement in the manuscript: they include a class-three surface and a normal chart, properness of nearest projection, compact working sets, failure limits, uniform failed-ball tests and a Lipschitz graph inverse. These are supplied by \cite[Proposition~7.3]{OpenAI2026} and the subsequent geodesic-coordinate construction. The nearest normal displacement $z$ is used instead of raw vertical graph height, and the tent is evaluated at the horizontal coordinate of the nearest footpoint.
+\end{miniremark}
+
+\begin{miniremark}
+    Logarithmic scales are used in the formal package. The radius is $r(w)=\exp(-w)$ and the radial normalisation is $a(w)=\exp(mw)$, so the whole interval $0<r\le d_0$ is covered without quantifying separately over radii. The exponent $\J_0$ is real and the corresponding power is `real_power`, whereas the failure and curvature exponents $j$ and $2j-4$ are natural-number powers. With $p\ge4$, truncated-natural subtraction in $p-1$ has its intended value, and $\J_0=m+p+1$.
+
+    The functions $s,\rho,z,\delta$ and $\Gamma$ are real-valued, while varifold evaluations and Hausdorff measures have extended-real values. The weighted quantities $A_0,H_0$ are finite real integral witnesses supplied by `aer_tube_values`, not undefined values assigned to divergent integrals. The predicate `aer_weighted_curvature` similarly packages integral witnesses and comparison inequalities. The relative height `aer_relative_height` is the real supremum of normal displacement over $U\cap\spt\|V\|$ with $t<r^2$, divided by $r$.
+
+    Compactness of $K$ and the `far` condition distinguish the controlled inner patch from the exterior of the ball. The local graph inverse supplies the actual domain of the Lipschitz estimate, rather than a global Lipschitz claim. The influence-density assertion uses $\HM^m$ on the reference surface, whereas `aer_failure_limits` uses Lebesgue measure on the initial base. In applications, `aer_base_influence_density` performs this change of measure through the graph chart and its Lipschitz bounds.
+\end{miniremark}

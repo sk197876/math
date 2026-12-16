@@ -1,0 +1,683 @@
+
+@@ OpenAI2026aer.ChargeEuclidean :: aer_lemma_6_4
+> Theorem aer_lemma_6_4 :
+\cite[Lemma~6.4]{OpenAI2026aer} with explicit constants: if at every contact centre $x \in Z$ the
+$\nu$-averages at the scales $s(x)$ and $\sqrt2\,s(x)$ are bounded below by~$\theta$ and above by
+$\kappa\theta$, and the $h$-average at the smaller scale $u(x)$ is at most~$\eta$, then $h(Z) \le
+2e^{9/2}(4J)^m\theta^{-1}\eta\,\nu(E)$ whenever $E$ contains the open balls $\oball{x}{Js(x)}$.
+Here $J = 2(\max \{ 1, \log(2^{1+m/2}\kappa) \})^{1/2}$ is the radius factor~$L_0$ of
+`aer_charge_radius` with the ratio $\sqrt2$, and $h(Z)$ is the value on the possibly
+non-measurable set~$Z$ of the measure~$h$ in the sense of~\cite[2.1.2]{Federer1969}, the outer
+measure $h^*(\mathcal C)$ of~\cite[(6.27)]{OpenAI2026aer}. The section fixes the dimension~$m$,
+measures $h$ and~$\nu$ over~$\R^m$, sets $Z$ and~$E$, functions $s$ and~$u$ on~$\R^m$, and
+numbers $\kappa$, $\theta$, $\eta$, $L$; $G_r$ is the Gaussian `aer_gaussian` of dimension~$m$ and
+scale~$r$, and $U$, $B$ denote open and closed balls.
+
+> (0 < m)%N ->
+The dimension~$m$ is positive.
+
+> is_measure h ->
+The function~$h$ is a~measure over~$\R^m$.
+
+> is_measure nu ->
+The function~$\nu$ is a~measure over~$\R^m$.
+
+> 0 < kappa ->
+The number~$\kappa$ is positive.
+
+> 0 < theta ->
+The number~$\theta$ is positive.
+
+> 0 <= eta ->
+The number~$\eta$ is nonnegative.
+
+> (forall x, Z x -> 0 < u x <= s x /\ s x <= L) ->
+For every $x \in Z$, $0 < u(x) \le s(x) \le L$; thus the radii are bounded.
+
+> (forall x, Z x -> U x (J* s x) `<=` E) ->
+For every $x \in Z$ the open ball $\oball{x}{Js(x)}$ is contained in~$E$.
+
+> (forall x, Z x -> measure_measurable nu (U x (J* s x))) ->
+For every $x \in Z$ the ball $\oball{x}{Js(x)}$ is $\nu$~measurable.
+
+> (forall x, Z x -> measure_measurable h (B x (3* u x))) ->
+For every $x \in Z$ the closed ball $\cball{x}{3u(x)}$ is $h$~measurable.
+
+> (forall x, Z x -> exists a b c, [ /\
+> int nu (G x (s x)) a, int nu (G x (lambda* s x)) b,
+> int h (G x (u x)) c & [ /\ theta <= a, b <= kappa* theta & c <= eta ] ]) ->
+For every $x \in Z$ the integrals $a = \textint{}{} G_{s(x)}(y - x) \ud \nu y$, $b = \textint{}{}
+G_{\sqrt2 s(x)}(y - x) \ud \nu y$ and $c = \textint{}{} G_{u(x)}(y - x) \ud h y$ exist and satisfy
+$\theta \le a$, $b \le \kappa\theta$ and $c \le \eta$. These are the
+hypotheses~\cite[(6.26)]{OpenAI2026aer}.
+
+> 2 <= J /\ (h Z <= target)%E.
+Then $2 \le J$ and $h(Z) \le 2e^{9/2}(4J)^m\theta^{-1}\eta\,\nu(E)$, the
+bound~\cite[(6.27)]{OpenAI2026aer} with an~explicit constant.
+
+@@ OpenAI2026aer.FluxUniform :: aer_lemma_6_2
+> Theorem aer_lemma_6_2 :
+\cite[Lemma~6.2]{OpenAI2026aer} in the physical chart: at a~witness scale which carries a~flux
+witness, every grid cube of the appropriate size about the contact has density comparable to
+$\delta = e^{-a}$ up to powers of $L = B^{\varepsilon}$, and at least the fraction $L^{-10}$ of
+its mass lies outside its subcubes of density larger than $L^{k_0}\delta$. This is the content
+of~\cite[(6.13)]{OpenAI2026aer} and~\cite[(6.14)]{OpenAI2026aer}; the precise assertion is
+`aer_flux_physical`. The section fixes the dimensions $m$ and~$n$, the flag \rc{curved}, the
+order~$j$ of differentiability of the chart, the count $q > 0$, and numbers $k$, $K_1$, $L_2$.
+
+> (0 < m <= n)%N ->
+The dimensions satisfy $0 < m \le n$.
+
+> (2 <= j)%N ->
+The order of differentiability of the chart is at least~$2$.
+
+> 0 <= k ->
+The curvature bound~$k$ is nonnegative.
+
+> (curved = false -> k = 0) ->
+In the flat case the curvature bound vanishes.
+
+> 0 < L2 ->
+The constant~$L_2$ of the run is positive.
+
+> exists k0, forall eps, 0 < eps <= 1 ->
+There is an~exponent~$k_0$ such that, for every~$\varepsilon$ with $0 < \varepsilon \le 1$,
+
+> exists b, 1 < b /\ goal k0 eps b.
+there is a~threshold $b > 1$ for which `aer_flux_physical` holds with $k_0$, $\varepsilon$
+and~$b$. The exponent~$k_0$ of the density threshold is fixed before~$\varepsilon$, as $C_*$ is
+chosen independently of~$\varepsilon_0$ in~\cite[Lemma~6.2]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.PackingDyadic :: aer_lemma_6_3
+> Theorem aer_lemma_6_3
+\cite[Lemma~6.3]{OpenAI2026aer}, the packing estimate~\cite[(6.22)]{OpenAI2026aer}, for an~abstract
+forest of cubes: if the marked cubes have densities in $[a, ae^N)$ and satisfy the payment
+condition~\cite[(6.21)]{OpenAI2026aer} with $L$ and~$z$, then the union of the last cubes of
+marked chains of $n + 1$ cubes, with density ratio at least $S \ge Ls$ between consecutive cubes,
+has $\mu$-measure at most $((1 - z)^n + Ne/s)\,\mu(X)$. The section fixes a~set~$X$, a~countable
+index set~$J$, cubes $Q_i \subseteq X$ whose depths form a~forest (`aer_packing_forest`), the
+set~$A$ of marked indices, numbers~$d_i$, and measures $\mu$, $\mathrm{vol}$ for which $d_i$ is
+the density of the marked cube~$Q_i$ (`aer_packing_densities`); \rc{final S n} is the set of
+indices of `aer_packing_terminal`. In the manuscript $e$ is Euler's number, $s$ is~$R_*$, $z$
+is~$\zeta$, the chains of length~$N$ correspond to $n + 1$ here, and the number $1 + \lfloor
+\log(\lambda_+/\lambda_-) \rfloor$ of density levels corresponds to~$N$; the formal argument works
+for every base~$e$ with the indicated covering of the densities.
+
+> (a e L S s z : R)
+The numbers are the lower density bound~$a$, the base~$e$ of the density levels, the payment
+factor~$L$, the ratio~$S$, the retracing factor~$s$ and the paid fraction~$z$.
+
+> (n N : nat) :
+The number~$n$ counts the steps of a~chain, and $N$ is the number of density levels.
+
+> (0 < a)%R ->
+The lower density bound~$a$ is positive.
+
+> (0 < e)%R ->
+The base~$e$ is positive.
+
+> (0 < s)%R ->
+The retracing factor~$s$ is positive.
+
+> (0 < L)%R ->
+The payment factor~$L$ is positive.
+
+> (L* s <= S)%R ->
+The ratio satisfies $Ls \le S$, the condition $S > LR_*$ of the manuscript in non-strict form.
+
+> (0 < z < 1)%R ->
+The fraction satisfies $0 < z < 1$.
+
+> (forall i, A i -> (a <= d i < a* e^+N)%R) ->
+Every marked cube~$Q_i$ has density $a \le d_i < ae^N$.
+
+> @aer_packing_payment X J Q R A d L mu z ->
+The payment condition `aer_packing_payment` holds with the factor~$L$ and the fraction~$z$, as
+in~\cite[(6.21)]{OpenAI2026aer}.
+
+> mu (region (final S n)) <=
+> ((1-z)^+n+N%:R*(e/s))%:E * mu setT.
+Then the union of the cubes~$Q_i$ for which $i$ terminates a~marked chain of $n + 1$ cubes with
+density ratios at least~$S$ (`aer_packing_terminal`) has $\mu$-measure at most $((1 - z)^n +
+Ne/s)\,\mu(X)$.
+
+@@ OpenAI2026aer.Witnesses :: aer_witness_scales
+> Definition aer_witness_scales
+The witness scales of~\cite[Lemma~6.1]{OpenAI2026aer}, with the
+properties~\cite[(6.1)--(6.3)]{OpenAI2026aer}, in the time $t = \log s$. The Gaussian averages
+carry the common factor~$s^2$: $D = s^2D_s$, $H = s^2D_{\mathrm{tr}}(s)$ and $I = s^2e^{-a}$.
+
+> (multi : bool)
+The flag \rc{multi} is true when several wells remain.
+
+> (tb te B C theta eps : R)
+The numbers are the endpoints $t_b$, $t_e$ of the traversal, the band parameter~$B$, the
+constant~$C$, the bound~$\theta$, which is~$\vartheta$ of the manuscript, and the
+exponent~$\varepsilon$.
+
+> (a I D H : R -> R) :=
+The functions are the level~$a$, the envelope~$I$, the tilt~$D$ and the transition tilt~$H$, each
+a~function of the time.
+
+> exists (n : nat) (T : nat -> R),
+> [ /\ pow B (1/2)/8 <= n%:R,
+> (forall i, (i < n)%N ->
+> let t := T i in
+> [ /\ tb <= t <= te, B+1 < a t < 2* B-1,
+> (if multi then (10* C)^-1 else pow B (-eps))* I t <= D t &
+> multi -> H t <= theta* I t ]) &
+> forall i j, (i < j)%N -> (j < n)%N ->
+> T i < T j /\ pow B (1/3) <= a (T j)-a (T i) ].
+There are a~number $n \ge B^{1/2}/8$ and times $T_0, \ldots, T_{n-1}$ such that each $t = T_i$
+satisfies $t_b \le t \le t_e$ and $B + 1 < a(t) < 2B - 1$, $D(t) \ge (10C)^{-1}I(t)$ with several
+wells and $D(t) \ge B^{-\varepsilon}I(t)$ with one well, and $H(t) \le \theta I(t)$ with several
+wells; moreover $T_i < T_j$ and $a(T_j) - a(T_i) \ge B^{1/3}$ whenever $i < j < n$. These
+are~\cite[(6.1)--(6.3)]{OpenAI2026aer} with $c = (10C)^{-1}$ and at least $B^{1/2}/8$ scales.
+
+@@ OpenAI2026aer.Witnesses :: aer_lemma_6_1
+> Theorem aer_lemma_6_1
+\cite[Lemma~6.1]{OpenAI2026aer}: every traversal `aer_excess_path` of a~band $[B, 2B]$ with $B$
+above a~threshold carries witness scales `aer_witness_scales`. The threshold depends only on the
+constants $C_0$, $c_0$, $\theta$ and~$\varepsilon$, and not on the contact or on the bottom scale.
+
+> (C0 c0 theta eps : R) :
+The numbers are the scalar constant~$C_0$, the transition constant~$c_0$, the bound~$\theta$ for
+the transition tilt, and the exponent~$\varepsilon$.
+
+> 1 <= C0 ->
+The constant~$C_0$ is at least one.
+
+> 0 < c0 ->
+The constant~$c_0$ is positive.
+
+> 0 < theta ->
+The bound~$\theta$ is positive.
+
+> 0 < eps ->
+The exponent~$\varepsilon$ is positive.
+
+> exists b : R, 4096 <= b /\
+There is a~threshold $b \ge 4096$ such that
+
+> forall multi P t0 tb te a0 B K C Q0 a I A Z dA dZ D Y H,
+> (2 <= P)%N ->
+for all data of a~traversal the following holds. The exponent~$P$ of the error is at least~$2$.
+
+> 16 <= a0 ->
+The level~$a_0$ is at least~$16$.
+
+> b <= B ->
+The band parameter satisfies $B \ge b$.
+
+> 4 <= K ->
+The Gaussian exponent satisfies $K \ge 4$.
+
+> 20* C0 <= Q0 ->
+The reference coefficient satisfies $Q_0 \ge 20C_0$.
+
+> @aer_excess_path R multi P t0 tb te a0 B K C C0 c0 Q0 a I A Z dA dZ D Y H ->
+The data form a~traversal of the band $[B, 2B]$ in the sense of `aer_excess_path`, with the scalar
+constant~$C_0$ and the transition constant~$c_0$.
+
+> aer_witness_scales multi tb te B C0 theta eps a I D H.
+Then the traversal has witness scales in the sense of `aer_witness_scales`, with $C = C_0$, the
+bound~$\theta$ and the exponent~$\varepsilon$.
+
+@@ OpenAI2026aer.ChargeRadius :: aer_charge_radius
+> Definition aer_charge_radius
+The radius factor $L_0 = 2(\log(2^{1+m/2}\kappa))^{1/2}$ chosen in the proof
+of~\cite[Lemma~6.4]{OpenAI2026aer}, in a~form with a~general ratio~$b$ of the two Gaussian
+scales; the maximum with~$1$ admits positive values of~$\kappa$ below one. The section fixes the
+dimension~$m$.
+
+> (b kappa : R) :=
+The numbers are the ratio~$b$ of the scales and the bound~$\kappa$.
+
+> 2* Num.sqrt (Num.max 1 (log0 (2* b^+m* kappa))).
+The value is $2(\max \{ 1, \log(2b^m\kappa) \})^{1/2}$. For $b = \sqrt2$, $m \ge 1$ and $\kappa \ge
+1$ it is~$L_0$, since then $2b^m\kappa = 2^{1+m/2}\kappa > e$.
+
+@@ OpenAI2026aer.FluxPhysical :: aer_flux_physical
+> Definition aer_flux_physical
+The assertion of~\cite[Lemma~6.2]{OpenAI2026aer} at one witness scale, in the physical chart. Under
+the standing hypotheses on the reference submanifold~$S$, its chart and the varifold~$V$, consider
+a~time~$t$ of a~run of the envelope at which the level is at least $B_1 \ge b_0$. If the scale $s =
+e^t$ carries a~flux witness with second moment at most $L^2\delta$ and flux at least $\delta/L$,
+where $\delta = e^{-\mathrm{level}}$ and $L = B_1^{\varepsilon}$, then every grid cube of side in
+$(16r, 40r]$, $r = (80\log L)^{1/2}s$, which contains $\cball{x}{r}$ and lies in
+$\cball{x}{40mr}$, is controlled for the placed measure~$\mu$ in the sense of
+`aer_flux_controlled`: its density lies in $[L^{-8}\delta, L^2\delta]$, and at least the fraction
+$L^{-10}$ of its mass lies outside its subcubes of density larger than $L^{k_0}\delta$. This
+corresponds to~\cite[(6.13)]{OpenAI2026aer} and~\cite[(6.14)]{OpenAI2026aer}, with powers of $L =
+B^{\varepsilon}$ in place of the powers of $B^{\varepsilon_0}$ and with the threshold
+$L^{k_0}\delta$ in place of $B^{C_*}\delta$; the flux witness replaces the lower
+bound~\cite[(6.15)]{OpenAI2026aer} and the moment bound~\cite[(6.17)]{OpenAI2026aer}. The section
+fixes the dimensions $m \le n$; further $\mathrm{mid} = (8, \ldots, 8)$, the displacement
+\rc{shift} equals~$\mathrm{mid}$, and \rc{avg} is the Gaussian average periodised with
+period~$16$.
+
+> (curved : bool)
+The flag \rc{curved} distinguishes the curved reference from the flat one.
+
+> (j q : nat)
+The number~$j$ is the order of differentiability of the chart, and $q$ is the count.
+
+> (k K1 L2 : R)
+The number~$k$ is the curvature bound, and $K_1$, $L_2$ are the exponent and the constant of the
+run.
+
+> (k0 : nat)
+The exponent~$k_0$ determines the density threshold $L^{k_0}e^{-\mathrm{level}}$.
+
+> (eps b0 : R) :=
+The exponent~$\varepsilon$ defines $L = B_1^{\varepsilon}$, and $b_0$ is the threshold for the
+band parameter.
+
+> forall (S U W : set X) (A K : set Y) (phi : E -> T) (psi : T -> E)
+> (tube : @aer_nearest_tube R n m S U k) (Xi : E -> J) (D : E -> H)
+> (V : set (bundle U) -> \bar R) (P : E -> H)
+> (rho : set Y -> \bar R) (y : Y) (l : R)
+> (Z : T -> ZV) (DZ : T -> Hom T ZV)
+> (x : Y) (f : Y -> line) (a b T0 a0 F0 e t B1 : R) (A2 I : line -> line),
+The assertion concerns all subsets $S$, $U$, $W$ of~$\R^n$ and $A$, $K$ of~$\R^m$, maps $\phi :
+\R^n \to \R^m$ and $\psi : \R^m \to \R^n$, a~nearest-point tube of~$S$ in~$U$ with curvature
+bound~$k$, tensor fields $\Xi$, $D$, $P$, a~varifold~$V$ over the Grassmann bundle on~$U$,
+a~measure~$\rho$ over~$\R^m$, a~point~$y$ and a~radius~$l$, a~normal frame~$Z$ with
+derivative~$DZ$, a~point~$x$, a~function~$f$, numbers $a$, $b$, $T_0$, $a_0$, $F_0$, $e$, $t$,
+$B_1$, and functions $A_2$ and~$I$ of the time.
+
+> aer_selection_tube k S Xi D curved V P ->
+The setting `aer_selection_tube` holds for $k$, $S$, $\Xi$, $D$, \rc{curved}, $V$ and~$P$; in
+particular $V$ is a~stationary integral varifold in the tube~$U$ about~$S$.
+
+> is_norm_coordinate_system GN GT S W A phi psi 2%N ->
+The maps $\phi$ and~$\psi$ form a~coordinate system of class~$2$ for~$S$ with the domain~$W$
+of~$\phi$ and the domain~$A$ of~$\psi$ (`is_norm_coordinate_system`).
+
+> open W -> open A -> is_inner_convex A -> psi @` A = S ->
+The sets $W$ and~$A$ are open, $A$ is convex, and $\psi[A] = S$.
+
+> compact K -> K `<=` A ->
+The set~$K$ is compact and contained in~$A$.
+
+> (forall z, A z -> k* NT z <= 1/6) ->
+Every $z \in A$ satisfies $k|z| \le 1/6$.
+
+> norm_class GT GN A psi j -> cls A psi j k ->
+The map~$\psi$ is of class~$j$ on~$A$, and its derivatives of orders $i = 2, \ldots, j$ have norms
+at most~$k^{i-1}$ (`aer_inward_derivatives`).
+
+> aer_contact_interior_reference A psi k ->
+There is a~linear isometry $I : \R^m \to \R^n$ with $|\uD\psi(z)(v) - I(v)| \le k|z||v|$ whenever
+$z \in A$ and $v \in \R^m$ (`aer_contact_interior_reference`).
+
+> is_norm_class_one_field NT oz A Z DZ ->
+The normal frame $Z : \R^m \to \Hom(\R^{n-m}, \R^n)$ is of class~$1$ on~$A$ with the
+derivative~$DZ$.
+
+> (forall x, A x -> range (Z x) = inner_normal_cone N B S (psi x)) ->
+For $x \in A$ the image of~$Z(x)$ is the normal cone $\Nor(S, \psi(x))$.
+
+> (forall x, A x -> forall v w, B (Z x v) (Z x w) = BZ v w) ->
+For $x \in A$ the map~$Z(x)$ preserves inner products.
+
+> (forall x, A x -> forall u v,
+> N (DZ x u v) <= k* NT u* NZ v) ->
+For $x \in A$, $|DZ(x)(u)(v)| \le k|u||v|$ whenever $u \in \R^m$ and $v \in \R^{n-m}$.
+
+> aer_chart_variation S V K phi psi q rho ->
+The measure~$\rho$ is the total variation of the signed measure~$M$ in the chart, the difference
+of the images under~$\phi$ of the projected weight of~$V$ and of $q\HM^m$, both restricted to
+$\psi[K]$ (`aer_chart_variation`).
+
+> (forall z, (U `&` measure_support (@local_varifold_weight R n m U V)) z ->
+> k* N (z-point S z) <= 1/16) ->
+Every~$z$ of $U \cap \spt \|V\|$ satisfies $k|z - \npp{S}(z)| \le 1/16$, where $\npp{S}(z)$ is
+the nearest point of $\Clos S$; this bounds the heights.
+
+> 0 < l -> l <= 1 -> k* l <= 1 -> cb y (4* l) `<=` K -> mdist mid x <= 1 ->
+The radius satisfies $0 < l \le 1$ and $kl \le 1$, the closed ball $\cball{y}{4l}$ lies in~$K$,
+and $|\mathrm{mid} - x| \le 1$.
+
+> 0 < T0 -> log0 T0 <= F0 -> exp0 b <= 1 ->
+The parameter satisfies $T_0 > 0$, the room satisfies $\log T_0 \le F_0$, and the top time
+satisfies $e^b \le 1$.
+
+> a <= t <= e -> b0 <= B1 -> B1 <= T0 -> B1 <= 2* t-log0 (I t) ->
+The time~$t$ lies in the run $[a,e]$, $b_0 \le B_1 \le T_0$, and the level $2t - \log I(t)$ at~$t$
+is at least~$B_1$.
+
+> continuous f -> (forall z, 0 <= f z <= 1) -> (forall z, cb 0 2 z -> f z = 1) ->
+The function~$f$ is continuous with values in $[0,1]$ and equals~$1$ on $\cball{0}{2}$.
+
+> let Z1 := fun x => adj (Z (phi x)) in
+Set $Z_1(x) = \transpose{Z(\phi(x))}$, the adjoint of the frame at the parameter of~$x$.
+
+> let F := fun v : bundle U => point S (pt (set_val v)) in
+Let $F$ map a~point of the Grassmann bundle over~$U$ to the nearest point of $\Clos S$ to its
+position.
+
+> let proj := fun w : bundle U -> R =>
+> measure_pushforward F (measure_with_density V (real_total_integrand w)) in
+For a~function~$w$ on the bundle, $\mathrm{proj}(w)$ is the image under~$F$ of the measure $wV$.
+
+> let coord := fun mu => measure_pushforward (phi : X -> Y)
+> (measure_restrict mu (psi @` K)) in
+For a~measure~$\mu$ over~$\R^n$, $\mathrm{coord}(\mu)$ is the image under~$\phi$ of $\mu \restrict
+\psi[K]$.
+
+> let tilt := coord (proj (aer_tube_tilt tube)) in
+The tilt measure in the chart is $\mathrm{coord}(\mathrm{proj}(\mathrm{tilt}))$, with the tilt
+function `aer_tube_tilt` of the tube.
+
+> let cost := coord (proj (@aer_tube_weight R n m S U Xi D curved)) in
+The reference measure~$\Lambda$ in the chart is $\mathrm{coord}(\mathrm{proj}(w))$ with the
+reference weight~$w$ of `aer_tube_weight`.
+
+> let total := @aer_contact_total R Y rho tilt cost in
+The total measure is the sum of~$\rho$, the tilt measure and the reference measure
+(`aer_contact_total`), the measure $\tau = |M| + D + \Lambda$ of~\cite[(2.5)]{OpenAI2026aer}.
+
+> let mu := @aer_flux_placed R m y l total in
+The measure~$\mu$ over~$\R^m$ is the placed total measure `aer_flux_placed`: the total measure in
+the unit chart about~$y$ of radius~$l$, restricted to $\cball{0}{4}$, multiplied by $l^{-m}$ and
+moved into the cube of side~$16$.
+
+> let unit := @aer_base_inverse R T y l in
+Set $\mathrm{unit}(z) = (z - y)/l$ (`aer_base_inverse`).
+
+> let dil := @aer_base_dilation R T y l in
+Set $\mathrm{dil}(z) = lz + y$ (`aer_base_dilation`).
+
+> let Q0 := (unit : Y -> Y) @` K in
+Set $Q_0 = \mathrm{unit}[K]$, the parameter set in the unit chart.
+
+> let centre := x-shift in
+Set $\mathrm{centre} = x - \mathrm{mid}$, the contact in the unit chart.
+
+> let s := exp0 t in
+Set $s = e^t$, the scale.
+
+> let level := 2* t-log0 (I t) in
+Set $\mathrm{level} = 2t - \log I(t)$, the level~$a(s)$.
+
+> let d := exp0 (-level) in
+Set $d = e^{-\mathrm{level}}$, the number $\delta = e^{-a(s)}$
+of~\cite[Lemma~6.2]{OpenAI2026aer}.
+
+> let L := pow B1 eps in
+Set $L = B_1^{\varepsilon}$.
+
+> let price := (l^+m)^-1 in
+Set $\mathrm{price} = l^{-m}$, the normalisation of the measures in the unit chart.
+
+> let G := fun u => avg mu (x,u) in
+Let $G(u)$ be the periodised Gaussian average $\mu_u(x)$.
+
+> let W0 := fun u => exp0 u^+2* G (exp0 u) in
+Let $W_0(u) = e^{2u}G(e^u)$, that is $v^2\mu_v(x)$ for $v = e^u$.
+
+> (forall z, ~ Q0 z -> f z = 0) ->
+The function~$f$ vanishes outside~$Q_0$.
+
+> is_measure tilt -> is_measure cost -> @aer_contact_finite_measure R Y mu ->
+The tilt and reference measures are measures, and $\mu$ is finite.
+
+> @aer_excess_run R a b T0 a0 K1 F0 L2 A2 W0 e I ->
+The envelope~$I$ forms a~run `aer_excess_run` with the threshold time~$a$, the top time~$b$, the
+parameter~$T_0$, the level~$a_0$, the exponent~$K_1$, the room~$F_0$, the constant~$L_2$, the
+mass~$A_2$ and the function~$W_0$, ending at~$e$.
+
+> price* val0 (measure_pushforward (unit : Y -> Y) tilt)
+> (aer_local_gaussian centre (2* s) f) <= G (2* s) ->
+The tilt average satisfies $l^{-m} \textint{}{} f(z)\,G_{2s}(z - \mathrm{centre}) \ud
+(\mathrm{unit}_\# \mathrm{tilt})z \le G(2s)$.
+
+> @aer_excess_flux_witness R m n S U Q0 (fun z => unit (phi z))
+> (fun z => psi (dil z)) k tube V d0 l centre s price f
+> (aer_height_coordinates S Z1) (L^+2* d) (d/L) ->
+There is a~flux witness `aer_excess_flux_witness` at the centre and the scale~$s$ in the unit
+chart, for the normal coordinates `aer_height_coordinates` given by~$Z_1$, with the weight
+$l^{-m}$, second moment at most $L^2d$ and flux at least $d/L$.
+
+> @aer_grid_reverse R m mu B1 eps k0 x (@aer_flux_window R L* s) level.
+Then `aer_grid_reverse` holds for~$\mu$, the band parameter~$B_1$, $\varepsilon$, $k_0$, the
+point~$x$, the radius $r = (80\log L)^{1/2}s$ of `aer_flux_window`, and the level: every grid cube
+of side in $(16r, 40r]$ between $\cball{x}{r}$ and $\cball{x}{40mr}$ is controlled.
+
+@@ OpenAI2026aer.PackingDensities :: aer_packing_densities
+> Record aer_packing_densities : Prop := {
+> aer_packing_mass : is_measure mu;
+> aer_packing_volume : is_measure vol;
+> aer_packing_measurable : forall i, A i ->
+> measure_measurable mu (Q i) /\ measure_measurable vol (Q i);
+> aer_packing_identity : forall i, A i -> exists w : R,
+> [ /\ (0 < w)%R, vol (Q i) = w%:E & mu (Q i) = (d i* w)%:E ]
+> }.
+The densities~$d_i$ of the marked cubes with respect to the measures $\mu$ and~$\mathrm{vol}$, as
+in~\cite[Lemma~6.3]{OpenAI2026aer}. The section fixes a~set~$X$, a~countable index set~$J$, cubes
+$Q_i \subseteq X$ with depths, the set~$A$ of marked indices, numbers~$d_i$ and functions $\mu$,
+$\mathrm{vol}$ on the subsets of~$X$. The fields state that $\mu$ and~$\mathrm{vol}$ are measures,
+that every marked cube~$Q_i$ is $\mu$~measurable and $\mathrm{vol}$~measurable, and that for every
+marked~$i$ there is $w > 0$ with $\mathrm{vol}(Q_i) = w$ and $\mu(Q_i) = d_iw$. Thus $d_i =
+\mu(Q_i)/\mathrm{vol}(Q_i)$ for marked~$i$; the volumes need be finite only on marked cubes.
+
+@@ OpenAI2026aer.PackingForest :: aer_packing_forest
+> Definition aer_packing_forest :=
+> forall i j, (depth i <= depth j)%N ->
+> forall x, Q i x -> Q j x ->
+> Q j `<=` Q i /\ (depth i = depth j -> i = j).
+The forest property of the cubes $Q_i$, $i \in J$, with their depths: whenever $\mathrm{depth}(i)
+\le \mathrm{depth}(j)$ and $Q_i \cap Q_j \ne \varnothing$, then $Q_j \subseteq Q_i$, and $i = j$ if
+the depths agree. Thus two meeting cubes are nested and ordered by depth, as the half-open cubes
+of the dyadic forest of~\cite[Lemma~6.3]{OpenAI2026aer}. The section fixes a~set~$X$, a~countable
+index set~$J$, the cubes $Q_i \subseteq X$ and the depth function.
+
+@@ OpenAI2026aer.PackingPayment :: aer_packing_payment
+> Definition aer_packing_payment
+The payment condition~\cite[(6.21)]{OpenAI2026aer} of~\cite[Lemma~6.3]{OpenAI2026aer}. The section
+fixes the cubes~$Q_i$ with depths, the set~$A$ of marked indices, the densities~$d$ and the
+factor~$L$.
+
+> (mu : measure)
+The function~$\mu$ is a~measure over~$X$.
+
+> (z : R) :=
+The number~$z$ is the paid fraction~$\zeta$.
+
+> forall i, A i -> exists H : set X,
+> [ /\ H `<=` Q i, z%:E * mu (Q i) <= mu H &
+> forall j, A j -> Q j `<=` Q i ->
+> forall x, H x -> Q j x -> (d j <= L* d i)%R ].
+For every marked~$i$ there is $H \subseteq Q_i$ with $z\mu(Q_i) \le \mu(H)$ such that $d_j \le
+Ld_i$ whenever $j$ is marked, $Q_j \subseteq Q_i$ and $Q_j$ meets~$H$. The set~$H$ may be any
+subset of the set of controlled density; only marked subcubes are tested, whereas the manuscript
+tests every descendant.
+
+@@ OpenAI2026aer.PackingTerminal :: aer_packing_terminal
+> Fixpoint aer_packing_terminal
+The marked chains of~\cite[Lemma~6.3]{OpenAI2026aer}: $\mathrm{terminal}(n, i)$ holds if $Q_i$ is
+the last cube of a~chain of $n + 1$ marked cubes, each contained in the preceding one with density
+at least~$S$ times the density of the preceding one. The section fixes the cubes, the set~$A$ of
+marked indices, the densities~$d$, the factor~$L$ and the ratio~$S$.
+
+> (n : nat)
+The number~$n$ counts the steps of the chain.
+
+> (i : J) : Prop :=
+The index~$i$ is that of the last cube.
+
+> if n is m.+1 then
+> A i /\ exists j, [ /\ aer_packing_terminal m j,
+> Q i `<=` Q j & (S* d j <= d i)%R ]
+For $n = m + 1$ the index~$i$ is marked, and there is~$j$ such that $\mathrm{terminal}(m, j)$
+holds, $Q_i \subseteq Q_j$ and $Sd_j \le d_i$.
+
+> else A i.
+For $n = 0$ the index~$i$ is marked.
+
+@@ OpenAI2026aer.ExcessWitness :: aer_excess_flux_witness
+> Definition aer_excess_flux_witness
+A~flux witness at the centre~$x$ and the radius~$s$ of the unit chart, the formal counterpart of
+the flux lower bound~\cite[(6.15)]{OpenAI2026aer} together with a~second moment bound as
+in~\cite[(6.17)]{OpenAI2026aer}. The section fixes the dimensions $m$ and~$n$, sets $S$, $U$
+and~$K$, maps $\phi$ and~$\psi$, the tube of~$S$ in~$U$ with curvature bound~$k$, a~varifold~$V_0$
+over the Grassmann bundle~$L$ on~$U$, the dimension~$j$ of the normal coordinates, numbers $l$,
+$s$, $a$, the point~$x$, the cut-off~$f$ and the normal coordinate map $g : \R^n \to \R^j$. Here
+$p$ is the nearest point projection onto $\Clos S$, $y(z) = \phi(p(\mathrm{pos}(z)))$ for a~point
+$z$ of the bundle with position $\mathrm{pos}(z)$, $u(z) = (y(z) - x)/s$, $G_0 = f \cdot G_s(\cdot
+- x)$, $\mathrm{test}(w) = a\,G_0(\phi(p(w)))$ on the patch and $0$ elsewhere, $\mathrm{cost}(M, w)
+= \mathrm{test}(w)\,M(g(w))^2$, and $C(z) = \mathrm{test}(\mathrm{pos}(z))\,|u(z)|^2\,\mathrm{tilt}(z)$;
+in the application $a = l^{-m}$.
+
+> (Amax Fmin : R) :=
+The numbers are the bound $A_{\max}$ for the moment and the bound $F_{\min}$ for the flux.
+
+> exists (M : Z0 -> R) (F : L -> R) (A1 F1 : R),
+> (forall y, 0 <= M y) /\
+> (forall y w, `|M y-M w| <= 6/(l*s)*NZ (y-w)) /\
+> int (fun z => cost M (pos z)) A1 /\
+> is_measure_integral weight (real_total_integrand (fun y => cost M y)) A1%:E /\
+> int F F1 /\ 0 <= A1 <= Amax /\ Fmin <= F1 /\
+> forall z, (F z)^+2 <= cost M (pos z)*C z.
+There are a~nonnegative function~$M$ on~$\R^j$ with Lipschitz constant $6/(ls)$, a~function~$F$
+on the bundle and numbers $A_1$, $F_1$ such that $A_1 = \textint{}{} \mathrm{cost}(M,
+\mathrm{pos}(z)) \ud V_0 z = \textint{}{} \mathrm{cost}(M, w) \ud \|V_0\| w$, $F_1 = \textint{}{} F
+\ud V_0$, $0 \le A_1 \le A_{\max}$, $F_{\min} \le F_1$, and $F(z)^2 \le \mathrm{cost}(M,
+\mathrm{pos}(z))\,C(z)$ for every~$z$. In the application $F$ is the integrand of the
+flux~$\mathcal F$ of~\cite[(6.15)]{OpenAI2026aer}, $M$ bounds the multiplier~$|v|$, and the last
+inequality is the pointwise Cauchy--Schwarz inequality with $|P_{vh}u|^2 \le |u|^2e$, where $e$ is
+the tilt.
+
+@@ OpenAI2026aer.FluxPlacement :: aer_flux_placed
+> Definition aer_flux_placed
+The placed measure of the unit chart: the representative over~$\R^m$ of the measure on the torus
+whose periodised Gaussian averages are used in~\cite[Lemma~6.2]{OpenAI2026aer} and
+in~\cite[(6.30)]{OpenAI2026aer}. The section fixes the dimension~$m$, a~point~$y$ and a~radius~$l$;
+$\mathrm{unit}(z) = (z - y)/l$, the price is $l^{-m}$, \rc{place} is `aer_contact_placed_measure`
+with the centre~$0$, the radius~$1$ and the factor $l^{-m}$, and the cube of side~$16$ is regarded
+as a~metric space with the inclusion $\mathrm{inc}$ into~$\R^m$.
+
+> (nu : measure) :=
+The function~$\nu$ is a~measure over~$\R^m$.
+
+> measure_pushforward inc (place (push nu)).
+The value is $\mathrm{inc}_\#(\mathrm{place}(\mathrm{unit}_\#\nu))$: the image of~$\nu$ in the
+unit chart, restricted to $\cball{0}{4}$, multiplied by $l^{-m}$, translated into the cube, and
+regarded as a~measure over~$\R^m$.
+
+@@ OpenAI2026aer.FluxWindow :: aer_flux_window
+> Definition aer_flux_window
+The radius factor $(80\log L)^{1/2}$ of the grid cubes, the counterpart of $R_B =
+C_1(\log B)^{1/2}$ in the proof of~\cite[Lemma~6.2]{OpenAI2026aer}.
+
+> (L : R) := Num.sqrt (80* Lg L).
+For a~number~$L$ the value is $(80\log L)^{1/2}$; for $L = B^{\varepsilon}$ it is $(80\varepsilon
+\log B)^{1/2}$.
+
+@@ OpenAI2026aer.GridReverse :: aer_grid_reverse
+> Definition aer_grid_reverse
+The conclusion of~\cite[Lemma~6.2]{OpenAI2026aer} for all grid cubes of the appropriate size about
+a~point: for every grid cube~$J$ with $\cball{x}{r} \subseteq J \subseteq \cball{x}{40mr}$ and side
+in $(16r, 40r]$, the density bounds of~\cite[(6.13)]{OpenAI2026aer} and the
+fraction~\cite[(6.14)]{OpenAI2026aer} hold in the form `aer_flux_controlled`. The section fixes the
+dimension~$m$, a~measure~$\mu$ over~$\R^m$, numbers $B$ and~$\varepsilon$, an~exponent~$k$ and
+a~point~$x$; further $L = B^{\varepsilon}$. The grids are indexed by the shifts $t \in \{0, 1,
+2\}^m$ of `aer_grid_shift`; their cubes $Q_t(j)$ for $j = (k_j, \lambda)$ are those of
+`aer_grid_cube`, the side of the generation~$k_j$ is $2^{-k_j}$ (`aer_grid_side`), and the
+density is that of `aer_grid_density`.
+
+> (r a : R) :=
+The numbers are the radius~$r$ and the level~$a$; the reference density is $e^{-a}$.
+
+> 40* r < 1 /\
+The radius satisfies $40r < 1$.
+
+> forall t (j : J), 16* r < side j.1 <= 40* r ->
+> cb x r `<=` Q t j -> Q t j `<=` cb x (H* r) ->
+> controlled t j (E (-a)) (L^+k* E (-a)) L.
+For every shift~$t$ and every cube index~$j$ such that the side of~$Q_t(j)$ lies in $(16r, 40r]$,
+$\cball{x}{r} \subseteq Q_t(j)$ and $Q_t(j) \subseteq \cball{x}{40mr}$, the cube is controlled in
+the sense of `aer_flux_controlled`, for the grid~$t$ with all its cubes admitted, with the
+reference density $e^{-a}$, the dense threshold $L^ke^{-a}$ and the factor~$L$.
+
+@@ OpenAI2026aer.FluxControlled :: aer_flux_controlled
+> Definition aer_flux_controlled
+A~controlled cube, the conclusion of~\cite[Lemma~6.2]{OpenAI2026aer} for one cube. The section fixes
+the cubes~$Q_i$ with depths, the set~$A$ of admitted indices, the densities~$d$ and measures $\mu$,
+$\mathrm{vol}$, $N$ over the underlying set. The dense subcubes of~$Q_i$ with threshold~$b$ are the
+admitted cubes $Q_j \subseteq Q_i$ with $d_j > b$ (`aer_flux_dense`), and $\mathrm{rest}(i, b)$
+is $Q_i$ without their union.
+
+> (i : J)
+The index~$i$ is that of the cube.
+
+> (e b L : R) :=
+The numbers are the reference density~$e$, the dense threshold~$b$ and the factor~$L$.
+
+> [ /\ A i, e/L^+8 <= d i <= L^+2* e &
+> (((L^+10)^-1)%:E* mu (Q i) <= mu (rest i b))%E ].
+The cube is admitted, its density satisfies $L^{-8}e \le d_i \le L^2e$, and $L^{-10}\mu(Q_i) \le
+\mu(\mathrm{rest}(i, b))$. With $L = B^{\varepsilon}$, $e = \delta$ and the threshold~$b$ in place
+of $B^{C_*}\delta$, these are the density bounds of~\cite[(6.13)]{OpenAI2026aer} and the
+fraction~\cite[(6.14)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.GridDensity :: aer_grid_density
+> Definition aer_grid_density
+The density $\mu(Q)/|Q|$ of a~grid cube~$Q$ with respect to the coordinate volume, as
+in~\cite[Lemma~6.2]{OpenAI2026aer} and~\cite[Lemma~6.3]{OpenAI2026aer}. The section fixes the
+dimension~$m$, a~measure~$\mu$ over~$\R^m$ and a~shift~$t$.
+
+> (a : idx) :=
+The index $a = (k, \lambda)$ consists of a~generation~$k$ and an~integer label $\lambda \in \Z^m$.
+
+> fine (mu (cube t a))/(side a.1)^+m.
+The value is $2^{km}\mu(Q_t(a))$, the measure of the cube divided by its volume $2^{-km}$; the
+measure is taken as a~real number by `fine`, which gives~$0$ if it is infinite.
+
+@@ OpenAI2026aer.GridScale :: aer_grid_side
+> Definition aer_grid_side
+The side length of the cubes of one generation of the dyadic grids in the proof
+of~\cite[Lemma~6.2]{OpenAI2026aer}; the forest starts at side one.
+
+> (k : nat) : R := (2^+k)^-1.
+For the generation~$k$ the side is $2^{-k}$.
+
+@@ OpenAI2026aer.GridScale :: aer_grid_cube
+> Definition aer_grid_cube
+The cubes of the shifted dyadic grids of~\cite[p.~2]{HytonenKairema2012}, used in the proof
+of~\cite[Lemma~6.2]{OpenAI2026aer}: in each coordinate the shift alternates in sign between the
+one-third positions at successive generations. The section fixes the dimension~$m$.
+
+> (t : 'I_m -> int)
+The shift~$t$ assigns an~integer to every coordinate index.
+
+> (a : nat * label) : set Y :=
+The index $a = (k, \lambda)$ consists of the generation~$k$ and a~label $\lambda \in \Z^m$; the
+value is a~subset of~$\R^m$.
+
+> hk_grid_cube (aer_grid_side a.1) (~~ odd a.1) a.2 t.
+The value is the half-open cube $\R^m \cap \{ x : \text{$c_i \le x_i < c_i + 2^{-k}$ for
+every~$i$} \}$ with $c_i = 2^{-k}(\lambda_i + \sigma t_i/3)$, where $\sigma = 1$ for even~$k$ and
+$\sigma = -1$ for odd~$k$ (`hk_grid_cube`).
+
+@@ OpenAI2026aer.GridShifts :: aer_grid_shift
+> Definition aer_grid_shift
+The shifts of the dyadic grids in the proof of~\cite[Lemma~6.2]{OpenAI2026aer}: there are three
+choices of the displacement in each coordinate, and hence $3^m$ grids. The section fixes the
+dimension~$m$.
+
+> (t : shifts)
+The argument~$t$ assigns to every coordinate index an~element of $\{0, 1, 2\}$.
+
+> (i : 'I_m) : int := (t i)%:Z.
+The value at the coordinate index~$i$ is~$t_i$, regarded as an~integer.
+
+@@ OpenAI2026aer.FluxDescendants :: aer_flux_dense
+> Definition aer_flux_dense i b :=
+> [set j | [ /\ A j, Q j `<=` Q i & (b < d j)%R ]].
+The dense subcubes of the cube~$Q_i$ with the threshold~$b$: the indices~$j$ of admitted cubes $Q_j
+\subseteq Q_i$ with $d_j > b$. Their union agrees with the union of the maximal ones, the set~$H$
+in the proof of~\cite[Lemma~6.2]{OpenAI2026aer}. The section fixes the cubes with depths, the
+set~$A$ of admitted indices and the densities~$d$.
+

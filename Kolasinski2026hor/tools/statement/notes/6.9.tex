@@ -1,0 +1,114 @@
+%% key: MK2.Ellipticity :: mk2_6_9_linear_near_laplacian
+%% item: Remark 6.9
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_6_9_linear_near_laplacian@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$ and let $\Upsilon \in \bigodot^2 H$ be the form
+    of~\ref{@mk2_6_5_laplacian_form@}, with $\Upsilon(\sigma,\tau) = \sigma \bullet \tau$. If $U
+    \subseteq \R^d$, $A : \R^d \to \bigodot^2 H$, $0 \le \varepsilon < 1$ and
+    \begin{displaymath}
+        \|A(x) - \Upsilon\| \le \varepsilon
+        \quad \text{for $\LM^d$ almost all $x \in U$} \,,
+    \end{displaymath}
+    then $T_A$ is strongly elliptic with bounds $(1-\varepsilon, 1+\varepsilon)$ in the sense
+    of~\ref{@mk2_6_8_linear_bounds@}, that is, for $\LM^d$ almost all $x \in U$ the number
+    $1-\varepsilon$ is an~ellipticity bound for~$A(x)$ in the sense
+    of~\ref{@is_strong_ellipticity_bound@} and $\|A(x)\| \le 1+\varepsilon$.
+
+    The other declarations of the item state the following. The
+    theorem~\ref{@mk2_6_9_nonlinear_near_laplacian@}: if $Q : H \to \bigodot^2 H$, $0 \le
+    \varepsilon < 1$ and $\|Q(\sigma) - \Upsilon\| \le \varepsilon$ for $\sigma \in H$, then $L_F$,
+    with $Q$ in the place of~$\uD^2 F$, is strongly elliptic with bounds $(1-\varepsilon,
+    1+\varepsilon)$ in the sense of~\ref{@mk2_6_8_nonlinear_bounds@}. The
+    theorem~\ref{@mk2_6_9_linear_energy_variation@}: if $\mu$ is a~measure over a~set~$X$,
+    $V$ is a~real vector space, $A : X \to \bigodot^2 V$, $u, v : X \to V$, $J : \R \to \R$ and
+    $b, e \in \R$ satisfy
+    \begin{gather}
+        \textint{}{} A(x)\bigl(u(x) + a v(x), u(x) + a v(x)\bigr) \ud \mu x = 2 J(a)
+        \quad \text{for $a \in \R$} \,, \\
+        \textint{}{} A(x)\bigl(u(x), v(x)\bigr) \ud \mu x = b \,, \qquad
+        \textint{}{} A(x)\bigl(v(x), v(x)\bigr) \ud \mu x = e \,,
+    \end{gather}
+    the integrands being $\mu$ summable, then $J$ is differentiable at~$0$ with $J'(0) = b$. The
+    theorem~\ref{@mk2_6_9_lipschitz_energy_euler_lagrange@}: if $U$ is an~open subset
+    of~$\R^d$ with $\LM^d(U) < \infty$, $F : H \to \R$ is of class~$1$ with differential $G : H
+    \to \Hom(H,\R)$, $0 \le C < \infty$, $|F(\sigma) - F(\tau)| \le C |\sigma - \tau|$ for
+    $\sigma, \tau \in H$, and $g : \R^d \to H$ is $\LM^d \restrict U$ measurable with $|g| \in
+    \Lp{1}(\LM^d \restrict U)$, then there is $S \in \distr{U}{\R^{n-d}}$ with $S = L_{F;U}(u)$ in
+    the sense of~\ref{@mk2_6_2_L_action@}, with $g$ in place of~$\weakD u$, such that, for every
+    $\theta \in \dspace{U}{\R^{n-d}}$, there is $J : \R \to \R$ with
+    \begin{displaymath}
+        J(t) = \textint{U}{} F\bigl( g(x) + t \uD\theta(x) \bigr) \ud \LM^d x
+        \quad \text{for $t \in \R$} \,, \qquad J'(0) = - S(\theta) \,,
+    \end{displaymath}
+    the integrands being $\LM^d \restrict U$ summable. The
+    corollary~\ref{@mk2_6_9_nonlinear_euler_lagrange@}: if $U$ is an~open subset of~$\R^d$, $F :
+    H \to \R$ is differentiable at every point with differential $G : H \to \Hom(H,\R)$, $0 \le C <
+    \infty$, $|F(\sigma) - F(\tau)| \le C |\sigma - \tau|$ for $\sigma, \tau \in H$, $g : \R^d \to
+    H$, $S \in \distr{U}{\R^{n-d}}$ and $S = L_{F;U}(u)$ in the sense of~\ref{@mk2_6_2_L_action@},
+    with $g$ in place of~$\weakD u$, $\theta \in \dspace{U}{\R^{n-d}}$, $|\uD\theta| \in
+    \Lp{1}(\LM^d \restrict U)$, and $J : \R \to \R$ satisfies
+    \begin{displaymath}
+        J(t) = \textint{U}{} F\bigl( g(x) + t \uD\theta(x) \bigr) \ud \LM^d x
+        \quad \text{for $t \in \R$} \,,
+    \end{displaymath}
+    the integrands being $\LM^d \restrict U$ summable, then $J'(0) = -S(\theta)$. Here $\|\Xi\|$
+    is the norm of~\cite[1.10.5]{Federer1969} relative to the norm $|\sigma|$ of the inner product
+    of~\cite[1.7.9]{Federer1969} on~$H$, and class~$1$ is that of~\cite[3.1.11]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[6.9]{Kolasinski2026hor} asserts, for $0 < \varepsilon < 1$: (a)~for bounded
+    $A$, the operator $T_A$ is the Euler--Lagrange operator of $[ u \mapsto \frac 12 \int_U \langle
+    \weakD u \odot \weakD u, A \rangle \ud \LM^d ]$ on $\VSob{1,2}(U,\R^{n-d})$; (b)~$T_A$ is
+    strongly elliptic if $\|A(x) - \Upsilon\| \le \varepsilon$ almost everywhere; (c)~if $\Lip F <
+    \infty$ and $U$ is bounded, then $L_F$ is the Euler--Lagrange operator of $[ u \mapsto \int_U
+    F(\weakD u) \ud \LM^d ]$ on $\VSob{1,1}(U,\R^{n-d})$; (d)~$L_F$ is strongly elliptic if
+    $\|\uD^2 F(\sigma) - \Upsilon\| \le \varepsilon$ for all~$\sigma$. The Rocq statement differs
+    from it in the following respects.
+
+    Part~(b) is~\ref{@mk2_6_9_linear_near_laplacian@} and part~(d)
+    is~\ref{@mk2_6_9_nonlinear_near_laplacian@}. They give the explicit bounds $(1-\varepsilon,
+    1+\varepsilon)$ of~\cite[6.8]{Kolasinski2026hor}, which is more than strong ellipticity, and
+    they admit $\varepsilon = 0$. As in~\cite[6.8]{Kolasinski2026hor}, they concern the data:
+    $U$ need not be open, $A$ need not be measurable, and $Q$ need not be a~second differential.
+
+    Part~(a) is formalised only by the first variation
+    computation~\ref{@mk2_6_9_linear_energy_variation@}, stated for an~arbitrary measure and
+    an~arbitrary vector space. With $\mu = \LM^d \restrict U$, $V = H$, $u = \weakD u$ and $v =
+    \uD\theta$ it gives the derivative at~$0$ of the functional along $u + t\theta$, and $b =
+    -T_A(u)(\theta)$; this application is not stated. The boundedness of~$A$ and the hypothesis
+    $u \in \VSob{1,2}(U,\R^{n-d})$ are replaced by the existence of the three integrals.
+
+    Part~(c) is~\ref{@mk2_6_9_lipschitz_energy_euler_lagrange@}. The boundedness of~$U$ is replaced
+    by the weaker hypothesis $\LM^d(U) < \infty$, and $u \in \VSob{1,1}(U,\R^{n-d})$ by the
+    measurability and summability of the field~$g$. The theorem asserts also the existence
+    of~$L_{F;U}(u)$. The meaning of ``Euler--Lagrange operator'' is made explicit as the
+    identity $J'(0) = -S(\theta)$ for the variations $g + t\uD\theta$, together with the existence
+    of the integrals defining~$J$.
+    The corollary~\ref{@mk2_6_9_nonlinear_euler_lagrange@} is the general form of part~(c): it
+    drops the finiteness of~$\LM^d(U)$ and the summability of~$|g|$, and requires only the
+    differentiability of~$F$, but it takes the distribution $S = L_{F;U}(u)$ and the existence of
+    the integrals $J(t)$ as hypotheses.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The norm $\|\Xi\|$ is `symmetric_operator_norm` relative to the Euclidean norm of~$H$; for this
+    norm $\|\Upsilon\| \le 1$, which the upper bound $1 + \varepsilon$ uses. The
+    hypothesis $\LM^d(U) < \infty$ is stated as $(\LM^d \restrict U)(\R^d) = \mathit{mass}$ for
+    a~real number $\mathit{mass}$. The theorem~\ref{@mk2_6_9_lipschitz_energy_euler_lagrange@}
+    has, besides the openness of~$U$ built into the test space, the hypothesis that $U$ is open in
+    the metric topology of~$\R^d$; the two hypotheses say the same.
+
+    The derivative $J'(0)$ is `has_norm_differential` of~$J$ at~$0$ with the linear map $[ t
+    \mapsto b t ]$ in~\ref{@mk2_6_9_linear_energy_variation@}, and `has_real_curve_derivative`
+    in~\ref{@mk2_6_9_lipschitz_energy_euler_lagrange@} and~\ref{@mk2_6_9_nonlinear_euler_lagrange@}.
+    In the latter two only the values of~$g$ on~$U$ matter. The class~$1$ of~$F$ is that of
+    `is_norm_class_one_field` on the whole of~$H$ for the Euclidean norm; the differentiability
+    in~\ref{@mk2_6_9_nonlinear_euler_lagrange@} is `has_norm_differential` at every point. The
+    hypothesis $|\uD\theta| \in \Lp{1}(\LM^d \restrict U)$ of the corollary is redundant, since
+    $\uD\theta$ is continuous with compact support in~$U$.
+\end{miniremark}

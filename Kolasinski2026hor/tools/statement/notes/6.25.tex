@@ -1,0 +1,96 @@
+%% key: MK2.HigherOrderEstimates :: mk2_6_25_weighted_interior
+%% item: Remark 6.25
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_6_25_weighted_interior@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $1 \le d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$, and suppose $0 < c < M$ and $0 < \delta < 1$. There are real numbers
+    $\varepsilon > 0$ and $\Gamma > 0$ with the following property. Suppose $A : \R^d \to
+    \bigodot^2 H$, $\Omega : \R^d \to H$, $f : \R^d \to \R^{n-d}$, $s$ is a~finite sequence of
+    members of $\{ 1, \ldots, d \}$ of length~$p$, $i \in \{ 1, \ldots, d \}$, $b \in \R^d$, and
+    $r$, $r'$, $h$ are real numbers such that
+    \begin{gather}
+        0 < r < r' \,, \qquad A(x) \in W(c,M) \quad \text{for $x \in \cball b{r'}$} \,, \\
+        0 \le h \,, \qquad \|A(x) - A(y)\| \le h |x - y|^\delta \quad \text{for $x, y \in \cball
+        b{r'}$} \,, \qquad (r')^\delta h \le \varepsilon \,.
+    \end{gather}
+    Let $V = \oball b{r'}$, let $g = \uD_{(s,i)} f$ be the iterated partial derivative relative
+    to~$V$ along the sequence $(s,i)$, the sequence~$s$ followed by~$i$, and let $\tau = r' - r$.
+    If $f$ is of class~$p+2$ on~$V$, $\hoelder{\delta}{\uD g|V} < \infty$, $\Omega$ is continuous
+    on~$V$, and $g$ solves on~$V$ the equation of~\cite[6.24(d)]{Kolasinski2026hor} with
+    flux~$\Omega$ (`regularity_weak_equation`), then
+    \begin{displaymath}
+        \tau \, \hnorm{\delta}{\uD g}{b,r}{\tau}
+        \le \Gamma \bigl( \sup \{ |\uD \uD_s f(x)| : x \in V \}
+        + \tau \, \hnorm{\delta}{\Omega}{b,r'}{\tau} \bigr) \,.
+    \end{displaymath}
+    The lemma~\ref{@mk2_6_25_last_partial_sup@} states that, if $f$ is of class~$p+1$ on
+    a~set~$V$ and $K \subseteq V$, then
+    \begin{displaymath}
+        \sup \{ |\uD_{(s,i)} f(x)| : x \in K \} \le \sup \{ |\uD \uD_s f(x)| : x \in K \} \,,
+    \end{displaymath}
+    the suprema being taken in~$\overline{\R}$. The theorem~`mk2_6_27_jet_scaled_bound`
+    states that, if $U \subseteq \R^d$, $\varnothing \ne K \subseteq U$, $0 < t$, $f$ is of
+    class~$p+1$ on~$U$, $G$ and~$\delta$ are real numbers and
+    \begin{displaymath}
+        \sup \{ |\uD \uD_s f(x)| : x \in K \} + t^\delta \hoelder{\delta}{(\uD \uD_s f)|K} \le G
+    \end{displaymath}
+    for every sequence~$s$ of length~$p$, then
+    \begin{displaymath}
+        \sup \{ \|\uD^{p+1} f(x)\| : x \in K \} + t^\delta \hoelder{\delta}{(\uD^{p+1} f)|K} \le
+        d^{2(p+1)} G \,,
+    \end{displaymath}
+    the derivatives being taken relative to~$U$ and $\|\uD^{p+1} f(x)\|$ being the norm
+    of~\cite[1.10.5]{Federer1969} of a~$(p+1)$~linear map. Here
+    $W(c,M)$, $\|\Xi\|$, $\hoelder{\delta}{\cdot}$ and $\hnorm{\delta}{\cdot}{b,r}{\tau}$ are as
+    in~\ref{@mk2_6_24_interior_estimates@}, $|L|$ is the norm of the inner product
+    of~\cite[1.7.9]{Federer1969} on~$H$, and $e_1, \ldots, e_d$ is the standard basis of~$\R^d$.
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[6.25]{Kolasinski2026hor} assumes $u$, $A$, $\Omega$ of class~$\infty$ on
+    $\cball b\varrho$ satisfying~\cite[6.21(1)]{Kolasinski2026hor} with $h = 0$ on $\oball
+    b\varrho$, $A$ with values in $W(c,M)$, and $\varrho^\delta \hoelder{\delta}{A|\cball
+    b\varrho} \le \varepsilon$ for a~suitable $\varepsilon > 0$, and obtains
+    from~\cite[6.24]{Kolasinski2026hor} and~\cite[6.21(a)]{Kolasinski2026hor} the
+    estimate~6.25(1) for $q \in \natp$, $s \in \Sequence{d}{q}$, $s' = s|\{ 1, \ldots, q-1 \}$
+    and $0 < r < r' \le \varrho$, with a~suitable $\Gamma$ independent of~$q$; it then notes
+    the inequality $\norm{\uD^{q+1}u}{\infty}{} \le d^{(q+1)/2} \max_{s} \norm{\uD
+    \uD_s u}{\infty}{}$. The Rocq statement differs from it in the following respects.
+
+    The sequence $(s,i)$ of Rocq is the~$s$ of the manuscript, and the Rocq sequence~$s$ is~$s'$.
+    The estimate is stated as a~consequence of the second estimate of~\cite[6.24]{Kolasinski2026hor}
+    for an~arbitrary flux~$\Omega$ for which $\uD_{(s,i)} f$ solves the equation: the flux is not
+    required to be the map $\Omega_s$ of~\cite[6.20]{Kolasinski2026hor}, and the base equation for
+    $u$ is not assumed. The regularity is finite: $f$ of class $p+2$ on the open ball~$V$, the
+    Hölder condition on $\uD g$, and continuity of~$\Omega$, in place of class~$\infty$ on the
+    closed ball. There is no radius~$\varrho$: the hypotheses are made on $\cball b{r'}$
+    directly. In both statements, $\varepsilon$ and~$\Gamma$ are existential and are not
+    identified with those of~\cite[6.24]{Kolasinski2026hor}. They precede the sequence~$s$, so
+    $\Gamma$ is independent of~$q$.
+
+    The norm $\norm{\uD \uD_{s'} u}{\infty}{b,r'}$ is written as the supremum of $|\uD \uD_s f|$
+    over~$V$. The inequality $\norm{\uD_s u}{\infty}{b,r'} \le \norm{\uD \uD_{s'} u}{\infty}{b,r'}$
+    used in the remark is the lemma~\ref{@mk2_6_25_last_partial_sup@}, for an~arbitrary
+    subset~$K$ of~$V$ in place of the ball. The final inequality for the full derivative
+    $\uD^{q+1}u$ is formalised exactly, with the factor $d^{(q+1)/2}$, by
+    \ref{@mk2_6_25_full_derivative_sup_bound@}. The separate
+    theorem~`mk2_6_27_jet_scaled_bound`, proved for the iteration
+    in~\cite[6.27]{Kolasinski2026hor}, bounds the sum of the supremum and the scaled Hölder
+    constant of $\uD^{q+1}u$ with the coarser factor $d^{2(q+1)}$; it is not the theorem used
+    for the final display of~6.25.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The estimate is an~inequality of extended real numbers; the right hand side is $+\infty$
+    unless $\Omega$ is bounded and Hölder continuous on $\cball b{r'}$. The partial derivatives
+    $\uD_{(s,i)} f$ and $\uD \uD_s f$ are taken relative to the open ball~$V$ and extended by~$0$
+    outside it; the left hand side uses the values of $\uD g$ on $\cball br \subseteq V$, the
+    supremum on the right those on~$V$. The norms of $\uD g(x)$ and $\uD\uD_s f(x)$ are the
+    Euclidean norm of~$H$. The sequence $(s,i)$ is \rc{rcons s i}; in $\uD_{(s,i)}$ the first entry
+    of~$s$ gives the outermost derivative, so the comparison
+    of~\ref{@mk2_6_25_last_partial_sup@}, in which $\uD_i$ is applied last on the right, rests on
+    the symmetry of the partial derivatives of a~map of class~$p+1$.
+\end{miniremark}

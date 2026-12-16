@@ -1,0 +1,99 @@
+%% key: MK2.DecayDefectFromComparisonScales :: mk2_9_19_defect_from_comparison_scales
+%% item: Lemma 9.19
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_19_defect_from_comparison_scales@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$
+    and~$Q$; let $d = k+1$, $n = d+l$, $J = \nat \times \nat \times \nat$, $H =
+    \Hom(\R^d,\R^l)$, $U = \oball 0{2^6s}$ and
+    \begin{displaymath}
+        D = \cylinder T0{2^6s}{2^6 \delta s} \cap \{ z : |p(z)| < 2^6 s \} \,.
+    \end{displaymath}
+    Suppose $Q > 0$, $T \in \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$,
+    $\im p^* = T$, $\im q^* = T^\perp$, $0 < 2^{18}s < r_0$, $0 \le \varepsilon \le 1/8$,
+    $\varepsilon \le 2\delta$, $\delta \le 1$, $V \in \RVar{d}(\R^n)$, $\|V\|(\R^n) < \infty$,
+    $\delta V$ vanishes on $\oball 0{r_0}$, $A \subseteq \cylinder T0{r_0}{r_0}$, and $|q(z)| \le
+    \varepsilon |z|/4$ whenever $z \in \spt \|V\|$ and $|z| < 4r_0$. Let $X$ and~$f$ be formed
+    by 8.2(i)(j) with $\|V\|$, $p$, $q$, $A$ and~$Q$, suppose that $f$ satisfies the
+    requirement of 8.2(j), and let $G_0 = A \cap p^{-1} \lIm X \rIm$. Suppose $X$ is
+    $\LM^d$~measurable, $0 \in X$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$,
+    $\mathscr{G}(f(x),f(y)) \le \Lambda |x-y|$ for $x, y \in X$, $0 \le \Lambda \le 1/2$,
+    $\Lambda \le \eta d^{-1/2}$, $0 \le C_1$, and
+    \begin{displaymath}
+        \LM^d(U \without X) + \|V\|(D \without G_0) \le C_1 s^d \xi^2 \,.
+    \end{displaymath}
+    Suppose $B_a$, $D_a$, $u_a$ and~$S_a$ correspond to $a \in J$ as in the conclusion of 9.15,
+    with $\Lip u_a \le \Lambda$, $D_a$ bounded and $u_a$ differentiable at each point of~$D_a$,
+    and such that $F_a = (p^* + q^* \circ u_a) \lIm D_a \rIm \subseteq G_0$ is locally
+    $(\HM^d,d)$~rectifiable, the Jacobian and the approximate tangent planes of~$F_a$ are given
+    by $\uD u_a$ on~$D_a$, $W = \sum_{a \in J} \var{d}(F_a) \le V$, $G_0$ is
+    $\|V\|$~measurable and $\|W\|(G_0) = \|V\|(G_0)$. Suppose $g : \R^d \to \R^l$, $\Lip g \le 1$
+    and $g(x) = \boldsymbol{\eta}_Q(f(x))$ for $x \in X$. Suppose $\uD \Phi$ is the differential
+    of the area integrand~$\Phi$ of 7.2, and $\uD G : H \to \Hom(H,\R)$ and $\uD^2 G : H \to
+    \bigodot^2 H$ satisfy, for $w, z \in H$,
+    \begin{gather}
+        \uD G(0) = 0 \,, \qquad \| \uD^2 G(z) - \Upsilon \| \le \epsilon < 1 \,, \qquad \| \uD^2
+        G(z) - \uD^2 G(w) \| \le L |z-w| \,,
+        \\
+        \uD \Phi(w) = \uD G(w) \quad \text{if $|w| \le \eta$} \,,
+    \end{gather}
+    where $0 \le \epsilon$, $0 \le L$ and $\uD^2 G(w)(z,\cdot)$ is the differential of $[ w
+    \mapsto \uD G(w)(z) ]$ at~$w$. Suppose $S_g \in \distr{U}{\R^l}$ and
+    \begin{displaymath}
+        S_g(\theta) = - \textint{U}{} \uD G(\uD g(x))(\uD \theta(x)) \ud \LM^d x \quad \text{for
+        $\theta \in \dspace{U}{\R^l}$} \,,
+    \end{displaymath}
+    the integrals existing. Suppose, for $r \in \{ 2^7s , 2^{10}s \}$, that $v_r : \R^d \to \R^l$ is
+    differentiable relative to $\oball 0{4r}$ at each point of $\oball 0{4r}$ with differential
+    $\uD v_r(x)$, that $\| \uD v_r(x) \| \le 1/2$ and $P_r(x) = \im (p^* + q^* \circ \uD v_r(x))$
+    for $x \in U$, where $P_r : \R^d \to \grass{n}{d}$, that $\uD v_r$ is $\LM^d \restrict
+    U$~measurable, that $[ (z,S) \mapsto \| \project S - \project{P_r(p(z))} \| ]$ is continuous
+    with values in $[0,1]$, and that $\psi(r) \le \xi$, where
+    \begin{displaymath}
+        \psi(r) = \bigl( (r/2)^{-d} \textint{\cylinder T0{r/2}{r/2} \times \grass{n}{d}}{*} \|
+        \project S - \project{P_r(p(z))} \|^2 \ud V(z,S) \bigr)^{1/2} \,.
+    \end{displaymath}
+    Suppose $L_G(v_{2^{10}s}) = 0$ on~$U$, computed with $\uD v_{2^{10}s}$. Then, with $C_2 = 2^{9d+3} d
+    Q + 8 d C_1$,
+    \begin{displaymath}
+        s^{-d} \norm{S_g}{-1,1}{U} \le (C_2 L + 7 d C_1) \xi^2 \,.
+    \end{displaymath}
+    Here $\Upsilon$ is the form of 6.5, the norms of $\bigodot^2 H$ are formed with the norm
+    $|\cdot|$ of~\cite[1.7.9]{Federer1969} on~$H$, $\uD g$ is the differential of~$g$ where it
+    exists and~$0$ elsewhere, and $\norm{\cdot}{-1,1}{U}$ is the negative norm of 6.6.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.19]{Kolasinski2026hor} asserts, under 9.11, the existence of
+    a~number $C$ depending only on $n$, $d$ and~$Q$ such that $s^{-d} \|L_G(g)\|_{-1,1;0,2^6s}
+    \le C \xi(2^{10}s)^2$ whenever $0 < 2^{18}s < r_0$. The Rocq statement differs from it in
+    the following respects.
+
+    The constant is explicit, $C = C_2 L + 7 d C_1$; it depends on the constant~$C_1$ of 9.16,
+    whose conclusion is a~hypothesis, and on a~Lipschitz constant~$L$ of $\uD^2 G$. The
+    number $\xi(2^{10}s)$ is replaced by any number~$\xi$ bounding $\psi(2^7s)$ and
+    $\psi(2^{10}s)$, as in \ref{@mk2_9_17_gradient_errors_at_comparison_scales@}. The integrand~$G$ of 7.4 is replaced by
+    its differentials, with only the properties listed; the comparison maps and the selections
+    are replaced by maps with the properties used, as in 9.17 and 9.18. The distribution
+    $L_G(g)$ is a~hypothesis: its existence, that is the integrability of $[ x \mapsto \uD G(\uD
+    g(x))(\uD \theta(x)) ]$ on~$U$, is assumed. The hypotheses of 9.2 are replaced by those used,
+    with $0 \le \varepsilon \le 1/8$, $\varepsilon \le 2\delta$, $\delta \le 1$, stationarity in
+    $\oball 0{r_0}$, finite mass, and $\Lip g \le 1$ in place of $\Lip g \le Q^{-1/2}\Lambda$.
+    The omitted mass is measured by $\|V\|$ outside~$G_0$; it equals $\|V - W\|(D)$ by 9.15(2).
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The differentials $\uD \Phi$, $\uD G$ and $\uD^2 G$ are separate functions, linked by the
+    hypotheses of differentiability; $\uD^2 G(z)$ is a~member of the space of symmetric bilinear
+    forms on~$H$, with the operator norm `symmetric_operator_norm`. The differential $\uD g$ is
+    the total function~\ref{@mk2_9_19_total_lipschitz_gradient@}, which agrees $\LM^d$~almost
+    everywhere with the weak differential since $g$ is Lipschitzian. The relation $S = L_G(u)$
+    is the predicate~\ref{@mk2_6_2_L_action@}, so that the distribution $L_G(g)$ is given as
+    a~variable~$S_g$.
+
+    The negative norm and the left side of the conclusion are extended real numbers. The
+    varifold~$V$ is a~varifold in~$\R^n$ of finite mass; the reduction from a~varifold in an~open
+    set to this case is made in the formalisation of 9.24. The hypothesis that $\Lambda \le \eta d^{-1/2}$
+    places the slopes of the sheets in the ball where $\uD G$ and $\uD \Phi$ agree.
+\end{miniremark}

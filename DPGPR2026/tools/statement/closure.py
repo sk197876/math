@@ -3,13 +3,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from closure_lib import *
 import closure_lib
 sys.setrecursionlimit(100000)
-ROOT_MOD, ROOT_NAME = g.PROJECT['ROOT']
-root_mod = g.mod(ROOT_MOD)
-root = None
-for d in root_mod.defs:
-    if d[4] == ROOT_NAME:
-        root = (ROOT_MOD, root_mod.sentence_at(d[1]))
-build(root)
+def find_root(mp_, nm_):
+    m_ = g.mod(mp_)
+    for d in m_.defs:
+        if d[4] == nm_ and d[0] not in ('var', 'sec', 'binder'):
+            return (mp_, m_.sentence_at(d[1]))
+    raise SystemExit('root not found: %s %s' % (mp_, nm_))
+if g.PROJECT.get('ROOTS'):
+    # several roots (project.py: ROOTS, a list of (module, name)): a virtual root refers to them
+    roots_ = []
+    for mp_, nm_ in g.PROJECT['ROOTS']:
+        r_ = find_root(mp_, nm_)
+        build(r_)
+        if r_ not in roots_: roots_.append(r_)
+    root = VROOT
+    nodes[root] = dict(id=root, names=[], text='', doc='', kind='Roots', deps=roots_, ext=[], start=0)
+else:
+    ROOT_MOD, ROOT_NAME = g.PROJECT['ROOT']
+    root = find_root(ROOT_MOD, ROOT_NAME)
+    build(root)
 
 # ---- implicit structure instances (HB.instance), from the kernel-level probe
 import re

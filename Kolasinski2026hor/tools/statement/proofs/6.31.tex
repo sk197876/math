@@ -1,0 +1,18 @@
+%% proof: 6.31
+%% decls: MK2.HomogeneousIntegrand :: mk2_6_31
+The Rocq proof follows the manuscript, with an arbitrary centre~$b$ in place of~$0$; the case $d =
+n$ is not treated separately. The hypothesis $L_G(u) = 0$ is converted into the vanishing of the test
+integrals by `mk2_6_31_zero_distribution_equation`. The main step is
+`mk2_6_31_schauder_estimate`. It uses the lifted integrand $\tilde G(x,y,\tau) = G(\tau)$
+(`mk2_6_31_lifted_integrand`), its differentiability classes and derivatives
+(`mk2_6_31_lifted_class`, `mk2_6_31_lifted_second`), and the equation of hypothesis~(d)
+of~\cite[6.29]{Kolasinski2026hor} for $\psi(x) = (x,u(x),\uD u(x))$ and $A = \uD^2 G \circ \uD u$
+(`mk2_6_31_lifted_equation`). The data~(2) are bounded by `mk2_6_31_integrand_bounds`, and the
+bounds on $\uD^2 G(\sigma)$ with $c = \lambda/2$ and $M = 2\lambda^{-1}$ by
+`mk2_6_31_hessian_bounds`.
+
+The choice of~$\eta_0$ is `mk2_6_31_order_independent_threshold`; as in the manuscript, $\eta_0$ does
+not depend on~$k$. The application of~\cite[6.29(n)]{Kolasinski2026hor} at $\varrho = r/2$, which
+gives~(3), is `mk2_6_31_quarter_estimate_prepared`. The rescaling from~(3) to~(1) is
+`mk2_6_31_original_ball_sumE`; it identifies the derivatives of~$u$ computed on the smaller ball with
+those computed on $\oball br$.

@@ -1,0 +1,14 @@
+%% proof: 5.6
+%% decls: MK2.GraphCylinderNearest :: mk2_5_6_graph_nearest_in_cylinder
+The Rocq proof follows the manuscript step by step. The projection $\perpproject{T}$ is written as
+$\mathbf 1_{\R^n} - p^* \circ p$, so that $\perpproject{T}(f(u)) = f(u) - p^*(u)$ for $u \in \R^d$, and
+the Lipschitz bound for $f - p^*$ applies directly. The inclusion $\Sigma \cap p^{-1}[\cball 0{2r}]
+\subseteq \cylinder T0{2r}{r}$ is proved first, from the hypothesis at $f(0)$. The estimate $|a-b|
+\leq \tfrac 32 r$ is obtained as in the manuscript.
+
+The chain of the display uses~\ref{@mk2_5_4_height_comparison@} with $c = \npp{\Sigma}(a)$ and $b =
+f(p(a))$; the differentiability of~$f$ at~$p(c)$ when $a \neq c$ is a hypothesis of the Rocq
+statement, carried over from~\cite[5.4]{Kolasinski2026hor}. The numerical steps are made explicit:
+$\gamma (1 + \gamma^2)^{1/2} \leq \sqrt{17}/16$ follows from $\gamma \leq \tfrac 14$, and $\sqrt{17}/16
+\leq \tfrac 38$ from $\sqrt{17} \leq 6$. The inequality $|p(c) - p(b)| \leq |c - b|$ is
+`mk2_cylinder_projection_nonexpansion`.

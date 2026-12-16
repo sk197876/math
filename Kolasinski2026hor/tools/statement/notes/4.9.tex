@@ -1,0 +1,71 @@
+%% key: MK2.HeightCylindricalTilt :: mk2_4_9_cylindrical_tilt_height
+%% item: Remark 4.9
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_4_9_cylindrical_tilt_height@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $n$ and~$m$. Suppose $0 < m < n$, $0 < r < \infty$,
+    $M$ is a~nonempty $m$~dimensional submanifold of class~$2$ of~$\R^n$, $\tau$ and~$\kappa_M$
+    are as in~\cite[4.2]{Kolasinski2026hor}, $\kappa_M < \infty$, $\kappa_M^{-1} = \infty$ if
+    $\kappa_M = 0$, $T \in \grass nm$, $a \in \R^n$, $W$ is an~open subset of~$\R^n$ with
+    $\cylinder Ta{2r}{2r} \subseteq W$, $V$ is an~$m$~dimensional varifold in~$\R^n$ in the sense
+    of~\cite[3.1]{Allard1972}, $\|\delta V\|(W) = 0$, $G = \Int \cylinder Ta{2r}{2r}$, and
+    \begin{displaymath}
+        \dist(x,M) \le \tfrac12 \reach(M) \quad \text{and} \quad \mathbf{h}(M,\npp{M}(x)) = 0
+        \quad \text{for $x \in G$} \,,
+    \end{displaymath}
+    the second in the sense that $0$ satisfies the conditions of~\cite[2.5(2)]{Allard1972}. Then
+    \begin{displaymath}
+        4r \le \reach(M) \le \kappa_M^{-1} \,,
+    \end{displaymath}
+    the integrals
+    \begin{displaymath}
+        t = \textint{\cylinder Tarr \times \pgrass nm}{} \|\sigma - \tau(\npp{M}(x))\|^2 \ud
+        V(x,\sigma) \,, \qquad h = \textint{\cylinder Ta{2r}{2r}}{} \dist(x,M)^2 \ud \|V\|(x)
+    \end{displaymath}
+    exist in the extended real numbers, and
+    \begin{displaymath}
+        t^{1/2} \le \frac{4+n}{r} \, h^{1/2} \,.
+    \end{displaymath}
+    Here $\cylinder Tarh$ is the closed cylinder of~\cite[section~2]{Kolasinski2026hor},
+    $\|\delta V\|$ the total variation of~\cite[4.2]{Allard1972}, $\|V\|$ the weight
+    of~\cite[3.1]{Allard1972}, $\reach(M)$ the reach of~\cite[4.1]{Federer1959}, and
+    $\|\cdot\|$ the operator norm on $\Hom(\R^n,\R^n)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[4.9]{Kolasinski2026hor} assumes $0 < d < n$, $0 < r < \infty$, $a \in
+    \R^n$, $T \in \grass nd$, $0 < \varepsilon < 1$, $G = \Int \cylinder Ta{2r}{2r}$, a~function
+    $\varphi \in \dspace{G}{\R}$ with $\varphi = 1$ on $\cylinder Tarr$ and $r^{-1} \le \Lip
+    \varphi \le r^{-1} + \varepsilon$, and $G \subseteq \{ x : \dist(x,M) \le \frac12 \reach(M)
+    \}$. It asserts $r \le \frac14 \reach(M) \le (4\kappa_M)^{-1}$ and, letting $\varepsilon$
+    tend to~$0$ in~\cite[4.8]{Kolasinski2026hor}, the inequality above, provided $V$ is
+    a~stationary $d$~dimensional varifold in an~open set containing $\cylinder Ta{2r}{2r}$ and
+    $\mathbf{h}(M,\npp{M}(x)) = 0$ for $x \in G$. The Rocq statement differs from it in the
+    following respects.
+
+    The number~$\varepsilon$ and the function~$\varphi$ do not occur; they serve only the
+    derivation, and the Rocq statement asserts the final inequality directly. The dimension~$d$
+    is~$m$. Both statements require $M$ to be nonempty. The inequality $r \le \frac14 \reach(M) \le
+    (4\kappa_M)^{-1}$ is written $4r \le \reach(M) \le \kappa_M^{-1}$.
+
+    The varifold~$V$ is a~varifold in~$\R^n$ that is stationary in the open set~$W$. This is no
+    loss: a~varifold in~$W$ restricted to an~open set $W'$ with $\cylinder Ta{2r}{2r} \subseteq
+    W'$ and $\Clos W'$ a~compact subset of~$W$ is, after extension by~$0$, a~varifold in~$\R^n$
+    stationary in~$W'$, and the integrals do not change.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The plane~$T$ is given by its orthogonal projection, a~member of `projection_grassmann`, and
+    the cylinders are `mk2_closed_cylinder`, defined through $\project T$ and $\perpproject T$;
+    the interior is that of the topology of~$\R^n$. The integrands are total functions vanishing
+    outside the cylinders, `mk2_tilt_on_closed` and `mk2_height_on_closed`; the latter uses the
+    real number $\mathrm{fine}(\dist(x,M))$, which is finite since $M \ne \varnothing$.
+
+    The varifold is a~Radon measure over $\R^n \times \pgrass nm$ (`is_varifold`), and the
+    stationarity is $\|\delta V\|(W) = 0$ (`is_stationary_in`). The reach, the distance,
+    $\kappa_M^{-1}$ (`mk2_height_curvature_radius`), the integrals $t$ and~$h$ and their square
+    roots (`extended_positive_power`) are extended real numbers; the inequalities are those of the
+    extended real numbers.
+\end{miniremark}

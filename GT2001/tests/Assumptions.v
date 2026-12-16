@@ -53,6 +53,8 @@ From GT2001 Require Import WeakLpFunctionalCompact WeakLpCompactness SobolevComp
 From GT2001 Require Import WeakDensityLocal.
 
 Print Assumptions weak_derivative_distribution.
+From GT2001 Require Import WeakDerivativeRestriction.
+Print Assumptions gt_7_3_weak_derivative_restriction.
 Print Assumptions weak_derivative_add.
 Print Assumptions gt_7_4_weak_derivative_of_local_lone_limit.
 Print Assumptions gt_7_3_multiindex_test_commutation.
@@ -172,8 +174,12 @@ Print Assumptions gt_7_2_mollification_lp_converges.
 Print Assumptions gt_7_2_zero_extension_lp_isometry.
 Print Assumptions gt_7_2_restriction_lp_bound.
 Print Assumptions gt_7_2_domain_mollification_lp_converges.
+From GT2001 Require Import MollificationDomainLone.
+Print Assumptions gt_7_2_domain_mollification_lone_converges.
 Print Assumptions gt_7_6_mollification_partial_converges.
 Print Assumptions gt_7_3_first_partial_differential.
+From GT2001 Require Import MollificationWeakGradient.
+Print Assumptions gt_7_3_mollification_weak_gradient.
 Print Assumptions gt_7_6_mollification_gradient_converges.
 Print Assumptions gt_7_22_two_test_derivatives.
 Print Assumptions gt_7_22_first_weak_derivative_has_first_weak_derivative.
@@ -352,3 +358,13 @@ Print Assumptions gt_7_5_vector_cutoff_product.
 Print Assumptions gt_7_5_cutoff_zero_extension.
 Print Assumptions gt_7_5_cutoff_zero_extension_differential.
 Print Assumptions gt_7_5_vector_cutoff_zero_extension.
+
+From GT2001 Require Import PotentialMeanSubsetFubini.
+Print Assumptions gt_7_16_mean_subset_fubini.
+
+From GT2001 Require Import PotentialMeanSubsetSpatialEnvelope PotentialMeanSubsetProduct
+  PotentialMeanSubsetEstimate PotentialMeanMeasurableSubset.
+Print Assumptions gt_7_16_mean_subset_spatial_envelope.
+Print Assumptions gt_7_16_subset_segment_section_bound.
+Print Assumptions gt_7_16_subset_mean_potential.
+Print Assumptions gt_7_16_measurable_subset_mean_potential.

@@ -1,0 +1,80 @@
+%% key: MK2.ReachOfGraph :: mk2_3_17_reach_of_graph
+%% item: Corollary 3.17
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_3_17_reach_of_graph@} reads
+    as follows, for every field of real numbers \rc{R} and all natural numbers $m$ and~$q$.
+    Identify $\R^{m+q}$ with $\R^m \times \R^q$. Suppose $c \in \R^m$, $r$ is an~extended real
+    number with $0 < r$, $A = \R^m \cap \{ x : |x-c| \le r \}$, $f : \R^m \to \R^q$, $f|A$ is of
+    class~$2$ relative to~$A$ in the sense of~\cite[3.1.22]{Federer1969}, $0 < \gamma < 1$, $0 <
+    \Delta < \infty$, $M = \{ (x,f(x)) : x \in A \}$, and
+    \begin{displaymath}
+        \|\uD F(z)\| \le \gamma \quad \text{and} \quad \|\uD^2 F(z)\| \le \Delta
+    \end{displaymath}
+    whenever $z \in A$, $U$ is an~open subset of~$\R^m$ containing~$z$, and $F : \R^m \to \R^q$
+    is of class~$2$ on~$U$ with $F(x) = f(x)$ for $x \in A \cap U$; the norms are those of
+    a~linear and of a~bilinear map. Then the following three statements hold.
+
+    First, $\kappa \le \Delta$ for every number~$\kappa$ for which there are $x \in A$, an~open
+    set $U \ni x$, a~map~$F$ as above, and a~function~$b$ satisfying the conditions
+    of~\cite[2.5(1)]{Allard1972} for the second fundamental form of $M_F = \{ (z,F(z)) : z \in U
+    \}$ at $(x,F(x))$, such that
+    \begin{displaymath}
+        \kappa = \sup \bigl( \{0\} \cup \bigl\{ |b(\sigma,\tau)| : \sigma,\tau \in
+        \Tan(M_F,(x,F(x))) ,\, |\sigma| = |\tau| = 1 \bigr\} \bigr) \,.
+    \end{displaymath}
+
+    Second, whenever $0 < \rho \le \Delta^{-1}$, $\boldsymbol\pi\rho \le r$, $y \in \R^{m+q}$, $a
+    \in \R^m$, $\dist(y,M) < \rho$, the point $(a,f(a))$ is a~point of~$M$ nearest to~$y$, and
+    $|a-c| + \boldsymbol\pi\rho \le r$, the point $(a,f(a))$ is the only point of~$M$ nearest
+    to~$y$.
+
+    Third, if $r = \infty$, then $\reach(M) \ge \Delta^{-1}$.
+
+    Here $\boldsymbol\pi$ is the number of~\cite[3.3]{Kolasinski2026hor}, $\dist(y,M)$ is the
+    infimum of $|y-z|$ over $z \in M$, in the extended real numbers, nearest points are those
+    of~\cite[1.7.13]{Federer1969}, and $\reach(M)$ is the reach of~\cite[4.1]{Federer1959}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[3.17]{Kolasinski2026hor} concerns $c \in \R^d$, $0 < r \le \infty$, $f
+    : \cball cr \to \R^{n-d}$ of class~$\cnt{2}$ with $\|\uD f\| \le \gamma$ and $\|\uD^2 f\| \le
+    \Delta$ on $\cball cr$, and the graph~$M$ of~$f$. It asserts $\sup \{ \|\mathbf{b}(M,z)\| : z
+    \in M \} \le \Delta$; the uniqueness of the nearest point in~$M$ of every $y$ with $\dist(y,M)
+    < \rho$ having a~nearest point $(x,f(x))$ with $|x-c| \le r - \boldsymbol\pi\rho$, for $0 <
+    \rho \le \Delta^{-1}$ with $\boldsymbol\pi\rho \le r$; and $\reach(M) \ge \Delta^{-1}$ if $r =
+    \infty$. The Rocq statement differs from it in the following respects.
+
+    The dimensions $d$ and $n-d$ are $m$ and~$q$, and $\R^n$ is $\R^{m+q}$. The ball $\cball
+    c\infty = \R^m$ is the case $r = \infty$ of the set~$A$; the radius~$r$ is an~extended real
+    number, and $|x-c| \le r - \boldsymbol\pi\rho$ is written $|a-c| + \boldsymbol\pi\rho \le r$.
+
+    The differentials of~$f$ at points of~$A$, including the boundary points of a~finite ball, are
+    those of the local extensions~$F$ of class~$2$, and the bounds are imposed on all of them.
+    Since $A$ is the closure of its interior, these differentials are determined by~$f|A$, so that
+    the hypothesis is that of the manuscript. Likewise, the second fundamental form of~$M$ at
+    $(x,f(x))$ is computed as that of the graph~$M_F$ of an~extension over an~open
+    neighbourhood of~$x$; at the boundary points of a~finite ball the manuscript leaves this
+    reading implicit. The supremum of the first conclusion is taken over all such extensions and
+    all such~$b$.
+
+    In the second conclusion the nearest point is given as $(a,f(a))$ with $a \in \R^m$; its
+    membership in~$M$ forces $a \in A$. The uniqueness of the nearest point is stated as the
+    equality of every nearest point with $(a,f(a))$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The space $\R^m \times \R^q$ is $\R^{m+q}$, and $(x,f(x))$ is `mk2_graph_inclusion f x`, built
+    with the block maps; the set~$A$ is `mk2_graph_closed_base c r`. The function~$f$ is a~total
+    function on~$\R^m$; only its values on~$A$ matter. The differentials of the hypothesis are the
+    pairs of a~linear map and a~bilinear map given by `mk2_closed_graph_jet`, through extensions
+    satisfying `mk2_closed_graph_extension`, in which the first and second differentials are given
+    as separate fields. The bounds are written $|\uD F(z)(v)| \le \gamma |v|$ and $|\uD^2
+    F(z)(v,w)| \le \Delta |v| |w|$ for all $v, w \in \R^m$.
+
+    The supremum, the distance, the reach and the comparisons with~$r$ are those of the extended
+    real numbers. The distance is `federer1959_distance` and the reach is `federer1959_reach`, the
+    infimum over $a \in M$ of the supremum of the numbers $s$ with $\oball as \subseteq
+    \Unp(M)$; the uniqueness of the nearest point is `federer1959_unique_nearest`.
+\end{miniremark}

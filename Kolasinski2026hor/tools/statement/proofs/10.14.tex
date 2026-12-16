@@ -1,0 +1,17 @@
+%% proof: 10.14
+%% decls: MK2.SmoothSupportRectifiability :: mk2_10_14_stationary_integral_smooth_rectifiability
+The Rocq proof follows the manuscript (`mk2_10_14_dimensions`). The cases $d = 0$, $d = 1$ and $d = n$
+use the covers by submanifolds of class~$\infty$ constructed in the proof of~10.8
+(`mk2_10_8_zero_smooth_cover`, `mk2_10_8_one_dimensional_straight_arc_cover`,
+`mk2_10_8_full_smooth_cover`).
+
+For $2 \leq d < n$, the set~$A$ is a Borel carrier of~$\|V\|$, and~(1) is
+`mk2_10_7_integral_density_measure_comparison`. The countable rectifiability of~$A$ and the local
+finiteness of $\HM^d \restrict A$ are `mk2_10_14_integral_density_carrier_rectifiable` and
+`mk2_10_14_integral_density_carrier_locally_finite`. The approximate differentiability of order
+$(k,1/2)$ for every~$k$ comes from~\ref{@mk2_10_7_decay_yields_approximate_differentiability@}, in
+the form of~\cite{Santilli2019d} (`mk2_10_7_density_carrier_santilli_models`).
+The theorem~\ref{@mk2_10_13_2_measure@}, which formalises~10.16(b), then gives the cover
+(`mk2_10_14_positive_codimension_of_approximate_differentiability`). The set $\spt \|V\| \without A$
+is $\HM^d$~null by the lower density bound and~\cite[2.10.19(3)]{Federer1969}
+(`mk2_10_8_support_null_remainder`). One countable family serves both conclusions.

@@ -1,0 +1,911 @@
+\pdfoutput=1
+
+\documentclass[a4paper,twoside,leqno]{article}
+
+\input{preambule.tex}
+
+\input{macros.tex}
+
+% Names of Rocq declarations and of files. With the package underscore the
+% character _ is typed directly in their arguments, and lines may break
+% after it.
+\usepackage[strings,nohyphen]{underscore}
+\newcommand{\rocq}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\gap}[1]{{\color{red}\textsf{[Gap: #1]}}}
+\usepackage{array,longtable}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+
+\date{\today}
+
+\title{Blueprint of the formalisation of the adjacent dyadic systems of Hyt{\"o}nen and
+    Kairema in Euclidean space}
+
+\author{Working note}
+
+\begin{document}
+
+% Long names of declarations break only after an underscore.
+\sloppy
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Hyt{\"o}nen and Kairema recall in~\cite[p.~2]{Hytoenen2012} the $3^n$ systems of dyadic cubes
+\begin{displaymath}
+    \bigl\{ 2^{-k} \bigl( [0,1)^n + j + (-1)^k t \bigr) : k \in \Z, j \in \Z^n \bigr\}
+    \quad \text{for $t \in \{ 0, 1/3, 2/3 \}^n$}
+\end{displaymath}
+of~$\R^n$. They state, without proof, that for every ball $B$ there exists a cube $Q$ in at
+least one of these systems such that $B \subseteq \frac{9}{10} Q$ and $\diam Q \le C \diam B$.
+Here $\frac{9}{10} Q$ is understood as the cube concentric with~$Q$ whose side is $9/10$ of
+the side of~$Q$. They are not aware of the original occurrence of these systems and report
+that other authors attribute them to Garnett and Jones, or to Christ. Nothing else of that
+article is used here.
+
+This note proves the statement for closed balls of~$\R^n$ with explicit constants, together
+with the properties that make the systems dyadic. The cubes are products of half-open
+intervals; they are defined in~\ref{def:systems}. Each generation of each system is a partition
+of~$\R^n$, by~\ref{lem:partition}. Each cube of generation~$k$ is the union of $2^{ln}$ disjoint
+cubes of generation $k + l$ of the same system, and two cubes of one system are disjoint or
+one of them contains the other, by~\ref{thm:nested} and~\ref{cor:nested}. The members of a
+family of cubes of one system whose generations are bounded below, in particular of a family
+of cubes contained in a bounded set, lie in pairwise disjoint maximal members,
+by~\ref{lem:maximal} and~\ref{cor:forest}. If $a \in \R^n$ and $0 < r < \infty$, then some
+cube~$Q$ of one of the systems satisfies
+\begin{gather*}
+    \cball ar \subseteq C \bigl( \centre Q, (9/10) \side Q \bigr) \,, \\
+    (60/7) r < \side Q \le (120/7) r \,, \quad
+    \diam Q \le (60/7) n^{1/2} \diam \cball ar \,,
+\end{gather*}
+where $C(c,s)$ denotes the half-open cube with centre~$c$ and side~$s$, and $\centre Q$ and
+$\side Q$ are the centre and the side of~$Q$; this is~\ref{thm:cover}.
+Corollary~\ref{cor:cover} places a larger concentric ball $\cball a{\lambda r}$ in the
+interior of a cube whose side is at most $(120/7) \lambda r$.
+
+These statements are used in the proofs of~\cite[Lemma~6.2]{OpenAI2026}
+and~\cite[Lemma~6.3]{OpenAI2026}. There a finite family of nested dyadic grids is fixed whose
+cubes are half-open and form partitions. A ball is placed in the interior of a cube of one of
+the grids whose side is at most a constant multiple of the radius, and the property is applied
+to a larger concentric ball. Cubes of one grid with a common point and distinct sides are
+strictly nested. The stopping arguments use the maximal cubes of one grid that are contained
+in a bounded set, the cubes of later generations contained in a given cube, and the Lebesgue
+measure of the cubes.
+
+The Rocq formalisation will be the folder \file{HytonenKairema2012}. On 11 December 2026 it
+contains no Rocq file; therefore the headings of the items carry no names of declarations.
+Section~\ref{sec:library} relates the cubes of this note to the dyadic cubes present in the
+folders \file{Giusti2003} and \file{Federer1969}, and lists the differences between this note
+and~\cite[p.~2]{Hytoenen2012}.
+
+\section{The systems of cubes}
+\label{sec:systems}
+
+\begin{miniremark}
+    \label{mr:notation}
+    This section defines half-open cubes and the systems $\cubes(t)$. It shows that a cube
+    determines its centre and its side, computes its diameter and its Lebesgue measure, and
+    proves that each generation of each system is a partition of~$\R^n$. Its last item selects
+    the generation whose side is comparable to a given number.
+
+    Throughout this note, $n$ is a positive integer, $e_1, \ldots, e_n$ is the standard base
+    of~$\R^n$, and
+    \begin{displaymath}
+        x_i = x \bullet e_i \quad \text{for $x \in \R^n$ and $i = 1, \ldots, n$} \,, \quad
+        u = e_1 + \cdots + e_n \,, \quad
+        \Theta = \{ 0, 1/3, 2/3 \} \,.
+    \end{displaymath}
+    The notation follows~\cite[pp.~669--671]{Federer1969}. In particular $\Z$ is the set of
+    integers, $\natp$ is the set of positive integers, $\oball ar$ and $\cball ar$ are the
+    open and the closed ball with centre~$a$ and radius~$r$, and $\LM^n$ is the Lebesgue
+    measure over~$\R^n$. We let $\Z^n = \R^n \cap \{ x : x_i \in \Z \text{ for $i = 1, \ldots,
+    n$} \}$ and $\Theta^n = \R^n \cap \{ x : x_i \in \Theta \text{ for $i = 1, \ldots, n$}
+    \}$. For $y \in \R$ the integer $\lfloor y \rfloor$ is characterised by $\lfloor y \rfloor
+    \le y < \lfloor y \rfloor + 1$. For $k \in \Z$ the number $(-1)^k$ equals $1$ if $k$ is
+    even and $-1$ if $k$ is odd; thus $(-1)^{k+l} = (-1)^k (-1)^l$ for $k, l \in \Z$.
+\end{miniremark}
+
+\begin{lemma}[Half-open cubes]
+    \label{lem:cube}
+    For $c \in \R^n$ and $0 < s < \infty$ let
+    \begin{displaymath}
+        C(c,s) = \R^n \cap \{ x : c_i - s/2 \le x_i < c_i + s/2 \text{ for $i = 1, \ldots, n$}
+        \} \,.
+    \end{displaymath}
+    Suppose $c, d \in \R^n$, $0 < s < \infty$ and $0 < w < \infty$. Then the following
+    statements hold.
+    \begin{enumerate}
+        \item \label{lem:cube:points} If $-1 \le \theta < 1$, then $c + \theta (s/2) u \in
+        C(c,s)$.
+        \item \label{lem:cube:shrink} If $0 < \theta \le 1$, then $C(c, \theta s) \subseteq
+        C(c,s)$.
+        \item \label{lem:cube:diam} The diameter of $C(c,s)$ equals $n^{1/2} s$.
+        \item \label{lem:cube:unique} If $C(c,s) \subseteq C(d,w)$, then $s \le w$. If
+        $C(c,s) = C(d,w)$, then $c = d$ and $s = w$.
+        \item \label{lem:cube:measure} The set $C(c,s)$ is a Borel subset of~$\R^n$, and
+        $\LM^n(C(c,s)) = s^n$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    If $-1 \le \theta < 1$ and $x = c + \theta (s/2) u$, then $x_i = c_i + \theta s/2$ and
+    $c_i - s/2 \le x_i < c_i + s/2$ for $i = 1, \ldots, n$. This
+    proves~\ref{lem:cube:points}. If $0 < \theta \le 1$ and $x \in C(c, \theta s)$, then
+    \begin{displaymath}
+        c_i - s/2 \le c_i - \theta s/2 \le x_i < c_i + \theta s/2 \le c_i + s/2
+        \quad \text{for $i = 1, \ldots, n$} \,.
+    \end{displaymath}
+    This proves~\ref{lem:cube:shrink}.
+
+    If $x, y \in C(c,s)$, then $|x_i - y_i| < s$ for $i = 1, \ldots, n$, hence
+    \begin{displaymath}
+        |x - y|^2 = \textsum{i=1}{n} |x_i - y_i|^2 \le n s^2 \,.
+    \end{displaymath}
+    If $0 \le \theta < 1$, then $c - (s/2) u \in C(c,s)$ and $c + \theta (s/2) u \in C(c,s)$
+    by~\ref{lem:cube:points}, and the distance of these points equals $(1 + \theta) (s/2)
+    |u| = (1 + \theta) n^{1/2} s / 2$. Hence
+    \begin{displaymath}
+        (1 + \theta) n^{1/2} s / 2 \le \diam C(c,s) \le n^{1/2} s
+        \quad \text{whenever $0 \le \theta < 1$} \,,
+    \end{displaymath}
+    and~\ref{lem:cube:diam} follows.
+
+    If $C(c,s) \subseteq C(d,w)$, then $n^{1/2} s = \diam C(c,s) \le \diam C(d,w) = n^{1/2} w$
+    by~\ref{lem:cube:diam}, hence $s \le w$. Suppose $C(c,s) = C(d,w)$. Then $s \le w$ and $w
+    \le s$, hence $s = w$. Since $c - (s/2) u \in C(c,s) = C(d,s)$
+    by~\ref{lem:cube:points}, we find $c_i - s/2 \ge d_i - s/2$ for $i = 1, \ldots, n$.
+    Exchanging $c$ and $d$, we find $d_i \ge c_i$ for $i = 1, \ldots, n$. Hence $c = d$. This
+    proves~\ref{lem:cube:unique}.
+
+    The set $C(c,s)$ is the intersection of the closed sets $\R^n \cap \{ x : x_i \ge c_i -
+    s/2 \}$ and of the open sets $\R^n \cap \{ x : x_i < c_i + s/2 \}$ corresponding to $i =
+    1, \ldots, n$; hence it is a Borel set. By~\cite[2.5.17]{Federer1969},
+    \begin{displaymath}
+        \LM^1 ( \R \cap \{ y : \alpha \le y \le \beta \} ) = \beta - \alpha
+        \quad \text{whenever $- \infty < \alpha < \beta < \infty$} \,.
+    \end{displaymath}
+    If $\beta \in \R$ and $0 < \varepsilon < \infty$, then $\LM^1 ( \{ \beta \} ) \le \LM^1 (
+    \R \cap \{ y : \beta - \varepsilon \le y \le \beta \} ) = \varepsilon$; hence $\LM^1 ( \{
+    \beta \} ) = 0$. Since Borel sets are $\LM^1$ measurable, we infer
+    \begin{equation}
+        \label{eq:cube:interval}
+        \LM^1 ( \R \cap \{ y : \alpha \le y < \beta \} ) = \beta - \alpha
+        \quad \text{whenever $- \infty < \alpha < \beta < \infty$} \,.
+    \end{equation}
+    By~\cite[2.6.5]{Federer1969} the measure $\LM^n$ is the Cartesian product of $n$ factors
+    equal to~$\LM^1$. The set $C(c,s)$ is the Cartesian product of the Borel sets $\R \cap \{ y
+    : c_i - s/2 \le y < c_i + s/2 \}$ corresponding to $i = 1, \ldots, n$. Hence $n - 1$
+    applications of~\cite[2.6.2(2)]{Federer1969} and~\eqref{eq:cube:interval} yield
+    $\LM^n(C(c,s)) = s^n$. This proves~\ref{lem:cube:measure}.
+\end{proof}
+
+\begin{definition}[Centre, side and vertex; the systems]
+    \label{def:systems}
+    Suppose $c \in \R^n$, $0 < s < \infty$ and $Q = C(c,s)$. By~\ref{lem:cube}\ref{lem:cube:unique}
+    the set $Q$ determines $c$ and~$s$. We call
+    \begin{displaymath}
+        \centre Q = c \,, \quad \side Q = s \,, \quad \vertex Q = c - (s/2) u
+    \end{displaymath}
+    the \emph{centre}, the \emph{side} and the \emph{vertex} of~$Q$.
+
+    Suppose $k \in \Z$. For $\tau \in \Theta$ and $i \in \Z$ we define
+    \begin{displaymath}
+        I(\tau,k,i) = \R \cap \bigl\{ y : 2^{-k} \bigl( i + (-1)^k \tau \bigr) \le y < 2^{-k}
+        \bigl( i + 1 + (-1)^k \tau \bigr) \bigr\} \,.
+    \end{displaymath}
+    For $t \in \Theta^n$ and $j \in \Z^n$ we define
+    \begin{displaymath}
+        Q(t,k,j) = \R^n \cap \{ x : x_i \in I(t_i,k,j_i) \text{ for $i = 1, \ldots, n$} \} \,,
+        \quad
+        \cubes(t,k) = \{ Q(t,k,j) : j \in \Z^n \} \,.
+    \end{displaymath}
+    The members of $\cubes(t,k)$ are the \emph{cubes of generation~$k$} of the \emph{system}
+    $\cubes(t) = \bigcup \{ \cubes(t,k) : k \in \Z \}$.
+\end{definition}
+
+\begin{remark*}
+    The set $Q(t,k,j)$ is the cube $2^{-k} ( [0,1)^n + m + (-1)^k t )$
+    of~\cite[p.~2]{Hytoenen2012} with $m = j$, and $\cubes(t)$ is the system $\mathscr{D}^t$
+    of that article. The article does not define the cube $\frac{9}{10} Q$. Here it is
+    understood as $C ( \centre Q, (9/10) \side Q )$ for $Q \in \cubes(t)$.
+\end{remark*}
+
+\begin{lemma}[Parameters and partitions]
+    \label{lem:partition}
+    Suppose $k \in \Z$. Then the following statements hold.
+    \begin{enumerate}
+        \item \label{lem:partition:cube} If $t \in \Theta^n$ and $j \in \Z^n$, then
+        \begin{gather*}
+            Q(t,k,j) = C \bigl( 2^{-k} ( j + (-1)^k t + u/2 ), 2^{-k} \bigr) \,, \\
+            \side{Q(t,k,j)} = 2^{-k} \,, \quad
+            \vertex{Q(t,k,j)} = 2^{-k} ( j + (-1)^k t ) \,, \\
+            \diam Q(t,k,j) = n^{1/2} 2^{-k} \,, \quad
+            \LM^n ( Q(t,k,j) ) = 2^{-kn} \,.
+        \end{gather*}
+        \item \label{lem:partition:interval} If $\tau \in \Theta$, $y \in \R$ and $i \in \Z$,
+        then $y \in I(\tau,k,i)$ if and only if $i = \lfloor 2^k y - (-1)^k \tau \rfloor$.
+        \item \label{lem:partition:space} If $t \in \Theta^n$ and $x \in \R^n$, then there
+        exists exactly one $j \in \Z^n$ with $x \in Q(t,k,j)$.
+        \item \label{lem:partition:injective} If $t, w \in \Theta^n$, $l \in \Z$, $j, m \in
+        \Z^n$ and $Q(t,k,j) = Q(w,l,m)$, then $t = w$, $k = l$ and $j = m$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Suppose $t \in \Theta^n$ and $j \in \Z^n$. Let $s = 2^{-k}$ and $c = 2^{-k} ( j + (-1)^k t
+    + u/2 )$. Then
+    \begin{displaymath}
+        c_i - s/2 = 2^{-k} \bigl( j_i + (-1)^k t_i \bigr) \,, \quad
+        c_i + s/2 = 2^{-k} \bigl( j_i + 1 + (-1)^k t_i \bigr)
+        \quad \text{for $i = 1, \ldots, n$} \,.
+    \end{displaymath}
+    Hence, for $x \in \R^n$ and $i = 1, \ldots, n$, the conditions $x_i \in I(t_i,k,j_i)$ and
+    $c_i - s/2 \le x_i < c_i + s/2$ are equivalent, and $Q(t,k,j) = C(c,s)$. The remaining
+    assertions of~\ref{lem:partition:cube} follow from~\ref{def:systems},
+    \ref{lem:cube}\ref{lem:cube:diam} and~\ref{lem:cube}\ref{lem:cube:measure}.
+
+    Suppose $\tau \in \Theta$, $y \in \R$ and $i \in \Z$. Multiplying by $2^k$, we see that $y
+    \in I(\tau,k,i)$ if and only if
+    \begin{displaymath}
+        i \le 2^k y - (-1)^k \tau < i + 1 \,,
+    \end{displaymath}
+    that is, if and only if $i = \lfloor 2^k y - (-1)^k \tau \rfloor$. This
+    proves~\ref{lem:partition:interval}. If $t \in \Theta^n$, $x \in \R^n$ and $j \in \Z^n$,
+    then by~\ref{lem:partition:interval} we have $x \in Q(t,k,j)$ if and only if $j_i = \lfloor
+    2^k x_i - (-1)^k t_i \rfloor$ for $i = 1, \ldots, n$. This
+    proves~\ref{lem:partition:space}.
+
+    Suppose $t$, $w$, $l$, $j$ and $m$ are as in~\ref{lem:partition:injective}.
+    By~\ref{lem:partition:cube} and~\ref{lem:cube}\ref{lem:cube:unique},
+    \begin{displaymath}
+        2^{-k} = 2^{-l} \,, \quad
+        2^{-k} ( j + (-1)^k t + u/2 ) = 2^{-l} ( m + (-1)^l w + u/2 ) \,.
+    \end{displaymath}
+    Since $2^{-k-1} < 2^{-k}$ for $k \in \Z$, the first equation implies $k = l$. The second
+    equation then yields
+    \begin{displaymath}
+        j_i - m_i = (-1)^k ( w_i - t_i ) \quad \text{for $i = 1, \ldots, n$} \,.
+    \end{displaymath}
+    Here $j_i - m_i \in \Z$ and $| w_i - t_i | \le 2/3 < 1$. Hence $j_i = m_i$ and $t_i =
+    w_i$ for $i = 1, \ldots, n$.
+\end{proof}
+
+\begin{remark*}
+    By~\ref{lem:partition}\ref{lem:partition:space} each $\cubes(t,k)$ is a partition
+    of~$\R^n$: its members are non-empty by~\ref{lem:cube}\ref{lem:cube:points}, distinct
+    members are disjoint, and their union is~$\R^n$.
+    By~\ref{lem:partition}\ref{lem:partition:injective} a member of $\cubes(t)$ belongs to
+    $\cubes(t,k)$ for exactly one $k \in \Z$, and the families $\cubes(t)$ corresponding to
+    distinct $t \in \Theta^n$ are disjoint. Each $\cubes(t)$ is countable, and $\Theta^n$ has
+    $3^n$ members.
+\end{remark*}
+
+\begin{lemma}[Choice of the generation]
+    \label{lem:generation}
+    If $0 < y < \infty$, then there exists exactly one $k \in \Z$ with $2^{-k-1} \le y <
+    2^{-k}$.
+\end{lemma}
+
+\begin{proof}
+    By induction, $2^m \ge m + 1$ for $m \in \nat$; in fact $2^{m+1} = 2 \cdot 2^m \ge 2m + 2
+    \ge m + 2$. Let
+    \begin{displaymath}
+        S = \Z \cap \{ k : y < 2^{-k} \} \,.
+    \end{displaymath}
+    If $m \in \nat$ and $m + 1 > y$, then $2^m \ge m + 1 > y$ and $-m \in S$; hence $S$ is
+    non-empty. If $k \in S$ and $k \ge 0$, then $k + 1 \le 2^k < 1/y$; hence $S$ is bounded
+    above. Let $k$ be the largest member of~$S$. Then $y < 2^{-k}$, and $k + 1 \notin S$
+    implies $2^{-k-1} \le y$. If also $l \in \Z$ and $2^{-l-1} \le y < 2^{-l}$, then $l \in
+    S$, hence $l \le k$. The inequality $l < k$ would imply $2^{-l-1} \ge 2^{-k} > y$. Hence
+    $l = k$.
+\end{proof}
+
+\section{Nestedness}
+\label{sec:nested}
+
+\begin{miniremark}
+    \label{mr:nested}
+    This section proves that each system $\cubes(t)$ is nested. The left end point of an
+    interval of generation~$k$ is the left end point of an interval of generation $k + 1$ of
+    the same one-dimensional system, because
+    \begin{displaymath}
+        2^{-k} \bigl( i + (-1)^k \tau \bigr) = 2^{-k-1} \bigl( m + (-1)^{k+1} \tau \bigr)
+        \quad \text{with $m = 2 i + (-1)^k 3 \tau$} \,,
+    \end{displaymath}
+    and $m$ is an integer since $3 \tau \in \{ 0, 1, 2 \}$. For even $k$ and $i = 0$ these
+    are the identities $2/3 = 1 - 1/3$ and $4/3 = 2 - 2/3$. The alternating sign $(-1)^k$ in
+    the definition of the systems is needed for this. Lemma~\ref{lem:refine} treats $l$
+    generations at once by means of the integers $N(l) = (2^l - (-1)^l)/3$
+    of~\ref{lem:N}. Theorem~\ref{thm:nested} is the corresponding statement in~$\R^n$; it
+    describes the cubes of generation $k + l$ contained in a cube of generation~$k$ through
+    the vertex and the side of that cube. Corollary~\ref{cor:nested} states that two cubes
+    of one system are disjoint or nested. Lemma~\ref{lem:maximal} and~\ref{cor:forest}
+    construct the maximal members of a family of cubes of one system. In the language
+    of~\cite[Lemma~6.3]{OpenAI2026}, the maximal members are the roots of a dyadic forest,
+    and the cubes $Q(t,k+l,m+q)$ of~\ref{thm:nested}\ref{thm:nested:union} are the
+    descendants of $Q(t,k,j)$.
+\end{miniremark}
+
+\begin{lemma}[The integers $N(l)$]
+    \label{lem:N}
+    Suppose $N : \nat \to \Z$ satisfies $N(0) = 0$ and $N(l+1) = 2 N(l) + (-1)^l$ for $l \in
+    \nat$. Then
+    \begin{displaymath}
+        3 N(l) = 2^l - (-1)^l \quad \text{for $l \in \nat$} \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    The equation holds for $l = 0$. If it holds for some $l \in \nat$, then
+    \begin{displaymath}
+        3 N(l+1) = 2 \bigl( 2^l - (-1)^l \bigr) + 3 (-1)^l = 2^{l+1} + (-1)^l = 2^{l+1} -
+        (-1)^{l+1} \,.
+    \end{displaymath}
+    The assertion follows by induction.
+\end{proof}
+
+\begin{lemma}[Refinement of intervals]
+    \label{lem:refine}
+    Suppose $\tau \in \Theta$, $k \in \Z$, $i \in \Z$, $l \in \nat$, $N$ is as
+    in~\ref{lem:N}, and
+    \begin{displaymath}
+        m = 2^l i + (-1)^k 3 \tau N(l) \,, \quad
+        \alpha = 2^{-k} \bigl( i + (-1)^k \tau \bigr) \,.
+    \end{displaymath}
+    Then $m \in \Z$ and the following statements hold.
+    \begin{enumerate}
+        \item \label{lem:refine:formula} If $q \in \Z$, then $I(\tau,k+l,m+q) = \R \cap \{ y :
+        \alpha + q 2^{-k-l} \le y < \alpha + (q+1) 2^{-k-l} \}$.
+        \item \label{lem:refine:meet} If $p \in \Z$ and $I(\tau,k+l,p) \cap I(\tau,k,i) \ne
+        \varnothing$, then $0 \le p - m \le 2^l - 1$.
+        \item \label{lem:refine:union} The interval $I(\tau,k,i)$ equals $\bigcup \{
+        I(\tau,k+l,m+q) : q \in \Z, 0 \le q \le 2^l - 1 \}$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Since $3 \tau \in \{ 0, 1, 2 \}$, we have $m \in \Z$. Since $(-1)^{k+l} = (-1)^k
+    (-1)^l$, we infer from~\ref{lem:N} that
+    \begin{displaymath}
+        m + (-1)^{k+l} \tau
+        = 2^l i + (-1)^k \tau \bigl( 3 N(l) + (-1)^l \bigr)
+        = 2^l \bigl( i + (-1)^k \tau \bigr) \,.
+    \end{displaymath}
+    Hence
+    \begin{equation}
+        \label{eq:refine:endpoint}
+        2^{-k-l} \bigl( m + q + (-1)^{k+l} \tau \bigr) = \alpha + q 2^{-k-l}
+        \quad \text{for $q \in \Z$} \,.
+    \end{equation}
+    Applying~\eqref{eq:refine:endpoint} to $q$ and to $q + 1$, we
+    obtain~\ref{lem:refine:formula} from~\ref{def:systems}. By~\ref{def:systems},
+    \begin{equation}
+        \label{eq:refine:parent}
+        I(\tau,k,i) = \R \cap \{ y : \alpha \le y < \alpha + 2^{-k} \} \,.
+    \end{equation}
+
+    Suppose $p \in \Z$ and $y \in I(\tau,k+l,p) \cap I(\tau,k,i)$, and let $q = p - m$.
+    By~\ref{lem:refine:formula} and~\eqref{eq:refine:parent},
+    \begin{displaymath}
+        \alpha + q 2^{-k-l} \le y < \alpha + 2^{-k} \,, \quad
+        \alpha \le y < \alpha + (q+1) 2^{-k-l} \,.
+    \end{displaymath}
+    The first chain yields $q < 2^l$, the second yields $q + 1 > 0$. Since $q \in \Z$, we
+    infer $0 \le q \le 2^l - 1$. This proves~\ref{lem:refine:meet}.
+
+    If $q \in \Z$, $0 \le q \le 2^l - 1$ and $y \in I(\tau,k+l,m+q)$, then
+    by~\ref{lem:refine:formula}
+    \begin{displaymath}
+        \alpha \le \alpha + q 2^{-k-l} \le y < \alpha + (q+1) 2^{-k-l} \le \alpha + 2^l
+        2^{-k-l} = \alpha + 2^{-k} \,,
+    \end{displaymath}
+    hence $y \in I(\tau,k,i)$ by~\eqref{eq:refine:parent}. Conversely, suppose $y \in
+    I(\tau,k,i)$. By~\ref{lem:partition}\ref{lem:partition:interval}, applied with $k + l$
+    in place of~$k$, there exists $p \in \Z$ with $y \in I(\tau,k+l,p)$.
+    By~\ref{lem:refine:meet} the integer $q = p - m$ satisfies $0 \le q \le 2^l - 1$, and $y
+    \in I(\tau,k+l,m+q)$. This proves~\ref{lem:refine:union}.
+\end{proof}
+
+\begin{theorem}[Nestedness]
+    \label{thm:nested}
+    Suppose $t \in \Theta^n$, $k \in \Z$, $j \in \Z^n$, $l \in \nat$, $N$ is as
+    in~\ref{lem:N}, and
+    \begin{displaymath}
+        m = 2^l j + (-1)^k N(l) 3 t \,, \quad
+        A = \Z^n \cap \{ q : 0 \le q_i \le 2^l - 1 \text{ for $i = 1, \ldots, n$} \} \,.
+    \end{displaymath}
+    Then $m \in \Z^n$ and the following statements hold.
+    \begin{enumerate}
+        \item \label{thm:nested:vertex} If $q \in \Z^n$, then $\vertex{Q(t,k+l,m+q)} =
+        \vertex{Q(t,k,j)} + 2^{-k-l} q$.
+        \item \label{thm:nested:union} The cube $Q(t,k,j)$ equals $\bigcup \{ Q(t,k+l,m+q) :
+        q \in A \}$. The cubes $Q(t,k+l,m+q)$ corresponding to distinct $q \in A$ are
+        distinct and disjoint, and $A$ has $2^{ln}$ members.
+        \item \label{thm:nested:meet} If $p \in \Z^n$ and $Q(t,k+l,p) \cap Q(t,k,j) \ne
+        \varnothing$, then $p - m \in A$ and $Q(t,k+l,p) \subseteq Q(t,k,j)$.
+        \item \label{thm:nested:parent} If $p \in \Z^n$, then there exists exactly one $h \in
+        \Z^n$ with $Q(t,k+l,p) \subseteq Q(t,k,h)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    For $i = 1, \ldots, n$ we have $3 t_i \in \{ 0, 1, 2 \}$ and
+    \begin{displaymath}
+        m_i = 2^l j_i + (-1)^k 3 t_i N(l) \,;
+    \end{displaymath}
+    hence $m \in \Z^n$, and \ref{lem:refine} applies with $\tau$, $i$, $m$ replaced by $t_i$,
+    $j_i$, $m_i$. Suppose $q \in \Z^n$. By~\ref{lem:partition}\ref{lem:partition:cube},
+    applied with $k + l$ in place of~$k$, and by~\ref{lem:refine}\eqref{eq:refine:endpoint},
+    \begin{displaymath}
+        \vertex{Q(t,k+l,m+q)} \bullet e_i
+        = 2^{-k-l} \bigl( m_i + q_i + (-1)^{k+l} t_i \bigr)
+        = 2^{-k} \bigl( j_i + (-1)^k t_i \bigr) + q_i 2^{-k-l}
+    \end{displaymath}
+    for $i = 1, \ldots, n$. In view of~\ref{lem:partition}\ref{lem:partition:cube} this
+    proves~\ref{thm:nested:vertex}.
+
+    Suppose $x \in \R^n$. By~\ref{def:systems}
+    and~\ref{lem:refine}\ref{lem:refine:union}, we have $x \in Q(t,k,j)$ if and only if for
+    each $i \in \{ 1, \ldots, n \}$ there exists $q_i \in \Z$ with $0 \le q_i \le 2^l - 1$ and
+    $x_i \in I(t_i,k+l,m_i+q_i)$; that is, if and only if $x \in Q(t,k+l,m+q)$ for some $q
+    \in A$. If $q, r \in A$ and $q \ne r$, then $Q(t,k+l,m+q) \cap Q(t,k+l,m+r) =
+    \varnothing$ by~\ref{lem:partition}\ref{lem:partition:space}, and both cubes are
+    non-empty by~\ref{lem:cube}\ref{lem:cube:points}, hence distinct. The set $A$ is the
+    Cartesian product of $n$ sets with $2^l$ members. This proves~\ref{thm:nested:union}.
+
+    Suppose $p \in \Z^n$ and $x \in Q(t,k+l,p) \cap Q(t,k,j)$. For $i = 1, \ldots, n$ we have
+    $x_i \in I(t_i,k+l,p_i) \cap I(t_i,k,j_i)$, hence $0 \le p_i - m_i \le 2^l - 1$
+    by~\ref{lem:refine}\ref{lem:refine:meet}. Thus $p - m \in A$, and $Q(t,k+l,p) \subseteq
+    Q(t,k,j)$ by~\ref{thm:nested:union}. This proves~\ref{thm:nested:meet}.
+
+    Suppose $p \in \Z^n$. By~\ref{lem:cube}\ref{lem:cube:points} there exists $x \in
+    Q(t,k+l,p)$, and by~\ref{lem:partition}\ref{lem:partition:space} there exists $h \in \Z^n$
+    with $x \in Q(t,k,h)$. Applying~\ref{thm:nested:meet} with $h$ in place of~$j$, we obtain
+    $Q(t,k+l,p) \subseteq Q(t,k,h)$. If also $g \in \Z^n$ and $Q(t,k+l,p) \subseteq
+    Q(t,k,g)$, then $x \in Q(t,k,h) \cap Q(t,k,g)$, and $g = h$
+    by~\ref{lem:partition}\ref{lem:partition:space}. This proves~\ref{thm:nested:parent}.
+\end{proof}
+
+\begin{remark*}
+    For $l = 1$ we have $N(1) = 1$ and $m = 2 j + (-1)^k 3 t$, and
+    \ref{thm:nested}\ref{thm:nested:union} states that $Q(t,k,j)$ is the union of the $2^n$
+    disjoint cubes $Q(t,k+1,m+q)$ corresponding to $q \in \Z^n$ with $q_i \in \{ 0, 1 \}$ for
+    $i = 1, \ldots, n$. By~\ref{lem:partition}\ref{lem:partition:cube} each of them has
+    $\LM^n$ measure $2^{-n} \LM^n(Q(t,k,j))$. By~\ref{thm:nested}\ref{thm:nested:parent} with
+    $l = 1$, every cube of generation $k + 1$ of $\cubes(t)$ is contained in exactly one cube
+    of generation~$k$ of $\cubes(t)$.
+\end{remark*}
+
+\begin{corollary}[Disjoint or nested]
+    \label{cor:nested}
+    Suppose $t \in \Theta^n$, $k, l \in \Z$, $Q \in \cubes(t,k)$, $R \in \cubes(t,l)$ and $Q
+    \cap R \ne \varnothing$. Then the following statements hold.
+    \begin{enumerate}
+        \item \label{cor:nested:inclusion} If $k \le l$, then $R \subseteq Q$.
+        \item \label{cor:nested:equal} If $k = l$, then $R = Q$.
+        \item \label{cor:nested:generation} If $R \subseteq Q$, then $k \le l$. If $R \subseteq
+        Q$ and $R \ne Q$, then $k < l$ and $\side R \le \side Q / 2$.
+    \end{enumerate}
+    In particular, any two members of $\cubes(t)$ are disjoint or one of them contains the
+    other.
+\end{corollary}
+
+\begin{proof}
+    Choose $j, p \in \Z^n$ with $Q = Q(t,k,j)$ and $R = Q(t,l,p)$. If $k \le l$, then $l - k
+    \in \nat$, and \ref{thm:nested}\ref{thm:nested:meet}, applied with $l - k$ in place
+    of~$l$, yields $R \subseteq Q$. This proves~\ref{cor:nested:inclusion}. If $k = l$,
+    then~\ref{cor:nested:inclusion} and~\ref{cor:nested:inclusion} with $Q$ and $R$
+    exchanged yield $R \subseteq Q$ and $Q \subseteq R$. This proves~\ref{cor:nested:equal}.
+
+    Suppose $R \subseteq Q$. If $l < k$, then $Q \subseteq R$ by~\ref{cor:nested:inclusion}
+    with $Q$ and $R$ exchanged, hence $Q(t,k,j) = Q(t,l,p)$, and $k = l$
+    by~\ref{lem:partition}\ref{lem:partition:injective}, a contradiction. Hence $k \le l$. If
+    additionally $R \ne Q$, then $k \ne l$ by~\ref{cor:nested:equal}, hence $k + 1 \le l$ and
+    $\side R = 2^{-l} \le 2^{-k-1} = \side Q / 2$
+    by~\ref{lem:partition}\ref{lem:partition:cube}. This
+    proves~\ref{cor:nested:generation}. The last assertion follows
+    from~\ref{cor:nested:inclusion}, since $k \le l$ or $l \le k$.
+\end{proof}
+
+\begin{lemma}[Maximal cubes]
+    \label{lem:maximal}
+    Suppose $t \in \Theta^n$, $G \subseteq \cubes(t)$, $k_0 \in \Z$, and $G \cap \cubes(t,k)
+    = \varnothing$ whenever $k \in \Z$ and $k < k_0$. Let
+    \begin{displaymath}
+        M = G \cap \{ Q : \text{$R = Q$ whenever $R \in G$ and $Q \subseteq R$} \} \,.
+    \end{displaymath}
+    Then the following statements hold.
+    \begin{enumerate}
+        \item \label{lem:maximal:exists} Each member of $G$ is contained in exactly one member
+        of~$M$.
+        \item \label{lem:maximal:disjoint} Distinct members of $M$ are disjoint.
+        \item \label{lem:maximal:union} The sets $\bigcup G$ and $\bigcup M$ are equal.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    The members of $\cubes(t)$ are non-empty by~\ref{lem:cube}\ref{lem:cube:points}. Hence
+    two members of $\cubes(t)$ one of which contains the other have a non-empty intersection,
+    and \ref{cor:nested} applies to them. If $R, S \in M$ and $R \cap S \ne \varnothing$, then
+    $R \subseteq S$ or $S \subseteq R$ by~\ref{cor:nested}, hence $R = S$ by the definition
+    of~$M$. This proves~\ref{lem:maximal:disjoint}.
+
+    Suppose $Q \in G$, and let $k \in \Z$ with $Q \in \cubes(t,k)$. Let
+    \begin{displaymath}
+        L = \Z \cap \{ l : \text{$Q \subseteq R$ for some $R \in G \cap \cubes(t,l)$} \} \,.
+    \end{displaymath}
+    Then $k \in L$. If $l \in L$, then $l \ge k_0$ by the hypothesis on~$G$, and $l \le k$
+    by~\ref{cor:nested}\ref{cor:nested:generation}. Hence $L$ is a non-empty finite set of
+    integers. Let $l$ be its least member, and choose $R \in G \cap \cubes(t,l)$ with $Q
+    \subseteq R$. Suppose $S \in G$ and $R \subseteq S$, and let $p \in \Z$ with $S \in
+    \cubes(t,p)$. Then $Q \subseteq S$, hence $p \in L$ and $l \le p$. Moreover $p \le l$
+    by~\ref{cor:nested}\ref{cor:nested:generation}. Hence $p = l$, and $S = R$
+    by~\ref{cor:nested}\ref{cor:nested:equal}. Thus $R \in M$. If $R$ and $S$ are members of
+    $M$ containing~$Q$, then $R \cap S \ne \varnothing$, and $R = S$
+    by~\ref{lem:maximal:disjoint}. This proves~\ref{lem:maximal:exists}.
+    Since $M \subseteq G$, \ref{lem:maximal:union} follows from~\ref{lem:maximal:exists}.
+\end{proof}
+
+\begin{corollary}[Maximal cubes in a bounded set]
+    \label{cor:forest}
+    Suppose $t \in \Theta^n$, $0 < \rho < \infty$, $W \subseteq \cball 0\rho$, and
+    \begin{displaymath}
+        G = \cubes(t) \cap \{ Q : Q \subseteq W \} \,, \quad
+        M = G \cap \{ Q : \text{$R = Q$ whenever $R \in G$ and $Q \subseteq R$} \} \,.
+    \end{displaymath}
+    Then each member of $G$ is contained in exactly one member of~$M$, and distinct members
+    of~$M$ are disjoint.
+\end{corollary}
+
+\begin{proof}
+    By~\ref{lem:generation} there exists $k_0 \in \Z$ with $2 \rho < 2^{-k_0}$. If $k \in
+    \Z$ and $Q \in G \cap \cubes(t,k)$, then by~\ref{lem:partition}\ref{lem:partition:cube}
+    \begin{displaymath}
+        2^{-k} \le n^{1/2} 2^{-k} = \diam Q \le \diam \cball 0\rho \le 2 \rho < 2^{-k_0} \,,
+    \end{displaymath}
+    hence $k > k_0$. Thus $G$ and $k_0$ satisfy the hypotheses of~\ref{lem:maximal}.
+\end{proof}
+
+\section{The covering property}
+\label{sec:cover}
+
+\begin{miniremark}
+    \label{mr:cover}
+    This section proves the covering property. For $k \in \Z$ and $\tau \in \Theta$ the end
+    points of the intervals $I(\tau,k,i)$ corresponding to $i \in \Z$ are the numbers $2^{-k}
+    ( i + (-1)^k \tau )$. End points belonging to different members of~$\Theta$ are at
+    least $2^{-k}/3$ apart, by~\ref{lem:separation}. Hence an interval of length $2r <
+    (7/30) 2^{-k}$ comes within distance $2^{-k}/20$ of such end points for at most one
+    member of~$\Theta$, since $7/30 + 2/20 = 1/3$. For each of the two other members
+    of~$\Theta$, the interval of generation~$k$ containing the centre contains the given
+    interval together with a margin $2^{-k}/20$ on each side; this
+    is~\ref{lem:onedim}. Theorem~\ref{thm:cover} applies~\ref{lem:onedim} to each coordinate
+    of the centre of the ball and chooses the generation by~\ref{lem:generation}.
+    Corollary~\ref{cor:cover} is the version for a larger concentric ball, which is the form
+    used in the proof of~\cite[Lemma~6.2]{OpenAI2026}.
+\end{miniremark}
+
+\begin{lemma}[Separation of end points]
+    \label{lem:separation}
+    If $k \in \Z$, $\tau, \omega \in \Theta$, $\tau \ne \omega$ and $i, m \in \Z$, then
+    \begin{displaymath}
+        \bigl| 2^{-k} \bigl( i + (-1)^k \tau \bigr) - 2^{-k} \bigl( m + (-1)^k \omega \bigr)
+        \bigr| \ge 2^{-k}/3 \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Let $z = 3 (i - m) + (-1)^k 3 (\tau - \omega)$. Then $z \in \Z$, since $3 \tau, 3 \omega
+    \in \{ 0, 1, 2 \}$, and
+    \begin{displaymath}
+        2^{-k} \bigl( i + (-1)^k \tau \bigr) - 2^{-k} \bigl( m + (-1)^k \omega \bigr) = 2^{-k}
+        z / 3 \,.
+    \end{displaymath}
+    Since $\tau \ne \omega$, we have $(-1)^k 3 (\tau - \omega) \in \{ -2, -1, 1, 2 \}$. If
+    $z = 0$, then $(-1)^k 3 (\tau - \omega) = 3 (m - i)$ would be an integral multiple
+    of~$3$, which is not the case. Hence $z \ne 0$ and $|z| \ge 1$.
+\end{proof}
+
+\begin{lemma}[Covering in dimension one]
+    \label{lem:onedim}
+    Suppose $k \in \Z$, $y \in \R$, $0 \le r < \infty$ and $60 r < 7 \cdot 2^{-k}$. Then there
+    exists $\omega \in \Theta$ such that
+    \begin{displaymath}
+        2^{-k} \bigl( i + (-1)^k \tau \bigr) + 2^{-k}/20 < y - r \,, \quad
+        y + r < 2^{-k} \bigl( i + 1 + (-1)^k \tau \bigr) - 2^{-k}/20
+    \end{displaymath}
+    whenever $\tau \in \Theta$, $\tau \ne \omega$, $i \in \Z$ and $y \in I(\tau,k,i)$.
+\end{lemma}
+
+\begin{proof}
+    Let $s = 2^{-k}$ and
+    \begin{displaymath}
+        E = \Theta \cap \bigl\{ \tau : \text{$\bigl| s \bigl( i + (-1)^k \tau \bigr) - y
+        \bigr| \le r + s/20$ for some $i \in \Z$} \bigr\} \,.
+    \end{displaymath}
+    Suppose $\tau, \omega \in E$ and $\tau \ne \omega$. Choose $i, m \in \Z$ with $| s ( i +
+    (-1)^k \tau ) - y | \le r + s/20$ and $| s ( m + (-1)^k \omega ) - y | \le r + s/20$.
+    By~\ref{lem:separation} and the hypothesis $2 r < 7 s / 30$,
+    \begin{displaymath}
+        s/3 \le \bigl| s \bigl( i + (-1)^k \tau \bigr) - s \bigl( m + (-1)^k \omega \bigr)
+        \bigr| \le 2 r + s/10 < 7s/30 + 3s/30 = s/3 \,,
+    \end{displaymath}
+    a contradiction. Hence $E$ has at most one member, and there exists $\omega \in \Theta$
+    with $E \subseteq \{ \omega \}$.
+
+    Suppose $\tau \in \Theta$, $\tau \ne \omega$, $i \in \Z$ and $y \in I(\tau,k,i)$, and let
+    $\alpha = s ( i + (-1)^k \tau )$. Then $\alpha \le y < \alpha + s$
+    by~\ref{def:systems}, and $\alpha + s = s ( i + 1 + (-1)^k \tau )$. Since $\tau \notin
+    E$, we infer
+    \begin{displaymath}
+        y - \alpha = | \alpha - y | > r + s/20 \,, \quad
+        \alpha + s - y = | \alpha + s - y | > r + s/20 \,.
+    \end{displaymath}
+    These are the asserted inequalities.
+\end{proof}
+
+\begin{theorem}[Covering property]
+    \label{thm:cover}
+    Suppose $a \in \R^n$, $0 < r < \infty$, $k \in \Z$ and $60 r < 7 \cdot 2^{-k}$. Then there
+    exist $t \in \Theta^n$ and $j \in \Z^n$ such that $Q = Q(t,k,j)$ satisfies
+    \begin{equation}
+        \label{eq:cover:inclusion}
+        \begin{aligned}
+            \cball ar
+            & \subseteq \R^n \cap \{ x : | x_i - \centre Q \bullet e_i | < (9/20) \side Q
+            \text{ for $i = 1, \ldots, n$} \} \\
+            & \subseteq C \bigl( \centre Q, (9/10) \side Q \bigr)
+            \subseteq Q \,.
+        \end{aligned}
+    \end{equation}
+    If additionally $2^{-k-1} \le (60/7) r$, then
+    \begin{equation}
+        \label{eq:cover:size}
+        (60/7) r < \side Q \le (120/7) r \,, \quad
+        \diam Q \le (60/7) n^{1/2} \diam \cball ar \,.
+    \end{equation}
+\end{theorem}
+
+\begin{proof}
+    Let $s = 2^{-k}$. For $i = 1, \ldots, n$ we apply~\ref{lem:onedim} with $y = a_i$ to
+    obtain $\omega_i \in \Theta$, and we choose $t_i \in \Theta$ with $t_i \ne \omega_i$. Let
+    $t \in \Theta^n$ be the point with coordinates $t_1, \ldots, t_n$.
+    By~\ref{lem:partition}\ref{lem:partition:space} there exists $j \in \Z^n$ with $a \in
+    Q(t,k,j)$. Let $Q = Q(t,k,j)$ and $c = \centre Q$.
+    By~\ref{lem:partition}\ref{lem:partition:cube}, $\side Q = s$ and
+    \begin{displaymath}
+        c_i - s/2 = 2^{-k} \bigl( j_i + (-1)^k t_i \bigr) \,, \quad
+        c_i + s/2 = 2^{-k} \bigl( j_i + 1 + (-1)^k t_i \bigr)
+        \quad \text{for $i = 1, \ldots, n$} \,.
+    \end{displaymath}
+    Since $a_i \in I(t_i,k,j_i)$ and $t_i \ne \omega_i$, \ref{lem:onedim} yields
+    \begin{equation}
+        \label{eq:cover:margin}
+        c_i - 9s/20 < a_i - r \,, \quad a_i + r < c_i + 9s/20
+        \quad \text{for $i = 1, \ldots, n$} \,.
+    \end{equation}
+    If $x \in \cball ar$, then $| x_i - a_i | \le | x - a | \le r$, hence $| x_i - c_i | <
+    9s/20$ for $i = 1, \ldots, n$ by~\eqref{eq:cover:margin}. This is the first inclusion
+    of~\eqref{eq:cover:inclusion}. If $x \in \R^n$ and $| x_i - c_i | < 9s/20$ for $i = 1,
+    \ldots, n$, then $x \in C(c, 9s/10)$ by the definition in~\ref{lem:cube}. This is the
+    second inclusion. The third inclusion holds by~\ref{lem:cube}\ref{lem:cube:shrink},
+    since $Q = C(c,s)$.
+
+    Suppose $2^{-k-1} \le (60/7) r$. Then $(60/7) r < s \le (120/7) r$ by the hypotheses.
+    If $x, y \in \cball ar$, then $| x - y | \le 2r$; moreover $a - r e_1 \in \cball ar$, $a +
+    r e_1 \in \cball ar$ and $| (a + r e_1) - (a - r e_1) | = 2r$. Hence $\diam \cball ar =
+    2r$, and by~\ref{lem:partition}\ref{lem:partition:cube}
+    \begin{displaymath}
+        \diam Q = n^{1/2} s \le (120/7) n^{1/2} r = (60/7) n^{1/2} \diam \cball ar \,.
+        \qedhere
+    \end{displaymath}
+\end{proof}
+
+\begin{remark*}
+    By~\ref{lem:generation} with $y = (60/7) r$, for each $r$ with $0 < r < \infty$ there
+    exists exactly one $k \in \Z$ satisfying both hypotheses of~\ref{thm:cover}, namely
+    $2^{-k-1} \le (60/7) r < 2^{-k}$. Thus the statement of~\cite[p.~2]{Hytoenen2012} holds
+    for closed balls with $C = (60/7) n^{1/2}$.
+\end{remark*}
+
+\begin{corollary}[Covering of a larger concentric ball]
+    \label{cor:cover}
+    Suppose $a \in \R^n$, $0 < r < \infty$ and $1 \le \lambda < \infty$. Then there exist $t
+    \in \Theta^n$, $k \in \Z$ and $j \in \Z^n$ such that $Q = Q(t,k,j)$ satisfies
+    \begin{gather}
+        \label{eq:corcover:inclusion}
+        \cball ar \subseteq \cball a{\lambda r} \subseteq C \bigl( \centre Q, (9/10) \side Q
+        \bigr) \cap \Int Q \,, \\
+        \label{eq:corcover:size}
+        (60/7) \lambda r < \side Q \le (120/7) \lambda r \,, \\
+        \label{eq:corcover:room}
+        \oball x{(\lambda - 1) r + \side Q / 20} \subseteq Q
+        \quad \text{whenever $x \in \cball ar$} \,.
+    \end{gather}
+\end{corollary}
+
+\begin{proof}
+    By~\ref{lem:generation} there exists $k \in \Z$ with $2^{-k-1} \le (60/7) \lambda r <
+    2^{-k}$. We apply~\ref{thm:cover} with $r$ replaced by $\lambda r$ to obtain $t \in
+    \Theta^n$ and $j \in \Z^n$, and we let $Q = Q(t,k,j)$, $c = \centre Q$, $s = \side Q$ and
+    \begin{displaymath}
+        V = \R^n \cap \{ x : | x_i - c_i | < 9s/20 \text{ for $i = 1, \ldots, n$} \} \,.
+    \end{displaymath}
+    Then~\eqref{eq:corcover:size} holds by~\ref{thm:cover}\eqref{eq:cover:size}, and
+    \begin{displaymath}
+        \cball ar \subseteq \cball a{\lambda r} \subseteq V \subseteq C(c, 9s/10) \subseteq
+        Q
+    \end{displaymath}
+    by~\ref{thm:cover}\eqref{eq:cover:inclusion} and $\lambda \ge 1$. The set $V$ is open,
+    since it is a finite intersection of preimages of open subsets of~$\R$ under the
+    continuous maps $[ \R^n \ni x \mapsto x_i ]$. Hence $V \subseteq \Int Q$,
+    and~\eqref{eq:corcover:inclusion} follows.
+
+    Suppose $x \in \cball ar$, $y \in \R^n$, $| y - x | < (\lambda - 1) r + s/20$ and $i \in
+    \{ 1, \ldots, n \}$. The points $a + \lambda r e_i$ and $a - \lambda r e_i$ belong to
+    $\cball a{\lambda r} \subseteq V$, hence $| a_i + \lambda r - c_i | < 9s/20$ and $| a_i
+    - \lambda r - c_i | < 9s/20$, and therefore
+    \begin{displaymath}
+        | a_i - c_i | + \lambda r < 9s/20 \,.
+    \end{displaymath}
+    Since $| y_i - x_i | \le | y - x |$ and $| x_i - a_i | \le | x - a | \le r$, we infer
+    \begin{displaymath}
+        | y_i - c_i | \le | y_i - x_i | + | x_i - a_i | + | a_i - c_i |
+        < (\lambda - 1) r + s/20 + r + 9s/20 - \lambda r = s/2 \,.
+    \end{displaymath}
+    Hence $c_i - s/2 < y_i < c_i + s/2$ for $i = 1, \ldots, n$, and $y \in C(c,s) = Q$. This
+    proves~\eqref{eq:corcover:room}.
+\end{proof}
+
+\begin{remark*}
+    In the proof of~\cite[Lemma~6.2]{OpenAI2026} a cube of one of the grids is chosen which
+    contains a given ball in its interior and whose side is at most a constant multiple of
+    the radius of that ball. In~\ref{cor:cover}, with $\lambda r$ equal to that radius, the
+    cube $Q$ has these properties with the constant $120/7$. If two cubes $Q$ and $R$ of one
+    system $\cubes(t)$ contain a common point and $\side R < \side Q$, then $R \subseteq Q$
+    and $R \ne Q$ by~\ref{cor:nested}\ref{cor:nested:inclusion}
+    and~\ref{lem:partition}\ref{lem:partition:cube}; this is the strict nesting used in the
+    proof of~\cite[Lemma~6.3]{OpenAI2026}.
+\end{remark*}
+
+\section{Relation to the library and to the source}
+\label{sec:library}
+
+\begin{miniremark}
+    \label{mr:library}
+    This section relates the cubes of this note to the dyadic cubes which the Rocq library
+    contains on 11 December 2026, names the declarations that can be reused, and lists the
+    differences between this note and~\cite[p.~2]{Hytoenen2012}. It contains no further
+    mathematical statement.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{mr:giusti}
+    The files of the folder \file{Giusti2003/theories} named in Table~\ref{tab:reuse}
+    formalise the dyadic subdivision of one half-open cube,
+    for~\cite[Theorem~2.10]{Giusti2003}. For a
+    vertex $o \in \R^n$ (\rocq{corner}) and a side $s$ with $0 < s < \infty$ (\rocq{side}),
+    the set \rocq{giusti_calderon_zygmund_domain} is the cube $C(o + (s/2) u, s)$
+    of~\ref{lem:cube}. For $l \in \nat$ and a function $q$ on $\{ 1, \ldots, n \}$ with
+    values in $\nat$, the set \rocq{giusti_calderon_zygmund_cube} consists of all $x \in \R^n$
+    such that $q_i < 2^l$ and $o_i + q_i 2^{-l} s \le x_i < o_i + (q_i + 1) 2^{-l} s$ for $i
+    = 1, \ldots, n$. If $Q = Q(t,k,j)$, $o = \vertex Q$ and $s = \side Q = 2^{-k}$, then
+    by~\ref{thm:nested}\ref{thm:nested:vertex} and~\ref{lem:partition}\ref{lem:partition:cube}
+    this set is the cube $Q(t,k+l,m+q)$ of~\ref{thm:nested}\ref{thm:nested:union} whenever
+    $q \in A$, and it is empty otherwise. Thus,
+    by~\ref{thm:nested}\ref{thm:nested:union} and~\ref{thm:nested}\ref{thm:nested:meet}, the
+    non-empty cells of the library with root~$Q$ are the cubes of $\cubes(t)$ of generation
+    at least~$k$ contained in~$Q$. For $t = 0$, $k = 0$ and $j = 0$ they are the standard
+    dyadic cubes contained in the unit cube $C(u/2,1)$. Table~\ref{tab:reuse} lists the
+    declarations that can be reused. They concern the measure of the cubes, that is, \ref{lem:cube}\ref{lem:cube:measure} and the
+    last equation of~\ref{lem:partition}\ref{lem:partition:cube}, and the cells below one
+    fixed root. The identification of these cells with members of $\cubes(t)$
+    is~\ref{thm:nested}\ref{thm:nested:vertex} and~\ref{thm:nested}\ref{thm:nested:union};
+    it rests on~\ref{lem:refine} and is not in the library.
+
+    The file \file{DyadicCubeGridUP.v} of \file{Federer1969/theories} specifies, by
+    \rocq{is_dyadic_cube_grid}, the subdivision of a closed unit cube into closed cubes
+    for~\cite[2.10.47]{Federer1969}. Closed cubes of one generation overlap along faces and
+    do not form a partition; that specification is not used here. The file
+    \file{LebesgueLineCharacterisation.v} of the same folder defines, by \rocq{dyadic_cell},
+    half-open dyadic intervals of~$\R$ of rank $l \in \nat$ contained in $\R \cap \{ y : - l
+    \le y < l \}$, for~\cite[2.5.17]{Federer1969}; they have no shift and are not used here.
+
+    The definitions in the files \file{*.v} of the repository whose names contain
+    \rocq{cube}, \rocq{dyadic} or \rocq{grid} were listed on 11 December 2026 with
+    \texttt{grep}. The list contains no family of cubes indexed by $k \in \Z$ and $j \in
+    \Z^n$ and no system with a shift~$t$. A search of the same files for the phrases
+    ``adjacent dyadic'', ``shifted dyadic'' and ``covering property'' found no statement
+    of the covering property of section~\ref{sec:cover}. Therefore the following items need
+    new declarations: the definitions of~\ref{def:systems} with generations in~$\Z$;
+    \ref{lem:cube}\ref{lem:cube:points}--\ref{lem:cube:unique};
+    \ref{lem:partition}; \ref{lem:generation}; \ref{lem:N}; \ref{lem:refine};
+    \ref{thm:nested}; \ref{cor:nested}; \ref{lem:maximal}; \ref{cor:forest};
+    \ref{lem:separation}; \ref{lem:onedim}; \ref{thm:cover}; and~\ref{cor:cover}.
+\end{miniremark}
+
+\begin{longtable}{L{0.44\textwidth}L{0.5\textwidth}}
+    \caption{Declarations of the library that can be reused. The first group is in
+    \file{Giusti2003/theories}, the last row in \file{Federer1969/theories}.}
+    \label{tab:reuse} \\
+    Declaration and file & Content \\
+    \hline
+    \endfirsthead
+    Declaration and file & Content \\
+    \hline
+    \endhead
+    \rocq{giusti_calderon_zygmund_domain}, \file{CalderonZygmundCubes.v}
+    & the cube $C(o + (s/2) u, s)$ with vertex~$o$ and side~$s$ \\
+    \rocq{giusti_calderon_zygmund_cube}, \file{CalderonZygmundCubes.v}
+    & the cell of generation $l$ and index $q$ below that root \\
+    \rocq{giusti_calderon_zygmund_cube_within}, \file{CalderonZygmundCubes.v}
+    & each cell is contained in the root \\
+    \rocq{giusti_calderon_zygmund_cube_parent}, \file{CalderonZygmundCubes.v}
+    & the cell of generation $l + 1$ and index $q$ is contained in the cell of generation
+    $l$ whose index has the coordinates $\lfloor q_i / 2 \rfloor$ \\
+    \rocq{giusti_calderon_zygmund_cube_disjoint}, \file{CalderonZygmundCubes.v}
+    & two cells of one generation with a common point have equal indices \\
+    \rocq{giusti_calderon_zygmund_cube_cover}, \file{CalderonZygmundCubes.v}
+    & each point of the root belongs to a cell of each generation \\
+    \rocq{giusti_2_10_child_cube_domain}, \file{CalderonZygmundChildCube.v}
+    & a cell with $q_i < 2^l$ for all $i$ is the cube with vertex $o + 2^{-l} s q$ and side
+    $2^{-l} s$ \\
+    \rocq{giusti_2_10_half_open_interval}, \file{CalderonZygmundCubeVolume.v}
+    & equation~\ref{lem:cube}\eqref{eq:cube:interval}, with measurability, for $\alpha \le
+    \beta$ \\
+    \rocq{giusti_2_10_cell_volume}, \file{CalderonZygmundCubeVolume.v}
+    & a cell with $q_i < 2^l$ for all $i$ is $\LM^n$ measurable with measure $(2^{-l} s)^n$
+    \\
+    \rocq{giusti_2_10_child_volume}, \file{CalderonZygmundCubeVolume.v}
+    & the measure of a cell is $2^n$ times the measure of each of its children \\
+    \rocq{euclidean_coordinate_box_measure}, \file{EuclideanLebesgueBoxes.v}
+    & the $\LM^n$ measure of a product of $\LM^1$ measurable sets is the product of their
+    measures; \cite[2.6.2(2), 2.6.5]{Federer1969}
+\end{longtable}
+
+\begin{miniremark}
+    \label{mr:divergences}
+    The differences between this note and~\cite[p.~2]{Hytoenen2012} are the following.
+    \begin{enumerate}
+        \item The source states the covering property without proof and reports that
+        other authors attribute it to Garnett and Jones, or to Christ. The proofs
+        of~\ref{lem:separation}, \ref{lem:onedim} and~\ref{thm:cover} are new; they elaborate the sketch in the proof
+        of~\cite[Lemma~6.2]{OpenAI2026}.
+        \item Only the Euclidean statement of the introduction of the source is treated. The
+        constructions of the source in metric spaces, and all its numbered results, are
+        not used.
+        \item The source speaks of a ball~$B$. Here the ball is a closed ball $\cball ar$
+        with $0 < r < \infty$; an open ball $\oball ar$ is contained in $\cball ar$.
+        \item The source has an unspecified constant~$C$ and does not define the cube
+        $\frac{9}{10} Q$. Here $C = (60/7) n^{1/2}$, the cube $\frac{9}{10} Q$ is understood
+        as $C ( \centre Q, (9/10) \side Q )$, and the ball is contained in the open cube
+        concentric with~$Q$ of side $(9/10) \side Q$, which is a subset of $C ( \centre Q,
+        (9/10) \side Q )$. Moreover \ref{thm:cover}\eqref{eq:cover:size} bounds the side of
+        the cube from both sides.
+        \item The source states the partition and the nestedness for the standard system
+        only, in~\cite[p.~1]{Hytoenen2012}, and calls the systems $\mathscr{D}^t$ dyadic.
+        Here these properties are proved for each $\cubes(t)$ in~\ref{lem:partition},
+        \ref{thm:nested} and~\ref{cor:nested}.
+        \item Lemma~\ref{lem:maximal}, \ref{cor:forest} and~\ref{cor:cover} have no
+        counterpart in the source. They are stated for the use
+        in~\cite[Lemma~6.2]{OpenAI2026} and~\cite[Lemma~6.3]{OpenAI2026}.
+        \item The index of a cube is $j \in \Z^n$ here and $m \in \Z^n$ in the source; the
+        letter~$m$ denotes other indices in this note.
+    \end{enumerate}
+\end{miniremark}
+
+\bibliographystyle{halpha}
+\bibliography{blueprint}
+
+\end{document}
+
+% Local Variables:
+% coding: utf-8
+% eval: (custom-set-variables  '(LaTeX-indent-level 4) '(LaTeX-item-indent -4) '(indent-tabs-mode nil))
+% eval: (ispell-change-dictionary "british")
+% End:

@@ -1,0 +1,69 @@
+%% key: MK2.ConvexGraphLemma :: mk2_5_3_convex_reach
+%% item: Lemma 5.3
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_5_3_convex_reach@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $n$, $m$ and~$k$.
+    Suppose $j \in \Hom(\R^m,\R^n)$ and $e \in \Hom(\R^k,\R^n)$ preserve the inner products, $p =
+    j^*$, $q = e^*$, $\ker q = \im j$, $C \subseteq \R^m$ is convex and closed, $0 < \Delta <
+    \infty$, $v : \R^m \to \R^k$, $v|C$ is of class~$2$ relative to~$C$ in the sense
+    of~\cite[3.1.22]{Federer1969}, and
+    \begin{displaymath}
+        |\uD^2 \tilde v(x)(u,u')| \le \Delta |u| \, |u'| \quad \text{for $u, u' \in \R^m$}
+    \end{displaymath}
+    whenever $x \in C$, $U$ is an~open subset of~$\R^m$ containing~$x$, and $\tilde v : \R^m \to \R^k$
+    is of class~$2$ on~$U$ with $\tilde v(z) = v(z)$ for $z \in C \cap U$. Let $w(z) = j(z) + e(v(z))$
+    for $z \in \R^m$ and $M = w \lIm C \rIm$. Then the following two statements hold.
+
+    First, if $y \in \R^n$ and $\Delta |q(y) - v(z)| < 1$ for $z \in C$, then $\phi = [ z \mapsto
+    |y - w(z)|^2 ]$ satisfies
+    \begin{displaymath}
+        \phi((1-t)x + tz) < (1-t) \phi(x) + t \phi(z) \quad \text{whenever $x, z \in C$, $x \ne
+        z$ and $0 < t < 1$} \,,
+    \end{displaymath}
+    and any two points of~$M$ nearest to~$y$ in the sense of~\cite[1.7.13]{Federer1969} are equal.
+
+    Second, if $C$ is bounded, $0 \le \gamma < \infty$ and $|v(x) - v(z)| \le \gamma |x - z|$ for
+    $x, z \in C$, then $M$ is compact and $\reach(M) \ge \Delta^{-1} - \gamma \diam C$, where
+    $\reach(M)$ is the reach of~\cite[4.1]{Federer1959}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[5.3]{Kolasinski2026hor} assumes $T \in \grass nd$, $p \in \orthproj
+    nd$, $q \in \orthproj n{n-d}$ with $\im p^* = T = \ker q$, $C$ convex and closed with
+    nonempty interior, $v : C \to
+    \R^{n-d}$ of class~$\cnt2$ with $\|\uD^2 v(x)\| \le \Delta$ for $x \in C$, $w = p^* + q^*
+    \circ v$ and $M = w \lIm C \rIm$, and asserts in~(1) the strict convexity of $[ x \mapsto |y -
+    w(x)|^2 ]$ on~$C$ and the uniqueness of nearest points, and in~(2) the compactness of~$M$ and
+    $\reach(M) \ge \Delta^{-1} - \gamma \diam C$ if $C$ is bounded and $\Lip v \le \gamma <
+    \infty$. The Rocq statement differs from it in the following respects.
+
+    The maps $p^*$ and~$q^*$ are the isometric injections $j$ and~$e$, with $p = j^*$ and $q =
+    e^*$; the dimensions $d$ and $n-d$ are $m$ and~$k$, and $k = n - m$ follows from $\ker q = \im
+    j$. The plane~$T$ does not occur; it is $\im j$. The two parts are the two conjuncts of the
+    conclusion.
+
+    The bound $\|\uD^2 v(x)\| \le \Delta$ is imposed on the second differentials of all local
+    extensions of~$v$ of class~$2$. Since $C$ is convex and has nonempty interior, it is the
+    closure of its interior. Hence the second differentials are determined by $v|C$, and the
+    hypothesis agrees with that of the manuscript. This assumption excludes sets of empty
+    interior, for which extensions may have arbitrarily large second differentials in directions
+    transverse to the affine hull of~$C$.
+
+    Strict convexity is stated by the strict inequality for distinct points and $0 < t < 1$, and
+    the uniqueness of the nearest point as the equality of any two nearest points. The hypothesis
+    $\Lip v \le \gamma$ concerns $v|C$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The function~$v$ is a~total function on~$\R^m$; only its values on~$C$ matter, through the
+    relative class and the jets `mk2_closed_graph_jet`. The orthogonal injections are linear maps
+    satisfying `is_orthogonal_map`, and the adjoints are given by `is_adjoint`. Convexity is
+    `is_inner_convex`, closedness is that of the metric space~$\R^m$, and boundedness is
+    `inner_bounded`.
+
+    The diameter is the real number $\mathrm{fine}(\diam C)$ of the extended real number
+    `extended_metric_diameter`, finite for bounded~$C$. The reach is `federer1959_reach`, an
+    extended real number, and the inequality is one of extended real numbers.
+\end{miniremark}

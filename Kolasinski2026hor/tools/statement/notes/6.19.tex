@@ -1,0 +1,45 @@
+%% key: MK2.LegendreSet :: mk2_6_19_W
+%% item: Definition 6.19
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_6_19_W@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d
+    \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$,
+    let $c$ and~$M$ be real numbers, and let $\Upsilon \in \bigodot^2 H$. Then $\Upsilon \in
+    W(c,M)$ if and only if
+    \begin{displaymath}
+        \ellipticity{\Upsilon} > c \quad \text{and} \quad \|\Upsilon\| < M \,,
+    \end{displaymath}
+    where, by the definition~\ref{@mk2_6_19_ellipticity@},
+    \begin{displaymath}
+        \ellipticity{\Upsilon} = \inf \bigl\{ \Upsilon(\rho_{v,y}, \rho_{v,y}) : v \in \R^d ,\, y
+        \in \R^{n-d} ,\, |v| = 1 = |y| \bigr\} \in \overline{\R} \,, \qquad
+        \rho_{v,y} = [ x \mapsto (x \bullet v) y ] \in H \,,
+    \end{displaymath}
+    and $\|\Upsilon\|$ is the norm of~\cite[1.10.5]{Federer1969} relative to the norm of the inner
+    product of~\cite[1.7.9]{Federer1969} on~$H$.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[6.19]{Kolasinski2026hor} defines $\ellipticity{\Upsilon}$ as the infimum
+    of $\langle (\xi y) \odot (\xi y), \Upsilon \rangle$ over $\xi \in \Hom(\R^d,\R)$ and $y \in
+    \R^{n-d}$ with $|\xi| = 1 = |y|$, and, for $0 < c < M < \infty$, the set $W(c,M)$ of the forms
+    with $\ellipticity{\Upsilon} > c$ and $\|\Upsilon\| < M$. The Rocq statement differs from it
+    in the following respects.
+
+    The infimum runs over unit vectors $v \in \R^d$ in place of unit covectors~$\xi$: the rank
+    one map $\xi y$ is $\rho_{v,y}$ for the vector~$v$ with $\xi(x) = x \bullet v$ for $x \in
+    \R^d$, and $|\xi| = |v|$, so the two infima are equal. The numbers $c$
+    and~$M$ are arbitrary real numbers; the condition $0 < c < M$ is not part of the definition.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The number $\ellipticity{\Upsilon}$ is an~infimum in the extended real numbers
+    (\rc{ereal\_inf}); for $d = 0$ or $d = n$ there are no unit vectors $v$ or~$y$, the infimum
+    is $+\infty$, and $W(c,M)$ is the set of forms with $\|\Upsilon\| < M$. The norm
+    $\|\Upsilon\|$ is `symmetric_operator_norm`, an~extended real number, computed with the
+    Euclidean norm of~$H$; the manuscript does not name the norm of~$H$. The value
+    $\Upsilon(\rho_{v,y}, \rho_{v,y})$ is `elliptic_form_value`, the pairing $\langle \rho_{v,y}
+    \odot \rho_{v,y}, \Upsilon \rangle$. The set $W(c,M)$ is a~predicate on forms.
+\end{miniremark}

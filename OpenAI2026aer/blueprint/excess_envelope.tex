@@ -1,0 +1,403 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\section{The outward envelope}
+\label{sec:excess}
+
+\begin{miniremark}
+This section treats the induction at multiplicity $Q$. At a contact, the cumulative sign controls the future averages of the excess. A comparison with squared height has at most $Q-1$ changes of its set of centres. For $Q=1$ a single height suffices.
+\end{miniremark}
+\begin{miniremark}
+\label{ex:new-parameters}
+All heights in this section are in the scaled coordinates of
+\ref{sx:signed}; the quantities defining
+\(\Lambda\) retain their physical units. Gaussian averages are centred
+at the contact under consideration. The dot denotes differentiation
+with respect to \(t=\log s\).
+
+Fix, in this order, a sufficiently large Gaussian exponent \(K>2\vdim{}+100\),
+a sufficiently large inverse-polynomial exponent \(P_0\), and the
+constants in the separated estimate. They may depend on \(\vdim,\adim,Q\) and
+the fixed coordinate bounds. Increasing these fixed constants only
+increases the lower threshold for \(\parT{}\). Put
+\begin{equation}
+ F_0=\rateF{Q}(\parT{}),\qquad \eta=e^{-2F_0},\qquad
+ a_0=F_0^2,\qquad d_*=e^{-a_0},\qquad \rho=\eta^4\parT{}^{-2}.
+ \label{eq:ex:parameters}
+\end{equation}
+By~\ref{sx:new-growth}, for every $\epsilon>0$ one has
+$F_0\le\parT^\epsilon$ above a threshold depending on $\epsilon,Q$.
+In particular $a_0\le\parT^{1/2}$ and $|\log\rho|=8F_0+2\log\parT$.
+\end{miniremark}
+\subsection*{The bottom of the entrance boundary}
+\addcontentsline{toc}{subsection}{The bottom of the entrance boundary}
+\begin{miniremark}
+\label{ex:new-bottom-setting}
+Extend the localised measures periodically as in
+\ref{ct:localization}, and write \(\nu=\tau+d\,\ud y\), with
+\(\tau\) restricted to a fixed interior enlargement of the working
+set. For a weight \(w\) in \ref{sx:signed}, use the source
+\begin{equation}
+ f=w(L-C_Q\Lambda)-\eta\nu.
+ \label{eq:ex:source}
+\end{equation}
+To prove the required upper bound it is enough to exclude
+\(\int f\ge\eta d\): the total mass of \(\nu\) is at most \(Cd\),
+and \((C+1)\eta\le e^{-F_0}\) for large \(\parT{}\).
+
+Start at \(\rho\), continue downwards while \(\tau_s(x)\le d_*\),
+and stop at a threshold equality or at a positive bottom \(\sigma\).
+Use the continuous entrance boundary, including its vertical sides,
+from \ref{ct:contact}. At the top the continuation inequality is
+strict, since \(\tau_\rho\le Cd\rho^{-\vdim{}}\le d_*/2\).
+Let \(K_\sigma\) denote this compact entrance boundary. Write
+\(\widehat h_\sigma\) for its contact measure,
+\(h_\sigma=(\pi_X)_\#\widehat h_\sigma\) for the spatial projection,
+and \(\mathcal S_\sigma=\spt\widehat h_\sigma\). Both measures have
+mass \(\int f\). In this section a contact means a point of
+\(\mathcal S_\sigma\), where \ref{ct:contact} supplies the pointwise
+and cumulative contact inequalities. At every contact
+\((x,\underline s)\),
+\begin{equation}
+ (h_\sigma)_{\underline s}(x)\le f_{\underline s}(x)
+ \le Cd_*,\qquad
+ \tau_v(x)\le d_*\quad\text{for $\underline s\le v\le\rho$}.
+ \label{eq:ex:threshold-control}
+\end{equation}
+Here and below source localisation first places the contact in the
+fixed interior region and gives \(w(x)>0\). The constants in
+\eqref{eq:ex:threshold-control} are independent of \(\sigma\).
+
+Define the threshold event
+\[
+ \mathcal G_\sigma=
+ \{(x,u)\in K_\sigma:\ \tau_v(x)=d_*
+                 \text{ for some }v\in[u,\rho]\}.
+\]
+The corresponding set of \(((x,u),v)\) is closed in
+\(K_\sigma\times[\sigma,\rho]\), by continuity of the Gaussian
+averages. Its projection \(\mathcal G_\sigma\) is therefore compact
+and Borel. The strict top inequality excludes \(v=\rho\). If a
+boundary point above the bottom had no equality, the continuation
+inequalities would be uniformly strict on its compact outward
+interval; continuity would then make it an interior point. Hence
+\(K_\sigma\setminus\mathcal G_\sigma\) consists precisely of bottom
+points with no threshold equality.
+\end{miniremark}
+\begin{miniremark}
+On an occupied cube the contact inequality bounds its mass by the positive part of the smoothed source. Differentiation of measures and the integer projection count identify the possible limits of these cube densities.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~5.1]{OpenAI2026}}]
+\label{ex:bottom}
+The mass \(\widehat h_\sigma(K_\sigma\setminus\mathcal G_\sigma)\)
+satisfies
+\[
+ \limsup_{\sigma\downarrow0}\widehat h_\sigma(K_\sigma\setminus\mathcal G_\sigma)\le Cd_*d.
+\]
+Every contact in \(\mathcal G_\sigma\) has a scale
+\(s_0\in[\underline s,\rho)\) with
+\(\tau_{s_0}(x)=d_*\). The inequalities
+\ref{ex:new-bottom-setting}\eqref{eq:ex:threshold-control} hold also when
+\(\underline s<s_0\).
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ \beta_\sigma=(\pi_X)_\#
+       \bigl(\widehat h_\sigma\!\restrict {K_\sigma\setminus\mathcal G_\sigma}\bigr)
+       \le h_\sigma,
+\]
+and let \(\mathcal C_\sigma\) be the centres of contacts in
+\(K_\sigma\setminus\mathcal G_\sigma\). Assign these contacts to grid
+cubes of side \(\sigma\). If such a cube \(J\) contains a contact
+\(x_J\), the Gaussian lower bound on \(J\), together with the contact
+inequality, gives
+\[
+ h_\sigma(J)\le C\sigma^\vdim{}(f_\sigma(x_J))_+
+ \le Cd_*\sigma^\vdim{}.
+\]
+Since \(\beta_\sigma\le h_\sigma\), this also bounds
+\(\beta_\sigma(J)\). On an occupied half-open grid cube define
+\[
+ g_\sigma|_J=C\sup_{x\in\mathcal C_\sigma\cap J}
+                   (f_\sigma(x))_+,
+ \qquad
+ \overline\beta_\sigma
+   =\sum_J\frac{\beta_\sigma(J)}{|J|}\boldsymbol{1}_J\,\ud y,
+\]
+and put \(g_\sigma=0\) on unoccupied cubes. Then
+\(\overline\beta_\sigma\le g_\sigma\,\ud y\) and
+\(0\le g_\sigma\le Cd_*\). For every continuous test \(\varphi\),
+\[
+ \left|\int\varphi\,\ud\beta_\sigma
+            -\int\varphi\,\ud\overline\beta_\sigma\right|
+ \le\omega_\varphi(C\sigma)\beta_\sigma(\text{chart})\longrightarrow0,
+\]
+where \(\omega_\varphi\) is its modulus of continuity.
+
+For a finite measure \(\lambda\), at almost every Lebesgue point of
+its absolutely continuous density one has
+\[
+ \sup_{|x-y|\le C\sigma}
+ \big|(G_\sigma*\lambda)(x)-\lambda_{\mathrm{ac}}(y)\big|
+ \longrightarrow0.
+\]
+For the singular part the corresponding limit is zero almost
+everywhere. To check the assertion, decompose into dyadic annuli about
+\(y\); the differentiation bound on the mass in each sufficiently
+small ball is uniform in the indicated displacement, and the remaining
+annuli have an exponentially small Gaussian weight. Apply this first
+to smooth approximations of the absolutely continuous part and then
+to its \(L^1\) remainder. Apply this assertion simultaneously to
+\(\tau\) and \(f\). If \(\tau_{\mathrm{ac}}(y)>d_*\), the cube
+containing \(y\) is eventually unoccupied, since all its contacts
+satisfy \(\tau_\sigma\le d_*\). At every other simultaneous
+differentiation point the uniform displacement bound controls the
+supremum defining \(g_\sigma\). Therefore
+\[
+ \limsup_{\sigma\downarrow0}g_\sigma(y)
+ \le C\boldsymbol{1}_{\{\tau_{\mathrm{ac}}\le d_*\}}
+                         (f_{\mathrm{ac}})_+(y)
+ \quad\text{almost everywhere}.
+\]
+Reverse Fatou, using the common majorant \(Cd_*\) on the fixed
+chart, and the weak-test estimate above show that every bottom limit
+has density bounded by
+\begin{equation}
+ C\,\boldsymbol{1}_{\{\tau_{\mathrm{ac}}\le Cd_*\}}
+ (f_{\mathrm{ac}})_+.
+ \label{eq:ex:bottom-density}
+\end{equation}
+The value of the fixed constant in the threshold is immaterial.
+
+At a point in this set, the area formula and \ref{lt:jacobian}
+give exactly \(Q\) projection entries, counted with their integer
+multiplicities. Indeed the difference between their integer count and
+\(Q\) is bounded by \(C\tau_{\mathrm{ac}}<1\).
+Every entry has \(e\le Cd_*\); an entry with larger tilt would itself
+contribute more to the projected density of \(D\). The part on which
+the projection has deficient rank projects to a Lebesgue null set,
+by the area formula for rectifiable sets.
+The expansion of the projection Jacobian at each remaining entry is
+\[
+ 2(1-J_\pi)-e
+ \le Ce^2+C\bigl(|z_{\mathrm{phys}}|^2+|H_S|^2\bigr).
+\]
+Sum this inequality with weight \(\theta/J_\pi\). Since the count is
+\(Q\), its left side is exactly the density of \(L\), with respect to
+base volume. Taking \(C_Q\) large enough absorbs the displayed
+geometry term and gives
+\((f_{\mathrm{ac}})_+\le Cd_*D_{\mathrm{ac}}\) on the set in
+\eqref{eq:ex:bottom-density}. Its integral is at most \(Cd_*d\).
+Compactness and \eqref{eq:ex:bottom-density} prove the stated uniform
+limsup bound, hence the assertion.
+\end{proof}
+
+\subsection*{The future envelope}
+\addcontentsline{toc}{subsection}{The future envelope}
+\begin{miniremark}
+\label{ex:new-path}
+Fix a contact in \(\mathcal G_\sigma\), and suppress \(x\) and
+\(\sigma\) from the notation. Define
+\begin{equation}
+ \begin{split}
+ f_*&=L-C_Q\Lambda-\frac\eta4(\tau+d\,\ud y),\qquad
+ A(s)=s^2M_s,\\
+ Z(s)&=\int_{\underline s}^{s}v^2(f_*)_v\,\ud\log v,
+ \qquad
+ J(s)=C_Qs^2\Lambda_s+\frac\eta4s^2(\tau_s+d).
+ \end{split}
+ \label{eq:ex:path-variables}
+\end{equation}
+The localisation inequality and the contact inequalities imply
+\begin{equation}
+ Z(s)\ge0,\qquad (f_*)_{\underline s}\ge0,\qquad
+ A(s)\ge Z(s),\qquad \dot A\ge\dot Z.
+ \label{eq:ex:bank}
+\end{equation}
+Here \(A(\underline s)\ge0\). To verify the last two assertions, use
+\ref{lt:gaussian} and integrate the nonnegative radial term and the
+margin. The geometric error is absorbed in, for example, half of the
+\(\eta\nu/4\) margin. Uniformly down to the bottom, split its
+Gaussian integral at \(|y-x|/s=\parT{}\). On the body its coefficient is
+\(Ce^{-\kappa \parT{}}(1+\parT{}^2)\le\eta/16\); on the tail use
+\ref{ex:new-bottom-setting}\eqref{eq:ex:threshold-control} at larger Gaussian scales and the total
+mass above \(\rho\). The tail is at most \(\eta d/16\).
+Thus this absorption uses no lower bound on \(\underline s\).
+Only the first contact scale has a pointwise sign; \eqref{eq:ex:bank}
+is the sign information used at subsequent scales.
+\end{miniremark}
+\begin{miniremark}
+At a maximum of a weighted future average of the unsigned measure, the signed mass cannot be small on a whole interval. Otherwise the decrease of the integral of the source on that interval exceeds its value at the left endpoint.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~5.2]{OpenAI2026}}]
+\label{ex:envelope}
+Set
+\begin{equation}
+ I(s)=\max\left\{
+   \sup_{s\le v\le\rho}(s/v)^K A(v),\,
+   (s/\rho)^K\rho^2d\rho^{-2\vdim{}-4}\right\},
+ \qquad a(s)=\log\frac{s^2}{I(s)}.
+ \label{eq:ex:future}
+\end{equation}
+Starting at a threshold scale \(s_0\), stop at the first scale
+\(s_*\) with \(a(s_*)=\parT{}/2\). This scale exists, and on the path
+\([s_0,s_*]\) one has
+\begin{equation}
+ |a(s_0)-a_0|\le C,\qquad a(s)\ge a_0-C,\qquad
+ v^2\tau_v\le C(v/s)^K I(s)\quad\text{for $s\le v\le\rho$}.
+ \label{eq:ex:dilations}
+\end{equation}
+The functions \(I,a\) are locally Lipschitz in \(\log s\). Almost
+everywhere they satisfy
+\begin{equation}
+ \begin{cases}
+ I=A,\quad \dot I=\dot A,&\text{on the reset set }\{I=A\},\\
+ \dot I=KI,&\text{on its complement},
+ \end{cases}
+ \qquad
+ |\dot a|+\dfrac{|\dot I|+|\dot Z|}{I}\le C.
+ \label{eq:ex:derivatives}
+\end{equation}
+Moreover \(\dot Z/I\) is locally Lipschitz, with derivative bounded
+by \(C\). For every fixed \(P\), weighted scalar control gives
+\begin{equation}
+ \|M\|_s\le C(D_s+\Lambda_s)+a^{-P}I(s)/s^2.
+ \label{eq:ex:weighted-scalar}
+\end{equation}
+All constants are uniform in the contact and the bottom.
+\end{lemma}
+
+\begin{proof}
+Write \(I_{\mathrm{end}}\) for the artificial term in
+\eqref{eq:ex:future}. The definition makes \(I\) positive and continuous.
+Let
+\[
+ J_\tau(s)=\sup_{s\le v\le\rho}(s/v)^K v^2\tau_v.
+\]
+We apply the following argument first at \(s=s_0\), and then after
+initialisation up to the first crossing of \(a=\parT{}/2\). At \(s_0\)
+the threshold and \(K>2\) give the exact value
+\(J_\tau(s_0)=s_0^2d_*\), realised at \(v=s_0\), whereas
+\(I_{\mathrm{end}}(s_0)\le s_0^2d_*/2\).
+At any later scale before that crossing,
+\(I(s)/s^2\ge e^{-\parT{}/2}\) and
+\(I_{\mathrm{end}}(s)/s^2\le e^{-3\parT/4}\), so \(I\) is
+realised by an actual future value of \(A\). Since \(\tau\ge\|M\|\),
+\(J_\tau\ge I>I_{\mathrm{end}}\). At a maximising scale \(v\),
+writing \(\delta=\tau_v\), these observations give
+\begin{equation}
+ e^{-\parT{}/2}\le\delta\le d_*,\qquad
+ \tau_t\le(t/v)^{K-2}\delta\quad\text{for $v\le t\le\rho$}.
+ \label{eq:ex:maximiser-bounds}
+\end{equation}
+The first lower bound holds at initialisation as well. For any fixed
+\(N\), a maximiser with \(v\ge\rho/\parT{}^N\) would, by the root
+total mass bound, satisfy
+\[
+ \frac{J_\tau(s)}{I_{\mathrm{end}}(s)}
+ \le C\rho^{\vdim{}+4}\parT{}^{N(K+\vdim{}-2)}<1/2,
+\]
+which is impossible. Thus all fixed polynomial dilations needed
+below, including the body \(C\sqrt{|\log\delta|}\,v\), lie
+within \(\rho\).
+
+A cell centred at
+\(y\), with \(|y-x|\le Rv\) and radius
+\(r=c v/(1+R)\), lies with its fixed enlargement inside a ball
+of radius \(C(1+R)v\) about \(x\). The Gaussian lower bound at
+that radius and \eqref{eq:ex:maximiser-bounds} imply
+\begin{equation}
+ r^{-\vdim{}}\tau(B_{4r}(y))
+ \le C(1+R)^{2\vdim{}+K-2}\delta.
+ \label{eq:ex:cell-density}
+\end{equation}
+For \(R\le C\sqrt{|\log\delta|}\) this is small, uniformly in
+\(\delta\le d_*\). Moreover \(\tau\) includes
+\(\|M\|=|\pi_\#\mu-Q\operatorname{vol}_S|\), so the normalised smooth mass
+average on each cell is close to that same \(Q\). The integer in
+\ref{lt:scalar} is therefore \(Q\) on every cell. The Gaussian
+has a bounded ratio on a fixed enlargement of such a cell, and
+\ref{lt:weightedballs} sums the estimates with bounded overlap.
+
+Annular summation of \eqref{eq:ex:maximiser-bounds} bounds the Gaussian
+tail beyond \(Rv\), for a derivative of any prescribed order, by
+\(C\delta(1+R)^{N_1}e^{-cR^2}\) up to \(\rho\), with $N_1$ depending only on the derivative order, $K$ and the dimension.
+Above \(\rho\) the root mass bound gives a remainder at most
+\(Cd v^{-\vdim{}}(1+\rho/v)^{N_1}e^{-c(\rho/v)^2}\).
+Since \(v<\rho/\parT{}^N\), \(\delta\ge e^{-\parT{}/2}\), and
+\(|\log\rho|\le \sqrt{\parT}\) for large $\parT$, this is at most \(\delta/8\), uniformly even
+as \(v\) tends to zero. Increasing the fixed body constant makes
+the full tail at most \(\delta/4\). Consequently
+\[
+ \|M\|_v\le C(D_v+\Lambda_v)+\tau_v/4,\qquad
+ \tau_v\le C(D_v+\Lambda_v).
+\]
+
+Suppose \(A(v)\le\varepsilon v^2\tau_v\). For \(C_Q\) sufficiently
+large and then \(\varepsilon\) sufficiently small,
+\[
+ (f_*)_v\le-c\tau_v.
+\]
+Gaussian differentiation and the maximising dilation bound show
+that the derivative, in logarithmic scale, of
+\(2M_r-D_r-C_Q\Lambda_r\) is bounded by \(C_K\tau_v\) on a fixed
+short outward interval. Thus, for a fixed \(\vartheta>0\),
+\((f_*)_r\le-c\tau_v/2\) on \([v,e^\vartheta v]\).
+The negative margin may simply be omitted in obtaining this upper
+bound. By \ref{ex:new-path}\eqref{eq:ex:bank},
+\[
+ Z(e^\vartheta v)
+ \le Z(v)-c'\vartheta v^2\tau_v
+ \le \varepsilon v^2\tau_v-c'\vartheta v^2\tau_v<0
+\]
+if \(\varepsilon<c'\vartheta\). This contradicts the cumulative
+contact sign. Hence \(A(v)\ge c v^2\tau_v\) at an uncontrolled
+maximiser. At \(s_0\) this first proves
+\(I(s_0)\ge c s_0^2d_*\); at each subsequent path scale it
+proves the last inequality in \eqref{eq:ex:dilations}. This order uses
+only maximality and the root mass bound when establishing the raw
+cell estimates. The same cell argument, now using the proved
+dilation bound, gives \eqref{eq:ex:weighted-scalar} at every path
+scale; any prescribed inverse power is obtained by enlarging the
+Gaussian body constant.
+
+At \(s_0\), the threshold equality and the just proved bound give
+\(I(s_0)\ge c s_0^2d_*\). The opposite bound follows from
+\(A(v)\le v^2d_*\), \(K>2\), and the negligible artificial
+endpoint term. For that last point,
+\(d_*\le Cd s_0^{-\vdim{}}\) implies
+\(s_0\le C\exp(-(\parT{}-a_0)/\vdim{})\le\rho/16\).
+At the outer endpoint the artificial term dominates, and the exact
+formula is
+\[
+ a(\rho)=\parT{}+(2\vdim{}+4)\log\rho>\parT{}/2.
+\]
+Before the first crossing of \(\parT{}/2\), the nonendpoint terms have
+\(I(s)/s^2\le d_*\), and the endpoint term has
+\(I_{\mathrm{end}}(s)/s^2\le d\rho^{-2\vdim{}-4}\le d_*/2\).
+This proves the remaining assertions about the levels.
+
+On any compact logarithmic scale interval, \(A\) is smooth and has
+bounded derivative. The supremum of
+\(v^{-K}A(v)\) over \([s,\rho]\), with the positive endpoint floor,
+is therefore locally Lipschitz. Its derivative vanishes unless its
+maximum is realised at the moving endpoint \(v=s\). On the equality
+set, the derivatives of \(I\) and \(A\) agree almost everywhere.
+This proves the reset rule. Gaussian differentiation, the dilation
+bound, and \ref{lt:gaussian} give
+\(|\dot A|+|\dot Z|+|\ddot Z|\le CI\). The constant \(d\) term
+is negligible, since \(s^2\eta d/I=\eta d e^a\le e^{-\parT{}/2}\).
+Together with the reset rule these prove \eqref{eq:ex:derivatives}
+and the assertion about \(\dot Z/I\).
+
+Finally all polynomial dilations in \(a\) used here lie well inside
+the chart. Indeed
+\(I(s)\le Cd s^{2-\vdim{}}+I_{\mathrm{end}}(s)\), whereas
+\(I(s)\ge s^2e^{-\parT{}/2}\) on the path. The endpoint term cannot
+account for this inequality. Thus \(s\le Ce^{-\parT{}/(2\vdim{})}\), up to
+an immaterial fixed weakening of the exponent. This proves the
+claimed interior room and justifies the uniform Gaussian cut-offs.
+\end{proof}

@@ -15,5 +15,9 @@ window.ATLAS_MACROS = {
   "\\textint": "{\\textstyle\\int_{#1}^{#2}}", "\\textsum": "{\\textstyle\\sum_{#1}^{#2}}",
   "\\tbcup": "{\\textstyle\\bigcup}", "\\tbcap": "{\\textstyle\\bigcap}",
   "\\oball": "\\mathbf{U}(#1,#2)", "\\Lp": "\\mathbf{L}_{#1}", "\\Lpnorm": "{#1}_{({#2})}({#3})",
-  "\\eqLpnorm": "{(#1)}_{({#2})}({#3})", "\\Partition": "\\boldsymbol{\\Xi}(#1,#2)", "\\J": "\\mathbf{J}"
+  "\\eqLpnorm": "{(#1)}_{({#2})}({#3})", "\\Partition": "\\boldsymbol{\\Xi}(#1,#2)", "\\J": "\\mathbf{J}",
+  // the notation of Kolasinski2026hor (its blueprint/macros.tex)
+  "\\norm": "\\boldsymbol{|} #1 \\boldsymbol{|}_{#2;#3}", "\\Sequence": "\\mathscr{S}(#1,#2)",
+  "\\ellipticity": "\\operatorname{ellipticity}(#1)", "\\hoelder": "\\mathbf{h}_{#1}(#2)",
+  "\\hnorm": "\\boldsymbol{\\|} #2 \\boldsymbol{\\|}^{#4}_{#1;#3}", "\\dist": "\\operatorname{dist}"
 };

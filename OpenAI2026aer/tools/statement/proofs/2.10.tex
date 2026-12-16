@@ -1,0 +1,90 @@
+%% proof: 2.10
+%% decls: OpenAI2026aer.HorizontalHeight :: aer_lemma_2_10_horizontal, OpenAI2026aer.HorizontalHeight :: aer_lemma_2_10_horizontal_flat, OpenAI2026aer.NormalFlatTest :: aer_lemma_2_10_normal_flat, OpenAI2026aer.NormalCurvedTest :: aer_lemma_2_10_normal_curved, OpenAI2026aer.NormalBlockPairing :: aer_lemma_2_10_normal_coordinates, OpenAI2026aer.HeightGaussianIdentity :: aer_lemma_2_10_gaussian, OpenAI2026aer.HeightGaussianMoving :: aer_lemma_2_10_family
+In the formal counterpart of~\cite[Lemma~2.10]{OpenAI2026}, the horizontal declarations begin by extending the coordinate field to a tangent field through
+`aer_horizontal_components_exist`. Its derivative is computed by the chain rule on the chart, and
+the bounded deviation of $M$ from $lE$ controls the difference between the actual first variation
+and the coordinate trace. Independently, `aer_scaled_height_field` differentiates the scaled normal
+coordinates. Its derivative contains both the derivative of the normal frame and the derivative of
+the nearest-point map, evaluated on the physical displacement.
+
+In `aer_horizontal_identity_proof`, stationarity of the lifted product field gives
+`aer_horizontal_height_stationarity`. The proof defines one error as the difference between the
+actual trace and the target trace and a second as the difference between the actual height flux
+and the mixed-block model. Both are set to zero outside the chart. The first error is estimated by
+`aer_horizontal_trace_error`: it combines the general scaled-variation error with the chart
+divergence and tilt-comparison terms. The second is estimated by `aer_scalar_height_flux`, after
+supplying a local norm bound for $\uD f$. This produces the coefficient multiplying $|X|$ in the
+mixed-flux estimate. With a flat reference and zero chart deviation, the trace and flux errors
+vanish separately, and `aer_lemma_2_10_horizontal_flat` rewrites the zero integral in this exact
+flat form. The declaration `aer_lemma_2_10_horizontal` contains the construction of the field and
+the curved identity together; it is not merely a statement about flat frames.
+
+For normal tests, `aer_normal_test_differential` first constructs the derivative of
+$[q\mapsto lI_0(\pi q)v(\zeta(q))]$ and applies stationarity. The product rule has terms from the
+frame $I_0$, the derivative $\uD v$, the normal frame adjoint $Z$ and the nearest-point map. In
+`aer_normal_flat_differential`, the frame-variation term vanishes for a flat reference, and the
+gauge estimate forces the connection term to vanish. The remaining derivative is therefore the
+manuscript's normal-test model. The mixed projection is then compared with $Z\circ P\circ E$;
+`aer_lemma_2_10_normal_flat` rewrites the stationary integral accordingly.
+
+The curved version keeps both differences instead of dropping them. The trace error in
+`aer_normal_curved_trace` is decomposed into a change-of-plane contribution, a tangential-trace
+approximation and an explicit mean-curvature pairing. `aer_normal_remainder_norm` estimates the
+size of the frame derivative before changing the plane, and `aer_normal_projection_trace` supplies
+the square-root tilt factor for that change. The tangential trace contains the shape-operator
+contribution, whose trace produces $H_S$; replacing its nearest-point factor by the identity gives
+the physical-height contribution. The normal-frame connection gives the remaining mixed-frame
+term. `aer_normal_error_bound` assembles these pieces into
+\begin{displaymath}
+    \kappa\left(l|\uD v||z|\sqrt e+l|v|(|H_S|+|z|+e+\sqrt e)\right)\,,
+\end{displaymath}
+with the explicit constants in `aer_normal_constant`. A separate estimate,
+`aer_normal_mixed_error`, bounds the error containing $\grad\varphi$ and retains both $|v|$ and the
+norm of the mixed block. The proof of `aer_lemma_2_10_normal_curved` inserts these two real error
+functions into the stationary integral and defines them to be zero outside the chart. This fills
+in the geometric calculations that the manuscript summarises by schematic powers of $e$ and
+$\gamma$.
+
+The normal-coordinate proof is an independent trace-form conversion followed by the flat normal
+test. `aer_normal_block_pairing` writes $P_{vv}=Z\circ P\circ I_0$, proves that this map is
+symmetric, and moves $I_0$ and the rectangular frame $Z$ through the trace. Cyclicity and the
+symmetry of $P$ yield the coordinate contraction $\uD v:P_{vv}$ whether or not $\uD v$ itself is
+symmetric. Extending the chart lift by zero makes `aer_normal_height_terms` an equality of total
+integrands. Hence `aer_lemma_2_10_normal_coordinates` reduces immediately to the flat normal
+result. The same pairing is what identifies the Hessian term in the Gaussian formula below.
+
+For a fixed height function, `aer_height_gaussian_combination` uses the horizontal test with
+$f=\Gamma$ and with the cut-off radial Gaussian field, and the normal test with base test $\chi G_s$
+and multiplier $v=\grad\Gamma$. The horizontal contribution is $\Gamma(B[u,u]-e)$ together with a
+mixed flux. Since $\grad G_s=-G_su/s$, the normal flux cancels this mixed term and leaves
+$s^2\,\uD\grad\Gamma:P_{vv}$. This is the sign and scaling calculation of the manuscript, with the
+normal-coordinate trace identity used to express the Hessian in the normal frame. The fields being
+cut off before stationarity produces the transition terms, not an unrestricted flat formula.
+
+Differentiation is handled separately by `aer_height_gaussian_derivative`, which differentiates the
+Gaussian integral of a continuous function of the scaled height. The declaration
+`aer_height_gaussian_rate` combines this derivative with the stationary Gaussian identity and
+bounds their difference. On the transition annulus, `aer_gaussian_quadratic_tail` dominates
+$G_s(1+|u|^2)$ by
+\begin{displaymath}
+    5(2\pi)^{-m/2}s^{-m}\exp(-h^2/(4s^2))\,.
+\end{displaymath}
+The remaining bound is the fixed integral of $\eta$ times $(m+e)|\Gamma|+|\grad\Gamma|$, where the
+constant $m$ comes from the horizontal trace error. Scaling
+all integral witnesses by $c\ge0$ gives the exact form in `aer_lemma_2_10_gaussian`. This explains
+why one penalty integral works for every $0<s\le1$ and why the volume factor can be restored after
+the calculation.
+
+For a scale-dependent multiplier, `aer_height_gaussian_family_derivative` applies a general
+moving-radius action theorem. The kernel derivative supplies one term, while differentiation of
+$a(y,r)$ at fixed scaled height $y$ supplies another. Compactness of the carrier of the height
+coordinates and the Gaussian action bounds justify differentiation through the integrals. At the
+radius $s$ where $a(\cdot,s)=\Gamma$, the first part is treated by the fixed-multiplier Gaussian
+rate result. The second part is $\int c\chi G_s\,sv(\zeta,s)\ud\mu$. Combining them yields the
+ordinary derivative $(J_0+J_1+e_0)/s$, with the same exponential error bound, and
+`aer_lemma_2_10_family` scales all the resulting expressions by $c$.
+
+The listed proofs do not include a separate verification of the manuscript's last display involving
+$v'(\zeta')=v(s\zeta')/s$ or its subsequent use of Young's inequality. Frame-scaling auxiliaries
+prepare rescaled geometric inputs, but those closing assertions should not be attributed to any
+one of these seven proof scripts.

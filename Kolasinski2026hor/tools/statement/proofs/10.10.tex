@@ -1,0 +1,16 @@
+%% proof: 10.10
+%% decls: MK2.SmoothAgreement :: mk2_10_10_countable_smooth_agreement
+The theorem~\ref{@mk2_10_10_countable_smooth_agreement@} localises~$A$ to $A \cap \oball 0l$ as in
+the manuscript; the approximate differentiability, read with domain~$A$, passes to the smaller set
+(`mk2_10_10_localise_approximate_differentiability`). The remaining argument on a set of finite
+measure is `mk2_10_10_smooth_agreement_on_finite_domain`, as in the manuscript.
+The approximate Taylor polynomials of each order,
+chosen at every point of~$A$, form a measurable field, as in the proof
+of~\cite[Theorem~2.12]{Santilli2019d}, formalised in the Santilli2019d subproject
+(`santilli_2_12_chosen_integer_jet`). The compact-set step of~\cite[Theorem~1]{Isakov1987},
+formalised in the Isakov1987 subproject (`isakov_1987_theorem_1_compact_whitney_jet`), gives
+compact sets~$K_k$ on which the chosen jets of order~$k$ are the derivatives of a map of
+class~$k$. The lower order coefficients of the jets of different orders agree by truncation
+(`santilli_2_12_integer_coefficients_consistent`). The intersection with the summable measure
+bound~(4) and~\cite[Theorem~I]{Whitney1934}, formalised in the Whitney1934 subproject, give the map
+of class~$\infty$ (`mk2_10_10_smooth_agreement_on_intersection`).

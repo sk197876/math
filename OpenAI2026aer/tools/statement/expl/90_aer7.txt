@@ -1,0 +1,1021 @@
+
+@@ OpenAI2026aer.BallMass :: aer_signed_ball_mass
+> Theorem aer_signed_ball_mass
+The initial growth estimate used in the proof of \cite[Proposition~8.3]{OpenAI2026aer},
+blueprint item `in:bootstrap`, for an abstract signed mass excess. Here $\nu$ and $H$ are measures,
+$S$ selects the part on which $H$ is integrated, $s$ is the squared base distance, and
+$f(x)=r^2a(1-s(x)/r^2)_+^p$; the disk is $\{x:s(x)<r^2\}$, and the section fixes $p>0$, $r>0$
+and $a=r^{-m}$.
+
+> (Q A M B : R) :
+The numbers are the multiplicity $Q$, the signed excess $A$, and the respective mass coefficients
+$M$ and $B$ for $\nu$ and $H$.
+
+> 0 <= Q ->
+The multiplicity $Q$ is nonnegative; in the applications it is a nonnegative integer.
+
+> (nu disk <= (M*r^+m)%:E)%E ->
+The full disk has $\nu$-measure at most $Mr^m$. This bound does not involve the part $S$ of the disk.
+
+> (H ball <= (B*r^+m)%:E)%E ->
+The measure $H$ of the selected disk $S\cap\{x:s(x)<r^2\}$ is at most $Br^m$.
+
+> measure_almost_everywhere nu [set x | disk x -> 0 <= s x] ->
+The squared distance $s(x)$ is nonnegative for $\nu$-almost every $x$ in the disk, so the cutoff is
+nonnegative almost everywhere on the support of the $\nu$ integral.
+
+> (forall x, ball x -> 0 <= s x) ->
+The same nonnegativity is required at every point of the selected disk, without an $H$-null
+exceptional set; this controls the second integrand defining the signed excess.
+
+> aer_mass_excess S nu H Q f A ->
+The number $A$ is a signed mass excess in the sense of `aer_mass_excess`: it is realised by finite
+integrals as $A=\int f\ud\nu-Q\int_S f\ud H$.
+
+> `|A| <= (M+Q*B)*r^+2.
+The conclusion is $|A|\le(M+QB)r^2$. The factor $r^2$ comes from the cutoff $f$, whose pointwise
+bound is $ar^2=r^{2-m}$ on its support.
+
+@@ OpenAI2026aer.BaseIncrement :: aer_base_increment
+> Theorem aer_base_increment
+An ambient-ball growth bound for the base radius used in the weighted centre estimates, blueprint
+items `ce:new-weights` and `eq:ce:smallfailure`. The nearest-point map $P$ onto $\Clos{S}$ has a
+class-one ambient differential bound, $R_0(x)=\rho(P(x))$, and `ball` denotes a closed Euclidean ball.
+
+> (a : X)
+The point $a$ is the centre of the closed ambient ball on which the radius is maximised.
+
+> (d : R) :
+The number $d$ is the radius of that ambient ball.
+
+> 0 <= d ->
+The radius $d$ is nonnegative; zero radius is allowed.
+
+> ball a d `<=` U ->
+The closed ball $\cball{a}{d}$ is contained in the tube domain $U$, where the nearest-point
+differential estimate is available.
+
+> forall x, ball a d x ->
+The estimate is asserted for every point $x$ of $\cball{a}{d}$.
+
+> R0 x <= R0 a+4*d.
+The conclusion is $R_0(x)\le R_0(a)+4d$, so the base radius at $x$ exceeds that at $a$ by at most
+$4d$. This is a direct bound, rather than a bound on a maximiser alone.
+
+@@ OpenAI2026aer.FailureEstimate :: aer_lemma_7_2_for_centre
+> Theorem aer_lemma_7_2_for_centre :
+\cite[Lemma~7.2]{OpenAI2026aer}, in the physical coordinates of the centre construction: a failed
+minimal fit yields separated pairs over a set of positive projected measure, with the quantifier
+order recorded by `aer_fit_failed_estimate`. The code uses $m$ for the dimension, $l$ for the
+codimension and $n=m+l$ for the ambient dimension; $T$ is the reference $m$-plane, $p$ and $q$ are
+its complementary orthogonal projections, and $Q$ is the tangent multiplicity.
+
+> (0 < m)%N ->
+The dimension $m$ is positive.
+
+> (0 < l)%N ->
+The codimension $l$ is positive, so the setting has nontrivial vertical directions.
+
+> (0 < Q)%N ->
+The tangent multiplicity $Q$ is positive, as required for the integral densities under consideration.
+
+> open U ->
+The domain $U\subseteq\R^n$ on which the local varifold is defined is open.
+
+> is_local_integral_varifold V ->
+The set function $V$ on subsets of the Grassmann bundle over $U$ is a local integral $m$-varifold.
+
+> stationary ->
+Stationarity on $U$ is expressed by $\|\delta V\|(U)=0$ using `allard_local_total_first_variation`.
+
+> goal.
+Under these hypotheses the full failed-fit estimate `aer_fit_failed_estimate` holds. It includes the
+uniform constants, the height witness and the failed patches of Lemma~7.2, not merely an existential
+pair at one point.
+
+@@ OpenAI2026aer.FitInduction :: aer_fit_induction
+> Theorem aer_fit_induction h :
+> @aer_fit_inductive R m l T p q a U V Q frame h.
+The uniform inductive construction behind \cite[Lemma~7.1]{OpenAI2026aer}, for the prescribed
+regularity parameter $h$. The input is a~stationary local varifold in the sense of
+`allard_local_varifold`, with an~available initial chart `aer_initial_chart`; no local
+integral-varifold hypothesis is imposed. The conclusion packages the fits, minimality, patch data
+and overlap estimates as `aer_fit_inductive`; the number of derivatives used by the fits is $h+2$.
+
+@@ OpenAI2026aer.GluedPoint :: aer_glued_point
+> Theorem aer_glued_point
+The pointwise regularity reduction used at the end of the inward argument, in the proofs of
+\cite[Proposition~8.4]{OpenAI2026aer} and \cite[Theorem~1.1]{OpenAI2026aer}. It combines the typical
+point hypotheses with a glued centre and local signed estimates. The coefficient $\kappa$ is
+$1/(8(2J_0+4))$, where $J_0=m+5$.
+
+> (a : X n) :
+The point $a$ belongs to the ambient Euclidean space $\R^{m+l}$.
+
+> typical a ->
+The point $a$ is typical in the sense of `aer_typical_point`: it has a positive integer density and
+an approximate tangent plane, the dilations converge to the corresponding plane varifold with integer
+multiplicity, the squared tilt has density zero, and the complement of that density stratum has density zero.
+
+> (forall (Q : nat) (T : G) p q,
+> U a -> stratum Q a -> partial_function_graph (@approximate_tangent_plane R n m mu) a T ->
+> mk2_8_2_projections T p q -> initial a Q T p q ->
+> exists h : nat, [ /\ (4 <= h)%N,
+> (forall k, 0 < k -> exists C t,
+> @aer_inward_signed_centre R n m h Q k kappa C t) &
+> @aer_glued_construction R m l T p q a U V Q h ]) ->
+Suppose that whenever $a$ lies in the density-$Q$ stratum, $T$ is its approximate tangent plane,
+$p,q$ form an orthogonal frame for $T$, and `aer_initial_chart` holds, there are an integer $h\ge4$,
+the inward signed centre estimates `aer_inward_signed_centre` for every positive tube bound $k$, and
+the glued construction `aer_glued_construction` of order $h$.
+
+> regular a.
+Then $a$ is a regular point in the sense of `aer_regular_points`: near $a$, the support is a smooth
+minimal $m$-submanifold and $V$ agrees with a positive integer multiple of its set varifold.
+
+@@ OpenAI2026aer.GluedReduction :: aer_glued_fitting
+> Definition aer_glued_fitting :=
+> exists eps c u : R, [ /\ 0 < eps, 0 < c, 0 < u &
+> forall r, 0 < r <= u -> start eps r ->
+> exists (d : nat) (a0 b0 M : R) (F : set (X m * R)),
+> [ /\ (m+4 <= d)%N, (h0.+4 <= d)%N,
+> [ /\ 0 < a0 <= 1, 0 < b0 & 0 < M ],
+> (forall y ell, F (y,ell) -> N m y+ell <= r) &
+> pairs r d a0 b0 c M F /\
+> @aer_glued_fits R m l T p q frame a mu h0 d F ] ].
+The combined output of the minimal-fit induction and failed-fit estimate needed for the centre
+construction of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint items `ce:fit` and `ce:failed`.
+After choosing positive $\varepsilon,c,u$, every sufficiently small initial cylinder satisfying
+`aer_glued_cylinder` supplies a failure family $F$ with the separation property `aer_inward_failed_pairs`
+and compatible local fits `aer_glued_fits`. The fitting exponent $d$ exceeds both $m+3$ and $h_0+3$,
+all failure balls lie in the initial base ball, and the constants $a_0,b_0,M$ are positive with $a_0\le1$.
+
+@@ OpenAI2026aer.GluedReduction :: aer_glued_reduction
+> Theorem aer_glued_reduction :
+The reduction producing the glued centre of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint item
+`ce:center`, from the fit-and-failure package `aer_glued_fitting`. The same failure set is retained;
+only the upper bound on the initial radius may be decreased. Here `bad` consists of points of the
+initial cylinder outside the density-$Q_0$ stratum.
+
+> (0 < m)%N ->
+The dimension $m$ is positive.
+
+> (4 <= h0)%N ->
+The requested regularity parameter satisfies $h_0\ge4$, leaving the orders needed for the centre and
+the subsequent geodesic-coordinate construction.
+
+> is_measure mu ->
+The weight $\mu=\|V\|$ of the local varifold is a measure in the sense used by the formal measure library.
+
+> partial_function_graph (@approximate_tangent_plane R n m mu) a T ->
+The reference plane $T$ is the approximate tangent $m$-plane of $\mu$ at $a$, expressed by
+`partial_function_graph` for `approximate_tangent_plane`.
+
+> aer_glued_fitting ->
+The standing initial cylinders admit the compatible failure pairs and glued local fits specified by
+`aer_glued_fitting`.
+
+> @aer_glued_construction R m l T p q a U V Q0 h0.
+Then `aer_glued_construction` holds at multiplicity $Q_0$ and order $h_0$: the failure family controls,
+through its tent function, a comparison graph of class $h_0+2$ and its geometry whenever the failure limits hold.
+
+@@ OpenAI2026aer.InwardEntrySelection :: aer_inward_graph_tests
+> Theorem aer_inward_graph_tests :
+> @aer_inward_graph_separation R n m k S O tube V0 horizontal failures a0 b0 c j.
+The transfer of separated failed entries into a positive-varifold-mass test set, used in the proof of
+\cite[Proposition~7.4]{OpenAI2026aer}, before the paying-weights argument in blueprint item `ce:weights`.
+Under the standing stationarity, coordinate, slope, failure-pair, tube-room and height hypotheses on
+a smaller open tube $O$, the restricted varifold `allard_local_open_restrict` satisfies
+`aer_inward_graph_separation`: the selected entries lie close in horizontal coordinates, have the
+prescribed normal displacement and have tilt at most $1/2$.
+
+@@ OpenAI2026aer.InwardRegularity :: aer_inward_regularity
+> Theorem aer_inward_regularity : @aer_regular_points R n m U V b.
+The regularity conclusion of the inward comparison argument used for
+\cite[Proposition~8.4]{OpenAI2026aer}, combining blueprint items `ce:center`, `ce:weights`,
+`in:collar` and `in:finish`. Under the standing smooth chart, positive integer density, local signed
+estimate, failure-density, height, curvature and separation hypotheses, the centre $b=\psi(0)$ is a
+regular point in the sense of `aer_regular_points`; hence the support is locally a smooth minimal
+$m$-submanifold carrying an integer multiple of its set varifold.
+
+@@ OpenAI2026aer.SurfaceRegularity :: aer_corollary_7_5
+> Theorem aer_corollary_7_5 n m :
+\cite[Corollary~7.5]{OpenAI2026aer}: if the support of a stationary integral $m$-varifold is locally
+contained in an $m$-submanifold of class two, then a support point in that neighbourhood is regular.
+The conclusion is stronger than smoothness of the containing submanifold alone: `aer_regular_points`
+also identifies the varifold locally with a positive integer multiple of the minimal submanifold's set varifold.
+
+> (0 < m <= n)%N ->
+The dimensions satisfy $0<m\le n$. Equality $m=n$ is admitted formally by considering zero codimension.
+
+> forall (U : set (X n)) (V : set (@metric_subset R (grassmann_bundle R n m)
+> ((@grassmann_bundle_point R n m) @^-1` U)) -> \bar R)
+> (S O : set (X n)) (b : X n),
+The data are an open domain $U$, a local varifold $V$ on its Grassmann bundle, a containing surface $S$,
+a smaller neighbourhood $O$, and the point $b$ under consideration.
+
+> open U ->
+The ambient domain $U\subseteq\R^n$ is open.
+
+> is_local_integral_varifold V ->
+The set function $V$ is a local integral $m$-varifold on the Grassmann bundle over $U$.
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+The varifold is stationary on $U$, expressed by $\|\delta V\|(U)=0$.
+
+> @is_euclidean_submanifold R n m 2 S ->
+The set $S$ is a Euclidean $m$-submanifold of $\R^n$ of class two. Only class two is required for
+the containing centre, not the final smooth regularity.
+
+> open O ->
+The comparison neighbourhood $O$ is open.
+
+> O `<=` U ->
+The neighbourhood $O$ is contained in the domain $U$ of the varifold.
+
+> O `&` measure_support (local_varifold_weight V) `<=` S ->
+Every point of $O$ belonging to $\spt\|V\|$ lies in $S$, which is the local support-containment hypothesis.
+
+> O b ->
+The point $b$ belongs to the comparison neighbourhood $O$.
+
+> measure_support (local_varifold_weight V) b ->
+The point $b$ also belongs to $\spt\|V\|$, so the regularity assertion concerns the varifold rather
+than an arbitrary point of $S$.
+
+> @aer_regular_points R n m U V b.
+Then $b$ belongs to `aer_regular_points`: near $b$, $V$ is a positive integer multiple of the set
+varifold of a smooth minimal $m$-submanifold, and $b$ lies on that submanifold and in $\spt\|V\|$.
+
+@@ OpenAI2026aer.CentreEstimates :: aer_centre_estimates
+> Definition aer_centre_estimates
+The scale-by-scale package of estimates from \cite[Proposition~7.4]{OpenAI2026aer}, used in the inward
+bootstrap of \cite[Proposition~8.3]{OpenAI2026aer}; see blueprint items `ce:weights`, `eq:ce:height`,
+`eq:ce:pointwisecurvature`, `eq:ce:curvature` and `in:bootstrap`. At logarithmic time $w$, the radius is
+$r(w)=e^{-w}$ and $a(w)=e^{mw}$; $t(x)$ is the squared base distance, $z(x)$ the normal displacement,
+and $d(r)$ the relative height `aer_relative_height`.
+
+> (D0 C0 B1 w A H0 : R) :=
+The parameters $D_0$ and $C_0$ are respectively the coefficient of the base-radius displacement bound
+and the ratio in the weighted curvature comparison. The constant $B_1$ controls the growth and pointwise
+estimates, $w$ fixes the scale, $A$ is the signed mass excess and $H_0$ is the weighted height quantity.
+
+> [ /\ 0 < H0, `|A| <= B1*(r w)^+2,
+> aer_weighted_curvature V S s p (r w) (a w) C0 h normd,
+> [ /\ 0 < d (r w) <= 1, d (r w) <= B1*r w,
+> H0/(r w)^+2 <= B1*(d (r w))^+2 &
+> real_power (d (r w)) J <= B1*(H0/(r w)^+2) ] &
+> forall x, U x -> t x < (r w)^+2 ->
+> curvature (P x) <= B1*(d (r w)*r w) /\
+> (measure_support mu x -> z x <= d (r w)*r w /\ z x <= D0*rho (P x)) ].
+The package requires $H_0>0$, $|A|\le B_1r(w)^2$ and the weighted curvature comparison with coefficient
+$C_0$. It also requires $0<d(r(w))\le1$, $d(r(w))\le B_1r(w)$,
+$H_0/r(w)^2\le B_1d(r(w))^2$ and $d(r(w))^{J}\le B_1H_0/r(w)^2$, with $J=m+p+1$ after nonzero truncation.
+For every $x\in U$ with $t(x)<r(w)^2$, the sum of the mean-curvature norm and normal-derivative norm
+at $P(x)$ is at most $B_1d(r(w))r(w)$. If moreover $x\in\spt\mu$, its normal displacement is at most
+$d(r(w))r(w)$ and also at most $D_0\rho(P(x))$, combining the scale height bound with the additional
+base-radius estimate.
+
+@@ OpenAI2026aer.CoordinateTest :: aer_coordinate_test
+> Definition aer_coordinate_test
+The ambient test field with prescribed weighted coordinate coefficients in the chart-volume computation,
+blueprint item `lt:new-chart-volume`, used in the proof of \cite[Corollary~7.5]{OpenAI2026aer}.
+The chart differential is $M$, $a(x)=\J_m(M(x))$ is its $m$-dimensional Jacobian, and the coordinate
+field is divided by this volume factor before being transported to the ambient space.
+
+> (y : V) := M (phi y) (u (phi y)).
+For an ambient point $y$ in the chart, the value is $M(\phi(y))(a(\phi(y))^{-1}Y_0(\phi(y)))$.
+Here $M(\phi(y))$ is the differential of the parametrisation, and $\phi$ is the forward chart map.
+
+@@ OpenAI2026aer.FailedBalls :: aer_failed_balls
+> Definition aer_failed_balls
+The positive-mass failed-ball condition used in the proof of \cite[Proposition~7.4]{OpenAI2026aer},
+between the witness and paying-weights estimates in blueprint item `ce:weights`. Here $P$ is nearest
+projection to the centre, `chart` supplies base coordinates $y(x)=\operatorname{chart}(P(x))$,
+`len` is distance to the centre, `tilt` is the tube tilt and $V$ is evaluated on subsets of the local
+Grassmann bundle.
+
+> (x : X)
+The point $x$ supplies the base centre $y(x)$ about which the smaller test balls are considered.
+
+> (ell g : R) :=
+The scale $\ell$ controls the coordinate balls and mass, while $g$ is the lower-bound scale for normal
+displacement.
+
+> forall w, N0 (y x-w) <= 4*(a0*ell) -> exists A : set L,
+> ((c*ell^+m)%:E <= V A)%E /\
+> forall l, A l -> [ /\ N0 (coords l-w) <= a0*ell, b0*g <= len l &
+> tilt l <= 1/2 ].
+For every base point $w$ with $|y(x)-w|\le4a_0\ell$, there is a set $A$ of varifold entries with
+$V(A)\ge c\ell^m$. Every entry of $A$ has base coordinate within $a_0\ell$ of $w$, normal displacement
+at least $b_0g$ and tube tilt at most $1/2$.
+
+@@ OpenAI2026aer.FailureTent :: aer_tent_values
+> Definition aer_tent_values
+The set of candidate values defining the failure tent in the proof of
+\cite[Proposition~7.3]{OpenAI2026aer}, the formula at blueprint item `eq:ce:tent`. A pair $(x,\ell)\in F$
+records a failure centre and scale, and contributes $\ell-|x-y|$; zero is included so that the candidate
+set is nonempty even when there are no failures.
+
+> (y : X) :=
+The point $y\in\R^m$ is the base point at which the failure cones are evaluated.
+
+> [set a : R | a = 0 \/ exists x ell, F (x,ell) /\ a = ell-N (x-y)].
+The candidates at $y$ are exactly zero together with all numbers $\ell-|x-y|$ for which $(x,\ell)\in F$.
+No positive-part operation is needed separately because taking the supremum with zero performs that role.
+
+@@ OpenAI2026aer.FailureTent :: aer_tent
+> Definition aer_tent
+The tent function of the proof of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:tent`.
+Its value at $y$ is $\sup\bigl(\{0\}\cup\{\ell-|x-y|:(x,\ell)\in F\}\bigr)$, representing
+$\sup_{(x,\ell)\in F}(\ell-|x-y|)_+$ under the boundedness supplied by the centre construction.
+
+> (y : X) := sup (aer_tent_values y).
+The value `aer_tent F y` is the real supremum of `aer_tent_values F y`, with the formal supremum taken
+over the candidate set described above.
+
+@@ OpenAI2026aer.FailureTent :: aer_influence
+> Definition aer_influence := [set y | 0 < aer_tent y].
+The influence region $\mathcal I=\{y:\operatorname{tent}_F(y)>0\}$ of
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:influence`. Thus $y$ belongs to the region
+exactly when some failure pair has $\ell>|x-y|$; equivalently, it is covered by the open failure balls.
+
+@@ OpenAI2026aer.FitFailedEstimate :: aer_fit_failed_estimate
+> Definition aer_fit_failed_estimate :=
+> exists J0 : nat, forall (J j k : nat) (C0 : R),
+> (J0 <= J)%N -> (6 <= J)%N -> (J+4 < j)%N -> (m+4 <= j)%N -> 0 < C0 ->
+> exists M0 : R, 0 < M0 /\ forall M, 0 < M <= M0 ->
+> exists c s0 : R, [ /\ 0 < c, 0 < s0 &
+> forall r s, r = 512*s -> 0 < s <= s0 -> start M r ->
+> exists a0 b0 D : R, [ /\ 0 < a0 <= 1, 0 < b0, 0 < D &
+> forall ell y f, 0 < ell <= s -> N m y <= s ->
+> data r s ell M C0 j J k y f ->
+> (exists z, [ /\ measure_support mu z, cyl r z,
+> B y (64*ell) (horizontal z) &
+> M*(ell/s)^+j.-1*ell < N l (delta f z) ]) ->
+> forall w, N m (y-w) < 30*ell -> patch r j a0 b0 c D w ell ] ].
+The full quantified assertion of \cite[Lemma~7.2]{OpenAI2026aer}, blueprint item `ce:failed`.
+For every sufficiently large derivative order $J$, higher fit exponent $j$, test order $k$ and $C_0>0$,
+one first chooses $M_0>0$, then for every $0<M\le M_0$ chooses $c,s_0>0$. In every initial cylinder
+with $r=512s$, $0<s\le s_0$ and `aer_glued_cylinder` at tolerance $M$, there are $a_0,b_0,D>0$ with
+$a_0\le1$ such that whenever `aer_fit_patch_data` holds at scale $0<\ell\le s$ and a support point violates the height
+bound $M(\ell/s)^{j-1}\ell$, every centre $w$ with $|y-w|<30\ell$ has a failed patch at scale $\ell$,
+with base-radius parameter $a_0$, separation coefficient $b_0$ and mass constants $c,D$ in
+`aer_inward_failed_patch`; the lower constraints include $J\ge6$, $j>J+4$ and $j\ge m+4$.
+
+@@ OpenAI2026aer.FitInductive :: aer_fit_inductive
+> Definition aer_fit_inductive :=
+> forall J, (6 <= J)%N -> (k0 <= J)%N ->
+> exists (j k : nat) (C0 M0 : R), [ /\ (J+4 < j)%N, (m+4 <= j)%N,
+> (h.+4 <= j)%N, 0 < C0 & 0 < M0 /\
+> forall M, 0 < M <= M0 ->
+> exists s0 : R, 0 < s0 /\ forall r s, r = 512*s -> 0 < s <= s0 -> start M r ->
+> exists (valid : nat -> X m -> fn -> Prop) (C K : R),
+> [ /\ 0 < C, 0 < K,
+> (forall x, N m x <= s -> exists f, valid 0%N x f),
+> (forall d x f, N m x <= s -> valid d x f -> accept r s M j d x f ->
+> exists g, valid d.+1 x g) &
+> [ /\ (forall d x f, N m x <= s -> valid d x f ->
+> data r s (radius s d) M C0 j J k x f),
+> (forall x f, N m x <= s -> valid 0%N x f -> jet (A s) f k0 s K),
+> (forall d x f, A s x -> valid d x f -> minimal (cell s d x) f) &
+> forall d i x y f g, (i = d \/ i = d.+1) ->
+> N m x <= s -> N m y <= s -> N m (x-y) <= radius s d ->
+> valid d x f -> valid i y g ->
+> jet (region s d x) (fun z => g z-f z) k0 (radius s d)
+> (C*(radius s d)^+(2*j-1)%N) ] ] ].
+The inductive content of \cite[Lemma~7.1]{OpenAI2026aer}, blueprint item `ce:fit`, with physical
+radii $r_d=s2^{-d}$ and derivative order $k_0=h+2$. For every $J\ge6$ with $J\ge k_0$, it successively
+chooses $j,k,C_0,M_0$, then a small $M$, an initial scale and, on each cylinder satisfying
+`aer_glued_cylinder`, a validity predicate with positive $C,K$: initial fits exist at every base centre,
+an accepted fit at level $d$ can be continued to level $d+1$, and every valid fit satisfies
+`aer_fit_patch_data`. Initial fits have a $k_0$-jet bound, valid fits are minimal on the smaller cells,
+and differences of fits at equal or consecutive levels satisfy the scaled jet estimate with bound
+$Cr_d^{2j-1}$ on their common regions whenever their centres are at most $r_d$ apart.
+
+@@ OpenAI2026aer.GluedOutput :: aer_glued_curvature
+> Definition aer_glued_curvature
+The curvature estimate for the comparison graph of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint
+item `eq:ce:geometry`, with a general constant $C$ absorbing the manuscript's height-tolerance factor.
+The failure tent is evaluated at the original horizontal coordinate $p(y-a)$, not at a newly normalised
+coordinate of the graph.
+
+> (F : set (X m * R))
+The set $F$ consists of failure centres and scales in the horizontal space $\R^m$ and defines the tent
+function used in the estimate.
+
+> (j : nat)
+The integer $j$ is the height-decay exponent; the curvature exponent is $2j-4$.
+
+> (C : R)
+The number $C$ is the common coefficient in the support-height and curvature comparisons; it is chosen
+to be positive in `aer_glued_comparison`.
+
+> (S : set (X n)) :=
+The set $S\subseteq\R^{m+l}$ is the comparison surface on which mean curvature and its normal derivative
+are estimated.
+
+> forall (Xi : E n -> J) (D : E n -> H), tensor S Xi -> der S (mean Xi) D ->
+> forall y, S y -> N n (mean Xi y) + `|(dn S D y : HN)| <=
+> C*(aer_tent F (horizontal y))^+(2*j-4)%N.
+For every reference tensor $\Xi$ on $S$ and every representative $D$ of a tangential derivative of its
+mean-curvature field, and every $y\in S$, the sum of the mean-curvature norm and the normal-derivative
+norm is at most $C\,\operatorname{tent}_F(p(y-a))^{2j-4}$.
+
+@@ OpenAI2026aer.GluedOutput :: aer_glued_comparison
+> Definition aer_glued_comparison
+The comparison graph supplied by \cite[Proposition~7.3]{OpenAI2026aer}, blueprint item
+`eq:ce:geometry`. The code requires class $h+2$, reserving two orders beyond $h$ for the later change
+to geodesic coordinates, and keeps the support estimate in the original horizontal and vertical coordinates.
+
+> (F : set (X m * R))
+The failure family $F\subseteq\R^m\times\R$ determines the tent controlling both height and curvature.
+
+> (j : nat) :=
+The integer $j$ is the height exponent and also determines the curvature exponent $2j-4$.
+
+> exists (A : set (X m)) (f : E m -> E l) (C : R),
+> [ /\ 0 < C, [ /\ open A, is_inner_convex A & A 0 ],
+> [ /\ norm_class (GN m) (GN l) A f h.+2, f 0 = 0 &
+> has_norm_differential (N m) (N l) A f 0 0 ],
+> (exists e, 0 < e /\ forall x, ball e x -> measure_support mu x ->
+> N l (vertical x-f (horizontal x)) <= C*(aer_tent F (horizontal x))^+j) &
+> aer_glued_curvature F j C (graph f @` A) ].
+There are an open inner-convex base domain $A$ containing zero, a graph function $f$ of class $h+2$,
+and $C>0$ such that $f(0)=0$ and $\uD f(0)=0$. On some ambient ball about $a$, every $x\in\spt\mu$
+satisfies $|q(x-a)-f(p(x-a))|\le C\,\operatorname{tent}_F(p(x-a))^j$, and the graph of $f$ over
+$A$ satisfies `aer_glued_curvature` with the same $F,j,C$.
+
+@@ OpenAI2026aer.GluedOutput :: aer_glued_construction
+> Definition aer_glued_construction :=
+> exists eps c u : R, [ /\ 0 < eps, 0 < c, 0 < u &
+> forall r, 0 < r <= u -> start eps r ->
+> exists (j : nat) (a0 b0 M : R) (F : set (X m * R)),
+> [ /\ (m+4 <= j)%N, [ /\ 0 < a0 <= 1, 0 < b0 & 0 < M ],
+> (forall y ell, F (y,ell) -> N m y+ell <= r),
+> pairs r j a0 b0 c M F &
+> aer_failure_limits F 2 -> aer_glued_comparison F j ] ].
+The centre-construction package behind \cite[Proposition~7.3]{OpenAI2026aer}, combining blueprint
+items `ce:fit`, `ce:failed` and `ce:center`. There are positive $\varepsilon,c,u$ such that every
+initial cylinder of radius $0<r\le u$ satisfying `aer_glued_cylinder` admits an exponent $j\ge m+4$,
+positive $a_0,b_0,M$ with $a_0\le1$, and a failure family $F$ inside the base ball, satisfying
+`aer_inward_failed_pairs` with $c$ fixed before the cylinder. If `aer_failure_limits F 2` holds, then
+`aer_glued_comparison F j` supplies the graph; unlike the proposition's combined conclusion, the Rocq
+record separates these failure limits as an explicit hypothesis of the implication.
+
+@@ OpenAI2026aer.InitialInfluence :: aer_failure_limits
+> Definition aer_failure_limits
+The vanishing properties of the failure family in \cite[Proposition~7.3]{OpenAI2026aer}, blueprint
+items `eq:ce:smallfailure` and `eq:ce:influence`. They state that the tent vanishes at the origin and
+is sublinear uniformly on small balls, that failure scales near the origin are correspondingly small,
+and that the influence region has zero $k$-dimensional density; $K$ bounds the allowed enlargement
+factors $A$.
+
+> (F : set (X k * R))
+The set $F\subseteq\R^k\times\R$ consists of failure centres and scales and determines both `aer_tent`
+and `aer_influence`. Positivity of the scales is supplied by the failure-pair predicate in the applications,
+not by the present definition.
+
+> (K : R) :=
+The number $K$ is the exclusive upper bound for the fixed ratios $A$ used in the small-failure limit;
+in the centre construction $K=2$.
+
+> [ /\ aer_tent F 0 = 0,
+> (forall A e, 0 <= A < K -> 0 < e -> exists d, 0 < d /\
+> forall r, 0 < r <= d -> forall x ell y,
+> F (x,ell) -> N k y <= r -> N k (x-y) <= A*ell -> ell < e*r),
+> (forall e, 0 < e -> exists d, 0 < d /\
+> forall r, 0 < r <= d -> forall y, N k y <= r -> aer_tent F y <= e*r) &
+> forall e, 0 < e -> exists d, 0 < d /\ forall r, 0 < r <= d ->
+> (vol (aer_influence F `&` B 0%R r) <= (e*r^+k)%:E)%E ].
+The conjunction requires the tent to vanish at zero; for every $0\le A<K$ and $\varepsilon>0$ it
+requires $\ell<\varepsilon r$ at all sufficiently small $r$ whenever $(x,\ell)\in F$, $|y|\le r$ and
+$|x-y|\le A\ell$. It also requires $\operatorname{tent}_F(y)\le\varepsilon r$ for $|y|\le r$ and
+$\LM^k(\mathcal I\cap\cball{0}{r})\le\varepsilon r^k$ at all sufficiently small radii. The positive
+threshold $d$ is chosen after $(A,\varepsilon)$ in the scale bound and after $\varepsilon$ in the
+other two limits.
+
+@@ OpenAI2026aer.InwardFailedEntries :: aer_inward_failed_entry
+> Definition aer_inward_failed_entry
+One spatial entry of a separated failed fibre, abstracting the entries of
+\cite[Lemma~7.2]{OpenAI2026aer} for the centre estimate of \cite[Proposition~7.4]{OpenAI2026aer}.
+The point lies on the support and in the designated bad set, and has small normal displacement from the
+failed reference surface; its approximate tangent plane is close to that surface and the surface is
+close to the fixed plane $H_0$ in tilt.
+
+> (F D K : set X)
+The sets $F$ and $D$ are respectively the reference surface and its nearest-point domain, while $K$
+is the carrier of the selected entries; `aer_inward_failed_patch` additionally requires $K$ to be compact.
+
+> (k : R)
+The nonnegative number $k$ bounds the second fundamental form of the reference surface. The tube
+condition also requires $2k|x-p_F(x)|\le1$, so $k$ controls the permitted normal width.
+
+> (tube : @aer_nearest_tube R n m F D k)
+The proof `tube` records `aer_nearest_tube` for $F$ on $D$ with parameter $k$, including the nearest
+projection and the local submanifold structure used for tangent planes.
+
+> (s : Y)
+The horizontal coordinate $s\in\R^m$ is the common projection of the selected fibre onto the failed fit.
+
+> (ell : R)
+The number $\ell$ is the failure scale, controlling both the size of the test region and the permitted
+normal displacement.
+
+> (x : X) :=
+The point $x\in\R^n$ is the spatial entry being described; the statement does not equip it with a separate
+sheet or differentiability assertion.
+
+> [ /\ K x, measure_support mu x, bad x, horizontal (p F x) = s &
+> exists (T0 : G) (dx : D x),
+> let A := aer_tangent_plane (aer_tube_manifold tube) (aer_tube_range tube dx) in
+> [ /\ partial_function_graph (tangent mu) x T0,
+> aer_tilt H0 A <= 1/32, aer_tilt A T0 <= 1/32 &
+> N (x-p F x) <= a0*ell/16 ] ].
+The conjunction places $x$ in $K$, $\spt\mu$ and `bad`, and requires $p_F(x)$ to project horizontally
+to $s$. It also supplies an approximate tangent plane $T_0$ at $x$ and a point of the reference manifold
+whose tangent plane $A$ satisfies $\operatorname{tilt}(H_0,A)\le1/32$ and
+$\operatorname{tilt}(A,T_0)\le1/32$, together with $|x-p_F(x)|\le a_0\ell/16$.
+
+@@ OpenAI2026aer.InwardFailedEntries :: aer_inward_failed_patch
+> Definition aer_inward_failed_patch
+The local output of \cite[Lemma~7.2]{OpenAI2026aer}, converted to horizontal projections for the charge
+argument of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:charge`. It provides a base set
+$B$ near $w$ whose $\HM^m$ measure has the stated lower bound, over every point of which two support
+entries have the same nearest footpoint and are separated by at least $12b_0\ell^j$.
+
+> (w : Y)
+The base point $w$ is the centre of the failed patch in the horizontal space $\R^m$.
+
+> (ell : R) :=
+The number $\ell$ is the failure scale. The projected set of the patch lies within distance
+$a_0\ell/16$ of $w$.
+
+> exists (F D K : set X) (k : R) (tube : @aer_nearest_tube R n m F D k) (B : set Y),
+> [ /\ compact K, K `<=` U,
+> @is_metric_lipschitz_bound R X Y K (fun x => horizontal (p F x)) M,
+> ((2*M^+m*(c*ell^+m))%:E <= HT B)%E &
+> forall s, B s -> NT (s-w) <= a0*ell/16 /\
+> exists x y, [ /\ aer_inward_failed_entry K tube s ell x,
+> aer_inward_failed_entry K tube s ell y,
+> p F x = p F y & 12*b0*ell^+j <= N (x-y) ] ].
+There are a reference tube, a compact $K\subseteq U$ on which horizontal projection of nearest footpoints
+has Lipschitz bound $M$, and $B\subseteq\R^m$ with $\HM^m(B)\ge2M^mc\ell^m$. For every $s\in B$, two
+entries `aer_inward_failed_entry` project to $s$, have identical nearest footpoints, and satisfy
+$|x-y|\ge12b_0\ell^j$. The factor $2M^m$ allows cancellation of the Lipschitz comparison using
+\cite[2.10.11]{Federer1969}.
+
+@@ OpenAI2026aer.InwardFailedEntries :: aer_inward_failed_pairs
+> Definition aer_inward_failed_pairs
+The uniform separated-pair property attached to a set of first failures in
+\cite[Lemma~7.2]{OpenAI2026aer}, blueprint item `ce:failed`. Every failure supplies a failed patch not
+only at its own centre but at every centre in the ball of radius $30\ell$ about it, with the same constants.
+
+> (failures : set (Y * R)) :=
+The set `failures` consists of horizontal centres and scales $(y,\ell)$ for which separated entries are
+controlled by `aer_inward_failed_patch`.
+
+> forall y ell, failures (y,ell) ->
+> 0 < ell /\ forall w, NT (y-w) < 30*ell -> aer_inward_failed_patch w ell.
+For every $(y,\ell)\in\operatorname{failures}$ the scale is positive and every $w$ with $|y-w|<30\ell$
+satisfies `aer_inward_failed_patch w ell`; the constants do not vary with $w$.
+
+@@ OpenAI2026aer.InwardFailedTransfer :: aer_inward_graph_separation
+> Definition aer_inward_graph_separation :=
+> exists d : R, 0 < d /\ forall x y ell,
+> U x -> NT (foot x) < d -> failures (y,ell) ->
+> NT (y-foot x) < ell -> aer_tent failures (foot x) <= 2*ell -> ell <= d ->
+> forall w, NT (foot x-w) <= 16*(a0*ell) -> exists A : set (bundle U),
+> ((c*ell^+m)%:E <= V A)%E /\
+> forall l, A l -> [ /\ NT (foot (pos l)-w) <= a0*ell/4,
+> b0*ell^+j <= len l & tilt l <= 1/2 ].
+The positive-mass separation condition used to turn failure pairs into weights in the proof of
+\cite[Proposition~7.4]{OpenAI2026aer}, between the witness and paying-weights steps of blueprint item
+`ce:weights`. After choosing a positive localisation threshold $d$, a failure near the footpoint of
+$x$ supplies, on every test ball around a nearby base centre $w$, varifold mass at least $c\ell^m$.
+Every selected entry has foot coordinate within $a_0\ell/4$ of $w$, normal displacement at least
+$b_0\ell^j$ and tube tilt at most $1/2$; the hypotheses also require the tent at the footpoint of $x$
+to be at most $2\ell$.
+
+@@ OpenAI2026aer.RelativeHeight :: aer_relative_height
+> Definition aer_relative_height := sup (z @` inside)/r.
+The relative height $\delta(r)$ of \cite[Proposition~7.4]{OpenAI2026aer} and the inward variables of
+\cite[section~8]{OpenAI2026aer}, blueprint item `in:new-variables`. For a carrier $Y$ and functions $t,z$,
+it is $\delta(r)=r^{-1}\sup\{z(x):x\in Y,\ t(x)<r^2\}$; in the application $t$ is squared base distance,
+$z$ is normal displacement and $Y=U\cap\spt\mu$.
+
+@@ OpenAI2026aer.FitAcceptance :: aer_fit_accept
+> Definition aer_fit_accept
+The acceptance test for continuing the minimal fits of \cite[Lemma~7.1]{OpenAI2026aer}, blueprint item
+`eq:ce:accept`, expressed in physical coordinates. At level $d$ the radius is $r_d=s2^{-d}$ and the height
+threshold is $Mr_d^{j_0}$; `cylinder` restricts support points to the initial cylinder of radius $r$.
+
+> (d : nat)
+The integer $d$ is the dyadic fitting level, with radius $r_d=s2^{-d}$.
+
+> (y : X m)
+The base point $y\in\R^m$ is the centre of the fitting ball.
+
+> (f : fn) :=
+The function $f:\R^m\to\R^l$ is the candidate fit graph; its minimality is imposed separately by the
+patch data.
+
+> forall z, measure_support mu z -> cylinder z ->
+> B y (64*radius d) (horizontal z) -> height f z <= threshold d.
+For every $z\in\spt\mu$ in the initial cylinder whose horizontal coordinate lies in $\oball{y}{64r_d}$,
+the vertical error $|q(z-a)-f(p(z-a))|$ is at most $Mr_d^{j_0}$. Satisfaction permits continuation to the
+next fitting level; failure supplies the input to the failed-fit estimate.
+
+@@ OpenAI2026aer.FitPatchData :: aer_fit_test
+> Definition aer_fit_test
+The class of rescaled scalar test functions used for the mass and moment estimates of
+\cite[Lemma~7.1]{OpenAI2026aer}, blueprint item `ce:fit`. The base is measured in units of the current
+fitting radius, and the support condition leaves room inside the ball of radius $76$ used for height control.
+
+> (k : nat)
+The integer $k$ is the order through which the test function and its derivatives are bounded.
+
+> (u : E m -> R) :=
+The function $u:\R^m\to\R$ is a scalar test on the rescaled base coordinates.
+
+> scalar setT u k 1 1 /\ forall z, 74 <= N m z -> u z = 0.
+The function $u$ has the global scaled jet bound `aer_glued_jet` of order $k$, scale $1$ and constant
+$1$, so its derivatives through order $k$ are bounded by $1$. It also vanishes whenever $|z|\ge74$,
+which provides compact support inside the fitting region.
+
+@@ OpenAI2026aer.FitPatchData :: aer_fit_patch_mass
+> Definition aer_fit_patch_mass
+The horizontal mass comparison of \cite[Lemma~7.1]{OpenAI2026aer}, blueprint item `ce:fit`, with an
+absolute error of order $D\ell^m$. The measure in the first integral is $\mu$ restricted to the initial
+cylinder of radius $r$, while the comparison integral uses $\HM^m$ on the base, as in the volume comparison
+that selects the integer $Q$.
+
+> (r ell : R)
+The number $r$ is the initial cylinder radius and $\ell$ is the current fitting scale.
+
+> (y : E m)
+The point $y\in\R^m$ is the centre of the fitting patch in physical horizontal coordinates.
+
+> (D : R) :=
+The number $D$ is the permitted relative mass error at scale $\ell$.
+
+> forall u, aer_fit_test 1%N u ->
+> exists I J, [ /\ int (cut r) (fun z => u (coord y ell z)) I,
+> int HT u J & `|I-ell^+m*(Q%:R*J)| <= D*ell^+m ].
+For every test $u$ with first-order bounds and support away from $|z|\ge74$, integrals $I$ and $J$ exist
+for $u(\ell^{-1}(p(z-a)-y))$ against $\mu\restrict\mathrm{cylinder}(r)$ and for $u$ against $\HM^m$,
+respectively, and $|I-\ell^mQJ|\le D\ell^m$. The factor $\ell^m$ reflects base dilation by $\ell$.
+
+@@ OpenAI2026aer.FitPatchData :: aer_fit_patch_centre
+> Definition aer_fit_patch_centre
+The componentwise first-moment estimate of \cite[Lemma~7.1]{OpenAI2026aer}, the estimate at blueprint
+item `eq:ce:moment`, in physical coordinates. The displacement is $q(z-a)-f(p(z-a))$ and the base test
+is evaluated at $\ell^{-1}(p(z-a)-y)$; division by $\ell$ in the manuscript is restored by the extra factor
+$\ell$ on the right-hand side.
+
+> (r ell : R)
+The initial cylinder radius is $r$ and the current fitting radius is $\ell$.
+
+> (y : E m)
+The point $y\in\R^m$ is the centre of the patch in horizontal coordinates.
+
+> (f : fn)
+The graph $f:\R^m\to\R^l$ is the minimal fit against which vertical displacement is measured.
+
+> (k : nat)
+The integer $k$ is the order of the admissible scalar test functions, corresponding to the Sobolev test
+norm used in the manuscript's moment estimate.
+
+> (D : R) :=
+The number $D$ is the coefficient of the moment error; in `aer_fit_patch_data` it is a constant times
+the square of the scaled height $b$.
+
+> forall i : 'I_l, forall u, aer_fit_test k u ->
+> exists I, int (cut r) (fun z => delta f z i*u (coord y ell z)) I /\
+> `|I| <= D*ell*ell^+m.
+For every coordinate $i\in\{0,\ldots,l-1\}$ and every order-$k$ test $u$, there is an integral $I$ of
+the $i$-th displacement component times $u(\ell^{-1}(p(z-a)-y))$ against $\mu$ restricted to the initial
+cylinder, and $|I|\le D\ell^{m+1}$. Each normal component is tested separately.
+
+@@ OpenAI2026aer.FitPatchData :: aer_fit_patch_data
+> Definition aer_fit_patch_data
+The complete patch data for one constructed fit of \cite[Lemma~7.1]{OpenAI2026aer}, combining blueprint
+items `eq:ce:accept` and `eq:ce:moment`. The initial physical cylinder has radius $r$, the initial fitting
+scale is $s$, the current scale is $\ell$, and $M$ is the initial height tolerance in units of $s$;
+all mass and moment integrals remain in physical coordinates.
+
+> (r s ell M C0 : R)
+The real parameters are respectively the initial cylinder radius $r$, initial fitting scale $s$, current
+scale $\ell$, initial height tolerance $M$, and the fit-estimate constant $C_0$.
+
+> (j J k : nat)
+The natural parameters are the fit exponent $j$, derivative order $J$, and test-function order $k$.
+
+> (y : E m)
+The point $y\in\R^m$ is the centre of the fitting patch.
+
+> (f : fn) :=
+The function $f:\R^m\to\R^l$ is the candidate minimal graph.
+
+> let b := M*(ell/s)^+j.-1 in
+The auxiliary scaled height is $b=M(\ell/s)^{j-1}$, with natural predecessor subtraction in the exponent.
+The customary definition $j-1$ is intended because the construction imposes $j\ge m+4$.
+
+> [ /\ jet (B y (80*ell)) f J s (C0*M*s),
+> minimal (B y (80*ell)) f,
+> (forall z, measure_support mu z -> cylinder r z ->
+> B y (76*ell) (horizontal z) -> N l (delta f z) <= C0*b*ell),
+> aer_fit_patch_mass r ell y (C0*M) &
+> aer_fit_patch_centre r ell y f k (C0*b^+2) ].
+The package requires a $J$-jet on $\oball{y}{80\ell}$ with scale $s$ and constant $C_0Ms$, exact minimality
+on that ball, and vertical error at most $C_0b\ell$ over $\oball{y}{76\ell}$ on the support. It also requires
+`aer_fit_patch_mass` with error $C_0M$ and `aer_fit_patch_centre` with error $C_0b^2$; the height, mass and
+centring estimates are kept separate rather than combined into one constant.
+
+@@ OpenAI2026aer.GluedFits :: aer_glued_fits
+> Definition aer_glued_fits :=
+> exists (s e0 C B M : R) (F : family),
+> [ /\ 0 < s <= 1, [ /\ 0 < e0, 0 < C, 0 < B & 0 < M ],
+> @aer_glued_overlap R m (E l) (N l) (GN l) (domain s) s k u C tent F,
+> (forall w, N m w <= s -> jet (domain s) (F 0%N w) k s B) &
+> [ /\ forall d x, domain s x -> tent x <= radius s d/4 ->
+> minimal (cell s d x) (F d x) &
+> forall d z, ball e0 z -> measure_support mu z -> domain s (horizontal z) ->
+> tent (horizontal z) <= radius s d/4 ->
+> N l (vertical z-F d (horizontal z) (horizontal z)) <= M*(radius s d)^+j0 ] ].
+The family of local fits prepared for the gluing in \cite[Proposition~7.3]{OpenAI2026aer}, using the
+acceptance and overlap estimates of \cite[Lemma~7.1]{OpenAI2026aer}; see blueprint items `eq:ce:accept`
+and `eq:ce:overlap`. For a dyadic radius $r_d=s2^{-d}$ it provides fits $F(d,x)$ with $h+2$ derivatives,
+overlap error scaled by $Cr_d^{2j_0-1}$, minimal cells when $t(x)\le r_d/4$, and support error at most
+$Mr_d^{j_0}$ on a fixed ambient ball. The positive parameters $s\le1,e_0,C,B,M$ are uniform over levels
+and centres; only the initial fits use the absolute jet constant $B$.
+
+@@ OpenAI2026aer.GluedInitial :: aer_glued_cylinder
+> Definition aer_glued_cylinder
+The physical small-cylinder hypotheses of the initial chart, corresponding to
+\cite[(7.2)--(7.4)]{OpenAI2026aer} and blueprint item `ce:new-typical`. The cylinder has equal horizontal
+and vertical radius $r$, centre $a$, and projections $p,q$; $\mu=\|V\|$, $\unitmeasure{k}$ is the volume
+of the Euclidean unit $k$-ball, and `aer_projected_defect` is the pushforward of the part of $\mu$ whose
+multiplicity differs from $Q$.
+
+> (eps r : R) :=
+The tolerance $\varepsilon$ controls support flatness and projected multiplicity defect, while $r$ is
+the initial cylinder radius.
+
+> [ /\ region r `<=` U,
+> (forall x, measure_support mu x -> region r x ->
+> N l (q (x-a)) <= r/2 /\ N l (q (x-a)) <= eps*N k (base x)),
+> (forall x s, B n a r x -> 0 < s <= r ->
+> (mu (B n x s) <= ((Q%:R+1)*omega*2^+k*s^+k)%:E)%E) &
+> forall s, 0 < s <= r -> (defect a p q Q r (B k 0%R s) <= (eps*s^+k)%:E)%E ].
+The cylinder is contained in $U$, and every support point in it has vertical height at most $r/2$ and
+at most $\varepsilon$ times its horizontal distance from $a$. For every $x\in\cball{a}{r}$ and
+$0<s\le r$, $\mu(\cball{x}{s})\le(Q+1)\unitmeasure{k}2^ks^k$, and for every $0<s\le r$ the projected
+multiplicity defect on $\cball{0}{s}$ is at most $\varepsilon s^k$. These bounds are unscaled.
+
+@@ OpenAI2026aer.GluedJet :: aer_glued_jet
+> Definition aer_glued_jet
+The scaled finite jet bound used for the fits of \cite[Lemma~7.1]{OpenAI2026aer} and the comparison
+graph of \cite[Proposition~7.3]{OpenAI2026aer}; see blueprint items `eq:ce:overlap` and `eq:ce:geometry`.
+It combines relative class $k$ on $A$ with bounds $|\uD^if(x)|\le C/r^i$ for every order $i\le k$,
+using the intrinsic norms on continuous multilinear maps rather than coordinates.
+
+> (A : set X)
+The set $A\subseteq X$ is the domain on which regularity and the derivative bounds are required.
+
+> (f : X -> Y)
+The function $f:X\to Y$ is the map whose jet is controlled; $X$ and $Y$ carry the norms \rc{NX} and \rc{NY}.
+
+> (k : nat)
+The integer $k$ is the highest derivative order included in the jet estimate.
+
+> (r C : R) :=
+The number $r$ is the length scale and $C$ is the unscaled bound at order zero.
+
+> norm_class gx gy A f k /\
+The first conjunct states that $f$ is of class $k$ on $A$ in the sense of `norm_class`, with derivatives
+computed relative to $A$.
+
+> forall i, (i <= k)%N -> forall x, A x ->
+> forall z, HD A f i x z -> ZN i z <= C/r^+i.
+For every $i\le k$, every $x\in A$ and every $i$-th differential $z$ of $f$ at $x$ relative to $A$,
+the continuous-multilinear norm of $z$ is at most $C/r^i$. Thus differentiation of order $i$ costs a factor $r^{-i}$.
+
+@@ OpenAI2026aer.GluedMinimal :: aer_glued_minimal
+> Definition aer_glued_minimal
+The exact minimal-graph equation used for each fit of \cite[Lemma~7.1]{OpenAI2026aer}, blueprint item
+`eq:ce:fit`. The operator `aer_glued_mean` expresses the mean-curvature vector of a graph in terms of
+its first two derivative fields; minimality is required at every point of the comparison domain.
+
+> (A : set (X m))
+The set $A\subseteq\R^m$ is the base domain on which the graph satisfies the equation.
+
+> (f : E m -> E l) :=
+The function $f:\R^m\to\R^l$ is the vertical component of the graph in the frame $p,q$.
+
+> exists F M D, fields A f F M D /\ forall x, A x -> phi (F x,M x) = 0.
+There are derivative fields $F$, $M$ and $D$ satisfying `aer_glued_fields`, namely successive differential
+witnesses for $f,F,M$, such that `aer_glued_mean` vanishes at $(F(x),M(x))$ for every $x\in A$.
+The third field records differentiability of the second and supports the later mean-curvature derivative estimates.
+
+@@ OpenAI2026aer.GluedGraphCoordinates :: aer_glued_graph
+> Definition aer_glued_graph
+The parametrisation of the comparison graph of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint item
+`eq:ce:geometry`, translated back to the original centre $a$. Here $\transpose{p}$ and $\transpose{q}$
+are the Euclidean adjoints of the horizontal and vertical projections, embedding the base and fibre into $\R^{m+l}$.
+
+> (x : E m) := j x + i (f x) + a.
+At base coordinate $x$, the graph point is $a+\transpose{p}(x)+\transpose{q}(f(x))$. The sum is formed
+in the ambient space, not by identifying $\R^m$ or $\R^l$ with coordinate subspaces by convention.
+
+@@ OpenAI2026aer.GluedJetPair :: aer_glued_fields
+> Definition aer_glued_fields
+The derivative-field package used in the graph calculation of \cite[Proposition~7.3]{OpenAI2026aer},
+blueprint item `eq:ce:geometry`. The first derivative field $L$ is of class two in operator norm and
+the second derivative field $M$ is of class one; explicit witnesses are given for the differentials of
+$f,L,M$, rather than inferred from separate smoothness hypotheses.
+
+> (A : set X)
+The set $A\subseteq X$ is the domain on which all the derivative relations hold.
+
+> (f : X -> Y)
+The function $f:X\to Y$ is differentiated once within the package; $L:X\to\Hom(X,Y)$ supplies its first derivative.
+
+> (L : X -> H)
+The field $L$ is the prospective first differential $\uD f$ and is itself required to be of class two.
+
+> (M : X -> J)
+The field $M:X\to\Hom(X,\Hom(X,Y))$ is the prospective second differential $\uD L$ and is of class one.
+
+> (D : X -> T) :=
+The field $D:X\to\Hom(X,\Hom(X,\Hom(X,Y)))$ supplies the derivative of $M$, and hence the third derivative
+of $f$ when the fields are composed as derivatives.
+
+> [ /\ norm_class gx go A L 2%N, norm_class gx gj A M 1%N,
+> (forall x, A x -> has_norm_differential NX NY A f x (L x)),
+> (forall x, A x -> has_norm_differential NX ON A L x (M x)) &
+> forall x, A x -> has_norm_differential NX OJ A M x (D x) ].
+The conjunction imposes class two on $L$ and class one on $M$ in the specified operator norms, and for
+every $x\in A$ identifies $L(x)$, $M(x)$ and $D(x)$ as differentials of $f,L,M$, respectively.
+
+@@ OpenAI2026aer.GluedLayers :: aer_glued_fit_centre
+> Definition aer_glued_fit_centre
+The selection rule for centres whose local fits may be used in the gluing of
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `ce:center`. The half-radius margin ensures that
+fits at the same and the next dyadic scale remain available on the overlap partition cells.
+
+> (t : X -> R)
+The function $t$ is the tent or first-failure bound on the base; a small value means that no failure
+has yet interrupted the fit at the corresponding scale.
+
+> (n : nat)
+The integer $n$ is the dyadic level, with radius $r_n=s2^{-n}$.
+
+> (u : X) :=
+The point $u$ is the base centre of the fit being selected.
+
+> N u <= s /\ t u <= r n/2.
+The centre lies in the closed base ball $|u|\le s$ and satisfies $t(u)\le r_n/2$. These two conditions
+are exactly the predicate called `good` in `aer_glued_overlap`.
+
+@@ OpenAI2026aer.GluedLayers :: aer_glued_overlap
+> Definition aer_glued_overlap :=
+> forall n i, (i = n \/ i = n.+1) -> forall u w,
+> good n u -> good i w -> N (u-w) <= r n ->
+> jet (region n u) (fun y => F i w y-F n u y) k (r n) (err n).
+The same-scale and consecutive-scale compatibility estimate used in
+\cite[Lemma~7.1]{OpenAI2026aer} and for the glued centre of \cite[Proposition~7.3]{OpenAI2026aer},
+blueprint item `eq:ce:overlap`. Whenever $i=n$ or $i=n+1$, both centres satisfy `aer_glued_fit_centre`
+and $|u-w|\le r_n$, the difference $F(i,w)-F(n,u)$ has order $k$ on $A\cap\oball{u}{r_n}$ with scaled
+jet bound $Cr_n^p$. The coarser radius $r_n$ is used for both the domain and every derivative normalisation.
+
+@@ OpenAI2026aer.GluedMean :: aer_glued_acceleration
+> Definition aer_glued_acceleration
+The graph-acceleration term in the mean-curvature formula of
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:geometry`. For a jet pair $z=(z_1,z_2)$,
+`aer_glued_projection` maps an ambient vector $v$ to the tangent plane of the graph, $p$ converts the
+projected vector to a base direction $h_z(v)$, and $z_2(h_z(v),h_z(v))$ is returned to the ambient space
+by $\transpose{q}$.
+
+> (z : P)
+The pair $z$ consists of a first derivative $z_1:\R^m\to\R^l$ and a second derivative
+$z_2:\R^m\to\Hom(\R^m,\R^l)$ of the graph.
+
+> (v : E n) :=
+The vector $v\in\R^{m+l}$ is the ambient direction whose tangential projection determines the base direction.
+
+> i (z.2 (h z v) (h z v)).
+The value is $\transpose{q}(z_2(h_z(v),h_z(v)))$, where $h_z(v)=p(Q_z(v))$ and $Q_z$ is the
+orthogonal projection onto the tangent plane of the linear graph determined by $z_1$.
+
+@@ OpenAI2026aer.GluedMean :: aer_glued_mean
+> Definition aer_glued_mean
+The mean-curvature operator of a graph in the calculation for
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:geometry`. It sums over an ambient
+orthonormal basis the normal parts $A_z(e_\alpha)-Q_z(A_z(e_\alpha))$ of the accelerations defined by
+`aer_glued_acceleration`, producing an ambient vector function of the first two graph derivatives.
+
+> (z : P) :=
+The jet pair $z$ supplies the graph slope and second derivative at which the mean-curvature vector is evaluated.
+
+> \sum_(a<n) (aer_glued_acceleration z (e n a)-Q z (aer_glued_acceleration z (e n a))).
+The defining expression is $\sum_{\alpha<m+l}(A_z(e_\alpha)-Q_z(A_z(e_\alpha)))$, where $A_z$ denotes
+`aer_glued_acceleration` and $Q_z$ denotes `aer_glued_projection`. Projection to the graph normal is
+performed before summation, so no separate trace over a horizontal basis is required.
+
+@@ OpenAI2026aer.GluedOperator :: aer_glued_operator_norm
+> Definition aer_glued_operator_norm
+The operator norm on linear maps used in the graph calculation of
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:geometry`. The section assumes real norms
+on $X,Y$ and a finite basis of $X$, which identifies every algebraic linear map with a bounded continuous
+operator without introducing a matrix representation.
+
+> (F : H) : R :=
+The argument $F\in\Hom(X,Y)$ is the linear map whose operator norm is computed.
+
+> norm_operator_norm gx gy (@norm_finite_linear_bounded R X Y NX NY
+> gx gy d e basis F).
+The value is the operator norm $\|F\|=\sup\{|F(x)|_Y:|x|_X\le1\}$. The application of
+`norm_finite_linear_bounded` supplies the boundedness proof needed by `norm_operator_norm`, using the basis
+and its proof `is_basis`.
+
+@@ OpenAI2026aer.GluedOperator :: aer_glued_operator_metric
+> Lemma aer_glued_operator_metric : is_real_norm ON.
+The norm law for `aer_glued_operator_norm` in the graph setup of
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:geometry`. Thus positive definiteness,
+homogeneity and the triangle inequality hold for the operator norm on $\Hom(X,Y)$, allowing it to be
+used as the real norm in subsequent regularity and differentiability statements.
+
+@@ OpenAI2026aer.GluedProjection :: aer_glued_projection_injective
+> Lemma aer_glued_projection_injective
+The injectivity required for Allard's projection formula in the graph calculation of
+\cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:geometry`. For slope $z_1$, the linear graph
+map is $L(z)=\transpose{p}+\transpose{q}\circ z_1:\R^m\to\R^{m+l}$; with the identity as the second
+argument, `projection_formula_operator` is $\transpose{L(z)}\circ L(z)$, which is injective because
+$L(z)$ is injective.
+
+> (z : P) :
+The pair $z$ contains the graph slope and second derivative, but only its first component enters $L(z)$
+and therefore the projection operator.
+
+> injective (projection_formula_operator (L z) Id).
+The map $\transpose{L(z)}\circ L(z)$ on $\R^m$ is injective. Equivalently, the formula's denominator is
+invertible, so the orthogonal projection onto the image of the linear graph is well defined at every slope.
+
+@@ OpenAI2026aer.GluedProjection :: aer_glued_projection
+> Definition aer_glued_projection :=
+> @allard_projection_formula_map R m n P L (fun _ => Id) aer_glued_projection_injective.
+The orthogonal projection onto the tangent plane of the linear graph, as used in the mean-curvature
+expression of \cite[Proposition~7.3]{OpenAI2026aer}, blueprint item `eq:ce:geometry`. Allard's formula
+makes it a function of $z$ through $L(z)=\transpose{p}+\transpose{q}\circ z_1$, with the identity on
+the base and the injectivity supplied by `aer_glued_projection_injective`; the second derivative component
+of $z$ is ignored by this projection map.
+
+@@ OpenAI2026aer.CentreUniform :: aer_centre_control
+> Definition aer_centre_control
+The uniform geometric input for the centre construction of~\cite[Proposition~7.3]{OpenAI2026}
+and the weight estimates of~\cite[Proposition~7.4]{OpenAI2026}. The section fixes a~stationary
+integral varifold in a~nearest-point tube of~$S$; $P$ denotes nearest-point projection to the
+closure of~$S$, $\mu$ the varifold weight and $\HM^m$ the ambient Hausdorff measure. At logarithmic
+time~$w$, the scale is $r(w)=e^{-w}$. The predicate combines exclusion of support height outside
+an~influence region, the vanishing volume density of that region, and a~radius-independent package
+of tube, height and curvature estimates.
+
+> (region : set X) :=
+The set `region` is a~subset of the ambient Euclidean space. It is used both in the support-height
+condition and in the Hausdorff-density condition. In the application of `aer_centre_uniform`, it is
+the preimage under horizontal coordinates of the influence set of the failed balls.
+
+> [ /\ (forall x, U x -> measure_support mu x -> ~ region (P x) -> x = P x),
+> (forall l e, 0 < l -> 0 < e -> exists delta, 0 < delta /\
+> forall r0, 0 < r0 <= delta ->
+> (Ha (ball (l*r0) `&` region) <= (e*r0^+m)%:E)%E) &
+> exists d0 D0 C0 B1, [ /\ 0 < d0 <= 1, 0 < D0, 0 < C0 & 0 < B1 ] /\
+> forall w A0 H0 E0 R0 M J0, r w <= d0 -> far w ->
+> values w A0 H0 E0 R0 M J0 -> estimates D0 C0 B1 w A0 H0 ].
+The first clause says that if $x \in U \cap \spt \mu$ and $P(x) \notin \mathrm{region}$, then
+$x=P(x)$; hence the support has zero height outside the influence region. The second clause requires,
+for every $l,\varepsilon>0$, a~$\delta>0$ such that
+\begin{displaymath}
+    \HM^m(\mathrm{ball}(lr_0) \cap \mathrm{region}) \le \varepsilon r_0^m
+    \quad \text{whenever $0<r_0\le\delta$},
+\end{displaymath}
+where $\mathrm{ball}(r)=S\cap\{y:s(y)<r^2\}$. Thus the region has zero volume density, uniformly
+after the fixed additional factor~$l$. The third clause chooses $0<d_0\le1$ and positive constants
+$D_0,C_0,B_1$ such that, for every logarithmic scale~$w$ with $r(w)\le d_0$, the conditions \rc{far w}
+and `aer_tube_values` imply `aer_centre_estimates`. The condition \rc{far w} places the part of~$S$
+outside~$K$ at squared base distance at least~$r(w)^2$. The conclusion includes a~positive weighted
+height, the signed excess bound, the weighted curvature comparison, the two relative-height bounds,
+and pointwise curvature and support-height estimates with the same fixed constants at every scale.
+
+@@ OpenAI2026aer.CentreUniform :: aer_centre_uniform
+> Theorem aer_centre_uniform : aer_centre_control region.
+The uniform conclusion for the constructed centre of~\cite[Proposition~7.3]{OpenAI2026} and the
+weights of~\cite[Proposition~7.4]{OpenAI2026}. The section fixes a~singular support point~$b$, the
+failure data and influence tent, a~comparison graph and horizontal coordinates, and their distance,
+height and curvature bounds. The set `region` is the horizontal preimage of the influence set of
+the failures. The theorem then establishes all three parts of `aer_centre_control`: support points
+outside the region lie on~$S$, the region has vanishing $\HM^m$ density, and there is one interval
+of small scales on which the packaged estimates hold with constants independent of~$w$ and of the
+other tube data. In particular, no new selection of constants is required at each radius.
+

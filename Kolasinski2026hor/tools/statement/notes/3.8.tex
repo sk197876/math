@@ -1,0 +1,42 @@
+%% key: MK2.SphericalIntrinsicDistance :: mk2_3_8_spherical_intrinsic_distance
+%% item: Example 3.8
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_3_8_spherical_intrinsic_distance@} reads as follows, for every field of real
+    numbers \rc{R} and every natural number~$n$. Suppose $n \ge 2$, $\mathbf{S}^{n-1} = \R^n \cap
+    \{ u : |u| = 1 \}$, $\rho$ is the intrinsic metric on $\mathbf{S}^{n-1}$
+    of~\cite[3.6]{Kolasinski2026hor}, and $x, y \in \mathbf{S}^{n-1}$. Then
+    \begin{displaymath}
+        \rho(x,y) \in \R \,, \quad 0 \le \rho(x,y) \le \boldsymbol\pi \,, \quad \cos(\rho(x,y)) =
+        x \bullet y \,,
+    \end{displaymath}
+    where $\boldsymbol\pi$ is the number of~\cite[3.3]{Kolasinski2026hor}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[3.8]{Kolasinski2026hor} asserts, for $n \ge 2$ and $u, v \in
+    \mathbf{S}^{n-1}$, that $\rho(u,v) \le \boldsymbol\pi$ and $\cos(\rho(u,v)) = u \bullet v$.
+    The Rocq statement differs from it in the following respects.
+
+    The conclusions that $\rho(x,y)$ is a~real number and that $\rho(x,y) \ge 0$ are added. In the
+    manuscript they are implicit, $\rho$ being a~metric by~\cite[3.7]{Kolasinski2026hor}. In the
+    Rocq development, $\rho$ is an~extended real valued function of~\ref{@mk2_intrinsic_distance@},
+    defined for every subset of~$\R^n$, so that its finiteness on $\mathbf{S}^{n-1}$ must be
+    stated.
+
+    The manuscript refers to~\cite[Chap.~3, 2.11; Chap.~7, 2.8]{Carmo1992}. The Rocq proof
+    identifies~$\rho$ with the distance of~\cite[3.2.46]{Federer1969} and uses the formalisation
+    of these results in the library \rc{Carmo1992}; the statement does not
+    depend on them.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The sphere $\mathbf{S}^{n-1}$ is the set `euclidean_unit_sphere_set` of the vectors of
+    Euclidean norm~$1$ in~$\R^n$, regarded as a~subset of the metric space~$\R^n$; no structure of
+    a~submanifold is used in the definition of~$\rho$. The value $\rho(x,y)$ is an~extended real
+    number; the statement asserts that it equals the extended real number of the real number
+    $\mathrm{fine}(\rho(x,y))$, and states the inequalities and the cosine identity for this real
+    number. The cosine is that of the Federer library, as in~\cite[3.3]{Kolasinski2026hor}.
+\end{miniremark}

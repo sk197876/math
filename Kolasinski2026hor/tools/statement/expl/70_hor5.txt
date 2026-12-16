@@ -1,0 +1,1406 @@
+
+@@ ctx MK2.GraphHeightComparison :: 1
+> Section GraphHeightComparison.
+The section~\rc{GraphHeightComparison} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation B := (@euclidean_inner_product R m).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+
+@@ MK2.GraphHeightComparison :: mk2_5_4_height_comparison
+> Theorem mk2_5_4_height_comparison
+Lemma~5.4 of the manuscript, \cite[5.4]{Kolasinski2026hor}, with $\adim = n$, $d = m$ and
+$p^* = j$. The statement reads: if $p \in \orthproj{n}{m}$, $0 < \gamma < \infty$, $p \circ f =
+\mathbf{1}_{\R^m}$, $\Sigma = \im f$, $\Lip(f - p^*) \le \gamma$, $b, c \in \Sigma$, $|a - c| =
+\dist(a,\Sigma)$, $p(a - b) = 0$, and $f$ is differentiable at $p(c)$ whenever $a \ne c$, then,
+with $W = (1 + \gamma^2)^{1/2}$,
+\begin{displaymath}
+    |a - c| \le |a - b| \le W |a - c| \,, \quad |b - c| \le \gamma |a - c| \le \gamma W |a - c| \,,
+    \quad |p(a - c)| \le \gamma W^{-1} |a - c| \,.
+\end{displaymath}
+The last inequality is stated in addition to the manuscript. The hypothesis that $f$ is
+Lipschitzian follows from $\Lip(f - p^*) \le \gamma$ and is not stated.
+
+> (f : Y -> X)
+The function~$f$ maps~$\R^m$ into~$\R^n$.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (j : J)
+The map~$j$ is a~linear map of~$\R^m$ into~$\R^n$; by lines 7--8 it is~$p^*$.
+
+> (gamma : R)
+The number~$\gamma$ is real.
+
+> (a b c : X) :
+The points $a$, $b$ and~$c$ belong to~$\R^n$.
+
+> is_orthogonal_map B P (hom_as_linear j) ->
+The map~$j$ preserves the inner products, by `is_orthogonal_map`: $j(u) \bullet j(v) = u \bullet
+v$.
+
+> is_adjoint B P (hom_as_linear j) (hom_as_linear p) ->
+The map~$p$ is the adjoint of~$j$, by `is_adjoint`; with line~7 this says $p \in \orthproj{n}{m}$
+and $j = p^*$.
+
+> cancel f p ->
+The map~$f$ is a~right inverse of~$p$: $p(f(u)) = u$ for $u \in \R^m$, by `cancel`.
+
+> 0<gamma ->
+The hypothesis $0 < \gamma$.
+
+> (forall u v, N ((f u-j u)-(f v-j v))<=gamma*NY (u-v)) ->
+The map $f - j$ is Lipschitzian with constant~$\gamma$: $|(f - j)(u) - (f - j)(v)| \le \gamma |u -
+v|$.
+
+> let M := f @` setT in
+The local name~$M$ denotes $\Sigma = \im f$, the image of~$\R^m$ under~$f$.
+
+> M b ->
+The point~$b$ belongs to~$\Sigma$.
+
+> is_inner_nearest hP a M c ->
+The point~$c$ is a~point of~$\Sigma$ nearest to~$a$, by `is_inner_nearest`; thus $c \in \Sigma$
+and $|a - c| = \dist(a,\Sigma)$.
+
+> p (a-b) = 0 ->
+The hypothesis $p(a - b) = 0$.
+
+> (a!=c -> exists D : J, has_norm_differential NY N setT f (p c) D) ->
+If $a \ne c$, then $f$ has a~differential $D \in \Hom(\R^m,\R^n)$ at $p(c)$.
+
+> let W := Num.sqrt (1+gamma^+2) in
+The local name~$W$ denotes $(1 + \gamma^2)^{1/2}$; `Num.sqrt` is the square root of MathComp.
+
+> [ /\ N (a-c)<=N (a-b), N (a-b)<=W*N (a-c), N (b-c)<=gamma*N (a-c),
+> gamma*N (a-c)<=gamma*W*N (a-c) & NY (p (a-c))<=gamma*W^-1*N (a-c) ].
+The five conclusions: $|a - c| \le |a - b|$, $|a - b| \le W |a - c|$, $|b - c| \le \gamma |a -
+c|$, $\gamma |a - c| \le \gamma W |a - c|$ and $|p(a - c)| \le \gamma W^{-1} |a - c|$.
+
+@@ ctx MK2.GraphTiltComparison :: 1
+> Section GraphTiltComparison.
+The section~\rc{GraphTiltComparison} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation B := (@euclidean_inner_product R m).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation OJ := (@euclidean_operator_norm R m n).
+The abbreviation `OJ` stands for the operator norm $\|L\| = \sup \{ |L(y)| : |y| \le 1 \}$ on
+$\Hom(\R^m,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation proj := (is_orthogonal_projector hP (@coordinate_basisP R n) m).
+The abbreviation `proj` stands for the predicate, given by `is_orthogonal_projector`, of the
+orthogonal projections of~$\R^n$ of trace~$m$; such projections represent the members of
+$\grass{n}{m}$.
+
+> Local Notation Tan M z := (norm_tangent_cone N M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+
+@@ MK2.GraphTiltComparison :: mk2_5_5_graph_tilt
+> Theorem mk2_5_5_graph_tilt
+Corollary~5.5 of the manuscript, \cite[5.5]{Kolasinski2026hor}. With $\Sigma = \im f$, $c =
+\npp{\Sigma}(a)$ and $b = f(p(a))$, the statement reads: under the hypotheses on $p$, $f$
+and~$\gamma$ of~\ref{@mk2_5_4_height_comparison@}, if $W \subseteq \R^m$ contains
+$\cball{p(c)}{3|a - c|}$, $f | W$ is differentiable with $\Lip(\uD f | W) \le K$, $T \in
+\grass{n}{m}$ and $a \in \Unp(\Sigma)$, then
+\begin{multline*}
+    \bigl| \| \project{T} - \project{\Tan(\Sigma,c)} \| - \| \project{T} - \project{\Tan(\Sigma,b)}
+    \| \bigr| \le \| \project{\Tan(\Sigma,c)} - \project{\Tan(\Sigma,b)} \| \\
+    \le \| \uD f(p(c)) - \uD f(p(b)) \| \le K |b - c| \le K \gamma \sqrt{1 + \gamma^2}
+    \dist(a,\Sigma) \,.
+\end{multline*}
+The constant~$K$ is any bound for $\Lip(\uD f | W)$, and the openness of~$W$ is implied by the
+differentiability of $f | W$ at every point of~$W$. The existence of the tangent projections is
+part of the conclusion.
+
+> (f : Y -> X)
+The function~$f$ maps~$\R^m$ into~$\R^n$.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (j : J)
+The map~$j$ is a~linear map of~$\R^m$ into~$\R^n$; it is~$p^*$.
+
+> (W : set Y)
+The set~$W$ is a~subset of~$\R^m$.
+
+> (D : Y -> J)
+The map~$D$ assigns to each point of~$\R^m$ a~linear map of~$\R^m$ into~$\R^n$; it is $\uD f$
+on~$W$.
+
+> (gamma K : R)
+The numbers $\gamma$ and~$K$ are real.
+
+> (a : X)
+The point~$a$ belongs to~$\R^n$.
+
+> (T : H) :
+The map~$T$ is a~linear map of~$\R^n$ into itself; by line~15 it represents a~member
+of~$\grass{n}{m}$.
+
+> is_orthogonal_map B P (hom_as_linear j) ->
+The map~$j$ preserves the inner products.
+
+> is_adjoint B P (hom_as_linear j) (hom_as_linear p) ->
+The map~$p$ is the adjoint of~$j$; thus $p \in \orthproj{n}{m}$ and $j = p^*$.
+
+> cancel f p ->
+The map~$f$ is a~right inverse of~$p$.
+
+> 0<gamma ->
+The hypothesis $0 < \gamma$.
+
+> (forall u v, N ((f u-j u)-(f v-j v))<=gamma*NY (u-v)) ->
+The hypothesis $\Lip(f - j) \le \gamma$.
+
+> proj T ->
+The map~$T$ is an~orthogonal projection of trace~$m$, that is, $T = \project{T}$ for a~member of
+$\grass{n}{m}$.
+
+> 0<=K ->
+The hypothesis $0 \le K$.
+
+> (forall z, W z -> has_norm_differential NY N W f z (D z)) ->
+For $z \in W$, $D(z)$ is the differential of~$f$ at~$z$, with $f$ considered on~$W$; this
+includes that $z$ is an~interior point of~$W$.
+
+> (forall u v, W u -> W v -> OJ (D u-D v)<=K*NY (u-v)) ->
+The bound $\|D(u) - D(v)\| \le K |u - v|$ for $u, v \in W$, with the operator norm `OJ`.
+
+> let M := f @` setT in let c := federer1959_nearest_point M a in let b := f (p a) in
+The local names $M$, $c$ and~$b$ denote $\Sigma = \im f$, $\npp{\Sigma}(a)$ and $f(p(a))$.
+
+> federer1959_unp M a ->
+The point~$a$ has a~unique nearest point in~$\Sigma$, by `federer1959_unp`.
+
+> (forall z, NY (z-p c)<=3*N (a-c) -> W z) ->
+The ball $\cball{p(c)}{3|a - c|}$ is contained in~$W$.
+
+> exists S Sb : H, proj S /\ proj Sb /\
+> (forall z, S z = z <-> Tan M c z) /\ (forall z, Sb z = z <-> Tan M b z) /\
+> [ /\ `|ON (T-S)-ON (T-Sb)|<=ON (S-Sb),
+> ON (S-Sb)<=OJ (D (p c)-D (p b)),
+> OJ (D (p c)-D (p b))<=K*N (b-c) &
+> K*N (b-c)<=K*gamma*Num.sqrt (1+gamma^+2)*fine (federer1959_distance M a) ].
+There are orthogonal projections $S$ and~$S_b$ (named `Sb`) of trace~$m$ whose fixed points are
+the vectors of $\Tan(\Sigma,c)$ and of $\Tan(\Sigma,b)$, respectively; thus $S =
+\project{\Tan(\Sigma,c)}$ and $S_b = \project{\Tan(\Sigma,b)}$. They satisfy the four inequalities
+of the corollary, with the operator norms `ON` and `OJ` and with $\dist(a,\Sigma)$ given by
+`federer1959_distance` and turned into a~real number by `fine`.
+
+@@ MK2.GraphTiltProjection :: mk2_5_5_graph_projection_gap
+> Lemma mk2_5_5_graph_projection_gap
+The second inequality of~\cite[5.5]{Kolasinski2026hor} in an~abstract form: if $p \circ D =
+\mathbf{1}_{\R^m}$, $\|p\| \le 1$, and $S$ and~$T$ are the orthogonal projections of trace~$m$
+onto $\im D$ and $\im E$, then $\|S - T\| \le \|D - E\|$.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (D E : J)
+The maps $D$ and~$E$ are linear maps of~$\R^m$ into~$\R^n$.
+
+> (S T : H) :
+The maps $S$ and~$T$ are linear maps of~$\R^n$ into itself.
+
+> cancel D p ->
+The hypothesis $p \circ D = \mathbf{1}_{\R^m}$.
+
+> (forall z, NY (p z)<=N z) ->
+The hypothesis $|p(z)| \le |z|$ for $z \in \R^n$.
+
+> proj S ->
+The map~$S$ is an~orthogonal projection of trace~$m$.
+
+> proj T ->
+The map~$T$ is an~orthogonal projection of trace~$m$.
+
+> (forall z, S z = z <-> range D z) ->
+The fixed points of~$S$ are the members of $\im D$; `range D` is the image of~$D$.
+
+> (forall z, T z = z <-> range E z) ->
+The fixed points of~$T$ are the members of $\im E$.
+
+> ON (S-T)<=OJ (D-E).
+The conclusion $\|S - T\| \le \|D - E\|$, with the operator norms of $\Hom(\R^n,\R^n)$ and
+$\Hom(\R^m,\R^n)$.
+
+@@ ctx MK2.RegraphBaseAngle :: 1
+> Section RegraphBaseAngle.
+The section~\rc{RegraphBaseAngle} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation OYX := (@euclidean_operator_norm R m n).
+The abbreviation `OYX` stands for the operator norm $\|L\| = \sup \{ |L(y)| : |y| \le 1 \}$ on
+$\Hom(\R^m,\R^n)$, given by `euclidean_operator_norm`.
+
+
+> Local Notation bP := (@coordinate_basisP R n).
+The abbreviation `bP` stands for the proof `coordinate_basisP` that the standard basis vectors
+of~$\R^n$ form a~basis.
+
+> Local Notation proj := (is_orthogonal_projector hP bP m).
+The abbreviation `proj` stands for the predicate, given by `is_orthogonal_projector`, of the
+orthogonal projections of~$\R^n$ of trace~$m$; such projections represent the members of
+$\grass{n}{m}$.
+
+
+@@ MK2.RegraphBaseAngle :: mk2_5_2_original_graph_derivative_bound
+> Lemma mk2_5_2_original_graph_derivative_bound
+An~estimate used in Remark~5.2 of the manuscript, \cite[5.2]{Kolasinski2026hor}: if $p \circ f =
+\mathbf{1}_{\R^m}$, $\Lip(f - p^*) \le \gamma$ and $f$ is differentiable at~$x$, then $p \circ \uD
+f(x) = \mathbf{1}_{\R^m}$ and $\|\uD f(x) - p^*\| \le \gamma$. Here $j$ plays the role of~$p^*$;
+no relation between $j$ and~$p$ is assumed.
+
+> (f : Y -> X)
+The function~$f$ maps~$\R^m$ into~$\R^n$.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (j D : J)
+The maps $j$ and~$D$ are linear maps of~$\R^m$ into~$\R^n$.
+
+> (x : Y)
+The point~$x$ belongs to~$\R^m$.
+
+> (gamma : R) :
+The number~$\gamma$ is real.
+
+> 0<=gamma ->
+The hypothesis $0 \le \gamma$.
+
+> cancel f p ->
+The map~$f$ is a~right inverse of~$p$.
+
+> has_norm_differential NY N setT f x D ->
+The map~$D$ is the differential $\uD f(x)$, with $f$ considered on all of~$\R^m$.
+
+> (forall u v, N ((f u-j u)-(f v-j v))<=gamma*NY (u-v)) ->
+The hypothesis $\Lip(f - j) \le \gamma$.
+
+> cancel D p /\ OYX (D-j)<=gamma.
+The conclusions $p \circ D = \mathbf{1}_{\R^m}$ and $\|D - j\| \le \gamma$, with the operator norm
+`OYX` on $\Hom(\R^m,\R^n)$.
+
+@@ MK2.RegraphBaseAngle :: mk2_5_2_original_graph_angle
+> Lemma mk2_5_2_original_graph_angle
+The estimate $\| \project{Q} \circ \perpproject{P} \|^2 \le \gamma^2/(1 + \gamma^2)$ of Remark~5.2
+of the manuscript, \cite[5.2]{Kolasinski2026hor}, in the form $\|\project{Q} - \project{P}\| \le
+\gamma (1 + \gamma^2)^{-1/2}$, where $\project{P} = p^* \circ p$ and $Q = \im \uD f(x)$. The
+differential is represented by any $D \in \Hom(\R^m,\R^n)$ with $p \circ D = \mathbf{1}_{\R^m}$
+and $\|D - p^*\| \le \gamma$, as provided by `mk2_5_2_original_graph_derivative_bound`.
+
+> (s t : H)
+The maps $s$ and~$t$ are linear maps of~$\R^n$ into itself.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (j D : J)
+The maps $j$ and~$D$ are linear maps of~$\R^m$ into~$\R^n$.
+
+> (gamma : R) :
+The number~$\gamma$ is real.
+
+> proj s ->
+The map~$s$ is an~orthogonal projection of trace~$m$.
+
+> proj t ->
+The map~$t$ is an~orthogonal projection of trace~$m$.
+
+> 0<=gamma ->
+The hypothesis $0 \le \gamma$.
+
+> t = hom_comp j p ->
+The map~$t$ equals $j \circ p$; with the following lines, $t = \project{P}$ for $P = \im j$.
+
+> cancel j p ->
+The hypothesis $p \circ j = \mathbf{1}_{\R^m}$.
+
+> cancel D p ->
+The hypothesis $p \circ D = \mathbf{1}_{\R^m}$.
+
+> (forall v, N (j v)=NY v) ->
+The map~$j$ preserves the norm: $|j(v)| = |v|$ for $v \in \R^m$.
+
+> (forall z, s z = z <-> range D z) ->
+The fixed points of~$s$ are the members of $\im D$, so that $s = \project{Q}$ for $Q = \im D$.
+
+> OYX (D-j)<=gamma ->
+The hypothesis $\|D - j\| \le \gamma$.
+
+> ON (s-t)<=gamma/Num.sqrt (1+gamma^+2).
+The conclusion $\|s - t\| \le \gamma / (1 + \gamma^2)^{1/2}$.
+
+@@ ctx MK2.ConvexGraphLemma :: 1
+> Section ConvexGraphLemma.
+The section~\rc{ConvexGraphLemma} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$, $m$ and~$k$
+are natural numbers; in~5.3 they stand for $\adim$, $d$ and $\adim - d$.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation Z := (R_n R k).
+The abbreviation `Z` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation B := (@euclidean_inner_product R m).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation Q := (@euclidean_inner_product R k).
+The abbreviation `Q` stands for the Euclidean inner product $x \bullet y$ of~$\R^k$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hQ := (@euclidean_inner_productP R k).
+The abbreviation `hQ` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation NZ := (inner_norm hQ).
+The abbreviation `NZ` stands for the norm $|z| = (z \bullet z)^{1/2}$ of the inner product certified
+by~`hQ`, given by `inner_norm`.
+
+> Local Notation hNY := (inner_norm_real_norm hB).
+The abbreviation `hNY` stands for the proof `inner_norm_real_norm` that the Euclidean norm `NY`
+of~$\R^m$ is a~norm.
+
+> Local Notation hNZ := (inner_norm_real_norm hQ).
+The abbreviation `hNZ` stands for the proof `inner_norm_real_norm` that the Euclidean norm `NZ`
+of~$\R^k$ is a~norm.
+
+> Local Notation XM := (inner_metric_space hP).
+The abbreviation `XM` stands for~$\R^n$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation YM := (inner_metric_space hB).
+The abbreviation `YM` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+
+@@ MK2.ConvexGraphLemma :: mk2_5_3_convex_reach
+> Theorem mk2_5_3_convex_reach
+Lemma~5.3 of the manuscript, \cite[5.3]{Kolasinski2026hor}, both parts. Here $n$, $m$ and~$k$
+stand for $\adim$, $d$ and $\adim - d$, and the maps $j$ and~$e$ play the roles of $p^*$
+and~$q^*$.
+
+> (C : set Y)
+The set~$C$ is a~subset of~$\R^m$.
+
+> (v : Y -> Z)
+The map~$v$ maps $\R^m$ into~$\R^k$; only its values on~$C$ matter.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (q : Hom X Z)
+The map~$q$ is a~linear map of~$\R^n$ into~$\R^k$.
+
+> (j : Hom Y X)
+The map~$j$ is a~linear map of~$\R^m$ into~$\R^n$.
+
+> (e : Hom Z X)
+The map~$e$ is a~linear map of~$\R^k$ into~$\R^n$.
+
+> (Delta : R) :
+The number~$\Delta$ is real.
+
+> is_orthogonal_map B P (hom_as_linear j) ->
+The map~$j$ is orthogonal: it preserves inner products, in the sense of `is_orthogonal_map`.
+
+> is_orthogonal_map Q P (hom_as_linear e) ->
+The map~$e$ is orthogonal.
+
+> is_adjoint B P (hom_as_linear j) (hom_as_linear p) ->
+The map~$p$ is the adjoint of~$j$; with the orthogonality of~$j$ this gives $p \in
+\orthproj{n}{m}$ and $j = p^*$.
+
+> is_adjoint Q P (hom_as_linear e) (hom_as_linear q) ->
+The map~$q$ is the adjoint of~$e$; hence $q \in \orthproj{n}{k}$ and $e = q^*$.
+
+> (forall z, q z = 0 <-> range j z) ->
+The hypothesis $\ker q = \im j$; with $T = \im p^*$ it reads $\im p^* = T = \ker q$.
+
+> is_inner_convex C ->
+The set~$C$ is convex, in the sense of~\ref{@is_inner_convex@}.
+
+> @closed YM C ->
+The set~$C$ is closed in~$\R^m$.
+
+> 0<Delta ->
+The hypothesis $\Delta > 0$.
+
+> @norm_class_relative R Y Z NY NZ hNY hNZ C C v 2%N ->
+The map~$v$, considered on~$C$, is of class~$2$ relative to~$C$ in the sense
+of~\cite[3.1.22]{Federer1969}, by `norm_class_relative`.
+
+> (forall x D K, C x -> mk2_closed_graph_jet C v x D K ->
+> forall u w, NZ (K u w)<=Delta*(NY u*NY w)) ->
+For $x \in C$ and every pair $(D,K)$ of first and second differentials of~$v$ at~$x$ computed from
+a~local extension of class~$2$, given by `mk2_closed_graph_jet`, $|K(u,w)| \le \Delta |u| |w|$ for
+$u, w \in \R^m$; thus $\| \uD^2 v(x) \| \le \Delta$ for $x \in C$.
+
+> let W z := j z+e (v z) in let M := W @` C in
+Set $w = j + e \circ v = p^* + q^* \circ v$, named~`W`, and $M = w \lIm C \rIm$.
+
+> (forall y, (forall z, C z -> Delta*NZ (q y-v z)<1) ->
+> let F z := N (y-W z)^+2 in
+> (forall x z, C x -> C z -> x!=z -> forall t, 0<t<1 ->
+> F ((1-t)*:x+t*:z)<(1-t)*F x+t*F z) /\
+> (forall a b, is_inner_nearest hP y M a -> is_inner_nearest hP y M b -> a = b)) /\
+The first conclusion is part~(1) of the lemma. If $y \in \R^n$ and $\Delta |q(y) - v(z)| < 1$ for
+$z \in C$, then, with $F(z) = |y - w(z)|^2$,
+\begin{displaymath}
+    F((1-t)x + tz) < (1-t) F(x) + t F(z)
+    \quad \text{whenever $x, z \in C$, $x \ne z$ and $0 < t < 1$} \,,
+\end{displaymath}
+that is, $F$ is strictly convex on~$C$; moreover, any two nearest points of~$M$ to~$y$, in the
+sense of `is_inner_nearest`, coincide.
+
+> (forall gamma, @inner_bounded R Y B hB C -> 0<=gamma ->
+> (forall x z, C x -> C z -> NZ (v x-v z)<=gamma*NY (x-z)) ->
+> let d := fine (@extended_metric_diameter R YM C) in
+> @compact XM M /\ ((Delta^-1-gamma*d)%:E<=federer1959_reach M)%E).
+The second conclusion is part~(2) of the lemma. If $C$ is bounded, $\gamma \ge 0$ and $|v(x) -
+v(z)| \le \gamma |x - z|$ for $x, z \in C$, then $M$ is compact and $\Delta^{-1} - \gamma \diam C
+\le \reach M$. Here $d = \diam C$ is given by `extended_metric_diameter`; it is finite since $C$ is
+bounded, and `fine` turns it into a~real number. The reach is given by~\ref{@federer1959_reach@},
+an~extended real number.
+
+@@ ctx MK2.GraphCylinderNearest :: 1
+> Section GraphCylinderNearest.
+The section~\rc{GraphCylinderNearest} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation B := (@euclidean_inner_product R m).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation G := (projection_grassmann R n m).
+The abbreviation `G` stands for $\pgrass{n}{m}$, the space of orthogonal projections of~$\R^n$
+of rank~$m$, given by `projection_grassmann`.
+
+> Local Notation cyl := (@mk2_closed_cylinder R n m).
+The abbreviation `cyl` stands for the closed cylinder: `cyl T a r s` is $\cylinder{T}{a}{r}{s}$
+of~\ref{@mk2_closed_cylinder@}.
+
+> Local Notation E := (inner_metric_space hP).
+The abbreviation `E` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+
+@@ MK2.GraphCylinderNearest :: mk2_5_6_graph_nearest_in_cylinder
+> Theorem mk2_5_6_graph_nearest_in_cylinder
+Corollary~5.6 of the manuscript, \cite[5.6]{Kolasinski2026hor}, with those hypotheses of~5.4 that
+it uses written out. Here $n$ and~$m$ stand for $\adim$ and~$d$, and $j$ plays the role
+of~$p^*$.
+
+> (f : Y -> X)
+The map~$f$ maps $\R^m$ into~$\R^n$.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (j : J)
+The map~$j$ is a~linear map of~$\R^m$ into~$\R^n$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{n}{m}$, represented by its orthogonal projection.
+
+> (a : E)
+The point~$a$ belongs to~$\R^n$.
+
+> (gamma r : R) :
+The numbers $\gamma$ and~$r$ are real.
+
+> is_orthogonal_map B P (hom_as_linear j) ->
+The map~$j$ is orthogonal, in the sense of `is_orthogonal_map`.
+
+> is_adjoint B P (hom_as_linear j) (hom_as_linear p) ->
+The map~$p$ is the adjoint of~$j$; hence $p \in \orthproj{n}{m}$ and $j = p^*$.
+
+> cancel f p ->
+The hypothesis $p \circ f = \mathbf{1}_{\R^m}$.
+
+> set_val T = hom_comp j p ->
+The hypothesis $\project{T} = j \circ p = p^* \circ p$; thus $T = \im p^*$.
+
+> 0<gamma ->
+The hypothesis $\gamma > 0$.
+
+> gamma<=1/4 ->
+The hypothesis $\gamma \le 1/4$.
+
+> 0<r ->
+The hypothesis $r > 0$.
+
+> (forall u v, N ((f u-j u)-(f v-j v))<=gamma*NY (u-v)) ->
+The hypothesis $\Lip(f - p^*) \le \gamma$; in particular $f$ is Lipschitzian.
+
+> let M := f @` setT in let c := federer1959_nearest_point M a in
+Set $\Sigma = \im f$, named~`M`, and $c = \npp{\Sigma}(a)$, the nearest point given
+by~\ref{@federer1959_nearest_point@}.
+
+> (forall z, M z -> NY (p z)<=r -> cyl T 0 r (r/2) z) ->
+The hypothesis $\Sigma \cap p^{-1} \lIm \cball 0r \rIm \subseteq \cylinder{T}{0}{r}{r/2}$.
+
+> cyl T 0 r r a ->
+The hypothesis $a \in \cylinder{T}{0}{r}{r}$.
+
+> federer1959_unp M a ->
+The hypothesis $a \in \Unp{\Sigma}$, by~\ref{@federer1959_unp@}.
+
+> (a!=c -> exists D : J, has_norm_differential NY N setT f (p c) D) ->
+The hypothesis that $f$ is differentiable at~$p(c)$ if $a \ne c$, with some differential $D \in
+\Hom(\R^m,\R^n)$; it is a~hypothesis of~5.4, on which~5.6 relies.
+
+> [ /\ M c, NY (p c)<2*r & forall z, M z -> NY (p z)<=2*r -> cyl T 0 (2*r) r z ].
+The conclusions $c \in \Sigma$, $|p(c)| < 2r$ and $\Sigma \cap p^{-1} \lIm \cball 0{2r} \rIm
+\subseteq \cylinder{T}{0}{2r}{r}$. Observation: the manuscript asserts $|p(c)| \le 2r$; the
+statement gives the strict inequality.
+
+@@ MK2.RegraphActualSecondField :: mk2_5_2_second_field_lipschitz_bound
+> Lemma mk2_5_2_second_field_lipschitz_bound
+An~equivalence used in Remark~5.2 of the manuscript, \cite[5.2]{Kolasinski2026hor}: for
+a~differentiable field $D : \R^m \to \Hom(\R^m,\R^n)$ with differential~$K$, the bound $\Lip D
+\le M$ holds if and only if $\|K(z)\| \le M$ for $z \in \R^m$. For $D = \uD h$ it gives the
+identity $\sup_x \| \uD^2 h(x) \| = \Lip \uD h$ used in the remark.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (m n : nat)
+The numbers $m$ and~$n$ are natural numbers.
+
+> (D : R_n R m -> Hom (R_n R m) (R_n R n))
+The field~$D$ assigns to each point of~$\R^m$ a~linear map of~$\R^m$ into~$\R^n$.
+
+> (K : R_n R m -> Hom (R_n R m) (Hom (R_n R m) (R_n R n)))
+The field~$K$ assigns to each point of~$\R^m$ a~linear map of~$\R^m$ into $\Hom(\R^m,\R^n)$; by
+the hypotheses below it is the differential of~$D$.
+
+> (M : R) :
+The number~$M$ is real.
+
+> let hB := @euclidean_inner_productP R m in
+Let `hB` be the proof that the Euclidean inner product of~$\R^m$ is an~inner product,
+
+> let hP := @euclidean_inner_productP R n in
+and `hP` the same proof for~$\R^n$;
+
+> let NY := inner_norm hB in let N := inner_norm hP in
+let `NY` and~`N` be the Euclidean norms of $\R^m$ and~$\R^n$,
+
+> let OJ := @euclidean_operator_norm R m n in
+and `OJ` the operator norm on $\Hom(\R^m,\R^n)$, given by `euclidean_operator_norm`.
+
+> 0<=M ->
+The hypothesis $M \ge 0$.
+
+> (forall z, has_norm_differential NY OJ setT D z (K z)) ->
+For every $z \in \R^m$ the field~$D$ is differentiable at~$z$ with $\uD D(z) = K(z)$, the space
+$\Hom(\R^m,\R^n)$ carrying the operator norm.
+
+> (forall u v, OJ (D u-D v)<=M*NY (u-v)) <->
+The conclusion: $\|D(u) - D(v)\| \le M |u - v|$ for $u, v \in \R^m$, that is, $\Lip D \le M$,
+
+> (forall z u v, N (K z u v)<=M*(NY u*NY v)).
+if and only if $|K(z)(u)(v)| \le M |u| |v|$ for $z, u, v \in \R^m$, that is, the norm of the
+bilinear map $[ (u,v) \mapsto K(z)(u)(v) ]$ is at most~$M$ for $z \in \R^m$.
+
+@@ ctx MK2.RegraphCorrectionNorm :: 1
+> Section RegraphCorrectionNorm.
+The section~\rc{RegraphCorrectionNorm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation B := (@euclidean_inner_product R m).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation Id := (hom_of_linear (linear_id X)).
+The abbreviation `Id` stands for the identity map of~$\R^{\adim}$ as a~member of `Hom`.
+
+> Local Notation proj := (is_orthogonal_projector hP (@coordinate_basisP R n) m).
+The abbreviation `proj` stands for the predicate, given by `is_orthogonal_projector`, of the
+orthogonal projections of~$\R^n$ of trace~$m$; such projections represent the members of
+$\grass{n}{m}$.
+
+
+@@ MK2.RegraphCorrectionNorm :: mk2_5_2_correction_norm
+> Theorem mk2_5_2_correction_norm
+The identities for the norm of the correction $L = \perpproject{Q} \circ \uD f(x) \circ (q \circ \uD
+f(x))^{-1} \circ q$ in Remark~5.2 of the manuscript, \cite[5.2]{Kolasinski2026hor}:
+\begin{displaymath}
+    \|L\| = \|L^*\| = \sup \{ |z| : z \in Q, w \in Q^\perp, |w| = 1, \uD f(x)^* z = \uD f(x)^* w \}
+    = \sup \{ |\perpproject{Q} \circ \uD f(x) u| / |\project{Q} \circ \uD f(x) u| : u \ne 0 \} \,.
+\end{displaymath}
+Here $D$ plays the role of $\uD f(x)$, $j$ that of~$q^*$, $s$ that of~$\project{Q}$, and $I$ that
+of $(q \circ D)^{-1}$.
+
+> (s : H)
+The map~$s$ is a~linear map of~$\R^n$ into itself.
+
+> (q : Hom X Y)
+The map~$q$ is a~linear map of~$\R^n$ into~$\R^m$.
+
+> (j D : Hom Y X)
+The maps $j$ and~$D$ are linear maps of~$\R^m$ into~$\R^n$.
+
+> (I : Hom Y Y)
+The map~$I$ is a~linear map of~$\R^m$ into itself.
+
+> (A : H)
+The map~$A$ is a~linear map of~$\R^n$ into itself.
+
+> (Dstar : Hom X Y) :
+The map `Dstar` is a~linear map of~$\R^n$ into~$\R^m$.
+
+> proj s ->
+The map~$s$ is an~orthogonal projection of trace~$m$.
+
+> s = hom_comp j q ->
+The hypothesis $s = j \circ q$.
+
+> cancel j q ->
+The hypothesis $q \circ j = \mathbf{1}_{\R^m}$; with the previous lines, $s = \project{Q}$ for $Q =
+\im j$.
+
+> cancel I (hom_comp q D) ->
+The hypothesis $(q \circ D) \circ I = \mathbf{1}_{\R^m}$
+
+> cancel (hom_comp q D) I ->
+and $I \circ (q \circ D) = \mathbf{1}_{\R^m}$; thus $q \circ D$ is invertible with inverse~$I$.
+
+> is_adjoint B P (hom_as_linear D) (hom_as_linear Dstar) ->
+The map `Dstar` is the adjoint $D^*$ of~$D$.
+
+> let L := hom_comp (Id-s) (hom_comp D (hom_comp I q)) in
+Set $L = (\mathbf{1}_{\R^n} - s) \circ D \circ I \circ q$, that is, $L = \perpproject{Q} \circ D
+\circ (q \circ D)^{-1} \circ q$.
+
+> is_adjoint P P (hom_as_linear L) (hom_as_linear A) ->
+The map~$A$ is the adjoint $L^*$ of~$L$.
+
+> [ /\ ON L = ON A,
+> (ON L)%:E = ereal_sup [set r | r = 0%E \/
+> exists z w, s z = z /\ s w = 0 /\ N w = 1 /\ Dstar z = Dstar w /\ r = (N z)%:E] &
+> (ON L)%:E = ereal_sup [set r | r = 0%E \/
+> exists u, u!=0 /\ r = (N ((Id-s) (D u))/N (s (D u)))%:E] ].
+The conclusions, with the operator norm `ON` of $\Hom(\R^n,\R^n)$: $\|L\| = \|A\| = \|L^*\|$,
+\begin{gather*}
+    \|L\| = \sup \bigl( \{0\} \cup \{ |z| : s(z) = z, s(w) = 0, |w| = 1, D^*(z) = D^*(w) \} \bigr) \,, \\
+    \|L\| = \sup \bigl( \{0\} \cup \{ |(\mathbf{1}_{\R^n} - s)(D u)| / |s(D u)| : u \in \R^m, u \ne 0 \} \bigr) \,,
+\end{gather*}
+suprema of sets of extended real numbers, given by `ereal_sup`. The value~$0$ is adjoined to each
+set; it changes no supremum when the other members exist.
+
+@@ ctx MK2.RegraphOrthogonalReach :: 1
+> Section RegraphOrthogonalReach.
+The section~\rc{RegraphOrthogonalReach} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation X := (R_n R (m+k)).
+The abbreviation `X` stands for the vector space $\R^{m+k}$, given by `R_n`.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation P := (@euclidean_inner_product R (m+k)).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^{m+k}$, given by
+`euclidean_inner_product`.
+
+> Local Notation B := (@euclidean_inner_product R m).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R (m+k)).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^{m+k}$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation hNY := (inner_norm_real_norm hB).
+The abbreviation `hNY` stands for the proof `inner_norm_real_norm` that the Euclidean norm `NY`
+of~$\R^m$ is a~norm.
+
+> Local Notation OJ := (@euclidean_operator_norm R m (m+k)).
+The abbreviation `OJ` stands for the operator norm on $\Hom(\R^m,\R^{m+k})$, given by
+`euclidean_operator_norm`.
+
+
+@@ MK2.RegraphOrthogonalReach :: mk2_5_2_reach
+> Theorem mk2_5_2_reach
+The final assertion of Remark~5.2 of the manuscript, \cite[5.2]{Kolasinski2026hor}:
+$\reach(\Sigma) \ge s \ge s (1 - \gamma^2)^2 / (1 + \gamma^2)$ for $\Sigma = \im f$. Here $m$ and
+$m + k$ stand for $d$ and~$\adim$, $j$ plays the role of~$p^*$, and $h = f - p^*$.
+
+> (f : Y -> X)
+The map~$f$ maps $\R^m$ into $\R^{m+k}$.
+
+> (p : Hom X Y)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (j : J)
+The map~$j$ is a~linear map of~$\R^m$ into $\R^{m+k}$.
+
+> (D : Y -> J)
+The field~$D$ assigns to each point of~$\R^m$ a~linear map of~$\R^m$ into $\R^{m+k}$; below it
+is~$\uD f$.
+
+> (K : Y -> Hom Y J)
+The field~$K$ assigns to each point of~$\R^m$ a~linear map of~$\R^m$ into $\Hom(\R^m,\R^{m+k})$;
+below it is $\uD^2 f$.
+
+> (gamma s : R) :
+The numbers $\gamma$ and~$s$ are real.
+
+> 0<gamma<1 ->
+The hypothesis $0 < \gamma < 1$.
+
+> 0<s ->
+The hypothesis $s > 0$.
+
+> is_orthogonal_map B P (hom_as_linear j) ->
+The map~$j$ is orthogonal, in the sense of `is_orthogonal_map`.
+
+> is_adjoint B P (hom_as_linear j) (hom_as_linear p) ->
+The map~$p$ is the adjoint of~$j$; hence $p \in \orthproj{m+k}{m}$ and $j = p^*$.
+
+> cancel f p ->
+The hypothesis $p \circ f = \mathbf{1}_{\R^m}$.
+
+> norm_class hNY hN setT f 2%N ->
+The map~$f$ is of class~$2$ on~$\R^m$.
+
+> (forall z, has_norm_differential NY N setT f z (D z)) ->
+For every $z \in \R^m$, $\uD f(z) = D(z)$.
+
+> (forall z, has_norm_differential NY OJ setT D z (K z)) ->
+For every $z \in \R^m$, $\uD D(z) = K(z)$, the space $\Hom(\R^m,\R^{m+k})$ carrying the operator
+norm `OJ`; thus $K(z) = \uD^2 f(z)$.
+
+> (forall u v, N ((f u-j u)-(f v-j v))<=gamma*NY (u-v)) ->
+The hypothesis $\Lip(f - p^*) \le \gamma$, that is, $\Lip h \le \gamma$.
+
+> (forall u v, OJ ((D u-j)-(D v-j))<=s^-1*NY (u-v)) ->
+The hypothesis $\|(D(u) - p^*) - (D(v) - p^*)\| \le s^{-1} |u - v|$ for $u, v \in \R^m$, that is,
+$\Lip \uD h \le s^{-1}$.
+
+> (s%:E<=federer1959_reach (f @` setT))%E /\
+The conclusions $s \le \reach(\im f)$, an~inequality of extended real numbers with the reach
+of~\ref{@federer1959_reach@},
+
+> ((s*((1-gamma^+2)^+2/(1+gamma^+2)))%:E<=s%:E)%E.
+and $s (1 - \gamma^2)^2 / (1 + \gamma^2) \le s$.
+
+@@ ctx MK2.RegraphTangentGraph :: 1
+> Section RegraphTangentGraph.
+The section~\rc{RegraphTangentGraph} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation IP := (@euclidean_inner_product R n).
+The abbreviation `IP` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation IB := (@euclidean_inner_product R m).
+The abbreviation `IB` stands for the Euclidean inner product $x \bullet y$ of~$\R^m$, given by
+`euclidean_inner_product`.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation hNY := (inner_norm_real_norm hB).
+The abbreviation `hNY` stands for the proof `inner_norm_real_norm` that the Euclidean norm `NY`
+of~$\R^m$ is a~norm.
+
+> Local Notation OJ := (@euclidean_operator_norm R m n).
+The abbreviation `OJ` stands for the operator norm $\|L\| = \sup \{ |L(y)| : |y| \le 1 \}$ on
+$\Hom(\R^m,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation Id := (hom_of_linear (linear_id X)).
+The abbreviation `Id` stands for the identity map of~$\R^{\adim}$ as a~member of `Hom`.
+
+> Local Notation proj := (is_orthogonal_projector hP (@coordinate_basisP R n) m).
+The abbreviation `proj` stands for the predicate, given by `is_orthogonal_projector`, of the
+orthogonal projections of~$\R^n$ of trace~$m$; such projections represent the members of
+$\grass{n}{m}$.
+
+
+@@ MK2.RegraphTangentGraph :: mk2_5_2_class_two_tangent_graph
+> Theorem mk2_5_2_class_two_tangent_graph
+The construction and the estimates of Remark~5.2 of the manuscript, \cite[5.2]{Kolasinski2026hor},
+for $f$ of class~$2$: the inverse function theorem gives the graph map~$g$ over $Q = \im \uD f(0)$,
+with the bounds on $\uD(g - q^*)$, $L$ and $\uD^2 g$, and the identity $\mathbf{b}(\Sigma,0)(q^*u,
+q^*v) = \uD^2 g(0)(u,v)$ with its consequence for $\| \mathbf{b}(\Sigma,0) \|$. Here $n$ and~$m$
+stand for $\adim$ and~$d$, and $j$ and~$k$ play the roles of $p^*$ and~$q^*$.
+
+> (f : Y -> X)
+The map~$f$ maps $\R^m$ into~$\R^n$.
+
+> (D : Y -> J)
+The field~$D$ assigns to each point of~$\R^m$ a~linear map of~$\R^m$ into~$\R^n$; below it
+is~$\uD f$.
+
+> (P Q : H)
+The maps $P$ and~$Q$ are linear maps of~$\R^n$ into itself; below they are $\project{P}$
+and~$\project{Q}$.
+
+> (p q : Hom X Y)
+The maps $p$ and~$q$ are linear maps of~$\R^n$ into~$\R^m$.
+
+> (j k : J)
+The maps $j$ and~$k$ are linear maps of~$\R^m$ into~$\R^n$.
+
+> (gamma s : R) :
+The numbers $\gamma$ and~$s$ are real.
+
+> norm_class hNY hN setT f 2%N ->
+The map~$f$ is of class~$2$ on~$\R^m$.
+
+> (forall x, has_norm_differential NY N setT f x (D x)) ->
+For every $x \in \R^m$, $\uD f(x) = D(x)$.
+
+> f 0 = 0 ->
+The hypothesis $f(0) = 0$.
+
+> cancel f p ->
+The hypothesis $p \circ f = \mathbf{1}_{\R^m}$.
+
+> cancel j p ->
+The hypothesis $p \circ j = \mathbf{1}_{\R^m}$.
+
+> proj P ->
+The map~$P$ is an~orthogonal projection of trace~$m$.
+
+> proj Q ->
+The map~$Q$ is an~orthogonal projection of trace~$m$.
+
+> P = hom_comp j p ->
+The hypothesis $P = j \circ p$.
+
+> Q = hom_comp k q ->
+The hypothesis $Q = k \circ q$.
+
+> (forall z, Q z = z <-> range (D 0) z) ->
+The fixed points of the map~$Q$ are the members of $\im D(0)$; thus the map~$Q$ is the orthogonal
+projection~$\project{Q}$ onto the plane $Q = \im \uD f(0)$ of the manuscript.
+
+> (forall u, N (j u) = NY u) ->
+The map~$j$ preserves the norm: $|j(u)| = |u|$ for $u \in \R^m$. With the previous lines, $j =
+p^*$ and $p \in \orthproj{n}{m}$.
+
+> (forall u, N (k u) = NY u) ->
+The map~$k$ preserves the norm: $|k(u)| = |u|$ for $u \in \R^m$.
+
+> is_adjoint IB IP (hom_as_linear k) (hom_as_linear q) ->
+The map~$q$ is the adjoint of~$k$; hence $q \in \orthproj{n}{m}$, $k = q^*$ and $\im q^* = Q$.
+
+> 0<=gamma<1 ->
+The hypothesis $0 \le \gamma < 1$; the manuscript has $0 < \gamma < 1$.
+
+> 0<s ->
+The hypothesis $s > 0$.
+
+> (forall u v, N ((f u-j u)-(f v-j v))<=gamma*NY (u-v)) ->
+The hypothesis $\Lip(f - p^*) \le \gamma$, that is, $\Lip h \le \gamma$ for $h = f - p^*$.
+
+> (forall u v, OJ ((D u-j)-(D v-j))<=s^-1*NY (u-v)) ->
+The hypothesis $\Lip(D - p^*) \le s^{-1}$, that is, $\Lip \uD h \le s^{-1}$.
+
+> exists r (G : Y -> Y) (DG : Y -> Hom Y Y) (K : Y -> Hom Y J),
+> let F x := q (f x) in let U := [set x : Y | NY (x-0)<r] in let V := F @` U in
+> let g y := f (G y) in let E y := hom_comp (D (G y)) (DG y) in
+> let L y := hom_comp (Id-Q) (hom_comp (D (G y)) (hom_comp (DG y) q)) in
+> let C := mk2_regraph_slope_bound gamma in
+> let B0 := (1+gamma^+2)/(s*(1-gamma^+2)^+2) in
+> [ /\ 0<r, is_norm_diffeomorphism hNY hNY U V F G 2%N, f @` U = g @` V,
+> norm_class hNY hN V g 2%N &
+> (forall x, has_norm_differential NY OJ setT D x (K x)) /\
+> (forall y, V y -> has_norm_differential NY N V g y (E y) /\
+> OJ (E y-k)<=C /\ ON (L y)<=C) /\
+> (forall y, V y -> exists B : Hom Y J,
+> has_norm_differential NY OJ V E y B /\
+> (forall u v, B v u = (Id-Q-L y) (K (G y) (DG y v) (DG y u))) /\
+> (forall u v, N (B v u)<=((1+C)*(1+gamma^+2)/(s*(1-gamma^+2)^+2))*(NY u*NY v))) /\
+> L 0 = 0 /\ exists (B : Hom Y J) (b : X -> X -> X),
+> has_norm_differential NY OJ V E 0 B /\
+> is_local_second_fundamental_form (f @` setT) 0 b /\
+> (forall u v, b (k u) (k v) = B v u) /\
+> mk2_second_fundamental_form_norm (norm_tangent_cone N (f @` setT) 0) b =
+> mk2_regraph_bilinear_norm B /\
+> (mk2_regraph_bilinear_norm B<=B0%:E)%E ].
+The conclusion: there are $r$, $G : \R^m \to \R^m$, $DG : \R^m \to \Hom(\R^m,\R^m)$ and $K : \R^m
+\to \Hom(\R^m,\Hom(\R^m,\R^n))$ with the following properties. Set $F = q \circ f$, $U =
+\oball 0r$, $V = F \lIm U \rIm$, $g = f \circ G$, $E(y) = D(G(y)) \circ DG(y)$, $L(y) =
+(\mathbf{1}_{\R^n} - \project{Q}) \circ D(G(y)) \circ DG(y) \circ q$, $C = C_\gamma$
+of~\ref{@mk2_regraph_slope_bound@}, and $B_0 = (1 + \gamma^2) / (s (1 - \gamma^2)^2)$. Then $r >
+0$; $F|U$ is a~diffeomorphism of class~$2$ of~$U$ onto~$V$ with inverse $G|V$; $f \lIm U \rIm = g
+\lIm V \rIm$; $g$ is of class~$2$ on~$V$; $K(x) = \uD^2 f(x)$ for $x \in \R^m$; and for $y \in V$
+\begin{gather*}
+    \uD g(y) = E(y) \,, \quad \|E(y) - q^*\| \le C_\gamma \,, \quad \|L(y)\| \le C_\gamma \,, \\
+    \uD^2 g(y)(u,v) = (\perpproject{Q} - L(y)) \bigl( \uD^2 f(G(y))(DG(y) v, DG(y) u) \bigr) \,, \\
+    |\uD^2 g(y)(u,v)| \le \frac{(1 + C_\gamma)(1 + \gamma^2)}{s (1 - \gamma^2)^2} |u| |v|
+    \quad \text{for $u, v \in \R^m$} \,,
+\end{gather*}
+where the second differential is a~member~$B$ of $\Hom(\R^m,\Hom(\R^m,\R^n))$ with $B(v)(u) =
+\uD^2 g(y)(u,v)$. Since $DG(y) = \uD F(G(y))^{-1}$, the second line is the formula of the remark
+with $a = DG(y) u$ and $b = DG(y) v$. Finally $L(0) = 0$, and there are $B = \uD^2 g(0)$ and
+a~map~$b$ such that $b$ is the second fundamental form $\mathbf{b}(\Sigma,0)$ of $\Sigma = \im f$,
+in the sense of~\ref{@is_local_second_fundamental_form@}, $b(q^* u, q^* v) = B(v)(u)$ for $u, v
+\in \R^m$, the norm of~$b$ on $\Tan(\Sigma,0)$, given by~\ref{@mk2_second_fundamental_form_norm@},
+equals $\|B\|$ of~\ref{@mk2_regraph_bilinear_norm@}, and $\|B\| \le B_0$. Observation: the
+neighbourhood~$U$ of the remark is here a~ball, and the rational bound $C_\gamma \le \gamma (4 +
+\gamma^2) / (2 - 2 \gamma^2)$ is not part of the statement.
+
+@@ ctx MK2.RegraphOrigin :: 1
+> Section RegraphOrigin.
+The section~\rc{RegraphOrigin} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation J := (Hom Y X).
+The abbreviation `J` stands for the space $\Hom(Y,X)$ of linear maps of~`Y` into~`X`.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+
+@@ MK2.RegraphOrigin :: mk2_regraph_bilinear_norm
+> Definition mk2_regraph_bilinear_norm
+The norm $\|K\| = \sup \{ |K(v)(u)| : |u| = |v| = 1 \}$ of the bilinear map $[ (u,v) \mapsto
+K(v)(u) ]$ of $\R^m \times \R^m$ into~$\R^n$, used in Remark~5.2 of the manuscript,
+\cite[5.2]{Kolasinski2026hor}, for $\uD^2 g(0)$.
+
+> (K : Hom Y J) : \bar R :=
+The argument~$K$ is a~linear map of~$\R^m$ into $\Hom(\R^m,\R^n)$; the value is an~extended real
+number.
+
+> ereal_sup [set t | t=0%E \/ exists u v, NY u = 1 /\ NY v = 1 /\ t=(N (K v u))%:E].
+The value is the supremum, given by `ereal_sup`, of the set consisting of~$0$ and of the numbers
+$|K(v)(u)|$ with $|u| = |v| = 1$. The value~$0$ is adjoined, so that the norm is~$0$ for $m = 0$.
+
+@@ MK2.RegraphCoordinates :: mk2_5_2_regraph_coordinates
+> Theorem mk2_5_2_regraph_coordinates
+The construction at the beginning of~\cite[5.2]{Kolasinski2026hor}, for $f$ of class~$k \ge 1$:
+there is an~open neighbourhood $U = \oball 0r$ of~$0$ in~$\R^m$ such that $\bar F|U$, where $\bar F =
+q \circ f$, is a~diffeomorphism of class~$k$ onto $V = \bar F[U]$ with inverse~$G$; the map $g = f
+\circ G$ is of class~$k$ on~$V$, $f[U] = g[V]$, $\uD g(y) = \uD f(x) \circ \uD F(x)^{-1}$ for $y =
+F(x) \in V$, and $\uD(g - q^*)(0) = 0$. The base dimension is~$m$ here; the manuscript writes~$d$.
+The plane~$Q$ is represented by the map $Q = j \circ q$ of~$\R^n$ into itself whose fixed points
+form $\im \uD f(0)$, and $j$ plays the role of~$q^*$; the hypotheses on $P$, $p$ and~$q$ of the
+manuscript reduce to $p \circ f = \mathbf{1}_{\R^m}$ and this description of~$Q$.
+
+> (f : Y -> X)
+The map~$f$ maps~$\R^m$ into~$\R^n$.
+
+> (Df : Y -> Hom Y X)
+The field `Df` assigns to each $x \in \R^m$ a~linear map of~$\R^m$ into~$\R^n$, to be $\uD f(x)$.
+
+> (p q : Hom X Y)
+The maps $p$ and~$q$ are linear maps of~$\R^n$ into~$\R^m$.
+
+> (j : Hom Y X)
+The map~$j$ is a~linear map of~$\R^m$ into~$\R^n$.
+
+> (Q : Hom X X)
+The map~$Q$ is a~linear map of~$\R^n$ into itself.
+
+> (k : nat) :
+The number~$k$ is the order of differentiability.
+
+> (1<=k)%N ->
+The hypothesis $1 \le k$.
+
+> norm_class hNY NX setT f k ->
+The map~$f$ is of class~$k$ on~$\R^m$, by `norm_class`~\cite[3.1.11]{Federer1969}.
+
+> is_norm_class_one_field NY N setT f Df ->
+The map~$f$ is of class~$1$ on~$\R^m$ with $\uD f = \mathrm{Df}$, by `is_norm_class_one_field`.
+
+> f 0 = 0 ->
+The hypothesis $f(0) = 0$.
+
+> cancel f p ->
+The hypothesis $p \circ f = \mathbf{1}_{\R^m}$ (\rc{cancel f p}).
+
+> Q = hom_comp j q ->
+The hypothesis $Q = j \circ q$.
+
+> (forall z, Q z = z <-> range (Df 0) z) ->
+The fixed points of~$Q$ are exactly the members of $\im \uD f(0)$; thus $Q$ is a~projection
+onto $\im \uD f(0)$.
+
+> let F x := q (f x) in
+The abbreviation $\bar F = q \circ f$.
+
+> exists r (G : Y -> Y) (DG : Y -> Hom Y Y), 0<r /\
+> let U := Base r in let V := F @` U in
+> let g y := f (G y) in
+> [ /\ is_norm_diffeomorphism hNY hNY U V F G k,
+> is_norm_class_one_field NY NY V G DG,
+> norm_class hNY NX V g k,
+> f @` U = g @` V &
+> (forall y, V y ->
+> (cancel (hom_comp q (Df (G y))) (DG y) /\
+> cancel (DG y) (hom_comp q (Df (G y)))) /\
+> has_norm_differential NY N V g y (hom_comp (Df (G y)) (DG y))) /\
+> [ /\ V 0, G 0 = 0, hom_comp (Df (G 0)) (DG 0) = j &
+> has_norm_differential NY N V (fun y=>g y-j y) 0 0 ] ].
+The conclusion: there are $r > 0$, a~map $G : \R^m \to \R^m$ and a~field~`DG` of linear maps
+of~$\R^m$ into itself such that, with $U = \oball 0r$ in~$\R^m$, $V = \bar F[U]$ and $g = f \circ
+G$: $\bar F$ is a~diffeomorphism of class~$k$ of~$U$ onto~$V$ with inverse~$G$
+(`is_norm_diffeomorphism`); $G$ is of class~$1$ on~$V$ with $\uD G = \mathrm{DG}$; $g$ is of class~$k$
+on~$V$; $f[U] = g[V]$; for $y \in V$, $\mathrm{DG}(y)$ is the inverse of $q \circ \uD f(G(y)) = \uD
+\bar F(G(y))$ and
+\begin{displaymath}
+    \uD g(y) = \uD f(G(y)) \circ \mathrm{DG}(y) \,;
+\end{displaymath}
+and finally $0 \in V$, $G(0) = 0$, $\uD f(G(0)) \circ \mathrm{DG}(0) = j$, and $\uD(g - j)(0) = 0$.
+
+@@ MK2.RegraphSlopeConstants :: mk2_regraph_slope_rational_upper
+> Lemma mk2_regraph_slope_rational_upper
+The second inequality $C_\gamma \le \gamma (4 + \gamma^2)/(2 - 2\gamma^2)$
+of~\cite[5.2]{Kolasinski2026hor}.
+
+> (gamma : R) :
+The number~$\gamma$ is real.
+
+> 0<=gamma ->
+The hypothesis $0 \le \gamma$; the manuscript has $0 < \gamma$.
+
+> gamma<1 ->
+The hypothesis $\gamma < 1$.
+
+> mk2_regraph_slope_bound gamma<=gamma*(4+gamma^+2)/(2-2*gamma^+2).
+The conclusion $C_\gamma \le \gamma (4 + \gamma^2)/(2 - 2\gamma^2)$, where $C_\gamma = \gamma (1 +
+(1 + \gamma^2)^{1/2}) (1 - \gamma^2)^{-1}$ is `mk2_regraph_slope_bound`
+of~\ref{@mk2_regraph_slope_bound@}.
+
+@@ MK2.RegraphWholeGraph :: mk2_5_2_whole_graph_reach
+> Theorem mk2_5_2_whole_graph_reach
+The last assertions of~\cite[5.2]{Kolasinski2026hor}: $\sup_{z \in \Sigma} \| \mathbf{b}(\Sigma,z)
+\| \le s^{-1}$ and $\reach(\Sigma) \ge s$ for the graph~$\Sigma$ of~$h$, with $P$ identified with
+$\R^m \times \{0\}$. The function~$h$ of the manuscript is here a~map $f : \R^m \to \R^k$, and
+$\Sigma = \{ (x,f(x)) : x \in \R^m \}$, a~subset of $\R^{m+k}$.
+
+> (f : Y -> Z)
+The map~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (D : Y -> J)
+The field~$D$ assigns to each point a~linear map of~$\R^m$ into~$\R^k$, to be $\uD f$.
+
+> (K : Y -> Hom Y J)
+The field~$K$ assigns to each point a~linear map of~$\R^m$ into $\Hom(\R^m,\R^k)$, to be $\uD^2 f$.
+
+> (gamma s : R) :
+The numbers $\gamma$ and~$s$ are real.
+
+> 0<gamma<1 ->
+The hypothesis $0 < \gamma < 1$.
+
+> 0<s ->
+The hypothesis $0 < s$.
+
+> norm_class hNY hNZ setT f 2%N ->
+The map~$f$ is of class~$2$ on~$\R^m$, by `norm_class`.
+
+> (forall z, has_norm_differential NY NZ setT f z (D z)) ->
+For every~$z$, $D(z) = \uD f(z)$.
+
+> (forall z, has_norm_differential NY OJ setT D z (K z)) ->
+For every~$z$, $K(z) = \uD D(z)$, the differential taken with the operator norm `OJ` on
+$\Hom(\R^m,\R^k)$.
+
+> (forall u v, NZ (f u-f v)<=gamma*NY (u-v)) ->
+The hypothesis $\Lip f \le \gamma$: $|f(u) - f(v)| \le \gamma |u - v|$ for all $u$ and~$v$.
+
+> (forall u v, OJ (D u-D v)<=s^-1*NY (u-v)) ->
+The hypothesis $\Lip \uD f \le s^{-1}$: $\|D(u) - D(v)\| \le s^{-1} |u - v|$ for all $u$ and~$v$, in
+the operator norm.
+
+> (ereal_sup (@mk2_closed_graph_curvature_values R m k setT f)<=(s^-1)%:E)%E /\
+The first conclusion: the supremum of the norms $\| \mathbf{b}(\Sigma,z) \|$ for $z \in \Sigma$, the
+set `mk2_closed_graph_curvature_values` of~\ref{@mk2_closed_graph_curvature_values@}, is at most
+$s^{-1}$;
+
+> (s%:E <= federer1959_reach ((@mk2_graph_inclusion R m k f) @` setT))%E.
+the second conclusion: $s \le \reach(\Sigma)$, where $\Sigma$ is the image of the map $[ x \mapsto
+(x,f(x)) ]$ (`mk2_graph_inclusion`) and the reach is `federer1959_reach`~\cite[4.1]{Federer1959}.
+

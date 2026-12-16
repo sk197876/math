@@ -1,0 +1,71 @@
+%% key: MK2.MainTheorem :: mk2_1_1
+%% item: Theorem 1.1
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_1_1@} reads as follows, for
+    every field of real numbers \rc{R} and all natural numbers $n$ and~$m$. Suppose $m \le n$,
+    $U$ is an~open subset of~$\R^n$, $V \in \IVar{m}(U)$ and $\|\delta V\|(U) = 0$, and let $S = U
+    \cap \spt \|V\|$. Then, whenever $k$ is a~positive integer and $0 < \alpha < 1$, there is
+    a~countable family~$C$ of $m$~dimensional submanifolds of~$\R^n$ of class~$(k,\alpha)$ such
+    that
+    \begin{displaymath}
+        \HM^m \bigl( S \without {\textstyle \bigcup} C \bigr) = 0 \,;
+    \end{displaymath}
+    and there is a~countable family~$C$ of $m$~dimensional submanifolds of~$\R^n$ of
+    class~$\infty$ with the same property. Here $\IVar{m}(U)$ is the class of integral varifolds
+    of~\cite[3.5]{Allard1972}, $\|V\|$ the weight of~\cite[3.1]{Allard1972}, $\|\delta V\|$ the total
+    variation of~\cite[4.2]{Allard1972}, $\spt \|V\|$ the support of~\cite[2.2.1]{Federer1969}
+    and $\HM^m$ the Hausdorff measure of~\cite[2.10.2]{Federer1969}. A~set $B \subseteq \R^n$ is
+    an~$m$~dimensional submanifold of class~$(k,\alpha)$ if and only if for each $b \in B$ there
+    are subsets $T$ and~$D$ of~$\R^n$, with $b$ in the interior of~$T$, a~diffeomorphism
+    $\sigma$ of class~$k$ of~$T$ onto~$D$ with inverse~$\tau$ in the sense
+    of~\cite[3.1.18]{Federer1969}, and $Z \in \grass{m}{\R^n}$ such that $\sigma[B \cap T] = Z \cap
+    D$, and such that
+    \begin{displaymath}
+        \hoelder{\alpha}{\uD^k \sigma | K} < \infty \,, \qquad \hoelder{\alpha}{\uD^k \tau | L} <
+        \infty
+        \quad \text{whenever $K \subseteq T$ and $L \subseteq D$ are compact} \,;
+    \end{displaymath}
+    it is of class~$\infty$ if and only if for each $b \in B$ one choice of $T$, $D$, $\sigma$,
+    $\tau$ and~$Z$ has these properties, without the Hölder condition, for every natural
+    number~$k$, as in~\cite[3.1.19]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[1.1]{Kolasinski2026hor} asserts that $\spt \|V\|$ is $(\HM^m,m)$
+    rectifiable of class~$(k,\alpha)$ for every $k \in \natp$ and $0 < \alpha < 1$, and of
+    class~$\infty$; by the paragraph following it, this means that $\HM^m$ almost all of $\spt
+    \|V\|$ is covered by countably many $m$~dimensional submanifolds of the class. The Rocq
+    statement differs from it in the following respects.
+
+    The hypothesis $m \le n$ is the premise \rc{(m <= n)\%N}; the manuscript assumes it tacitly.
+    The hypothesis $\delta V = 0$ is stated as $\|\delta V\|(U) = 0$, which is equivalent
+    since~$\|\delta V\|$ is the total variation of the linear functional~$\delta V$ on the vector
+    fields of class~$1$ with compact support in~$U$.
+
+    The weight~$\|V\|$ is a~measure over~$\R^n$ vanishing outside~$U$, and its support is
+    a~closed subset of~$\R^n$, which may meet the boundary of~$U$. The set~$S$ is the support of
+    the manuscript, taken in~$U$.
+
+    The classes of submanifolds are defined by charts in the form of~\cite[3.1.19(1)]{Federer1969}.
+    The Hölder condition of class~$(k,\alpha)$ is imposed on the $k$-th differentials of the
+    chart and of its inverse, on compact subsets of their domains; a~class~$\infty$ submanifold
+    has, near each point, one chart serving for every class~$k$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The space~$\R^n$ is `X`, the type `R_n R n` of the functions on the finite type \rc{'I\_n}
+    with the Euclidean inner product and its metric. The varifold~$V$ is a~function on the
+    subsets of the part of the Grassmann bundle $\R^n \times \pgrass{n}{m}$ lying over~$U$, as
+    for Allard's varifolds in a~submanifold $M = U$; its values are extended real numbers. The
+    Rocq statement places no condition on~$V$ beyond `is_local_integral_varifold`, which
+    includes the conditions of a~varifold in~$U$.
+
+    The measures are Federer's: functions on all subsets, countably subadditive, with the
+    measurable sets of Carathéodory. The proposition that $\HM^m$ almost all of~$S$ lies in
+    $\bigcup C$ is $\HM^m(S \without \bigcup C) = 0$ (`measure_almost_included`), and countability
+    of~$C$ is that of MathComp, which includes finite families. The Hölder constants are those
+    of~\cite[5.2.15]{Federer1969} for the norm of~\cite[1.10.6]{Federer1969} on the spaces of
+    symmetric multilinear maps (`is_holder_jet_class`).
+\end{miniremark}

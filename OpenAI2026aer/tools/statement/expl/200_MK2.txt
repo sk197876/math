@@ -1,0 +1,152 @@
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_projections
+> Definition mk2_8_2_projections
+Hypothesis~8.2(b) of the manuscript, \cite[8.2(b)]{Kolasinski2026hor}: $p \in \orthproj{m+k}{m}$,
+$\im p^* = T$, $q \in \orthproj{m+k}{k}$, $\im q^* = T^\perp$. The plane~$T$ is represented by
+$\project{T}$, so that $T = \{ z : \project{T}(z) = z \}$ and $T^\perp = \{ z : \project{T}(z) = 0
+\}$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek) : Prop :=
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$; the value is a~proposition.
+
+> exists (j : Hom Em E) (l : Hom Ek E),
+There are linear maps $j : \R^m \to \R^{m+k}$ and $l : \R^k \to \R^{m+k}$ such that
+
+> [/\ is_orthogonal_map Pm P (hom_as_linear j) /\
+> is_adjoint Pm P (hom_as_linear j) (hom_as_linear p),
+> is_orthogonal_map Pk P (hom_as_linear l) /\
+> is_adjoint Pk P (hom_as_linear l) (hom_as_linear q),
+> (forall z, (set_val T : Hom E E) z = z <-> range j z) &
+> (forall z, (set_val T : Hom E E) z = 0 <-> range l z)].
+$j$ is orthogonal (preserves the inner products) and $j = p^*$; $l$ is orthogonal and $l = q^*$;
+$\project{T}(z) = z$ if and only if $z \in \im j$; and $\project{T}(z) = 0$ if and only if $z \in
+\im l$.
+
+@@ ctx MK2.Section8TiltMeasures :: 1
+> Section Section8TiltMeasures.
+The section~\rc{Section8TiltMeasures} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation H := (Hom E E).
+The abbreviation `H` stands for the space $\Hom(E,E)$ of linear maps of~`E` into itself.
+
+> Local Notation P := (@euclidean_inner_productP R n).
+The abbreviation `P` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation operator := (@euclidean_operator_norm R n n).
+The abbreviation `operator` stands for the operator norm on $\Hom(\R^n,\R^n)$, given by
+`euclidean_operator_norm`.
+
+> Variable T : projection_grassmann R n m.
+The plane~$T$ is a~member of $\pgrass{n}{m}$, an~orthogonal projection of~$\R^n$ of trace~$m$.
+
+@@ MK2.Section8TiltMeasures :: mk2_squared_tilt_weight
+> Definition mk2_squared_tilt_weight
+The function $[ (x,S) \mapsto \|S - \project{T}\|^2 ]$ on $\R^n \times \pgrass{n}{m}$, with the
+operator norm; the integrand of the squared tilt in~\cite[8.2]{Kolasinski2026hor}.
+
+> (z : GB) : R :=
+The point~$z$ of $\R^n \times \pgrass{n}{m}$ is a~pair $(x,S)$; the value is real.
+
+> operator ((set_val z.2 : H) - set_val T)^+2.
+The value is $\|S - \project{T}\|^2$, with the operator norm `operator`.
+
+@@ MK2.Section8TiltMeasures :: mk2_squared_tilt
+> Definition mk2_squared_tilt
+The measure over~$\R^n$ that assigns to a~set~$A$ the integral $\int_{A \times \pgrass{n}{m}} \|S
+- \project{T}\|^2 \ud V(x,S)$.
+
+> (V : set GB -> \bar R) : set X -> \bar R :=
+The function~$V$ assigns an~extended real number to every subset of $\R^n \times \pgrass{n}{m}$;
+the value assigns one to every subset of~$\R^n$.
+
+> measure_pushforward pi (measure_with_density V (real_total_integrand mk2_squared_tilt_weight)).
+The image under the projection~`pi` of the measure with density~\ref{@mk2_squared_tilt_weight@}
+with respect to~$V$.
+
+@@ ctx MK2.ShapeOperatorContraction :: 1
+> Section ShapeOperatorContraction.
+The section~\rc{ShapeOperatorContraction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+@@ MK2.ShapeOperatorContraction :: mk2_second_fundamental_form_norm
+> Definition mk2_second_fundamental_form_norm
+The norm of a~bilinear map on a~subspace, as in section~2 of the manuscript,
+\cite[section~2]{Kolasinski2026hor}: $\|b\| = \sup \{ |b(\sigma,\tau)| : \sigma, \tau \in T,
+|\sigma| = |\tau| = 1 \}$. The value~$0$ is adjoined to the set, so that the norm on the zero
+space is~$0$.
+
+> (T : set X)
+The set~$T$ is a~subset of~$\R^n$, in the applications a~tangent space.
+
+> (b : X -> X -> X) : \bar R :=
+The map~$b$ is a~bilinear map of $\R^n \times \R^n$ into~$\R^n$, in curried form; the value is
+an~extended real number.
+
+> ereal_sup [set s | s = 0%E \/ exists t u, T t /\ T u /\ N t = 1%R /\ N u = 1%R /\ s=(N (b t u))%:E].
+The supremum `ereal_sup` of the set of the extended real numbers~$s$ such that $s = 0$ or $s =
+|b(t,u)|$ for some $t, u \in T$ with $|t| = |u| = 1$.
+
+@@ MK2.HeightNearestSecondOperator :: mk2_height_second_operator_norm
+> Definition mk2_height_second_operator_norm
+The operator norm of a~linear map $F \in \Hom(\R^n, \Hom(\R^n,\R^n))$, where
+$\Hom(\R^n,\R^n)$ carries its operator norm:
+\begin{displaymath}
+    \|F\| = \sup \{ \|F(u)\| : u \in \R^n , |u| \le 1 \}
+    = \sup \{ |F(u)(v)| : u, v \in \R^n , |u| \le 1 , |v| \le 1 \} \,.
+\end{displaymath}
+Differentials of fields of endomorphisms, such as $\uD \tau(x)$ in~\cite[4.2]{Kolasinski2026hor},
+belong to this space. The field~`R` and the number~$n$ are fixed in the section.
+
+> (F : J) : R :=
+The map~$F$ belongs to $\Hom(\R^n, \Hom(\R^n,\R^n))$, the type~`J` of the section; the value is
+a~real number.
+
+> norm_operator_norm GN GO (@norm_finite_linear_bounded R X H N ON GN GO
+> n (@coordinate_basis R n) (@coordinate_basisP R n) F).
+The value is the operator norm `norm_operator_norm` of~$F$ with respect to the Euclidean
+norm~`N` of~$\R^n$ and the operator norm~`ON` of $\Hom(\R^n,\R^n)$. The proof that $F$ is bounded
+is `norm_finite_linear_bounded`, applied with the standard basis `coordinate_basis` of~$\R^n$.
+

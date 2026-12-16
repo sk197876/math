@@ -1,0 +1,81 @@
+%% proof: 8.4
+%% decls: OpenAI2026aer.CentreExclusion :: aer_centre_exclusion, OpenAI2026aer.GluedPoint :: aer_glued_point
+The proof of `aer_centre_exclusion` first unfolds `aer_centre_control`. This supplies the fact that
+height vanishes off the influence region, the relative base-volume estimate for that region, and
+an initial family of centre estimates with fixed positive constants. Applying `aer_collar_control`
+to this initial family gives a smaller radius, the horizontal-test constants and the common collar
+estimates for the unit and divergence-defect multipliers. The declaration `aer_centre_interval`
+combines these with the centre estimates and cutoff support to produce `aer_tube_scale` on one
+whole interval $w\geq a_0$ of inward time. Thus all collar and frequency hypotheses are available
+with constants independent of the scale before the proof considers the inner-ball estimates.
+
+The supplied `aer_inner_control` is then converted by `aer_comparison_from_inner_energy` into
+`aer_selected_comparison`. For an energy bound~$M$, the comparison chooses constants depending on
+$1+|M|$. The weighted comparisons at one scale control the unweighted energy on $\rho<3r/4$ once
+the normalised tilt energy is bounded by~$M$. Relative-height smallness supplies the separate
+condition on $H/r^2$ needed by `aer_inner_control`. This produces the higher-moment and influence
+bounds on the inner tube, with constants chosen only after the energy bound has been fixed. That
+order of choices is the formal counterpart of first applying Proposition~8.3 and then fixing the
+configuration budget in the proof of~\cite[Proposition~8.4]{OpenAI2026}.
+
+All these data are passed to `aer_tube_positive_height_excluded`. Its proof invokes
+`aer_tube_inward` to construct the radial moments and scalar inward system. The off-influence
+hypothesis makes normal displacement vanish away from the influence set, and the centre's base
+estimate supplies the required small base volume at the fixed inner ratio. On radii where the two
+normalised energies are bounded, `aer_selected_inner` converts the inner comparison into explicit,
+measurable second and higher moments and an influence-mass estimate.
+
+At this point `aer_positive_height_excluded` uses the completed bootstrap indirectly through
+`aer_inward_estimates`. Height doubling gives a positive lower bound $uH(r)\leq H(\lambda r)$,
+and `aer_selected_radii` gives arbitrarily small radii with bounded normal and radial energies.
+At such a radius, `aer_inner_height_lower` turns that lower height comparison into a lower bound
+on the second moment. The theorem `aer_selected_height_vanishes` then compares this with the higher
+moment and the two small influence errors. Its concentration argument forces $H=0$ when both
+errors are sufficiently small, contradicting $H>0$ in the inward record. The proof of
+`aer_centre_exclusion` closes with this contradiction. Hence no configuration satisfying the
+positive-height centre, collar and inner controls can exist.
+
+In the manuscript's terminology, the lower moment comes from~\cite[(8.24)]{OpenAI2026}, the
+higher moment from~\cite[(8.25)]{OpenAI2026}, and the small influence mass
+from~\cite[(8.26)]{OpenAI2026}. The fixed exceptional fraction and higher exponent used to produce
+the higher moment are geometric inputs to `aer_inner_control`; the contradiction itself needs only
+the resulting two moment estimates and small mass. Once positive height is impossible, the
+alternative that the varifold lies on the centre leads to regularity in the local centre argument.
+
+The second displayed theorem, `aer_glued_point`, carries out the typical-point regularity step.
+It starts with `aer_glued_initial_data`, which extracts from typicality a positive integer density,
+an approximate tangent plane, adapted horizontal and vertical projections and initial-chart
+estimates. The assumed construction is applied to these data, yielding a regularity order
+$h\geq4$, the signed-centre estimates at all scales and a glued construction. In particular, the
+charge is fixed before choosing the initial scale, as required by the subsequent fitting estimates.
+
+The theorem next uses `aer_glued_small_scale` to choose a cylinder radius small enough for the
+failure analysis. It fixes a positive radius bounded by all three scales already chosen, obtains
+the failure limits and applies the construction. This supplies a height exponent, a failure set
+with controlled radii, the failed pairs and a comparison graph. Every failure radius is at most
+one by the chosen cylinder containment. The influence estimate then feeds the comparison argument,
+which produces a class-$h+2$ graph together with its vertical height and curvature bounds.
+
+Horizontal and vertical coordinates are defined by the adapted projections, and the comparison
+graph is given by `aer_glued_graph`. The proof constructs its coordinate chart and submanifold
+structure, verifies that the origin has the required centre and isometric differential, and lowers
+regularity only as far as needed for the reference tensor and mean-curvature derivative. It then
+constructs those tensor and derivative fields. The adapted projection identities provide the exact
+horizontal operator-norm and Lipschitz comparisons needed by the graph estimate.
+
+Finally, the proof invokes `aer_glued_estimate` with radial exponent~$4$ and the signed centre of
+order~$h$. The remaining obligations are precisely the centre, density, chart, vertical height and
+curvature conditions just constructed. In particular, the graph value at the origin is identified
+with the typical point, and the vertical comparison gives the support displacement estimate. The
+conclusion is membership in `aer_regular_points`, i.e. a positive-integer multiple of a smooth
+minimal submanifold on a neighbourhood of the point.
+
+The main theorem supplies the construction hypothesis through the earlier fitting and failed-fit
+results, so `aer_glued_point` excludes every typical singular point. The support-null development
+then completes~\cite[Theorem~1.1]{OpenAI2026}. Its Rocq route uses compact exhaustion and
+Federer's density comparison~\cite[2.10.19(3)]{Federer1969} in
+`aer_support_weight_null_hausdorff_null`, rather than literally repeating the manuscript's
+fivefold covering construction. `aer_singular_measure_on_typical_points` shows that the singular
+set and its typical part have the same Hausdorff measure; emptiness of the latter proves the
+required Hausdorff-null singular set, including support points outside any fixed rectifiable
+representative.

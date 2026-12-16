@@ -1,0 +1,66 @@
+\subsection*{Localisation of the signed source}
+\addcontentsline{toc}{subsection}{Localisation of the signed source}
+
+\begin{miniremark}
+The Lipschitz bound controls the commutator on a ball of radius
+proportional to $\eta R$. Outside the ball one compares two Gaussian
+kernels. The constant background $d$ pays for this part even at points
+where the measure $\tau$ vanishes.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~4.2]{OpenAI2026}}]\label{ct:localization}
+Use the periodic convolution and the fundamental cube $C$ of
+\ref{ct:new-conventions}. Suppose $\ell/R$ belongs to a compact
+subinterval of $(0,\infty)$, $\tau$ is a finite positive measure on
+$C$, $\|L'\|\le C_0\tau$, $w$ is periodic, $0\le w\le1$ and
+$\Lip w\le R^{-1}$. Suppose $0<\eta<1$, $d>0$, $\parT\ge1$ and
+$\tau(C)\le d R^{\vdim}\exp(C_1\parT)$. Set
+$\nu=\tau+d\,\LM^{\vdim}\restrict C$ and $f=wL'-\eta\nu$.
+There exists $c>0$, depending only on the indicated interval,
+$C_0,C_1$ and $\vdim$, such that
+\begin{equation}\label{eq:ct:localized-source}
+ f_s(x)\le w(x)L'_s(x)-(\eta/2)\nu_s(x)
+ \quad\text{for $x\in\R^{\vdim}$ and $0<s\le\rho=c\eta^2R/\parT^2$}.
+\end{equation}
+For $(x,s_0)\in\spt\sigma$ as in \ref{ct:contact} with $s_0\le\rho$,
+one has $w(x)>0$ and
+\begin{equation}\label{eq:ct:localized-cumulative}
+ L'_{s_0}(x)\ge h_{s_0}(x)+(\eta/2)\nu_{s_0}(x),\qquad
+ \int_{s_0}^s v\big(L'_v(x)-(\eta/2)\nu_v(x)\big)\,\ud v\ge0
+ \quad\text{for $s_0\le s\le\rho$}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $a=\eta R/(4(1+C_0))$. In the sum of translates of the Gaussian
+split the terms according as $|x-y+\ell z|\le a$ or $|x-y+\ell z|>a$.
+Periodicity and the Lipschitz bound give a contribution at most
+$\eta\tau_s(x)/4$ to $|(wL')_s(x)-w(x)L'_s(x)|$ from the first terms.
+For the other terms, $G_s(u)\le2^{\vdim/2}\exp(-a^2/(4s^2))G_{\sqrt2 s}(u)$.
+For $s\le\min\{\ell,R\}$ the periodic sum of the latter kernel is
+at most $C_2s^{-\vdim}$. Indeed choose the nearest lattice translate
+in each coordinate and sum the remaining one-dimensional factors using
+$\sum_{j\ge1}\exp(-(j-1/2)^2/4)<\infty$.
+Consequently the second contribution divided by $d$ is at most
+\[
+ C_3(R/s)^{\vdim}\exp(C_1\parT-a^2/(4s^2)).
+\]
+To choose $c$, put $b=1/(4(1+C_0))$, $u=R/s$ and
+$z=b^2\eta^2u^2/8$. The function
+$[z\mapsto z^{\vdim/2}\exp(-z)]$ is bounded on $[0,\infty)$.
+The last display is therefore bounded by
+$C_4\eta^{-\vdim}\exp(C_1\parT-z)$. Choose $c\le\min\{1,\ell/R\}$
+so that $b^2/(8c^2)\ge 1+|C_1|+\vdim+1+|\log(4C_4)|$.
+Since $\parT^4/\eta^2$ dominates $1,\parT$ and $|\log\eta|$,
+the bound is at most $\eta/4$. The periodised Lebesgue density
+convolves to one by \ref{ct:new-periodised}. This proves
+\eqref{eq:ct:localized-source}.
+
+At a contact, \ref{ct:contact}\eqref{eq:ct:contact-signs} gives
+$f_{s_0}\ge h_{s_0}\ge0$. Since $\nu_s\ge d$, the weight is positive
+at $x$. Dividing by $w(x)\le1$ gives the first inequality in
+\eqref{eq:ct:localized-cumulative}. Integrating \eqref{eq:ct:localized-source}
+and using the second inequality of
+\ref{ct:contact}\eqref{eq:ct:contact-signs} yields
+$w(x)\int_{s_0}^s vL'_v(x)\,\ud v\ge(\eta/2)\int_{s_0}^s v\nu_v(x)\,\ud v$.
+The right side is nonnegative, giving the assertion.
+\end{proof}

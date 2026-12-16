@@ -164,3 +164,52 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.nm { font-family: ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
 tbody tr:hover { background: var(--wash); }
 @media (max-width: 820px) { #resizer { display: none; } main { flex-direction: column; } #panel { width: 100% !important; max-width: none; height: 46vh; border-left: 0; border-top: 1px solid var(--hair); } }
+
+/* article view (atlases with article.js) */
+#article { position: absolute; inset: 0; z-index: 5; overflow: auto; background: var(--page); color: var(--ink);
+  padding: 28px max(28px, calc((100% - 860px) / 2)) 80px; font: 16px/1.6 Georgia, "Times New Roman", serif; }
+#article[hidden] { display: none; }
+#article h1 { font-size: 22px; margin: 34px 0 12px; } #article h2 { font-size: 18px; margin: 26px 0 10px; }
+#article h1.art-title { font-size: 26px; text-align: center; margin-top: 8px; } #article .art-author { text-align: center; color: var(--ink2); }
+#article .item { margin: 10px -14px; padding: 4px 14px 4px 11px; border-left: 3px solid transparent; border-radius: 3px; }
+#article .item.mapped { cursor: pointer; }
+#article .item.mapped:hover { border-left-color: var(--thm); background: var(--wash); }
+#article .item.active { border-left-color: var(--link); background: var(--wash); }
+#article .item.miniremark { font-size: 15px; color: var(--ink2); }
+#article .math.display { display: block; overflow-x: auto; overflow-y: hidden; margin: 10px 0; }
+#article a { color: var(--link); text-decoration: none; } #article a:hover { text-decoration: underline; }
+#article .bibitem { font-size: 14px; } #article .biblabel { font-weight: 600; margin-right: 6px; }
+.itembox { border: 1px solid var(--hair); border-radius: 6px; padding: 8px 10px; margin: 0 0 12px; background: var(--wash); }
+.itembox .ithead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
+.itembox ul.refs li.cur { font-weight: 600; }
+#article .secno { margin-right: 0.8em; }
+#article span[style*="red"] { font: 12.5px/1.4 system-ui, sans-serif; }
+/* lists of the article labelled (a), (b), ... and (i), (ii), ...; an atlas whose manuscript labels its
+   lists otherwise sets ART.listStyle (see app.js) */
+@counter-style paren-alpha { system: extends lower-alpha; prefix: "("; suffix: ")\2003"; }
+@counter-style paren-roman { system: extends lower-roman; prefix: "("; suffix: ")\2003"; }
+#article ol { list-style: paren-alpha; } #article ol ol { list-style: paren-roman; }
+/* the inspector (right pane): type about one point larger than the rest of the page */
+#panel { font-size: 15px; }
+#panel .expl { font-size: 15px; }
+#panel pre.code { font-size: 13px; }
+#panel #content h2 { font-size: 16.5px; }
+#panel #content h3 { font-size: 13px; }
+#panel .chip, #panel button.more { font-size: 13px; }
+#panel .src, #panel .note, #panel details > summary, #panel .actions button, #panel a.c, #panel #content p code,
+#panel .comment, #panel ol.path li, #panel #results .nm { font-size: 13.5px; }
+#panel ul.refs li { font-size: 13px; }
+#panel ul.refs li.grp, #panel #results .fl { font-size: 12.5px; }
+#panel ol.lines > li > .no { font-size: 12.5px; }
+#panel .legend { font-size: 14px; } #panel .legend .o { font-size: 13px; }
+/* the proofs in the article view, and the proof view of the inspector */
+#article .proof { margin: 6px -14px; padding: 2px 14px 2px 11px; border-left: 3px solid transparent; border-radius: 3px; }
+#article .proof.mapped { cursor: pointer; }
+#article .proof.mapped:hover { border-left-color: var(--hair); background: var(--wash); }
+#article .proof.active { border-left-color: var(--link); background: var(--wash); }
+#panel h3.prfhead { text-transform: none; letter-spacing: 0; }
+#panel h3.prfhead a { color: var(--link); cursor: pointer; font-family: ui-monospace, monospace; }
+#panel pre.code a[data-p] { color: var(--link); cursor: pointer; text-decoration: underline dotted; }
+.itembox ul.refs li.hascov { flex-wrap: wrap; width: 100%; box-sizing: border-box; padding: 2px 6px; }
+.itembox ul.refs li .cov { flex-basis: 100%; margin-left: 18px; font: 12.5px/1.35 system-ui, sans-serif; color: var(--ink2); white-space: normal; }
+.itembox ul.miss { margin: 2px 0 0 18px; padding: 0; font-size: 13px; color: var(--ink2); }

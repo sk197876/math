@@ -1,0 +1,68 @@
+%% key: MK2.EnergyBoundedHessianComparison :: mk2_6_16_bounded_hessian_weak_comparison
+%% item: Lemma 6.16
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_16_bounded_hessian_weak_comparison@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d \le n$; the Rocq numbers
+    \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$, let $U$ be an~open and
+    $\LM^d$ measurable subset of~$\R^d$, and suppose $u, v, w : \R^d \to \R^{n-d}$, $g_u, g_v, g_w
+    : \R^d \to H$, $G : H \to \Hom(H,\R)$ (in the place of~$\uD F$), $Q : H \to \bigodot^2 H$ (in
+    the place of~$\uD^2 F$), $S \in \distr{U}{\R^{n-d}}$, and real numbers $c$ and~$M$ satisfy
+    \begin{gather}
+        0 < c \,, \qquad 0 \le M \,, \\
+        \|Q(\sigma)\| \le M \,, \qquad Q(\sigma)(\tau,\tau) \ge c |\tau|^2
+        \quad \text{for $\sigma, \tau \in H$} \,,
+    \end{gather}
+    and that, for every $\tau \in H$, the function $[ \sigma \mapsto G(\sigma)(\tau) ]$ is
+    differentiable at each $\sigma \in H$ with differential $[ \varsigma \mapsto
+    Q(\sigma)(\varsigma,\tau) ]$. Suppose further that $u, v, w \in \VSob{1,2}(U,\R^{n-d})$ with
+    the weak differentials $g_u$, $g_v$, $g_w$ in the sense of~\ref{@mk2_6_2_vector_w1p@}, that $v -
+    u \in \VSobz{1,2}(U,\R^{n-d})$ with the weak differential $g_v - g_u$ in the sense
+    of~\ref{@mk2_6_16_vector_w1p_zero_trace@}, and that $S = L_F(v)$ and $0 = L_F(w)$ in the sense
+    of~\ref{@mk2_6_2_L_action@}, with $G$ in place of~$\uD F$ and $g_v$, $g_w$ in place of the
+    weak differentials. Then $\norm{S}{-1,2}{U} < \infty$ and
+    \begin{displaymath}
+        \norm{g_v - g_u}{2}{U} \le c^{-1} \bigl( M \norm{g_u - g_w}{2}{U} + \norm{S}{-1,2}{U}
+        \bigr) \,.
+    \end{displaymath}
+    Here $\norm{S}{-1,2}{U}$ is the number of~\ref{@mk2_6_6_negative_norm@} with $i = 0$ and $q =
+    2$, $\|\Xi\|$ is the norm of~\cite[1.10.5]{Federer1969} relative to the norm $|\tau|$ of the
+    inner product of~\cite[1.7.9]{Federer1969} on~$H$, and differentiability is that
+    of~\cite[3.1.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.16]{Kolasinski2026hor} assumes $F$ as in~\cite[6.2]{Kolasinski2026hor},
+    $0 < c < M < \infty$, $\|\uD^2 F(\sigma)\| \le M$ and $\uD^2 F(\sigma)(\tau,\tau) \ge c|\tau|^2$
+    for all $\sigma$ and~$\tau$, $u, v \in \VSob{1,2}(\oball ar,\R^{n-d})$ with $u - v \in
+    \VSobz{1,2}(\oball ar,\R^{n-d})$, and asserts $\norm{\weakD(v-u)}{2}{a,r} \le c^{-1} ( M
+    \norm{\weakD(u-w)}{2}{a,r} + \norm{L_F(v)}{-1,2}{a,r} )$ for every $w \in \VSob{1,2}(\oball
+    ar,\R^{n-d})$ with $L_F(w) = 0$. The Rocq statement differs from it in the following respects.
+
+    The ball $\oball ar$ is replaced by an~arbitrary open $\LM^d$ measurable set~$U$. The
+    conditions on the constants are weaker: $0 < c$ and $0 \le M$, without $c < M$. The
+    integrand~$F$ does not occur: its differential is a~map~$G$ and $\uD^2 F$ is a~map~$Q$ which
+    is the differential of~$G$; $G$ need not be a~differential, and the growth condition
+    of~\cite[6.2(a)]{Kolasinski2026hor} is not assumed, since it follows from $\|Q\| \le M$. The
+    distribution $L_F(v)$ is a~given distribution~$S$ with $S = L_F(v)$, so its existence is
+    a~hypothesis, as is the existence of $L_F(w)$ in the hypothesis $L_F(w) = 0$. The conclusion
+    adds the finiteness of $\norm{L_F(v)}{-1,2}{U}$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The space $\VSobz{1,p}(U,\R^{n-d})$ is defined by approximation:
+    \ref{@mk2_6_16_vector_w1p_zero_trace@} requires $(u,g) \in \VSob{1,p}(U,\R^{n-d})$ and, for
+    every $\delta > 0$, a~test $\theta \in \dspace{U}{\R^{n-d}}$ with $\norm{\theta - u}{p}{U} +
+    \norm{\uD\theta - g}{p}{U} < \delta$; this is the closure of the tests in the norm of
+    $\VSob{1,p}$, as in~\cite[section~7.5]{Gilbarg2001}.
+
+    The negative norm is an~extended real number, and its finiteness is part of the conclusion;
+    the inequality is then stated between real numbers, with the real number of
+    $\norm{S}{-1,2}{U}$ (\rc{fine}). The norms $\norm{g_v - g_u}{2}{U}$ and $\norm{g_u -
+    g_w}{2}{U}$ are the real numbers of `finite_total_scalar_lp_norm`; they are finite because the
+    fields are square summable on~$U$. The fields are total functions on~$\R^d$, and only their
+    values on~$U$ matter. The norm $\|Q(\sigma)\|$ is `symmetric_operator_norm` relative to the
+    Euclidean norm of~$H$.
+\end{miniremark}

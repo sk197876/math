@@ -1,0 +1,26 @@
+%% proof: 7.6
+%% decls: MK2.AreaApproximation :: mk2_7_6_smooth_area_approximation
+The Rocq proof follows the manuscript. The choices of $\varepsilon$, $\eta$ and~$G$ are made in
+`mk2_7_6_weak_area_affine_hessian`, with~\ref{@mk2_7_4_area_integrand_modification@}; as in the
+statement, $\varepsilon$ stays below the threshold of~\ref{@mk2_6_14_lone_nonlinear_comparison@}. The
+weak solution~$u$ comes from the direct method of~\cite[Theorem~4.6]{Giusti2003}, formalised in the
+Giusti2003 subproject (`mk2_7_6_dirichlet_integral_minimizer`). The comparison~(3) is obtained
+from~\ref{@mk2_6_16_bounded_hessian_weak_comparison@} in
+`mk2_7_6_dirichlet_comparison_factor_three`, and~(6) from the formalisation
+of~\cite[Lemma~3.6]{Menne2013} (`menne_3_6_actual_homogeneous_affine_hessian`).
+
+The smooth representative is constructed in `mk2_7_6_smooth_solution_on_original_ball`. The local
+H\"older continuity of~$\uD u$ comes from~\cite[Theorem~7.19]{Gilbarg2001}
+(`gt_7_19_weak_ball_local_holder`). The local representatives of class~$1$ are glued, and the class
+$\infty$ follows from~\cite[5.2.15]{Federer1969} (`mk2_7_6_smooth_from_holder_solution`). The
+manuscript tacitly passes from the weak solution to this representative. The Rocq proof checks that
+the Sobolev data, the zero trace and the equation are unchanged
+(`mk2_7_6_sobolev_representative_agreement`, `mk2_7_6_trace_representative_agreement`).
+
+The estimate~(4) is `mk2_7_6_first_approximation_estimate`. It combines~(7), obtained from the
+formalisation of~\cite[Theorem~7.17]{Gilbarg2001} (`mk2_7_6_morrey_supported_gradient`), with~(8),
+(9) and the bound of~$|b|$; the bound~(9) uses (3) with $w = 0$ (`mk2_7_6_dirichlet_gradient_factor_four`).
+The estimate is proved for the norms $|\sigma|$ and~$\|\sigma\|$ on the space of linear maps. The
+number~$\kappa$ is chosen by `mk2_7_6_approximation_threshold`. The application
+of~\cite[6.31]{Kolasinski2026hor} with $\max \{ k, 2 \}$, which gives~(5), is
+`mk2_7_6_approximation_from_first_estimate`.

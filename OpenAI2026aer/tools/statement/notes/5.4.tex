@@ -1,0 +1,92 @@
+%% key: OpenAI2026aer.ExcessRunBarrier :: aer_excess_run_barrier
+%% item: Proposition 5.4
+\begin{miniremark}
+    The theorem~\ref{@aer_excess_run_barrier@} propagates the barrier across one stage of a run in
+    logarithmic time. Put $a(t)=2t-\log I(t)$, $B(a)=b-a^{-1}$ and $w(t)=B(a(t))^{-1}$. The
+    offset is $p(a)=a/64$ if the Boolean \rc{multi} is true and $p(a)=-2-a^{-2}$ otherwise. The
+    quantity followed by the theorem is
+    \begin{displaymath}
+        F(t)=B(a(t))(I(t)-Z(t))-U(t)-p(a(t))Z(t).
+    \end{displaymath}
+    The hypothesis is $F(l)\ge0$, and the conclusion is $F(r)\ge0$.
+
+    The ambient hypotheses consist of a run and a bank. The record `aer_excess_run` gives a future
+    envelope $I$ of $A$ on $[v,e]$, with endpoint $e\le z$, positive $I$, $A\le I$, continuity,
+    the level bounds $a_0\le a\le T/2$, and the future dilation estimate on the underlying charge.
+    The record `aer_excess_balance`, on $[u,z]$ with coefficient $Q\ge1$, gives derivatives $dA$
+    and $f$ of $A$ and $Z$, nonnegative $Z,D,Y,R_0,J$, and
+    \begin{displaymath}
+        f=2A-D-QY-J, \qquad |dA-(2A-D+R_0)|\le J.
+    \end{displaymath}
+    The stage satisfies $u\le v\le l\le r\le e$. The error is
+    $\operatorname{cost}(t)=a(t)^{-P}I(t)$ with $P\ge4$, while $K\ge10$, $C\ge0$,
+    $32(C+1)\le b$ and $32(C+1)\le a_0$. On $[v,e]$ one has $|f|\le CI$ and $J\le\operatorname{cost}$;
+    the moment $U$ is continuous on $[l,r]$.
+
+    The differential input is required at every $t\in[l,r)$ for which the earlier moment bound
+    \begin{displaymath}
+        U(y)\le(B(a(y))+1)I(y) \quad \text{holds for every $y\in[l,t]$}.
+    \end{displaymath}
+    Under this condition there are $dU$ and $H$ such that $0\le H\le D(t)$, $U$ has derivative
+    $dU$ at $t$, and
+    \begin{gather}
+        dU\le2D(t)+10H+\operatorname{cost}(t),\\
+        4w(t)D(t)\le R_0(t)+4w(t)^2U(t)+2w(t)(10H+\operatorname{cost}(t)).
+    \end{gather}
+    If \rc{multi} is false, $H=0$. If \rc{multi} is true, the given function $G$ satisfies
+    \begin{displaymath}
+        0\le G(t), \qquad 40\le(a(t)/64)G(t), \qquad
+        f(t)+G(t)H\le\operatorname{cost}(t).
+    \end{displaymath}
+    Thus the transition input needed for the several-well barrier signs is part of the hypothesis,
+    not a conclusion of the theorem.
+\end{miniremark}
+
+\begin{miniremark}
+    This declaration represents the comparison between two mergers
+    of~\cite[Proposition~5.4]{OpenAI2026}. When $B(a)>0$, set $k=B(a)^{-1}$. The condition
+    $F\ge0$ is equivalent to $kU+(1+kp(a))Z\le I$, the normalised counterpart of
+    $kU+\alpha Z\le I$. Keeping $b$ constant on the stage gives
+    $k(a)^{-1}=b-a^{-1}$, which is the explicit solution of the coefficient law
+    $\dot k/k=-k/a^2$. The theorem therefore propagates precisely the barrier whose one-stage
+    coefficient evolution appears in the manuscript.
+
+    The moment and radial inputs correspond to~\cite[(5.18)--(5.19)]{OpenAI2026}, after
+    normalisation and weakened numerical constants. The several-well term $G$ and the condition
+    $f+GH\le\operatorname{cost}$ represent the transition
+    input~\cite[(5.20)]{OpenAI2026}. Here $D,Y,R_0,J$ already include the appropriate scale
+    factors through `aer_excess_balance`, and $\operatorname{cost}$ is $a^{-P}I$ with $P\ge4$
+    rather than the manuscript's general $\mathcal E$. The offset $a/64$ replaces
+    $C_1a/\log a$, and the singleton offset omits the higher-order $4ka^{-2}$ dependence. These
+    are deliberate normalisation changes, so the formal formulas should not be equated
+    coefficient-for-coefficient with the manuscript's $\alpha$.
+
+    The theorem does not construct wells, choose merger times, or update $b$ and $k$ at a merger.
+    It takes one fixed stage and one initial barrier inequality. Consequently it does not state
+    the full global assertion of~\cite[Proposition~5.4]{OpenAI2026}: at most $Q-1$ mergers,
+    piecewise-constant wells, or $\log(1/k)=o(a_0)$. Merger updates and the resulting traversal
+    are handled by the state and band constructions, including `aer_excess_propagation` and
+    `aer_excess_bands`. Likewise, the differential estimates are assumed through \rc{moment}; the
+    theorem does not repeat the first-variation calculations that establish them.
+\end{miniremark}
+
+\begin{miniremark}
+    The encoding divides the signed mass and moment into ordinary real-valued functions of
+    logarithmic time. The record `aer_excess_envelope` supplies both $A\le I$ and a local
+    exponential alternative away from $A=I$; it avoids treating the reset rule as a pointwise
+    derivative identity everywhere. The bank supplies a lower tangent to the envelope at reset
+    points, while the separate `aer_excess_tangent` predicate packages the reset and exponential
+    alternatives needed for differentiation of the barrier.
+
+    The parameter $b$ combines the starting inverse coefficient and starting reciprocal level,
+    namely $k(a_j)^{-1}+a_j^{-1}$ at the beginning of a stage in the manuscript. The actual moment
+    coefficient is $w(t)$, and the offset $p(a)$ is the increment of the coefficient of $Z$ above
+    one divided by that moment coefficient. This makes the barrier dimensionless and replaces
+    derivatives of products involving $k$ by an algebraic Riccati calculation.
+
+    The proof interface requires $U$ to be differentiable only while its previous values satisfy
+    an enlarged bound. This is sufficient at a possible first equality of the comparison:
+    earlier nonnegative barrier values imply the enlarged bound by `aer_excess_barrier_minorant`.
+    Consequently no global differentiability or well-separation hypothesis is built into the
+    theorem beyond what the supplied \rc{moment} input actually uses.
+\end{miniremark}

@@ -1,0 +1,260 @@
+
+@@ GT2001.SobolevSpaces :: sobolev_derivatives
+> Definition sobolev_derivatives k := forall i : 'I_k.+1, symmetric_indices n i -> X -> R.
+The type of the families $D = (D_{i,\alpha})$ of real functions on~$\R^n$ indexed by the orders $i
+\in \{0, \ldots, k\}$, the members of `'I_k.+1`, and by the multi-indices~$\alpha$ of degree~$i$,
+the members of `symmetric_indices n i`. Such a~family lists candidates for the weak derivatives
+$D^\alpha u$ with $|\alpha| \le k$ of~\cite[(7.22)]{Gilbarg2001}; its member of order~$0$ stands
+for the function~$u$ itself.
+
+@@ GT2001.SobolevSpaces :: is_sobolev_derivative_family
+> Definition is_sobolev_derivative_family k
+The family~$D$ consists of weak derivatives of~$u$ on~$U$ up to the order~$k$, all of them in
+$\Lp{p}(\LM^n \restrict U)$, and $u$ belongs to $\Lp{p}(\LM^n \restrict U)$. Thus $u$ belongs to
+the space $W^{k,p}(U)$ of~\cite[section~7.5]{Gilbarg2001}, with the weak derivatives given
+by~$D$.
+
+> (p : R)
+The exponent~$p$ is a~real number.
+
+> (u : X -> R)
+The function~$u$ is a~real function on~$\R^n$.
+
+> (D : sobolev_derivatives k) :=
+The family~$D$ is a~member of `sobolev_derivatives k`.
+
+> total_scalar_lp mu p%:E u /\
+First, $u \in \Lp{p}(\LM^n \restrict U)$, by `total_scalar_lp`; the term `p%:E` is the
+exponent~$p$ as an~extended real number.
+
+> forall (i : 'I_k.+1) (a : symmetric_indices n i),
+> has_weak_derivative hU a u (D i a) /\ total_scalar_lp mu p%:E (D i a).
+Second, for every order $i \le k$ and every multi-index~$\alpha$ of degree~$i$ the function
+$D_{i,\alpha}$ is the weak derivative $D^\alpha u$ on~$U$ in the sense of `has_weak_derivative`,
+and it belongs to $\Lp{p}(\LM^n \restrict U)$. For $i = 0$ the condition makes $D_{0,0}$ equal
+to~$u$ at $\LM^n$ almost all points of~$U$.
+
+@@ GT2001.SobolevSpaces :: sobolev_norm
+> Definition sobolev_norm k
+The norm~\cite[(7.22)]{Gilbarg2001} computed from a~family of derivatives,
+\begin{displaymath}
+    \bigl( \textsum{i=0}{k} \textsum{\alpha}{} \eqLpnorm{\LM^n \restrict U}{p}{D_{i,\alpha}}^p
+    \bigr)^{1/p} \,,
+\end{displaymath}
+where $\alpha$ ranges over the multi-indices of degree~$i$ and $\eqLpnorm{\LM^n \restrict
+U}{p}{f}$ is the norm of~$f$ in $\Lp{p}(\LM^n \restrict U)$~\cite[2.4.12]{Federer1969}. For
+a~family of weak derivatives of~$u$ it is $\|u\|_{W^{k,p}(U)} = \bigl( \textint{U}{}
+\textsum{|\alpha| \le k}{} |D^\alpha u|^p \ud \LM^n \bigr)^{1/p}$.
+
+> (p : R)
+The exponent~$p$ is a~real number.
+
+> (D : sobolev_derivatives k) : \bar R :=
+The family~$D$ is a~member of `sobolev_derivatives k`, and the value is an~extended real number.
+
+> extended_positive_power
+> (\sum_(i < k.+1) \sum_(a : symmetric_indices n i)
+> extended_positive_power (total_scalar_lp_norm mu p%:E (D i a)) p)%E p^-1.
+The inner `extended_positive_power` raises `total_scalar_lp_norm mu p%:E (D i a)`, the norm
+of~$D_{i,\alpha}$ in $\Lp{p}(\LM^n \restrict U)$, to the power~$p$. The two sums run over the
+orders $i < k + 1$ and over the multi-indices~$\alpha$ of degree~$i$, and the outer
+`extended_positive_power` raises the sum to the power $p^{-1}$. These powers are powers of
+extended real numbers with the value~$\infty$ at~$\infty$; the suffix `%E` marks the sum as a~sum
+of extended real numbers.
+
+@@ GT2001.SobolevSpaces :: in_zero_trace_sobolev_space
+> Definition in_zero_trace_sobolev_space k
+The function~$u$ belongs to $W^{k,p}_0(U)$: it lies in the closure of $\dspace{U}{\R}$ in
+$W^{k,p}(U)$ with respect to the norm~\cite[(7.22)]{Gilbarg2001}. In~\cite[section~7.5]{Gilbarg2001}
+the closure of $C^k_0(U)$ is taken instead. The two closures agree. Indeed, the
+regularisations~\cite[(7.13)]{Gilbarg2001} of a~member of $C^k_0(U)$ belong to $\dspace{U}{\R}$
+for small radii, with supports in a~fixed compact subset of~$U$; their derivatives of order at
+most~$k$ are the regularisations of the corresponding derivatives of the function,
+by~\cite[Lemma~7.3, (7.17)]{Gilbarg2001}. Hence these derivatives converge uniformly,
+by~\cite[Lemma~7.1]{Gilbarg2001}, and therefore in $\Lp{p}(\LM^n \restrict U)$; thus the
+regularisations converge to the function in $W^{k,p}(U)$.
+
+> (p : R)
+The exponent~$p$ is a~real number.
+
+> (u : X -> R) :=
+The function~$u$ is a~real function on~$\R^n$.
+
+> exists D : sobolev_derivatives k,
+> is_sobolev_derivative_family p u D /\
+There is a~family~$D$ of weak derivatives of~$u$ up to the order~$k$ in $\Lp{p}(\LM^n \restrict
+U)$, by `is_sobolev_derivative_family`; thus $u \in W^{k,p}(U)$.
+
+> forall eps : R, 0 < eps -> exists (phi : DT) (Dphi : sobolev_derivatives k),
+> is_sobolev_derivative_family p (test phi) Dphi /\
+> (sobolev_norm p (fun i a x => D i a x - Dphi i a x)%R < eps%:E)%E.
+For every real number $\varepsilon > 0$ there are a~test $\varphi \in \dspace{U}{\R}$ and
+a~family `Dphi` of weak derivatives of~$\varphi$ up to the order~$k$ in $\Lp{p}(\LM^n \restrict
+U)$ such that the norm `sobolev_norm` of the family of the differences of the members of~$D$ and
+of `Dphi` is less than~$\varepsilon$; that is, $\|u - \varphi\|_{W^{k,p}(U)} < \varepsilon$. Here
+`test phi` is the function~$\varphi$, the suffix `%R` marks the differences as differences of
+real numbers, `eps%:E` is $\varepsilon$ as an~extended real number, and the suffix `%E` marks the
+inequality as one between extended real numbers.
+
+@@ GT2001.SobolevTraceGradientApproximation :: gt_one_coordinate_multiindex
+> Definition gt_one_coordinate_multiindex
+The multi-index of degree~$1$ with the entry~$1$ at the index~$i$ and the entry~$0$ elsewhere.
+With it, `has_weak_derivative` expresses the weak derivative in the direction of the basis
+vector~$e_i$.
+
+> (i : 'I_n) : symmetric_indices n 1.
+For an~index~$i$ below~$n$ the value is a~member of `symmetric_indices n 1`, a~function on
+`'I_n` with values in `'I_2` whose entries sum to~$1$. The proof script below constructs it.
+
+> Proof.
+The command \rc{Proof} begins the script.
+
+> pose a : {ffun 'I_n -> 'I_2} := [ffun j => if j == i then ord_max else ord0].
+The function~$a$ on `'I_n` with values in `'I_2`, the set $\{0, 1\}$, takes the value
+`ord_max`, which is~$1$, at~$i$ and the value `ord0`, which is~$0$, elsewhere.
+
+> refine (@Sub _ _ _ a _).
+The value is the member of the subtype `symmetric_indices n 1` whose underlying function is~$a$,
+built by `Sub`. The remaining goal is the proof that the entries of~$a$ sum to~$1$.
+
+> have ha j : a j = (if j == i then ord_max else ord0 : 'I_2).
+> by rewrite /a ffunE.
+The auxiliary fact `ha` restates the definition of~$a$ at each index~$j$; it follows by unfolding
+the definition of~$a$ and the rule `ffunE` for the functions defined by \rc{[ffun ...]}.
+
+> have he : (\sum_(j < n) val (a j))%N = 1%N.
+> have hZero : (\sum_(j < n | j != i) val (a j))%N = 0%N.
+> by apply: big1=> j hj; rewrite ha (negbTE hj).
+> by rewrite (bigD1 i) //= ha eqxx hZero addn0.
+The fact `he` states that the entries of~$a$ sum to~$1$. The sum over the indices $j \ne i$
+vanishes by `big1` and `ha`, which is the fact `hZero`; then `bigD1` splits off the term of
+index~$i$, which is~$1$.
+
+> by rewrite he.
+> Defined.
+By `he` the condition of `symmetric_indices n 1` holds. The command \rc{Defined} ends the
+construction and keeps it transparent, so that Rocq can compute its value.
+
+@@ GT2001.WeakDerivative :: locally_integrable
+> Definition locally_integrable
+The function~$u$ is locally integrable in~$U$, as required in~\cite[section~7.3]{Gilbarg2001}: it
+is $\LM^n \restrict U$ measurable and $\LM^n$ summable over every compact subset of~$U$.
+
+> (u : X -> R) :=
+The function~$u$ is a~real function on~$\R^n$.
+
+> is_measure_measurable_function mu (partial_function_total (u : T -> real_line_metric R)) /\
+First, $u$ is $\LM^n \restrict U$ measurable, by `is_measure_measurable_function`, as
+an~everywhere defined function of the metric space~`T` into the real line `real_line_metric R`,
+made a~partial function by `partial_function_total`.
+
+> forall K : set XT, compact K -> K `<=` U ->
+> summable_real_functions (measure_restrict Leb (K : set T)) u.
+Second, for every compact subset~$K$ of~`XT` with $K \subseteq U$ the function~$u$ is $\LM^n
+\restrict K$ summable, by `summable_real_functions`. The notation \rc{K \`{}<{}=\`{} U} is the
+inclusion $K \subseteq U$.
+
+@@ GT2001.WeakDerivative :: has_weak_derivative
+> Definition has_weak_derivative i
+The function~$v$ is the weak derivative $D^\alpha u$ of~$u$ on~$U$ for the multi-index~$\alpha$
+of degree~$i$, in the sense of~\cite[(7.16)]{Gilbarg2001}.
+
+> (alpha : symmetric_indices n i)
+The multi-index~$\alpha$ is a~member of `symmetric_indices n i`; its degree is~$i$.
+
+> (u v : X -> R) :=
+The functions $u$ and~$v$ are real functions on~$\R^n$.
+
+> [ /\ locally_integrable u, locally_integrable v &
+The definition is the conjunction of three conditions, in the notation \rc{[ /\textbackslash{}
+\_, \_ \& \_ ]} of MathComp. The first two state that $u$ and~$v$ are locally integrable in~$U$,
+by `locally_integrable`.
+
+> forall phi : DT, exists a : R,
+> is_measure_subset_integral Leb (U : set T)
+> (real_total_integrand (fun x => u x * test (Q (symmetric_monomial_tuple ex alpha) phi) x)) a%:E /\
+> is_measure_subset_integral Leb (U : set T)
+> (real_total_integrand (fun x => v x * test phi x)) (((-1)^+i * a)%R)%:E ].
+The third states that for every test $\varphi \in \dspace{U}{\R}$ there is a~real number~$a$
+with
+\begin{displaymath}
+    \textint{U}{} u \, D^\alpha \varphi \ud \LM^n = a
+    \quad \text{and} \quad
+    \textint{U}{} v \, \varphi \ud \LM^n = (-1)^i a \,,
+\end{displaymath}
+both integrands being $\LM^n$ summable over~$U$. The integrals over~$U$ are those of
+`is_measure_subset_integral`~\cite[2.4.10]{Federer1969}. The tuple `symmetric_monomial_tuple ex
+alpha` lists each basis vector~$e_j$ as often as the entry of~$\alpha$ at~$j$, and `Q` maps
+$\varphi$ to its iterated derivative $D^\alpha \varphi$ in these directions. Hence
+\begin{displaymath}
+    \textint{U}{} \varphi \, v \ud \LM^n = (-1)^{|\alpha|} \textint{U}{} u \, D^\alpha \varphi
+    \ud \LM^n \quad \text{for $\varphi \in \dspace{U}{\R}$} \,,
+\end{displaymath}
+which is~\cite[(7.16)]{Gilbarg2001}. There the identity is required for $\varphi \in
+C^{|\alpha|}_0(U)$. Since $u$ and~$v$ are locally integrable, the tests of class~$\infty$
+suffice: the regularisations~\cite[(7.13)]{Gilbarg2001} of such~$\varphi$ and their derivatives
+of order~$|\alpha|$ converge uniformly to~$\varphi$ and to $D^\alpha \varphi$, with supports in
+a~fixed compact subset of~$U$, by~\cite[Lemma~7.3, (7.17), Lemma~7.1]{Gilbarg2001}.
+
+
+
+
+@@ ctx GT2001.PotentialMorreyMollification :: 1
+> Section InteriorBalls.
+The section~\rc{InteriorBalls} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation hX := (@euclidean_inner_productP R n).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^n$.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^n$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Variable c : T.
+The point~$c$ belongs to~$\R^n$, the common centre of the balls below.
+
+> Local Notation B r := [set x : T | NX (x-c) < r].
+The abbreviation `B r` stands for the open ball $\oball{c}{r} = \{ x : |x - c| < r \}$.
+
+
+@@ GT2001.PotentialMorreyMollification :: gt_ball_norm_domain_interior
+> Lemma gt_ball_norm_domain_interior
+Every point of an~open ball is an~interior point of the ball, in the sense of
+`norm_domain_interior`; an~auxiliary fact for the mollification in the proofs of~\cite[Theorems~7.17, 7.26]{Gilbarg2001}.
+
+> (r : R) x :
+The number~$r$ is real, and $x$ is a~point of~$\R^n$.
+
+> B r x ->
+If $x \in \oball{c}{r}$,
+
+> norm_domain_interior NX (B r) x.
+then $x$ is an~interior point of $\oball{c}{r}$ with respect to the Euclidean norm.
+
+@@ GT2001.SobolevProductTest :: gt_7_18_smooth_coefficient_test_product
+> Theorem gt_7_18_smooth_coefficient_test_product
+The product of a~test function with a~function of class~$\infty$ is a~test function, and its
+partial derivatives obey the product rule~\cite[(7.18)]{Gilbarg2001} in its classical form.
+
+> (theta : DT) :
+For a~test function $\theta \in \dspace{U}{\R}$,
+
+> exists thetaA : DT,
+> (forall x, U x -> tv thetaA x = a x*tv theta x) /\
+> forall (i : 'I_m) x, U x ->
+there is $\theta_a \in \dspace{U}{\R}$ with $\theta_a(x) = a(x) \theta(x)$ for $x \in U$ and, for
+every index $i \in \{1, \ldots, m\}$ and $x \in U$,
+
+> diff i thetaA x = Da x (ex i)*tv theta x+a x*diff i theta x.
+\begin{displaymath}
+    \uD_i \theta_a(x) = \mathrm{Da}(x)(e_i) \, \theta(x) + a(x) \, \uD_i \theta(x) \,.
+\end{displaymath}
+

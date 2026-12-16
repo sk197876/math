@@ -1,0 +1,161 @@
+%% key: OpenAI2026aer.ScalarMass :: aer_lemma_2_5
+%% item: Lemma 2.5
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.5]{OpenAI2026}, the
+    theorem~\ref{@aer_lemma_2_5@} begins with constants. Suppose $0<m\le n$, $0\le k$,
+    $0<A_0$, $0<L_0$ and $0<d<1/2$, and put
+    \begin{displaymath}
+        K=2^m(1+2^mk^2).
+    \end{displaymath}
+    There exist $B_1\ge0$ and $t>0$ such that, for every $H_1,L_1\in\R$, there is
+    $0<t_1\le t$ for which
+    \begin{displaymath}
+        K\varepsilon H_1+B_1\varepsilon L_1\le1/4
+        \quad\text{whenever $0\le\varepsilon\le t_1$}.
+    \end{displaymath}
+    The numbers $B_1,t$ and the remaining conclusions are chosen before the varifold and the
+    particular test field.
+
+    For the main selection conclusion, let $S$ be an $m$ dimensional submanifold of class
+    $3$ of $\R^n$, equipped with a nearest-point tube $U$ of curvature parameter $k$. Let
+    $V$ be stationary and integral in $U$, proper on its support over $S$, and let the
+    nearest-point projection $\pi$ have a class $1$ differential on $U$. The reference tensor
+    $\Xi$, its mean-curvature field, the tangential derivative of that field, the curvature
+    bound and the curved-or-flat convention must satisfy the same hypotheses as
+    `aer_selection_tube`. In particular, $\Xi=0$ on $S$ in the flat case.
+
+    Let $\psi:A\to\R^n$ be a parametrisation of class $2$ on $A\subseteq\R^m$, with inverse
+    $\phi$ on its image and differential $M_0$, and let $\phi$ have the corresponding field
+    of differentials on its image. Suppose $M_0$ is of class $1$ on $A$, the image domain is
+    open, $K_c$ is compact with $\mathbf B_4\subseteq K_c\subseteq A$, and $0<s\le L_0$.
+    Here $\mathbf B_\rho$ denotes the open coordinate ball of radius $\rho$ centred at zero.
+    For $|x|<4$, the volume factor $a(x)=s^{-m}J(M_0(x))$ must satisfy
+    \begin{displaymath}
+        A_0^{-1}\le a(x)\le A_0.
+    \end{displaymath}
+    The four chart bounds in `aer_scalar_chart_bounds` are also assumed: for every $v$ and
+    every coordinate index $i$,
+    \begin{gather}
+        s|v|\le L_0|M_0(x)(v)|,\qquad |M_0(x)(e_i)|\le sL_0,\\
+        |\uD M_0(x)(v)(e_i)|\le sL_0|v|,
+    \end{gather}
+    for every admissible differential of $M_0$ at $x$; and every admissible differential of
+    $a$ satisfies $|\uD a(x)(v)|\le L_0|v|$. These inequalities are required for $|x|<4$,
+    with the differential domains given by the chart hypotheses.
+
+    Let $\nu_0=\pi_\#\|V\|$, let $D$ and $\Lambda$ be the projected tilt and reference-weight
+    measures, and set $Z=\psi[\mathbf B_4]$. For $0\le\varepsilon\le t$, assume
+    \begin{displaymath}
+        s^{-m}(D+\Lambda)(Z)\le\varepsilon.
+    \end{displaymath}
+    Localise and scale the projected mass and reference measure by
+    \begin{displaymath}
+        \nu=s^{-m}\phi_\#(\nu_0|\psi[K_c]),\qquad
+        \mu=s^{-m}\phi_\#(\HM^m|\psi[K_c]).
+    \end{displaymath}
+    The conclusion supplies proofs that $\nu$ and $\mu$ are Radon measures, a real number $w$
+    and a natural number $q$. Write $\widetilde N=N\circ\psi$, where $N$ is the extended-real
+    density count from Lemma~2.3, and define
+    \begin{displaymath}
+        E_r(\rho)=\mathbf B_\rho\cap\{x:\widetilde N(x)\ne r\},\qquad
+        L_r=\mathbf B_2\cap\{x:\widetilde N(x)=r\}
+    \end{displaymath}
+    for every natural number $r$ and every $\rho>0$. Then $w=\mu(\mathbf B_2)$, and the
+    selected integer satisfies
+    \begin{displaymath}
+        \mu(E_q(2))\le d w,\qquad \mu(E_q(2))\le2A_0B_1\varepsilon.
+    \end{displaymath}
+    Moreover, $q=r$ whenever $\mu(E_r(2))\le d w$, and $q=Q$ whenever
+    $w/2<\mu(L_Q)$.
+
+    The smooth-average identification is as follows. Let $g$ be compactly supported and
+    continuous, supported in a closed ball of radius $s_0<2$, let $H\ge0$ bound $|g|$, and
+    suppose $\int g\,\ud\mu=1$. Require $g a$ to be continuous, bounded by $L$ and
+    $L$ Lipschitz, and suppose
+    \begin{displaymath}
+        K\varepsilon H+B_1\varepsilon L\le1/4,
+        \qquad \left|\int g\,\ud\nu-Q\right|\le1/4.
+    \end{displaymath}
+    Then $q=Q$ for every natural number $Q$ satisfying these conditions.
+
+    Finally, the signed action $M_q=\nu-q\,\mu$ has a total-variation Radon measure $\rho$,
+    and every such total variation satisfies
+    \begin{displaymath}
+        \rho(\mathbf B_1)+\mu(E_q(1))
+        \le\left(K+A_0(8+4q)B_1\right)\varepsilon.
+    \end{displaymath}
+    This last display is the combined mass-error and exceptional-volume estimate on the
+    inner ball.
+
+    The separate theorem~\ref{@aer_lemma_2_5_chain@} states the propagation mechanism without
+    geometric smallness hypotheses. Given an arbitrary extended-real count $N$ on $\R^n$,
+    arbitrary subsets $G_j$ of $\R^n$ and natural numbers $q_j$, write
+    $E_j=G_j\cap\{y:N(y)\ne q_j\}$. If, for every $j<k$,
+    \begin{displaymath}
+        \HM^m(E_j)+\HM^m(E_{j+1})<\HM^m(G_j\cap G_{j+1}),
+    \end{displaymath}
+    then $q_0=q_k$. No measurability of the exceptional sets is assumed.
+\end{miniremark}
+
+\begin{miniremark}
+    The main declaration represents the selection and mass conclusion
+    of~\cite[Lemma~2.5]{OpenAI2026} with
+    fixed scaled radii $1$, $2$ and $4$. Its energy is normalised by $s^{-m}$ and is measured
+    on $\psi[\mathbf B_4]$. The resulting mass estimate uses explicit constants instead of a
+    generic $C$, and includes the existence of a total variation for $\nu-q\mu$. Translating
+    $\rho+\mu(E_q)$ back into physical units gives the two summands in the scalar-mass estimate
+    of~\cite[Lemma~2.5]{OpenAI2026} when $q=Q$.
+
+    The selected integer is unique under the relative exceptional-volume criterion. Both
+    identification methods are present: a strict majority level set, and a normalised mass
+    average. The latter has the non-strict threshold $|\int g\,d\nu-Q|\le1/4$, rather than the
+    strict inequality in~\cite[Lemma~2.5]{OpenAI2026}. The formal test $g$ need only be
+    continuous, with $g a$ continuous and Lipschitz, and is not required to be nonnegative;
+    these conditions are in some respects more general than the fixed nonnegative smooth test
+    in~\cite[Lemma~2.5]{OpenAI2026}. The
+    first part of the theorem supplies the smaller threshold needed to make the error term
+    for any fixed $H$ and $L$ at most $1/4$.
+
+    The formal statement makes all chart, properness and derivative hypotheses explicit and
+    fixes one compact parameter set containing $\mathbf B_4$. Its constants depend on the
+    initial dimension and curvature data, rather than displaying a separate upper bound for
+    the target integer $Q$. Selection takes place on $\mathbf B_2$, whereas the combined mass
+    estimate is on $\mathbf B_1$, which expresses the intermediate-ball construction
+    of~\cite[Lemma~2.5]{OpenAI2026}.
+
+    The chain theorem states only the overlap criterion used in propagation. The small-energy
+    and mass hypotheses of~\cite[Lemma~2.5]{OpenAI2026} enter when proving that consecutive scaled exceptional
+    volumes satisfy the strict inequality, using the auxiliary conversion lemmas
+    `aer_scalar_physical_error` and `aer_scalar_overlap`. Thus the chain declaration is not,
+    by itself, a literal restatement of the assertion about comparable balls, but it gives
+    their common integer by finite induction. The strict overlap inequality ensures that the
+    two exceptional sets cannot cover the intersection.
+\end{miniremark}
+
+\begin{miniremark}
+    The parameters `k`, `A0`, `L0`, `d`, `B1`, `t`, `s` and `eps` are real, whereas `m`, `n`,
+    `q`, `Q` and chain indices are natural numbers. The count is extended real valued, and
+    comparison with an integer uses its canonical embedding. The balls in `aer_ball_selection`
+    are open metric balls. Exceptional sets need not be measurable because Federer measures
+    assign outer measure to every subset.
+
+    The localisation is expressed by measure restriction, pushforward under the total chart
+    map and scalar multiplication of a measure. Proofs that the two localised measures are
+    measures and are Radon are returned explicitly alongside the mathematical data. The real
+    pairings with compactly supported continuous functions define the signed mass action.
+    Its total variation is not required to be unique: existence is one field of
+    `aer_ball_selection`, and the mass bound quantifies over every total-variation
+    representation.
+
+    The volume factor is the scaled Jacobian of the parametrisation, not a symbolic density
+    inserted without a change of variables. The same factor occurs in the smooth-average
+    criterion and in the reference-volume calculations. Curvature is selected by a Boolean;
+    in the flat case the reference weight is zero, and in the curved case it contains the
+    squared normal derivative in the Hilbert--Schmidt norm.
+
+    The propagation development uses a class $2$ coordinate system and a total nearest-point
+    function for its conversion lemmas, but the final chain theorem itself retains only the
+    physical Hausdorff-measure overlap inequalities. This separation leaves all arithmetic
+    and measurability conventions of the original measures intact and avoids any choice of a
+    common chart for the different balls in the chain.
+\end{miniremark}

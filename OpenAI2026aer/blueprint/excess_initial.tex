@@ -1,0 +1,448 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\subsection*{Height multipliers}
+\addcontentsline{toc}{subsection}{Height multipliers}
+\begin{miniremark}
+\label{ex:new-multipliers}
+For \(Q>1\), choose an increasing smooth function \(b\) with
+\[
+ b(x)=1+(\log x)^{201}
+       +4\rateF{Q-1}^{-1}((\log x)^3),
+\]
+for $x$ above the threshold in~\ref{ct:separated}. Write
+\(S_1(x)=\exp(Cb(x))\). Its constant is large enough to dominate
+all polynomial and dilation losses in \ref{ct:separated}, including
+applications on $[x-C\log x,x]$. A further fixed power is denoted by
+\(S_h(x)\). When \(Q=1\), \(S_h\) denotes only a sufficiently large
+fixed constant; no function \(b\), separated estimate, or multiple
+well construction is used.
+
+All configuration lists and joint moment or support witnesses below
+use the same fixed exceptional proportion \(\delta_{\rm maj}\) when
+\(Q>1\); for \(Q=1\), fix one sufficiently small proportion as well.
+These proportions are chosen independently of \(\parT{}\) and \(a\), and
+their corresponding small-density thresholds in \ref{lt:config}
+are then fixed. The densities used below are bounded by fixed
+polynomials times \(e^{-a_0}\) or \(e^{-a}\), with
+\(a\ge a_0-C\); hence they lie below those thresholds for large \(\parT{}\).
+
+For a finite collection
+\(\mathcal W=\{b_1,\ldots,b_N\}\) of distinct wells let
+\(d_{\mathcal W}(z)=\dist(z,\mathcal W)\). There is a smooth function
+\(\Gamma_0\), comparable to \(d_{\mathcal W}^2\), equal to
+\(|z-b_i|^2\) within a fixed small fraction of the nearest-neighbour
+gap at each \(b_i\), and satisfying
+\[
+ |D\Gamma_0|^2\le C\Gamma_0,\qquad |D^2\Gamma_0|\le C.
+\]
+Construct it by the Whitney partition method of~\cite[3.1.13]{Federer1969}
+on the complement of the wells:
+on a Whitney ball of radius comparable to distance from the wells,
+use the value of the squared distance at the centre as a constant.
+This value is at most $Cr^2$ and adjacent values differ by at most
+$Cr^2$. The first two derivatives of the partition functions are
+bounded by $C/r$ and $C/r^2$. Since their sum is one, the derivatives
+of the interpolation are bounded by $Cr$ and $C$. Patch to the exact quadratics on their disjoint near
+neighbourhoods. This gives the asserted uniform derivative bounds.
+For one well take its exact square.
+
+Choose a fixed smooth nondecreasing clipping function \(\chi\),
+equal to its argument near zero and constant for large arguments,
+with \(\chi(t)\) comparable to \(\min(t,1)\), and set
+\begin{equation}
+ \Gamma_s(z)=s^2\chi(\Gamma_0(z)/s^2),\qquad
+ U(s)=\int G_s(y-x)\Gamma_s(z)\,\ud\mu(y,z).
+ \label{eq:ex:moment}
+\end{equation}
+We may arrange a smooth vector multiplier \(V_b\), equal to
+\(z-b_i\) in smaller near neighbourhoods and vanishing outside
+the exact-quadratic neighbourhoods and at distances comparable to
+\(s\), such that
+\begin{equation}
+ |V_b|^2\le\Gamma_s,\qquad |DV_b|\le C,\qquad
+ |D\Gamma_s|^2\le C\Gamma_s,\qquad |D^2\Gamma_s|\le C.
+ \label{eq:ex:multiplier-bounds}
+\end{equation}
+Use disjoint radial cut-offs of \(z-b_i\); their differentiated
+cut-offs multiply a displacement of the same size as their radius.
+
+The transition set includes every point outside the smaller pure
+neighbourhoods where either \(\uD(\grad\Gamma_s)\ne2\operatorname{Id}\)
+or \(DV_b\ne\operatorname{Id}\). In particular it includes the
+cut-off annuli of \(V_b\) even if \(\Gamma_s\) is still exactly
+quadratic there. Its Gaussian tilt is denoted by \(D_{\mathrm{tr}}\).
+We account separately for Gaussian tails on which clipping occurs.
+In the one-well case all derivative-error regions lie in those tails,
+and \(D_{\mathrm{tr}}\) is omitted.
+
+To state the initialisation, write $N$ for the number of wells and,
+for a small positive parameter $\omega{}$, put $q=-\omega{}/a^2$. The comparison to
+be maintained is
+\begin{equation}
+ \omega{}U+\alpha Z\le I,\qquad
+ \alpha=
+ \begin{cases}
+ 1+C_1\omega{}a/\log a,&N>1,\\
+ 1+(1-4\omega{})q-2\omega{},&N=1,
+ \end{cases}
+ \label{eq:ex:comparison}
+\end{equation}
+\end{miniremark}
+\begin{miniremark}
+A single logarithm separates two successive rate functions. Keeping
+this logarithm before passing to the preceding band permits any
+prescribed finite power loss at a later merger.
+\end{miniremark}
+
+\begin{lemma}\label{ex:new-band-spacing}
+Use~\ref{ex:new-parameters} and~\ref{ex:new-multipliers}. For
+$C_*>0$ and $0<\varepsilon_0<1$ there is a threshold depending
+only on $Q,C_*,\varepsilon_0$ and the powers defining $S_1,S_h$.
+For $\parT$ above this threshold there are numbers
+$2a_0<B_1<2B_1<\cdots<B_Q<2B_Q<\parT/2$ with
+$B_1^{1/10}\ge2\rateF{Q}(\parT)^3$. If $Q\ge2$ then
+\[
+ b(\parT)+b(a_0)\le2\sqrt{a_0},\qquad S_h(a_0)^{C_*}\le B_1^{\varepsilon_0/2}.
+\]
+Moreover $S_1(2B_i)^{C_*}\le B_{i+1}^{\varepsilon_0/2}$ for $1\le i<Q$.
+\end{lemma}
+\begin{proof}
+Let $Q\ge2$, $j=2Q-2$ and $L=\log_{j+2}\parT$. Inverting the
+definition in~\ref{sx:new-rate} gives
+\begin{equation}\label{eq:ex:exact-inverse}
+ \rateF{Q-1}^{-1}(u)=\exp_j((\log_j u)^2)
+ \qquad\text{for $u$ in the range of $\rateF{Q-1}$}.
+\end{equation}
+For $x$ above a threshold depending on $j$,
+$\log_j((\log x)^3)\le2\log_{j+1}x$. The first logarithm gives
+$3\log_2x$, the second adds $\log 3$ to $\log_3x$, and each
+further logarithm decreases this additive error. Consequently the
+choice in~\ref{ct:separated} yields
+$b(x)\le\exp_j(5(\log_{j+1}x)^2)$.
+The extra unit in the coefficient absorbs $1+(\log x)^{201}$
+and the factor four multiplying the inverse rate. For each fixed
+$A>0$ the definitions of $S_1$ and $S_h$ give
+\begin{equation}\label{eq:ex:iterated-spacing}
+ \log_{j+1}\big(\max\{S_1(2x),S_h(x)\}^{A}\big)
+       \le 7(\log_{j+1}x)^2
+ \qquad\text{for $x\ge x_A$}.
+\end{equation}
+Indeed, a constant factor inside the first logarithm adds a constant,
+which is absorbed by increasing $x_A$.
+
+Take $A=C_*$ in~\eqref{eq:ex:iterated-spacing}. Put $B_Q=\parT/8$ and
+\[
+ B_i=\exp_{j+1}((\log_{j+1}B_{i+1})^{1/3})
+ \qquad\text{for $i=Q-1,\ldots,1$}.
+\]
+With $u=\log_{j+1}B_{i+1}$, the right side of
+\eqref{eq:ex:iterated-spacing} at $B_i$ is $7u^{2/3}$.
+For $u\ge14^3$ this is at most $u/2$, and
+$\log_{j+1}(B_{i+1}^{\varepsilon_0/2})\ge u/2$ above another
+threshold depending only on $\varepsilon_0,j$. This gives the
+bound for successive bands. The same choice gives $2B_i<B_{i+1}$.
+
+At the lower end put $v=\log_{j+1}B_1$. Then
+$v\ge(\exp(L)/2)^{3^{1-Q}}$, whereas
+$\log_{j+1}a_0\le 2\exp(\sqrt L)$ by~\ref{sx:new-rate}.
+Thus $7(\log_{j+1}a_0)^2\le v/2$ for all $L$ above a threshold
+depending only on $Q$. This gives the bound for $S_h(a_0)$.
+It gives $B_1^{1/10}\ge2\rateF{Q}(\parT)^3$ and $B_1>2a_0$
+as well, since $\log_{j+1}(\rateF{Q}(\parT)^3)\le2\exp(\sqrt L)$.
+For the bound used before the first traversal observe that
+$\log_j b(\parT)\le5\exp(2L)$, whereas
+$\log_j(\rateF{Q}(\parT)^c)\ge\frac12\exp(\exp(\sqrt L))$
+for each $c>0$ and all $L$ above a threshold depending on $c,j$.
+In particular $b(\parT)+b(a_0)\le2\rateF{Q}(\parT)$ once $a_0\le\parT$.
+These comparisons depend only on the numerical choices.
+
+For $Q=1$ put $B_1=\parT/8$. By~\ref{sx:new-growth} we have
+$\rateF{1}(\parT)\le\parT^{1/40}$ above a fixed threshold,
+which gives $B_1^{1/10}\ge2\rateF{1}(\parT)^3$ and $B_1>2a_0$.
+
+\end{proof}
+
+\begin{proof}[Second proof of~\ref{ex:new-band-spacing}]
+    Set $j=2Q-2$, $z=(\log_{j+2}\parT)^{1/2}$ and
+    $\varepsilon=\varepsilon_0/2$. For $Q>1$ choose $c>0$ such that
+    \[
+        \max\{S_1(y)^{C_*},S_h(y)^{C_*}\}\le\exp(c b(y))
+    \]
+    on the interval of definition of $b$ in~\ref{ex:new-multipliers}.
+    For $Q=1$ take $c=1$. Suppose
+    \[
+        z\ge\max\{402,8^{Q+1},c,\varepsilon^{-1}\}
+    \]
+    and increase this lower bound if necessary so that
+    $\exp_{j+2}(z)$ exceeds the threshold for the estimate of $b$
+    in the first proof when $Q>1$. Define
+    \begin{equation}\label{eq:ex:forward-bands}
+        B_i=\exp_{j+2}(8^i z)
+        \quad\text{for $i=0,\ldots,Q$} \,.
+    \end{equation}
+    By~\ref{sx:new-rate}\eqref{eq:sx:rate:F} we have
+    $B_0=\rateF{Q}(\parT)$ and $a_0=B_0^2$.
+
+    If $k\ge1$ is an integer and $0\le u\le v$, then
+    \begin{equation}\label{eq:ex:forward-ratio}
+        \exp_k(v)\ge\exp(v-u)\exp_k(u)
+    \end{equation}
+    by~\ref{sx:new-iterates}\ref{item:sx:it:increment}.
+    Hence for $v\ge8u$ and $u\ge402$, putting $x=\exp_{j+2}(u)$,
+    we obtain
+    \[
+        4x^2<x^4\le x^{40}\le\exp_{j+2}(2u)\le\exp_{j+2}(v)
+    \]
+    since $\exp_{j+1}(2u)\ge40\exp_{j+1}(u)$.
+    Also $2x^3\le x^4$. Apply these inequalities to the successive
+    pairs of arguments in~\eqref{eq:ex:forward-bands} and to
+    $8^Qz,z^2$. This gives the strict inequalities for the endpoints
+    and the bound for $B_1^{1/10}$.
+
+    Suppose $Q>1$. The first proof gives
+    $b(y)\le\exp_j(5(\log_{j+1}y)^2)$ for $y\ge B_0$.
+    For $v\ge8u$, $u\ge z$ and $x\le y\le x^2$, put
+    $p=\exp(2u)$. Then $\log_{j+1}y\le p$ and
+    \[
+        c b(y)\le c\exp_j(5p^2)
+        \le\exp_j(7p^2)\le\varepsilon\exp_j(\exp v) \,.
+    \]
+    In fact, $2p^2\ge u$ and
+    $\exp v-7p^2\ge\exp(4u)\ge u$, so both comparisons follow
+    from~\eqref{eq:ex:forward-ratio}. Exponentiation gives the
+    required bounds at $a_0$ and at $2B_i$ for $1\le i<Q$.
+
+    Finally $\exp z\ge5z^2+z$ by the cubic lower bound for the
+    exponential. Thus $5\exp(2z^2)\le\exp(\exp z)$, whence
+    \[
+        b(a_0)\le b(\parT)
+        \le\exp_j(5\exp(2z^2))\le B_0 \,.
+    \]
+\end{proof}
+
+\begin{miniremark}
+The alternatives depend on the separation of the initial configuration. In the separated case the source is small. If the entries lie near a common height, a test with the displacement from that height gives a positive difference between mass and accumulated source.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~5.3]{OpenAI2026}}]
+\label{ex:initialization}
+At \(s_0\) one can choose at most \(Q\) wells and a small parameter
+\(\omega{}_0>0\) so that~\ref{ex:new-multipliers}\eqref{eq:ex:comparison} holds at $s_0$.
+If more than one well is used, one may arrange, for any fixed \(P\),
+\[
+ Z(s_0)\le a_0^{-P}I(s_0),\qquad U(s_0)\le CI(s_0),
+\]
+before any immediate mergers, with \(\omega{}_0\) a small fixed constant.
+Alternatively there is one common well, with
+\[
+ U(s_0)\le CS_h(a_0)^2 I(s_0),\qquad
+ I(s_0)-Z(s_0)\ge cS_h(a_0)^{-2}I(s_0),
+ \qquad \omega{}_0=cS_h(a_0)^{-6}.
+\]
+For \(Q=1\), \(\omega{}_0\) is a small fixed constant.
+\end{lemma}
+
+\begin{proof}
+The bound on \(s_0\) in the envelope proof gives
+$s_0(1+a_0)^j\le\rho/16$ for every fixed $j$ above a threshold $\parT_j$. Threshold control on fixed
+enlargements therefore selects \(Q\) by \ref{lt:scalar}. Choose a
+joint majority-and-moment witness
+\(\mathcal A_0=\{a_1,\ldots,a_Q\}\) from \ref{lt:config} at scale
+\(s_0\), using \(B_{r_{\rm maj}s_0}(x)\) and the fixed majority
+proportion when \(Q>1\), and a fixed concentric inner ball when
+\(Q=1\). Use its distinct entries as the initial wells. Put
+\(R_0=C_b\sqrt{a_0}\), with a sufficiently large fixed \(C_b>2\).
+All fixed enlargements
+needed on \(|u|\le R_0\), where \(u=(y-x)/s_0\), lie below \(\rho\).
+Threshold control gives normalised density at most \(Cd_*\) on these
+dilations. The dilation part of \ref{lt:weightedballs}, applied only
+on this body, and
+\(\Gamma_{s_0}\le C\dist(z,\mathcal A_0)^2\) give
+\[
+ \int_{|u|\le R_0}G_{s_0}\Gamma_{s_0}\,\ud\mu
+ \le Cs_0^2d_*.
+\]
+The root mass identity and threshold control at \(\sqrt2s_0<\rho\)
+give
+\[
+ (\pi_\#\mu)_{\sqrt2s_0}
+ \le C+\tau_{\sqrt2s_0}
+       +Cs_0^{-\vdim{}}e^{-c/s_0^2}\le C.
+\]
+The last term accounts for the fixed exterior-chart and periodic
+tails. Since \(\Gamma_{s_0}\le Cs_0^2\), Gaussian comparison yields
+\[
+ \int_{|u|>R_0}G_{s_0}\Gamma_{s_0}\,\ud\mu
+ \le Cs_0^2e^{-R_0^2/4}(\pi_\#\mu)_{\sqrt2s_0}
+ \le Cs_0^2e^{-C_b^2a_0/4}\le C s_0^2d_*^2.
+\]
+For the periodised kernel the split and comparison are made termwise
+in its lifts. Consequently
+\(U(s_0)\le Cs_0^2d_*\le C_1 I(s_0)\).
+If the contact itself is a threshold equality, then
+\(Z(s_0)=0\), which gives the first initialisation, with one well
+when \(Q=1\).
+
+Assume now that \(\underline s<s_0\). For
+\(\underline s\le v\le s_0\), put \(R_y=|y-x|/v\) and consider the
+Gaussian work cell \(B_r(y)\) with \(r=cv/(1+R_y)\), where
+\(R_y\le C\sqrt{a_0}\). For any fixed required enlargement \(B_{Lr}\),
+the Gaussian at \(C_L(1+R_y)v\) is bounded below by a fixed multiple
+of \(((1+R_y)v)^{-\vdim{}}\) on that enlargement. This scale lies in
+\([\underline s,\rho]\), so the threshold bound gives, in particular,
+\begin{equation}
+ \begin{split}
+ r^{-\vdim{}}\tau(B_{4r}(y))&\le d_c=C(1+R_y)^{2\vdim{}}d_*,\\
+ \parT{}_c=-\log d_c&=a_0-2\vdim{}\log(1+R_y)-\log C,\\
+ r\sqrt{d_c}&\le Cv(1+R_y)^{\vdim{}-1}\sqrt{d_*}.
+ \end{split}
+ \label{eq:ex:threshold-cells}
+\end{equation}
+The same estimate holds for \(B_{Lr}\) after changing its fixed
+constant. Since $d_c\le C(1+C_b\sqrt{a_0})^{2\vdim}e^{-a_0}$, it supplies small \(D+\Lambda\)
+energy and bounded normalised projected mass. Its \(\|M\|\) part puts
+the normalised smooth mass average within \(Cd_c<1/4\) of \(Q\),
+so \ref{lt:scalar} selects that integer on every cell. The cell
+radius may be below \(\underline s\); the threshold is used only at
+the larger Gaussian scale.
+
+When \(Q>1\), scale \(B_r(y)\) to one and choose a length-\(Q\)
+majority list \(\mathcal A_{v,y}\) on \(B_{r_{\rm maj}}\) with local
+upper bound \(r_{\rm maj}^{-\vdim{}}d_c\) and the fixed
+\(\delta_{\rm maj},C_{\rm maj}\), as required by
+\ref{ct:separated}. Multiply its heights by \(r\) when comparing
+them in the fixed coordinates of this section. The overlap and
+matching rules \ref{ct:new-matching}\eqref{eq:ct:majority-overlap}--\ref{ct:new-matching}\eqref{eq:ct:majority-matching}
+match these lists to \(\mathcal A_0\). Along concentric dyadic scales
+from \(s_0\) to \(v\), the increments \(Cr'\sqrt{d_*}\) at radius
+\(r'\) sum to \(Cs_0\sqrt{d_*}\). At the fixed scale \(v\), enlarge
+to radius \(C(1+R_y)v\), move the centre in the prescribed steps,
+and shrink to \(r\). All fixed enlargements in this part lie inside
+\(B_{C'(1+R_y)v}(x)\); at an intermediate radius \(r'\) their
+normalised densities are at most
+\(C((1+R_y)v/r')^\vdim{} d_*\). The matching increments therefore add
+only \(C(1+R_y)^C v\sqrt{d_*}\). The total motion is bounded by a
+fixed polynomial in \(a_0\) times \(s_0\sqrt{d_*}\), uniformly even
+as the bottom tends to zero.
+
+Suppose \(\mathcal A_0\) has at least two nonempty groups separated
+by more than \(S_h(a_0)s_0\sqrt{d_*}\). Group the \(Q\) entries of
+each \(\mathcal A_{v,y}\) according to the corresponding separated
+groups of the initial wells. Matching preserves their nonemptiness,
+and their gaps exceed \(10S(\parT{}_c)r\sqrt{d_c}\): the fixed power
+\(S_h(a_0)\) absorbs \(S(\parT{}_c)\), the displayed cell factor, and the
+matching loss, since $|\parT_c-a_0|\le C\log a_0$. These length-\(Q\)
+lists are the inputs to \ref{ct:separated}. The cell tests obtained
+by partitioning the nonnegative Gaussian are admissible after
+normalisation in the cell coordinates. Bounded overlap and a
+sufficiently large input exponent absorb their fixed polynomial
+losses. In the curved case the physical cell radius is \(lr\),
+and $\parT_c\le a_0\le\sqrt{\parT}$, so the original physical smallness implies the
+cell hypothesis. The threshold and root tail bounds from the
+envelope proof apply with controlling density \(d_*\), uniformly
+down to \(\underline s\). Under nonnegative testing,
+\(f_*\le L-C_Q\Lambda\), and the far term in
+\ref{ct:separated} is nonnegative. The resulting bound, integrated
+in scale, gives
+\[
+ Z(s_0)\le Ca_0^{-P-1}d_*
+           \int_{\underline s}^{s_0}v^2\,\ud\log v
+ \le a_0^{-P}I(s_0).
+\]
+Entries too close to remain separate are merged immediately by the
+rule below. Their moment before merging is at most $C I(s_0)$.
+
+If there are no such separated groups, a chain through at most
+\(Q\) entries of \(\mathcal A_0\) shows that its diameter is at most
+\(CQS_h(a_0)s_0\sqrt{d_*}\). Use one common well.
+Pointwise, the new clipped square is bounded by a fixed multiple of
+the old one plus the squared diameter. The preceding \(U\)-bound and
+bounded Gaussian mass therefore give the stated estimate for \(U\).
+It remains to check the surplus of \(I\) over \(Z\). If
+\(A(s_0)\) is a sufficiently small fraction of \(I(s_0)\), this is
+immediate from \ref{ex:new-path}\eqref{eq:ex:bank}. Otherwise
+\(A(s_0)\ge cI(s_0)\). When \(\underline s\ge s_0/2\), the
+inequality \(\dot A\le2A+s^2R_s+\text{error}\) gives
+\[
+ A(\underline s)+\int_{\underline s}^{s_0}v^2R_v\,\ud\log v
+ \ge cI(s_0).
+\]
+These terms are retained in \(A(s_0)-Z(s_0)\), after absorbing the
+error into the positive margin.
+
+When \(\underline s<s_0/2\), Gaussian differentiation and
+\ref{ex:new-bottom-setting}\eqref{eq:ex:threshold-control} give
+\(|\dot A(v)|\le Cv^2\tau_{2v}\le Cv^2d_*\) on \([s_0/2,s_0]\).
+Since \(A(s_0)\ge cI(s_0)\ge c_1s_0^2d_*\), for some fixed
+\(0<\vartheta_0<\log2\) one has \(A(v)\ge cI(s_0)\) throughout
+\([e^{-\vartheta_0}s_0,s_0]\). Apply \ref{lt:weightedballs} directly
+on this earlier interval, using the scalar hypotheses verified in
+\eqref{eq:ex:threshold-cells}. The tail implication in the envelope
+proof applies with controlling density \(d_*\): here
+\(v<\rho/\parT{}^N\) for every fixed \(N\), and \(d_*\ge e^{-\parT{}/2}\).
+It gives a remainder bounded by $C a_0^{-1}d_*$ uniformly in the bottom. Thus
+\(\|M\|_v\le C(D_v+\Lambda_v)+C a_0^{-1}d_*\); because
+\(M_v=A(v)/v^2\ge cd_*\), this yields \(D_v+\Lambda_v\ge cd_*\).
+
+The surplus uses further information. Where \(\Lambda_v\ge cd_*\),
+the retained term \(C_Qv^2\Lambda_v\) in \(J(v)\) pays it directly.
+On the complementary portion \(D_v\ge cd_*\). Let \(V_v\) be
+displacement from the common well, smoothly clipped at distance
+comparable to \(v\). Apply the moment part of \ref{lt:weightedballs}
+to joint configuration witnesses on the admissible dilations and
+match their centres to the common well. Gaussian summation absorbs
+their polynomial losses and gives
+\[
+ \int G_v|V_v|^2\,\ud\mu
+ \le Cv^2S_h(a_0)^2d_*.
+\]
+The support estimates for those chosen witnesses put all support
+heights on \(|y-x|\le C_b\sqrt{a_0}v\) within
+\[
+ v\bigl[C(1+a_0)^{N_1}e^{-\beta a_0}
+              +S_h(a_0)e^{-a_0/2}\bigr]\le v/8
+\]
+of the common well, for a fixed integer $N_1$ from the dilation and matching bounds. Clipping is therefore absent on this body.
+For the clipped tail, \(\pi_\#\mu=Q\operatorname{vol}_S+M\) controls the bare
+mass as well as the defect. Since $\log S_h(a_0)\le a_0/8$ above a fixed threshold, taking
+the fixed \(C_b\) sufficiently large makes the Gaussian mass tail
+at most $d_*S_h(a_0)^{-2}/16$. The defect and chart tails obey the
+preceding uniform bounds.
+
+Choose one fixed root-chart cut-off \(0\le\chi\le1\), equal to one on
+the fixed working region, whose transition is at distance at least
+\(h\) from that region and has width at least \(ch\), decreasing \(h\)
+to the available width. Then
+\(\|\grad\chi\|_\infty\le C(1+h^{-1})\); the first-variation product
+rule differentiates \(\chi\) once, while all scale derivatives leave
+it fixed.
+With \(u=(y-x)/v\), normal stationarity in \ref{lt:heighttests}
+now gives
+\[
+ D_v\le \frac1v
+       \left|\int G_v V_v\bullet P_{vh}u\,\ud\mu\right|+C a_0^{-1}d_*.
+\]
+The factor \(v^{-1}\) is the Gaussian derivative. Retaining
+\(|V_v|\) in the curved normal error and using its moment bound
+leaves relative error
+\(e^{-\kappa \parT{}}C(1+a_0+S_h(a_0))^{N_2}\le e^{-\kappa\parT/2}\);
+the normal identity introduces no further inverse power of \(v\).
+Thus the flux has size at least \(cvd_*\) on the \(D\)-portion.
+Cauchy--Schwarz and \(|P_{vh}u|^2\le B[u,u]\) yield
+\[
+ c v^2d_*^2
+ \le \left(\int G_v|V_v|^2\,\ud\mu\right)R_v
+ \le Cv^2S_h(a_0)^2d_*R_v,
+ \qquad
+ v^2R_v\ge cS_h(a_0)^{-2}v^2d_*.
+\]
+After the margin absorbs the errors, \(\dot A-\dot Z\) retains
+\(v^2R_v+C_Qv^2\Lambda_v\); at all other scales it is nonnegative
+by \ref{ex:new-path}\eqref{eq:ex:bank}. Integration over the fixed logarithmic interval
+therefore proves the surplus claimed in the statement. Since the
+one-well coefficient \(\alpha\)
+below is less than one, \(\omega{}_0=cS_h(a_0)^{-6}\) pays for the moment
+while leaving a strict initial inequality. The same proof for
+\(Q=1\) uses the Gaussian-summed moment with fixed \(S_h\) and no
+separation step.
+\end{proof}

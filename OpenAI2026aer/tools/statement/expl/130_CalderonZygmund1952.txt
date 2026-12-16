@@ -1,0 +1,38 @@
+
+@@ CalderonZygmund1952.CompactPartial :: cz_partial
+> Definition cz_partial
+The function~$g$ is the partial derivative $\uD_i f$ of~$f$ at every point of~$\R^m$, in the sense
+of~\cite[3.1.1]{Federer1969}: $\uD_i f(x) = g(x)$ for every $x \in \R^m$. It is an~auxiliary
+notion of the formalisation of~\cite[Chapter~I, Lemma~2]{CalderonZygmund1952}, used to integrate
+partial derivatives of compactly supported functions by parts; the field~`R` and the
+dimension~$m$ are fixed in the section.
+
+> (i : 'I_m)
+The index~$i$ is a~natural number below~$m$; it names the coordinate direction, counted from~$0$.
+
+> (f g : V -> R) :=
+The functions $f$ and~$g$ map~$\R^m$ into~`R`.
+
+> forall x, der f x i (g x).
+For every $x \in \R^m$ the number $g(x)$ is the partial derivative $\uD_i f(x)$, by
+`has_norm_partial_derivative` with the absolute value as the norm of~`R`: $g(x)$ is the limit of
+$t^{-1} ( f(x + t e_i) - f(x) )$ as $t \to 0$, $t \ne 0$, where $e_i$ is the standard basis
+vector of index~$i$.
+
+@@ CalderonZygmund1952.CompactPartial :: cz_supported
+> Definition cz_supported
+The function~$f$ vanishes outside the closed ball $\cball{0}{s}$ of~$\R^m$: $f(x) = 0$ whenever
+$|x| > s$. It is an~auxiliary notion of the formalisation of~\cite[Chapter~I,
+Lemma~2]{CalderonZygmund1952}, used for the supports of compactly supported functions and of
+their regularisations.
+
+> (s : R)
+The radius~$s$ is a~real number.
+
+> (f : V -> R) :=
+The function~$f$ maps~$\R^m$ into~`R`.
+
+> forall x, s < N x -> f x = 0.
+For every $x \in \R^m$ with $s < |x|$ the value $f(x)$ is~$0$; here~`N` is the Euclidean norm
+of~$\R^m$.
+

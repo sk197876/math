@@ -1,0 +1,27 @@
+%% key: OpenAI2026aer.SurfaceRegularity :: aer_corollary_7_5
+%% item: Corollary 7.5
+\begin{miniremark}
+    In the notation of~\cite[Corollary~7.5]{OpenAI2026}, the theorem~\ref{@aer_corollary_7_5@} reads as follows. Let $0<m\le n$, let $U\subseteq\R^n$ be open, and let $V$ be a local integral $m$-varifold on $U$ with $\|\delta V\|(U)=0$. Suppose $S\subseteq\R^n$ is an $m$ dimensional submanifold of class $2$, $O\subseteq U$ is open, and
+    \begin{displaymath}
+        O\cap\spt\|V\|\subseteq S .
+    \end{displaymath}
+    Then every $b\in O\cap\spt\|V\|$ is a regular point in the sense of `aer_regular_points`.
+
+    Explicitly, there are an open neighbourhood $W\subseteq U$ of $b$, a smooth minimal $m$-submanifold $S_0\subseteq W$ containing $b$, and a positive integer $q$ such that $V$ agrees with $q$ times the set varifold of $S_0$ on every subset of the Grassmann bundle over $U$ whose spatial points lie in $W$. Thus the conclusion includes local constancy of the positive integer multiplicity as well as smoothness and minimality of a supporting surface. The original set $S$ need only have class two; $S_0$ is the smooth surface obtained in the proof.
+\end{miniremark}
+
+\begin{miniremark}
+    Manuscript~\cite[Corollary~7.5]{OpenAI2026} considers the origin and the centre $S$ produced by \cite[Proposition~7.3]{OpenAI2026}. If the support lies on that centre near the origin, it concludes that the origin is regular. The Rocq theorem isolates the geometric content without the centre construction: the containing surface may be any class-two $m$-submanifold, the neighbourhood and support point are arbitrary subject to the stated inclusions, and no initial tangent multiplicity or typical-point hypothesis is required.
+
+    This is therefore a more general local constancy-and-regularity statement, not just a literal translation at the selected centre. The source identifies the constant density as the previously fixed integer $Q$ by the typical-point limit; the Rocq conclusion asserts some positive integer $q$ but does not identify it with an externally supplied density. When the additional typical-point data are present, their limiting argument supplies that identification separately.
+
+    The manuscript invokes constancy of the integer density on a connected disk, normal first variation to obtain minimality, and bootstrap regularity of the small-gradient minimal graph. The Rocq proof obtains the same conclusions through a local mass equality against $\HM^m\restrict S$ and an elliptic graph equation. Requiring only class two for the initial containing surface is sufficient because smoothness of the final surface follows after the graph has been straightened; class $J\ge6$ from the centre construction is not needed as a hypothesis.
+\end{miniremark}
+
+\begin{miniremark}
+    The local varifold is an extended-real-valued function on subsets of the Grassmann bundle over $U$, with `is_local_integral_varifold` providing the integral structure and `allard_local_total_first_variation` encoding stationarity. The weight $\|V\|$ is `local_varifold_weight`. Its support is a subset of ambient Euclidean space, and the containment hypothesis is imposed only inside $O$. The dimension $m$ is positive and may equal $n$; the proof writes $m=k+1$ and allows the complementary dimension to be zero.
+
+    A class-two Euclidean submanifold is represented by `is_euclidean_submanifold`, using the ambient norm and metric. The regularity predicate requires a possibly different smooth minimal submanifold and a natural number $q>0$. Equality with its set varifold is tested on bundle subsets, not merely on spatial sets, so the tangent-plane component is included. Hausdorff measure $\HM^m$ has extended-real values; the local constant-density mass equality uses its finite real coefficient $q$ embedded in the extended reals.
+
+    Charts are norm coordinate systems with total forward and inverse functions, while `norm_class` restricts the regularity assertions to their chart domains. The proof uses intrinsic linear differentials and Jacobians rather than matrices. Its graph equation is obtained from the stationarity and local mass law, and the area-regularity theorem upgrades a small-slope solution. No initial smoothness of $S$ beyond class two is hidden in the statement.
+\end{miniremark}

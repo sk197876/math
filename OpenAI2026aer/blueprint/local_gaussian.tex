@@ -1,0 +1,227 @@
+\subsection*{Normal frames and Gaussian tests}
+\addcontentsline{toc}{subsection}{Normal frames and Gaussian tests}
+
+\begin{miniremark}
+A constant orthonormal frame of the normal space at the centre yields
+a frame on a smaller chart by orthogonal projection. The normal part of
+its derivative vanishes at the centre. This is the property of the
+radial frame used in \cite[Lemma~2.10]{OpenAI2026}.
+\end{miniremark}
+
+\begin{lemma}\label{lt:new-chart-frame}
+Suppose $J\ge3$, $F$ is an immersion of class $J$ on a neighbourhood
+of $0$ in $\R^{\vdim}$, and $\uD F(0)$ is an isometry.
+There are a ball $U$ about $0$, a number $K<\infty$ and a frame $Z$
+of class $J-1$ on $U$ satisfying
+\ref{st:scaling}\eqref{eq:st:gauge}--\ref{st:scaling}\eqref{eq:st:gauge-bound}
+with $\varkappa=K$. On any closed ball about the origin where the least singular
+value of $\uD F$ is at least $1/2$, the radius of $U$
+and the value of $K$ depend only on an upper bound for the first three
+derivatives of $F$, the dimensions and the distance to the boundary.
+\end{lemma}
+
+\begin{proof}
+Set $P(x)=\id{\R^{\adim}}-E(x)\circ\transpose{E(x)}$.
+Choose an isometry $Z_0$ onto $\im P(0)$. On a closed ball about
+zero put $W(x)=P(x)\circ Z_0$ and $H(x)=\transpose{W(x)}\circ W(x)$.
+Shrink the ball until $\|H(x)-\id{\R^{\adim-\vdim}}\|\le1/2$ and set
+\[
+ Z(x)=W(x)\circ H(x)^{-1/2}.
+\]
+The binomial series about the identity converges uniformly on this ball,
+with its first $J-1$ derivatives on compact subsets. Indeed, after
+$j$ differentiations, the terms of degree $i\ge j$ are bounded by a
+constant times $(1+i)^j 2^{j-i}$ on each such subset. The same argument
+for $(\transpose{\uD F}\circ\uD F)^{-1/2}$ applies after decreasing
+the ball or expanding about a scalar multiple of the identity. Thus
+$Z$ is of class $J-1$, $\transpose Z\circ Z$ is the identity and
+$\im Z=\im P$. Differentiation of $P\circ P=P$ gives
+$P\circ\uD P(u)\circ P=0$. Since $H=\transpose{Z_0}\circ P\circ Z_0$,
+we obtain $\uD H(0)=0$ and
+\[
+ \transpose{Z(0)}\circ\uD Z(0)(u)=0
+ \qquad\text{for $u\in\R^{\vdim}$}.
+\]
+The derivative of the connection form is bounded by
+$\sup(\|\uD Z\|^2+\|\uD^2 Z\|)$. Integration on the segment from $0$
+to $x$ gives \ref{st:scaling}\eqref{eq:st:gauge-bound} for $K^2$
+at least this bound. Increase $K$ to bound the sum of the three
+first derivatives in \ref{st:scaling}\eqref{eq:st:chart-bound}.
+Integration along the same segment gives
+\ref{st:scaling}\eqref{eq:st:centre}. The series estimates up to order
+two use only the indicated three derivatives. The resulting inequalities
+restrict to every open convex subset of the smaller chart.
+\end{proof}
+
+\begin{example}\label{lt:new-flat-frame}
+Let $\vdim=1$, $\adim=3$, $F(t)=(t,0,0)$ for $|t|<1$, and $l=1$.
+Let $V$ be the multiplicity-one varifold parametrised by
+$[(-1,1)\ni t\mapsto(t,b,0)]$, where $b>0$. Take the open cylinder above the
+interval as the ambient domain. Then $M=D=\Lambda=0$ for the flat
+choice in \ref{st:curved}. Rotate the constant normal frame through the
+angle $t^2/2$. This gives a smooth frame with $\|\uD Z(t)\|=|t|$ and
+$\|\transpose{Z(t)}\circ\uD Z(t)(1)\|=|t|$. Thus the frame satisfies
+\ref{st:scaling}\eqref{eq:st:chart-bound} and
+\ref{st:scaling}\eqref{eq:st:gauge-bound} with $\varkappa=1$.
+Its height coordinates on the line are
+$[t\mapsto b(\cos(t^2/2),-\sin(t^2/2))]$. No single value agrees
+with this function on a set of positive length. In particular
+\ref{lt:config} at $d=0$ would fail for this frame. Radial parallel
+transport on the flat reference gives a constant frame, as required in
+\ref{st:scaling}.
+\end{example}
+
+\begin{miniremark}\label{lt:new-chart-tail}
+Let $G_s(y)=(2\pi s^2)^{-\vdim/2}\exp(-|y|^2/(2s^2))$ for
+$y\in\R^{\vdim}$ and $s>0$. Write $\dot g=s\partial_s g$.
+Use a smooth cut-off equal to one on the working set, whose derivative
+has norm at most $C(1+h^{-1})$ and whose transition has distance at
+least $h>0$ from the centre $x$. For $s\le1$,
+\begin{equation}\label{eq:lt:chart-tail}
+ \left|(\partial_y^{\alpha}(s\partial_s)^jG_s)(y-x)\right|
+ \le C_{\alpha,j}s^{-\vdim-|\alpha|}\exp(-h^2/(4s^2))
+       \quad\text{whenever $|y-x|\ge h$}.
+\end{equation}
+Indeed, every derivative is the original Gaussian times a polynomial
+in $(y-x)/s$ and the factor $s^{-|\alpha|}$. Every polynomial times
+$[u\mapsto\exp(-|u|^2/4)]$ is bounded. An integral of a discarded term
+is bounded by the right side times the total variation on that region,
+the supremum of its multiplier, and $C(1+h^{-1})$ if a derivative falls
+on the cut-off. Denote the sum of these signed terms by $\mathcal T_s$.
+The same convention applies to extensions of measures. A density bound
+valid only to radius $R s$ leaves the full integral outside that ball.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~2.9]{OpenAI2026}}]\label{lt:gaussian}
+Suppose \ref{st:scaling}, $|F^{-1}(y)|\le4l$ on the working chart,
+and the eigenvalues of $\mathsf C$ belong to $[1/2,2]$. In the following
+formulas $\mu$ denotes integration against $l^{-\vdim}V$ in the scaled
+coordinates of \ref{st:scaling}, retaining the tangent plane.
+Write $y$ for the scaled base point, $u=(y-x)/s$, and transport the
+endomorphism $B$ to the horizontal frame $E$ by its adjoint.
+For any base measure $m$ set $m_s(x)=\int G_s(y-x)\,\ud m(y)$.
+With $A=s^2(M_l)_s(x)$, put
+\[
+ R_s(x)=\int G_s(y-x)\,B(u)\bullet u\,\ud\mu .
+\]
+Then, for $0<s\le1$,
+\begin{equation}\label{eq:lt:gaussian-curved}
+ \dot A=s^2(L_l)_s+s^2R_s+\mathcal E_s+\mathcal T_s,\qquad
+ |\mathcal E_s|\le C\gamma s^2\int G_s(y-x)(1+|u|^2)\,\ud\tau_l(y).
+\end{equation}
+Here $C$ depends only on the dimensions and the coordinate bounds.
+For an isometric affine chart on a plane one has $\mathcal E_s=0$.
+\end{lemma}
+\begin{proof}
+Take $Y(y)=(y-x)G_s(y-x)$. Then
+$\operatorname{div}Y=-\dot G_s$ and
+$\uD Y(y)(v)=G_s(y-x)(v-(u\bullet v)u)$.
+For a plane, \ref{lt:curvedvariation} gives
+$-s\partial_s (M_l)_s=(D_l)_s-R_s$ when differentiating the
+kernel. Differentiating $s^2(M_l)_s$ yields \eqref{eq:lt:gaussian-curved}.
+
+For a curved reference take the tangent field with physical value
+$l\,\uD F(ly)Y(y)$. Its divergence is
+$\operatorname{div}Y+\uD\log a_l(Y)$ by \ref{lt:new-chart-volume}.
+After subtracting the reference mass the last term is integrated
+against $M_l$. Its absolute value is bounded by
+$Cl\int|Y|\,\ud\|M_l\|$. In the horizontal frame the covariant
+derivative has principal part $\mathsf C\circ\uD Y\circ\mathsf C^{-1}$.
+Differentiating $E$ and $\mathsf C$ gives the other terms, each bounded
+by $Cl|Y|$ by \ref{st:scaling}\eqref{eq:st:chart-bound}. The difference
+of the principal part from $\uD Y$ is at most $Cl\|\uD Y\|$ by
+\ref{st:scaling}\eqref{eq:st:centre}. Contracting with $B$ costs at
+most $Ce$. Apply \ref{lt:curvedvariation}\ref{item:lt:cv:scaled}
+and use $|Y|+\|\uD Y\|\le C(1+|u|^2)G_s$. The product rule for the
+cut-off gives the terms of \ref{lt:new-chart-tail}.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~2.10]{OpenAI2026}}]\label{lt:heighttests}
+Use the hypotheses and integration convention of \ref{lt:gaussian}.
+Let $P_{vh}$ and $P_{vv}$ be the normal components of the tangent
+projection restricted to the horizontal and normal spaces, respectively,
+in the isometric frames $E,Z$. Suppose first the frames are constant
+on an isometric affine chart. For smooth horizontal fields $X$ and
+scalar base tests $\varphi$, a smooth scalar height function $f$ and
+a smooth normal vector function $v$, one has
+\begin{align}
+ \int f\operatorname{div}X\,\ud\mu
+ &=\int \big(f B\bullet\uD X-\uD f(P_{vh}X)\big)\,\ud\mu ,
+       \label{eq:lt:height-horizontal}\\
+ 0&=\int\big(\varphi\,\uD v\bullet P_{vv}
+         +v\bullet P_{vh}\grad\varphi\big)\,\ud\mu .\label{eq:lt:height-normal}
+\end{align}
+The base tests have compact support and height arguments use the scaled
+normal coordinate $\zeta$. For a scalar $\Gamma$ of class two,
+\begin{equation}\label{eq:lt:height-gaussian}
+ \frac{\ud}{\ud\log s}\int G_s\Gamma\,\ud\mu
+ =\int G_s\Gamma(B(u)\bullet u-e)\,\ud\mu+
+ s^2\int G_s\,\uD(\grad\Gamma)\bullet P_{vv}\,\ud\mu+\mathcal T_s .
+\end{equation}
+For a differentiable family $\Gamma_s$ add $\int G_s\dot\Gamma_s\,\ud\mu$.
+
+In the curved chart the terms in the normal test without a derivative
+of $\varphi$ have additional absolute value at most $C|\varphi|$ times
+\begin{equation}\label{eq:lt:normal-error}
+ l\|\uD v\|\,|q-\pi(q)|\sqrt e
+ +l|v|\big(|\mathbf h(S,\pi(q))|+|q-\pi(q)|+e+\sqrt e\big).
+\end{equation}
+The error in the term with $\grad\varphi$ is at most
+$C\gamma|v|\|P_{vh}\|\|\uD\varphi\|$. In the horizontal test the
+error from the derivative of $f$ is at most
+\begin{equation}\label{eq:lt:horizontal-height-error}
+ C\gamma\|\uD f\||X|(\sqrt e+\sqrt\lambda).
+\end{equation}
+The other errors are bounded by the integrand in
+\ref{lt:curvedvariation}\ref{item:lt:cv:scaled} times $|f|$ and, for
+coordinate divergence, $Cl|f||X|$. All constants have the dependence
+of \ref{lt:gaussian}.
+\end{lemma}
+\begin{proof}
+Apply stationarity to $fX$ and $\varphi v$ and take the trace of the
+product rule on the varifold plane. The horizontal restriction of the
+projection is the identity minus $B$. This gives
+\eqref{eq:lt:height-horizontal} and \eqref{eq:lt:height-normal}.
+In the former use $X(y)=(y-x)G_s(y-x)$, $f=\Gamma$. The term containing
+$\uD\Gamma$ in the scale derivative is
+$s\int G_s\uD\Gamma(P_{vh}u)\,\ud\mu$. Use the latter identity with
+$v=\grad\Gamma$ and $\grad G_s=-G_s u/s$. This gives precisely
+the last integral of \eqref{eq:lt:height-gaussian}.
+
+Put $z=q-\pi(q)$ and $J_z=\id{\R^{\adim}}-A(\pi(q),z)$.
+By \ref{lt:new-nearest} the derivative of $\pi$ is
+$J_z^{-1}\circ\Pi$. Its norm is at most two and
+$\|J_z^{-1}-\id{\R^{\adim}}\|\le2\varkappa|z|$.
+For tangent $b$, differentiation of $Z$ gives a tangential component
+characterised by \ref{st:manifold}\eqref{eq:st:allard-b} and a normal
+component $Z\circ\omega(b)$ with $\|\omega(b)\|\le Cl|b|$ by
+\ref{st:scaling}\eqref{eq:st:gauge-bound} and the inverse metric bound.
+The derivative of $\zeta$ in physical direction $l b$ is its flat
+normal component less the connection term applied to the physical
+normal coordinate of $z$. Its horizontal part thus has norm at most
+$Cl|z||b|$. Contraction with the mixed projection costs at most
+$C\sqrt e$ by \ref{lt:new-tilt}. This gives the first summand of
+\eqref{eq:lt:normal-error}. In the derivative of the field $Zv$ the
+tangential component contributes the trace of the shape operator in
+direction $Zv$. The identity part of the trace equals
+$-l\,\mathbf h(S,\pi(q))\bullet Z v$. Replacing $J_z^{-1}$ by the
+identity costs $Cl|z||v|$ and the contraction with $B$ costs $Cle|v|$.
+The normal frame derivative costs at most $Cl\sqrt e|v|$ by the bound on $\uD Z$. Pullback of a coordinate gradient by $\pi$
+uses $J_z^{-1}\circ E\circ\mathsf C^{-1}$ in place of $E$. Their
+difference has norm at most $C\gamma$. This proves the normal estimates.
+
+In the horizontal lift the field has value $lJ_z\circ E\circ\mathsf C(X)$.
+Its difference from $lE(X)$ after division by $l$ costs $C\gamma|X|$.
+The mixed contraction in the derivative of $f$ therefore costs
+$C\gamma\|\uD f\||X|\sqrt e$. The other contribution is the horizontal
+derivative of $\zeta$ just bounded. It costs
+$Cl|z|\|\uD f\||X|$, giving \eqref{eq:lt:horizontal-height-error}
+when $S$ is curved. For a plane use the constant frames. The product
+rule for the part with factor $f$ is the pointwise calculation of
+\ref{lt:new-lift}. Conversion to coordinate divergence adds
+$\uD\log a_l(X)$ times $f$, now integrated against the full mass.
+An interior change of scale by a factor $s$ carries the vector multiplier
+to $[\zeta'\mapsto v(s\zeta')/s]$. Its derivative is unchanged, and
+its size acquires the factor $s^{-1}$. These transformations preserve
+the physical $z$ and the original frame in all preceding bounds.
+\end{proof}

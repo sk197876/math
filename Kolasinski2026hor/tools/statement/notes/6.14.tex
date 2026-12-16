@@ -1,0 +1,78 @@
+%% key: MK2.ComparisonLoneEstimate :: mk2_6_14_lone_nonlinear_comparison
+%% item: Lemma 6.14
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_14_lone_nonlinear_comparison@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $d$ and~$n$ with $1 \le d \le n$; the Rocq numbers
+    \rc{n.+1} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$ and let $\Upsilon$ be
+    the form of~\ref{@mk2_6_5_laplacian_form@}. There are a~number~$\varepsilon$ with $0 <
+    \varepsilon \le 1/2$ and a~nondecreasing function $\Gamma : \R \to \R$ with $\Gamma(t) > 0$ for
+    $t \ge 0$ such that the following holds. Suppose $a \in \R^d$, $0 < r < \infty$, $U = \oball
+    ar$, $G : H \to \Hom(H,\R)$ (in the place of~$\uD F$), $Q : H \to \bigodot^2 H$ (in the place
+    of~$\uD^2 F$), $u, v, w : \R^d \to \R^{n-d}$, $g_u, g_v, g_w : \R^d \to H$, and $\Lambda$,
+    $\Theta$, $L$ are real numbers with
+    \begin{gather}
+        0 \le \Lambda \,, \quad 0 \le \Theta \,, \quad 0 \le L \,, \quad rL \le \Theta \,, \\
+        \|Q(\sigma) - \Upsilon\| \le \varepsilon \,, \qquad
+        \|Q(\sigma) - Q(\tau)\| \le \Lambda |\sigma - \tau| \quad \text{for $\sigma, \tau \in H$} \,,
+    \end{gather}
+    such that, for every $\tau \in H$, the function $[ \sigma \mapsto G(\sigma)(\tau) ]$ is
+    differentiable at each $\sigma \in H$ with differential $[ \varsigma \mapsto
+    Q(\sigma)(\varsigma,\tau) ]$; suppose further that $u, v \in \VSob{1,2}(U,\R^{n-d})$ with the
+    weak differentials $g_u$ and~$g_v$ in the sense of~\ref{@mk2_6_2_vector_w1p@}, that $v - u \in
+    \VSobz{1,2}(U,\R^{n-d})$ with the weak differential $g_v - g_u$ in the sense
+    of~\ref{@mk2_6_16_vector_w1p_zero_trace@}, that $w$ is differentiable at each $x \in U$
+    relative to~$U$ with differential $g_w(x)$, and that $|g_w(x) - g_w(y)| \le L |x-y|$ for $x, y
+    \in U$. Then there are $S_u, S_v \in \distr{U}{\R^{n-d}}$ with $S_u = L_F(u)$ and $S_v = L_F(v)$
+    in the sense of~\ref{@mk2_6_2_L_action@}, with $G$ in place of~$\uD F$ and $g_u$, $g_v$ in
+    place of $\weakD u$, $\weakD v$, such that
+    \begin{displaymath}
+        r^{-1-d} \norm{v-u}{1}{U}
+        \le \Gamma(\Lambda\Theta) r^{-d} \bigl( \norm{S_v - S_u}{-1,1}{U}
+        + \Lambda \bigl( \norm{g_u - g_w}{2}{U}^2 + \norm{g_v - g_w}{2}{U}^2 \bigr) \bigr) \,.
+    \end{displaymath}
+    Here $\norm{S}{-1,1}{U}$ is the number of~\ref{@mk2_6_6_negative_norm@} with $i = 0$ and $q =
+    \infty$, $\|\Xi\|$ is the norm of~\cite[1.10.5]{Federer1969} relative to the norm $|\sigma|$
+    of the inner product of~\cite[1.7.9]{Federer1969} on~$H$, and differentiability is that
+    of~\cite[3.1.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.14]{Kolasinski2026hor} assumes an~existential
+    $0 < \varepsilon \le 1/2$, then $F$ as in~\cite[6.2]{Kolasinski2026hor}
+    with $\|\Upsilon - \uD^2F(\sigma)\| \le \varepsilon$ for all~$\sigma$ and $\Lambda
+    = \Lip \uD^2 F < \infty$, $U = \oball ar$, $u, v \in \VSob{1,2}(U,\R^{n-d})$ and $u - v \in
+    \VSobz{1,2}(U,\R^{n-d})$, and asserts, for every $0 \le \Theta < \infty$, the estimate above
+    with $\Gamma(n,d,\Lambda\Theta)$, nondecreasing in its last argument, for every differentiable
+    $w : U \to \R^{n-d}$ with $r \Lip \uD w \le \Theta$. The Rocq statement differs from it in the
+    following respects.
+
+    In both statements, $\varepsilon$ and~$\Gamma$ are chosen before all other data. Hence
+    $\Gamma$ depends only on $d$ and $n-d$ (and on the field~\rc{R}), and it is
+    evaluated at $\Lambda\Theta$. The dimension~$d$ is at least~$1$.
+
+    The integrand~$F$ does not occur. Its differential is a~map~$G$, and $\uD^2 F$ is a~map~$Q$
+    which is the differential of~$G$ in the sense stated above; $G$ is not required to be
+    a~differential. The growth condition of~\cite[6.2(a)]{Kolasinski2026hor} is not assumed; it
+    follows from the bound on~$Q$ (`mk2_6_14_covector_growth_of_difference_bound`). The
+    condition $\Lambda = \Lip \uD^2 F$ is replaced by the weaker $\Lip Q \le \Lambda$, and $r \Lip
+    \uD w \le \Theta$ by a~Lipschitz constant~$L$ of~$g_w$ on~$U$ with $rL \le \Theta$. The
+    existence of $L_F(u)$ and $L_F(v)$ is part of the conclusion.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The weak differentials of $u$, $v$ and the differential of~$w$ are given fields $g_u$, $g_v$,
+    $g_w$; the hypotheses tie them to $u$, $v$, $w$, and the estimate is stated with them. The
+    norms $|g_w(x) - g_w(y)|$ and $\|Q(\sigma) - Q(\tau)\|$ are taken with the Euclidean norm
+    of~$H$; the manuscript writes $\Lip \uD w$ and $\Lip \uD^2 F$ without naming the norm of~$H$,
+    and another choice changes the admissible values of $\Lambda$ and~$\Theta$ by factors
+    depending on $d$ and~$n$.
+
+    The estimate is an~inequality of extended real numbers: $\norm{S_v - S_u}{-1,1}{U}$ may be
+    $+\infty$, and the numbers $\norm{v-u}{1}{U}$, $\norm{g_u - g_w}{2}{U}$ and $\norm{g_v -
+    g_w}{2}{U}$ are the real numbers of `finite_total_scalar_lp_norm`. The latter two are finite
+    because $|g_w|$ is bounded on the bounded set~$U$ and $|g_u|, |g_v| \in \Lp{2}(\LM^d \restrict
+    U)$. Only the values of $u$, $v$, $w$ and of the fields on~$U$ matter.
+\end{miniremark}

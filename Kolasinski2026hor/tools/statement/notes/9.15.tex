@@ -1,0 +1,81 @@
+%% key: MK2.DecaySheetAtScale :: mk2_9_15_varifold_of_canonical_sheets
+%% item: Lemma 9.15
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_15_varifold_of_canonical_sheets@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$Q$ (the variables \rc{k}, \rc{l} and \rc{Q} of the source); let $n = d+l$ and $J =
+    \nat \times \nat \times \nat$. Suppose $V \in \RVar{d}(\R^n)$, $T \in \grass{n}{d}$, $p \in
+    \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* = T^\perp$, $0 < r <
+    \infty$, $h \in \overline{\R}$, $A \subseteq \cylinder T0rh$, $0 \le L < \infty$ and $Q > 0$.
+    Let $X$ be the set of 8.2(i) formed with $\|V\|$, $p$, $A$ and~$Q$, and let $f : \R^d \to
+    \qspace_Q(\R^l)$ be the map of~\cite[3.15]{Menne2010} formed with $\|V\|$, $p$, $q$, $A$
+    and~$Q$. Suppose $f$ satisfies 8.2(j), $X$ is $\LM^d$~measurable, and $\mathscr{G}(f(x),f(y))
+    \le L |x-y|$ for $x, y \in X$. Then there exist sets $B_a, D_a \subseteq \R^d$ and maps $u_a
+    : \R^d \to \R^l$, corresponding to $a \in J$, such that $D_a \subseteq B_a$, $\LM^d(B_a
+    \without D_a) = 0$, $D_a$ is bounded and $\LM^d$~measurable, $u_a$ is differentiable at each
+    point of~$D_a$, $\Lip u_a \le L$,
+    \begin{gather}
+        x \in X \,, \quad u_a(x) \in \spt \|f(x)\| \quad \text{whenever $a \in J$ and $x \in B_a$} \,,
+        \\
+        \HM^0 \bigl( J \cap \{ a : x \in B_a ,\, u_a(x) = y \} \bigr) = \density^0(\|f(x)\|,y)
+        \quad \text{for $x \in X$ and $y \in \R^l$} \,,
+        \\
+        \HM^0 \bigl( J \cap \{ a : x \in D_a \} \bigr) = Q \quad \text{for $\LM^d$~almost all $x \in X$} \,,
+    \end{gather}
+    and, with $F_a = \{ p^*(x) + q^*(u_a(x)) : x \in D_a \}$ and $W = \textsum{a \in J}{}
+    \var{d}(F_a)$,
+    \begin{displaymath}
+        W \le V \restrict (\cylinder T0rh \times \grass{n}{d}) \,, \qquad
+        \|W\|(A \cap p^{-1} \lIm X \rIm) = \|V\|(A \cap p^{-1} \lIm X \rIm) \,,
+    \end{displaymath}
+    the set $A \cap p^{-1} \lIm X \rIm$ being $\|V\|$~measurable. Here $\RVar{d}(\R^n)$ and
+    $\var{d}$ are as in~\cite[3.5]{Allard1972}, and $\qspace_Q(\R^l)$, $\mathscr{G}$, $\spt \|S\|$
+    and $\density^0(\|S\|,y)$ as in~\cite[section~2]{Kolasinski2026hor}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.15]{Kolasinski2026hor} asserts, under 9.11 and for the countable
+    family $(f_i)_{i \in I}$ fixed there, with $D_i = \dmn \ap \uD f_i$ and $W = \sum_{i \in I}
+    \var{d}(N_i)$, the equation 9.15(1), the comparison 9.15(2) and, for $0 < \rho < r_0$ and
+    $\LM^d$~measurable $E \subseteq X \cap \cball 0\rho$, the inequalities 9.15(3). The Rocq
+    statement differs from it in the following respects.
+
+    The key theorem asserts the existence of one family of selections with the properties of
+    9.11 and of 9.15(1)(2), rather than these properties for the family fixed in 9.11; the
+    selections $u_a|B_a$ play the part of~$f_i$, and their domains of differentiability are
+    replaced by subsets $D_a \subseteq B_a$ of full measure on which $u_a$ is differentiable.
+    The hypotheses of 9.2 are replaced by the properties of~$V$, $A$, $f$ and~$X$ used:
+    rectifiability of~$V$, $A \subseteq \cylinder T0rh$, 8.2(j), measurability of~$X$ and
+    a~Lipschitz bound of~$f$; $V$ is a~varifold in~$\R^n$ in place of~$V'$. The second part of
+    9.15(2), $\|V - W\|(A \cap p^{-1} \lIm X \rIm) = 0$, is stated as the equality of the
+    weights, which is equivalent when $\|V\|(A \cap p^{-1} \lIm X \rIm) < \infty$, since $W \le
+    V$.
+
+    The theorem \ref{@mk2_9_15_sheet_comparison_on_good_fibres@} gives 9.15(2) for any given
+    family of selections with these properties. The
+    theorem~\ref{@mk2_9_15_sheet_count_almost_everywhere@} gives 9.15(1) for any given countable
+    family of maps $u_i$ and sets~$B_i$ such that, for $x \in A$ and $y \in \R^l$, the number of
+    indices~$i$ with $x \in B_i$ and $u_i(x) = y$ is $\density^0(\|f(x)\|,y)$, and for any sets
+    $D_i \subseteq B_i$ with $\LM^d(B_i \without D_i) = 0$ in place of $\dmn \ap \uD f_i$: for
+    $\LM^d$~almost all $x \in A$, every index~$i$ with $x \in B_i$ satisfies $x \in D_i$, and
+    $\HM^0(\{ i : x \in D_i \}) = Q$. The inequalities 9.15(3) are
+    \ref{@mk2_9_15_canonical_comparison_over_base@}, for $\LM^d$~measurable $G \subseteq \cball
+    0\rho$ not required to lie in~$X$, under the hypotheses $0 \in X$, $f(0) = Q \boldsymbol{[}
+    0 \boldsymbol{]}$, $L \le 1$ and $W \le V$; it adds the local rectifiability of $N \cap
+    p^{-1} \lIm G \rIm$. The set~$N$ of 9.11 is the definition~\ref{@mk2_9_15_sheet_carrier@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The index set is the fixed countable type $\nat \times \nat \times \nat$; the counting
+    measure on it takes extended real values. The maps $f$ and~$u_a$ are total functions
+    on~$\R^d$; the values of~$f$ matter on~$X$ and those of~$u_a$ on~$B_a$, while $\Lip u_a \le L$
+    is required on the whole of~$\R^d$. The map~$f$ is not a~variable: it is the map
+    `menne_3_15_f` determined by $\|V\|$, $p$, $q$, $A$ and~$Q$.
+
+    The varifold~$V$ is a~function on the subsets of $\R^n \times \grass{n}{d}$, and the
+    inequalities between varifolds hold on every subset. The sum $W$ is the countable sum
+    `nonnegative_sum` of the varifolds $\var{d}(F_a)$ (`set_varifold`), with values in the
+    extended reals. The cuboid $\cylinder T0rh$ with an~extended real height~$h$ is `menne_cylinder`.
+\end{miniremark}

@@ -1,0 +1,46 @@
+%% key: MK2.SmoothAgreement :: mk2_10_10_countable_smooth_agreement
+%% item: Lemma 10.10
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_10_10_countable_smooth_agreement@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$l$
+    (the variables \rc{k} and \rc{l} of the source). Suppose $0 < d$, $0 < l$, $A \subseteq
+    \R^d$ is $\LM^d$~measurable, $f : \R^d \to \R^l$ is $\LM^d$~measurable, and, for every
+    positive integer~$r$ and every $a \in A$, the map~$f$ is approximately differentiable of
+    order~$r$ on~$A$ at~$a$ in the sense of~\cite[Definition~2.3]{Santilli2019d} with $\alpha =
+    0$: the set $\R^d \without A$ has $\LM^d$~density~$0$ at~$a$, and there is a~polynomial
+    function $P : \R^d \to \R^l$ of degree at most~$r$ with $P(a) = f(a)$ such that, for every
+    $\varepsilon > 0$, the set $(A \without \{a\}) \cap \{ x : |f(x) - P(x)| > \varepsilon |x -
+    a|^r \}$ has $\LM^d$~density~$0$ at~$a$. Then there exist maps $g_j : \R^d \to \R^l$ of
+    class~$\infty$, corresponding to $j \in \nat$, such that
+    \begin{displaymath}
+        \LM^d \bigl( A \without \tbcup \{ \{ x : g_j(x) = f(x) \} : j \in \nat \} \bigr) = 0 \,.
+    \end{displaymath}
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[10.10]{Kolasinski2026hor} asserts the same conclusion for an~$\LM^d$
+    measurable map $f : \R^d \to \R^{n-d}$ and an~$\LM^d$~measurable set~$A$, if $f$ is
+    approximately differentiable of order~$k$ at each $a \in A$ in the sense
+    of~\cite[Definition~2.3]{Santilli2019d}, for every $k \in \natp$. The Rocq statement differs
+    from it in the following respects.
+
+    The approximate differentiability is taken with~$A$ as the domain
+    in~\cite[Definition~2.3]{Santilli2019d}. The hypothesis then includes that $\R^d \without A$
+    has density~$0$ at each $a \in A$, and it concerns only the values of~$f$ on~$A$. Read with
+    the domain~$\R^d$, the hypothesis of the manuscript implies this one at every point of~$A$
+    at which $\R^d \without A$ has density~$0$, hence at $\LM^d$~almost every point of~$A$
+    by~\cite[2.9.11]{Federer1969}; this suffices for the conclusion. The codimension $l =
+    n - d$ is required to be positive, as in~\cite[Definition~2.3]{Santilli2019d}. The index set
+    is~$\nat$ in place of~$\natp$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The map~$f$ is total, defined on all of~$\R^d$, and its measurability is that of the total
+    function. The predicate `santilli_2_3_approximately_differentiable` is used with $\alpha =
+    0$; for each order~$r$ the polynomial may differ, and no relation between the polynomials of
+    different orders is required. The class~$\infty$ of the maps~$g_j$ is
+    `norm_class_all_orders` on all of~$\R^d$. The measure $\LM^d$ is defined on all subsets
+    of~$\R^d$, and the conclusion is an~equation between extended real numbers.
+\end{miniremark}

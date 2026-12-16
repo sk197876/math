@@ -1,0 +1,91 @@
+%% key: MK2.DecayStationaryApproximation :: mk2_9_10_stationary_approximation
+%% item: Lemma 9.10
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_10_stationary_approximation@}
+    reads as follows, for every field of real numbers \rc{R}, all natural numbers $d$, $l$
+    and~$Q$ (the variables \rc{k}, \rc{l} and \rc{Q} of the source), and all real numbers
+    $\Lambda$ and~$\delta$; let $n = d + l$ and $M = 2Q \cdot 4^d$. Suppose $2 \le d$, $0 < l$,
+    $0 < Q$, $0 < \Lambda \le \delta/2$ and $0 < \delta < 1/2$. Then there exist a~positive
+    integer~$N_b$, a~function $\Gamma : \R \to \R$, and real numbers $\eta_M$ and $0 < \eta \le
+    1$ with the following property. Suppose $0 < \gamma \le \eta$, $0 < r < \infty$, $0 <
+    \varepsilon$, $\varepsilon/4 \le \delta$,
+    \begin{displaymath}
+        4 \Gamma_{(7)}(Q,d) \, d \, N_b \, \varepsilon \le \gamma^2 \,, \qquad
+        \Delta_3 \varepsilon \le 4^{-d-1} \gamma \,,
+    \end{displaymath}
+    where $\Gamma_{(7)}(Q,d) = 3 + 2Q + (12Q+6) 5^d$ is the constant
+    of~\cite[Lemma~5.7(7)]{Menne2012a} and $\Delta_3$ is that of~9.2. Suppose $T \in \grass{n}{d}$,
+    $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* = T^\perp$, $U
+    \subseteq \R^n$, $\cball 0{4r} \subseteq U$, $V \in \IVar{d}(U)$, $\|\delta V\|(U) = 0$,
+    $\density^d(\|V\|,0) = Q$, and $V$ satisfies 9.2(5), (6), (9) and~(10) with $r$ in place
+    of~$r_0$, and 9.2(7) in the pointwise form $|q(z)| \le \frac14 \min \{ \varepsilon , 1 -
+    2\delta \} |z|$ for $z \in \cball 0{4r} \cap \spt \|V\|$. Let $U' = \oball 0{4r}$, $V' = V
+    \restrict (U' \times \grass{n}{d})$, let $B$, $A$ and~$X$ be the sets of 8.2(g)--(i) formed
+    with $V'$, $\gamma$, $r$ and $h = r$, let $U_0 = \cylinder T0rr + \oball 0{2r}$ and $V_0 = V
+    \restrict (U_0 \times \grass{n}{d})$. Then $V'$ satisfies the hypotheses 8.2(a)--(f)
+    (without the condition $\gamma \le \varepsilon$ of 8.2(a)), 8.2(l)--(n) and 8.2(p) with $M$,
+    $\delta$, $r$, $h = r$, and there are $f : \R^d \to \qspace_Q(\R^l)$ and $g : \R^d \to \R^l$
+    such that $f$ is the map of~\cite[3.15]{Menne2010} formed with $\|V'\|$, $p$, $q$, $A$ and~$Q$,
+    $f$ satisfies 8.2(j), $g$ satisfies 8.2(k), and
+    \begin{gather}
+        0 \in X \,, \quad f(0) = Q \boldsymbol{[} 0 \boldsymbol{]} \,, \quad g(0) = 0 \,, \quad
+        \Lip (f|X) \le \Lambda \,, \quad \Lip g \le Q^{-1/2} \Lambda \,,
+        \\
+        \LM^d(\cball 0\rho \without X) \le 6^d \varepsilon \rho^d \quad \text{for $0 < \rho \le r/8$} \,;
+    \end{gather}
+    moreover, the hypotheses and the conclusions of~\cite[Lemma~5.7]{Menne2012a} hold for~$V_0$
+    with $M$, $\delta$, $\eta_M$, $r$, $h = r$, $T$, $p$, $q$, $\gamma$ and the map~$f$, the
+    set~$X$ is $\LM^d$~measurable, the additional hypotheses and the conclusion of 8.2(s) hold
+    with $N_b$ in place of $\besicovitch{n}$, and the conclusion of 8.2(t) holds with the
+    constant $\Gamma(\gamma)$ for every~$g'$ satisfying 8.2(k). Here $\IVar{d}(U)$, $\|V\|$,
+    $\|\delta V\|$ and $V \restrict$ are as in~\cite[3.5, 3.1, 4.2]{Allard1972}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.10]{Kolasinski2026hor} asserts, under the hypotheses of 9.2,
+    9.10(1) and~(2), that the hypotheses of 8.2 and the additional hypotheses of 8.2(s) hold
+    for $V'$ with $\Lambda$, $2Q \cdot 4^d$, $r_0$, $r_0$, $U'$ in place of $L$, $M$, $r$, $h$,
+    $U$, and that the hypotheses of~\cite[Lemma~5.7]{Menne2012a} hold for~$V_0$ with $f$ and~$X$
+    the function and the set termed $f$ and~$X_1$ there, $X$ being $\LM^d$~measurable. The Rocq
+    statement differs from it in the following respects.
+
+    The constants of 9.2 are replaced by explicit hypotheses and existential constants. The
+    numbers $\Lambda$ and~$\delta$ are arbitrary with $0 < \Lambda \le \delta/2$ and $0 < \delta
+    < 1/2$, in place of the number~$\Lambda$ of 9.2 and $\delta = 2^{-4}$. The bound
+    $\gamma \le \eta$, with $\eta$ depending on $d$, $l$, $Q$, $\Lambda$ and~$\delta$ only,
+    replaces the bound of~$\gamma$ by the numbers $\varepsilon_{8.2}$ and~$\varepsilon$
+    of~\cite[Lemma~5.7]{Menne2012a} in 9.2. The consequences $\Delta_2 \varepsilon \le
+    \gamma^2$, $\Delta_3 \varepsilon \le 4^{-d-1} \gamma$ and $\varepsilon/4 \le \delta$ of
+    $\varepsilon \le \varepsilon_0$ are hypotheses, with the existential integer~$N_b$ in place
+    of the Besicovitch number $\besicovitch{n}$ in $\Delta_2$; the lemma
+    `mk2_9_10_setup_error_bounds` derives these consequences from $\varepsilon \le
+    \varepsilon_0$ for the constants of 9.2.
+
+    Of the hypotheses of 9.2 only $Q = \density^d(\|V\|,0)$, 9.2(4), (5), (6), (7), (9) and~(10)
+    are assumed; $T = \Tan^d(\|V\|,0)$ and 9.2(8) are not, and $U$ need not be open. The
+    conclusions are stronger than those of the manuscript: they include the conclusions
+    of~\cite[Lemma~5.7]{Menne2012a}, of 8.2(s) and of 8.2(t), the bounds $g(0) = 0$ and $\Lip g
+    \le Q^{-1/2} \Lambda$ for one extension~$g$, and the identification of~$f$ with the map
+    of~\cite[3.15]{Menne2010}. The hole bound 9.10(2) is stated for $0 < \rho \le r/8 =
+    2^{-3} r_0$, as in the manuscript.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The order of the quantifiers fixes the dependence of the constants: $N_b$, $\Gamma$,
+    $\eta_M$ and~$\eta$ are chosen after $d$, $l$, $Q$, $\Lambda$ and~$\delta$ and before
+    $\gamma$, $r$, $\varepsilon$, $T$, $p$, $q$, $U$ and~$V$. The constant $\Gamma(\gamma)$ of
+    8.2(t) depends in addition on~$\gamma$. The map~$f$ is determined by $V'$, $p$, $q$, $A$
+    and~$Q$; the extension~$g$ is existential.
+
+    The varifolds $V'$ and $V_0$ are restrictions of~$V$ to the parts of the Grassmann bundle
+    over the open sets $U'$ and~$U_0$ (`allard_local_open_restrict`). The maps $f$ and~$g$ are
+    total functions on~$\R^d$; the Lipschitz bound of~$f$ is required on~$X$ only, that of~$g$ on
+    the whole of~$\R^d$. The hypotheses and conclusions of 8.2 and of~\cite[Lemma~5.7]{Menne2012a}
+    are the predicates \ref{@mk2_8_2_data@}, \ref{@mk2_8_2_centred@}, \ref{@mk2_8_2_height@},
+    \ref{@mk2_8_2_f_requirement@}, \ref{@mk2_8_2_g_requirement@}, \ref{@mk2_8_2_s_hypotheses@},
+    \ref{@mk2_8_2_s_conclusion@}, \ref{@mk2_8_2_t_conclusion@}, `menne2012_5_7_hypotheses` and
+    `menne2012_5_7_conclusion`; in 8.2(n) the density is a~positive real number and the
+    quotient is multiplied out.
+\end{miniremark}

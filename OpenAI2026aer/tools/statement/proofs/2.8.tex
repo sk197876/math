@@ -1,0 +1,67 @@
+%% proof: 2.8
+%% decls: OpenAI2026aer.GaussianCover :: aer_corollary_2_8_scalar, OpenAI2026aer.GaussianMass :: aer_corollary_2_8_mass, OpenAI2026aer.PolynomialDilations :: aer_corollary_2_8_dilations, OpenAI2026aer.GaussianWeights :: aer_corollary_2_8
+The abstract weighted estimate for~\cite[Corollary~2.8]{OpenAI2026} starts from the radius
+$r(y)=s/(1+|y-x|/s)$ and $h(y)=r(y)/4$. On the enlarged ball $Z_y$, displacement changes the
+square of $|z-x|/s$ by at most two. Consequently `aer_gaussian_comparison` bounds the Gaussian at
+each point both above and below by $\exp(1)$ times its value at the centre. In
+`aer_gaussian_patch`, these two comparisons convert the unweighted local inequality
+$\mu(A_y)\le L\nu(Z_y)$ into the same bound with Gaussian densities and coefficient
+$(\exp(1))^2L$.
+
+The covering needed for summation is supplied by `aer_gaussian_cover`: a finite family of centres
+in $I$ whose balls $A_y$ cover $I$, with disjoint closed balls of radius $r(y)/24$.
+`aer_gaussian_packing` bounds by $100^m$ the number of enlarged balls $Z_y$ containing any point.
+The proof of `aer_gaussian_sum` verifies that every $Z_y$ is contained in $O=\cball{x}{(t+1)s}$ and
+applies finite-measure summation to the local weighted estimates. The factor $(\exp(1))^2L\,100^m$
+therefore does not involve the cardinality of the family. This is the complete content of the
+listed proof of `aer_corollary_2_8_scalar`.
+
+The proof of `aer_corollary_2_8_mass` first chooses the coefficient and threshold of the scalar
+count law. Its coefficient `loss` has the form $K+A_0(8+4Q)L$, where $K$ is the dimensional and
+curvature constant used on scalar patches. The final Gaussian coefficient is
+$(\exp(1))^2\,\mathrm{loss}\,100^m$; positivity of this coefficient and of the threshold is checked
+before the chart data are introduced. Next `aer_chart_variation_exists` constructs the total
+variation $\rho$ of the signed mass excess and the projected defect measure, while
+`aer_gaussian_cover` supplies a covering. For any other admissible covering, the proof invokes
+`aer_gaussian_chart_sum`, not merely the abstract scalar theorem.
+
+At one centre, `aer_gaussian_chart_ball` dilates the original chart at scale $h(y)$ and observes
+that $4h(y)=r(y)$. The smallness hypothesis and the selected integer permit the scalar patch
+estimate on $A_y$, with defect on $Z_y$. Coordinate-change lemmas turn the chart restriction and
+the total-variation measures into the measures required by `aer_gaussian_sum`. Summation then
+gives the integral on $I=\cball{x}{ts}$ against $\rho$ and the integral on $O$ against the defect.
+No integral beyond those closed balls is estimated in this declaration.
+
+For polynomial dilations, `aer_dilation_fraction` chooses a fixed comparison proportion small
+relative to the chart-volume bounds. The proof of `aer_corollary_2_8_dilations` fixes the scalar
+threshold and applies `aer_lemma_2_7_chart` with this proportion. It records separate coefficient
+functions for the transported moment and support estimates: the support function adds $4C_1$,
+and the moment function also includes the factor $2^p$, the local moment constant and the uniform
+mass bound. These expressions account for passing from each local list back to the single list
+chosen at scale $s$. The threshold is the minimum of $1$, the scalar threshold and the
+configuration threshold.
+
+The substantive assembly is `aer_dilation_branch`. At each admissible $t$ it applies
+`aer_dilation_selection` with defect $e(t)=D_0t^{J_0}d$ and radius $ts$, producing a local list
+with width $w(t)=C_1ts\sqrt{e(t)}$. Starting at $t=1$, `aer_dilation_lists` compares these local
+lists through overlaps and returns the initial list with error $4w(t)$. The volume inequalities
+of `aer_dilation_bounds` ensure that two bad sets cannot exhaust the required overlap, while the
+monotonicity and half-scale properties of $w$ control the increments. Moment transport uses the
+$p$-th power triangle inequality and the matching error; support transport uses
+$\sqrt{e(t)}\le e(t)^\beta$ for $0\le e(t)\le1$ and $0<\beta<1/2$. Thus both estimates concern
+the original list, as in the statement of `aer_polynomial_dilations`.
+
+The proof of `aer_weighted_dilations_intro` first recovers these bounds at every $t\le T$. It then
+uses the readiness data at $T$ to obtain a compact parameter set containing $\oball{a}{Ts}$ and
+calls `aer_weighted_configuration_intro`. For moments, the projected $p$-th moment has growth
+exponent $(1+J_0)p+m$, with coefficient proportional to
+$(|C_p|s\sqrt{D_0d})^p$. `aer_gaussian_integrated_moment` sums this growth over Gaussian annuli;
+the Gaussian decay absorbs every fixed polynomial power and produces the positive constant
+`aer_gaussian_moment_coefficient`.
+
+For support, `aer_gaussian_support` bounds each pointwise distance using a suitable admissible
+dilation and balances the polynomial factor $t^{1+J_0}$ against the Gaussian. This gives the
+constant $(2\pi)^{-m/2}$ times `aer_support_coefficient`, and leaves the normalising factor $s^m$
+on the left of the displayed pointwise estimate. Finally `aer_corollary_2_8` places the mass
+package and this weighted configuration package in one conjunction. It does not merge their
+smallness hypotheses or remove their restrictions to the available regions.

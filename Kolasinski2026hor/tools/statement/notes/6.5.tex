@@ -1,0 +1,63 @@
+%% key: MK2.EllipticOperators :: mk2_6_5_quadratic_laplacian
+%% item: Remark 6.5
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the corollary~\ref{@mk2_6_5_quadratic_laplacian@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$, let $\Upsilon \in \bigodot^2 H$ be the form
+    of~\ref{@mk2_6_5_laplacian_form@}, which satisfies
+    \begin{displaymath}
+        \Upsilon(\sigma,\tau) = \sigma \bullet \tau \quad \text{for $\sigma, \tau \in H$}
+    \end{displaymath}
+    by~\ref{@mk2_6_5_laplacian_form_value@}, and let $F$ be the
+    definition~\ref{@mk2_6_5_quadratic@}, $F(\sigma) = \frac 12 |\sigma|^2$ for $\sigma \in H$. By~\ref{@mk2_6_5_quadratic_differential@}, the function~$F$ has at each $\sigma \in H$
+    the differential $\uD F(\sigma) = [ \tau \mapsto \tau \bullet \sigma ]$. Let $U$ be an~open
+    subset of~$\R^d$, $D \subseteq \R^d$, $g : \R^d \to H$ and $S \in \distr{U}{\R^{n-d}}$. Then
+    $S = L_{F;D}(u)$ in the sense of~\ref{@mk2_6_2_L_action@}, with $g$ in place of~$\weakD u$,
+    if and only if $S = T_{A;D}(u)$ in the sense of~\ref{@mk2_6_2_T_action@}, with $A(x) =
+    \Upsilon$ for $x \in \R^d$ and $g$ in place of~$\weakD u$. Each of the two conditions states
+    that, for every $\theta \in \dspace{U}{\R^{n-d}}$, the function $[ x \mapsto \uD\theta(x)
+    \bullet g(x) ]$ is $\LM^d \restrict (D \cap U)$ summable and
+    \begin{displaymath}
+        S(\theta) = - \textint{D \cap U}{} \uD\theta(x) \bullet g(x) \ud \LM^d x \,.
+    \end{displaymath}
+    Here $\sigma \bullet \tau$ is the inner product of~\cite[1.7.9]{Federer1969} on~$H$ and
+    $|\sigma| = (\sigma \bullet \sigma)^{1/2}$.
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[6.5]{Kolasinski2026hor} defines $\Upsilon$, $F$ and the constant field~$A$,
+    and states that $L_F(u)\theta = T_A(u)\theta = - \int_U \uD\theta(x) \bullet \weakD u(x) \ud
+    \LM^d(x)$ for $u \in \VSob{1,1}(U,\R^{n-d})$ and every test~$\theta$, so that $L_F(u) = T_A(u)
+    = \Delta u$ in the sense of distributions. The Rocq statement differs from it in the following
+    respects.
+
+    The form~$\Upsilon$ and the function~$F$ are the definitions~\ref{@mk2_6_5_laplacian_form@}
+    and~\ref{@mk2_6_5_quadratic@}. The equality of the two operators is stated for every set~$D$, that is for $L_{F;D}$ and
+    $T_{A;D}$, and for every field~$g$ in place of~$\weakD u$, not only for $D = U$ and the weak
+    differential of a~Sobolev map. Since the definitions are relations, the equality is
+    an~equivalence: a~distribution~$S$ is the action of one operator if and only if it is the
+    action of the other.
+
+    The common integral formula is not a~separate statement: it is the definition
+    of~\ref{@mk2_6_2_T_action@} with $A(x) = \Upsilon$ combined with the identity
+    of~\ref{@mk2_6_5_laplacian_form_value@}. The final assertion $L_F(u) = T_A(u) = \Delta u$ has
+    no counterpart; the distributional Laplacian is not defined in the development. The
+    differential of~$F$ is given by~\ref{@mk2_6_5_quadratic_differential@}, which the manuscript
+    uses without statement.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The form~$\Upsilon$ is chosen, by the choice operator \rc{cid}, from a~proof that some member
+    of $\bigodot^2 H$ has the values $\sigma \bullet \tau$; the identity
+    of~\ref{@mk2_6_5_laplacian_form_value@} is all that is used of it, and it determines all values of the form.
+    The operator $L_{F;D}$ does not see~$F$ itself, only the map `mk2_6_5_quadratic_gradient`
+    taking the place of~$\uD F$; that this map is the differential of~$F$ is the separate
+    lemma~\ref{@mk2_6_5_quadratic_differential@}, with differentiability in the sense of
+    `has_norm_differential` for the Euclidean norm of~$H$ and the whole of~$H$ as domain.
+
+    The inner product on~$H$ is `euclidean_hom_inner_product`, computed with the coordinate basis
+    of~$\R^d$; it is the inner product of~\cite[1.7.9]{Federer1969}.
+\end{miniremark}

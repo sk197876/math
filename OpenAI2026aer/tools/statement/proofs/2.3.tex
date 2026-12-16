@@ -1,0 +1,63 @@
+%% proof: 2.3
+%% decls: OpenAI2026aer.TubeJacobian :: aer_tube_jacobian, OpenAI2026aer.TubeJacobian :: aer_tube_jacobian_uniform, OpenAI2026aer.TubeArea :: aer_tube_area, OpenAI2026aer.TubeComparison :: aer_tube_comparison
+The proof of `aer_tube_jacobian` starts with the actual differential of nearest-point
+projection. The declaration `aer_nearest_differential` constructs a horizontal, symmetric
+shape operator $A_z$ and an inverse $L$ of $I-A_z$, with
+$D\pi(q)=L\circ P$. The second-fundamental-form pairing determines $A_z$, the tube's thinness
+gives the required smallness and invertibility, and its curvature bound controls the operator
+norm. The declaration `aer_shape_trace` identifies the trace of $A_z$ with the pairing of mean
+curvature and the normal displacement; Cauchy--Schwarz consequently bounds the trace by
+$|h||z|$.
+
+These data enter `aer_jacobian_bounds`. Within that auxiliary proof,
+`aer_shape_determinant` gives positivity and determinant estimates for $I-A_z$, while
+`aer_nearest_jacobian` converts $D\pi(q)=L\circ P$ into the quotient of the plane determinant
+by $\det(I-A_z)$. The declarations `aer_tilt_determinant` and `aer_tilt_product` supply the
+corresponding determinant, trace and signed inequalities for $F=P\circ(I-T)\circ P$. In
+particular, the square root lies between zero and one, and $1-\sqrt{\det(I-F)}$ is controlled
+by the tilt. The higher-order determinant error uses the trace bound and the square of the
+shape-operator norm. Finally `aer_jacobian_ratio` combines numerator and denominator to prove
+both $|J_\pi-1|$ and the signed estimate. This is a detailed formal version of the manuscript's
+product and square-root expansions.
+
+The proof of `aer_tube_jacobian_uniform` repeats the nearest-differential and trace inputs and
+then invokes `aer_jacobian_uniform`. Three auxiliary comparisons remain. The reference weight
+is nonnegative in either case. In the curved case, Young's inequality bounds $2|h||z|$ by
+$|z|^2+|h|^2+t^2$, and the tube bound $c\le k$ absorbs $c^2|z|^2$ into $k^2$ times the
+reference weight. In the flat case, `aer_flat_curvature_zero` makes $c=0$, after which
+`aer_tube_mean_bound` forces $|h|=0$; hence both curvature side conditions hold trivially. The
+uniform theorem then replaces the nonuniform absolute estimate by $e+\lambda_t$ and the trace
+square in the signed estimate by $e^2$. No extra smallness parameter is introduced.
+
+For `aer_tube_area`, the integral-varifold hypothesis is unfolded into one fixed family of
+rectifiable sets $A_i$ and positive integer multiplicities $c_i$. The tube supplies a class
+$1$ differential field of nearest-point projection, and `aer_sheets` packages the chosen
+representation. The declaration `aer_count_measurable` proves measurability of the associated
+fibre count. To obtain natural values almost everywhere, the proof first uses
+`aer_nearest_weight_bound`, an application of `aer_tube_jacobian`, to bound every Jacobian by
+$2^m$. It then applies `aer_count_natural_ae` with properness on the support and the range of
+the nearest-point map. This rules out an infinite count almost everywhere, whence finiteness
+and positive integer multiplicities give a natural value.
+
+With that representation fixed, the proof treats each nonnegative Borel weight separately by
+`aer_area_formula`. The Borel-Jacobian construction extends the weighted Jacobian measurably
+by zero, and the local area theorem evaluates its bundle integral as the Hausdorff-measure
+integral of the weighted fibre count. Both are allowed to be infinite, but they have one common
+value. This establishes the manuscript's projection and integer-count assertion without
+requiring absolute continuity of the pushforward on the deficient-rank part.
+
+The proof of `aer_tube_comparison` collects the inputs for a unified application to sets and
+functions. It again chooses a differential field of nearest-point projection, bounds the
+Jacobian by $2^m$, and invokes nonnegativity and continuity of the tube tilt and reference
+weight. The declaration `aer_tube_weight_error` converts the uniform pointwise Jacobian
+estimate into precisely the measure-error coefficient $2^m(1+2^mk^2)$.
+
+The set comparison is then `aer_image_set_comparison`, applied to every Borel subset of the
+compact $B$. The bounded signed-test comparison is `aer_image_comparison`, with absolute
+values of the test multiplying the two nonnegative error measures. Both accept the chosen sheet
+representation, the properness of $V$ and the fibre count already used in the area formula.
+Their calculations formalise the manuscript's pushforward of $(1-J_\pi)\mu$, while assigning
+the deficient-rank region to the tilt error rather than claiming an absolutely continuous
+counting measure there. Together, the four declarations separate the pointwise determinant
+calculation, the integer area formula and the two measure comparisons in the proof
+of~\cite[Lemma~2.3]{OpenAI2026}.

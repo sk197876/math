@@ -3,6 +3,7 @@
 -Q ../Federer1969/theories Federer
 -arg -w -arg -notation-overridden,-ambiguous-paths,-redundant-canonical-projection,-notation-incompatible-prefix
 theories/WeakDerivative.v
+theories/WeakDerivativeRestriction.v
 theories/Mollification.v
 theories/ConvolutionMultiPartial.v
 theories/LocalMollification.v
@@ -62,9 +63,14 @@ theories/PotentialMeanSpatialEnvelope.v
 theories/PotentialMeanProductData.v
 theories/PotentialMeanSegmentBorel.v
 theories/PotentialMeanSegmentFubini.v
+theories/PotentialMeanSubsetFubini.v
 theories/PotentialMeanFubiniBounds.v
 theories/PotentialMeanEnvelopeBorel.v
 theories/PotentialMeanEstimate.v
+theories/PotentialMeanSubsetSpatialEnvelope.v
+theories/PotentialMeanSubsetProduct.v
+theories/PotentialMeanSubsetEstimate.v
+theories/PotentialMeanMeasurableSubset.v
 theories/PotentialBallMoments.v
 theories/PotentialMorreyBall.v
 theories/SobolevLpComplete.v
@@ -94,8 +100,10 @@ theories/MollificationCompactConvergence.v
 theories/MollificationLpConvergence.v
 theories/MollificationLpRestriction.v
 theories/MollificationDomainConvergence.v
+theories/MollificationDomainLone.v
 theories/MollificationSobolevInterior.v
 theories/MollificationFirstPartial.v
+theories/MollificationWeakGradient.v
 theories/MollificationGradientConvergence.v
 theories/SobolevSecondDerivative.v
 theories/PotentialMorreyMollification.v

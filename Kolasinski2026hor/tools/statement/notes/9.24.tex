@@ -1,0 +1,99 @@
+%% key: MK2.DecayVerticalHeight :: mk2_9_24_vertical_height
+%% item: Lemma 9.24
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_24_vertical_height@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$
+    and~$Q$; let $d = k+1$, $n = d+l$ and $H = \Hom(\R^d,\R^l)$. There exist $\kappa$, $C$,
+    $\Gamma_0$, $\Gamma_j$, $K$, $\uD \Phi$, $\uD G$ and $\uD^2 G$ as in
+    \ref{@mk2_9_23_stationary_mean_comparison@} (the common comparison data
+    \ref{@mk2_9_23_common_area_comparison_data@}, $\uD G$ and $\uD^2 G$ the differentials of a~function of
+    class~$\infty$, and $\uD \Phi = \uD G$ on $\{ z : |z| \le \kappa \}$) such that the following
+    holds whenever $0 < l$, $0 < Q$, $1 \le M$, $0 < \Lambda$ and $0 < \delta \le 1$. There exist
+    $\eta_8 > 0$ and $\eta > 0$ such that, for all $U$, $V$, $T$, $p$, $q$, $g$, real numbers
+    $r_0$, $\gamma$, $\varepsilon$, $\Gamma_8$, $\Gamma_{11}$, $c_*$ and positive integers $N_b$,
+    the following holds under the hypotheses listed next. Suppose $0 < r_0$, $2 \le d$, $0 <
+    \varepsilon \le 1/8$, $\varepsilon \le \gamma$, $\varepsilon \le 2\delta$, $0 \le \gamma \le
+    1$, $0 \le \Lambda \le \kappa d^{-1/2}$, $\Lambda \le \kappa$, $\Lambda \le 1/2$, $\Lambda \le
+    Q^{-1}$, $c_p \le c_*$, $c_* \Lambda \le 2^{-4}$, $0 \le \Gamma_{11}$, $\Delta_1 \varepsilon
+    \le \Lambda$ and $\Delta_1 \varepsilon \le \gamma (8d)^{-1/2}$, with $c_p$ and~$\Delta_1$ as
+    in 9.2; $\im p^* = T = \ker q$ in the sense of 8.2(b); $U \subseteq \R^n$ is open, $V \in
+    \IVar{d}(U)$, $\|\delta V\|(U) = 0$, $\oball 0{4r_0} \subseteq U$, $\|V\|(\oball 0{4r_0}) <
+    \infty$, and 9.2(10) holds for $0 < \rho \le 2r_0$. Let $B$, $A$, $X$ and~$f$ be formed by
+    8.2(g)--(j) with $\|V\|$, $\cylinder T0{r_0}{r_0}$ and~$\gamma$, and let $\Theta = \{ z :
+    \density^d(\|V\|,z) = Q \}$. Suppose $0 \in X$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$,
+    $f$ satisfies 8.2(j), $g$ satisfies 8.2(k), $g(0) = 0$, $\Lip g \le \Lambda$, $X$ is
+    $\LM^d$~measurable, $\Lip (f|X) \le \Lambda$; the hypotheses 8.2(a)--(f) hold with $M$,
+    $\delta$, $r_0$ and $h = r_0$; the hypotheses and the conclusion of 8.2(s) hold, with $N_b$ in
+    place of $\besicovitch{n}$; the conclusions of 8.2(t) and 8.2(u) hold with the constants
+    $\Gamma_8$ and~$\Gamma_{11}$; $|q(z)| \le \varepsilon |z|/4$ for $z \in \spt \|V\|$ with $|z|
+    < 4r_0$; for $\|V\|$~almost all $z \in \cylinder T0{r_0}{r_0}$ the bound of 9.7(f) at the
+    radius $2r_0$ and $\unitmeasure{d} t^d \le \|V\|(\cball zt)$ for $0 < t < 2r_0$ hold; and
+    \begin{gather}
+        \LM^d(\cball 0t \without X) \le 6^d \varepsilon t^d \,, \qquad \|V\| \bigl( \cylinder
+        T0t{r_0} \without \Theta \bigr) \le \varepsilon t^d \qquad \text{for $0 < t \le r_0/8$} \,.
+    \end{gather}
+    Then there exist families $v_r$, $F_r$ and~$P_r$, corresponding to $r > 0$, such that $v_r$ is
+    a~comparison solution for~$g$ on $\oball 0r$ with weak differential $F_r$ of~$g$, in the sense of
+    \ref{@mk2_9_23_comparison_solution_data@}; the function $[ (z,S) \mapsto \| \project S - \project{P_r(p(z))} \|
+    ]$ is continuous with values in $[0,1]$; $P_r(x) = \im (p^* + q^* \circ \uD v_{2^5 r}(x))$ for
+    $x \in \cball 0{r/2}$; and, whenever $0 < s$, $2^{18} s < r_0$, $(6^d+1) \varepsilon \le
+    \lambda \le \lambda_0$, $\lambda_0 \le \unitmeasure{d}/2$, $\lambda_0 \le \eta_8
+    \unitmeasure{d}$, $0 < \gamma \le \eta$, and $\psi(t) \le \bar\psi$ for $0 < t \le 2^{10}s$,
+    \begin{gather}
+        \norm{F_{2^{12}s} - \uD v_{2^{12}s}}{2}{0,2^6s}^2 \le C_2 s^d \xi^2 \,,
+        \\
+        \phi(v_{2^5s}|\oball 0{4s},p,0,s) \le C_7 \bigl( \lambda^{1/d} + \lambda^{-1/2} \xi \bigr)
+        \xi \,,
+    \end{gather}
+    where $\psi(t) = \psi(v_{2^5t}|\oball 0{4t},p,0,t/2)$ is formed with $P_t$, $\xi = \sup \{
+    \psi(t) : 0 < t \le 2^{10}s \}$, and $C_2$, $C_7$ are the constants given in the next
+    paragraph.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.24]{Kolasinski2026hor} asserts, under 9.11, the existence of
+    $C$ depending only on $n$, $d$ and~$Q$ such that 9.24(1) holds whenever $(6^d+1) \varepsilon
+    \le \lambda \le \lambda_0$ and $0 < 2^{18}s < r_0$. The Rocq statement differs from it in the
+    following respects.
+
+    The constant is explicit, $C_7 = C_4 (C_5 + 1) \max \{ C_1^{1/2} + 1 + 3 C_2^{1/2} , 2 C_6
+    (C_3 + C_2) \}$, assembled from the constants of \ref{@mk2_9_16_canonical_omitted_mass@},
+    \ref{@mk2_9_17_gradient_errors_at_comparison_scales@},
+    \ref{@mk2_9_19_defect_from_comparison_scales@},
+    \ref{@mk2_9_21_relative_height_on_approximation@}, \ref{@mk2_9_22_interpolation@} and
+    \ref{@mk2_9_23_stationary_mean_comparison@}: $C_1 = 3 \cdot 2^{9d} \max \{ 1 , \Gamma_M \} \Gamma_{11}$, $C_2 =
+    2^{9d+3} d Q + 8 d C_1$, $C_3 = C_2 C + 7 d C_1$, $C_4 = \Gamma Q$, $C_5 = 4 Q \Delta_5$ and
+    $C_6 = 64 K(C) \max \{ 1 , 17C \}$, where $\Gamma_M$ and~$\Gamma$ are the constants
+    of~\cite[Lemma~5.7(7)(8)]{Menne2012a}. It depends on the constant~$\Gamma_{11}$ of 8.2(u).
+    The integrand, the comparison solutions and the fields~$P_r$ are produced by the statement
+    rather than fixed in 9.11; the comparison solutions are indexed by the radius of their ball,
+    so that $v_{2^5s}$ is $v_s$ of 9.11. The supremum $\xi(2^{10}s)$ is the least upper bound of
+    a~set assumed bounded above by~$\bar\psi$; the manuscript does not assume $\xi(2^{10}s) <
+    \infty$, but 9.24(1) is trivial otherwise. The bound on $\|\uD (g - v_{2^7s})\|_{2;0,2^6s}^2$
+    is an~added conclusion.
+
+    The hypotheses of 9.2 and 9.11 are replaced by the properties used, among them the
+    conclusions 8.2(s)(t)(u) with explicit constants, the hole and density bounds 9.10(2) and
+    9.7(e), the bounds at almost all points from 9.7(f) and 9.6(4)(5), and the thresholds
+    $\eta$ and $\eta_8 \unitmeasure{d}$ of~\cite[Lemma~5.7(8)]{Menne2012a}, given existentially.
+    The bound $\Lip g \le \Lambda$ replaces $\Lip g \le Q^{-1/2}\Lambda$.
+
+    The definition~\ref{@mk2_9_24_larger_comparison_gradient_norm@} names the norm $\| F_{2^{12}s} - \uD
+    v_{2^{12}s} \|_{2;0,2^6s}$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The excess $\psi(t)$ is~\ref{@mk2_9_11_comparison_tilt@}, the real value by \rc{fine} of an~upper
+    integral, and $\xi$ is~\ref{@mk2_9_11_comparison_tilt_supremum@}, the supremum of MathComp; the
+    latter is the least upper bound only for sets bounded above, which the hypothesis with
+    $\bar\psi$ secures. The fields $P_r$ are indexed by the scale, the maps $v_r$ by the radius;
+    $P_r$ is tied to $v_{2^5 r}$ only on $\cball 0{r/2}$, which suffices since $\psi(r)$
+    involves only points~$z$ with $|p(z)| \le r/2$.
+
+    The order of the quantifiers makes the integrand independent of all data, and $\eta_8$,
+    $\eta$ dependent on $d$, $l$, $Q$, $M$, $\Lambda$ and~$\delta$ only. The height~$\phi$ is an
+    extended real number. The varifold~$V$ is a~function on the subsets of the part of the
+    Grassmann bundle over~$U$.
+\end{miniremark}

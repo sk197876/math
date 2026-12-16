@@ -1,0 +1,66 @@
+%% key: MK2.DecayOmittedMassGeometry :: mk2_9_16_canonical_omitted_mass
+%% item: Lemma 9.16
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_16_canonical_omitted_mass@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$,
+    $N_b$ and~$Q$ (the variables \rc{k}, \rc{l}, \rc{Nb} and \rc{Q} of the source); let $n =
+    d+l$. Suppose $2 \le d$, $0 < s$, $2^{18} s < r$, $\delta \le 1$, $U \subseteq \R^n$, $V$ is
+    a~varifold in~$U$ with $\|\delta V\|(U) = 0$, $T \in \grass{n}{d}$, $p \in \Hom(\R^n,\R^d)$,
+    $q \in \Hom(\R^n,\R^l)$, $\cylinder T0{2^9s}{2^9s} \subseteq U$, $f : \R^d \to
+    \qspace_Q(\R^l)$, and $\Lambda$, $\gamma$, $\Gamma$, $\xi$ are real numbers. Let $B$, $A$
+    and~$X$ be the sets of 8.2(g)--(i) formed with $\|V\|$, $\|\delta V\|$, $\cylinder T0rr$,
+    $r$, $\gamma$ and~$Q$. Suppose the additional hypotheses and the conclusion of 8.2(s) hold
+    for $Q$, $\Lambda$, $\delta$, $\gamma$, $r$, $h = r$, $T$, $p$, $V$ and~$f$, with $N_b$ in
+    place of $\besicovitch{n}$, and the conclusion of 8.2(u) holds with the constant~$\Gamma$.
+    Suppose $A_0 \subseteq \R^d$ with $\cball 0{2^9s} \subseteq A_0$, $v : \R^d \to \R^l$ is of
+    class~$1$ on~$A_0$, and $|v(x) - v(y)| \le \gamma (8d)^{-1/2} |x-y|$ for $x, y \in A_0$. Let
+    $\Sigma = \{ p^*(x) + q^*(v(x)) : x \in A_0 \}$ and suppose
+    \begin{gather}
+        \Psi = \textint{\cylinder T0{2^9s}{2^9s} \times \grass{n}{d}}{} \| \project S -
+        \project{\Tan(\Sigma,p^*(p(z)) + q^*(v(p(z))))} \|^2 \ud V(z,S) < \infty \,,
+        \\
+        \bigl( (2^9 s)^{-d} \Psi \bigr)^{1/2} \le \xi \,.
+    \end{gather}
+    Then, with $\rho = 2^6 s$ and $\Delta_4 = 2^{9d} \max \{ 1 , \Gamma_{(7)}(Q,d) \} \Gamma$,
+    where $\Gamma_{(7)}(Q,d)$ is the constant of~\cite[Lemma~5.7(7)]{Menne2012a},
+    \begin{displaymath}
+        \LM^d(\oball 0\rho \without X) + \|V\| \bigl( \cylinder T0\rho{\delta\rho} \cap \{ z :
+        |p(z)| < \rho \} \without (A \cap p^{-1} \lIm X \rIm) \bigr) \le 3 \Delta_4 s^d \xi^2 \,.
+    \end{displaymath}
+    Here $\Tan(\Sigma,z)$ is the tangent cone of~\cite[3.1.21]{Federer1969} and $\| \cdot \|$ the
+    operator norm.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.16]{Kolasinski2026hor} asserts, under 9.11, the existence of
+    a~number $C$ depending only on $n$, $d$ and~$Q$ such that 9.16(1) holds whenever $0 <
+    2^{18} s < r_0$. The Rocq statement differs from it in the following respects.
+
+    The constant is explicit, $C = 3 \Delta_4$; it depends on $d$, $Q$ and the constant~$\Gamma$
+    of 8.2(u), which in the manuscript depends only on $n$, $d$ and~$Q$. The number
+    $\xi(2^{10}s)$ is replaced by any number~$\xi$ bounding the normalised tilt excess at the
+    scale $2^9 s$ relative to the graph~$\Sigma$ of a~map~$v$ of class~$1$ with small Lipschitz
+    constant on a~set containing $\cball 0{2^9 s}$; in the application $v = v_{2^{10}s}$ and
+    this excess is $\psi(2^{10}s) \le \xi(2^{10}s)$. The finiteness of the tilt integral is
+    a~hypothesis. The hypotheses of 9.11 are replaced by the conclusions of 8.2(s) and 8.2(u),
+    the additional hypotheses of 8.2(s) and stationarity; $p$ and~$q$ are arbitrary linear maps.
+    The omitted mass $\|V - W\|$ of the manuscript is replaced by the mass of~$\|V\|$ outside $A
+    \cap p^{-1} \lIm X \rIm$; the two agree by 9.15(2), as the
+    lemma `mk2_9_15_sheet_omitted_weight`, outside the account, states.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The adjoints $p^*$ and~$q^*$ are given as linear maps $j$ and~$i$ with the hypotheses that
+    they are the adjoints of $p$ and~$q$. The plane field $[ z \mapsto
+    \project{\Tan(\Sigma,w(p(z)))} ]$ is formed with `mk2_plane_projection`: the orthogonal
+    projection whose fixed vectors form the tangent cone of~$\Sigma$, and~$0$ if there is no such
+    projection. The normalised excess is taken as a~real number by \rc{fine}; the hypothesis $\Psi <
+    \infty$ makes this harmless.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$,
+    and the tilt integral is formed with $V$ extended by zero. The numbers $N_b$ and~$\Gamma$
+    are parameters, entering through the hypotheses taken from 8.2. The left side of the
+    conclusion is an~extended real number.
+\end{miniremark}

@@ -1,0 +1,20 @@
+%% proof: 4.8
+%% decls: MK2.HeightTiltCorollary :: mk2_4_8_height_to_tilt
+The class~$1$ of~$g$ and the compactness of its support are `mk2_height_test_class_one`.
+Stationarity~(1) is `mk2_height_class_one_stationarity`. The smooth test fields $g_i$ come from the
+Federer library (`elliptic_class_one_test_approximation`, used in
+`mk2_height_class_one_test_approximation`); they have one compact support in~$G$, and $\uD g_i \to
+\uD g$ uniformly. The limit passes under the integral because $V$ is finite on this support. In the
+Rocq statement the differential $\uD g$ is extended by zero outside~$G$
+(\ref{@mk2_height_extend_differential@}).
+
+The Rocq proof also establishes facts the manuscript uses tacitly: the measurability of the
+integrands (`mk2_height_tilt_field_measurable`, `mk2_height_distance_bundle_measurable`) and the
+existence of the two integrals (`mk2_height_tilt_square_integral`,
+`mk2_height_distance_weight_integral`). If $\int \dist(x,M)^2 \ud \|V\|(x) = \infty$, the assertion
+holds trivially. The pointwise inequality is `mk2_height_minimal_pointwise`. It
+applies~\ref{@mk2_4_7_height_test_vector_estimate@}, where the mean curvature is given
+existentially, and the uniqueness of the mean curvature in the Allard library identifies it
+with~$0$; the bound $(1 - \kappa_M |\alpha(x)|)^{-1} \leq 2$ is used there. The integration with
+H\"older's inequality is `mk2_height_tilt_integrate`, and the case distinction concluding the proof
+is the real inequality `mk2_height_tilt_absorption`.

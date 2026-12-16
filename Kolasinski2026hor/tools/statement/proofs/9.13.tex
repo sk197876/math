@@ -1,0 +1,20 @@
+%% proof: 9.13
+%% decls: MK2.DecayCommonComparisonGraph :: mk2_9_13_cutoff_graph_of_common_solution, MK2.DecayComparisonGraphFromEstimates :: mk2_9_13_comparison_graph_from_decay_estimates
+The theorem~\ref{@mk2_9_13_comparison_graph_from_decay_estimates@} proves the lemma for a given
+cutoff from the estimates of~\cite[9.12]{Kolasinski2026hor}, and
+\ref{@mk2_9_13_cutoff_graph_of_common_solution@} chooses the cutoff
+by~\ref{@mk2_9_2_radial_cutoff@} and~\ref{@mk2_9_11_comparison_cutoff_properties@} and applies it to
+the solution of the common family. The Rocq proof follows the manuscript. The bounds~(1) come from
+the product rule (`mk2_9_13_comparison_differential_bounds`). The bounds~(2) follow
+from~\ref{@mk2_3_17_reach_of_graph@} and~\ref{@mk2_4_2_curvature_second_form@}, after an orthogonal
+change of coordinates that carries the graph over~$\R^d$ to the graph of~$\tilde w_s$
+(`mk2_9_13_comparison_reach_curvature`).
+
+The minimality~(3) is `mk2_9_13_comparison_solution_minimal`. As in the manuscript, the
+equation~7.6(2) is identified with the first variation of the graph by the formalisation
+of~\cite[2.6]{Menne2012a} with $Q = 1$ (`mk2_9_13_comparison_first_variation`). The divergence
+formula of~\cite[7.6]{Simon1983} comes from the Simon1983 subproject
+(`mk2_9_13_comparison_graph_minimal`). The vertical part of~$\mathbf{h}$ vanishes, and the
+horizontal part vanishes since it is normal to the graph. The assertions~(4) are
+`mk2_9_13_comparison_nearest`, which bounds the distance by the point $\tilde w_s(p(z))$ and
+locates the nearest point by~\ref{@mk2_5_4_height_comparison@}.

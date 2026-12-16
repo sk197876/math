@@ -1,0 +1,58 @@
+%% proof: 5.4
+%% decls: OpenAI2026aer.ExcessRunBarrier :: aer_excess_run_barrier
+The proof of~\ref{@aer_excess_run_barrier@} first extracts the run and bank estimates needed by
+`aer_excess_barrier_comparison`. Positivity of $I$ follows from the positive endpoint of the
+envelope. The envelope gives $A\le I$, and `aer_excess_balance_order` gives $0\le Z\le A$, hence
+$0\le Z\le I$ throughout the stage. Nonnegativity of $Y,J$ and $Q\ge1$ gives $QY\ge0$. Continuity
+of $I$ and of the level follows directly from the run record, while differentiability of $Z$ and
+the rate $|f|\le CI$ are bank and section hypotheses.
+
+The source inequality $f+D\le2I$ follows from $f=2A-D-QY-J$, the inequalities $A\le I$ and
+$J\ge0$. At a reset $I=A$, `aer_excess_balance_slope` retains the full margin
+$f+QY+R_0\le dA$. Using the source formula again, together with $0\le Z$ and $J\le a^{-P}I$,
+gives the second reset estimate
+\begin{displaymath}
+    2I-a^{-P}I\le D+QY+f.
+\end{displaymath}
+Thus both the radial term and the reserved charge have the signs required by the comparison lemma.
+Away from a reset, `aer_excess_free_interval` supplies the local exponential law for $I$.
+Together with differentiability of $A$, these alternatives furnish `aer_excess_tangent_exists`. At
+a reset the tangent comes from $A$; on a free interval it is exponential with exponent $K$.
+
+After these reductions, `aer_excess_barrier_comparison` applies the comparison principle to the
+normalised barrier $F$. Continuity of $F$ comes from continuity of $I,a,U$ and differentiability
+of $Z$ and of the two coefficient functions $a^{-1}$ and $p(a)$. The theorem
+`aer_excess_barrier_margin` then reduces the endpoint conclusion to a local one-sided condition
+at a possible last equality $F=0$.
+
+At such an equality, the margin construction supplies $-I(y)\le F(y)$ for $l\le y\le t$.
+The lemmas `aer_excess_barrier_coefficient`, `aer_excess_barrier_offset` and
+`aer_excess_barrier_minorant` turn these bounds into
+\begin{displaymath}
+    U(y)\le(B(a(y))+1)I(y)
+\end{displaymath}
+on the earlier part of the stage. This is exactly the \rc{prior} condition required by the
+\rc{moment} hypothesis. The moment input consequently becomes available only where it is needed:
+one obtains a derivative $dU$, transition $0\le H\le D$, the horizontal and radial inequalities,
+and either $H=0$ or the several-well estimate involving $G$.
+
+The tangent selected above is used as a local lower support $g$ for $I$ near the possible last
+zero. With $y=a^{-2}$ and the derivative $q$ of the offset, define
+\begin{displaymath}
+    h=\frac{(y+q(a))Z-yI}{I}, \qquad
+    v=(B(a)+h)\,dI-2hI-dU-(B(a)+p(a))f.
+\end{displaymath}
+The derivative theorem `aer_excess_barrier_derivative` expresses the derivative of the barrier
+constructed with $g$ in precisely this form. On the reset branch, $dI=dA$ and the two bank slope
+estimates apply. On the complementary branch, $dI=KI$. The theorem `aer_excess_barrier_drift`
+performs the algebraic sign verification in both branches, using $K\ge10$, $P\ge4$,
+$32(C+1)\le b$, the source and radial estimates, and the single- or several-well alternative. Its
+conclusion is $v>0$. This is the role of the reset algebra and complementary exponential estimate
+in the proof of~\cite[Proposition~5.4]{OpenAI2026}, with the derivative
+identity~\cite[(5.25)]{OpenAI2026} replaced by the normalised formula above.
+
+Finally `aer_excess_barrier_order` transfers positivity from the comparison function built with
+$g$ back to the actual barrier $F$. The margin principle therefore gives $F(r)\ge0$ from
+$F(l)\ge0$. This proves persistence on one stage without requiring a differentiability hypothesis
+at the final time. The actual merger estimate, the update of $b$, and finite selection of a band
+remain in `aer_excess_propagation` and `aer_excess_bands`; they are not part of this proof.

@@ -1,0 +1,23 @@
+%% proof: 3.9
+%% decls: MK2.BendingCurves :: mk2_3_9_bending_curves
+The Rocq proof first replaces the derivatives relative to~$I$ by ambient ones. By
+`mk2_compact_relative_class_two_fields`, the curve~$\gamma$ agrees on~$I$ with a map of class~$1$
+on an open neighbourhood of~$I$ whose derivative is of class~$1$ there, and the two derivatives of
+this extension agree on~$I$ with $\gamma'$ and~$\gamma''$. The manuscript integrates $\gamma'$
+and~$\gamma''$ without comment; the ambient fields make the fundamental theorem of calculus
+applicable.
+
+The distance~$\rho$ is \ref{@mk2_intrinsic_distance@} on the unit sphere, computed
+in~\ref{@mk2_3_8_spherical_intrinsic_distance@}. The first display of the proof is
+`mk2_spherical_intrinsic_cap`. The first inequality of~(1) is `mk2_bending_velocity_distance`: the
+intrinsic distance is bounded by the length of $\gamma'|[0,t]$, measured by the cost of curves of
+the Federer library, and this length is at most~$t$. The case distinction on~$n$ occurs only in
+`mk2_bending_longitudinal_velocity`, which proves the second inequality of~(1): there is no unit
+vector if $n = 0$; if $n = 1$, the derivative is constant (`mk2_bending_one_dimensional_velocity`);
+if $n \geq 2$, the inequalities above apply. The remaining three inequalities are derived in the
+same way for every~$n$, whereas the manuscript checks all four directly when $n = 1$. The identity
+$1 = | \gamma'(t) \bullet u |^2 + | S_\natural(\gamma'(t)) |^2$ gives the bound on
+$S_\natural(\gamma'(t))$ (`mk2_bending_transverse_velocity`), where $S_\natural$
+is~\ref{@mk2_transverse_projection@}. Both integrations are done in
+`mk2_bending_integrate_velocity`, by the fundamental theorem of calculus for curves in a normed
+space applied to the bounded linear maps $[ y \mapsto y \bullet u ]$ and~$S_\natural$.

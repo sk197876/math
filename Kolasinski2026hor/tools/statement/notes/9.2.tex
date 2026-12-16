@@ -1,0 +1,93 @@
+%% key: MK2.DecaySetupTolerances :: mk2_9_2_positive_tilt_and_height_tolerances
+%% item: Paragraph 9.2
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_9_2_positive_tilt_and_height_tolerances@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $d$ and~$Q$ (the Rocq numbers \rc{m} and~\rc{Q}).
+    Suppose $0 < d$, $\beta$ is a~positive integer, and $\Lambda$, $\gamma$, $\Gamma_0$, $\Gamma_2$,
+    $\Gamma_8$ and~$\eta$ are real numbers with $0 < \Lambda$, $0 < \gamma \le 1$, $0 < \Gamma_0$,
+    $0 < \Gamma_2$, $0 < \Gamma_8$ and $0 < \eta$. Let $\Gamma_{(7)} = 3 + 2Q + (12Q + 6) 5^d$ be
+    the constant of~\cite[Lemma~5.7(7)]{Menne2012a} (`menne2012_gamma7`), and let
+    \begin{gather}
+        \Delta_1 = 2^{3d/2} (\Gamma_0 + \Gamma_2) \Gamma_8 \,, \qquad \Delta_2 = 4 \Gamma_{(7)} d
+        \beta \,, \qquad \Delta_3 = \max \bigl\{ (2d/\unitmeasure{d})^{1/2} , 2^{d/2} \bigr\} \,, \\
+        \varepsilon_0 = \min \bigl\{ \gamma^2 \Delta_2^{-1} , \Lambda \Delta_1^{-1} , \gamma
+        (8d)^{-1/2} \Delta_1^{-1} , 4^{-d-1} \gamma \Delta_3^{-1} , 2^{-4} \gamma \bigr\} \,, \qquad
+        \lambda_0 = \min \bigl\{ \tfrac 12 \unitmeasure{d} , \eta \unitmeasure{d} \bigr\} \,.
+    \end{gather}
+    Then
+    \begin{displaymath}
+        0 < \varepsilon_0 < \tfrac 12 \,, \qquad 0 < \lambda_0 \le \tfrac 12 \unitmeasure{d} \,,
+        \qquad \lambda_0 \le \eta \unitmeasure{d} \,.
+    \end{displaymath}
+    Here $\unitmeasure{d} = \LM^d(\oball 01)$ as in~\cite[2.7.16]{Federer1969}, and
+    $\Delta_1$, $\Delta_2$, $\Delta_3$, $\varepsilon_0$, $\lambda_0$ are the
+    definitions~\ref{@mk2_9_2_comparison_derivative_constant@},
+    \ref{@mk2_9_2_bad_set_measure_constant@}, \ref{@mk2_9_2_small_scale_tilt_constant@},
+    \ref{@mk2_9_2_maximum_error@} and~\ref{@mk2_9_2_height_mass_tolerance@}.
+
+    The other declarations of the item define the remaining constants and the cutoff, each in terms
+    of the constants of the cited results, which are their arguments. The
+    theorem~\ref{@mk2_9_2_radial_cutoff@} gives a~radial $\chi : \R^d \to \R$ of class~$\infty$
+    with $0 \le \chi \le 1$, $\chi(x) = 1$ for $|x| \le 3/2$, $\chi(x) = 0$ for $|x| > 7/4$, $\spt
+    \chi \subseteq \oball 02$, and finite numbers $c_1 = \sup \|\uD\chi\|$, $c_2 = \sup
+    \|\uD^2\chi\|$, so that $c_\chi = 1 + c_1 + c_2 > 0$. The
+    definition~\ref{@mk2_9_2_pinning_constant@} is $c_p = 32 \cdot 16^{d/2} (1 + 6 d^{1/2}) + 6$,
+    positive by~\ref{@mk2_9_2_pinning_constant_positive@}; \ref{@mk2_9_2_cutoff_product_constant@}
+    is $c_* = c_\chi (3 + c_p)$; \ref{@mk2_9_2_slope_tolerance@} is $\Lambda = \min \{ 2^{-8} ,
+    d^{-1/2} \kappa , \eta' , Q^{-1} , 2^{-4} c_*^{-1} \}$ for given $c_\chi$, $\kappa$, $\eta'$,
+    and~\ref{@mk2_9_2_slope_tolerance_bounds@} states $\Lambda > 0$ and the inequalities between
+    $\Lambda$ and the terms of the minimum, including $c_* \Lambda \le 2^{-4}$, when $0 < d$, $0 <
+    Q$ and $c_\chi$, $\kappa$, $\eta'$ are positive; \ref{@mk2_9_2_bad_set_tolerance@} is $\gamma =
+    \min \{ 2^{-8} , 2^{-8} \unitmeasure{d} , \varepsilon_1 , \varepsilon_2 , \varepsilon_3 ,
+    \varepsilon_4 \}$ for given $\varepsilon_1, \ldots, \varepsilon_4$;
+    \ref{@mk2_9_2_height_tilt_constant@} is $C_{HT} = 2^{1+d/2} ( 2^{1/2}(4+n) + 1 )$ for
+    a~natural number~$n$; and~\ref{@mk2_9_2_height_constant@} is $c_\psi = 1 + 2^d (2Q
+    \unitmeasure{d})^{1/2} \Delta_1$ for a~given~$\Delta_1$.
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[9.2]{Kolasinski2026hor} fixes the standing hypotheses and notation of
+    section~9: the varifold in~9.2(1), the point and the coordinates; the integrand~$G$
+    of~\cite[7.6]{Kolasinski2026hor} with the bounds~9.2(2) and~9.2(3), the norm on forms and
+    $\Lip \uD^2 G < \infty$; the cutoff~$\chi$ and the constants with their positivity and
+    their dependence on $n$, $d$ and~$Q$ only; the conditions~9.2(4)--(10) on $\varepsilon$
+    and~$r_0$; the restriction~$V'$; and the sets $B$, $A$, $X$, the map~$f$ and the function~$\Xi$
+    of~\cite[8.2]{Kolasinski2026hor}. The Rocq declarations differ from it in the following
+    respects.
+
+    The constants are definitions whose arguments are the constants of the cited results:
+    $c_\chi$, $\kappa_{7.6}$, $\eta_{0,6.31}$, the numbers~$\varepsilon$ of~$\gamma$, the
+    numbers~$\Gamma$ of~$\Delta_1$, the Besicovitch number~$\beta$ in~$\Delta_2$ (a~positive
+    integer), and the number~$\varepsilon$ of~\cite[Lemma~5.7(8)]{Menne2012a} for $d$, $\delta$, $\delta$
+    in~$\lambda_0$, written~$\eta$ above. Their dependence on $n$, $d$ and~$Q$ alone holds once
+    these arguments are fixed in that dependence.
+    The cutoff of~\ref{@mk2_9_2_radial_cutoff@} vanishes already for $|x| > 7/4$.
+
+    The positivity is stated for $c_p$, $\Lambda$, $\varepsilon_0$ and~$\lambda_0$; the theorem adds
+    $\varepsilon_0 < 1/2$ and the two upper bounds of~$\lambda_0$. The positivity of $c_*$, $\gamma$,
+    $\Delta_1$, $\Delta_2$, $\Delta_3$, $C_{HT}$ and~$c_\psi$ is not stated as a~lemma; that
+    of $\Delta_1$, $\Delta_2$ and~$\Delta_3$ is shown only inside the proof of the theorem.
+
+    The standing hypotheses 9.2(1), those on the point and the coordinates, the
+    conditions~9.2(4)--(10), the restriction~$V'$ and the sets $B$, $A$, $X$,
+    the map~$f$ and the function~$\Xi$ are not packaged in a~definition; each later statement
+    repeats as hypotheses the parts it uses, for instance~\ref{@mk2_9_6_centered_setup_scale@}
+    and~\ref{@mk2_9_7_restricted_point_bounds@}. The bounds~9.2(2), 9.2(3) and $\Lip \uD^2 G <
+    \infty$ restate conclusions of~\ref{@mk2_7_6_smooth_area_approximation@}, from which they follow
+    since $\varepsilon < 1/2$ there.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The constants are real numbers given by explicit formulas with the minimum and maximum of
+    MathComp, the powers $16^{d/2}$, $2^{3d/2}$, $2^{d/2}$ and $2^{1+d/2}$ by \rc{real\_power}, and
+    the square roots by \rc{Num.sqrt}; the number $\unitmeasure{d}$ is
+    `euclidean_unit_ball_volume`, the real number of $\LM^d(\oball 01)$, and $\delta = 2^{-4}$ is
+    a~local notation. The theorem uses~$Q$ only through $\Gamma_{(7)}$ and holds for every~$Q$;
+    the hypothesis $\gamma \le 1$ is used for $\varepsilon_0 < 1/2$, and holds for the~$\gamma$
+    of the manuscript since $\gamma \le 2^{-8}$. In~\ref{@mk2_9_2_radial_cutoff@} the norms of the
+    differentials are those of `ContinuousMultilinear`, and $c_1$, $c_2$ are suprema of extended
+    real numbers asserted to be the real numbers $c_1$ and~$c_2$.
+\end{miniremark}

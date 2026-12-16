@@ -1,0 +1,88 @@
+%% key: MK2.DecayInterpolation :: mk2_9_22_interpolation
+%% item: Lemma 9.22
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_22_interpolation@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$
+    and~$Q$; let $d = k+1$, $n = d+l$ and $H = \Hom(\R^d,\R^l)$. There exist $0 < \kappa \le 1$,
+    $\Gamma_0 > 0$, $\Gamma_2 > 0$, $\uD \Phi : H \to \Hom(H,\R)$ with $\uD \Phi(z)$ the
+    differential at~$z$ of the area integrand~$\Phi$ of 7.2, and $\uD G : H \to \Hom(H,\R)$, with
+    the following property. Suppose $2 \le d$, $0 < Q$, $0 < s$, $2^9 s < r_0$, $0 <
+    \varepsilon$, $0 \le \Lambda \le \kappa$, $\Lambda \le 1/2$, $\Lambda \le Q^{-1}$, $c_p \le
+    c_*$, $c_* \Lambda \le 2^{-4}$, $(6^d+1) \varepsilon \le \lambda \le \lambda_0 \le
+    \unitmeasure{d}/2$, $\Delta_1 \varepsilon \le \Lambda$ and $\Delta_1 \varepsilon \le \gamma
+    (8d)^{-1/2}$, where $c_p$ is the constant of 9.2 and $\Delta_1$ is formed as in 9.2 with
+    $\Gamma_0$, $\Gamma_2$ and~$\Gamma_8$. Suppose $T \in \grass{n}{d}$, $p \in \orthproj{n}{d}$,
+    $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* = T^\perp$, $U \subseteq \R^n$ is open, $V
+    \in \IVar{d}(U)$, $\|\delta V\|(U) = 0$, $\oball 0{4r_0} \subseteq U$, and 9.2(10) holds for
+    $0 < \rho \le 2r_0$. Let $B$, $A$, $X$ and~$f$ be formed by 8.2(g)--(j) with $\|V\|$, $C =
+    \cylinder T0{r_0}{r_0}$ and~$\gamma$, and let $\Theta = \{ z : \density^d(\|V\|,z) = Q \}$.
+    Suppose $0 \in X$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$, $f$ satisfies the requirement
+    of 8.2(j), $g : \R^d \to \R^l$ satisfies the requirement of 8.2(k), $g(0) = 0$, $X$ is
+    $\LM^d$~measurable, $\Lip (f|X) \le \Lambda$, $\Lip g \le \Lambda$, the additional
+    hypotheses of 8.2(s) hold, the conclusion of 8.2(t) holds with the constant~$\Gamma_8$, and
+    \begin{displaymath}
+        \LM^d(\cball 0s \without X) \le 6^d \varepsilon s^d \,, \qquad \|V\| \bigl( \cylinder
+        T0s{r_0} \without \Theta \bigr) \le \varepsilon s^d \,.
+    \end{displaymath}
+    Then there exist $v, w : \R^d \to \R^l$, weak differentials $G_1$ of~$g$ on $\oball 0{2^5s}$
+    and $G_2$ of~$g$ on $\oball 0{2^6s}$, and $P : \R^d \to \grass{n}{d}$ such that $v$ is
+    a~comparison solution for~$g$ on $\oball 0{2^5s}$ and $w$ one on $\oball 0{2^6s}$, both with
+    respect to~$\uD G$, $P(x) = \im (p^* + q^* \circ \uD w(x))$ for $x \in \cball 0s$, and
+    \begin{gather}
+        s^{-(d+2)/2} \norm{k}{2}{X \cap \cball 0s} \le 4 Q \Delta_5 \lambda^{1/d} \bigl( s^{-d/2}
+        \LM^d(\cball 0s \without X)^{1/2} + \psi + s^{-d/2} \norm{G_2 - \uD w}{2}{0,2^5s} \bigr)
+        \\
+        + 4 Q \Delta_5 \lambda^{-1/2} s^{-d-1} \bigl( \norm{g - v}{1}{0,s} + \norm{g - w}{1}{0,s}
+        \bigr) \,,
+    \end{gather}
+    where $k(x) = \mathscr{G}(f(x),Q \boldsymbol{[} v(x) \boldsymbol{]})$ for $x \in \R^d$, $\psi
+    = \psi(w|\oball 0{8s},p,0,s)$ is formed by 9.8 with the field~$P$, and $\Delta_5$ is the
+    constant `mk2_9_22_interpolation_constant`. A~comparison solution for~$g$ on $\oball 0t$ is
+    here a~map~$u$ of class~$\infty$ on $\oball 0t$ with $u \in \VSob{1,2}(\oball 0t,\R^l)$,
+    $u - g \in \VSobz{1,2}(\oball 0t,\R^l)$, $L_G(u) = 0$, and $\norm{\uD u - G_t}{2}{0,t} \le 3
+    \norm{G_t - F}{2}{0,t}$ whenever $h \in \VSob{1,2}(\oball 0t,\R^l)$ has weak
+    differential~$F$ and $L_G(h) = 0$, where $G_t$ is the weak differential of~$g$ there; this is the
+    predicate `mk2_9_22_dirichlet_comparison_data`, taken from 7.6.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.22]{Kolasinski2026hor} asserts, under 9.11 and $(6^d+1)\varepsilon
+    \le \lambda \le \lambda_0$, the existence of $C$ depending only on $d$ and~$Q$ such that
+    9.22(1) holds for the fixed comparison maps $v_s$ and $v_{2s}$ whenever $0 < s < 2^{-9}r_0$.
+    The Rocq statement differs from it in the following respects.
+
+    The comparison maps are produced by the conclusion, by the construction
+    of~\ref{@mk2_9_12_comparison_solution_dirichlet_data@}, rather than fixed in advance; the
+    integrand~$G$ of 7.4 is represented by its differential~$\uD G$, given existentially
+    together with the constants $\kappa$, $\Gamma_0$, $\Gamma_2$, which depend only on $d$
+    and~$l$. For a~given pair of comparison maps the estimate is
+    \ref{@mk2_9_22_interpolation_of_comparison_pair@}; it assumes $\Lip (v|\cball 0{2s}) \le
+    \Lambda$, $\Lip (w|\cball 0{2s}) \le \Lambda$ and $\| \uD w(x) \| \le \Lambda$ for $x \in
+    \cball 0{8s}$, which the manuscript derives from 9.12, and only $s \le r_0$. The constant is
+    explicit, $C = 4 Q \Delta_5$; the first entry of~$\Delta_5$ is the constant
+    of~\cite[Lemma~6.3]{Menne2012a} with the norms normalised. The hypotheses of 9.2 and 9.11 are
+    replaced by those used: integrality, stationarity, 9.2(10), the bounds of 9.2 on~$\Lambda$,
+    $c_*$, $\lambda_0$ and~$\Delta_1 \varepsilon$, the conclusion 8.2(t), the hole bound 9.10(2)
+    and the density bound 9.7(e) at the radius~$s$, the latter non-strict. The bound $\Lip g \le
+    \Lambda$ replaces $\Lip g \le Q^{-1/2}\Lambda$, and $\Lambda \le Q^{-1}$ is added.
+
+    The weak differential $G_2$ of~$g$ on $\oball 0{2^6s}$ appears in the norm over $\oball
+    0{2^5s}$ in place of $\uD g$; the two agree almost everywhere.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The conclusion is existential in $v$, $w$, $G_1$, $G_2$ and~$P$; the comparison maps are not
+    data of the statement. The norms are the real numbers `finite_total_scalar_lp_norm`, the
+    values by \rc{fine} of the extended real norms of the functions $|G_2 - \uD w|$, $|g - v|$,
+    $|g - w|$ and~$k$, with the norm $|\cdot|$ of~\cite[1.7.9]{Federer1969} on~$H$; an~infinite
+    norm becomes~$0$. On the left this is harmless, since $k$ is square integrable on $X \cap
+    \cball 0s$ by `mk2_9_22_matching_height_ltwo`. The excess~$\psi$ is an~upper integral taken as a~real number by
+    \rc{fine}, and $\LM^d(\cball 0s \without X)$ is taken as a~real number in the same way.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$.
+    The order of quantifiers makes $\kappa$, $\Gamma_0$, $\Gamma_2$, $\uD \Phi$ and~$\uD G$
+    independent of $V$, $T$, $p$, $q$, $g$ and the numbers $r_0$, $s$, $\Lambda$, $\delta$,
+    $\gamma$, $\varepsilon$, $\Gamma_8$, $c_*$, $\lambda$, $\lambda_0$.
+\end{miniremark}

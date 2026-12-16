@@ -1,0 +1,69 @@
+The subproject Kolasinski2026hor of the repository formalises~\cite{Kolasinski2026hor}. The file
+\rc{Kolasinski2026hor/theories/MainTheorem.v} contains the Rocq theorem `mk2_1_1`, which
+formalises~\cite[1.1]{Kolasinski2026hor}: the support of a~stationary integral varifold in an~open
+subset of a~Euclidean space is covered, up to a~set of Hausdorff measure zero, by countably many
+submanifolds of class $(k,\alpha)$ for every positive integer~$k$ and $0 < \alpha < 1$, and by
+countably many smooth submanifolds. A~proof checked by Rocq establishes a~Rocq statement. Whether
+that statement expresses the corresponding item of the manuscript depends on the meaning of every
+declaration to which it refers, directly or through other declarations.
+
+This account lists three kinds of declarations. First, for each numbered item
+of~\cite{Kolasinski2026hor} other than a~miniremark, the declarations which formalise it.
+Second, the declarations of other subprojects which formalise results cited in sections 3--10
+of~\cite{Kolasinski2026hor} and to which the code of Kolasinski2026hor refers. Third, every
+definition, record, signature and statement to which a~listed declaration refers in its displayed
+text, directly or through other listed declarations. For a~lemma or a~theorem the displayed text
+is its statement; hence the references of its proof are not followed, and the results used in the
+proof of a~cited result are not listed. Definitions are followed down to the declarations of Rocq
+and of MathComp, which are collected in section~\ref{sec:external} without their definitions. The
+account lists @NITEMS@ declarations, taken from @NFILES@ source files of Kolasinski2026hor, of
+other subprojects of the repository and of the Federer library. No proof is reproduced.
+Section~\ref{sec:index} lists the items of the manuscript and the cited results together with the
+numbers of their declarations.
+
+This version of the account is of 14 December 2026. Every listed declaration is explained.
+Explanations written for the accounts of the anisotropic Michael--Simon inequality
+(\rc{DPGPR2026/blueprint/dgpr\_theorem\_1\_6\_statement.tex}) and of the local boundedness
+theorem for $H$-systems (\rc{Kolasinski2026hsys/blueprint/hsys\_theorem\_4\_7\_statement.tex})
+are reused for the declarations which this account shares with them, where the code is the same.
+The lists of section~\ref{sec:index} were computed from the names of the declarations and from
+the \rc{.glob} files: for an~item, the declarations named after the item which no other
+declaration of the same item uses or which a~declaration of another item uses, and the
+definitions of the definition items; for a~citation, the declarations of the cited work whose
+names carry its locator. They are provisional and are to be checked against the text
+of~\cite{Kolasinski2026hor}.
+
+The code is the text of the source files of this repository,
+extracted by a~program and not retyped. A~declaration is shown from its keyword to the full stop
+ending the statement; comments are removed. The layout differs from that of the source only in
+whitespace: each bracketed binder of a~header stands on a~line of its own, and in a~lemma or
+a~theorem a~line ends after each hypothesis. The references of each declaration were read from
+the \rc{.glob} files written by the Rocq compiler, which record for every identifier of a~source
+file the declaration it denotes; each \rc{.glob} file used records the digest of the current
+source file; those of fifty source files of Kolasinski2026hor were produced for this account by
+a~separate compilation. A~section variable or hypothesis used only in the proof of a~lemma, directly
+or through other declarations of its section, becomes a~hypothesis of the lemma when the section
+closes. It belongs therefore to the statement, and the context of the lemma shows it. The kernel traversal which
+checks the account of the Michael--Simon inequality against the Rocq kernel has not been run for
+this account, and the structure instances declared by \rc{HB.instance} are not listed.
+
+Each source file occupies one subsection. Declarations appear in the order of the file and are
+numbered; a~box with a~brown rule contains the code of a~declaration of more than three lines,
+and a~box with a~blue rule contains the part of the context of the file on which the following
+declarations depend: section variables, hypotheses and local abbreviations. The explanation of
+a~declaration or of a~part of the context is a~list; each item shows some lines of the code,
+labelled by their line numbers, and explains them. Code of at most three lines is shown only in
+its explanation. In the code, an~identifier printed in green denotes a~declaration of this
+account and is linked to it; an~identifier printed in brown belongs to Rocq or MathComp; a~grey
+identifier is a~local abbreviation; keywords are violet or blue. The lines after the explanation
+of a~declaration list the declarations to which it refers, including those reached through the
+context, and some of those referring to it. Section~\ref{sec:tree} displays the trees of
+references. A~declaration of the form \rc{Module Type} is the signature of a~sealed module: it
+lists objects and laws, and later files know the objects only through the laws. A~definition
+whose text ends with \rc{Defined} is given by a~proof script; it is shown in full, because the
+script contains the defining term.
+
+The explanations use the notation of~\cite{Federer1969}, which the manuscript follows. References
+to items of~\cite{Federer1969} and of the other cited works are those recorded in the comments of
+the source files. The explanation of a~sealed object says whether its laws determine it. Such
+remarks are observations made while preparing this account; they are not verified by Rocq.

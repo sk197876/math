@@ -158,7 +158,7 @@ class Node:
 def make_node(nid, full):
     """full=True: a declaration of a subproject (with proof references)."""
     mp = nid[0]; m = g.mod(mp)
-    n = Node(); n.id = nid; n.mp = mp; n.proof_refs = []; n.proof_lines = 0
+    n = Node(); n.id = nid; n.mp = mp; n.proof_refs = []; n.proof_lines = 0; n.ps = n.pe = None
     if nid[1] == 'SIG':
         a, b = cl.sig_block(m, nid[2])
         s, e = m.sents[a][0], m.sents[b][1]
@@ -187,6 +187,7 @@ def make_node(nid, full):
             ps, pe = m.sents[k][1], m.sents[j - 1][1]
             n.proof_refs = list(m.refs_in(ps, pe))
             n.proof_lines = m.src[ps:pe].count(b'\n')
+            n.ps, n.pe = ps, pe
         names = [d[4] for d in m.defs if s <= d[1] < e and d[0] not in ('binder', 'var', 'sec')]
         if t.startswith('HB.instance'):
             n.kind = 'inst'; n.name = 'HB.instance'
@@ -229,7 +230,7 @@ def build(treeset=None):
     tree = pickle.load(open(pkl, 'rb'))
     tnodes = tree['nodes']
     if treeset is None:
-        treeset = set(n for n, v in tnodes.items() if v['kind'] not in CTXKW)
+        treeset = set(n for n, v in tnodes.items() if v['kind'] not in CTXKW and n != cl.VROOT)
     for nid in treeset:
         if nid not in nodes:
             assert nid[0].split('.')[0] not in SUB, nid

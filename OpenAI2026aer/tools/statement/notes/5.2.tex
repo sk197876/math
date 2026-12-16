@@ -1,0 +1,89 @@
+%% key: OpenAI2026aer.ExcessRun :: aer_excess_run_exists
+%% item: Lemma 5.2
+\begin{miniremark}
+    In logarithmic time $t=\log s$, write $\ell_I(t)=2t-\log I(t)$ for the level
+    $a(s)=\log(s^2/I(s))$ of~\cite[Lemma~5.2]{OpenAI2026}. The
+    declaration~\ref{@aer_excess_run@} packages a terminal time $e$ and an envelope $I$ by the
+    conditions $a<e\le b$, $I(e)>0$, and
+    \begin{displaymath}
+        I(t)=\max\left\{e^{K(t-e)}I(e),
+            \sup\{e^{K(t-v)}A(v):t\le v\le e\}\right\}
+    \end{displaymath}
+    for every $t\in[a,e]$, with attainment of a nonendpoint maximiser and continuity of $I$.
+    Here the endpoint alternative includes the competitors later than $e$. The record also
+    requires $\ell_I(a)\le a_0+\log C$, $\ell_I(e)=T/2$, $a_0\le\ell_I(t)\le T/2$ and $t+r<b$
+    throughout $[a,e]$, together with
+    \begin{displaymath}
+        W(u)\le e^{K(u-t)}CI(t)
+        \quad \text{whenever $a\le t\le e$ and $t\le u\le b$}.
+    \end{displaymath}
+    The function $W$ corresponds to $v^2\tau_v$ in logarithmic coordinates, so this is the
+    dilation estimate of~\cite[(5.8)]{OpenAI2026}.
+
+    The theorem~\ref{@aer_excess_run_exists@} constructs such $e$ and $I$ under the following
+    hypotheses on the whole interval $[a,b]$. The parameters satisfy $a\le b$, $K\ge2$, $h>0$,
+    $C\ge1$, $a_0+\log C<T/2$ and $a_0\le T/2$, while $h\le e^{2b-T/2}$ and $A(b)\le h$. Both $A$
+    and $W$ are continuous, $A(t)\le W(t)\le e^{2t-a_0}$ for every $t\in[a,b]$, and
+    $W(a)=e^{2a-a_0}$. For every continuous future envelope $I_0$ of $A$ with exponent $K$ and
+    endpoint value $h$, and every $t\in[a,b]$ with $e^{2t-T/2}\le I_0(t)$, one assumes the room
+    condition $t+r<b$. Finally, if $e^{2t-T/2}\le W(t)$ and
+    \begin{displaymath}
+        W(u)\le e^{K(u-t)}W(t) \quad \text{for every $u\in[t,b]$},
+    \end{displaymath}
+    then $W(t)\le CA(t)$. No differentiability is needed for this existence theorem.
+\end{miniremark}
+
+\begin{miniremark}
+    The existence theorem represents the definition of the future envelope, the stopping at level
+    $T/2$ and the level and dilation estimates in Lemma~5.2 of the manuscript. With $t=\log s$ and
+    $v=\log u$, the weight $e^{K(t-v)}$ is $(s/u)^K$. The artificial endpoint value $h$ plays the
+    role of the second term in the manuscript's maximum. The proof stops at the first crossing,
+    although the record itself states only equality at the selected endpoint. The recorded lower
+    level $a\ge a_0$ is stronger than the manuscript's $a\ge a_0-O(1)$; together with
+    $\ell_I(a)\le a_0+\log C$ it gives the initial $O(1)$ comparison with an explicit constant.
+
+    The \rc{pay} hypothesis packages the decisive maximiser argument: at a future maximiser with
+    the lower mass benchmark and the free dilation inequality, one needs $W\le CA$. Thus the cell,
+    Gaussian-tail and negative-source calculations in the manuscript are inputs to the existence
+    theorem, not assertions proved again by its statement. Likewise the room condition is imposed
+    for every admissible envelope rather than derived from a particular varifold here.
+
+    The derivative assertions form the next layer of the encoding. The
+    records~\ref{@aer_excess_balance@} and~\ref{@aer_excess_path@} collect, respectively, the bank
+    $0\le Z\le A$ and its differentiated source and error equations, and the level, reset,
+    Lipschitz, scalar and transition estimates used on a later traversal. In the bank notation
+    $D,Y,H,J$ already contain the factor $s^2$. Its source is $f=2A-D-QY-J$, with error
+    $|dA-(2A-D+H)|\le J$.
+
+    The Gaussian theorem `aer_excess_gaussian` supplies the geometric identity behind this
+    bank. In radius coordinates it has the form
+    \begin{displaymath}
+        s\,\frac{\ud A}{\ud s}=2A-s^2D_s+s^2R_s+\mathrm{err},
+        \qquad s^2R_s\ge0,
+    \end{displaymath}
+    with $|\mathrm{err}|\le s^2\mathrm{price}$ after the geometric and cut-off errors have been
+    paid. The cut-off theorem `aer_excess_cutoff` supplies the uniform localisation used by
+    that statement, while `aer_excess_balance_slope` and `aer_excess_balance_order` retain the
+    radial margin and derive $0\le Z\le A$. The Lipschitz and reset fields of the path are supplied
+    by `aer_excess_envelope_speed`, `aer_excess_ratio_lipschitz` and `aer_excess_free_interval`.
+    Finally `aer_excess_regular_path` builds an actual `aer_excess_path` from a run, a bank, those
+    speed estimates and the reserve, scalar and initial-source hypotheses. The weighted scalar
+    estimate~\cite[(5.10)]{OpenAI2026} is one of the latter inputs; it is not a consequence of the
+    run existence theorem alone.
+\end{miniremark}
+
+\begin{miniremark}
+    All objects in the run theorem are ordinary real functions on the real line. Exponentials and
+    logarithms are total MathComp constructions, and positive endpoint floors make the logarithm
+    of $I$ meaningful on the run. The `aer_excess_envelope` predicate includes continuity and an
+    explicit attainment alternative, so no separate choice of a measurable maximiser is exposed
+    in the conclusion. `aer_excess_regular_path` weakens the run's lower level to $a_0/2$, which is
+    sufficient for its output record; this is a packaging convention rather than a new estimate.
+
+    The spatial measure and signed mass have been converted to real-valued functions of
+    logarithmic scale before this theorem is invoked. This differs from the Gaussian statement,
+    where measures have extended-real values and integrals use finite-real Radon evaluations and
+    totalised integrands. Derivatives there are with respect to the radius; the bank and path use
+    derivatives with respect to $t=\log s$. The enclosing records make this change of independent
+    variable explicit instead of silently identifying the two derivatives.
+\end{miniremark}

@@ -1,0 +1,490 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\subsection*{Separated configurations}
+\addcontentsline{toc}{subsection}{Separated configurations}
+\begin{miniremark}\label{ct:new-matching}
+The signed estimate \ref{sx:signed} is used only at smaller integers in
+this subsection.  Separation refers to the scaled normal coordinates;
+the integrands defining $\Lambda$ continue to use physical units.
+In this subsection write $z=\zeta=z_{\rm phys}/l$, in the root chart;
+these height coordinates remain fixed at all recursive nodes.
+
+For two lists $\mathcal A=\{a_1,\ldots,a_Q\}$ and
+$\mathcal B=\{b_1,\ldots,b_Q\}$, write
+\[
+ d_\infty(\mathcal A,\mathcal B)
+ =\min_{\sigma\in\operatorname{Sym}(Q)}\max_{1\le j\le Q}|a_j-b_{\sigma(j)}|.
+\]
+Thus repetitions are distinct entries in a matching. Choose once
+$0<r_{\rm maj}<1$ so that the fixed enlargements needed first to select
+the integer by \ref{lt:scalar} and then to apply \ref{lt:config} on
+the inner ball $B_{r_{\rm maj}}$ lie in $B_4$.
+The corresponding inner ball of a work ball $B_r(y)$ is
+$B_{r_{\rm maj}r}(y)$.
+
+We use comparison chains whose work radii change by factors at most two
+and whose centre steps are at most one quarter of the smaller inner
+radius. For adjacent inner balls $B,B'$, these choices give a fixed
+$\vartheta_{\rm ov}>0$ such that
+\begin{equation}\label{eq:ct:majority-overlap}
+ \operatorname{vol}_S(B\cap B')\ge
+ \vartheta_{\rm ov}\bigl(\operatorname{vol}_S(B)+\operatorname{vol}_S(B')\bigr).
+\end{equation}
+Indeed their intersection contains a ball of a fixed fraction of the
+smaller radius, and their radii are comparable. Fix
+$0<\delta_{\rm maj}<\vartheta_{\rm ov}$, and let $C_{\rm maj}$ be a fixed
+constant valid in \ref{lt:config} for this exceptional proportion and
+the finitely many fixed enlargements used below. Every auxiliary
+configuration below uses this same exceptional proportion. The corresponding
+smallness threshold in \ref{lt:config} is therefore fixed before $\parT{}$;
+the local bounds used to select these configurations tend to zero with $\parT{}$.
+
+Suppose $s^{-\vdim{}}\tau(B_{cs}(x))\le d_{\rm loc}$ on a ball and its required
+fixed enlargement. A \emph{majority configuration} on $B_s(x)$ is a list
+of $Q$ heights such that, outside a set of base volume at most
+$\delta_{\rm maj}\operatorname{vol}_S(B_s(x))$, each fibre has exactly $Q$ projection
+entries and these entries match the list within
+$C_{\rm maj}s\sqrt{d_{\rm loc}}$. The projection entries repeat each
+spatial point according to its integer multiplicity. If majority
+configurations $\mathcal A,\mathcal B$ on adjacent balls of radii $s,t$
+have local upper bounds $d_s,d_t$, then
+\begin{equation}\label{eq:ct:majority-matching}
+ d_\infty(\mathcal A,\mathcal B)
+ \le C_{\rm maj}\bigl(s\sqrt{d_s}+t\sqrt{d_t}\bigr).
+\end{equation}
+In fact, \eqref{eq:ct:majority-overlap} leaves a fibre outside both
+exceptional sets. Composing its two matchings proves the estimate,
+including repetitions.
+
+At the root the inner ball is $B_{r_{\rm maj}}$ and
+$d_{\rm loc}=r_{\rm maj}^{-\vdim{}}d$, so its matching error is a fixed
+multiple of $\sqrt d$. The majority property itself imposes no condition
+on exceptional fibres; their contribution remains in the global $\tau$
+budget. A partition of a list's entries into groups is separated by
+$\delta$ if different groups have mutual distance at least $\delta$.
+Identical list entries therefore belong to the same group when $\delta>0$.
+\end{miniremark}
+
+\begin{miniremark}
+The induction is on the reference multiplicity. On a small ball disjoint open sets in the normal space separate stationary restrictions. On a larger ball the contact measure selects smaller balls. Varying the stopping thresholds before choosing the contact measure bounds the sum of their budgets. Throughout the recursion the initial list determines the region on which the additional tilt is charged.
+\end{miniremark}
+
+\begin{proposition}[{\cite[Proposition~4.3]{OpenAI2026}}]
+\label{ct:separated}
+Fix $Q>1$ and assume \ref{sx:signed} for every integer $1\le q<Q$.
+For each fixed $P>0$ there are constants $C_Q,C_S$ and a function
+$b=b_Q$ satisfying
+\begin{equation}\label{eq:ct:b-choice}
+ b(\parT)\ge(\log \parT)^{201},\qquad \lim_{\parT\to\infty}\frac{\log b(\parT)}{\log\parT}=0,\qquad
+ \rateF{Q-1}(b(\parT{})/2)\ge(\log \parT{})^3
+\end{equation}
+such that the following holds.  Under the hypotheses of
+\ref{sx:signed}, let $\mathcal A=\{a_1,\ldots,a_Q\}$ be any majority
+configuration on $B_{r_{\rm maj}}$ with local upper bound
+$d_{\rm loc}=r_{\rm maj}^{-\vdim{}}d$, and suppose it has a partition into at least two
+nonempty groups separated by
+$10S(\parT{})\sqrt d$, where
+\[
+ S(\parT{})=e^{C_Sb(\parT{})},\qquad c(\parT{})=\frac{(\log \parT{})^2}{\parT{}}.
+\]
+Let $D_{\rm far}$ be the projection of tilt restricted to
+$\{\dist(z,\mathcal A)>S(\parT{})\sqrt d\}$.  Then every nonnegative weight
+$w\le1$, supported in $B_1$ with $\Lip w\le1$, satisfies
+\begin{equation}\label{eq:ct:separated-estimate}
+ \int w\,\ud\bigl(L-C_Q\Lambda+c(\parT{})D_{\rm far}\bigr)
+ \le \parT{}^{-P}d.
+\end{equation}
+The statement holds on other fixed interior balls after rescaling.
+Polynomial factors in the Lipschitz norm or the enlargement of a
+Gaussian working ball can be allowed by increasing $P,C_S$ and the
+fixed constants.
+\end{proposition}
+
+\begin{proof}
+After extending $\rateF{Q-1}$ monotonically over a fixed
+initial interval, take
+\[
+ b(\parT{})=1+(\log \parT{})^{201}
+       +4\rateF{Q-1}^{-1}((\log \parT{})^3).
+\]
+The definition of the iterated exponentials gives
+$\log(\rateF{Q-1}^{-1}((\log\parT)^3))/\log\parT\to0$, and this choice has
+\eqref{eq:ct:b-choice}.  All changes of $b$ below are by fixed constants
+or an additional fixed power of $\log \parT{}$.
+
+Choose a fixed integer $N>P+10$, increasing it later if necessary, and
+then choose a fixed $J_0$ sufficiently large in terms of $\vdim,\adim,Q,N$.
+In particular require
+\begin{equation}\label{eq:ct:J-choice}
+ J_0>4N(\vdim{}+2)+100,
+\end{equation}
+and enlarge $J_0$ to exceed all fixed polynomial density losses in the
+cell constructions below.  Set
+\begin{equation}\label{eq:ct:recursion-parameters}
+ \eta=\parT{}^{-N},\quad \varepsilon=\frac{(\log \parT{})^{60}}{\parT{}},\quad
+ r_b=\sqrt d\,e^{3b},\quad j_0=\lceil10N\log \parT{}\rceil,
+ \quad E_j(t)=\parT{}^{J_0(j+1)}d\,t^{-2-\varepsilon}.
+\end{equation}
+The parameter $\parT{}$, the original configuration $\mathcal A$, and the
+measure $D_{\rm far}$ remain fixed throughout the finite recursion.
+They are never recomputed at a child node.
+
+Two elementary parameter bounds will be used repeatedly.  With
+$\ell_\parT{}=\log \parT{}$, direct substitution gives
+\begin{equation}\label{eq:ct:small-envelope}
+ \log E_{2j_0+4}(r_b/\parT{}^4)
+ =-6b+\tfrac12\ell_\parT{}^{60}-3\varepsilon b
+       +\big(J_0(2j_0+5)+4(2+\varepsilon)\big)\ell_\parT{}
+ <-2b.
+\end{equation}
+Also, for $i\le j_0$,
+\begin{equation}\label{eq:ct:motion-budget}
+ v\sqrt{E_{2i+1}(v)}
+ =\sqrt d\,\parT{}^{J_0(i+1)}v^{-\varepsilon/2}.
+\end{equation}
+For $v\ge cr_b/\parT{}^2$, the logarithm of the factor multiplying $\sqrt d$
+is bounded by $C_{J_0,N}((\log\parT)^2+(\log\parT)^{60})$. Consequently at most $C\parT$
+such increments, even with any fixed polynomial loss in $\parT{}$, sum to
+less than $e^b\sqrt d$.  Hence the separation
+$e^{C_Sb}\sqrt d$ survives every generation.
+
+At generation $i$ a node consists of a ball $B_{4R}(x_*)$ with
+\begin{equation}\label{eq:ct:node-hypotheses}
+ \tau(B_{4R}(x_*))\le C R^\vdim{}E_{2i}(R),\qquad
+ R\ge cr_b/\parT{}^2,
+\end{equation}
+and a majority configuration $\mathcal A_R$ on
+$B_{r_{\rm maj}R}(x_*)$, with local upper bound
+$C r_{\rm maj}^{-\vdim{}}E_{2i}(R)$, satisfying
+\[
+ d_\infty(\mathcal A_R,\mathcal A)\le(i+1)e^b\sqrt d.
+\]
+The integer is $Q$ on the balls constructing the node; the small-density
+and overlap checks below establish this before their configurations are
+selected. We estimate all weights
+$0\le w\le1$, $\Lip w\le R^{-1}$, supported in $B_R(x_*)$.
+Write
+\[
+ L'=L-C_Q\Lambda+c(\parT{})D_{\rm far},\qquad
+ \mathcal N_R=\tau(B_{4R}(x_*))+dR^\vdim{}.
+\]
+We prove, by downward induction on $i$, that
+\begin{equation}\label{eq:ct:node-conclusion}
+ \int w\,\ud L'\le p_i\mathcal N_R,
+ \qquad p_{j_0}=C_*,\qquad
+ p_i=C\eta+\tfrac12p_{i+1}.
+\end{equation}
+Here $C_*,C$ are fixed, independent of $i$ and $\parT{}$.  The last-generation
+bound follows at once from $|L'|\le C\tau$.  Initialisation at $R=1$
+follows from $\tau(B_4)\le d$ and the given configuration.
+
+Suppose first that $R\le \parT{}^{10N}r_b$, and put $E=E_{2i}(R)<1$,
+as follows from \eqref{eq:ct:small-envelope}.
+Cover $B_{2R}(x_*)$ by a fixed finite number of balls of radius
+$\sigma R$, including the concentric ball, where the fixed $\sigma>0$
+is small enough that every
+fixed enlargement needed for scalar selection and then for the support
+estimate in \ref{lt:config} lies in $B_{4R}(x_*)$, and the scalar
+enlargement of the concentric ball lies in $B_{2R}(x_*)$.
+Their normalised $\tau$ is at most $CE$.
+The normalised smooth mass averages therefore differ from $Q$ by
+at most $CE<1/4$, so \ref{lt:scalar} selects $Q$ on these balls.
+On each choose the joint configuration in \ref{lt:config} with
+exceptional proportion $\delta_{\rm maj}$, retaining its majority property
+and using its all-support bound with a fixed
+$0<\beta<\min\{1/2,1/\vdim{}\}$. Its local upper bound is $CE\le C\exp(-2b)$.
+Connect it to $\mathcal A_R$ by a fixed chain satisfying
+\ref{ct:new-matching}\eqref{eq:ct:majority-overlap}. The intermediate balls have the same
+$CE\le C\exp(-2b)$ upper bound, and the same smooth mass test selects $Q$ there.
+Equation \ref{ct:new-matching}\eqref{eq:ct:majority-matching}
+bounds this change by $CR\sqrt E$, while the support bound is $CRE^\beta$.
+Consequently all support heights over $B_{2R}(x_*)$ satisfy
+\begin{equation}\label{eq:ct:bottom-sup}
+ \begin{split}
+ \dist(z,\mathcal A)
+ &\le (i+1)e^b\sqrt d+CR\sqrt E+CRE^\beta\\
+ &\le (i+1)e^b\sqrt d+C R E_{2i}(R)^\beta
+ \le e^{C'b}\sqrt d
+ \end{split}
+\end{equation}
+for a fixed $C'$. The second line uses $\beta<1/2$ and $E<1$.
+To see the last bound without a
+hidden scale restriction, write $R=\sqrt d\,e^{3b}\parT{}^\theta$, where
+$-3\le\theta\le10N$, and substitute in $RE_{2i}(R)^\beta$;
+its logarithm after division by $\sqrt d$ is bounded above by $C'b$
+using \eqref{eq:ct:small-envelope}.  Choose $C_S>C'+10$.
+For a root group $\mathcal A_g$, put
+\[
+ \mathcal O_g=\{z:\dist(z,\mathcal A_g)<2S(\parT{})\sqrt d\}.
+\]
+For large $\parT{}$, \eqref{eq:ct:bottom-sup} puts all the support over $B_{2R}$
+inside the smaller regions with radius $S(\parT{})\sqrt d$. The regions
+$\mathcal O_g$ are disjoint, since the root group gap is
+$10S(\parT{})\sqrt d$. Thus there is an open height gap around each group's
+support, and no far energy in this interior region.
+
+For each group, restrict
+the varifold over $B_{2R}(x_*)$ to $\{z\in\mathcal O_g\}$. Choose a
+smooth height cut-off equal to one near the smaller region of radius
+$S(\parT{})\sqrt d$ around $\mathcal A_g$ and zero outside $\mathcal O_g$.
+Its derivative vanishes near the entire support over $B_{2R}(x_*)$.
+Multiplying any ambient test field with compact base support there by
+this cut-off proves stationarity of the restriction. It keeps every
+included spatial point with
+its entire integer multiplicity, including on exceptional fibres.
+On a majority fibre of one of the local configurations, its matching
+to the fixed root list moves each entry by at most
+$(i+1)e^b\sqrt d+CR\sqrt E\le S(\parT)\sqrt d/2$. An entry matched to
+$\mathcal A_g$ therefore lies in $\mathcal O_g$. If two copies of one
+spatial point were matched to different root groups, their two root
+entries would be separated by at most twice this error, less than
+$10S(\parT{})\sqrt d$ for large $\parT{}$, contrary to the separation.
+Each group's projection count on that fibre is thus
+the number $q_g$ of entries in its root group, including repetitions.
+Since there are at least two nonempty groups,
+$1\le q_g<Q$ and $\sum_gq_g=Q$. To specify the individual energy budgets,
+take a finite nonnegative partition of the weight on balls
+$B_{r_\alpha}(y_\alpha)$, with $r_\alpha=cR$ for a sufficiently small
+fixed $c$, and $B_{8r_\alpha}(y_\alpha)\subset B_{2R}(x_*)$.
+These enlarged balls have bounded overlap. For each stationary
+restriction, its normalised projected mass is bounded by the normalised total
+mass, and its normalised $D+\Lambda$ is at most $CE\le C e^{-2b}$. Apply
+\ref{lt:scalar} with its initial intermediate ball equal to the
+concentric majority ball above. Its selected integer is $q_g$ by
+intersection with the group majority set there. Connect this ball to
+the intermediate balls for the scalar applications on
+$B_{4r_\alpha}(y_\alpha)$ by a fixed finite chain of comparable
+interior balls with the positive overlap in \ref{ct:new-matching}\eqref{eq:ct:majority-overlap}.
+The scalar count exceptions on each intermediate ball have relative
+volume at most $CE$, smaller than the fixed overlap for
+large $\parT{}$; on a remaining fibre the two selected integers coincide.
+Thus $q_g$ is identified and propagated before the mass defect of the
+restriction is estimated.
+
+Write $\mu_g$ for the mass measure of the restriction and $D_g,\Lambda_g$
+for its projected energy measures. Now set
+$M_g=\pi_\#\mu_g-q_g\operatorname{vol}_S$ and $\tau_g=|M_g|+D_g+\Lambda_g$.
+The scalar estimate with interior
+room now gives
+\[
+ \tau_g(B_{4r_\alpha}(y_\alpha))
+ \le C_s(D_g+\Lambda_g)(B_{8r_\alpha}(y_\alpha)).
+\]
+Define the parameter for the lower-integer application of \ref{sx:signed} by
+\begin{equation}\label{eq:ct:group-budget}
+ d_{g\alpha}=\max\left\{d,
+ C_s r_\alpha^{-\vdim{}}(D_g+\Lambda_g)
+                  (B_{8r_\alpha}(y_\alpha))\right\},
+ \qquad \parT{}_{g\alpha}=-\log d_{g\alpha}.
+\end{equation}
+Increasing the fixed $C_s$ if necessary supplies the required bound
+for $\tau_g$ on each rescaled $B_4$.  Moreover
+\begin{equation}\label{eq:ct:group-budget-sum}
+ \sum_{g,\alpha}d_{g\alpha}r_\alpha^\vdim{}
+ \le C\bigl((D+\Lambda)(B_{4R})+dR^\vdim{}\bigr)
+ \le C\mathcal N_R.
+\end{equation}
+Here the group energies add exactly on their separated region, and
+the enlarged base balls have bounded overlap.  Individual mass defects
+have been estimated by \ref{lt:scalar}, rather than by splitting
+$\|M\|$.  The parameters satisfy
+\begin{equation}\label{eq:ct:child-parameter}
+ b/2\le \parT{}_{g\alpha}\le \parT{}.
+\end{equation}
+Indeed $d\le d_{g\alpha}\le d+C E_{2i}(R)$, and
+\eqref{eq:ct:small-envelope} absorbs the fixed constants.  Physical
+radii only decrease, and physical heights are unchanged, so the
+curvature hypothesis follows from the original one.  Apply
+\ref{sx:signed} at $q_g$ to the partition weights normalised by a
+fixed constant.
+Taking $C_Q$ at
+least as large as the finitely many constants for $q<Q$, summing the
+lower-integer conclusions with \eqref{eq:ct:group-budget-sum} gives a bound of
+$C\exp(-(\log\parT)^3)\mathcal N_R$.  Indeed
+$\rateF{q}(\parT{}_{g\alpha})\ge \rateF{Q-1}(b/2)\ge(\log \parT{})^3$ for large $\parT{}$.
+This argument also applies to the small cells used at a bottom contact.
+
+Now assume $R>\parT{}^{10N}r_b$.  Use periodic measures with period $CR$ in each coordinate, placing $B_{4R}(x_*)$ in the interior of a fundamental cube as in~\ref{ct:new-conventions}.  Put
+\[
+ \nu=\tau|_{B_{4R}(x_*)}+d\,\ud y,
+ \qquad \rho=\parT{}^{-4N}R.
+\]
+Its total mass is comparable to $\mathcal N_R$.  If
+$f=wL'-\eta\nu$ has nonpositive integral there is nothing to prove.
+Otherwise apply \ref{ct:contact} with bottom $r_b$ and dyadic test
+scales $t\in[r_b,\rho]$, using
+\begin{equation}\label{eq:ct:stopping-q}
+ q_t(x)=\frac{(\tau|_{B_{4R}(x_*)})_t(x)}{E_{2i+1}(t)},
+ \qquad q_t(x)\le\lambda_t,\quad 1\le\lambda_t\le2.
+\end{equation}
+The thresholds will be chosen later.  There are at most $1+\log(\rho/r_b)/\log 2$ test scales, hence at most $C\parT$.
+The masses on this cube satisfy the growth condition in
+\ref{ct:localization}, because
+$\mathcal N_R/(dR^\vdim{})\le\exp(C\parT)$ by
+\eqref{eq:ct:node-hypotheses}.  Also
+$\rho/R=\parT{}^{-4N}\le c\eta^2/\parT^2$.
+
+For every contact $(x,s_0)$, localisation places $x$ in the interior
+support region.  Gaussian comparison between successive dyadic scales,
+and the non-strict tests at larger scales, give
+\begin{equation}\label{eq:ct:contact-envelope}
+ \tau_v(x)\le C E_{2i+1}(v)\qquad\text{for $s_0\le v\le\rho$}.
+\end{equation}
+Here and below the measure in this display is the node restriction.
+At the current mesh scale its value is bounded by the next larger
+scale.  At the top use the node's total mass.  In fact, for
+$v\ge\rho/16$,
+\[
+ q_v(x)\le C \parT{}^{-J_0}(R/v)^{\vdim{}-2-\varepsilon}
+ \le C \parT{}^{-J_0+4N\max(\vdim{}-2,0)}.
+\]
+Thus all top tests hold strictly, and every scale with $q_v\ge1$
+lies below $\rho/16$, leaving a fixed outward interval below $\rho$.
+
+If $s_0>r_b$, the boundary description
+\ref{ct:new-mesh}\eqref{eq:ct:mesh-domain} supplies a mesh scale $v_1\ge s_0$ with
+$q_{v_1}(x)\ge1$.  Either it is a current hit, or it is a larger scale
+with $q_{v_1}(x)=\lambda_{v_1}$.  In the latter case every still larger
+test satisfies its continuation inequality.  This follows directly
+from the finite intersection: away from the bottom, if there were no
+current obstruction and every relevant larger test were strict, a
+space--scale neighbourhood would belong to $\mathcal D$.
+
+We show that no such $v_1$ can satisfy
+$v_1/s_0\le(\log \parT{})^{20}$.  All the following estimates are on this
+one outward vertical.  Put
+\[
+ I_1=v_1^2E_{2i+1}(v_1),\qquad A(v)=v^2M_v(x),\qquad
+ Z(s)=\int_{s_0}^s v^2(L'-\tfrac\eta4\nu)_v(x)\,\ud\log v.
+\]
+By \ref{ct:localization}, $Z\ge0$ and $A(s_0)\ge0$; the latter
+uses $c(\parT{})<1$ and $L'=2M-D-C_Q\Lambda+c(\parT{})D_{\rm far}$.
+The envelope gives
+\begin{equation}\label{eq:ct:nearhit-cost}
+ \int_{s_0}^{\rho}v^2D_v\,\ud\log v
+ \le \frac{C I_1}{\varepsilon}
+          (v_1/s_0)^\varepsilon
+ \le \frac{C I_1}{\varepsilon},
+ \qquad \frac{c(\parT{})}\varepsilon=(\log \parT{})^{-58}.
+\end{equation}
+In particular the adverse $c(\parT{})D_{\rm far}$ term is small enough for
+the logarithmic losses below.
+
+At $v_1$, and on its fixed outward dilations, the scalar estimate is
+available in weighted form:
+\begin{equation}\label{eq:ct:nearhit-scalar}
+ \|M\|_{v_1}\le C(D+\Lambda)_{v_1}+\parT^{-1}E_{2i+1}(v_1).
+\end{equation}
+Here are the raw density and integer checks, also needed for the
+children below.  For $s\in[s_0,\rho]$ and
+$U=1+|y-x|/s\le C\sqrt \parT{}$, put $r=cs/U$ with a small fixed $c$.
+All required fixed enlargements $B_{Lr}(y)$ lie in $B_{2R}(x_*)$:
+$x\in B_R(x_*)$ and $C\sqrt{\parT}\,\rho\le R/4$.  Choose
+$a=C_1Us$ so that $G_a(x-z)\ge c_1a^{-\vdim{}}$ on these enlarged balls.
+If $a\le\rho$, positivity and the envelope give
+\[
+ r^{-\vdim{}}\tau(B_{Lr}(y))
+ \le C(a/r)^\vdim{} E_{2i+1}(a)
+ \le C U^{2\vdim{}-2-\varepsilon}E_{2i+1}(s).
+\]
+If $a>\rho$, use the node total instead.  Dividing by
+$E_{2i+1}(s)$ gives the bound
+\[
+ C \parT{}^{-J_0}U^\vdim{}(R/s)^{\vdim{}-2-\varepsilon}
+ \le C \parT{}^{-J_0+4N\max(\vdim{}-2,0)}
+             U^{\vdim{}+\max(\vdim{}-2,0)}\le C.
+\]
+In the middle inequality a negative exponent of $R/s$ is discarded;
+for a positive exponent use $R/s\le C U \parT{}^{4N}$.
+Consequently, in both cases,
+\begin{equation}\label{eq:ct:cell-density}
+ r^{-\vdim{}}\tau(B_{Lr}(y))
+ \le C \parT{}^{\max(\vdim{}-1,0)}E_{2i+1}(s)\le C e^{-b}.
+\end{equation}
+Since $\tau$ includes $\|M\|=|\pi_\#\mu-Q\operatorname{vol}_S|$, choose a fixed
+nonnegative smooth mass test on this enlarged ball, normalised to
+reference integral one and with bounded scaled derivatives.  Its
+average differs from $Q$ by at most the right side times a fixed
+constant, hence by less than $1/4$.  This identifies $Q$ directly
+in \ref{lt:scalar}, and also
+provides its mass and energy hypotheses.  Apply \ref{lt:scalar} at $s=v_1$
+on a cover by these cells and sum with the comparable Gaussian
+weights, as in \ref{lt:weightedballs}.  The cut-off at
+$C\sqrt \parT{}\,v_1$ has arbitrarily small exponential tail for a large
+fixed $C$, using the node total and $v_1\ge r_b$.
+
+The identity in \ref{lt:gaussian}, integrated using the nonnegative
+bank $Z$, gives
+\begin{equation}\label{eq:ct:nearhit-bank}
+ A(s)\ge A(s_0)+\int_{s_0}^s v^2R_v\,\ud\log v+Z(s)
+             -C(\log \parT{})^{-58}I_1,
+ \qquad s_0\le s\le\rho.
+\end{equation}
+The geometric errors are absorbed by part of the remaining margin
+$\eta\nu/4$: on $|u|\le \parT{}$ they carry the factor
+$Ce^{-\kappa \parT{}}(1+\parT^2)\le\eta/16$, and the tails are negligible under
+\eqref{eq:ct:contact-envelope} and the node total.  The nonnegative
+$C_Q\Lambda$ term has been discarded.
+
+There is a fixed $c_1>0$ such that $A(v_1)\ge c_1I_1$.
+This includes a current hit with $q_{v_1}>\lambda_{v_1}$: although
+its current test is omitted, the next larger mesh scale $t_+\le2v_1$
+obeys $\tau_{t_+}\le2E_{2i+1}(t_+)$, and
+$G_{v_1}\le(t_+/v_1)^\vdim{}G_{t_+}$ bounds its current average.
+Only $q_{v_1}\ge1$ is needed for the lower bound.
+
+For an explicit cumulative-sign argument, fix $C_Q\ge1$ first and
+let $C_s$ be the constant in \eqref{eq:ct:nearhit-scalar}.  Write
+$E_1=E_{2i+1}(v_1)$ and take $\parT{}$ large enough that its tail is at
+most $E_1/2$ and $c(\parT{})\le1/2$.  Then
+\[
+ (D+\Lambda)_{v_1}\ge\alpha E_1,
+ \qquad \alpha=\frac{1}{2(C_s+1)}.
+\]
+If $A(v_1)\le c_1I_1$ with $c_1\le\alpha/8$, then
+$L'_{v_1}\le2c_1E_1-(D+\Lambda)_{v_1}/2\le-\beta E_1$,
+where $\beta=\alpha/4$.  For
+$v\in[v_1,2^{1/4}v_1]$, differentiating the fixed source $L'$
+and dominating $|\dot G_v|$ by $CG_{2v}$ gives
+$|\dot L'_v|\le K_1E_1$.  The constant $K_1$ is fixed after $C_Q$;
+the envelope at $2v$ follows from strictly larger mesh tests, and
+$v_1<\rho/16$ leaves room.  In particular this estimate does not
+use the omitted current test or differentiate the fixed far cut-off.
+Choose
+\[
+ \theta=\min\{\tfrac14\log2,\beta/(2K_1)\},\qquad
+ \gamma=\beta\theta/2,\qquad
+ 0<c_1\le\min\{\alpha/8,\gamma/4\}.
+\]
+On $[v_1,e^\theta v_1]$ one has $L'_v\le-\beta E_1/2$,
+hence $\dot Z\le-\beta I_1/2$.  Nonnegativity of $Z$ at the
+right endpoint gives $Z(v_1)\ge\gamma I_1$.
+Finally take $\parT{}$ large enough that the error in
+\eqref{eq:ct:nearhit-bank} is at most $\gamma I_1/2$.
+That inequality at $v_1$ yields $A(v_1)\ge\gamma I_1/2>c_1I_1$,
+a contradiction.  All constants were fixed before this last largeness
+threshold; only the cumulative sign of $Z$ was used at later scales.
+
+The upper differential inequality
+$\dot A\le2A+v^2R_v+$ absorbed errors, again from
+\ref{lt:gaussian}, and $v_1/s_0\le(\log \parT{})^{20}$ now yield
+\begin{equation}\label{eq:ct:nearhit-surplus}
+ A(s_0)+\int_{s_0}^{v_1}v^2R_v\,\ud\log v
+ \ge c(\log \parT{})^{-40}I_1.
+\end{equation}
+One may retain the geometric error explicitly in the integrating
+factor formula: divided by $I_1$ it is bounded by
+$C_1e^{-\kappa\parT}\parT^C/\varepsilon$, hence smaller than every fixed
+inverse power of $\log \parT{}$.  Inserting
+\eqref{eq:ct:nearhit-surplus} in \eqref{eq:ct:nearhit-bank} at $\rho$
+gives $A(\rho)\ge c(\log \parT{})^{-40}I_1$.  On the other hand the
+node mass gives
+\[
+ A(\rho)\le C\rho^2(R/\rho)^\vdim{} E_{2i}(R)
+   = C \parT{}^{J_0(2i+1)+4N(\vdim{}-2)}dR^{-\varepsilon},
+ \qquad I_1=\parT{}^{J_0(2i+2)}dv_1^{-\varepsilon}.
+\]
+The ratio of the upper bound to $I_1$ is at most
+$C\parT{}^{-J_0+4N(\vdim{}-2)}$, contradicting \eqref{eq:ct:J-choice}.
+This excludes current hits and all side equalities within the stated
+logarithmic factor.

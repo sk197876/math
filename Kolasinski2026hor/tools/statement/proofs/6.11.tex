@@ -1,0 +1,26 @@
+%% proof: 6.11
+%% decls: MK2.DirichletLoneEstimate :: mk2_6_11_lone_estimate
+The reduction to $a = 0$ and $r = 1$ is carried out explicitly: `mk2_6_11_lone_estimate_nondecreasing`
+transports $u$, $A$ and the negative norm to the unit ball and calls
+`mk2_6_11_unit_ball_lone_estimate`. The hypothesis $\| A(x) - \Upsilon \| \leq \varepsilon$ almost
+everywhere is upgraded to every point by the Lipschitz continuity of~$A$
+(`mk2_6_11_pointwise_coefficient_smallness`), and the coefficients $A_t$ are given Borel
+representatives (`mk2_6_11_borel_coefficient_path`).
+
+The estimates (1)--(5) use results formalised in other subprojects: (1) comes
+from~\cite[Lemma~7.6]{Menne2012a} (`menne_7_6_unit_ball_laplace_adjoint`); (2) is
+`mk2_6_11_path_perturbation_estimate`; (3) comes from~\cite[Theorem~3.2]{Menne2013}
+(`menne_3_2_unit_ball_gradient_apriori`) and~\cite[(7.44)]{Gilbarg2001}
+(`gt_7_44_sobolev_zero_trace_poincare`). The absorption giving~(4) is
+`mk2_6_11_second_derivative_absorption`, and the method of continuity is the abstract
+`mk2_6_11_continuation`, applied in `mk2_6_11_unit_ball_signed_dirichlet_path`, which solves $S_t(z)
+= \theta$ for $\theta \in \Lp{p}(U,\R^{n-d})$ with the bound~(4). Inequality~(5) applies~\cite[Theorem~7.26(ii)]{Gilbarg2001}
+(`gt_7_26_weak_ball_essential_value_bound`), and the test functions~$\eta_i$ come from the
+approximation in the proof of~\cite[Lemma~7.8]{Menne2012a} (`mk2_6_11_adjoint_regularized_tests`).
+The pairing estimate is `mk2_6_11_lone_adjoint_pairing`.
+
+The final duality follows the manuscript: it uses bounded nonnegative functions~$f$ with
+$\norm{f}{p}{U} \leq 1$ and vector tests $\theta$ with $|\theta| \leq f$ and $\theta \bullet u = f
+|u|$ (`mk2_6_11_bounded_polar_test`). The bound on $\int f |u| \ud \LM^d$ yields
+$\norm{u}{q}{U}$ by truncation and then $\norm{u}{1}{U}$ by H\"older's inequality
+(`mk2_6_11_lone_bound_from_bounded_adjoint_tests`).

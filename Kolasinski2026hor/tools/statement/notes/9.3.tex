@@ -1,0 +1,139 @@
+%% key: MK2.ComparisonFibreTiltAlmostEverywhere :: mk2_9_3_projected_high_tilt
+%% item: Lemma 9.3
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the corollary~\ref{@mk2_9_3_projected_high_tilt@}
+    reads as follows, for every field of real numbers \rc{R}, all natural numbers $m$, $l$
+    and~$Q$, and every countable type~$J$. Let $d = m+1$ and $n = d+l$. Suppose $T \in
+    \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$ and $\im q^*
+    = T^\perp$, as in~\cite[8.2(b)]{Kolasinski2026hor}. Suppose $Q > 0$, $A \subseteq W
+    \subseteq \R^d$, $A$ is $\LM^d$~measurable, $f : \R^d \to \qspace_Q(\R^l)$, and, for $t \in
+    J$, $D_t \subseteq A$ is $\LM^d$~measurable and $u_t : \R^d \to \R^l$ satisfies $\Lip u_t
+    \le 1/2$. Suppose
+    \begin{gather}
+        u_t(x) \in \spt \|f(x)\| \quad \text{whenever $t \in J$ and $x \in D_t$} \,,
+        \\
+        \HM^0 \bigl( J \cap \{ t : x \in D_t ,\, u_t(x) = y \} \bigr) = \density^0(\|f(x)\|,y)
+        \quad \text{for $x \in A$ and $y \in \R^l$} \,.
+    \end{gather}
+    Suppose $v : \R^d \to \R^l$ and $\uD v : \R^d \to \Hom(\R^d,\R^l)$ are functions such that,
+    for $x \in W$, the point~$x$ is an~interior point of~$W$ and $\uD v(x)$ is the differential
+    of $v|W$ at~$x$ in the sense of~\cite[3.1.1]{Federer1969}. Suppose $M : \R^d \to
+    \grass{n}{d}$ satisfies
+    \begin{displaymath}
+        \| \uD v(x) \| \le 1/2 \,, \qquad M(x) = \im \bigl( p^* + q^* \circ \uD v(x) \bigr)
+        \quad \text{for $x \in A$} \,.
+    \end{displaymath}
+    Let $k(x) = (\trans{-v(x)})_{\#} f(x)$ for $x \in \R^d$, let $N = \{ p^*(x) + q^*(y) : x
+    \in A ,\, y \in \spt \|f(x)\| \}$, and let $P$ be the set of $a \in A$ for which there are
+    $b_1, \ldots, b_Q \in \R^l$ and $F_1, \ldots, F_Q \in \Hom(\R^d,\R^l)$ such that the
+    affine map $g = [ \R^d \ni x \mapsto \textsum{i=1}{Q} \boldsymbol{[} b_i + F_i(x)
+    \boldsymbol{]} ]$ satisfies
+    \begin{displaymath}
+        \mathop{\mathrm{ap}\,\lim}_{x \to a} \mathscr{G}(k(x),g(x-a)) / |x-a| = 0 \,, \qquad
+        \inf_{\rho > 0} \sup \bigl\{ \mathscr{G}(g(x),g(0)) / |x| : 0 < |x| < \rho \bigr\} > r \,,
+    \end{displaymath}
+    the approximate limit being taken over $x \in A \without \{a\}$, with respect to~$\LM^d$.
+    Then, whenever $0 < r < \infty$,
+    \begin{displaymath}
+        \LM^d \bigl( P \without p \lIm N \cap p^{-1} \lIm A \rIm \cap \{ z : (2Q)^{1/2} \|
+        \project{\Tan^d(\HM^d \restrict N,z)} - \project{M(p(z))} \| > r \} \rIm \bigr) = 0 \,,
+    \end{displaymath}
+    where only points~$z$ at which $\Tan^d(\HM^d \restrict N,z) \in \grass{n}{d}$ enter the
+    last set. Here $\qspace_Q(\R^l)$, $\mathscr{G}$, $\spt \|S\|$ and $\density^0(\|S\|,y)$
+    are as in~\cite[section~2]{Kolasinski2026hor}, $\Tan^d$ is the approximate tangent cone
+    of~\cite[3.2.16]{Federer1969}, $\HM^d$ and $\HM^0$ are the Hausdorff measures
+    of~\cite[2.10.2]{Federer1969}, the approximate limit is that of~\cite[2.9.12]{Federer1969}
+    with closed balls centred at~$a$, and $\| \cdot \|$ is the operator norm.
+
+    The theorem~\ref{@mk2_9_3_actual_fibre_tilt@}, under the same hypotheses, states that for
+    $\LM^d$~almost all $a \in A$ there are an~injective map~$e$ of $\{ 1, \ldots, Q \}$ onto $J
+    \cap \{ t : a \in D_t \}$, linear maps $F_1, \ldots, F_Q \in \Hom(\R^d,\R^l)$ and planes
+    $S_1, \ldots, S_Q \in \grass nd$ with the following properties: $F_h$ is the approximate
+    differential of~\cite[3.1.2]{Federer1969} of $u_{e(h)}|D_{e(h)}$ at~$a$; the affine map
+    \begin{displaymath}
+        g = \bigl[ \R^d \ni x \mapsto \textsum{h=1}{Q} \boldsymbol{[} u_{e(h)}(a) - v(a) + (F_h
+        - \uD v(a))(x) \boldsymbol{]} \bigr]
+    \end{displaymath}
+    satisfies the first condition in the definition of~$P$; $\Tan^d(\HM^d \restrict N, p^*(a) +
+    q^*(u_{e(h)}(a))) = S_h$ for $h = 1, \ldots, Q$;
+    \begin{displaymath}
+        \textsum{h=1}{Q} \| F_h - \uD v(a) \|^2 \le 2 \textsum{h=1}{Q} \| \project{S_h} -
+        \project{M(a)} \|^2 \,;
+    \end{displaymath}
+    and, whenever $0 < r < \inf_{\rho > 0} \sup \{ \mathscr{G}(g(x),g(0)) / |x| : 0 < |x| <
+    \rho \}$, there is~$h$ with $r < (2Q)^{1/2} \| \project{S_h} - \project{M(a)} \|$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.3]{Kolasinski2026hor} supposes $\Lip f \le 1/2$, $v$ of
+    class~$1$ with $\Lip v \le 1/2$ on an~open set~$W$, and concludes that $N$ is
+    $\HM^d$~measurable and locally rectifiable, that $\HM^d(N \without N_0) = 0$, that $k$ is
+    approximately affinely approximable at almost all points of~$A$, the superlevel
+    estimate for $\|\ap \operatorname{A} k\|$, and, for every countable family of Lipschitzian
+    selections~$f_i$, the inequality 9.3(1). The Rocq statement differs from it in the
+    following respects.
+
+    The corollary~\ref{@mk2_9_3_projected_high_tilt@} formalises the superlevel estimate. The hypothesis $\Lip f \le
+    1/2$ is replaced by a~countable family of selections $u_t|D_t$ with the counting property
+    of the second assertion of~\cite[9.3]{Kolasinski2026hor}. The manuscript obtains such
+    a~family from~\cite[2.3]{Menne2012a} in the first line of its proof; the maps $u_t$ are
+    Lipschitzian extensions to~$\R^d$, which exist by~\cite[2.10.43]{Federer1969}.
+
+    The hypotheses on~$v$ are weaker. The map~$v$ is differentiable at each point of~$W$,
+    which makes $W$ open, but the continuity of $\uD v$ is not assumed. The bound $\Lip v \le
+    1/2$ is replaced by $\| \uD v(x) \| \le 1/2$ for $x \in A$. The submanifold $M = \im w$
+    and its tangent planes $\Tan(M,w(x))$ are replaced by the field of planes~$M(x)$, given on~$A$
+    by the same formula $\im(p^* + q^* \circ \uD v(x))$. The condition $p \circ q^* = 0$ is
+    replaced by $\im p^* = T$ and $\im q^* = T^\perp$; these are equivalent for $T = \im p^*$,
+    since $\im q^* \subseteq \ker p = T^\perp$ and both spaces have dimension~$l$. The
+    dimension $d = m+1$ is positive, and $d < n$ is not assumed.
+
+    The set $\{ x : \|\ap \operatorname{A} k(x)\| > r \}$ is read with the metric slope at~$0$ of the
+    approximating affine map (`menne_affine_metric_slope`). This slope is the seminorm $\|
+    \cdot \|$ of~\cite[2.2]{Menne2010}, which equals the Lipschitz constant of the affine map;
+    the other seminorm $| \cdot |$ there, the Euclidean length of the Hilbert--Schmidt norms of
+    $F_1, \ldots, F_Q$ (\rc{menne\_affine\_seminorm}), is not used. Thus $P$ is the set of the
+    manuscript. The existential quantifier over $b$ and~$F$ does not enlarge~$P$, since the
+    approximate affine approximation is unique. The function~$\psi$ is not defined; the
+    condition $\psi(z) > r$ is written for $z \in N_0$ only, which is equivalent
+    since $\psi = 0$ on $N \without N_0$ and $r > 0$.
+
+    The other conclusions are formalised by other declarations. The theorem
+    \ref{@mk2_9_3_multiple_point_carrier_geometry@} gives the measurability and rectifiability
+    of~$N$ and $\HM^d(N \without N_0) = 0$, under the same counting hypotheses with a~common
+    Lipschitz constant. The theorem \ref{@mk2_9_3_active_sheet_affine_model@} gives, at
+    $\LM^d$~almost all $a \in A$, exactly $Q$ active selections and the formula $\ap \operatorname{A}
+    k(a) = [ x \mapsto \textsum{j=1}{Q} \boldsymbol{[} u_{e(j)}(a) - v(a) + (F_j - \uD
+    v(a))(x) \boldsymbol{]} ]$, where $F_j$ is the approximate differential of $u_{e(j)}|D_{e(j)}$;
+    the approximate affine approximability of~$k$ is a~consequence. The theorem
+    \ref{@mk2_9_3_actual_fibre_tilt@} gives the last assertion, the condition $(p^* + q^* \circ
+    f_i)(a) \in N_0$ for $i \in I(a)$ and the inequality 9.3(1), for the family $u_t|D_t$ of the
+    hypotheses in place of the family~$f_i$. Since the hypotheses on $u_t$ and~$D_t$ are those of
+    the family~$f_i$ of the manuscript, with $u_t$ a~Lipschitzian extension of~$f_i$ to~$\R^d$,
+    this is the assertion of the manuscript. At the points~$a$ of the theorem, every index~$t$
+    with $a \in D_t$ belongs to~$I(a)$, so that $I(a) = \{ e(1), \ldots, e(Q) \}$; the condition
+    $(p^* + q^* \circ f_i)(a) \in N_0$ is the existence of the plane~$S_h$, and $\ap \uD(f_i -
+    v)(a) = F_h - \uD v(a)$ for $i = e(h)$. The theorem adds the pointwise form of the
+    superlevel estimate.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $f$, $u_t$, $v$, $\uD v$ and~$M$ are total functions on~$\R^d$. The statement
+    uses the values of $f$ and~$M$ only at points of~$A$, those of $u_t$ only at points
+    of~$D_t$, and those of $v$ and $\uD v$ only at points of~$W$; the bound $\Lip u_t \le
+    1/2$ is required on the whole of~$\R^d$. The planes $M(x)$ and $\Tan^d(\HM^d \restrict
+    N,z)$ are members of `GA`, the orthogonal projections of rank~$d$, and $\project S$ is the
+    projection itself. The partial map $[ z \mapsto \Tan^d(\HM^d \restrict N,z) ]$ is
+    `approximate_tangent_plane` of the Allard library, defined exactly where the approximate
+    tangent cone is a~$d$~dimensional subspace.
+
+    The set~$N$ is~\ref{@mk2_9_15_sheet_carrier@}, and $k$ is formed
+    by~\ref{@mk2_9_3_translate_multiple_point@}, which translates the listed points of $f(x)$. The
+    counting measure on~$J$ takes extended real values, and the multiplicity
+    $\density^0(\|f(x)\|,y)$ is a~natural number regarded as an~extended real number. The
+    counting hypothesis implies that exactly $Q$ indices~$t$ satisfy $x \in D_t$ whenever $x
+    \in A$. The measure $\LM^d$ is Federer's outer measure, defined on all subsets
+    of~$\R^d$, so that the conclusion requires no measurability of the difference set.
+\end{miniremark}

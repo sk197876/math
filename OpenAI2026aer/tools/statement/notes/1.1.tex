@@ -1,0 +1,77 @@
+%% key: OpenAI2026aer.RegularityStatement :: aer_theorem_1_1_statement
+%% item: Theorem 1.1
+\begin{miniremark}
+  The definition~\ref{@aer_theorem_1_1_statement@} states the following proposition in the
+  notation of~\cite[Theorem~1.1]{OpenAI2026}; the theorem~\ref{@aer_theorem_1_1@} asserts
+  precisely this proposition. Let $N$ be the ambient dimension, called $n$ in the Rocq source. For
+  all natural numbers $m$ and $N$ with $0 < m < N$, for every open set $U \subseteq \R^N$, and
+  for every $V \in \IVar{m}(U)$ in the sense of~\cite[3.5]{Allard1972}, suppose that the total
+  variation of~\cite[4.2]{Allard1972} satisfies
+  \begin{displaymath}
+    \|\delta V\|(U) = 0 \,.
+  \end{displaymath}
+  Let a point $x \in U \cap \spt \|V\|$ be regular if there are an open set $W \subseteq U$, a set
+  $\Sigma \subseteq W$ with $x \in \Sigma$, and a positive integer $q$ such that $\Sigma$ is an
+  $m$ dimensional submanifold of $\R^N$ of class $\infty$ in the sense
+  of~\cite[3.1.19]{Federer1969}, its mean curvature vector vanishes at every point of $\Sigma$ in
+  the sense of~\cite[2.5(2)]{Allard1972}, and the restriction of $V$ to the Grassmann bundle over
+  $W$ is $q|\Sigma|$. Thus the minimality condition means that, for every $x \in \Sigma$, there are
+  an orthonormal family $e_0,\ldots,e_{m-1}$ spanning $\Tan(\Sigma,x)$ and a local second
+  fundamental form $\mathbf b(\Sigma,x)$ for which
+  \begin{displaymath}
+    \sum_{i=0}^{m-1} \mathbf b(\Sigma,x)(e_i,e_i) = 0 \,.
+  \end{displaymath}
+  Define $\operatorname{Sing}V$ to be the complement of these regular points in $U \cap \spt \|V\|$.
+  The conclusion is
+  \begin{displaymath}
+    \HM^m(\operatorname{Sing}V) = 0 \,,
+  \end{displaymath}
+  where $\HM^m$ is the Hausdorff measure of~\cite[2.10.2]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+  The formal proposition has the same content as~\cite[Theorem~1.1]{OpenAI2026}, after the
+  ambient dimension $N$ is written as $m+n$ with $n > 0$. In particular, the strict inequality
+  $m<N$ combines positivity of the dimension of the varifold with positivity of its codimension;
+  it is not the different use of $m,n$ as dimension and codimension in the
+  introduction~\cite[introduction]{OpenAI2026}.
+
+  The introduction~\cite[introduction]{OpenAI2026} describes an integral varifold by a countably $m$
+  rectifiable set and a locally $\HM^m$ integrable positive integer density, and imposes the
+  test-field equation~\cite[(1.1)]{OpenAI2026}. The Rocq hypothesis instead uses Allard's class
+  $\IVar{m}(U)$ directly. The condition $\|\delta V\|(U)=0$ is equivalent to stationarity against
+  every compactly supported vector field of class $1$ in $U$, so it agrees with that equation. The
+  conclusion includes the same support points outside any particular rectifiable representative;
+  the final covering argument in the completion of the proof of~\cite[Theorem~1.1]{OpenAI2026} is
+  therefore not replaced by an assertion only about the representative.
+
+  The definition of regularity follows the paragraph preceding~\cite[Theorem~1.1]{OpenAI2026},
+  including constancy of the positive integer multiplicity on one neighbourhood and minimality of
+  the comparison submanifold. The Rocq definition makes explicit the harmless conditions
+  $x \in U \cap \spt \|V\|$ and $x \in \Sigma$. It expresses minimality by the trace of the second
+  fundamental form rather than by stationarity of the smooth surface.
+\end{miniremark}
+
+\begin{miniremark}
+  The underlying scalar structure is an arbitrary MathComp `realType`, and $\R^N$ is represented
+  by the finite-coordinate space `R_n R N` with its Euclidean inner product and induced metric. The
+  Grassmannian consists of orthogonal projectors of rank $m$. Points of the local Grassmann bundle
+  are dependent pairs consisting of a point of $U$ and such a projector. The varifold itself is a
+  total function from all subsets of this dependent type to the extended real numbers; the
+  hypothesis `is_local_integral_varifold` supplies the integral-varifold and Radon-measure
+  conditions. Extended-real coercions express both $q$ as a multiplicity and the final zero measure.
+
+  The weight $\|V\|$ is a measure on all subsets of $\R^N$ and vanishes outside $U$. Consequently
+  `measure_support` defines a support closed in the ambient metric space, and the explicit
+  intersection with $U$ in `aer_singular_points` recovers the support relative to $U$. The regular
+  varifold $|\Sigma|$ is represented by `set_varifold`, using approximate tangent planes to
+  $\Sigma$. Equality with $q|\Sigma|$ is tested on every subset of the local Grassmann bundle
+  whose footpoint lies in $W$, not merely on Borel sets.
+
+  The smooth-submanifold predicate uses the chart definitions of~\cite[3.1.19]{Federer1969}. The
+  mean-curvature condition is encoded by an arbitrary local representative of the second
+  fundamental form together with an orthonormal frame whose associated projector equals Allard's
+  tangent projector. No choice of global frame or global second fundamental form is made. Finally,
+  `aer_theorem_1_1_statement` is only a named proposition; `aer_theorem_1_1` is the separate
+  declaration carrying its proof.
+\end{miniremark}

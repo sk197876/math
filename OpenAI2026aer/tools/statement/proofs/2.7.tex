@@ -1,0 +1,67 @@
+%% proof: 2.7
+%% decls: OpenAI2026aer.ConfigurationMajority :: aer_lemma_2_7_majority, OpenAI2026aer.LocalConfiguration :: aer_lemma_2_7, OpenAI2026aer.FixedChartConfiguration :: aer_lemma_2_7_chart
+The majority proof is a reduction to a finite abstract selection theorem rather than a repetition
+of the quantile construction in~\cite[Lemma~2.7]{OpenAI2026}. First
+`aer_configuration_constants` obtains the finite family of linear forms and the rank-selection
+constants, the smooth one-sided test, and a positive energy threshold. At each fibre the entries
+are enumerated with their densities by `aer_density_entries`, and the normal frame converts that
+enumeration to a list in $\R^j$. The multiplier bounds bound the exceptional set for all the
+one-sided tests. Applying the selected direction to the $Q^2$ pairwise differences controls the
+whole vector error by a fixed multiple of the transition width, as in the second finite-selection
+argument in the blueprint.
+
+The declaration `aer_lemma_2_7_majority` carries out this reduction in the scalar chart. It invokes
+`aer_configuration_frame`, which supplies a good centre and a list from an actual fibre, with the
+bad sets including both the wrong integer and a failed matching. The scalar radius-mass identities
+convert the normalised defect and the normalised mass bound into the coefficients required by the
+abstract selection law. The final step uses `aer_configuration_volume` to transfer the exceptional
+measure from the compact parameter chart to Hausdorff measure on the reference surface. The
+remaining two conclusions of that declaration identify a good fibre and its zero-error matching
+with the chosen list. This explains why the zero upper bound $d=0$ is admitted directly: the same
+selection estimates give zero matching error, without taking a limit of positive energies.
+
+The full theorem `aer_lemma_2_7` first fixes the internal constants through
+`aer_selection_threshold_exists`. It defines the moment and support coefficient functions before
+quantifying over $\delta_0$, thereby enforcing the independence claimed in the manuscript. For a
+prescribed smaller exceptional proportion, `aer_fine_selection_constants` chooses a second
+proportion $\delta_1\le1/4$ and its own matching constant and threshold. The volume condition
+on $\delta_1$, the $m$-th powers of two, and the upper and lower chart-volume bounds ensure that
+the requested
+proportion survives restriction from the selection ball to the half-radius ball. The proof takes
+the minimum of the two energy thresholds and uses the sum of the two matching widths, enlarged by
+the constant needed to compare the two selections.
+
+The descent behind this refinement is the level-set descent of the blueprint, not the manuscript's
+generation-by-generation sum of dyadic increments. Large errors at a point force a ball with large
+normalised defect. A covering argument charges the corresponding level set to $\tau_{\rm geo}$, the
+tilt-plus-reference-weight defect, with bounded
+overlap and a volume factor. At an admissible scale, configurations are matched through a common
+good fibre, while `aer_configuration_support` gives the linear-in-radius entry bound at a terminal
+level. Choosing
+\begin{displaymath}
+    w_i=r_i d_i^\beta u^{1/2-\beta}\,,
+    \qquad r_{i+1}=b^{-1}r_i\,, \qquad d_{i+1}=b^m d_i\,,
+\end{displaymath}
+makes the successive widths geometric, provided $b^{m\beta-1}<1$. The induction in the descent
+auxiliaries bounds the distance to the initial configuration by $H w_0$ plus an arbitrarily small
+terminal radius. Setting $u$ to the internal threshold gives the support estimate. Raising $u$
+through dyadic levels bounds the distribution function of the distance, and integration over those
+levels gives the $p$-th moment after choosing $\beta$ with
+$1/2-1/p<\beta<\min\{1/2,1/m\}$. This choice is precisely where the source inequality
+$m(1/2-1/p)<1$ enters.
+
+In `aer_local_configuration_law_intro`, the enlarged selection is moved from scale $4s$ to $s$;
+`aer_refined_selection` returns the initial list with the prescribed majority proportion. The same
+initial list is then passed to `aer_configuration_estimates`, which applies `aer_descent_estimates`
+and `aer_descent_sup`. This common-list detail is essential to the meaning of the theorem. A final
+radius and volume normalisation changes selection scale $s$ to conclusion radius $s/2$, which is
+the radius denoted by $r$ in `aer_local_configuration_law`.
+
+The third displayed proof, `aer_fixed_chart_application`, removes the assumption that rescaled
+charts were supplied separately. The dilation construction turns the original coordinates into a
+chart on every admissible subball. Differential chain laws verify its class and its derivative,
+while `aer_dilation_family`, `aer_dilation_enlarged` and `aer_dilation_room` provide the metric,
+Jacobian, cylinder-room and frame inputs of the local law. Compactness of the closed parameter
+ball $\cball{a}{32r}$ supplies the compact set required by the area formula. Consequently
+`aer_lemma_2_7_chart` simply instantiates `aer_lemma_2_7` and transfers the result to this original
+chart. No further moment or support estimate is proved in this last wrapper.

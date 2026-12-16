@@ -1,0 +1,22 @@
+%% proof: 9.25
+%% decls: MK2.Decay :: mk2_9_25_decay, MK2.DecayAtCenteredGoodPoint :: mk2_9_25_decay_at_centered_good_point
+The Rocq proof follows the manuscript. The theorem~\ref{@mk2_9_25_decay@} restricts to the points of
+the set~$A$ of~\cite[9.6]{Kolasinski2026hor} by~\ref{@mk2_9_6_local_good_points@}, translates the
+varifold by~\ref{@mk2_9_6_translate_stationary_similarity@} and~\ref{@mk2_9_6_translate_tangent_cone@},
+and applies~\ref{@mk2_9_25_decay_at_centered_good_point@}. The translation of the graphs back to
+the original coordinates, with the invariance of~$\beta$, is `mk2_9_25_beta_translation_for_similarity`.
+
+At the centred point, the numbers $\lambda$ and~$\varepsilon$ are chosen in this order as in the
+manuscript (`mk2_9_25_contraction_parameters`). The setup of~\cite[9.2]{Kolasinski2026hor} is
+constructed in an open ball by~\ref{@mk2_9_10_stationary_approximation@}, and the value of~$\beta$
+is unchanged by the open restriction (`mk2_9_25_beta_open_restriction`). The bounds $\xi(t) \leq
+C_{HT} \zeta(t)$ and $\xi(t) \leq c_\psi \varepsilon$ from~9.14(1) are
+`mk2_9_25_bounds_on_comparison_suprema`. With~\ref{@mk2_9_24_vertical_height@} they give the
+pointwise contraction in `mk2_9_25_pointwise_height_contraction`. The passage to the supremum is
+`mk2_9_25_decay_supremum_bound`. The uniform bound on~$\beta$, from $\dist(z, M_\rho) \leq 17\rho/16$
+and the mass of the cylinder, is `mk2_9_25_uniform_comparison_height`. The submanifold property of
+the graphs is `mk2_10_13_smooth_graph_is_submanifold`. The supremum of MathComp is~$0$ for a set not
+bounded above, so the conclusion adds the bound $\beta(M_s,T,0,s) \leq \zeta(s)$; it comes from
+`mk2_9_25_bounds_on_comparison_suprema`. Since 14 December 2026 the proof
+of~\ref{@mk2_9_25_decay@} carries this bound to the original varifold, where it is the conclusion
+$b(s) \leq \zeta(s)$; with the bound on~$\zeta$ it makes every supremum that of a~set bounded above.

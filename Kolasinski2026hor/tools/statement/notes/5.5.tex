@@ -1,0 +1,65 @@
+%% key: MK2.GraphTiltComparison :: mk2_5_5_graph_tilt
+%% item: Corollary 5.5
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_5_5_graph_tilt@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$m$; norms of
+    linear maps are operator norms. Suppose $j \in \Hom(\R^m,\R^n)$ preserves the inner
+    products, $p = j^*$, $f : \R^m \to \R^n$, $p \circ f = \id{\R^m}$, $0 < \gamma < \infty$,
+    $|(f(u) - j(u)) - (f(v) - j(v))| \le \gamma |u - v|$ for $u, v \in \R^m$, $\project T \in
+    \Hom(\R^n,\R^n)$ is an~orthogonal projection of trace~$m$, $0 \le K < \infty$, $W \subseteq
+    \R^m$, $\uD f : \R^m \to \Hom(\R^m,\R^n)$,
+    \begin{displaymath}
+        \uD (f|W)(z) = \uD f(z) \,, \quad \|\uD f(z) - \uD f(z')\| \le K |z - z'| \quad
+        \text{for $z, z' \in W$} \,,
+    \end{displaymath}
+    $\Sigma = \im f$, $a \in \Unp(\Sigma)$, $c = \npp{\Sigma}(a)$, $b = f(p(a))$, and $\cball{p(c)}{3
+    |a-c|} \subseteq W$. Then there are orthogonal projections $\sigma_c$ and~$\sigma_b$ of
+    trace~$m$ with $\{ z : \sigma_c(z) = z \} = \Tan(\Sigma,c)$ and $\{ z : \sigma_b(z) = z \} =
+    \Tan(\Sigma,b)$ such that
+    \begin{gather}
+        \bigl| \|\project T - \sigma_c\| - \|\project T - \sigma_b\| \bigr| \le \|\sigma_c -
+        \sigma_b\| \le \|\uD f(p(c)) - \uD f(p(b))\| \,, \\
+        \|\uD f(p(c)) - \uD f(p(b))\| \le K |b-c| \le K \gamma (1+\gamma^2)^{1/2} \dist(a,\Sigma) \,.
+    \end{gather}
+
+    Here $\Unp(\Sigma)$ and $\npp{\Sigma}$ are those of~\cite[section~2]{Kolasinski2026hor} and
+    $\Tan(\Sigma,x)$ is the tangent cone of~\cite[3.1.21]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[5.5]{Kolasinski2026hor} assumes, besides the hypotheses
+    of~\cite[5.4]{Kolasinski2026hor}, an~open set $W \supseteq \cball{p(c)}{3|a-c|}$ with $f|W$ of
+    class~$\cnt{1,1}$ and $K = \Lip(\uD f|W) < \infty$, $T \in \grass nd$ and $a \in
+    \Unp(\Sigma)$, and asserts the chain of inequalities for $\project{\Tan(\Sigma,\npp{\Sigma}(a))}$
+    and $\project{\Tan(\Sigma,f(p(a)))}$, $\project{\Tan(\Sigma,c)}$ and
+    $\project{\Tan(\Sigma,b)}$. The Rocq statements differ from it in the following respects.
+
+    The points are fixed by $c = \npp{\Sigma}(a)$ and $b = f(p(a))$; under the hypotheses
+    of~\cite[5.4]{Kolasinski2026hor} and $a \in \Unp(\Sigma)$ these are the only possible choices,
+    since $b \in \Sigma$ and $p(a-b) = 0$ give $b = f(p(b)) = f(p(a))$. The differentiability of~$f$
+    at $p(c)$, required in~\cite[5.4]{Kolasinski2026hor}, is not assumed separately; it follows
+    from $p(c) \in W$. The plane~$T$ is given by its orthogonal projection, and the dimension~$d$
+    is~$m$.
+
+    The set~$W$ is not assumed open; the hypothesis that $\uD f(z)$ is the differential of $f|W$
+    at every $z \in W$ requires each point of~$W$ to be an~interior point, so that $W$ is open.
+    The constant~$K$ is any Lipschitz constant of $\uD f|W$, not necessarily $\Lip(\uD f|W)$; this
+    makes the statement stronger. The class~$\cnt{1,1}$ is expressed by the differentiability on~$W$
+    and the Lipschitz bound for~$\uD f$.
+
+    The orthogonal projections onto $\Tan(\Sigma,c)$ and $\Tan(\Sigma,b)$ are given existentially,
+    which includes the assertion that these cones are $m$~dimensional linear subspaces.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $f$ and $\uD f$ are total functions on~$\R^m$; $\uD f$ is required to be the
+    differential of $f|W$ only at points of~$W$, and only its values on~$W$ enter. The map $p \in
+    \orthproj nm$ is given with its adjoint $j = p^*$ (`is_orthogonal_map`, `is_adjoint`). The
+    nearest point map is `federer1959_nearest_point`, used at the point $a \in \Unp(\Sigma)$ only.
+    The distance $\dist(a,\Sigma)$ is the real number $\mathrm{fine}(\dist(a,\Sigma))$ of the
+    extended real number `federer1959_distance`; it is finite since $\Sigma \ne \varnothing$. The
+    orthogonal projections satisfy `is_orthogonal_projector`, and the norms are
+    `euclidean_operator_norm`.
+\end{miniremark}

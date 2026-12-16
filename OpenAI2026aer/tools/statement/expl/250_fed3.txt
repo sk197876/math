@@ -1,0 +1,1471 @@
+
+@@ Federer.ContinuousMultilinearSealed :: ContinuousMultilinearSignature
+> Module Type ContinuousMultilinearSignature.
+The signature of the sealed module `ContinuousMultilinear`. For normed spaces $X$ and~$Y$ and
+a~nonnegative integer~$k$ it declares a~vector space `space`, an~evaluation map and a~function
+`norm`, which form a~model of the space of continuous $k$~linear maps of~$X$ into~$Y$ with its
+norm~\cite[3.1.11]{Federer1969}.
+
+> Parameter space : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R), is_real_norm NX -> is_real_norm NY -> lmodType R.
+The parameter `space` assigns a~vector space over~`R` to every field~`R` of real numbers
+(`realType`), natural number~$k$, vector spaces $X$ and~$Y$ over~`R`, functions `NX` and `NY` on
+$X$ and~$Y$, and proofs that these functions are norms.
+
+> Parameter evaluation : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R) (hNX : is_real_norm NX) (hNY : is_real_norm NY),
+> {ffun 'I_k->X}->Hom (@space R k X Y NX NY hNX hNY) Y.
+The parameter `evaluation` assigns, for the same data, to every $u \in X^k$, a~function on `'I_k`
+with values in~$X$, a~linear map of `space` into~$Y$.
+
+> Parameter norm : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R) (hNX : is_real_norm NX) (hNY : is_real_norm NY),
+> @space R k X Y NX NY hNX hNY->R.
+The parameter `norm` is, for the same data, a~function on `space` with values in~`R`.
+
+> Parameter laws : forall (R : realType) (k : nat) (X Y : lmodType R)
+> (NX : X->R) (NY : Y->R) (hNX : is_real_norm NX) (hNY : is_real_norm NY),
+> is_continuous_multilinear_space NX NY
+> (@evaluation R k X Y NX NY hNX hNY) (@norm R k X Y NX NY hNX hNY).
+> End ContinuousMultilinearSignature.
+The law states that `evaluation` and `norm` satisfy `is_continuous_multilinear_space` for the
+norms `NX` and `NY`. Line~18 ends the signature.
+
+@@ Federer.ContinuousMultilinearUP :: norm_bounded_multilinear
+> Definition norm_bounded_multilinear
+The function~$f$ on~$X^k$ is a~bounded multilinear map.
+
+> (R : realType) k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$ is a~natural number.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; below, $|x|$ denotes its value at $x \in X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; below, $|y|$ denotes its value at $y \in Y$.
+
+> (f : {ffun 'I_k->X}->Y) :=
+The function~$f$ maps $X^k$, the functions on `'I_k` with values in~$X$, into~$Y$.
+
+> multilinear f /\ exists C : R, 0<=C /\
+> forall u, NY (f u)<=C*\prod_(i<k) NX (u i).
+The function~$f$ is multilinear, and $|f(u)| \le C \, |u_1| \cdots |u_k|$ for some $0 \le C <
+\infty$ and all~$u$.
+
+@@ Federer.ContinuousMultilinearUP :: is_multilinear_operator_norm
+> Record is_multilinear_operator_norm
+The number~$c$ is the norm of the $k$~linear map~$f$: the least $0 \le c < \infty$ with $|f(u)|
+\le c \, |u_1| \cdots |u_k|$ for all~$u$.
+
+> (R : realType) k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$ is a~natural number.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; below, $|x|$ denotes its value at $x \in X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; below, $|y|$ denotes its value at $y \in Y$.
+
+> (f : {ffun 'I_k->X}->Y)
+The function~$f$ maps $X^k$, the functions on `'I_k` with values in~$X$, into~$Y$.
+
+> (c : R) : Prop := {
+The number~$c$ is a~real number; the record is a~proposition.
+
+> multilinear_operator_nonnegative : 0<=c;
+The first field states that $c \ge 0$.
+
+> multilinear_operator_bound : forall u, NY (f u)<=c*\prod_(i<k) NX (u i);
+The second field states that $|f(u)| \le c \, |u_1| \cdots |u_k|$ for $u \in X^k$.
+
+> multilinear_operator_least : forall C : R, 0<=C ->
+> (forall u, NY (f u)<=C*\prod_(i<k) NX (u i)) -> c<=C
+> }.
+The third field states that $c \le C$ whenever $0 \le C$ and $|f(u)| \le C \, |u_1| \cdots |u_k|$
+for $u \in X^k$.
+
+@@ Federer.ContinuousMultilinearUP :: is_continuous_multilinear_space
+> Record is_continuous_multilinear_space
+The space~$Z$ with its evaluation map and the function `ZN` is a~model of the space of
+continuous $k$~linear maps of~$X$ into~$Y$.
+
+> (R : realType) k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$ is a~natural number.
+
+> (X Y Z : lmodType R)
+The types $X$, $Y$ and~$Z$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; below, $|x|$ denotes its value at $x \in X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; below, $|y|$ denotes its value at $y \in Y$.
+
+> (evaluation : {ffun 'I_k->X}->Hom Z Y)
+The evaluation map assigns to every $u \in X^k$ a~linear map of~$Z$ into~$Y$; its value at
+$z \in Z$ is the value at~$u$ of the function represented by~$z$.
+
+> (ZN : Z->R) : Prop := {
+The function `ZN` maps~$Z$ into~`R`; the record is a~proposition.
+
+> continuous_multilinear_extensional : forall z w,
+> (forall u, evaluation u z=evaluation u w) -> z=w;
+The first field states that members with the same values are equal.
+
+> continuous_multilinear_evaluation : forall z,
+> multilinear (fun u=>evaluation u z);
+The second field states that every member~$z$ evaluates to a~multilinear function on~$X^k$.
+
+> continuous_multilinear_surjective : forall f,
+> norm_bounded_multilinear NX NY f -> exists z, forall u, evaluation u z=f u;
+The third field states that every bounded multilinear function, in the sense of
+`norm_bounded_multilinear`, is the evaluation of some member.
+
+> continuous_multilinear_norm_laws : forall z,
+> is_multilinear_operator_norm NX NY (fun u=>evaluation u z) (ZN z)
+> }.
+The fourth field states that `ZN z` is the norm of the function represented by~$z$, in the sense
+of `is_multilinear_operator_norm`.
+
+@@ Federer.MultilinearSuccessorArguments :: multilinear_arguments_cast
+> Definition multilinear_arguments_cast
+A~family of~$m$ members regarded as a~family of~$n$ members when $m = n$.
+
+> (T : Type) m n
+The type~$T$ is arbitrary, and $m$ and~$n$ are natural numbers.
+
+> (h : m=n)
+The argument~$h$ is a~proof that $m = n$.
+
+> (u : {ffun 'I_m->T}) : {ffun 'I_n->T} :=
+The family~$u$ is a~function on `'I_m` with values in~$T$, and the value is a~function on `'I_n`.
+
+> [ffun i=>u (cast_ord (esym h) i)].
+Its member of index~$i$ is the member of~$u$ of the same index, which `cast_ord` turns into
+a~member of `'I_m` by the proof \rc{esym h} of $n = m$.
+
+@@ Federer.MultilinearSuccessorArguments :: multilinear_successor_arguments
+> Definition multilinear_successor_arguments
+The family $(u_1, \ldots, u_k, x)$ obtained by appending~$x$ to $(u_1, \ldots, u_k)$.
+
+> (T : Type) k
+The type~$T$ is arbitrary, and $k$ is a~natural number.
+
+> (u : {ffun 'I_k->T})
+The family~$u$ is a~function on `'I_k` with values in~$T$.
+
+> (x : T) : {ffun 'I_k.+1->T} :=
+The member~$x$ belongs to~$T$, and the value is a~function on `'I_k.+1`, the natural numbers
+below $k + 1$.
+
+> multilinear_arguments_cast (addn1 k)
+> (multilinear_arguments_join u [ffun i : 'I_1=>x]).
+The family~$u$ is joined by `multilinear_arguments_join` with the family of one member~$x$; the
+result, indexed by `'I_(k+1)`, is reindexed by `multilinear_arguments_cast` with the proof
+`addn1 k` of the equality of $k + 1$ and the successor of~$k$.
+
+@@ Federer.EuclideanRectangularAdjoint :: euclidean_rectangular_adjoint
+> Definition euclidean_rectangular_adjoint
+The adjoint $\transpose{L} \in \Hom(\R^n,\R^m)$ of $L \in \Hom(\R^m,\R^n)$ with respect to the
+Euclidean inner products, as a~member of `Hom`.
+
+> (R:realType) m n
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$n$ are natural numbers.
+
+> (L:Hom (R_n R m) (R_n R n)):Hom (R_n R n) (R_n R m):=
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$, and the value is a~member of $\Hom(\R^n,\R^m)$.
+
+> hom_of_linear (@inner_adjoint R (R_n R m) (R_n R n)
+> (@euclidean_inner_product R m) (@euclidean_inner_product R n)
+> (@euclidean_inner_productP R m) (@euclidean_inner_productP R n)
+> m (@coordinate_basis R m) (@coordinate_basisP R m) (hom_as_linear L)).
+The value is `inner_adjoint` applied to the linear map `hom_as_linear L`, with the Euclidean inner
+products of $\R^m$ and~$\R^n$ and their proofs `euclidean_inner_productP`, and with the standard
+basis `coordinate_basis` of~$\R^m$ and its proof `coordinate_basisP`. The adjoint is converted
+into a~member of `Hom` by `hom_of_linear`.
+
+@@ Federer.MultilinearArguments :: multilinear_arguments_join
+> Definition multilinear_arguments_join
+The concatenation $(u_1, \ldots, u_m, v_1, \ldots, v_n)$ of two families.
+
+> (T : Type) m n
+The type~$T$ is arbitrary, and $m$ and~$n$ are natural numbers.
+
+> (u : {ffun 'I_m->T})
+The family~$u$ is a~function on `'I_m` with values in~$T$.
+
+> (v : {ffun 'I_n->T}) : {ffun 'I_(m+n)->T} :=
+The family~$v$ is a~function on `'I_n` with values in~$T$, and the value is a~function on
+`'I_(m+n)`.
+
+> [ffun i=>concatenate_family u v i].
+Its member of index~$i$ is that of `concatenate_family u v`.
+
+@@ Federer.EuclideanLinearJacobian :: euclidean_linear_jacobian
+> Definition euclidean_linear_jacobian
+The number $\| \extpower{k} L \|$ for $L \in \Hom(\R^m,\R^n)$ of~\cite[3.2.1]{Federer1969}.
+
+> (R:realType) m n k
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$, $n$ and~$k$ are natural numbers.
+
+> (L:Hom (R_n R m) (R_n R n)):R :=
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$, and the value is a~real number.
+
+> exterior_operator_norm (euclidean_two_nonzero R)
+> (@euclidean_inner_productP R m) (@euclidean_inner_productP R n)
+> (@coordinate_basisP R m) (hom_as_linear L) k.
+The value is the operator norm `exterior_operator_norm` of the map of $\extpower{k} \R^m$ into
+$\extpower{k} \R^n$ induced by~$L$, with respect to the Euclidean inner products. The arguments
+are the proof `euclidean_two_nonzero R` of $1 + 1 \ne 0$, the proofs that the Euclidean inner
+products are inner products, the proof that the standard basis of~$\R^m$ is a~basis, the linear
+map `hom_as_linear L` and the degree~$k$.
+
+@@ Federer.PartialMetricLipschitz :: partial_function_range
+> Definition partial_function_range
+The set of values of a~partial function. The same definition occurs in
+\rc{MeasureStepFunctionUP.v}.
+
+> (X Y:Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f:partial_function X Y):set Y:=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~subset of~$Y$.
+
+> [set y|exists x,partial_function_graph f x y].
+The value is the set of the points~$y$ with $f(x) = y$ for some~$x$.
+
+@@ Federer.PartialMetricLipschitz :: is_partial_metric_lipschitz_bound
+> Definition is_partial_metric_lipschitz_bound
+The number~$L$ is a~Lipschitz constant of the partial function~$f$ between metric spaces.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y:metricType R)
+The types $X$ and~$Y$ are metric spaces with distances in~`R`.
+
+> (f:partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (L:R):Prop:=
+The candidate constant~$L$ is a~real number.
+
+> 0<=L /\forall x y a b,partial_function_graph f x a ->partial_function_graph f y b ->
+> mdist a b<=L*mdist x y.
+The number~$L$ is nonnegative, and $d(a,b) \le L \, d(x,y)$ whenever $f(x) = a$ and $f(y) = b$;
+that is, $d(f(x),f(y)) \le L \, d(x,y)$ for $x, y \in \dmn f$.
+
+@@ Federer.CircularTrigonometryUP :: is_circular_trigonometry
+> Record is_circular_trigonometry
+The laws characterising sine~$S$, cosine~$C$, their inverses $A$ and~$D$, and the number~$p$.
+Since $S' = C$, $C' = -S$, $S(0) = 0$ and $C(0) = 1$, the functions are the sine and the cosine;
+hence $p$, a~positive zero of~$S$ below which $S$ is positive, equals~$\pi$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S C A D:R->R)
+The functions $S$, $C$, $A$ and~$D$ map~`R` into itself.
+
+> (p:R):Prop:={
+The number~$p$ is a~member of~`R`.
+
+> circular_trig_basic:is_real_trigonometric_system S C A p;
+The functions $S$, $C$, $A$ and the number~$p$ satisfy the laws of
+`is_real_trigonometric_system`.
+
+> circular_trig_unit:forall x,C x^+2+S x^+2= 1;
+The identity $C(x)^2 + S(x)^2 = 1$ holds for every~$x$.
+
+> circular_trig_sine_add:forall x y,S (x+y)=S x*C y+C x*S y;
+The addition formula $S(x + y) = S(x) C(y) + C(x) S(y)$ holds for all $x$ and~$y$.
+
+> circular_trig_cosine_add:forall x y,C (x+y)=C x*C y-S x*S y;
+The addition formula $C(x + y) = C(x) C(y) - S(x) S(y)$ holds for all $x$ and~$y$.
+
+> circular_trig_cosine_even:forall x,C (-x)=C x;
+The function~$C$ is even: $C(-x) = C(x)$ for every~$x$.
+
+> circular_trig_sine_pi:S p= 0;
+The number~$p$ is a~zero of~$S$: $S(p) = 0$.
+
+> circular_trig_cosine_pi:C p= -1;
+The value of~$C$ at~$p$ is $C(p) = -1$.
+
+> circular_trig_sine_positive:forall x,0<x ->x<p ->0<S x;
+The inequality $S(x) > 0$ holds for $0 < x < p$.
+
+> circular_trig_cosine_decreases:forall x y,0<=x ->x<=p ->0<=y ->y<=p ->x<y ->C y<C x;
+The function~$C$ is strictly decreasing on $\{ x : 0 \le x \le p \}$: $C(y) < C(x)$ whenever $0
+\le x < y \le p$.
+
+> circular_trig_acos_range:forall y,-1<=y ->y<= 1 ->0<=D y /\ D y<=p;
+The first property of the inverse cosine: $0 \le D(y) \le p$ for $-1 \le y \le 1$.
+
+> circular_trig_acos_cosine:forall y,-1<=y ->y<= 1 ->C (D y)=y
+> }.
+The second property of the inverse cosine: $C(D(y)) = y$ for $-1 \le y \le 1$.
+
+@@ Federer.RealTrigonometryUP :: is_real_trigonometric_system
+> Record is_real_trigonometric_system
+The basic laws of sine~$S$, cosine~$C$, inverse sine~$A$ and the number~$p$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S C A:R->R)
+The functions $S$, $C$ and~$A$ map~`R` into itself.
+
+> (p:R):Prop:={
+The number~$p$ is a~member of~`R`.
+
+> real_trigonometry_pi_positive:0<p;
+The first law is $p > 0$.
+
+> real_sine_zero:S 0= 0;
+The value of~$S$ at~$0$ is $S(0) = 0$.
+
+> real_cosine_zero:C 0= 1;
+The value of~$C$ at~$0$ is $C(0) = 1$.
+
+> real_sine_bound:forall x,`|S x|<= 1;
+The bound $|S(x)| \le 1$ holds for every~$x$.
+
+> real_cosine_bound:forall x,`|C x|<= 1;
+The bound $|C(x)| \le 1$ holds for every~$x$.
+
+> real_sine_odd:forall x,S (-x)= -S x;
+The function~$S$ is odd: $S(-x) = -S(x)$ for every~$x$.
+
+> real_sine_half_period:forall x,S (x+p)= -S x;
+The identity $S(x + p) = -S(x)$ holds for every~$x$.
+
+> real_cosine_half_period:forall x,C (x+p)= -C x;
+The identity $C(x + p) = -C(x)$ holds for every~$x$.
+
+> real_sine_peak:S (p/2)= 1;
+The value of~$S$ at~$p/2$ is $S(p/2) = 1$.
+
+> real_sine_derivative:forall x,has_real_curve_derivative S x (C x);
+The derivative of~$S$ is~$C$, in the sense of `has_real_curve_derivative`: $S'(x) = C(x)$ for
+every~$x$.
+
+> real_cosine_derivative:forall x,has_real_curve_derivative C x (-S x);
+The derivative of~$C$ is~$-S$: $C'(x) = -S(x)$ for every~$x$.
+
+> real_sine_branch_injective:forall x y,
+> -(p/2)<=x -> x<=p/2 -> -(p/2)<=y -> y<=p/2 -> S x=S y -> x=y;
+The function~$S$ is injective on $\{ x : -p/2 \le x \le p/2 \}$.
+
+> real_arcsine_range:forall y,-1<=y -> y<= 1 -> -(p/2)<=A y /\ A y<=p/2;
+The first property of the inverse sine: $-p/2 \le A(y) \le p/2$ for $-1 \le y \le 1$.
+
+> real_arcsine_sine:forall y,-1<=y -> y<= 1 -> S (A y)=y
+> }.
+The second property of the inverse sine: $S(A(y)) = y$ for $-1 \le y \le 1$.
+
+@@ ctx Federer.NormRegularity :: 1
+> Section Regularity.
+The section~\rc{Regularity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y : lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (NX : X->R) (NY : Y->R).
+The functions `NX` and~`NY` map `X` and~`Y` into~`R`; they are the norms of `X` and~`Y`.
+
+> Hypothesis hNX : is_real_norm NX.
+The proof~`hNX` certifies that~`NX` is a~norm, in the sense of `is_real_norm`.
+
+> Hypothesis hNY : is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation Z := (fun j=>@ContinuousMultilinear.space R j X Y NX NY hNX hNY).
+The abbreviation `Z` stands for the family that assigns to every natural number~$j$ the space `Z j`
+of continuous $j$~linear maps of~`X` into~`Y`, the member `space` of the sealed module
+`ContinuousMultilinear`.
+
+> Local Notation ev := (fun j=>@ContinuousMultilinear.evaluation R j X Y NX NY hNX hNY).
+The abbreviation `ev` stands for the family of the evaluation maps, the member `evaluation` of
+`ContinuousMultilinear`: for every~$j$ and every family $u \in X^j$, a~function on `'I_j`, the value
+`ev j u` is the linear map of `Z j` into~`Y` given by evaluation at~$u$.
+
+> Local Notation ZN := (fun j=>@ContinuousMultilinear.norm R j X Y NX NY hNX hNY).
+The abbreviation `ZN` stands for the family of the norms of the spaces `Z j`, the member `norm` of
+`ContinuousMultilinear`.
+
+@@ Federer.NormRegularity :: norm_class
+> Definition norm_class
+The proposition `norm_class hNX hNY A f k` states that $f$ is of class~$k$ on the
+set~$A$~\cite[3.1.11]{Federer1969}. The vector spaces $X$ and~$Y$ with their norms `NX`
+and~`NY`, and the proofs `hNX` and~`hNY`, are fixed in the section.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y)
+The function~$f$ maps~$X$ into~$Y$.
+
+> (k : nat) :=
+The class~$k$ is a~natural number.
+
+> @norm_class_higher R X Y NX NY Z ev ZN A f k.
+It is `norm_class_higher` for the spaces~`Z` of continuous $j$~linear maps of~$X$ into~$Y$
+supplied by the sealed module `ContinuousMultilinear` of~\ref{@ContinuousMultilinearSignature@},
+with their evaluation maps `ev` and their norms `ZN`.
+
+@@ Federer.NormRegularity :: norm_class_all_orders
+> Definition norm_class_all_orders
+The function~$f$ is of class~$\infty$ on~$A$.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y) :=
+The function~$f$ maps~$X$ into~$Y$.
+
+> forall k, norm_class A f k.
+The function~$f$ is of class~$k$ on~$A$, in the sense of `norm_class`, for every nonnegative
+integer~$k$.
+
+@@ Federer.NormClassHigherUP :: is_norm_higher_differential_field
+> Definition is_norm_higher_differential_field
+The field~$D$ assigns to every $a \in A$ a~$k$-th differential of~$f$ at~$a$ in the sense of
+`has_norm_higher_differential`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm of~$X$.
+
+> (Z : nat->lmodType R)
+The family~$Z$ assigns a~vector space `Z k` over~`R` to every natural number~$k$; it takes the
+place of the spaces of $k$~linear maps of~$X$ into~$Y$.
+
+> (evaluation : forall k, {ffun 'I_k->X}->Hom (Z k) Y)
+The map `evaluation k` assigns to every family $(u_1, \ldots, u_k)$ of members of~$X$, a~function
+on `'I_k`, a~linear map of `Z k` into~$Y$, the evaluation at $(u_1, \ldots, u_k)$.
+
+> (ZN : forall k, Z k->R)
+The function `ZN k` maps `Z k` into~`R`; it plays the role of the norm of `Z k`.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y) k
+The function~$f$ maps~$X$ into~$Y$, and the order~$k$ is a~natural number.
+
+> (D : X->Z k) :=
+The field~$D$ assigns a~member of `Z k` to every point of~$X$.
+
+> forall a, A a -> has_norm_higher_differential NX evaluation ZN A f k a (D a).
+For every $a \in A$ the relation `has_norm_higher_differential` holds between $a$ and~$D(a)$.
+
+@@ Federer.NormClassHigherUP :: norm_class_higher
+> Definition norm_class_higher
+The function~$f$ is of class~$k$ on~$A$: the conjunction of line~11 and lines 12--14. The spaces
+`Z k` with their evaluation maps and norms are parameters; `norm_class` instantiates them.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm of~$X$.
+
+> (NY : Y->R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm of~$Y$.
+
+> (Z : nat->lmodType R)
+The family~$Z$ assigns a~vector space `Z k` over~`R` to every natural number~$k$.
+
+> (evaluation : forall k, {ffun 'I_k->X}->Hom (Z k) Y)
+The map `evaluation k` assigns to every family of $k$ members of~$X$ a~linear map of `Z k`
+into~$Y$, the evaluation at that family.
+
+> (ZN : forall k, Z k->R)
+The function `ZN k` maps `Z k` into~`R`; it plays the role of the norm of `Z k`.
+
+> (A : X->Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X->Y) k :=
+The function~$f$ maps~$X$ into~$Y$, and the class~$k$ is a~natural number.
+
+> norm_class_zero NX NY A f /\
+The function~$f$ is continuous on~$A$, in the sense of `norm_class_zero`.
+
+> exists D : X->Z k,
+> is_norm_higher_differential_field NX evaluation ZN A f D /\
+> norm_class_zero NX (@ZN k) A D.
+There is a~field~$D$ of $k$-th differentials of~$f$ on~$A$, in the sense of
+`is_norm_higher_differential_field`, which is continuous on~$A$ with respect to the norm `ZN k`.
+
+@@ Federer.NormDifferentialUP :: norm_domain_interior
+> Definition norm_domain_interior
+The point~$a$ is an~interior point of~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (a : X) :=
+The point~$a$ belongs to~$X$.
+
+> exists r : R, 0 < r /\ forall h, NX h < r -> A (a+h).
+Some ball $\{ a + h : |h| < r \}$ with $r > 0$ is contained in~$A$.
+
+@@ Federer.NormDifferentialUP :: norm_bounded_linear
+> Definition norm_bounded_linear
+The linear map~$L$ is bounded.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (L : Hom X Y) :=
+The map~$L$ is a~linear map of~$X$ into~$Y$.
+
+> exists C : R, 0 <= C /\ forall h, NY (L h) <= C * NX h.
+There is $0 \le C < \infty$ with $|L(h)| \le C |h|$ for all~$h$.
+
+@@ Federer.NormDifferentialUP :: has_norm_differential
+> Record has_norm_differential
+The proposition `has_norm_differential NX NY A f a L` states that $L = \uD f(a)$ in the sense
+of~\cite[3.1.1]{Federer1969}, for a~function~$f$ considered on the set~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X -> Y)
+The function~$f$ maps~$X$ into~$Y$.
+
+> (a : X)
+The point~$a$ belongs to~$X$.
+
+> (L : Hom X Y) : Prop := {
+The map~$L$ is a~linear map of~$X$ into~$Y$.
+
+> norm_differential_interior : norm_domain_interior NX A a;
+The point~$a$ is an~interior point of~$A$.
+
+> norm_differential_bounded : norm_bounded_linear NX NY L;
+The linear map~$L$ is bounded.
+
+> norm_differential_remainder : forall e : R, 0 < e ->
+> exists d : R, 0 < d /\ forall h, A (a+h) -> NX h < d ->
+> NY (f (a+h)-f a-L h) <= e * NX h
+> }.
+For every $\varepsilon > 0$ there is $\delta > 0$ with
+\begin{displaymath}
+    | f(a + h) - f(a) - L(h) | \le \varepsilon |h| \quad \text{whenever $a + h \in A$ and $|h| <
+    \delta$} \,.
+\end{displaymath}
+
+@@ Federer.NormClassOneUP :: norm_class_zero
+> Definition norm_class_zero
+The function~$f$ is of class~$0$ on~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X -> Y) :=
+The function~$f$ maps~$X$ into~$Y$.
+
+> forall a, A a -> norm_domain_interior NX A a /\
+> forall e : R, 0 < e -> exists d : R, 0 < d /\
+> forall h, A (a+h) -> NX h < d -> NY (f (a+h)-f a) < e.
+Every point of~$A$ is an~interior point of~$A$, and $f$ is continuous at every point of~$A$: for
+$a \in A$ and $\varepsilon > 0$ there is $\delta > 0$ with $| f(a + h) - f(a) | < \varepsilon$
+whenever $a + h \in A$ and $|h| < \delta$.
+
+@@ Federer.NormClassOneUP :: norm_field_continuous
+> Definition norm_field_continuous
+The field~$D$ of linear maps is continuous on~$A$ with respect to the operator norm.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (D : X -> Hom X Y) :=
+The field~$D$ assigns a~linear map of~$X$ into~$Y$ to every point of~$X$.
+
+> forall a, A a -> forall e : R, 0 < e -> exists d : R, 0 < d /\
+> forall h, A (a+h) -> NX h < d -> forall v,
+> NY ((D (a+h)-D a) v) <= e*NX v.
+For $a \in A$ and $\varepsilon > 0$ there is $\delta > 0$ such that $| ( D(a + h) - D(a) ) (v) |
+\le \varepsilon |v|$ for all~$v$ whenever $a + h \in A$ and $|h| < \delta$.
+
+@@ Federer.NormClassOneUP :: is_norm_class_one_field
+> Record is_norm_class_one_field
+The function~$f$ is of class~$1$ on~$A$ with $\uD f = D$~\cite[3.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (A : X -> Prop)
+The set~$A$ is a~subset of~$X$, given as a~predicate.
+
+> (f : X -> Y)
+The function~$f$ maps~$X$ into~$Y$.
+
+> (D : X -> Hom X Y) : Prop := {
+The field~$D$ assigns a~linear map of~$X$ into~$Y$ to every point of~$X$.
+
+> norm_class_one_zero : norm_class_zero NX NY A f;
+The function~$f$ is of class~$0$ on~$A$.
+
+> norm_class_one_differential : forall a, A a ->
+> has_norm_differential NX NY A f a (D a);
+The map $D(a)$ is the differential of~$f$ at~$a$, in the sense of `has_norm_differential`, for
+every $a \in A$.
+
+> norm_class_one_continuity : norm_field_continuous NX NY A D
+> }.
+The field~$D$ is continuous on~$A$, in the sense of `norm_field_continuous`.
+
+@@ ctx Federer.NormHigherDifferentialUP :: 1
+> Section HigherDifferentialLaws.
+The section~\rc{HigherDifferentialLaws} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y : lmodType R.
+The types `X` and~`Y` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable NX : X->R.
+The function `NX` maps~`X` into~`R`; it plays the role of the norm of~`X`.
+
+> Variable Z : nat->lmodType R.
+The family~`Z` assigns a~vector space `Z k` over~`R` to every natural number~$k$; it takes the place
+of the spaces of $k$~linear maps of~`X` into~`Y`.
+
+> Variable evaluation : forall k, {ffun 'I_k->X}->Hom (Z k) Y.
+The map `evaluation k` assigns to every family $(u_1, \ldots, u_k)$ of members of~`X`, a~function on
+`'I_k`, a~linear map of `Z k` into~`Y`, the evaluation at $(u_1, \ldots, u_k)$.
+
+> Variable ZN : forall k, Z k->R.
+The function `ZN k` maps `Z k` into~`R`; it plays the role of the norm of `Z k`.
+
+> Variable A : X->Prop.
+The set~`A` is a~subset of~`X`, given as a~predicate; the higher differentials of~`f` are taken at
+points of~`A`.
+
+> Variable f : X->Y.
+The function~`f` maps~`X` into~`Y`; the section defines its higher differentials by
+`has_norm_higher_differential`.
+
+@@ Federer.NormHigherDifferentialUP :: has_norm_higher_differential
+> Fixpoint has_norm_higher_differential
+The relation ``$z = \uD^k f(a)$'' between a~point~$a$ and a~member~$z$ of the space `Z k`, by
+recursion on~$k$ as in~\cite[3.1.11]{Federer1969}. The spaces $X$ and~$Y$, the function `NX`,
+the spaces `Z k` with their evaluation maps `evaluation k` and norms `ZN k`, the set~$A$ and the
+function~$f$ are fixed in the section.
+
+> (k : nat) : X->Z k->Prop :=
+For a~natural number~$k$ the value is a~relation between the points of~$X$ and the members of
+`Z k`.
+
+> match k as j return X->Z j->Prop with
+The definition is by cases on~$k$; the clause \rc{as j return} states the type of the value in
+each case.
+
+> | 0%N => fun a z=>A a /\ @evaluation 0%N [ffun i : 'I_0=>(0:X)] z=f a
+For $k = 0$ it states that $a \in A$ and that $z$ evaluates to~$f(a)$: its evaluation at the
+empty family `[ffun i : 'I_0=>(0:X)]` is~$f(a)$.
+
+> | j.+1 => fun a z=>
+> exists g : X->Z j,
+> (forall x w, @has_norm_higher_differential j x w -> g x=w) /\
+> exists L : Hom X (Z j),
+> has_norm_differential NX (@ZN j)
+> (fun x=>exists w, @has_norm_higher_differential j x w) g a L /\
+> forall u v, @evaluation j u (L v)=
+> @evaluation j.+1 (multilinear_successor_arguments u v) z
+> end.
+For $k = j + 1$ it states that there are a~function~$g$ which equals $\uD^j f$ wherever the
+latter exists, and a~linear map $L : X \to$ `Z j` which is the differential of~$g$ at~$a$ on the
+set where $\uD^j f$ exists, in the sense of `has_norm_differential` with the norm `ZN j`, such
+that
+\begin{displaymath}
+    \langle (u_1, \ldots, u_j) , L(v) \rangle = \langle (u_1, \ldots, u_j, v) , z \rangle
+\end{displaymath}
+for all $u_1, \ldots, u_j, v \in X$; the order of the arguments on the right side is that of
+`multilinear_successor_arguments`.
+
+@@ Federer.RectifiableSetUP :: is_m_rectifiable
+> Definition is_m_rectifiable
+An~$m$~rectifiable set in the sense of~\cite[3.2.14]{Federer1969}: for $m \ge 1$, the image of
+a~bounded subset of~$\R^m$ under a~Lipschitzian map into~$X$; for $m = 0$, a~finite set.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R) m
+The type~$X$ is a~metric space with distances in~`R`, and $m$ is a~natural number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> match m with
+The definition distinguishes the cases $m = 0$ and $m \ge 1$.
+
+> | 0%N=>finite_set E
+For $m = 0$ the set~$E$ is finite (`finite_set`).
+
+> | _=>exists f:partial_function (inner_metric_space (@euclidean_inner_productP R m)) X,
+> metric_set_bounded (partial_function_domain f) /\
+> (exists L,is_partial_metric_lipschitz_bound f L) /\partial_function_range f=E
+> end.
+For $m \ge 1$ there is a~partial function~$f$ of~$\R^m$, the metric space `inner_metric_space`
+of the Euclidean inner product, into~$X$ with bounded domain, some Lipschitz constant~$L$, and
+range~$E$.
+
+@@ Federer.RectifiableSetUP :: is_countably_m_rectifiable
+> Definition is_countably_m_rectifiable
+A~countably $m$~rectifiable set.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R) m
+The type~$X$ is a~metric space with distances in~`R`, and $m$ is a~natural number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> exists C:set (set X),countable C /\(forall F,C F->is_m_rectifiable m F) /\
+> E=\bigcup_(F in C) F.
+The set~$E$ is the union of a~countable family~$C$ of $m$~rectifiable sets.
+
+@@ Federer.RectifiableSetUP :: is_countably_measure_m_rectifiable
+> Definition is_countably_measure_m_rectifiable
+A~countably $(\phi,m)$ rectifiable set~$E$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (phi:set X->\bar R) m
+The function~$\phi$ assigns an~extended real number to every subset of~$X$, and $m$ is a~natural
+number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> is_measure phi /\exists S,is_countably_m_rectifiable m S /\measure_almost_included phi E S.
+The function~$\phi$ is a~measure, and some countably $m$~rectifiable set~$S$ contains
+$\phi$~almost all of~$E$ (`measure_almost_included`).
+
+@@ Federer.RectifiableSetUP :: is_measure_m_rectifiable
+> Definition is_measure_m_rectifiable
+A~$(\phi,m)$ rectifiable set~$E$.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (phi:set X->\bar R) m
+The function~$\phi$ assigns an~extended real number to every subset of~$X$, and $m$ is a~natural
+number.
+
+> (E:set X):Prop:=
+The set~$E$ is a~subset of~$X$.
+
+> is_countably_measure_m_rectifiable phi m E /\(phi E < +oo)%E.
+The set~$E$ is countably $(\phi,m)$ rectifiable and $\phi(E) < \infty$.
+
+@@ Federer.MeasureApproximateTangentUP :: measure_approximate_tangent_cone
+> Definition measure_approximate_tangent_cone
+The cone $\Tan^m(\phi,a)$ of $(\phi,m)$ approximate tangent vectors
+of~\cite[3.2.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (NX : X -> R)
+The function `NX` assigns a~member of~`R` to every member of~$X$.
+
+> (hNX : is_real_norm NX)
+The proof `hNX` certifies that `NX` is a~norm.
+
+> (phi : set X -> \bar R) m
+The function~$\phi$ assigns an~extended real number to every subset of~$X$, and $m$ is a~natural
+number.
+
+> (a : X) : set X :=
+For a~point~$a$ of~$X$ the value is a~subset of~$X$.
+
+> [set v | forall S : set X,
+> partial_function_graph (@metric_density R (real_norm_metric_space hNX)
+> m (measure_restrict phi (~` S))) a 0%E ->
+> norm_tangent_cone NX S a v].
+The vector~$v$ belongs to the cone if and only if $v \in \Tan(S,a)$ for every $S \subseteq X$ at
+which the density $\density^m ( \phi \restrict ( X \without S ) , a )$, computed in the metric
+space `real_norm_metric_space hNX`, exists and equals~$0$. Hence
+\begin{displaymath}
+    \Tan^m(\phi,a) = \tbcap \{ \Tan(S,a) : S \subseteq X , \ \density^m ( \phi \restrict ( X
+    \without S ) , a ) = 0 \} \,.
+\end{displaymath}
+
+@@ Federer.TangentConeUP :: norm_tangent_cone
+> Definition norm_tangent_cone
+The tangent cone $\Tan(S,a)$ of~\cite[3.1.21]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (N:X->R)
+The function~$N$, which plays the role of the norm, assigns a~member of~`R` to every member
+of~$X$.
+
+> (S:set X)
+The set~$S$ is a~subset of~$X$.
+
+> (a:X) : set X := fun v=>
+For a~point~$a$ of~$X$ the value is the set of the vectors~$v$ satisfying lines 7--8; a~set is
+a~predicate, written here as a~function of~$v$.
+
+> forall e:R,0<e -> exists (x:X) (r:R),
+> S x /\ 0<r /\ N (x-a)<e /\ N (r*:(x-a)-v)<e.
+The vector~$v$ belongs to the cone if for every $\varepsilon > 0$ there are $x \in S$ and $0 < r
+< \infty$ with $|x - a| < \varepsilon$ and $| r ( x - a ) - v | < \varepsilon$, where $|\cdot|$
+is~$N$.
+
+@@ Federer.EuclideanHomOperator :: euclidean_operator_norm
+> Definition euclidean_operator_norm
+The operator norm $\|L\|$ of~\cite[1.7.6]{Federer1969} on $\Hom(\R^m,\R^n)$, used
+in~\cite[3.2.2]{Federer1969}.
+
+> (R:realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (L:Hom (R_n R m) (R_n R n)):R :=
+For $L \in \Hom(\R^m, \R^n)$ the value is a~real number:
+
+> hom_operator_norm (@euclidean_inner_productP R m) (@euclidean_inner_productP R n)
+> (@coordinate_basisP R m) L.
+the operator norm with respect to the Euclidean norms, by `hom_operator_norm`.
+
+@@ Federer.EuclideanHomOperator :: euclidean_operator_norm_is_norm
+> Lemma euclidean_operator_norm_is_norm
+The operator norm is a~norm on $\Hom(\R^m, \R^n)$.
+
+> (R:realType) m n :
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> is_real_norm (@euclidean_operator_norm R m n).
+The function `euclidean_operator_norm` is a~norm.
+
+@@ ctx Federer.EuclideanSubmanifoldUP :: 1
+> Section Submanifold.
+The section~\rc{Submanifold} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R:realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable n:nat.
+The number~$n$ is a~natural number.
+
+> Local Notation X:=(R_n R n).
+The abbreviation `X` stands for~$\R^n$.
+
+> Local Notation NX:=(inner_norm (@euclidean_inner_productP R n)).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^n$.
+
+> Local Notation hNX:=(inner_norm_real_norm (@euclidean_inner_productP R n)).
+The abbreviation `hNX` stands for the proof that `NX` is a~norm.
+
+@@ Federer.EuclideanSubmanifoldUP :: is_submanifold_straightening
+> Record is_submanifold_straightening mu k
+The data $T$, $C$, $\sigma$, $\tau$, $Z$ straighten~$B$ near~$b$, as in condition~(1)
+of~\cite[3.1.19]{Federer1969}; $\mu$ is the dimension and $k$ the class.
+
+> (B:set X) b
+The set~$B$ is a~subset of~$\R^n$, and $b$ is a~point of~$\R^n$.
+
+> (T C:set X)
+The sets $T$ and~$C$ are subsets of~$X$.
+
+> (sigma tau:X->X)
+The maps $\sigma$ and~$\tau$ map~$X$ into~$X$.
+
+> (Z:G X mu) : Prop := {
+The variable~$Z$ is a~$\mu$~dimensional vector subspace of~$\R^n$, a~member of $\grass{\mu}{\R^n}$;
+the record is a~proposition.
+
+> submanifold_straightening_neighbourhood : norm_domain_interior NX T b;
+The point~$b$ is an~interior point of~$T$,
+
+> submanifold_straightening_diffeomorphism : is_norm_diffeomorphism hNX hNX T C sigma tau k;
+$\sigma$ is a~diffeomorphism of class~$k$ of~$T$ onto~$C$ with inverse~$\tau$, by
+`is_norm_diffeomorphism`,
+
+> submanifold_straightening_image : sigma @` (B `&` T)=
+> [set z|grassmann_val Z z /\ C z]
+> }.
+and $\sigma[B \cap T] = Z \cap C$.
+
+@@ Federer.EuclideanSubmanifoldUP :: is_euclidean_submanifold
+> Definition is_euclidean_submanifold mu k
+The set~$B$ is a~$\mu$~dimensional submanifold of~$\R^n$ of class~$k$, by condition~(1)
+of~\cite[3.1.19]{Federer1969}.
+
+> (B:set X) :=
+The set~$B$ is a~subset of~$X$.
+
+> forall b, B b -> exists (T C:set X) (sigma tau:X->X) (Z:G X mu),
+> is_submanifold_straightening k B b T C sigma tau Z.
+For every $b \in B$ there are $T$, $C$, $\sigma$, $\tau$ and $Z \in \grass{\mu}{\R^n}$ which straighten~$B$
+near~$b$ with class~$k$.
+
+@@ Federer.FiniteInnerSmoothSubmanifoldUP :: is_euclidean_smooth_submanifold
+> Definition is_euclidean_smooth_submanifold
+The set~$B$ is a~$\mu$~dimensional submanifold of~$\R^n$ of class~$\infty$, as
+in~\cite[3.1.19, 3.2.28]{Federer1969}.
+
+> (R:realType) n mu
+The type~`R` is a~field of real numbers, and $n$ and~$\mu$ are natural numbers.
+
+> (B:set (R_n R n)):=
+The set~$B$ is a~subset of~$\R^n$.
+
+> forall b,B b ->exists (T C:set (R_n R n)) (s t:R_n R n->R_n R n)
+> (Z:G (R_n R n) mu),forall k,
+> is_submanifold_straightening k B b T C s t Z.
+For every $b \in B$ there are $T$, $C$, $s$, $t$ and $Z \in \grass{\mu}{\R^n}$ which straighten~$B$
+near~$b$ with every class~$k$; one chart serves for all~$k$.
+
+@@ Federer.NormalConeUP :: inner_normal_cone
+> Definition inner_normal_cone
+The normal cone $\Nor(S,a) = \{ u : u \bullet v \le 0 \text{ for } v \in \Tan(S,a) \}$
+of~\cite[3.1.21]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X:lmodType R)
+The type~$X$ is a~vector space over~`R`.
+
+> (N:X->R)
+The map~$N$ maps~$X$ into~`R`.
+
+> (B:X->X->R)
+The function~$B$ is defined on $X \times X$, in the role of the inner product whose norm is~$N$.
+
+> (S:set X) a : set X :=
+The set~$S$ is a~subset of~$X$, and $a \in X$; the value is a~subset of~$X$:
+
+> fun u=>forall v,norm_tangent_cone N S a v -> B u v<=0.
+the set of the vectors~$u$ with $B(u,v) \le 0$ for every $v \in \Tan(S,a)$.
+
+@@ Federer.MeasureFamilySupremum :: measure_family_supremum
+> Definition measure_family_supremum
+The pointwise supremum $[ S \mapsto \sup \{ \nu_j(S) : j \in D \} ]$ of a~family of measures, used
+in~\cite[3.3.4]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X J:Type)
+The types $X$ and~$J$ are arbitrary.
+
+> (D:set J)
+The set~$D$ is a~subset of~$J$.
+
+> (nu:J->set X->\bar R):=
+The family~$\nu$ assigns to every $j \in J$ a~function on the subsets of~$X$.
+
+> @MeasureFamilySupremum.value R X J D nu.
+The value is that of the sealed module `MeasureFamilySupremum`.
+
+@@ Federer.NormOperatorNorm :: norm_operator_norm
+> Definition norm_operator_norm
+The norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ of a~continuous linear map, \cite[3.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The map~`NX` maps~$X$ into~`R`.
+
+> (NY : Y -> R)
+The map~`NY` maps~$Y$ into~`R`.
+
+> (hNX : is_real_norm NX)
+The proof `hNX` shows that `NX` is a~norm.
+
+> (hNY : is_real_norm NY)
+The proof `hNY` shows that `NY` is a~norm.
+
+> (L : Hom X Y)
+The variable~$L$ is a~member of~$\Hom(X,Y)$.
+
+> (hL : norm_bounded_linear NX NY L) :=
+The proof `hL` shows that $L$ is bounded.
+
+> @NormOperatorNorm.value R X Y NX NY hNX hNY L hL.
+The value is that of the sealed module `NormOperatorNorm`.
+
+@@ Federer.MeasureFamilySupremumSealed :: MeasureFamilySupremumSignature
+> Module Type MeasureFamilySupremumSignature.
+The signature of the sealed module `MeasureFamilySupremum`, \cite[3.3.4]{Federer1969}.
+
+> Parameter value:forall (R:realType) (X J:Type),
+> set J->(J->set X->\bar R)->set X->\bar R.
+The parameter `value` assigns to a~set $D \subseteq J$ and a~family~$\nu$ of functions on the
+subsets of~$X$ a~function on the subsets of~$X$.
+
+> Parameter laws:forall (R:realType) (X J:Type) D nu,
+> is_measure_family_supremum D nu (@value R X J D nu).
+> End MeasureFamilySupremumSignature.
+The parameter `laws` states that this function is the pointwise supremum of the~$\nu_j$, $j \in D$.
+
+@@ Federer.NormDiffeomorphismUP :: norm_spaces_isomorphic
+> Definition norm_spaces_isomorphic
+The normed spaces $X$ and~$Y$ are isomorphic, as required in the definition of diffeomorphism
+in~\cite[3.1.18]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The map~`NX` maps~$X$ into~`R`.
+
+> (NY : Y->R) :=
+The map~`NY` maps~$Y$ into~`R`.
+
+> exists (L : Hom X Y) (M : Hom Y X),
+> norm_bounded_linear NX NY L /\ norm_bounded_linear NY NX M /\
+> cancel L M /\ cancel M L.
+There are bounded linear maps $L : X \to Y$ and $M : Y \to X$ with $M \circ L = \id{X}$ and $L \circ M =
+\id{Y}$.
+
+@@ Federer.NormDiffeomorphismUP :: is_norm_diffeomorphism
+> Record is_norm_diffeomorphism
+The map~$f$ is a~diffeomorphism of class~$k$ of~$A$ onto~$B$ with inverse~$g$, as
+in~\cite[3.1.18]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X->R)
+The map~`NX` maps~$X$ into~`R`.
+
+> (NY : Y->R)
+The map~`NY` maps~$Y$ into~`R`.
+
+> (hNX : is_real_norm NX)
+The proof `hNX` shows that `NX` is a~norm.
+
+> (hNY : is_real_norm NY)
+The proof `hNY` shows that `NY` is a~norm.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (B : set Y)
+The set~$B$ is a~subset of~$Y$.
+
+> (f : X->Y)
+The map~$f$ maps~$X$ into~$Y$.
+
+> (g : Y->X)
+The map~$g$ maps~$Y$ into~$X$.
+
+> (k : nat) : Prop := {
+The number~$k$ is natural; the record is a~proposition.
+
+> norm_diffeomorphism_spaces : norm_spaces_isomorphic NX NY;
+The spaces $X$ and~$Y$ are isomorphic,
+
+> norm_diffeomorphism_forward_class : norm_class hNX hNY A f k;
+$f$ is of class~$k$ on~$A$, by `norm_class`,
+
+> norm_diffeomorphism_inverse_class : norm_class hNY hNX B g k;
+$g$ is of class~$k$ on~$B$,
+
+> norm_diffeomorphism_maps : forall x, A x -> B (f x);
+$f[A] \subseteq B$,
+
+> norm_diffeomorphism_inverse_maps : forall y, B y -> A (g y);
+$g[B] \subseteq A$,
+
+> norm_diffeomorphism_left_inverse : forall x, A x -> g (f x)=x;
+$g(f(x)) = x$ for $x \in A$,
+
+> norm_diffeomorphism_right_inverse : forall y, B y -> f (g y)=y
+> }.
+and $f(g(y)) = y$ for $y \in B$.
+
+@@ Federer.NormOperatorNormSealed :: NormOperatorNormSignature
+> Module Type NormOperatorNormSignature.
+The signature of the sealed module `NormOperatorNorm`, \cite[3.1.1]{Federer1969}.
+
+> Parameter value : forall (R : realType) (X Y : lmodType R)
+> (NX : X -> R) (NY : Y -> R), is_real_norm NX -> is_real_norm NY ->
+> forall L : Hom X Y, norm_bounded_linear NX NY L -> R.
+The parameter `value` assigns a~real number to every bounded linear map~$L$ of normed spaces.
+
+> Parameter laws : forall (R : realType) (X Y : lmodType R)
+> (NX : X -> R) (NY : Y -> R) (hNX : is_real_norm NX)
+> (hNY : is_real_norm NY) (L : Hom X Y) (hL : norm_bounded_linear NX NY L),
+> is_norm_operator_norm NX NY L (@value R X Y NX NY hNX hNY L hL).
+> End NormOperatorNormSignature.
+The parameter `laws` states that this number is the operator norm of~$L$, by
+`is_norm_operator_norm`.
+
+@@ Federer.MeasureFamilySupremumUP :: is_measure_family_supremum
+> Definition is_measure_family_supremum
+The function~$\psi$ is the pointwise supremum of the~$\nu_j$, $j \in D$, as
+in~\cite[3.3.4]{Federer1969}.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X J:Type)
+The types $X$ and~$J$ are arbitrary.
+
+> (D:set J)
+The set~$D$ is a~subset of~$J$.
+
+> (nu:J->set X->\bar R)
+The family~$\nu$ assigns to every $j \in J$ a~function on the subsets of~$X$.
+
+> (psi:set X->\bar R):Prop:=
+The function~$\psi$ assigns an~extended real number to every subset of~$X$; the value is
+a~proposition:
+
+> forall A,is_extended_real_supremum [set z|exists j,D j /\ z=nu j A] (psi A).
+$\psi(A) = \sup \{ \nu_j(A) : j \in D \}$ for every $A \subseteq X$.
+
+@@ Federer.NormOperatorNormUP :: is_norm_operator_norm
+> Record is_norm_operator_norm
+The number~$n$ is the operator norm of~$L$~\cite[3.1.1]{Federer1969}: the least $C \ge 0$ with
+$|L(x)| \le C |x|$ for $x \in X$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The map~`NX` maps~$X$ into~`R`.
+
+> (NY : Y -> R)
+The map~`NY` maps~$Y$ into~`R`.
+
+> (L : Hom X Y)
+The variable~$L$ is a~member of~$\Hom(X,Y)$.
+
+> (n : R) : Prop := {
+The number~$n$ is real; the record is a~proposition.
+
+> norm_operator_nonnegative : 0 <= n;
+The number~$n$ is nonnegative,
+
+> norm_operator_bound : forall x, NY (L x) <= n*NX x;
+$\mathrm{NY}(L(x)) \le n \, \mathrm{NX}(x)$ for $x \in X$,
+
+> norm_operator_least : forall C, 0 <= C ->
+> (forall x, NY (L x) <= C*NX x) -> n <= C
+> }.
+and $n \le C$ for every $C \ge 0$ with this property.
+
+@@ Federer.DifferentialGradientUP :: is_differential_gradient
+> Definition is_differential_gradient
+The vector~$u$ represents the linear form~$L$ through the bilinear form~$B$: $L(v) = B(v,u)$ for
+every $v \in V$. With $L = \uD f(a)$ and an~inner product~$B$ this is the condition
+$\langle v, \uD f(a) \rangle = v \bullet \grad f(a)$ which characterises the gradient
+$u = \grad f(a)$ in~\cite[3.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (V : lmodType R)
+The type~$V$ is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~real number to every pair of members of~$V$; in the applications it
+is an~inner product.
+
+> (L : Hom V R^o)
+The map~$L$ is a~linear map of~$V$ into~`R^o`, the field~`R` regarded as a~vector space over
+itself; thus $L \in \Hom(V,\R)$.
+
+> (u : V) :=
+The vector~$u$ belongs to~$V$.
+
+> forall v, L v = B v u.
+The proposition states that $L(v) = B(v,u)$ for every $v \in V$.
+
+@@ Federer.NormCoordinateSystemUP :: is_norm_coordinate_system
+> Record is_norm_coordinate_system
+The maps $\varphi$ and~$\psi$ satisfy the conditions of~\cite[3.1.19(4)]{Federer1969}: they are
+of class~$k$ on the sets $T$ and~$V$, $\varphi$ maps~$T$ into~$V$, $B \cap T = \psi[V]$, and
+$\varphi \circ \psi = \id{V}$. Then $\varphi|(B \cap T) = (\psi|V)^{-1}$ is a~coordinate system of
+class~$k$ for~$B$ in the sense of~\cite[3.1.19]{Federer1969}. Unlike~3.1.19(4), the record does
+not require that $T$ be a~neighbourhood of a~given point of~$B$, nor that $V$ be open and
+convex, and the spaces are arbitrary normed spaces.
+
+> (R:realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Z:lmodType R)
+The types $X$ and~$Z$ are vector spaces over~`R`; in~3.1.19(4) they are $\R^n$ and~$\R^\mu$.
+
+> (NX:X->R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NZ:Z->R)
+The function `NZ` maps~$Z$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Z$.
+
+> (hNX:is_real_norm NX)
+The proof~`hNX` certifies that `NX` is a~norm, in the sense of `is_real_norm`.
+
+> (hNZ:is_real_norm NZ)
+The proof~`hNZ` certifies that `NZ` is a~norm, in the sense of `is_real_norm`.
+
+> (B T:set X)
+The sets $B$ and~$T$ are subsets of~$X$: $B$ is the submanifold, and $T$ is the domain
+of~$\varphi$.
+
+> (V:set Z)
+The set~$V$ is a~subset of~$Z$, the domain of~$\psi$.
+
+> (phi:X->Z)
+The map~$\varphi$ maps~$X$ into~$Z$; only its values on~$T$ matter.
+
+> (psi:Z->X) k : Prop := {
+The map~$\psi$ maps~$Z$ into~$X$; only its values on~$V$ matter. The class~$k$ is a~natural
+number, and the value is a~proposition; the fields of the record follow.
+
+> norm_coordinate_class_forward:norm_class hNX hNZ T phi k;
+The map~$\varphi$ is of class~$k$ on~$T$, in the sense of `norm_class`.
+
+> norm_coordinate_class_backward:norm_class hNZ hNX V psi k;
+The map~$\psi$ is of class~$k$ on~$V$.
+
+> norm_coordinate_forward_range:forall x,T x -> V (phi x);
+The map~$\varphi$ maps~$T$ into~$V$.
+
+> norm_coordinate_image:psi @` V=B `&` T;
+The image of~$V$ under~$\psi$ is $B \cap T$; this is the condition $B \cap T = \im \psi$
+of~3.1.19(4).
+
+> norm_coordinate_cancel:forall u,V u -> phi (psi u)=u
+> }.
+The composition satisfies $\varphi(\psi(u)) = u$ for $u \in V$, that is,
+$(\varphi \circ \psi)|V = \id{V}$.
+
+@@ Federer.PartialMappingMultiplicity :: partial_mapping_fibre
+> Definition partial_mapping_fibre
+The inverse image $f^{-1}\{y\}$ of a~point under a~partial function~$f$, the set whose number of
+members is the multiplicity $N(f,y)$ of~\cite[2.10.9]{Federer1969}, used in~\cite[3.2.20]{Federer1969}.
+Only points of the domain of~$f$ belong to it.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y) y : set X :=
+The function~$f$ is a~partial function of~$X$ into~$Y$, in the sense of `partial_function`, and
+$y$ is a~member of~$Y$; the value is a~subset of~$X$.
+
+> [set x | partial_function_graph f x y].
+The set consists of the points $x \in \dmn f$ with $f(x) = y$.
+
+@@ Federer.PartialMappingMultiplicity :: partial_mapping_multiplicity
+> Definition partial_mapping_multiplicity
+The multiplicity $N(f,y)$ of~\cite[2.10.9]{Federer1969}, the number of members, possibly~$\infty$,
+of $f^{-1}\{y\}$, for a~partial function~$f$; it enters the area formula
+of~\cite[3.2.20]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : Type)
+The type~$Y$ contains the values.
+
+> (f : partial_function X Y) y : \bar R :=
+The function~$f$ is a~partial function of~$X$ into~$Y$, and $y$ is a~member of~$Y$; the value is
+an~extended real number.
+
+> counting_measure (R:=R) (partial_mapping_fibre f y).
+The value is the counting measure `counting_measure` of the fibre `partial_mapping_fibre f y`,
+that is, $N(f,y) = \card ( f^{-1}\{y\} )$, with the value~$\infty$ for an~infinite fibre.
+
+@@ Federer.NormFiniteLinearBound :: norm_finite_linear_bounded
+> Lemma norm_finite_linear_bounded
+Every linear map of a~finite dimensional normed space into a~normed space is bounded. Federer
+uses this in~\cite[3.1.1(5)]{Federer1969}; the proof passes through the equivalence of norms on
+a~finite dimensional space~\cite[2.7.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : lmodType R)
+The types $X$ and~$Y$ are vector spaces over~`R`.
+
+> (NX : X -> R)
+The function `NX` maps~$X$ into~`R`; it plays the role of the norm $|\cdot|$ of~$X$.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (hNX : is_real_norm NX)
+The proof~`hNX` certifies that `NX` is a~norm, in the sense of `is_real_norm`.
+
+> (hNY : is_real_norm NY) n
+The proof~`hNY` certifies that `NY` is a~norm, and $n$ is a~natural number.
+
+> (b : 'I_n -> X)
+The family~$b$ consists of $n$ vectors $b_0, \ldots, b_{n-1}$ of~$X$.
+
+> (hb : is_basis b)
+The proof~`hb` certifies that the family~$b$ is a~basis of~$X$, in the sense of `is_basis`;
+hence $\dim X = n$.
+
+> (L : Hom X Y) :
+The map~$L$ is a~linear map of~$X$ into~$Y$.
+
+> norm_bounded_linear NX NY L.
+The conclusion: there is $0 \le C < \infty$ with $|L(h)| \le C |h|$ for every $h \in X$, in the
+sense of `norm_bounded_linear`.
+
+@@ Federer.NormPartialDerivative :: has_norm_partial_derivative
+> Definition has_norm_partial_derivative
+The partial derivative $\uD_i f(a)$ of~\cite[3.1.1]{Federer1969} equals~$v$: the vector~$v$ is the
+limit of the difference quotients of~$f$ in the direction of the $i$-th standard basis vector.
+
+> (R : realType) n
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ is a~natural
+number.
+
+> (Y : lmodType R)
+The type~$Y$ is a~vector space over~`R`.
+
+> (NY : Y -> R)
+The function `NY` maps~$Y$ into~`R`; it plays the role of the norm $|\cdot|$ of~$Y$.
+
+> (f : R_n R n -> Y)
+The function~$f$ maps~$\R^n$ into~$Y$.
+
+> (a : R_n R n)
+The point~$a$ belongs to~$\R^n$.
+
+> (i : 'I_n)
+The index~$i$ is a~natural number below~$n$; Federer counts the coordinates from~$1$ to~$n$, the
+code from~$0$ to $n-1$.
+
+> (v : Y) :=
+The vector~$v$ belongs to~$Y$.
+
+> punctured_norm_limit NY
+> (fun t => t^-1 *: (f (a+t *: (@coordinate_basis R n i))-f a)) v.
+The proposition states that
+\begin{displaymath}
+    v = \lim_{t \to 0, t \ne 0} t^{-1} \bigl( f(a + t e_i) - f(a) \bigr)
+\end{displaymath}
+in the norm `NY`, by `punctured_norm_limit`, where $e_i$ is the standard basis vector
+`coordinate_basis` of index~$i$; this is the formula defining $\uD_i f(a)$
+in~\cite[3.1.1]{Federer1969}.
+

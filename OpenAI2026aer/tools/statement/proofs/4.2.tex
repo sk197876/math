@@ -1,0 +1,53 @@
+%% proof: 4.2
+%% decls: OpenAI2026aer.Localisation :: aer_lemma_4_2, OpenAI2026aer.LocalisationAmbient :: aer_lemma_4_2_measures
+For `aer_lemma_4_2`, the scalar constant is supplied by `aer_localisation_estimate`, applied to the
+period-one, scale-one Gaussian. The proof of that estimate fixes $b=1/(4(1+C))$ and then invokes
+`aer_localisation_cost`. Its pointwise kernel estimate is
+\begin{displaymath}
+    C|w(y)-w(x)|g(x-y)\le \frac e4g(x-y)+a \,, \qquad
+    a=CMs^{-n}\exp\bigl(-(be r/s)^2/4\bigr) \,,
+\end{displaymath}
+where $M$ bounds the unit-scale periodised Gaussian. This single inequality combines the near-zone
+Lipschitz estimate and the sum over distant lattice translates. Integrating the corresponding
+commutator against $\tau$ and using linearity gives an error at most $e\tau_s(x)/4+a\tau(Y)$.
+The cost theorem uses $s\le ce^2r/t^2$ and
+\begin{displaymath}
+    \tau(Y)\le d r^n\exp(Dt)
+\end{displaymath}
+to make $a\tau(Y)\le ed/4$. It also proves $s\le r$ and $2s\le l$, which are needed for the local
+and periodic comparisons. Subtraction of the margin $e(\tau_s(x)+d)$ then leaves half of that
+margin on the right, exactly as in the derivation of~\cite[(4.6)]{OpenAI2026}. The Rocq
+proof makes the nonnearest periodised copies part of the same kernel estimate rather than treating
+them in a separate preliminary normalisation.
+
+The contact conclusions are reduced to `aer_localisation_convolution`. At the lower contact scale,
+`aer_contact_periodised_heat` supplies a continuous kernel which agrees with the periodised Gaussian
+at all larger scales. Continuity in the scale variable therefore legitimises the integral
+calculations. The translated Gaussian test is continuous and nonnegative, so its integral against
+$\tau$ is nonnegative as well. The hypotheses of `aer_localisation_contact` now express precisely
+the pointwise and cumulative contact signs. At the contact itself, positivity of the background
+makes $w(x)=0$ incompatible with
+\begin{displaymath}
+    0\le \zeta(s)\le \Phi(s)\le w(x)L(s)-\frac e2V_0(s) \,.
+\end{displaymath}
+The initial localisation inequality follows by dividing by $w(x)$ and using $w(x)\le1$. On every
+outward interval, nonnegativity of the contact integral and of $\zeta$ lets the same inequality be
+integrated before division by the fixed factor $w(x)$. This recovers the equations
+in~\cite[(4.7)--(4.8)]{OpenAI2026},
+with $v^2\ud\log v=v\ud v$ accounted for by the integrands in the script.
+
+The proof of `aer_lemma_4_2_measures` begins by applying the first theorem with constant $1+C$.
+The theorem `aer_localisation_signed` converts the Daniell hypothesis and setwise domination of the
+total variation into `aer_contact_action` and the test estimate required there. Finiteness of
+$\tau(Y)$, coming from compactness and Radon regularity, converts the mass hypothesis on the
+integral of $1$ into the form used by the first theorem.
+
+The actual background average is identified by `aer_background_average`: pushforward of $\tau$
+under $j$ gives its translated Gaussian integral, and the normalisation of the periodised Gaussian
+on a fundamental cell makes the constant-density term contribute $d$. Rewriting with this identity
+reduces the localisation source to the functional version. For the contact part, finiteness and
+Radon regularity of $h$, together with the nonnegative periodised heat kernel, imply
+$h_u(x)\ge0$ throughout the outward interval. The remaining difference between the two statements
+is only the syntactic replacement of $V_0(u)$ by $\nu_u(x)$ inside the interval integrals. The proof
+transfers these integrals by `aer_contact_interval_congr`, preserving both their values and their
+signs, and obtains the initial and cumulative inequalities for the actual measures.

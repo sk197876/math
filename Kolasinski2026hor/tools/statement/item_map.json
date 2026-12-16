@@ -1,0 +1,1652 @@
+{
+ "1.1": {
+  "roots": [
+   [
+    "MK2.MainTheorem",
+    "mk2_1_1",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_1_1",
+  "missing": [],
+  "remarks": "Removed mk2_1_1_full_dimensional_support (m = n, without integrality) and mk2_1_1_zero_dimensional_support (m = 0): special cases of mk2_1_1, which covers every m <= n, and no declaration uses them."
+ },
+ "3.2": {
+  "roots": [
+   [
+    "MK2.NormalBundleTangent",
+    "mk2_3_2_normal_bundle_tangent",
+    "(a)"
+   ],
+   [
+    "MK2.NormalBundleAddition",
+    "mk2_3_2_normal_bundle_addition_differential",
+    "(b)"
+   ]
+  ],
+  "principal": "mk2_3_2_normal_bundle_addition_differential",
+  "missing": [],
+  "remarks": "hor.aux prints the parts as (a) and (b); the Rocq doc comments call them 3.2(1) and 3.2(2). Q_a(v) and psi enter both statements as hypotheses; L_a(v) is the definition mk2_normal_bundle_linear_model, referred to by the statement of (a)."
+ },
+ "3.3": {
+  "roots": [
+   [
+    "MK2.PositiveCosineZero",
+    "mk2_pi",
+    "definition of boldsymbol pi"
+   ]
+  ],
+  "principal": "mk2_pi",
+  "missing": [],
+  "remarks": "mk2_piE (pi equals the trigonometric half-period) is a property used later, not asserted by the item."
+ },
+ "3.4": {
+  "roots": [
+   [
+    "MK2.DerivativeOnSubsets",
+    "mk2_derivative_on_subset",
+    "definition of gamma'"
+   ]
+  ],
+  "principal": "mk2_derivative_on_subset",
+  "missing": [],
+  "remarks": "mk2_derivative_on_subset_unique (independence of the extension beta) is the well-definedness proof built into the partial function, not a separate assertion."
+ },
+ "3.5": {
+  "roots": [
+   [
+    "MK2.DerivativeOnSubsetsRelative",
+    "mk2_derivative_on_subset_relative",
+    "the definition extends 2.9.19, 2.9.22 as in Federer 3.1.22: gamma' is the relative differential on Tan(S,a)"
+   ],
+   [
+    "MK2.IntervalDerivative",
+    "mk2_interval_derivative",
+    "extension of Federer 2.9.19, 2.9.22: at interior points of an interval gamma' is the ordinary two-sided derivative"
+   ]
+  ],
+  "principal": "mk2_derivative_on_subset_relative",
+  "missing": [],
+  "remarks": "No note exists for 3.5. mk2_interval_derivative is proved for interior points of compact intervals (the case used, 'here it is used for intervals S'); its comment names 3.4 and 3.6, and it is used in the 3.6 development."
+ },
+ "3.6": {
+  "roots": [
+   [
+    "MK2.IntrinsicDistance",
+    "mk2_intrinsic_distance",
+    "definition of the intrinsic metric"
+   ]
+  ],
+  "principal": "mk2_intrinsic_distance",
+  "missing": [],
+  "remarks": "The definition is stated for every subset M; mk2_intrinsic_curve_length_integral (the upper integral is a genuine finite integral) justifies the formal choice of integral and is not a root."
+ },
+ "3.7": {
+  "roots": [
+   [
+    "MK2.IntrinsicDistanceFiniteness",
+    "mk2_intrinsic_distance_finite",
+    "the intrinsic metric is finite on a connected class-one M (presupposed by 'metric')"
+   ],
+   [
+    "MK2.IntrinsicDistanceLocalComparison",
+    "mk2_intrinsic_distance_neighbourhoods",
+    "it induces the topology inherited from R^n"
+   ],
+   [
+    "MK2.IntrinsicDistanceClassOne",
+    "mk2_intrinsic_distance_class_oneE",
+    "same infimum over curves of class 1"
+   ],
+   [
+    "MK2.IntrinsicDistanceCarmo",
+    "mk2_intrinsic_distance_carmo",
+    "agreement with do Carmo, Chap. 7, 2.4"
+   ]
+  ],
+  "principal": "mk2_intrinsic_distance_carmo",
+  "missing": [],
+  "remarks": "No note exists for 3.7; the current map has no roots. The metric laws mk2_intrinsic_distance_self, _symmetric, _triangle (IntrinsicDistanceLaws.v) are presupposed by the word 'metric' and not listed; add them if the map should show that rho is a metric."
+ },
+ "3.8": {
+  "roots": [
+   [
+    "MK2.SphericalIntrinsicDistance",
+    "mk2_3_8_spherical_intrinsic_distance",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_3_8_spherical_intrinsic_distance",
+  "missing": [],
+  "remarks": ""
+ },
+ "3.9": {
+  "roots": [
+   [
+    "MK2.BendingCurves",
+    "mk2_3_9_bending_curves",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_3_9_bending_curves",
+  "missing": [],
+  "remarks": ""
+ },
+ "3.10": {
+  "roots": [
+   [
+    "MK2.BendingTangentBall",
+    "mk2_3_10_tangent_ball_exclusion",
+    "A is disjoint from U(v,1), and from B(v,1) if |v| > 1"
+   ],
+   [
+    "MK2.BendingTangentBall",
+    "mk2_3_10_tangent_ball_distances",
+    "the inequalities for x in A, with the strict ones if |v| > 1"
+   ]
+  ],
+  "principal": "mk2_3_10_tangent_ball_exclusion",
+  "missing": [],
+  "remarks": "The identity |x-v|^2 = |x.u|^2 + |S(x-v)|^2 of the display is applied inside the proof through the general mk2_transverse_projection_pythagoras (BendingCurveProjection.v); it is not listed as a root."
+ },
+ "3.11": {
+  "roots": [
+   [
+    "MK2.BendingHalfScale",
+    "mk2_3_11_bending_half_scale",
+    "the estimates exclude a tangent ball for the first half of the curvature scale"
+   ]
+  ],
+  "principal": "mk2_3_11_bending_half_scale",
+  "missing": [],
+  "remarks": "Miniremark with an assertion in its first sentence; the second sentence describes the proof of 3.12. No note exists and the current map has no entry for 3.11."
+ },
+ "3.12": {
+  "roots": [
+   [
+    "MK2.BendingFullScale",
+    "mk2_3_12_bending_curves",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_3_12_bending_curves",
+  "missing": [],
+  "remarks": ""
+ },
+ "3.13": {
+  "roots": [],
+  "principal": "",
+  "missing": [
+   [
+    "whole item",
+    "the optimality of pi in 3.12: the curves gamma_epsilon, their properties and the expansion |gamma_epsilon(t_epsilon) - v|^2 = 1 - (2/3) epsilon^2 + O(epsilon^4) < 1",
+    "no candidate declaration; grep -n '3\\.13' and grep -i 'optimal|sharp|pi_optimal' in theories/*.v find nothing related; README: 'Remark 3.13 is a standalone sharpness example, outside the scope of the later arguments'"
+   ]
+  ],
+  "remarks": "The README describes 3.13 as outside the scope of the later arguments, which amounts to a deliberate omission without saying so explicitly; listed in missing for that reason."
+ },
+ "3.14": {
+  "roots": [
+   [
+    "MK2.GeodesicCurves",
+    "mk2_3_14_geodesic_curve",
+    "definition of geodesic curve"
+   ],
+   [
+    "MK2.GeodesicCurves",
+    "mk2_geodesic_with_second_fundamental_field",
+    "the printed equation with a field b(M,x) of second fundamental forms (equivalent form)"
+   ]
+  ],
+  "principal": "mk2_3_14_geodesic_curve",
+  "missing": [],
+  "remarks": "The definition requires at each t some local second fundamental form b at gamma(t); the added lemma (used by nothing) shows equivalence with the printed equation for a field b(M, .)."
+ },
+ "3.15": {
+  "roots": [
+   [
+    "MK2.GeodesicTangentBall",
+    "mk2_3_15_geodesic_leaves_ball",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_3_15_geodesic_leaves_ball",
+  "missing": [],
+  "remarks": ""
+ },
+ "3.17": {
+  "roots": [
+   [
+    "MK2.ReachOfGraph",
+    "mk2_3_17_reach_of_graph",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_3_17_reach_of_graph",
+  "missing": [],
+  "remarks": ""
+ },
+ "4.1": {
+  "roots": [
+   [
+    "MK2.HeightCurvatureBound",
+    "mk2_height_curvature_bound",
+    "definition of kappa_M"
+   ],
+   [
+    "MK2.HeightCurvatureBound",
+    "mk2_4_1_height_setup",
+    "standing hypotheses: M of class 2 and kappa_M < infinity"
+   ]
+  ],
+  "principal": "mk2_4_1_height_setup",
+  "missing": [],
+  "remarks": "No note exists for 4.1 and the current map has no entry. The maps tau and nu are Allard's allard_finite_tangent_projector and allard_finite_normal_projector (Allard1972 library), not MK2 declarations; the first sentence is motivation."
+ },
+ "4.2": {
+  "roots": [
+   [
+    "MK2.HeightNearestProjector",
+    "mk2_4_2_nearest_projector",
+    "tau(x) = D xi_M(x) and <v, D tau(x) u> = <u . v, D^2 xi_M(x)>"
+   ],
+   [
+    "MK2.HeightProjectorPairings",
+    "mk2_4_2_projector_differential_pairings",
+    "<u, D tau(x) w> in Nor(M,x) and the chain of identities after 'hence'"
+   ],
+   [
+    "MK2.HeightProjectorPairings",
+    "mk2_4_2_tangent_projector_self_adjoint",
+    "tau(x) is self-adjoint"
+   ],
+   [
+    "MK2.HeightCurvatureSecondForm",
+    "mk2_4_2_curvature_second_form",
+    "kappa_M = sup ||b(M,x)||"
+   ]
+  ],
+  "principal": "mk2_4_2_curvature_second_form",
+  "missing": [
+   [
+    "the chain of identities",
+    "the derivatives of the scalar functions [M ∋ y ↦ ⟨v, τ(y)⟩ • w] in the chain are not stated",
+    "notes revision of 14 Dec 2026; HeightProjectorPairings.v read"
+   ]
+  ],
+  "remarks": "Added mk2_4_2_projector_differential_pairings (dropped by the heuristic because the proof of mk2_4_2_nearest_projector uses it). The displays of 4.2 are unnumbered."
+ },
+ "4.3": {
+  "roots": [
+   [
+    "MK2.HeightNearestClass",
+    "mk2_height_nearest_class_one",
+    "the nearest point projection (and alpha) is of class 1 within the reach, on the open set U of 4.4"
+   ]
+  ],
+  "principal": "mk2_height_nearest_class_one",
+  "missing": [
+   [
+    "second sentence",
+    "the curvature bound alone does not ensure uniqueness of nearest points",
+    "grep -n '4\\.3' theories/*.v (only Kolasinski2017 Corollary 4.3 hits); grep -i 'not ensure|does not imply|counterexample|alone' theories/Height*.v; README section 4 does not mention 4.3"
+   ]
+  ],
+  "remarks": "No note exists and the current map has no entry for 4.3. mk2_height_nearest_class_one (file header 'Lemma 4.4') is also used in the proof of 4.4; it is stated on {dist < min(kappa_M^-1, reach)}, which equals {dist < reach} for closed M by mk2_height_reach_le_curvature_radius. The last sentence only announces 4.4."
+ },
+ "4.4": {
+  "roots": [
+   [
+    "MK2.HeightDisplacementDifferential",
+    "mk2_4_4_normal_displacement_differential",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_4_4_normal_displacement_differential",
+  "missing": [],
+  "remarks": ""
+ },
+ "4.5": {
+  "roots": [
+   [
+    "MK2.HeightDisplacementSeries",
+    "mk2_4_5_normal_displacement_inverse_series",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_4_5_normal_displacement_inverse_series",
+  "missing": [],
+  "remarks": ""
+ },
+ "4.7": {
+  "roots": [
+   [
+    "MK2.HeightTestVectorEstimate",
+    "mk2_4_7_height_test_vector_estimate",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_4_7_height_test_vector_estimate",
+  "missing": [],
+  "remarks": ""
+ },
+ "4.8": {
+  "roots": [
+   [
+    "MK2.HeightTiltCorollary",
+    "mk2_4_8_height_to_tilt",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_4_8_height_to_tilt",
+  "missing": [],
+  "remarks": ""
+ },
+ "4.9": {
+  "roots": [
+   [
+    "MK2.HeightCylindricalTilt",
+    "mk2_4_9_cylindrical_tilt_height",
+    "(1) and the final cylindrical tilt-height inequality"
+   ]
+  ],
+  "principal": "mk2_4_9_cylindrical_tilt_height",
+  "missing": [],
+  "remarks": "The cutoff phi of the hypotheses is constructed inside the proof (HeightCylinderCutoff.v); the argument written in the remark is proof."
+ },
+ "5.2": {
+  "roots": [
+   [
+    "MK2.RegraphCoordinates",
+    "mk2_5_2_regraph_coordinates",
+    "construction for f of class 1 (class k >= 1): F|U invertible with inverse of class k, V open, f[U] = g[V], Dg(y) = Df(x) o DF(x)^-1, D(g - q^*)(0) = 0"
+   ],
+   [
+    "MK2.RegraphBaseAngle",
+    "mk2_5_2_original_graph_angle",
+    "the angle bound ||Q_nat o P^perp_nat||^2 <= gamma^2/(1+gamma^2), as ||Q_nat - P_nat|| <= gamma (1+gamma^2)^(-1/2)"
+   ],
+   [
+    "MK2.RegraphTangentGraph",
+    "mk2_5_2_class_two_tangent_graph",
+    "class 2 part: b(Sigma,0)(q^*u,q^*v) = D^2 g(0)(u,v); ||D(g - q^*)(y)|| <= C_gamma; D^2 g(y)(u,v) = (Q^perp_nat - L) o D^2 f(x)(a,b); ||L|| <= C_gamma; the bound on ||D^2 g(y)||; L = 0 at 0 and ||b(Sigma,0)|| = ||D^2 g(0)|| <= (1+gamma^2)/(s(1-gamma^2)^2)"
+   ],
+   [
+    "MK2.RegraphSlopeConstants",
+    "mk2_regraph_slope_rational_upper",
+    "C_gamma <= gamma (4+gamma^2)/(2-2gamma^2)"
+   ],
+   [
+    "MK2.RegraphCorrectionNorm",
+    "mk2_5_2_correction_norm",
+    "||L|| = ||L^*|| = the two suprema"
+   ],
+   [
+    "MK2.RegraphActualSecondField",
+    "mk2_5_2_second_field_lipschitz_bound",
+    "sup_x ||D^2 h(x)|| = Lip Dh"
+   ],
+   [
+    "MK2.RegraphWholeGraph",
+    "mk2_5_2_whole_graph_reach",
+    "sup ||b(Sigma,z)|| <= s^-1 (and reach >= s), with P identified with R^m x {0}"
+   ],
+   [
+    "MK2.RegraphOrthogonalReach",
+    "mk2_5_2_reach",
+    "reach(Sigma) >= s >= s (1-gamma^2)^2/(1+gamma^2)"
+   ]
+  ],
+  "principal": "mk2_5_2_class_two_tangent_graph",
+  "missing": [
+   [
+    "lower bounds",
+    "the lower bounds for |q ∘ p^* u| and |q ∘ Df(x) u| are not stated separately; they enter as ||DF(x)^{-1}|| ≤ (1+γ²)^{1/2}/(1−γ²) in mk2_5_2_tangent_graph_slope",
+    "map review of 14 Dec 2026"
+   ],
+   [
+    "the sine example",
+    "the example showing that C_γ has the correct order is omitted on purpose (README of Kolasinski2026hor)",
+    "map review of 14 Dec 2026"
+   ]
+  ],
+  "remarks": "Removed mk2_5_2_original_graph_derivative_bound (||Df(x) - p^*|| <= gamma from Lip h <= gamma: not stated in 5.2, a step used by the proofs of 5.2, 5.4, 5.5). Added the construction, angle, rational bound on C_gamma (no users) and the whole-graph curvature bound. The differentiation displays (D Phi(T)S, D^2 F^-1, D^2 g) are treated as derivation steps: mk2_5_2_inversion_differential, mk2_5_2_inverse_second_differential, mk2_5_2_regraph_second_differential; so are the two lower bounds for |q o p^* u| and |q o Df(x) u| (as ||DF(x)^-1|| <= (1+gamma^2)^(1/2)/(1-gamma^2) in mk2_5_2_tangent_graph_slope). The sine example (C_gamma of the correct order) is omitted on purpose: README 'The illustrative sine graph is omitted'."
+ },
+ "5.3": {
+  "roots": [
+   [
+    "MK2.ConvexGraphLemma",
+    "mk2_5_3_convex_reach",
+    "(a) and (b)"
+   ]
+  ],
+  "principal": "mk2_5_3_convex_reach",
+  "missing": [],
+  "remarks": "mk2_5_3_convex_graph_unique and mk2_5_3_compact_convex_graph_reach state (a) and (b) for an ambient extension of v on an open set (stronger hypotheses than the item); they are steps of mk2_5_3_convex_reach."
+ },
+ "5.4": {
+  "roots": [
+   [
+    "MK2.GraphHeightComparison",
+    "mk2_5_4_height_comparison",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_5_4_height_comparison",
+  "missing": [],
+  "remarks": "The statement also carries the base displacement bound 5.4(1) of the proof."
+ },
+ "5.5": {
+  "roots": [
+   [
+    "MK2.GraphTiltComparison",
+    "mk2_5_5_graph_tilt",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_5_5_graph_tilt",
+  "missing": [],
+  "remarks": "Removed mk2_5_5_graph_projection_gap: the general form of the second inequality, a step of the proof that 9.17 also uses; the whole chain is in mk2_5_5_graph_tilt."
+ },
+ "5.6": {
+  "roots": [
+   [
+    "MK2.GraphCylinderNearest",
+    "mk2_5_6_graph_nearest_in_cylinder",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_5_6_graph_nearest_in_cylinder",
+  "missing": [],
+  "remarks": ""
+ },
+ "6.2": {
+  "roots": [
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_2_L_action",
+    "(a), definition of L_{F;D}(u) by its action"
+   ],
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_2_L_unique",
+    "(a), the action determines L_{F;D}(u)"
+   ],
+   [
+    "MK2.EllipticActionMeasurability",
+    "mk2_6_2_L_exists_of_class_one_growth",
+    "(a), existence of L_{F;D}(u) for F of class 1 with the growth bound"
+   ],
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_2_T_action",
+    "(b), definition of T_{A;D}(u) by its action"
+   ],
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_2_T_unique",
+    "(b), the action determines T_{A;D}(u)"
+   ],
+   [
+    "MK2.EllipticVariableAction",
+    "mk2_6_2_T_exists_of_locally_bounded_coefficients",
+    "(b), existence of T_{A;D}(u) for measurable locally bounded A"
+   ]
+  ],
+  "principal": "mk2_6_2_L_action",
+  "missing": [],
+  "remarks": "The existence theorems take a measurable field Du with |Du| summable on D∩U in place of u ∈ W^{1,1}(U); mk2_6_2_vector_w1p and mk2_6_2_vector_weak_gradient (the space W^{1,p}, not defined by 6.2) and the intermediate existence results (mk2_6_2_measurable_L_exists_of_growth, mk2_6_2_test_gradient_value, mk2_6_2_differential_entries_continuous) are removed as dependencies or steps."
+ },
+ "6.3": {
+  "roots": [
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_3_L_common_domain",
+    "L_{F;D}(u) depends only on D∩U and on Du on D∩U"
+   ],
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_3_T_common_domain",
+    "T_{A;D}(u) depends only on D∩U and on A, Du on D∩U"
+   ],
+   [
+    "MK2.EllipticRestriction",
+    "mk2_6_3_L_restrict",
+    "restriction of L_{F;D}(u) to a smaller open set (comparison on a common open set)"
+   ],
+   [
+    "MK2.EllipticRestriction",
+    "mk2_6_3_T_restrict",
+    "restriction of T_{A;D}(u) to a smaller open set"
+   ]
+  ],
+  "principal": "mk2_6_3_L_common_domain",
+  "missing": [],
+  "remarks": "Unchanged. The remark fixes types; the four lemmas formalise the compatibility with restriction that makes the comparison on a common open set meaningful. mk2_6_3_restriction is the restriction map used in their statements, not a root."
+ },
+ "6.4": {
+  "roots": [
+   [
+    "MK2.EllipticDivergenceDensity",
+    "mk2_6_4_T_coordinate_divergence_density",
+    "first identity (for T_A(u) and f)"
+   ],
+   [
+    "MK2.EllipticDivergenceDensity",
+    "mk2_6_4_L_coordinate_divergence_density",
+    "second identity (for L_F(w) and g)"
+   ]
+  ],
+  "principal": "mk2_6_4_T_coordinate_divergence_density",
+  "missing": [],
+  "remarks": "The two theorems assume the flux entries of class 1 (in place of A of class 1, F of class 2, u, w of class 2) and state the flux as A(x)(ω_i v_j, Du(x)); mk2_6_4_linear_flux_component, which expands it into the printed sum over k, l, mk2_6_4_linear_pairing_components and mk2_6_4_distribution_density_unique are steps of the proof (also used in 6.11) and are removed."
+ },
+ "6.5": {
+  "roots": [
+   [
+    "MK2.Ellipticity",
+    "mk2_6_5_laplacian_form",
+    "definition of Υ"
+   ],
+   [
+    "MK2.Ellipticity",
+    "mk2_6_5_laplacian_form_value",
+    "Υ(σ,τ) = σ•τ"
+   ],
+   [
+    "MK2.Ellipticity",
+    "mk2_6_5_quadratic",
+    "definition of F(σ) = |σ|²/2"
+   ],
+   [
+    "MK2.Ellipticity",
+    "mk2_6_5_quadratic_differential",
+    "DF(σ)(τ) = σ•τ, linking F to the integrand of L_F"
+   ],
+   [
+    "MK2.EllipticOperators",
+    "mk2_6_5_quadratic_laplacian",
+    "L_F(u) = T_A(u) with A(x) = Υ (the display)"
+   ]
+  ],
+  "principal": "mk2_6_5_quadratic_laplacian",
+  "missing": [
+   [
+    "final clause",
+    "the identification L_F(u) = T_A(u) = Δu with the distributional Laplacian; no Rocq definition of the distributional Laplacian exists, T_A with A = Υ plays its role",
+    "grep -i laplac in theories/*.v (only mk2_6_5_*, mk2_6_9_*_near_laplacian, mk2_6_11_laplace_*), grep 'Remark 6.5'"
+   ]
+  ],
+  "remarks": "Added mk2_6_5_quadratic (the integrand F of the remark, dropped by the heuristic because mk2_6_5_quadratic_differential uses it). mk2_6_5_laplacian_actions is the general form behind mk2_6_5_quadratic_laplacian and is not needed."
+ },
+ "6.6": {
+  "roots": [
+   [
+    "MK2.NegativeNorms",
+    "mk2_6_6_negative_norm",
+    "definition of the norm ‖T‖_{i,p,U}"
+   ]
+  ],
+  "principal": "mk2_6_6_negative_norm",
+  "missing": [],
+  "remarks": "The definition takes the exponent q of the tests directly and the order -(i+1); its statement uses mk2_6_6_test_norm (the norm of D^{-i}θ). The removed lemmas (negative_norm_le, negative_norm_nonnegative, unit_test_gradient, test_gradient_length, test_gradient_measurable, test_gradient_norm_scale) are properties not asserted in the definition, used in 6.11, 6.14, 6.16, 9.18–9.23."
+ },
+ "6.7": {
+  "roots": [
+   [
+    "MK2.Ellipticity",
+    "mk2_6_7_strongly_elliptic",
+    "definition of a strongly elliptic form"
+   ]
+  ],
+  "principal": "mk2_6_7_strongly_elliptic",
+  "missing": [],
+  "remarks": "The term 'ellipticity bound' is Federer's is_strong_ellipticity_bound (Federer1969, EllipticSystemForms.v, 5.2.3), to which mk2_6_7_strongly_elliptic unfolds; there is no MK2 declaration for it."
+ },
+ "6.8": {
+  "roots": [
+   [
+    "MK2.Ellipticity",
+    "mk2_6_8_linear_bounds",
+    "(a)"
+   ],
+   [
+    "MK2.Ellipticity",
+    "mk2_6_8_nonlinear_bounds",
+    "(b), on a field in the place of D²F"
+   ]
+  ],
+  "principal": "mk2_6_8_linear_bounds",
+  "missing": [],
+  "remarks": "Unchanged."
+ },
+ "6.9": {
+  "roots": [
+   [
+    "MK2.EnergyComparison",
+    "mk2_6_9_linear_energy_variation",
+    "(a), the first variation of the quadratic energy, abstract form"
+   ],
+   [
+    "MK2.Ellipticity",
+    "mk2_6_9_linear_near_laplacian",
+    "(b), with bounds (1-ε,1+ε)"
+   ],
+   [
+    "MK2.LipschitzEnergyEulerLagrange",
+    "mk2_6_9_lipschitz_energy_euler_lagrange",
+    "(c), with L^m(U) < ∞"
+   ],
+   [
+    "MK2.NonlinearEnergyVariation",
+    "mk2_6_9_nonlinear_euler_lagrange",
+    "(c), general form: the Euler-Lagrange identity whenever the energies along the variation exist"
+   ],
+   [
+    "MK2.Ellipticity",
+    "mk2_6_9_nonlinear_near_laplacian",
+    "(d), with bounds (1-ε,1+ε)"
+   ]
+  ],
+  "principal": "mk2_6_9_linear_near_laplacian",
+  "missing": [
+   [
+    "(a)",
+    "the application of the first variation to T_A: for bounded A and u ∈ W^{1,2}(U), the derivative at 0 of the energy along u + tθ equals -T_A(u)θ, is not stated; only the abstract computation for a measure, a vector space and given integrals is",
+    "grep '6.9(a)' and 'Remark 6.9' in theories/*.v; users of mk2_6_2_T_action; mk2_6_16_weak_identity (a different identity for L_F)"
+   ]
+  ],
+  "remarks": "Removed mk2_6_9_form_perturbation, the pointwise lemma common to the proofs of (b) and (d) (also used in 6.11, 6.14, 9.19, 10.5); it is the current note key, which must change (proposed: mk2_6_9_linear_near_laplacian). Added mk2_6_9_nonlinear_euler_lagrange, which assumes the energies finite instead of L^m(U) < ∞."
+ },
+ "6.11": {
+  "roots": [
+   [
+    "MK2.DirichletLoneEstimate",
+    "mk2_6_11_lone_estimate",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_6_11_lone_estimate",
+  "missing": [],
+  "remarks": "The other 17 current roots are steps of the proof (continuation, adjoint problem, change of variables to the unit ball, Lipschitz path perturbation, density and trace lemmas), several of them unused leftovers; mk2_6_11_lone_estimate_nondecreasing (Γ nondecreasing in Λ, used in 6.14) is a strengthening proved on the way and is not needed. The source dimension is positive (m = n.+1) and u ∈ W°^{1,1} is mk2_6_16_vector_w1p_zero_trace with p = 1."
+ },
+ "6.12": {
+  "roots": [
+   [
+    "MK2.DirichletLaplacianLone",
+    "mk2_6_12_laplacian_lone_estimate",
+    "the case A = Υ, Λ = 0, with Γ depending only on n and m"
+   ]
+  ],
+  "principal": "mk2_6_12_laplacian_lone_estimate",
+  "missing": [],
+  "remarks": "Unchanged. The final sentence is an open question and the first sentence a comment on the proof of 6.11; neither is an assertion to formalise."
+ },
+ "6.14": {
+  "roots": [
+   [
+    "MK2.ComparisonLoneEstimate",
+    "mk2_6_14_lone_nonlinear_comparison",
+    "whole item, with Γ nondecreasing and the existence of L_F(u), L_F(v)"
+   ]
+  ],
+  "principal": "mk2_6_14_lone_nonlinear_comparison",
+  "missing": [],
+  "remarks": "The other seven current roots (averaged Hessian and its remainder, the frozen and averaged actions, covector growth, the zero-trace L² to L¹ embedding, the distribution identity (4)) are steps of the proof, also used in 9.19, 9.22, 9.23 and 6.16. The threshold is an existentially quantified ε ≤ 1/2, as in the manuscript, and D²F is a field Hess with dF differentiable in each slot."
+ },
+ "6.15": {
+  "roots": [],
+  "principal": "",
+  "missing": [],
+  "remarks": "Comment comparing 6.14 with Menne (2013), Lemma 3.16, and pointing to the use Θ = 1 in 9.23 (lem:decay-L1); it states no assertion of its own (grep '6.15' and 'Remark 6.15' in theories/*.v gives nothing)."
+ },
+ "6.16": {
+  "roots": [
+   [
+    "MK2.EnergyBoundedHessianComparison",
+    "mk2_6_16_bounded_hessian_weak_comparison",
+    "whole item, with finiteness of ‖L_F(v)‖_{-1,2}"
+   ]
+  ],
+  "principal": "mk2_6_16_bounded_hessian_weak_comparison",
+  "missing": [],
+  "remarks": "Stated for an arbitrary measurable open U in place of the ball and c ≤ M; the other ten current roots (averaged Hessian constructions, measurability and L² lemmas, mk2_6_16_distribution_test_bound) are steps, and mk2_6_16_vector_w1p_zero_trace is the definition of the zero-trace Sobolev space W° used in the statement (also in 6.11, 6.12, 6.14), not a root."
+ },
+ "6.18": {
+  "roots": [
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_18_partial",
+    "definition of D_s f"
+   ],
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_18_partial_word",
+    "D_s f = <e_{s(1)} ⊙ ... ⊙ e_{s(p)}, D^p f>"
+   ],
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_18_partial_nil",
+    "convention D_s f = f for p = 0"
+   ]
+  ],
+  "principal": "mk2_6_18_partial_word",
+  "missing": [
+   [
+    "first display",
+    "Seq(k,p) is the finite function type {ffun 'I_p -> 'I_m}; the remark that Seq(k,0) contains only the empty map is not stated (it is immediate for that type)",
+    "grep -n 'Sequence\\|word\\|6.18' in HigherOrderEstimates.v and theories/*.v"
+   ]
+  ],
+  "remarks": "Added mk2_6_18_partial, the definition of D_s f (dropped by the heuristic because the two lemmas use it)."
+ },
+ "6.19": {
+  "roots": [
+   [
+    "MK2.LegendreSet",
+    "mk2_6_19_ellipticity",
+    "definition of ℓ(Υ)"
+   ],
+   [
+    "MK2.LegendreSet",
+    "mk2_6_19_W",
+    "definition of W(c,M)"
+   ]
+  ],
+  "principal": "mk2_6_19_W",
+  "missing": [],
+  "remarks": "Added mk2_6_19_ellipticity (a unit covector ξ is represented by a unit vector of R^m). Removed mk2_6_19_ho_legendre_set, the equivalence with Federer's ho_legendre_set, which the definition does not assert (a bridge used in 6.24, 6.31, 7.6, 10.5)."
+ },
+ "6.20": {
+  "roots": [
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_20_flux",
+    "definition of Ω_s"
+   ],
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_20_flux_nil",
+    "Ω_s = Ω for the empty word"
+   ],
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_20_flux_rcons",
+    "the recursion (1)"
+   ],
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_20_flux_class",
+    "Ω_s is of class q - j, so that the recursion is defined"
+   ]
+  ],
+  "principal": "mk2_6_20_flux",
+  "missing": [],
+  "remarks": "New item in the map (no current entry and no note; a note keyed to mk2_6_20_flux would be needed). In (1) the derivative of A is taken in its evaluation at the fixed pair (D D_{s'} f(x), σ); h_{s'} = D_{s'} h is mk2_6_18_partial."
+ },
+ "6.21": {
+  "roots": [
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_21_loaded_equations",
+    "(a)"
+   ],
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_21_flux_shuffles",
+    "(b)"
+   ]
+  ],
+  "principal": "mk2_6_21_loaded_equations",
+  "missing": [],
+  "remarks": "Removed mk2_6_21_homogeneous_equations and _finite (the case h = 0 used in 6.25 and 6.27), mk2_6_21_flux_shuffle_selection (the same formula indexed by selections, a step), and the tools mk2_6_21_selected_word, _selected_word_size, _coordinate_leibniz_shuffles, _partial_coefficient_exists; the equation (1) is the definition mk2_6_21_loaded_equation used in the statement."
+ },
+ "6.22": {
+  "roots": [
+   [
+    "MK2.LegendrePlancherel",
+    "mk2_6_22_legendre_hadamard_plancherel",
+    "the Legendre-Hadamard condition with bound c implies strong ellipticity with bound c"
+   ]
+  ],
+  "principal": "mk2_6_22_legendre_hadamard_plancherel",
+  "missing": [],
+  "remarks": "New item in the map (no note). The scaled norm, its monotonicity and the product estimate (1) are Federer's HoStatement.ho_scaled_norm, HoScaledNormLaws.ho_scaled_norm_le and HoScaledNormProduct.ho_scaled_norm_product, the cited results (a)-(d) are in the Federer library (Gårding (b) as EllipticGlobalFreeze.elliptic_global_freeze_bound, with A(b) in the place of Υ), so they have no MK2 root; mk2_6_22_plancherel_energy (the Plancherel identity in the last display) is a step of the argument."
+ },
+ "6.24": {
+  "roots": [
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_24_interior_estimates",
+    "(1) and (2)"
+   ]
+  ],
+  "principal": "mk2_6_24_interior_estimates",
+  "missing": [],
+  "remarks": "Unchanged. The theorem asserts the existence of ε and Γ; the value ε = min{ε_0, c/4} is not part of the statement."
+ },
+ "6.25": {
+  "roots": [
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_25_weighted_interior",
+    "(1), with Γ independent of q, given the differentiated equation for D_s u with Ω_s"
+   ],
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_25_last_partial_sup",
+    "‖D_s u‖_{∞;b,r'} ≤ ‖D D_{s'} u‖_{∞;b,r'}"
+   ],
+   [
+    "MK2.TowerSharpBounds",
+    "mk2_6_25_full_derivative_sup_bound",
+    "the final display, with the exact factor d^{(q+1)/2}"
+   ]
+  ],
+  "principal": "mk2_6_25_full_derivative_sup_bound",
+  "missing": [],
+  "remarks": "The final display is covered exactly by mk2_6_25_full_derivative_sup_bound, with the factor d^{(q+1)/2}. The separate theorem mk2_6_27_jet_scaled_bound retains the coarser scaled estimate with the factor d^{2(q+1)} used in 6.27."
+ },
+ "6.27": {
+  "roots": [
+   [
+    "MK2.FluxRecursion",
+    "mk2_6_27_linear_qualitative",
+    "(e) and (f), on any open U, the Rocq q being q - 1"
+   ],
+   [
+    "MK2.LinearTowerFullData",
+    "mk2_6_27_linear_quantitative_norms",
+    "(g), with the norms of the data as in the manuscript"
+   ],
+   [
+    "MK2.LinearTowerFullData",
+    "mk2_6_27_linear_quantitative_full_data",
+    "(g), general form with upper bounds a0, a1, O, G for the norms of the data"
+   ]
+  ],
+  "principal": "mk2_6_27_linear_quantitative_full_data",
+  "missing": [],
+  "remarks": "Added mk2_6_27_linear_qualitative (dropped because the proof of (g) uses it; it contains mk2_6_27_linear_regularity, which is (e) alone) and removed mk2_6_27_coefficient_jet_holder, a definition used in the statement of the norms version. The (g) theorems assume the equation and the classes on an open U containing a closed ball K ⊇ B(b,ρ), not only on the open ball, and strong ellipticity of A on U."
+ },
+ "6.29": {
+  "roots": [
+   [
+    "MK2.HigherOrderEstimates",
+    "mk2_6_29_quantitative_regularity",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_6_29_quantitative_regularity",
+  "missing": [],
+  "remarks": "Unchanged. The statement is Federer's ho_statement (Federer1969, HoStatement.v) for positive m; α_p is any family of upper bounds and (n) states the vanishing of the expression of (k) for Ω_{(i)}."
+ },
+ "6.31": {
+  "roots": [
+   [
+    "MK2.HomogeneousIntegrand",
+    "mk2_6_31",
+    "whole item, with an arbitrary centre b"
+   ]
+  ],
+  "principal": "mk2_6_31",
+  "missing": [],
+  "remarks": "The other ten current roots (lifted integrand and its laws, the Hessian bounds, the homogeneous-data and Schauder steps, the order-independent threshold, mk2_6_31_original_ball_sumE) are steps; mk2_6_31_original_ball_sum is the left side of (1), a definition used in the statement."
+ },
+ "7.2": {
+  "roots": [
+   [
+    "MK2.AreaIntegrand",
+    "mk2_7_2_area_integrand",
+    "definition of Phi"
+   ]
+  ],
+  "principal": "mk2_7_2_area_integrand",
+  "missing": [],
+  "remarks": "Removed mk2_7_2_area_integrand_smooth: smoothness of Phi is not asserted by 7.2; its comment says it is used in the proof of 7.4 (also used in 7.3, 7.6, 9.13)."
+ },
+ "7.3": {
+  "roots": [
+   [
+    "MK2.AreaIntegrandGraph",
+    "mk2_7_3_area_nonparametric",
+    "Phi is the nonparametric integrand associated with area (Federer 5.1.1, 5.1.9)"
+   ],
+   [
+    "MK2.AreaIntegrandOrigin",
+    "mk2_7_3_area_origin_differentials",
+    "Phi(0) = 1, D Phi(0) = 0, <sigma . rho, D^2 Phi(0)> = sigma . rho"
+   ]
+  ],
+  "principal": "mk2_7_3_area_nonparametric",
+  "missing": [],
+  "remarks": "Removed mk2_7_3_area_graph_jacobian (Phi(L) is the Jacobian of the linear graph map): a consequence of the nonparametric identification, proved from it and used by 9.13, not stated in 7.3."
+ },
+ "7.4": {
+  "roots": [
+   [
+    "MK2.AreaIntegrandModification",
+    "mk2_7_4_area_integrand_modification",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_7_4_area_integrand_modification",
+  "missing": [],
+  "remarks": "The equality D^i Phi = D^i G for |sigma| <= eta is proved for every order i, not only i in {0,1,2}."
+ },
+ "7.5": {
+  "roots": [
+   [
+    "MK2.ApproximationNorms",
+    "mk2_7_5_differential_norm_comparison",
+    "||sigma|| <= |sigma| <= m^(1/2) ||sigma||"
+   ]
+  ],
+  "principal": "mk2_7_5_differential_norm_comparison",
+  "missing": [],
+  "remarks": "Miniremark: the first three sentences describe the proof of 7.6; the display is the assertion. No note exists and the current map has no entry for 7.5."
+ },
+ "7.6": {
+  "roots": [
+   [
+    "MK2.AreaApproximation",
+    "mk2_7_6_smooth_area_approximation",
+    "whole item: G with the three properties, and (1)-(5)"
+   ]
+  ],
+  "principal": "mk2_7_6_smooth_area_approximation",
+  "missing": [],
+  "remarks": "Removed the 14 other current roots: proof steps (energy integrability, local classical solution, normalised energy, regularity cutoff, Sobolev-Morrey coordinates, representative agreements, zero comparison, coordinate data) and proof constructions (gradient field, quotient representative and energy). mk2_7_6_sixteenth_ball_sum is the left side of (5), referred to by the statement, not a separate root."
+ },
+ "8.2": {
+  "roots": [
+   [
+    "MK2.Section8Lemma",
+    "mk2_8_2",
+    "whole item: Lip f <= L and (q)-(u)"
+   ]
+  ],
+  "principal": "mk2_8_2",
+  "missing": [],
+  "remarks": "The statement of mk2_8_2 is the Definition mk2_8_2_statement, built from the hypothesis definitions of Section8LemmaSetting.v (mk2_8_2_data, _centred, _height, _X, _f_requirement, _g_requirement) and the conclusion definitions mk2_8_2_q_conclusion ... _u_conclusion; they enter through the statement. Removed the other 35 current roots: these definitions and proof steps (restriction to U0, epsilon choice, Menne 5.7 transfer, (r) on R^n, hole regions, gradient pieces). hor.aux prints the parts of (u) as (i), (ii), (iii); the Rocq comments call them (a), (b), (c)."
+ },
+ "9.2": {
+  "roots": [
+   [
+    "MK2.DecayRadialCutoff",
+    "mk2_9_2_radial_cutoff",
+    "the radial cutoff chi and the finiteness of c_chi"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_pinning_constant",
+    "definition of c_p"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_cutoff_product_constant",
+    "definition of c_*"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_slope_tolerance",
+    "definition of Lambda"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_bad_set_tolerance",
+    "definition of gamma"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_comparison_derivative_constant",
+    "definition of Delta_1"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_bad_set_measure_constant",
+    "definition of Delta_2"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_small_scale_tilt_constant",
+    "definition of Delta_3"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_height_tilt_constant",
+    "definition of C_HT"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_height_constant",
+    "definition of c_psi"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_maximum_error",
+    "definition of epsilon_0"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_height_mass_tolerance",
+    "definition of lambda_0"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_pinning_constant_positive",
+    "positivity of c_p"
+   ],
+   [
+    "MK2.DecaySetupScalars",
+    "mk2_9_2_slope_tolerance_bounds",
+    "positivity of Lambda (with the bounds by its defining minimum)"
+   ],
+   [
+    "MK2.DecaySetupTolerances",
+    "mk2_9_2_positive_tilt_and_height_tolerances",
+    "positivity of epsilon_0 and lambda_0"
+   ]
+  ],
+  "principal": "mk2_9_2_positive_tilt_and_height_tolerances",
+  "missing": [
+   [
+    "positivity of the other constants",
+    "c_*, gamma, Delta_1, Delta_2, Delta_3, C_HT and c_psi > 0 are not stated as lemmas (Delta_1-Delta_3 > 0 are shown only inside the proof of mk2_9_2_positive_tilt_and_height_tolerances)",
+    "grep '0 < mk2_9_2_' and '0 < @mk2_9_2_' in theories/*.v; DecaySetupScalars.v, DecaySetupTolerances.v read"
+   ],
+   [
+    "(1), (4)-(10), (ds:restriction) and the sets B, A, X, f, Xi",
+    "the standing hypotheses and notation are not packaged in a Record or Definition; each later statement repeats the parts it uses as hypotheses (e.g. mk2_9_6_centered_setup_scale, mk2_9_7_restricted_point_bounds)",
+    "grep 'Record|Definition .*setup|setting|standing' in theories/*.v; grep '9\\.2' in comments"
+   ]
+  ],
+  "remarks": "Miniremark with no note (principal chosen: the positivity of epsilon_0, lambda_0); the item was absent from ITEMS. The frame lemma mk2_9_2_comparison_frame (consequences of im p^* = T = ker q via the canonical adjoints) is a helper used by 47 declarations, not an assertion of 9.2; mk2_9_2_cutoff_slope_tolerance, mk2_9_2_maximum_error_bounds and mk2_9_14_tilt_constant are derived bounds used in 9.10, 9.14, 9.25. The 7.6 root mk2_7_6_smooth_area_approximation was removed in the merge of 14 Dec 2026: (2), (3) only restate the conclusions of 7.6, which it formalises under 7.6."
+ },
+ "9.3": {
+  "roots": [
+   [
+    "MK2.ComparisonMultiplePointCarrier",
+    "mk2_9_3_multiple_point_carrier_geometry",
+    "N is H^m measurable, N cap K rectifiable for compact K, H^m(N without N_0) = 0"
+   ],
+   [
+    "MK2.ComparisonSheetAffine",
+    "mk2_9_3_active_sheet_affine_model",
+    "k approximately affinely approximable at almost all points of A (with the formula by the active sheets)"
+   ],
+   [
+    "MK2.ComparisonFibreTiltAlmostEverywhere",
+    "mk2_9_3_projected_high_tilt",
+    "the superlevel estimate (unnumbered display)"
+   ],
+   [
+    "MK2.ComparisonFibreTiltAlmostEverywhere",
+    "mk2_9_3_actual_fibre_tilt",
+    "the second assertion: (p^*+q^* o f_i)(a) in N_0 for i in I(a), and (1)"
+   ]
+  ],
+  "principal": "mk2_9_3_projected_high_tilt",
+  "missing": [],
+  "remarks": "Added mk2_9_3_actual_fibre_tilt (9.3(1), named in the note as not in the account). Removed mk2_9_3_comparison_sheet_slope (the pointwise Allard 8.9(5) step of the proof) and the translation definition and its two lemmas (notation k = (tau_{-v})_# f and helper identities, in the closure of the roots)."
+ },
+ "9.4": {
+  "roots": [
+   [
+    "MK2.ComparisonDerivativeSuperlevels",
+    "mk2_9_4_comparison_derivative_superlevels",
+    "the superlevel estimate for max{|ap Dh|, |ap Dg|} (9.3 superlevel estimate as hypothesis)"
+   ],
+   [
+    "MK2.ComparisonVarifoldMoment",
+    "mk2_9_4_comparison_varifold_moment",
+    "the integral inequality (In particular)"
+   ]
+  ],
+  "principal": "mk2_9_4_comparison_derivative_superlevels",
+  "missing": [],
+  "remarks": "Removed the proof steps: the identities for eta_Q and G of the translated map (they identify the Rocq g, h with those of the item, see the note), the bound (1) of the proof (mk2_9_4_comparison_barycentre_derivative_bound, also used in 9.17), and the layer-cake lemmas mk2_9_4_integral_of_superlevel_masses and mk2_9_4_integral_comparison_from_superlevels."
+ },
+ "9.6": {
+  "roots": [
+   [
+    "MK2.DecayStationaryMass",
+    "mk2_9_6_stationary_mass_lower",
+    "(4)"
+   ],
+   [
+    "MK2.DecayStationaryMass",
+    "mk2_9_6_support_density_lower",
+    "(5)"
+   ],
+   [
+    "MK2.DecayLocalGoodPoints",
+    "mk2_9_6_local_good_points",
+    "(6)"
+   ],
+   [
+    "MK2.DecayTranslation",
+    "mk2_9_6_translate_stationary_similarity",
+    "(tau_{-a})_# V integral, stationary, with the density of V at a"
+   ],
+   [
+    "MK2.DecayTranslation",
+    "mk2_9_6_translate_tangent_cone",
+    "Tan^m of the translated weight at 0 equals Tan^m(|V|,a)"
+   ],
+   [
+    "MK2.DecayGoodPointScale",
+    "mk2_9_6_centered_setup_scale",
+    "existence of r_0 with 9.2(5)-(10), for a varifold centred at the good point 0"
+   ]
+  ],
+  "principal": "mk2_9_6_centered_setup_scale",
+  "missing": [
+   [
+    "the last assertion",
+    "the assertion for a general a in A is not a declaration; the translation lemmas are composed with mk2_9_6_centered_setup_scale inside the proofs of mk2_9_25_decay (Decay.v) and mk2_10_7_decay_yields_approximate_differentiability (DecayApproximateDifferentiability.v)",
+    "grep mk2_9_6_translate_stationary_similarity in theories/*.v"
+   ]
+  ],
+  "remarks": "Removed mk2_9_6_support_ball_lower (combination of (4) and (5) used in proofs), mk2_9_6_translate_stationary (the same conclusions with an existential varifold; the similarity version names the push-forward) and mk2_9_6_translate_squared_tilt (equality of tilt integrals under translation, a step). The last assertion for a general a in A is the composition of the translation lemmas with mk2_9_6_centered_setup_scale, made inside the proofs of mk2_9_25_decay and mk2_10_7_decay_yields_approximate_differentiability (see missing)."
+ },
+ "9.7": {
+  "roots": [
+   [
+    "MK2.DecayCylinderBounds",
+    "mk2_9_7_cylinder_neighbourhood",
+    "(a)"
+   ],
+   [
+    "MK2.DecayCylinderBounds",
+    "mk2_9_7_cylinder_mass_lower",
+    "lower bounds of (b) and (d), from the ball lower bound"
+   ],
+   [
+    "MK2.DecayCylinderBounds",
+    "mk2_9_7_cylinder_annulus_null",
+    "(c)"
+   ],
+   [
+    "MK2.DecayCylinderBounds",
+    "mk2_9_7_cylinder_mass_upper",
+    "upper bound of (d)"
+   ],
+   [
+    "MK2.DecayCylinderBounds",
+    "mk2_9_7_cylinder_density_exception",
+    "(e)"
+   ],
+   [
+    "MK2.DecayRestrictedPointBounds",
+    "mk2_9_7_restricted_point_bounds",
+    "(f) under the hypotheses of 9.2 (also (d) upper for s < r/4 and (e) with <= for s <= r/8, stated for V')"
+   ]
+  ],
+  "principal": "mk2_9_7_restricted_point_bounds",
+  "missing": [],
+  "remarks": "The auxiliary theorem mk2_9_7_cylinder_squared_tilt_upper remains available as the counterpart of former part (g), which was removed unused from the manuscript. It is no longer an item-level root; all later applications use 9.2(10) on an enclosing ball directly."
+ },
+ "9.8": {
+  "roots": [
+   [
+    "MK2.DecayExcess",
+    "mk2_9_8_graph_cylinder",
+    "definition of C(v,p,a,s)"
+   ],
+   [
+    "MK2.DecayExcess",
+    "mk2_9_8_nearest_cylinder",
+    "definition of D(M,T,a,s)"
+   ],
+   [
+    "MK2.DecayExcess",
+    "mk2_9_8_phi",
+    "definition of phi(v,p,a,s)"
+   ],
+   [
+    "MK2.DecayExcess",
+    "mk2_9_8_psi",
+    "definition of psi(v,p,a,s)"
+   ],
+   [
+    "MK2.DecayExcess",
+    "mk2_9_8_tau",
+    "definition of tau(T,a,s)"
+   ],
+   [
+    "MK2.DecayExcess",
+    "mk2_9_8_beta",
+    "definition of beta(M,T,a,s)"
+   ]
+  ],
+  "principal": "mk2_9_8_phi",
+  "missing": [],
+  "remarks": "Removed mk2_9_8_normalised_excess (auxiliary normalisation e_j, in the closure of the four excesses) and mk2_9_8_normalised_excess_square (a lemma recovering the integral, used in later proofs)."
+ },
+ "9.10": {
+  "roots": [
+   [
+    "MK2.DecayStationaryApproximation",
+    "mk2_9_10_stationary_approximation",
+    "whole item: (1), (2), the hypotheses of 8.2 and 8.2(s) for V', the hypotheses of Menne 5.7 on U_0, V_0 and the measurability of X"
+   ]
+  ],
+  "principal": "mk2_9_10_stationary_approximation",
+  "missing": [],
+  "remarks": "Removed the proof steps mk2_9_10_open_ball_restriction, mk2_9_10_open_restriction (properties of V'), mk2_9_10_stationary_Xi_le_cylinder_tilt (also used in 9.12) and mk2_9_10_setup_error_bounds; the last derives from epsilon <= epsilon_0 the inequalities that the principal takes as hypotheses in place of the constants of 9.2, so it is the bridge to the manuscript's constants."
+ },
+ "9.11": {
+  "roots": [
+   [
+    "MK2.DecayBarycentreExtension",
+    "mk2_9_11_barycentre_extension",
+    "existence of g as in 8.2(k) with (1) (g|X = eta_Q o f, g(0) = 0, Lip g <= Q^{-1/2} Lambda)"
+   ],
+   [
+    "MK2.DecayLipschitzSobolev",
+    "mk2_9_11_lipschitz_ball_sobolev",
+    "g|U(0,rho) in W^{1,1}(U(0,rho)) for 0 < rho < infinity (the weak gradient of 7.6 and L^2 in L^1 on the ball)"
+   ],
+   [
+    "MK2.DecayComparisonSolution",
+    "mk2_9_12_comparison_solution_dirichlet_data",
+    "(2): existence of v_s by 7.6 on U(0,2^5 s), smooth, L_G(v_s) = 0, v_s - g in W_0^{1,2} (with the bounds of 9.12)"
+   ],
+   [
+    "MK2.DecayComparisonCutoff",
+    "mk2_9_11_comparison_cutoff",
+    "definition of tilde v_s"
+   ],
+   [
+    "MK2.DecayComparisonCutoff",
+    "mk2_9_11_comparison_cutoff_properties",
+    "tilde v_s of class infinity, tilde v_s = v_s on B(0,3s/2), spt tilde v_s in U(0,2s)"
+   ],
+   [
+    "MK2.ComparisonSmoothGraph",
+    "mk2_10_13_smooth_graph_is_submanifold",
+    "M_s is an m dimensional submanifold of class infinity (general form for graphs of smooth maps)"
+   ],
+   [
+    "MK2.DecayComparisonExcessFamily",
+    "mk2_9_11_comparison_tilt",
+    "definition of psi(s), with the tangent field as parameter"
+   ],
+   [
+    "MK2.DecayComparisonExcessFamily",
+    "mk2_9_11_tangent_field_of_comparison_family",
+    "the tangent field Tan(M, w o p(z)) of the graph of v_s entering psi(s)"
+   ],
+   [
+    "MK2.DecayComparisonExcessFamily",
+    "mk2_9_11_comparison_tilt_supremum",
+    "definition of xi(s)"
+   ],
+   [
+    "MK2.DecayApproximationSheets",
+    "mk2_9_11_lipschitz_sheet_cover",
+    "(3): existence of the countable family f_i (Menne 2.3)"
+   ],
+   [
+    "MK2.DecaySheetCarrier",
+    "mk2_9_15_sheet_carrier",
+    "definition of N"
+   ]
+  ],
+  "principal": "mk2_9_11_comparison_cutoff_properties",
+  "missing": [],
+  "remarks": "Miniremark with no note and absent from ITEMS (principal chosen: the properties of tilde v_s). mk2_9_12_comparison_solution_dirichlet_data moved here from 9.12: it is the construction of v_s in (2) (the note of 9.12 calls it the construction of v_s by 7.6). tau(s), phi(s) are mk2_9_8_tau, mk2_9_8_phi with the arguments of 9.11; D_i, N_i, I(x), W, Y and k_s have no definitions of their own and are written out in the statements of 9.15-9.22; Q^{-1/2} Lambda <= kappa follows from mk2_9_2_cutoff_slope_tolerance (Lambda <= kappa). mk2_10_13_smooth_graph_is_submanifold is named after 10.13 but its file header cites Remark 9.11; mk2_9_11_barycentre_extension_exact (with the least Lipschitz constant, used in 9.10) and mk2_9_11_comparison_tilt_supremum_bounds are left out. The W^{1,1} assertion is mk2_9_11_lipschitz_ball_sobolev, added on 14 Dec 2026 (alignment plan, R20)."
+ },
+ "9.12": {
+  "roots": [
+   [
+    "MK2.DecayCommonComparisonDerivatives",
+    "mk2_9_12_common_comparison_derivative_bounds",
+    "whole item: (1), (2), (3)"
+   ]
+  ],
+  "principal": "mk2_9_12_common_comparison_derivative_bounds",
+  "missing": [],
+  "remarks": "Removed the variants mk2_9_12_common_comparison_at_scale (Lambda in place of Delta_1 tau(2^8 s)), mk2_9_12_slopes_of_common_comparison_solution (energy bound as hypothesis), mk2_9_12_9_13_stationary_comparison_at_scale (9.12 and 9.13 combined, no users), mk2_9_12_comparison_solution_from_7_6, and the steps mk2_9_12_stationary_comparison_gradient_energy, mk2_9_12_tau_upper, mk2_9_12_comparison_vector_poincare; mk2_9_12_comparison_solution_dirichlet_data moved to 9.11 (construction of v_s)."
+ },
+ "9.13": {
+  "roots": [
+   [
+    "MK2.DecayCommonComparisonGraph",
+    "mk2_9_13_cutoff_graph_of_common_solution",
+    "whole item: (1)-(4), with an existential cutoff chi and constant c_*"
+   ],
+   [
+    "MK2.DecayComparisonGraphFromEstimates",
+    "mk2_9_13_comparison_graph_from_decay_estimates",
+    "whole item for a given cutoff chi, with c_* = (1+c_1+c_2)(3+c_p) as in 9.2"
+   ]
+  ],
+  "principal": "mk2_9_13_cutoff_graph_of_common_solution",
+  "missing": [],
+  "remarks": "Added mk2_9_13_comparison_graph_from_decay_estimates because the principal makes chi and c_* existential, while 9.2 fixes them; the note calls it the same statement with the manuscript's constant. Removed the definition mk2_9_13_comparison_geometry (collects parts reused in 10.7) and the proof facts comparison_graph_tangent_range, comparison_jet_slots, comparison_graph_smooth_tangent_projector, comparison_coordinate_isometry, comparison_graph_jacobian."
+ },
+ "9.14": {
+  "roots": [
+   [
+    "MK2.DecayComparisonExcessAtScale",
+    "mk2_9_14_excesses_of_cutoff_comparison",
+    "whole item: the three inequalities of (1)"
+   ]
+  ],
+  "principal": "mk2_9_14_excesses_of_cutoff_comparison",
+  "missing": [],
+  "remarks": "Removed the proof steps mk2_9_14_tangent_gap_le_slope (also used in 9.3) and mk2_9_14_local_comparison_tilt_from_differentials (no users)."
+ },
+ "9.15": {
+  "roots": [
+   [
+    "MK2.DecaySheetAtScale",
+    "mk2_9_15_varifold_of_canonical_sheets",
+    "(1) and (2), for a family of selections that it constructs"
+   ],
+   [
+    "MK2.DecaySheetCount",
+    "mk2_9_15_sheet_count_almost_everywhere",
+    "(1), for any given family of selections"
+   ],
+   [
+    "MK2.DecaySheetComparison",
+    "mk2_9_15_sheet_comparison_on_good_fibres",
+    "(2), for any given family of selections"
+   ],
+   [
+    "MK2.DecaySheetCanonicalComparison",
+    "mk2_9_15_canonical_comparison_over_base",
+    "(3)"
+   ]
+  ],
+  "principal": "mk2_9_15_varifold_of_canonical_sheets",
+  "missing": [],
+  "remarks": "The principal is existential in the family, while 9.11 fixes the family; the given-family forms of (1) and (2) are added. Removed the steps sheet_varifold_is_good_fibre_restriction, canonical_sheet_carrier, sheet_carrier_in_cylinder, sheet_multiplicity_integral, sheet_chart_bound, sheet_rectifiable_over, sheet_null_base, sheet_omitted_weight, sheet_carrier_is_union; the definition mk2_9_15_sheet_carrier (the set N) moved to 9.11."
+ },
+ "9.16": {
+  "roots": [
+   [
+    "MK2.DecayOmittedMassGeometry",
+    "mk2_9_16_canonical_omitted_mass",
+    "whole item: (1), with C = 3 Delta_4"
+   ]
+  ],
+  "principal": "mk2_9_16_canonical_omitted_mass",
+  "missing": [],
+  "remarks": "Removed mk2_9_16_canonical_omitted_mass_compact_cut (a step: the omitted mass is unchanged under restriction to a compact cut). The principal measures |V - W| as |V| outside A cap p^{-1}[X]; the identification is mk2_9_15_sheet_omitted_weight (a step of 9.15)."
+ },
+ "9.17": {
+  "roots": [
+   [
+    "MK2.DecayGradientErrorsAtScales",
+    "mk2_9_17_gradient_errors_at_comparison_scales",
+    "whole item: (1), with C = 2^{9m+3} m Q + 8 m C_1"
+   ]
+  ],
+  "principal": "mk2_9_17_gradient_errors_at_comparison_scales",
+  "missing": [],
+  "remarks": "Removed the ten steps named in the note: comparison_field_of_dirichlet_solution, comparison_differential_field, comparison_plane_is_tangent, comparison_tilt_cylinder_integral, finite_nonnegative_integral, measurable_real_superlevels, gradient_carrier_comparison, gradient_error_outside_good, projected_tilt_in_measurable_tangents, sheet_sum_nonnegative_integral."
+ },
+ "9.18": {
+  "roots": [
+   [
+    "MK2.DecaySheetVariationNorm",
+    "mk2_9_18_sum_sheet_variation_negative_norm",
+    "(1), abstract form: the negative norm of a distribution given as the sum of minus the sheet first variations"
+   ],
+   [
+    "MK2.DecaySheetFluxSum",
+    "mk2_9_18_integrated_sheet_flux_bound",
+    "(1) for one test, with the actual sheet integrals of D Phi(D u_a)(D theta)"
+   ]
+  ],
+  "principal": "mk2_9_18_sum_sheet_variation_negative_norm",
+  "missing": [],
+  "remarks": "Kept mk2_9_18_integrated_sheet_flux_bound: the principal takes the identification of the sum of L_{G;D_i}(f_{i,s}) with the sheet first variations as a hypothesis, and the note calls the flux bound the form closer to the manuscript. Removed the steps canonical_sheet_flux_point, modified_differential_is_area (agreement of D G and D Phi at small slopes) and geometry_of_canonical_sheets (selections with their graph geometry, used in 9.24)."
+ },
+ "9.19": {
+  "roots": [
+   [
+    "MK2.DecayDefectFromComparisonScales",
+    "mk2_9_19_defect_from_comparison_scales",
+    "whole item: (1), with C = C_2 L + 7 m C_1"
+   ]
+  ],
+  "principal": "mk2_9_19_defect_from_comparison_scales",
+  "missing": [],
+  "remarks": "Removed the steps named in the note: transport_omitted_mass, good_fibre_flux_identity, the definition total_lipschitz_gradient with lipschitz_gradient_data (Federer 3.1.6), barycentre_coefficient_bounds, finite_open_defect_cut, carrier_densities_agree, good_base_weight_agreement, canonical_fibre_weight_agreement."
+ },
+ "9.20": {
+  "roots": [
+   [
+    "MK2.DecayCoincidence",
+    "mk2_9_20_coincidence_complement",
+    "whole item: (1), at one radius"
+   ]
+  ],
+  "principal": "mk2_9_20_coincidence_complement",
+  "missing": [],
+  "remarks": "Unchanged."
+ },
+ "9.21": {
+  "roots": [
+   [
+    "MK2.DecayRelativeHeight",
+    "mk2_9_21_relative_height_on_approximation",
+    "whole item: (1), with C = Gamma Q"
+   ]
+  ],
+  "principal": "mk2_9_21_relative_height_on_approximation",
+  "missing": [],
+  "remarks": "Unchanged."
+ },
+ "9.22": {
+  "roots": [
+   [
+    "MK2.DecayInterpolation",
+    "mk2_9_22_interpolation",
+    "whole item: (1), with comparison maps produced by the statement and C = 4 Q Delta_5"
+   ],
+   [
+    "MK2.DecayInterpolation",
+    "mk2_9_22_interpolation_of_comparison_pair",
+    "(1) for a given pair of comparison maps v_s, v_{2s}"
+   ]
+  ],
+  "principal": "mk2_9_22_interpolation",
+  "missing": [],
+  "remarks": "Kept the pair form because the principal produces the comparison maps existentially, while 9.11 fixes them; the note names it as the estimate for a given pair. Removed the steps comparison_difference_dirichlet_data, comparison_lipschitz_from_derivative, interpolation_constant_nonnegative, base_ball_data, twice_scale_comparison_projector, matching_extension_derivative_bound, matching_gradient_integral, matching_height_ltwo."
+ },
+ "9.23": {
+  "roots": [
+   [
+    "MK2.DecayMeanComparisonStationaryFamily",
+    "mk2_9_23_stationary_mean_comparison",
+    "whole item: (1) and (2), with the integrand and one family of comparison solutions produced by the statement"
+   ],
+   [
+    "MK2.DecayMeanComparisonAtScale",
+    "mk2_9_23_mean_comparison_at_scale",
+    "(1) and (2) for given comparison solutions v_rho and v_{2^7 s} (integrand given by its differentials; the bound on D^2 v_{2^7 s} from 9.12 as hypothesis)"
+   ]
+  ],
+  "principal": "mk2_9_23_stationary_mean_comparison",
+  "missing": [],
+  "remarks": "Added mk2_9_23_mean_comparison_at_scale (not named in the note) by analogy with 9.22: the principal is existential in the comparison family. Removed the steps and auxiliary definitions named in the note (common_area_comparison_family, area_comparison_family, comparison_hessian, mean_comparison, comparison_solution_data, common_area_comparison_data, common_barycentre_gradient, reuse_barycentre_gradient, restrict_smooth_comparison, comparison_sobolev_restriction, comparison_integrand_differentials) and mk2_9_23_mean_comparison_energy, which is the display (3) of the proof."
+ },
+ "9.24": {
+  "roots": [
+   [
+    "MK2.DecayVerticalHeight",
+    "mk2_9_24_vertical_height",
+    "whole item: (1), with the explicit constant C_7"
+   ]
+  ],
+  "principal": "mk2_9_24_vertical_height",
+  "missing": [],
+  "remarks": "Removed mk2_9_24_larger_comparison_gradient_norm (a definition naming a norm of the proof) and mk2_9_24_normalised_square_root (an elementary inequality of the proof). The variants for given solutions (height_of_common_family, vertical_height_from_comparisons) take the conclusions of 9.16-9.23 as hypotheses and are steps."
+ },
+ "9.25": {
+  "roots": [
+   [
+    "MK2.Decay",
+    "mk2_9_25_decay",
+    "whole item: (1) and (2) for |V| almost all a"
+   ],
+   [
+    "MK2.DecayAtCenteredGoodPoint",
+    "mk2_9_25_decay_at_centered_good_point",
+    "(1) and (2) at a centred good point, with beta(M_s,T,0,s) <= zeta(s), which excludes the vacuous reading of the MathComp supremum"
+   ]
+  ],
+  "principal": "mk2_9_25_decay",
+  "missing": [],
+  "remarks": "Kept mk2_9_25_decay_at_centered_good_point: the note explains that only it makes zeta the least upper bound, so that 9.25(1)(2) hold in the manuscript's sense; the principal alone allows zeta = 0 for an unbounded set. Removed mk2_9_25_decay_supremum (the definition of zeta, in the closure), mk2_9_25_decay_supremum_specification, mk2_9_25_decay_supremum_of_height (final deduction of the proof) and mk2_9_25_uniform_height_of_local_comparison (a bound used in 9.14 and 9.25)."
+ },
+ "10.3": {
+  "roots": [
+   [
+    "MK2.DecayIteration",
+    "mk2_10_3_decay_exponent",
+    "definition of α_κ = log_2(1/κ)/20"
+   ],
+   [
+    "MK2.DecayIteration",
+    "mk2_10_3_decay_exponent_value",
+    "κ = 2^{-20α_κ} and α_κ > 0"
+   ],
+   [
+    "MK2.DecayIteration",
+    "mk2_10_3_iterated_decay_with_supremum",
+    "(1) and the bound β ≤ Γ s^{α_κ}, with ζ(r) the supremum, for abstract ζ, β with a finite bound, β ≤ ζ and the contraction of 9.25"
+   ]
+  ],
+  "principal": "mk2_10_3_iterated_decay_with_supremum",
+  "missing": [],
+  "remarks": "New item in the map (no current entry, no note). The iteration is stated for abstract functions ζ, β satisfying the conclusions of 9.25 (finite envelope, contraction ζ(s) ≤ κ ζ(2^{20}s)); its application to the maps M_s of 9.25 is made inside 10.5 through the general form mk2_10_3_iterated_decay_of_contraction (any bound B in place of the supremum), which is not needed as a root."
+ },
+ "10.5": {
+  "roots": [
+   [
+    "MK2.DecayJetCentered",
+    "mk2_10_5_at_centered_good_point",
+    "whole item: (1), and (2), the limits and (3) when α_κ ≥ J, at a centred good point of 9.25"
+   ]
+  ],
+  "principal": "mk2_10_5_at_centered_good_point",
+  "missing": [],
+  "remarks": "Removed mk2_10_5_with_comparison_geometry, the current note key, which states the same conclusions together with ζ(s) ≤ H s^{α_κ}, the comparison geometry of 9.13 and a Lipschitz bound needed by 10.7 (it is the form used in the proof of 10.7), so the note key must change to mk2_10_5_at_centered_good_point; the four other current roots (hilbert_gradient_class, average_of_jointly_smooth_differential, hessian_segment_average_differential, averaged_hessian_scaled_holder) are unused proof steps. Stated for 2 ≤ m and 0 < l."
+ },
+ "10.7": {
+  "roots": [
+   [
+    "MK2.DecayApproximateContraction",
+    "mk2_10_7_decay_contraction_exponent",
+    "κ = 2^{-20(k+2)} gives α_κ = k+2"
+   ],
+   [
+    "MK2.DecayApproximateDifferentiability",
+    "mk2_10_7_decay_yields_approximate_differentiability",
+    "whole conclusion: A approximately differentiable of order (k,α) at ‖V‖ almost every a ∈ A, with ap Tan(A,a) = Tan^m(‖V‖,a)"
+   ]
+  ],
+  "principal": "mk2_10_7_decay_yields_approximate_differentiability",
+  "missing": [],
+  "remarks": "Removed mk2_10_7_density_carrier_santilli_models (the current note key: a corollary repackaging the conclusion in santilli_3_8_at_dimension without the tangent identity, used by 10.8 and 10.14; the note key must change), mk2_10_7_integral_density_carrier and mk2_10_7_integral_density_measure_comparison (the Borel carrier and (1) of the proof, also used in 10.8, 10.14) and mk2_10_7_comparison_raw_slope (a step used in 10.5). A is the definition mk2_support_density_carrier; stated for 2 ≤ m and 0 < l."
+ },
+ "10.8": {
+  "roots": [
+   [
+    "MK2.FiniteSupportRectifiability",
+    "mk2_10_8_stationary_integral_finite_rectifiability",
+    "spt‖V‖ rectifiable of class (k,α), with the same countable family carrying ‖V‖"
+   ],
+   [
+    "MK2.FiniteSupportRectifiability",
+    "mk2_10_8_stationary_integral_countable_finite_class",
+    "‖V‖ carried by countably many submanifolds of class C^k (the 'in particular')"
+   ]
+  ],
+  "principal": "mk2_10_8_stationary_integral_finite_rectifiability",
+  "missing": [],
+  "remarks": "The other 13 current roots are the special cases of dimension zero, one and full dimension (also used in 1.1 and 10.14), the chart-union lemmas and the null-remainder lemma, all steps of the proof."
+ },
+ "10.10": {
+  "roots": [
+   [
+    "MK2.SmoothAgreement",
+    "mk2_10_10_countable_smooth_agreement",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_10_10_countable_smooth_agreement",
+  "missing": [],
+  "remarks": "Unchanged. Stated for positive base and target dimensions."
+ },
+ "10.11": {
+  "roots": [],
+  "principal": "",
+  "missing": [],
+  "remarks": "Strategy of the proof of 10.12; no assertion. The declarations named mk2_10_11_* belong to Lemma 10.12 (earlier numbering, see README section 10)."
+ },
+ "10.12": {
+  "roots": [
+   [
+    "MK2.SetToFunctionTangent",
+    "mk2_10_11_approximate_differentiability_from_set",
+    "whole item (0 < α ≤ 1, conclusion of order k)"
+   ]
+  ],
+  "principal": "mk2_10_11_approximate_differentiability_from_set",
+  "missing": [],
+  "remarks": "Removed the alias Definition mk2_10_12_approximate_differentiability_from_set (ComparisonManuscriptStatements, := the theorem, usable instead if the printed number is wanted) and mk2_10_12_holder_approximate_differentiability_from_set (the current note key: a variant with 0 < α < 1 and conclusion of order (k,α), used in the proof of 10.8 via Santilli 5.6, not asserted in 10.12); the note key must change."
+ },
+ "10.13": {
+  "roots": [],
+  "principal": "",
+  "missing": [],
+  "remarks": "Strategy of the proof of 10.16(b); no assertion. The declarations named mk2_10_13_* belong to Lemma 10.16 (earlier numbering)."
+ },
+ "10.14": {
+  "roots": [
+   [
+    "MK2.SmoothSupportRectifiability",
+    "mk2_10_14_stationary_integral_smooth_rectifiability",
+    "whole item"
+   ]
+  ],
+  "principal": "mk2_10_14_stationary_integral_smooth_rectifiability",
+  "missing": [],
+  "remarks": "Removed mk2_10_14_full_dimensional_weight_cover (special case of full dimension) and mk2_10_14_integral_density_carrier_rectifiable, _locally_finite (properties of the carrier used in the proof and in 10.7, 10.8)."
+ },
+ "10.16": {
+  "roots": [
+   [
+    "MK2.ComparisonDyadicAtPoint",
+    "mk2_10_13_comparison_dyadic_at_point",
+    "(a) under (1) and (2)"
+   ],
+   [
+    "MK2.ComparisonDyadicIntegralAtPoint",
+    "mk2_10_16_a_of_integral_bounds",
+    "(a) with (4) in place of (2)"
+   ],
+   [
+    "MK2.ComparisonSmoothCover",
+    "mk2_10_13_2",
+    "(b), rectifiability of class C^∞"
+   ],
+   [
+    "MK2.ComparisonSmoothCover",
+    "mk2_10_13_2_measure",
+    "(b), the measure µ"
+   ]
+  ],
+  "principal": "mk2_10_16_a_of_integral_bounds",
+  "missing": [],
+  "remarks": "The current roots mk2_10_16_a_of_differentials, mk2_10_16_b and mk2_10_16_b_measure are alias Definitions (ComparisonManuscriptStatements) of the three theorems named after the earlier number 10.13; the theorems, which carry the statements, replace them (the aliases can be used instead if the printed numbers are wanted)."
+ }
+}

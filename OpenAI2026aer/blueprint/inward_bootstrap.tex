@@ -1,0 +1,319 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\subsection*{Height at a typical point}
+\addcontentsline{toc}{subsection}{Height at a typical point}
+\begin{miniremark}
+A differential inequality controls large positive values of the quotient of mass by height until they reach a power of its logarithmic scale. A bound for the integral of its logarithmic derivative excludes this exit. A separate sign argument excludes large negative values.
+\end{miniremark}
+
+\begin{proposition}[{\cite[Proposition~8.3]{OpenAI2026}}]
+\label{in:bootstrap}
+On all sufficiently small radii, $P$ is bounded above and below.
+For each fixed $\lambda\in(0,1)$ there are constants $C_\lambda,c_\lambda>0$
+such that
+\begin{equation}\label{eq:in:doubling}
+ c_\lambda H(r)\leq H(\lambda r)\leq C_\lambda H(r),
+ \qquad
+ \int_{\lambda r}^{r}\mathsf{R}(v)\,\frac{\ud v}{v}\leq C_\lambda.
+\end{equation}
+There is a sequence $r_j\downarrow0$ on which both $\mathsf{N}(r_j)$ and
+$\mathsf{R}(r_j)$ are bounded.
+\end{proposition}
+
+\begin{proof}
+All quantities are locally absolutely continuous as functions of
+$\log r$ where differentiated; $H>0$, and inequalities for derivatives
+may be read almost everywhere.  Put
+$v_0=\dot A/H$ and $h_0=\dot H/H$ temporarily.  The first line of
+\ref{in:collar}\eqref{eq:in:collarestimates} with $a=1$, followed by
+\ref{in:frequency}\eqref{eq:in:normalfrequency}, gives
+\[
+ |P|\leq C(\mathsf{N}+r^2)+\eta \mathsf{R}
+       \leq C(\sqrt{\mathsf{R}}+r^2)+C\eta \mathsf{R}.
+\]
+It follows, for a sufficiently large fixed $K$ and $|P|\geq K$, that
+\begin{equation}\label{eq:in:largefrequency}
+ \frac{\mathsf{R}}{|P|}\geq c\min\{|P|,\eta^{-1}\},
+ \qquad v_0\geq c\mathsf{R}.
+\end{equation}
+For the first assertion, either $C\sqrt{\mathsf{R}}$ or $C\eta \mathsf{R}$ is at least
+a fixed fraction of $|P|$.  The second follows from
+\ref{in:frequency}\eqref{eq:in:horizontalfrequency}, increasing $K$ and then shrinking the
+radius so that $\mathsf{R}$ absorbs $2|P|$, $\mathsf{N}$, and every error.
+
+If $P\leq-K$, the lower bound $h_0\geq-\vdim{}$ gives
+\[
+ \dot P=v_0-Ph_0\geq c\mathsf{R}+\vdim{}P>0.
+\]
+Such an excursion persists as the radius decreases: in inward time
+$s=-\log r$, $P_s<0$ throughout this region.  There also $A<0$ and
+$\dot A>0$, so $A$ decreases inward and stays below a fixed negative
+number.  This contradicts $A\to0$, which follows from its factor
+$r^2$ and bounded normalised mass.  We conclude that $P\geq-K$ on
+the small-radius interval.
+
+There are arbitrarily small radii at which $P\leq \parT{}^2$.  Otherwise,
+eventually $P>\parT{}^2$, and \eqref{eq:in:largefrequency} and
+\ref{in:new-variables}\eqref{eq:in:exponentialerror} imply $v_0/P\geq c\parT{}^2$.  Define
+\[
+ Z=\log(r^2/A)=\parT{}-\log P.
+\]
+Inward differentiation gives $Z_s=v_0/P-2\geq c\parT{}^2-2$.
+Since $\parT{}\geq2s-C$, $Z$ becomes positive and unbounded.  Also $Z\leq \parT{}$
+in this regime, whence eventually $Z_s\geq c'Z^2$.
+Integrating $(1/Z)_s\leq-c'$ forces a blow-up at finite inward time,
+although $A,H$ are defined and positive throughout every finite
+subinterval of this regime.  This is impossible.
+
+We next prove the differential estimate
+\begin{equation}\label{eq:in:moderatefrequency}
+ \dot P\geq-C(rP+gP^2)
+                \qquad\hbox{when }K\leq P\leq \parT{}^4.
+\end{equation}
+Combining \ref{in:frequency}\eqref{eq:in:horizontalfrequency} and
+\ref{in:frequency}\eqref{eq:in:heightfrequency} gives
+\[
+ \dot P\geq 2P-\mathsf{N}+\mathsf{R}-2P\mathsf{N}
+ -C\{r\sqrt{\mathsf{R}}+r^2(1+\mathsf{N})+rP\}
+ -C\eta(1+P)(\mathsf{N}+\mathsf{R}).
+\]
+If $\mathsf{R}\geq L P^2$ for a sufficiently large fixed $L$, then
+$\mathsf{N}\leq C\sqrt{\mathsf{R}}+Cr^2$ and $\eta(1+\parT^4)\le1/(8C)$ for small $r$ show that the right-hand
+side is positive.  Otherwise $\mathsf{N}\leq CP$, and squaring
+\ref{in:frequency}\eqref{eq:in:normalfrequency} gives
+\[
+ \mathsf{R}\geq \mathsf{N}^2-Cr^2P-C\eta P^2.
+\]
+The independent signed second line of \ref{in:collar}\eqref{eq:in:collarestimates}, with
+$\eta_1\leq\eta$, gives
+\[
+ \mathsf{N}\geq2P-d_0,\qquad
+ d_0=C(gP+r^2+\eta P^2).
+\]
+For large $K$ and small $r$, this also gives $\mathsf{N}>1$.  The principal
+terms factor as
+\[
+ 2P-\mathsf{N}+\mathsf{N}^2-2P\mathsf{N}=(\mathsf{N}-1)(\mathsf{N}-2P)\geq-CPd_0.
+\]
+Thus $\dot P\geq-C(rP+gP^2+\eta P^3)$.  The last term is absorbed
+by $gP^2$, since $P\leq \parT{}^4$ and
+$\eta \parT{}^4\leq g$ after shrinking the radius.  This proves
+\eqref{eq:in:moderatefrequency}.
+
+It remains to justify that this restricted estimate gives a bound on
+every smaller radius.  Choose an arbitrarily small moderate radius
+$r_0=e^{-s_0}$, so $P_0\leq \parT{}_0^2$.  Take $s_0$ so large that
+\[
+ \int_{s_0}^{\infty}C\{e^{-s}+\parT{}(s)^{-16}\}\,\ud s
+       \leq\varepsilon_0<1.
+\]
+This is possible by \ref{in:new-variables}\eqref{eq:in:exponentialerror}.  On each component
+where $P\geq K$, before a possible exit through $P=\parT{}^4$,
+\eqref{eq:in:moderatefrequency} yields
+\[
+ (\log P)_s\leq C(r+gP)\leq C(r+\parT{}^{-16}).
+\]
+Moreover $Z_s>0$ there by \eqref{eq:in:largefrequency}, increasing $K$
+if necessary.  If the first component starts at $s_0$, these inequalities
+give
+\[
+ P\leq e^{\varepsilon_0}P_0\leq e^{\varepsilon_0}\parT{}_0^2,
+ \qquad
+ \parT{}=Z+\log P\geq \parT{}_0-\log P_0+\log K\geq \parT{}_0/2.
+\]
+For large $\parT{}_0$ these bounds exclude $P=\parT{}^4$.  If a component starts
+later, at $s_i$, then $P(s_i)=K$, and the same argument gives
+$P\leq e^{\varepsilon_0}K$ and $\parT{}\geq \parT{}(s_i)$ there, again excluding
+the upper exit.  This proves the finite uniform bound
+\[
+ -K\leq P(r)\leq e^{\varepsilon_0}\max\{K,P_0\}
+                     \qquad\text{for $0<r\le r_0$}.
+\]
+
+Write this bound as $|P|\leq B_0$.  After $B_0$ is fixed, choose
+$0<\bar r_0\leq r_0$ so that $C\eta(1+B_0)\leq1/4$ for the constants in
+\ref{in:frequency} whenever $0<r\leq\bar r_0$; this absorbs its
+$\eta \mathsf{R}$ terms after quotient differentiation.  For $P\geq0$ use the
+upper height derivative bound in $\dot P=v_0-Ph_0$; for $P<0$ use its
+lower bound.  In both cases \ref{in:frequency} and
+$\mathsf{N}\leq C\sqrt{\mathsf{R}}+Cr^2$ imply
+\begin{equation}\label{eq:in:integralenergy}
+ \dot P\geq c\mathsf{R}-C_{B_0}.
+\end{equation}
+Integrating over a logarithmic interval of fixed length bounds
+$\int \mathsf{R}\,\ud\log r$.  Cauchy--Schwarz then bounds
+$\int \mathsf{N}\,\ud\log r$, and integration of
+\ref{in:frequency}\eqref{eq:in:heightfrequency} proves both sides of the height comparison
+in \eqref{eq:in:doubling}.  In each interval
+$[2^{-j-1}\bar r_0,2^{-j}\bar r_0]$ choose a radius where $\mathsf{R}$ is
+bounded by its logarithmic average.  Equation \ref{in:frequency}\eqref{eq:in:normalfrequency}
+bounds $\mathsf{N}$ at those radii, proving the last assertion.
+\end{proof}
+
+\begin{miniremark}
+At the selected radii doubling gives a lower bound for the height in an interior ball. The higher moment bound on the same ball and the vanishing density of the influence region give an incompatible upper bound.
+\end{miniremark}
+
+\begin{proposition}[{\cite[Proposition~8.4]{OpenAI2026}}]
+\label{in:finish}
+The positive-height alternative at the origin is impossible.
+Consequently every point satisfying the typical-point hypotheses \ref{ce:new-typical}\eqref{eq:ce:typical} is regular.
+\end{proposition}
+
+\begin{proof}
+Take the radii $r_j$ from \ref{in:bootstrap}, and write $r=r_j$.
+On $\rho<3r/4$ the weights $\phi,\psi$ have positive lower bounds
+depending only on $p$.  Equations \ref{in:new-variables}\eqref{eq:in:weightcomparison},
+\ref{in:frequency}\eqref{eq:in:normalfrequency}, and the boundedness of $\mathsf{N},\mathsf{R}$ give
+\begin{equation}\label{eq:in:selectedenergy}
+ r^{-\vdim{}}\int_{\rho<3r/4}|z|^2\,\ud\mu
+       +r^{2-\vdim{}}(D+\Lambda)(B_{3r/4})\leq CH(r).
+\end{equation}
+Here a height integral is over the part of the separated tube above
+the indicated base ball, whereas $D,\Lambda$ are projected measures.
+On the other hand, applying \ref{in:bootstrap}\eqref{eq:in:doubling} with $\lambda=1/4$
+and using $\psi\leq2p$, $h_r\leq1$ at radius $r/4$ gives
+\begin{equation}\label{eq:in:heightlower}
+ r^{-\vdim{}}\int_{\rho<r/4}|z|^2\,\ud\mu\geq cH(r)>0.
+\end{equation}
+
+Fix an exceptional fraction $\delta_{\mathrm{cfg}}=1/4$ and a finite
+exponent $p_*>2$ satisfying $\vdim{}(1/2-1/p_*)<1$.  Use the enlargement $c$
+fixed from the local data in \ref{lt:config}, with the required
+scalar-selection room, and then fix
+$d_{\mathrm{cfg},0}=d_0(\delta_{\mathrm{cfg}})>0$.  Then choose
+$\epsilon>0$ so small that $B_{r/4}$ has a finite cover by balls of
+radius $\epsilon r$ whose required enlargements lie in $B_{r/2}$.
+The number of balls and $\epsilon$ are fixed independently of $r$.
+
+Apply \ref{lt:scalar} with room between $3r/4$ and $r/2$; its
+integer is again $Q$.  Its variation estimate and
+\eqref{eq:in:selectedenergy} give, for every enlarged ball
+$B_{c\epsilon r}(x)$ of this cover,
+\[
+ (\epsilon r)^{-\vdim{}}\tau(B_{c\epsilon r}(x))
+       \leq C_\epsilon H(r)/r^2\longrightarrow0,
+\]
+uniformly across the cover.  The normalised smooth mass averages
+used in the local scalar selections differ from $Q$ by at most the
+same bound.  Thus, after discarding finitely many selected radii, the
+scalar smallness and smooth-average conditions select $Q$ on every
+required local ball, and its displayed budget is below
+$d_{\mathrm{cfg},0}$.  Applying \ref{lt:config} with the fixed
+choices above now supplies on each covering ball a configuration with
+the prescribed majority guarantee and a configuration-distance moment
+whose normalised $L^{p_*}$ norm is at most $C_\epsilon\sqrt{H(r)}$.
+
+Every entry of each such configuration has size at most
+$C_\epsilon\sqrt{H(r)}$.  Indeed, on a fixed majority of its base
+ball the entries match the actual heights within this error.  The
+area formula, the bounded projection Jacobian, and
+\eqref{eq:in:selectedenergy} show that a subset of this majority has
+sum of squared actual heights at most $C_\epsilon H(r)$.  Every
+configuration entry has positive integer weight, proving the claim.
+Adding these configuration heights to the distance moment and
+summing the fixed finite cover yields
+\begin{equation}\label{eq:in:highermoment}
+ r^{-\vdim{}}\int_{\rho<r/4}|z|^{p_*}\,\ud\mu
+                         \leq CH(r)^{p_*/2}.
+\end{equation}
+
+Let $\mathcal I=\{t>0\}$ on the centre.  By \ref{ce:center}, its
+relative base volume tends to zero and the height vanishes above
+$S\setminus\mathcal I$.  The same is true for normalised projected
+mass, since \ref{lt:scalar} gives
+\begin{equation}\label{eq:in:influencemass}
+ \begin{split}
+ r^{-\vdim{}}\pi_\#\mu(\mathcal I\cap B_{r/4})
+ &\leq Qr^{-\vdim{}}\operatorname{vol}_S(\mathcal I\cap B_{r/4})
+                  +r^{-\vdim{}}\|M\|(B_{r/4})\\
+ &\longrightarrow0\qquad\text{as $j\to\infty$, with $r=r_j$}.
+ \end{split}
+\end{equation}
+H\"older's inequality with \eqref{eq:in:highermoment} and
+\eqref{eq:in:influencemass} now gives
+\[
+ r^{-\vdim{}}\int_{\rho<r/4}|z|^2\,\ud\mu
+ \leq CH(r)
+   \left[r^{-\vdim{}}\pi_\#\mu(\mathcal I\cap B_{r/4})\right]^{1-2/p_*}
+ \le c H(r)/2
+\]
+for $j$ large enough, where $c$ is the lower-bound constant in~\eqref{eq:in:heightlower}. This contradicts that inequality.  Thus the varifold lies on the
+centre near the origin, and \ref{ce:constancy} gives regularity.
+\end{proof}
+
+\begin{miniremark}
+The hypothesis at the origin concerns a tangent varifold and the
+density of a multiplicity set. These are assertions at almost every
+point for the weight measure. The lower mass bound at every support
+point converts the resulting exceptional set to a Hausdorff null set.
+\end{miniremark}
+
+\begin{theorem}[{\cite[Theorem~1.1]{OpenAI2026}}]\label{thm:main}
+Suppose $U\subseteq\R^{\adim}$ is open, $1\le\vdim<\adim$,
+$V\in\IVar{\vdim}(U)$, and $\delta V=0$ in $U$. Then
+$\HM^{\vdim}(\operatorname{Sing} V)=0$.
+\end{theorem}
+\begin{proof}
+Write $\mu=\|V\|$. By \cite[3.4, 3.5(1)]{Allard1972} represent
+$\mu$ by a countably rectifiable set $E$ and its locally integrable
+positive integer multiplicity $\theta$. For each positive integer
+$q$ put $E_q=E\cap\{y:\theta(y)=q\}$. By differentiation of measures
+and the density theorem for rectifiable sets
+\cite[2.9.9, 2.9.13, 3.2.19]{Federer1969}, for $\mu$ almost every
+$x\in E_q$,
+\begin{equation}\label{eq:in:typical-defect}
+ \lim_{r\downarrow0} r^{-\vdim}\mu(\oball{x}{r}\setminus E_q)=0 ,
+ \qquad \density^{\vdim}(\mu,x)=q .
+\end{equation}
+Indeed, the ratio of the first mass to $\mu(\oball{x}{r})$ tends to
+zero. The density equality gives the finite limit of the remaining
+factor. Take the union of the exceptional sets over $q$.
+
+At almost every such $x$, the spatial tangent measure after dilation
+is $q\,\HM^{\vdim}\restrict\Tan(E,x)$, and the measurable tangent
+projection is approximately continuous with respect to $\mu$ at $x$.
+For the latter assertion differentiate the inverse images of a
+countable base of the Grassmannian. For the spatial assertion use the countable covering by submanifolds
+of class one in~\cite[3.2.29]{Federer1969}. Intersect these manifolds
+with $E_q$ and partition the union into disjoint measurable pieces.
+For almost every $x$ of a piece on a manifold $N$, the complement
+of the piece has density zero at $x$ both for $\mu$ and for
+$\HM^\vdim\restrict N$, by differentiation. Choose an orthonormal
+chart of the tangent plane $P$ and write $N$ near $x$ as the graph
+of $f:P\to P^\perp$ translated by $x$, with $f(0)=0$ and
+$\uD f(0)=0$. On a bounded base ball the functions
+$[y\mapsto f(ry)/r]$ and their first derivatives converge uniformly
+to zero. By the area formula~\cite[3.2.3]{Federer1969} the graph
+densities converge uniformly to one there. This gives convergence
+of the rescaled measure of $N$ to $\HM^\vdim\restrict P$. Removing
+the complement of the piece and multiplying by $q$ gives the desired
+spatial limit. The covering result is
+\rocq{federer_3_2_29} in
+\file{Federer1969/theories/RectifiableManifoldCharacterisation.v}.
+For a continuous test on position and plane supported over
+$\cball{0}{b}$, replace the plane by $\Tan(E,x)$. On planes within
+distance $\epsilon$ of $\Tan(E,x)$ the error is bounded by the
+modulus of continuity at $\epsilon$ times $r^{-\vdim}\mu(\cball{x}{br})$.
+On the remaining planes it is bounded by twice the supremum of the test
+times a mass tending to zero in those units. Letting $\epsilon\downarrow0$
+gives varifold convergence. Translation and an orthogonal change of
+coordinates thus give the two hypotheses of \ref{ce:new-typical}.
+By \ref{in:finish} and \ref{ce:constancy}, $x$ is regular. It follows
+that $\mu(\operatorname{Sing} V)=0$.
+
+Let $N$ be the intersection of the singular set with a compact subset
+of $U$. For any $\epsilon>0$ take an open $O\subseteq U$ containing
+$N$ with $\mu(O)<\epsilon$. For every $x\in N$ choose a positive radius
+$r(x)<\epsilon/10$ with $\cball{x}{r(x)}\subseteq O$. The disjoint
+selection of \cite[2.8.4]{Federer1969}, with parameter two, gives
+disjoint balls $\oball{x_i}{r_i}$ whose fivefold enlargements cover
+$N$. There are at most countably many, since each contains a point
+with rational coordinates. By \ref{lt:monotonicity}\ref{item:lt:mon:mass},
+\[
+ \sum_i \unitmeasure{\vdim}(5r_i)^{\vdim}
+ \le 5^{\vdim}\sum_i\mu(\oball{x_i}{r_i})\le5^{\vdim}\epsilon .
+\]
+The diameters are less than $\epsilon$. Let $\epsilon\downarrow0$
+and exhaust $U$ by compact sets.
+\end{proof}

@@ -1,0 +1,63 @@
+%% key: MK2.Decay :: mk2_9_25_decay
+%% item: Theorem 9.25
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_25_decay@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $k$ and~$l$; let $d =
+    k+1$ and $n = d+l$. Suppose $2 \le d$, $0 < l$, $U \subseteq \R^n$ is open, $V \in
+    \IVar{d}(U)$, $\|\delta V\|(U) = 0$, and $0 < \kappa < 1$. Then for $\|V\|$~almost all~$a$
+    we have $a \in U$, and there exist $T \in \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in
+    \orthproj{n}{l}$, a~number~$r$ and maps $u_s : \R^d \to \R^l$ corresponding to $s \in \R$
+    such that $T = \Tan^d(\|V\|,a)$, $\im p^* = T$, $\im q^* = T^\perp$, $0 < r \le 1$, and, with
+    \begin{gather}
+        M_s = \{ a + p^*(x) + q^*(u_s(x)) : x \in \R^d \} \,, \qquad b(s) = \beta(M_s,T,a,s) \,,
+        \\
+        \zeta(s) = \sup \{ b(\rho) : 0 < \rho \le s \} \,,
+    \end{gather}
+    the following hold: for $0 < s < r$ the set $M_s$ is a~$d$~dimensional submanifold
+    of~$\R^n$ of class~$\infty$, $b(s) < \infty$ and $b(s) \le \zeta(s)$; there is $B_0$ with
+    $\zeta(s) \le B_0$ for $0 < s < r$; and
+    \begin{displaymath}
+        \zeta(s) \le \kappa \zeta(2^{20}s) \quad \text{whenever $0 < 2^{20}s < r$} \,.
+    \end{displaymath}
+    Here $\IVar{d}(U)$, $\|V\|$ and $\|\delta V\|$ are as in~\cite[3.5, 3.1, 4.2]{Allard1972},
+    $\Tan^d(\|V\|,a)$ is the approximate tangent plane, and $\beta$ is the distance excess of 9.8.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.25]{Kolasinski2026hor} asserts, under 9.2(1) and $0 < \kappa < 1$,
+    that for $\|V\|$~almost all $a \in U$ there exist $0 < r \le 1$ and submanifolds~$M_s$ of
+    class~$\infty$, graphs of maps from $a + \Tan^d(\|V\|,a)$ to its orthogonal complement,
+    satisfying 9.25(1) and 9.25(2). The Rocq statement differs from it in the following respects.
+
+    The finiteness of $\beta(M_s,T,a,s)$ for $0 < s < r$ is an~added conclusion, and the graph
+    property is expressed through the maps~$u_s$ defined on all of~$\R^d$. The bound 9.25(1) is
+    stated as the existence of a~number~$B_0$ with $\zeta(s) \le B_0$ for $0 < s < r$. The
+    supremum is that of MathComp, which is~$0$ for a~set not bounded above, whereas in the
+    manuscript it is~$\infty$, as 9.25(1) shows. The conclusion $b(s) \le \zeta(s)$ for $0 <
+    s < r$, added on 14 December 2026, excludes this case: together with $\zeta(\rho) \le B_0$ it
+    gives $b(\rho) \le B_0$ for $0 < \rho < r$, so that each set $\{ b(\rho) : 0 < \rho \le s \}$
+    with $0 < s < r$ is nonempty and bounded above, $\zeta(s)$ is its least upper bound, and
+    9.25(1)(2) hold in the sense of the manuscript. Without it, an~unbounded~$b$ would
+    give $\zeta = 0$ and satisfy both conclusions about~$\zeta$ trivially.
+
+    The theorem \ref{@mk2_9_25_decay_at_centered_good_point@} is the statement at the point~$0$
+    under the conditions defining the set~$A$ of 9.6, with the auxiliary objects of the proof in
+    the conclusion: the integrand, the comparison solutions, the cut-off~$\chi$, and the bounds
+    of 9.9 and 9.12. The number~$\zeta(s)$ is the
+    definition~\ref{@mk2_9_25_decay_supremum@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$,
+    and $\|V\|$ is a~measure over~$\R^n$; the almost-everywhere quantifier refers to it, and the
+    membership $a \in U$ is part of the asserted property. The approximate tangent plane is
+    a~partial function, `approximate_tangent_plane`, and its value at~$a$ is asserted to exist
+    and to be~$T$. The excess $\beta(M_s,T,a,s)$ is an~extended real number; $b(s)$ is its real
+    value by \rc{fine}, which is harmless for $0 < s < r$ by the finiteness conclusion.
+
+    The maps $u_s$ are given for all real~$s$, but only $0 < s < r$ matters. The submanifold
+    property is `is_euclidean_smooth_submanifold`, the notion of~\cite[3.1.19, 3.2.28]{Federer1969} with
+    class~$\infty$.
+\end{miniremark}

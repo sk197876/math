@@ -1,0 +1,69 @@
+%% key: MK2.HeightTestVectorEstimate :: mk2_4_7_height_test_vector_estimate
+%% item: Lemma 4.7
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_4_7_height_test_vector_estimate@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $n$ and~$m$. Suppose $m \le n$, $M$ is
+    an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, $\tau$ and~$\kappa_M$ are as
+    in~\cite[4.2]{Kolasinski2026hor}, $\kappa_M < \infty$, and $U$ and $\alpha = [ y \mapsto y -
+    \npp{M}(y) ]$ are as in~\cite[4.4]{Kolasinski2026hor}. Suppose $G$ is an~open subset of~$\R^n$
+    with $G \subseteq U$, $0 < A < \infty$, $\varphi : \R^n \to \R$ and $\uD \varphi : \R^n \to
+    \Hom(\R^n,\R)$ are functions such that $\varphi|G$ is of class~$\infty$, the closure of $\{ y :
+    \varphi(y) \ne 0 \}$ is compact and contained in~$G$, and
+    \begin{displaymath}
+        |\varphi(x)| \le 1 \,, \quad \uD (\varphi|G)(x) = \uD \varphi(x) \,, \quad |\uD
+        \varphi(x)(u)| \le A |u| \quad \text{for $x \in G$ and $u \in \R^n$} \,.
+    \end{displaymath}
+    Let $g(y) = \varphi(y)^2 \alpha(y)$ for $y \in \R^n$. Then, whenever $x \in G$, there is $h
+    \in \R^n$ such that $h = \mathbf{h}(M,\npp{M}(x))$ in the sense of~\cite[2.5(2)]{Allard1972},
+    $g|G$ is differentiable at~$x$, and
+    \begin{gather}
+        \varphi(x)^2 \|\sigma - \tau(\npp{M}(x))\|^2 \le \uD (g|G)(x) \bullet \sigma + |\varphi(x)|
+        \, |\alpha(x)| \, \|\sigma - \tau(\npp{M}(x))\| \, (2A + n \kappa_M) \\
+        + \varphi(x)^2 |h| \, |\alpha(x)| + \frac{m \kappa_M^2 |\alpha(x)|^2}{1 - \kappa_M
+        |\alpha(x)|}
+    \end{gather}
+    whenever $\sigma \in \Hom(\R^n,\R^n)$ satisfies $\sigma \circ \sigma = \sigma$, $\sigma^* =
+    \sigma$ and $\trace \sigma = m$. Here $\|\cdot\|$ is the operator norm on
+    $\Hom(\R^n,\R^n)$ and $\bullet$ the inner product of~\cite[1.7.9]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[4.7]{Kolasinski2026hor} asserts the same inequality, for $\varphi \in
+    \dspace{G}{\R}$ with $|\varphi| \le 1$ and $\sup \{ \|\uD \varphi(x)\| : x \in G \} \le A$,
+    whenever $x \in G$ and $S \in \grass{n}{d}$, with $\project S$ in place of~$\sigma$ and
+    $\mathbf{h}(M,\npp{M}(x))$ in place of~$h$. The Rocq statement differs from it in the
+    following respects.
+
+    The hypothesis $m \le n$ is added; it is redundant, since for $m > n$ the submanifold~$M$ is
+    empty, $\dist(x,M) = \infty$ for every~$x$, and $U = \varnothing = G$. The dimension~$d$ of
+    the manuscript is~$m$.
+
+    The planes $S \in \grass{n}{m}$ are represented by their orthogonal projections $\sigma =
+    \project S$, characterised as the self-adjoint idempotent endomorphisms of trace~$m$. The mean
+    curvature vector $\mathbf{h}(M,\npp{M}(x))$ is given existentially, by the conditions
+    of~\cite[2.5(2)]{Allard1972} that determine it. The differentiability of~$g$ at~$x$ is
+    a~conclusion.
+
+    The test function $\varphi \in \dspace{G}{\R}$ is a~function on~$\R^n$ of class~$\infty$
+    on~$G$ whose support is compact and contained in~$G$; its differential is given by a~separate
+    field $\uD \varphi$ on~$G$, and the bound $\sup \|\uD \varphi\| \le A$ is stated pointwise.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The constant~$\kappa_M$ in the inequality is the real number $\mathrm{fine}(\kappa_M)$, which
+    equals the extended real number~$\kappa_M$ by the hypothesis $\kappa_M < \infty$ of
+    \ref{@mk2_4_1_height_setup@}. On~$U$ one has $\kappa_M |\alpha(x)| < 1$, so that the quotient is
+    that of the manuscript; the division of the field~\rc{R} would give~$0$ for a~zero
+    denominator, which does not occur.
+
+    The functions $\varphi$, $\uD \varphi$, $g$, $\alpha$ and~$\npp{M}$ are total functions
+    on~$\R^n$; only their values on~$G$ enter, and $g$ is differentiated relative to~$G$. The
+    support of~$\varphi$ is `real_function_support`, the closure of the set where $\varphi$ does
+    not vanish, and the hypothesis $|\varphi| \le 1$ is imposed on~$G$, outside of which
+    $\varphi$ vanishes. The norm $\|\sigma - \tau(\npp{M}(x))\|$ is `euclidean_operator_norm`,
+    the predicate on~$\sigma$ is `is_orthogonal_projector`, and the mean curvature is
+    `allard_is_finite_mean_curvature`.
+\end{miniremark}

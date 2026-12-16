@@ -1,0 +1,122 @@
+%% key: OpenAI2026aer.LocalConfiguration :: aer_lemma_2_7
+%% item: Lemma 2.7
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.7]{OpenAI2026}, the theorem~\ref{@aer_lemma_2_7@} has the
+    following meaning.
+    For every implementation of the real numbers and all $m,n,j,Q\in\nat$, let $Q>0$ and suppose
+    $0<m\le n$, $0\le k$, $0<A_0$, $0<L_0$, $0\le C_0$, $0<h_0$ and $0\le G_0$. There are
+    functions $[p\mapsto C_p]$ and $[\beta\mapsto C_\beta]$, chosen before the exceptional proportion,
+    such that for every $\delta_0>0$ there are $C_{\delta_0}>0$ and $d_0>0$ with the following
+    property.
+
+    Consider a stationary integral $m$ varifold $V$ in an open tube $U$ about an $m$ dimensional
+    submanifold $S$ of $\R^n$ of class $3$, with the reference tensor $\Xi$, its tangential
+    derivative $D$, the nearest-point projection $\pi$ and the normal frame $Z$ as in the selection
+    tube and selection frame predicates. Thus $\pi$ is proper on $\spt\mu$ and of class $1$, and
+    $\Xi$ vanishes on $S$ when the flat alternative `curved = false` is selected. Suppose $\psi$
+    belongs to a coordinate system of class $2$ for $S$ as encoded by `is_norm_coordinate_system`.
+    For a centre $a$ in the parameter space $\R^m$ and $r>0$, write
+    $B_\rho=\psi[\oball{a}{\rho}]\subseteq S$ for the patch of radius $\rho$; here the balls on the
+    right are metric balls in $\R^m$. Suppose the required compact parameter set $Q_0$ satisfies
+    $\oball{a}{8r}\subseteq Q_0$ and $\cball{a}{32r}$ remains in the chart in the fixed-chart
+    formulation below. Require the uniform rescaled-chart and interior-room family on all subballs
+    of $B_{2r}$ (`aer_chart_family`), the normal-frame estimates on $B_{8r}$, and the scalar chart
+    from scale $8r$ to $32r$, with Jacobian and metric bounds determined by $A_0,L_0$. Also require
+    the interior-room constants to satisfy $L\ge0$ and $4Lh_0\le1$ in the fixed-chart formulation.
+    The integer $Q$ must be propagated on the enlarged ball, either by a scalar selection there or
+    by occupying at least half its reference volume (`aer_enlarged_integer`). Finally suppose
+    $0\le d\le d_0$ and that the tilt and reference-weight defect satisfies
+    \begin{displaymath}
+        \tau_{\rm geo}(B_{32r})\le d\,r^m\,,
+        \qquad \tau_{\rm geo}=D+\Lambda\,,
+    \end{displaymath}
+    with the measures interpreted through the formal pushforwards used in `aer_selection_tube`.
+    The total variation $|M|$ is not a summand of this defect predicate.
+
+    Under all these hypotheses there is one list $\mathcal A=(a_i)_{i<Q}$ in $\R^j$, with repetitions
+    permitted, such that the majority error on $B_r$ is at most $C_{\delta_0}r\sqrt d$: outside
+    a subset $E$ of $B_r$ with $\HM^m(E)\le\delta_0\HM^m(B_r)$, the positive-Jacobian fibre over
+    each base point has exactly $Q$ entries, counted with density, and its heights match
+    $\mathcal A$ within $C_{\delta_0}r\sqrt d$ after a permutation (`aer_matching_fibre`). For
+    every real $p>2$ with $m(1/2-1/p)<1$, the distance to this same list has a finite real integral
+    $w\ge0$ satisfying
+    \begin{displaymath}
+        \bigl(r^{-m}w\bigr)^{1/p}\le C_p r\sqrt d\,,
+        \qquad
+        w=\int_{\pi^{-1}(B_r)}\dist(g(x),\mathcal A)^p\ud\mu(x)\,,
+    \end{displaymath}
+    where $g(x)=Z(\pi x)(x-\pi x)$ is the height in the chosen frame. For every real $\beta$ with
+    $0<\beta<1/2$ and $m\beta<1$, and every $x\in U\cap\spt\mu$ with $\pi x\in B_r$, one has
+    \begin{displaymath}
+        \dist(g(x),\mathcal A)\le C_\beta r d^\beta\,.
+    \end{displaymath}
+    No restriction on the projection Jacobian is imposed on $x$. The
+    theorem~\ref{@aer_lemma_2_7_chart@} states the same conclusions in one original chart, without
+    assuming the rescaled-chart family separately. The declaration~\ref{@aer_lemma_2_7_majority@}
+    is the more primitive majority conclusion on a normalised unit patch of radius $s$, with error
+    $K_0s\sqrt d$, and also exhibits one good fibre.
+
+    Separately, `aer_configuration_overlap` states the overlap principle. If configurations
+    on patches $A$ and $B$ have errors $e,f$ and proportions $r,s$, and
+    $r\HM^m(A)+s\HM^m(B)<\HM^m(A\cap B)$, then their lists match within $e+f$ through a fibre in
+    the intersection which is good for both.
+\end{miniremark}
+
+\begin{miniremark}
+    The manuscript leaves the sufficiently large enlargement $c$
+    and most of the standing tube, chart, room and frame hypotheses in its surrounding conventions.
+    Rocq makes those hypotheses explicit and fixes the largest enlargement at $32r$; the scalar
+    estimate is applied at radius $8r$. It also states the dimension conditions $m>0$, $m\le n$
+    and $Q>0$, and allows the normal coordinates to lie in an arbitrary finite-dimensional $\R^j$
+    supplied by the frame rather than syntactically identifying $j$ with the codimension. These
+    conditions are explicit ways of supplying the manuscript's fixed coordinate and cylinder-room
+    data, not additional conclusions about configurations. The defect denoted by $\tau_{\rm geo}$ above
+    is genuinely smaller than the manuscript's $\tau$: the statements use $D+\Lambda$ in that
+    input, while the selected integer, scalar mass and count hypotheses separately control the role
+    played there by $|M|$. No identity $\tau_{\rm geo}=\tau$ is asserted.
+
+    The order of quantification agrees with the manuscript's assertion that the configuration,
+    enlargement and threshold do not depend on $p,\beta$. The functions $C_p,C_\beta$ and the
+    internal descent choices are fixed before $\delta_0$, while $C_{\delta_0}$ and $d_0$ may depend
+    on $\delta_0$. The source uses $\beta<\min\{1/2,1/m\}$; Rocq writes the two strict inequalities
+    separately. Its moments include existence and finiteness of the real integral as conclusions,
+    and its zero-energy case is covered directly by the same real-power estimates. Thus it does
+    not reproduce the manuscript's preliminary limit through positive upper bounds in the formal
+    statement.
+
+    The majority and moment supports are images of open parameter balls. The fixed-chart law uses
+    a closed $32r$ ball to provide compact chart room. The use of $\HM^m$ on $S$ for the exceptional
+    proportion differs from writing the ratio in Lebesgue base coordinates, but the coordinate
+    Jacobian bounds give the required uniform comparability. Matching uses lists, so coincident
+    heights and multiplicities are retained. The manuscript's qualitative assertion about
+    comparable overlapping balls is not part of any of the three named item roots; it is supplied
+    by the separate theorem `aer_configuration_overlap`, with the strict overlap inequality
+    displayed above.
+\end{miniremark}
+
+\begin{miniremark}
+    The ambient and parameter spaces are finite-coordinate types `R_n R n` and `R_n R m`, with
+    Euclidean inner-product norms and metric spaces built from them. The height codomain is
+    `R_n R j`. A configuration is a total function of type \rc{'I\_q -> R\_n R j}, not an unordered
+    set, and `aer_matches` uses a finite permutation. Consequently the list distance, the support
+    estimate and the moment all refer to the same optimal matching at the level of finite
+    permutations.
+
+    Measures take values in the extended real numbers $\overline\R$. The varifold weight and tilt
+    and reference-weight densities are integrated through `real_total_integrand`, and pushforward
+    measures implement $\pi_\sharp$ and coordinate transport. The majority proportion is evaluated
+    with Hausdorff measure on the ambient metric space. In contrast, each moment is stated by
+    `is_measure_integral` with a real witness $w$ for the restricted ambient weight; this packages
+    integrability before the real-power inequality. The support uses
+    \rc{U \textbackslash\& measure\_support weight}, which accounts both for the ambient domain
+    and for the support of the local varifold weight.
+
+    The square roots and the powers $d^\beta$ and $w^{1/p}$ use real powers, including their
+    conventions at zero. Coordinate balls are total metric-ball predicates, while the maps
+    $\phi,\psi$, the nearest-point map and the frame are total functions whose relevant properties
+    are imposed only on their indicated sets. The boolean `curved` controls the vanishing of the
+    reference tensor and the corresponding error coefficients; it is not another varifold.
+    Section hypotheses in the development are folded into `aer_selection_tube`,
+    `aer_selection_frame`, `aer_chart_family` and `aer_fixed_chart_law`, so these predicates are
+    part of the meaning of the displayed theorem rather than implicit global assumptions.
+\end{miniremark}

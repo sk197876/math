@@ -1,0 +1,51 @@
+%% key: MK2.Ellipticity :: mk2_6_8_linear_bounds
+%% item: Definition 6.8
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_6_8_linear_bounds@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$, $U \subseteq \R^d$, $A : \R^d \to \bigodot^2 H$, and let $c$ and~$M$ be
+    real numbers. Then $T_A$ is strongly elliptic with bounds $(c,M)$ if and only if $0 < c \le
+    M$ and, for $\LM^d$ almost all $x \in U$, the number~$c$ is an~ellipticity bound for~$A(x)$
+    in the sense of~\ref{@is_strong_ellipticity_bound@} and $\|A(x)\| \le M$. The
+    definition~\ref{@mk2_6_8_nonlinear_bounds@} reads: for a~map $Q : H \to \bigodot^2 H$, in
+    the place of~$\uD^2 F$, the operator $L_F$ is strongly elliptic with bounds $(c,M)$ if and
+    only if $0 < c \le M$ and, for every $\sigma \in H$, the number~$c$ is an~ellipticity bound
+    for~$Q(\sigma)$ and $\|Q(\sigma)\| \le M$. Here, for $\Xi \in \bigodot^2 H$,
+    \begin{displaymath}
+        \|\Xi\| = \sup \bigl\{ |\Xi(\sigma,\tau)| : \sigma, \tau \in H ,\, |\sigma| \le 1 ,\,
+        |\tau| \le 1 \bigr\} \in \overline{\R}
+    \end{displaymath}
+    is the norm of~\cite[1.10.5]{Federer1969} relative to the norm $|\sigma|$ of the inner
+    product of~\cite[1.7.9]{Federer1969} on~$H$, and $\overline{\R}$ is the extended real line.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[6.8]{Kolasinski2026hor} takes $A$, $F$, $T_A$, $L_F$ as
+    in~\cite[6.2]{Kolasinski2026hor} and $0 < c \le M < \infty$, and defines the strong
+    ellipticity with bounds $(c,M)$ of $T_A$ in part~(a) and of $L_F$ in part~(b). The Rocq
+    statement differs from it in the following respects.
+
+    Part~(a) is~\ref{@mk2_6_8_linear_bounds@} and part~(b) is~\ref{@mk2_6_8_nonlinear_bounds@}.
+    The properties are stated of the data, not of the operators: of a~set~$U$ and a~field~$A$
+    in part~(a), and of a~map~$Q$ in the place of~$\uD^2 F$ in part~(b). The hypotheses
+    of~\cite[6.2]{Kolasinski2026hor} are not part of the definitions: $U$ need not be open, $A$
+    need not be measurable or locally bounded, and $Q$ need not be the second differential of
+    a~function. The condition $0 < c \le M$ is a~part of the definitions instead of a~standing
+    hypothesis; $M < \infty$ holds since $M$ is a~real number.
+
+    The norm $\|A(x)\|$ is that of a~bilinear form relative to the Euclidean norm of~$H$; the
+    manuscript writes $\|A(x)\|$ without naming the norm of~$H$. A~different choice of the norm
+    of~$H$ changes the admissible constants~$M$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The norm $\|\Xi\|$ is `symmetric_operator_norm`, an~extended real number; the condition
+    $\|\Xi\| \le M$ compares it with the real number~$M$. The phrase ``for $\LM^d$ almost all $x
+    \in U$'' is `measure_almost_everywhere` for the measure $\LM^d \restrict U$, so only the
+    values of~$A$ on~$U$ matter. In part~(b) the bounds hold at every $\sigma \in H$, as in the
+    manuscript. An~ellipticity bound is defined by the tests on the whole space~$\R^d$, as
+    in~\cite[6.7]{Kolasinski2026hor}, independently of~$U$.
+\end{miniremark}

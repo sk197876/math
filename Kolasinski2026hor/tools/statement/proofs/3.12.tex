@@ -1,0 +1,19 @@
+%% proof: 3.12
+%% decls: MK2.BendingFullScale :: mk2_3_12_bending_curves
+The bound $| \gamma(t) - v | \geq 1$ for $0 \leq t \leq \boldsymbol \pi/2$, obtained in the
+manuscript from~\cite[3.9, 3.10]{Kolasinski2026hor}, is~\ref{@mk2_3_11_bending_half_scale@}. The
+Rocq proof uses it first to obtain $r > \boldsymbol \pi/2$. The existence of the largest maximiser
+$s = \sup C$ is `mk2_bending_last_distance_maximum`. It needs the continuity of~$\gamma$, which the
+manuscript uses tacitly; the proof shows that $\gamma|\{ t : 0 \leq t \leq r \}$ is Lipschitzian
+with constant~$1$, by `mk2_compact_relative_class_two_fields` and the mean value bound with
+$|\gamma'| = 1$. Then (1) and~(2) follow as in the manuscript.
+
+The vanishing of the derivative of $[ t \mapsto | \gamma(t) - v |^2 ]$ at the interior maximum~$s$
+is `mk2_bending_interior_maximum_orthogonal`, applied to the ambient extension of~$\gamma$. The two
+displacement bounds about~$s$ are `mk2_bending_positions_about_parameter`; it applies
+`mk2_bending_affine_position` to the curves $[ t \mapsto \gamma(\alpha t + s) - \gamma(s) ]$ with
+$\alpha = 1$ and $\alpha = -1$, which reduces to~\ref{@mk2_3_9_bending_curves@} through
+`mk2_bending_half_scale_position`. The application of~\cite[3.10]{Kolasinski2026hor} with centre
+$v - \gamma(s)$ is~\ref{@mk2_3_10_tangent_ball_distances@}. The concluding inequalities $r > s +
+\boldsymbol \pi/2$ and $s \geq \boldsymbol \pi/2$ are derived as in the manuscript, and the final
+step $r > \boldsymbol \pi$ is linear arithmetic, which contradicts $r \leq \boldsymbol \pi$.

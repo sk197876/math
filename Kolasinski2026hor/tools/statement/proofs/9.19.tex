@@ -1,0 +1,18 @@
+%% proof: 9.19
+%% decls: MK2.DecayDefectFromComparisonScales :: mk2_9_19_defect_from_comparison_scales
+The Rocq proof follows the manuscript. The theorem~\ref{@mk2_9_19_defect_from_comparison_scales@}
+combines~\ref{@mk2_9_17_gradient_errors_at_comparison_scales@} with
+`mk2_9_19_defect_on_canonical_sheets`; the bound of~\cite[9.16]{Kolasinski2026hor} for the measure of
+the holes and the existence of~$L_G(g)$ are hypotheses. The constant $C = C_2 L + 7 d C_1$ is the
+one of the manuscript, with a Lipschitz constant~$L$ of~$\uD^2 G$ in place of $\Lip \uD^2 G$.
+
+The decomposition~(2), obtained by subtracting the equation $L_G(u_s) = 0$, averaging~$\uD^2 G$ on
+the segment and splitting off~$H$, is `mk2_9_19_barycentre_linearisation`. The integrability needed to
+form the linearised actions is established in `mk2_9_19_gradient_lone_of_square`. The identity of
+$\uD g_s$ with the average of the differentials of the active sheets, by~\cite[2.3]{Menne2012a}, is
+`mk2_9_19_good_base_gradient`, and the identity~(3) on the good base, with the signed sheet
+remainders, is `mk2_9_19_good_base_defect_from_sheet_data`. The bounds~(4) and~(5) and their
+combination are `mk2_9_19_barycentre_defect_of_good_base_identity` and
+`mk2_9_19_scaled_defect_from_sheet_gradients`. The bound~(6) for the first variation of the sheets
+comes from~\ref{@mk2_9_18_integrated_sheet_flux_bound@}, applied to unit tests
+(`mk2_9_19_restricted_unit_sheet_flux_sum`).

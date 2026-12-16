@@ -1,0 +1,138 @@
+%% key: OpenAI2026aer.TubeJacobian :: aer_tube_jacobian
+%% item: Lemma 2.3
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.3]{OpenAI2026}, the pointwise declarations concern a
+    point $q$ of an admissible tube $U$ over $S\subseteq\R^n$, with $m\le n$. Put $y=\pi(q)$
+    and $z=q-y$, let $D\pi(q)$ be an actual differential of nearest-point projection, and let
+    $T$ be an arbitrary $m$ dimensional plane. Let $b$ be a local second fundamental form at
+    $y$, let $h$ be a corresponding mean-curvature vector, and let $c$ be the finite real norm
+    of $b$ supplied by the tube bound. If $P$ denotes orthogonal projection onto $\Tan(S,y)$,
+    define
+    \begin{displaymath}
+        F=P\circ(I-T)\circ P,\qquad e=\langle P,I-T\rangle_{\mathrm{HS}},
+    \end{displaymath}
+    so that $e=\Tr F$, and let $J_\pi$ be the $m$ dimensional Jacobian of
+    $D\pi(q)\circ T$.
+
+    The theorem~\ref{@aer_tube_jacobian@} asserts the existence of an ambient shape operator
+    $A_z$ satisfying
+    \begin{displaymath}
+        A_zv\bullet w=b(Pv,Pw)\bullet z
+        \quad\text{for every $v,w\in\R^n$},
+    \end{displaymath}
+    together with the exact formula and bounds
+    \begin{gather}
+        J_\pi=\frac{\sqrt{\det(I-F)}}{\det(I-A_z)},\qquad 0\le J_\pi\le2^m,\\
+        |J_\pi-1|\le2^m\left(e+|h||z|+2^mc^2|z|^2\right),\\
+        2(1-J_\pi)-e\le\Tr(F\circ F)+2^{m+1}\left(|h||z|+2^mc^2|z|^2\right).
+    \end{gather}
+    This is the formal version of $J_z=I-A_z$.
+
+    The theorem~\ref{@aer_tube_jacobian_uniform@} gives uniform versions for every Boolean
+    curved-or-flat choice and every real $t$, assuming that the flat choice makes $b$ vanish on
+    tangent vectors. Define the reference weight $\lambda_t$ to be zero in the flat case and
+    $|z|^2+|h|^2+t^2$ in the curved case. Then
+    \begin{gather}
+        0\le J_\pi\le2^m,\qquad
+        |J_\pi-1|\le2^m(1+2^mk^2)(e+\lambda_t),\\
+        2(1-J_\pi)-e\le e^2+(2^m+2^{2m+1}k^2)(|z|^2+|h|^2).
+    \end{gather}
+    Here $k$ is the curvature bound of the tube, and no additional smallness assumption on $e$
+    appears in the formal statement.
+
+    The theorem~\ref{@aer_tube_area@} supplies the integral count and area formula. For every
+    integral local varifold $V$ that is proper on its support over $S$, there exist an actual
+    class $1$ differential field of $\pi$ on $U$ and one fixed rectifiable-sheet representation
+    $A_i$ with positive integer multiplicities $c_i$, representing $V$. Let $N(y)$ be the sum
+    over $i$ of $c_i$ times the cardinality of the fibre of $\pi|A_i$ over $y$, using counting
+    measure and allowing the value $+\infty$. Then $N$ is measurable for $\HM^m$ and, for
+    $\HM^m$ almost every $y$, there is a natural number $d$ such that $N(y)=d$. Moreover, for
+    every nonnegative Borel extended-real function $g$, there is a common extended value $a$
+    such that
+    \begin{displaymath}
+        \int g(\pi(q))J_\pi(q,T)\,\ud V(q,T)
+        =\int gN\,\ud\HM^m=a,
+    \end{displaymath}
+    with the same differential field and sheet representation for every $g$. Either side may
+    be infinite.
+
+    Finally, \ref{@aer_tube_comparison@} concerns a local varifold $V$ with a fixed sheet
+    representation, properness over $S$, a class $3$ reference surface, a reference tensor
+    with tangential mean-curvature derivative, and a compact $B\subseteq S$. Let
+    $\nu=\pi_\#\|V\|$, let $D$ and $\Lambda$ be the pushforwards of the measures with
+    densities $e$ and $\lambda_t$ over $V$, where $t$ is instantiated by the Hilbert--Schmidt
+    norm of the normal derivative of mean curvature, and set $K_0=2^m(1+2^mk^2)$. For every Borel
+    $P\subseteq B$, there are finite real values $a,b,d,t$ representing respectively $\nu(P)$,
+    $\int_PN\,\ud\HM^m$, $D(P)$ and $\Lambda(P)$, and
+    \begin{displaymath}
+        |a-b|\le K_0(d+t).
+    \end{displaymath}
+    The same conclusion holds for every signed bounded Borel $g$ vanishing outside $B$:
+    the four values now represent $\int g\,\ud\nu$, $\int gN\,\ud\HM^m$,
+    $\int|g|\,\ud D$ and $\int|g|\,\ud\Lambda$, respectively. All quantified bounds on $g$
+    and all four integral-existence assertions are part of the theorem.
+\end{miniremark}
+
+\begin{miniremark}
+    The first theorem contains the exact determinant formula of the manuscript, together with
+    an absolute bound and a signed second-order bound. Its nonuniform error isolates the mean
+    curvature pairing $|h||z|$ and the shape-operator term $c^2|z|^2$. The signed estimate
+    initially retains $\Tr(F\circ F)$; positivity of $F$ and $e=\Tr F$ permit its replacement
+    by $e^2$ in the uniform theorem. The uniform absolute bound matches the error
+    $C(e+\lambda)$ with explicit constants. Its signed bound includes only $|z|^2+|h|^2$ in
+    the curvature remainder, just as in the manuscript, and does not charge the extra $t^2$
+    used in the absolute reference weight.
+
+    The manuscript asks for sufficiently small $e$ only in the signed assertion. The uniform
+    formal statement needs no such extra threshold; the size of the tube and the algebraic
+    tilt inequalities already suffice. The determinant denominator and all constants are
+    explicit. Class $2$ suffices for the pointwise tube statement, while the measure-comparison
+    theorem separately assumes class $3$ for its reference derivative data.
+
+    The area theorem provides measurability, almost-everywhere natural values and the weighted
+    area identity needed for the manuscript's $N\operatorname{vol}_S$ formulation. Its $N$ is
+    the fibre count of the chosen sheets, not definitionally the density count restricted to
+    points of nonzero projection Jacobian. Deficient-rank parts have zero Jacobian weight,
+    and the comparison development includes them in its geometric error; a separate
+    count-agreement result relates the two counts almost everywhere. Nonnegative Borel weights
+    in the area identity give the corresponding statements on measurable sets by taking
+    characteristic functions.
+
+    The two comparisons in `aer_tube_comparison` are the manuscript's measure inequality in
+    set and bounded-test forms. Their parameters can be instantiated with the sheet
+    representation returned by the area theorem, and the generic constant is explicitly $K_0=2^m(1+2^mk^2)$. Working with an arbitrary
+    compact $B\subseteq S$ covers relatively compact base regions. No stationarity hypothesis
+    is added to these two declarations: stationarity belongs to their later applications,
+    not to the Jacobian and area calculations themselves.
+\end{miniremark}
+
+\begin{miniremark}
+    The nearest-point map is total on $\R^n$, and the tube record supplies uniqueness, openness,
+    the range on $S$, curvature bounds and the thinness inequality $2k|z|\le1$. The projected
+    planes $P$ and $T$ are orthogonal projectors in $\Hom(\R^n,\R^n)$, so $F$ is their composed
+    horizontal defect operator rather than a matrix. The Euclidean Jacobian, determinant,
+    trace and Hilbert--Schmidt pairing are intrinsic operations on these maps. The shape
+    operator is constructed from the local second fundamental form and $D\pi(q)=(I-A_z)^{-1}
+    \circ P$ on the tangent domain, with thinness supplying invertibility.
+
+    The norm of $b$ is an extended-real supremum with zero adjoined; finiteness under the tube
+    bound permits the use of its real part $c$. The Boolean reference weight is zero in the
+    flat case. Its extra real parameter $t$ is the placeholder later instantiated by the
+    Hilbert--Schmidt norm of the normal derivative of mean curvature. In the flat case,
+    vanishing of $b$ and the mean-curvature bound force the corresponding curvature errors to
+    vanish rather than merely assuming that $h$ is zero.
+
+    Sheets are indexed by natural numbers and carry positive natural multiplicities. Their
+    fibre count is an extended-real nonnegative sum over counting measures, so both infinity
+    and non-natural values are allowed before the almost-everywhere theorem is applied.
+    Measurability is supplied for the total extension of this partial function. The area
+    formula uses possibly infinite extended-real integrals and the development's convention
+    for products of nonnegative extended-real factors.
+
+    In the test comparison, `fine` converts the extended count into a real integrand; the
+    finite-count and area results justify this replacement where required. Set comparisons
+    retain extended-real products with characteristic functions but witness finite real
+    integral values. Measures with density are pushed forward from the Grassmann-bundle
+    subtype, and tests may be signed, which is why their absolute values appear in the tilt
+    and reference-weight errors.
+\end{miniremark}

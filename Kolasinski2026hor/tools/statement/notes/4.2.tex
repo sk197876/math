@@ -1,0 +1,106 @@
+%% key: MK2.HeightCurvatureSecondForm :: mk2_4_2_curvature_second_form
+%% item: Remark 4.2
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorems~\ref{@mk2_4_2_curvature_second_form@} and~\ref{@mk2_4_2_nearest_projector@} and the
+    lemma~\ref{@mk2_4_2_tangent_projector_self_adjoint@} read as follows, for every field of real
+    numbers \rc{R} and all natural numbers $n$ and~$m$. Suppose $M$ is an~$m$~dimensional
+    submanifold of class~$2$ of~$\R^n$ in the sense of~\cite[3.1.19]{Federer1969}, $\tau : \R^n
+    \to \Hom(\R^n,\R^n)$ satisfies $\tau(x) = \project{\Tan(M,x)}$ for $x \in M$, $\uD \tau(x)$
+    denotes the differential of~$\tau$ at~$x$ relative to~$M$ in the sense
+    of~\cite[3.1.22]{Federer1969}, a~linear map of $\Tan(M,x)$ into $\Hom(\R^n,\R^n)$, and
+    \begin{displaymath}
+        \kappa_M = \sup \bigl( \{0\} \cup \bigl\{ |\langle v, \uD \tau(y) u \rangle| : y \in M ,\, u
+        \in \Tan(M,y) ,\, v \in \R^n ,\, |u| = |v| = 1 \bigr\} \bigr) \,.
+    \end{displaymath}
+
+    The theorem~\ref{@mk2_4_2_curvature_second_form@} asserts that $\kappa_M$ equals the supremum
+    of $\{0\}$ and the numbers
+    \begin{displaymath}
+        \sup \bigl( \{0\} \cup \bigl\{ |b(\sigma,\tau')| : \sigma,\tau' \in \Tan(M,x) ,\, |\sigma| =
+        |\tau'| = 1 \bigr\} \bigr)
+    \end{displaymath}
+    corresponding to $x \in M$ and functions $b : \R^n \times \R^n \to \R^n$ satisfying the
+    conditions of~\cite[2.5(1)]{Allard1972} for $\mathbf{b}(M,x)$
+    (`is_local_second_fundamental_form`).
+
+    The lemma~\ref{@mk2_4_2_tangent_projector_self_adjoint@} asserts $\tau(x)(u) \bullet v = u
+    \bullet \tau(x)(v)$ for $x \in M$ and $u, v \in \R^n$.
+
+    The theorem~\ref{@mk2_4_2_nearest_projector@} assumes in addition $\kappa_M < \infty$ and
+    asserts, for every $a \in M$, that there are an~open set $A \ni a$ with $A \subseteq
+    \Unp(M)$ such that $\npp{M}|A$ is of class~$1$, and $\uD \npp{M}|A$ is differentiable at~$a$,
+    with
+    \begin{gather}
+        \uD \npp{M}(a) = \tau(a) \,, \qquad \uD^2 \npp{M}(a)(u,v) = \uD^2 \npp{M}(a)(v,u)
+        \quad \text{for $u, v \in \R^n$} \,, \\
+        \langle v, \uD \tau(a) u \rangle = \uD^2 \npp{M}(a)(u,v) \quad \text{for $u \in
+        \Tan(M,a)$ and $v \in \R^n$} \,.
+    \end{gather}
+    Here $\Unp(M)$ and $\npp{M}$ are those of~\cite[section~2]{Kolasinski2026hor}, and
+    $\uD^2 \npp{M}(a)(u,v) = \langle v, \uD(\uD \npp{M}|A)(a)(u) \rangle$.
+
+    The lemma~\ref{@mk2_4_2_projector_differential_pairings@} asserts, for every $x \in M$, that
+    there is $D \in \Hom(\R^n,\Hom(\R^n,\R^n))$ with $D(u) = \uD \tau(x) u$ for $u \in \Tan(M,x)$
+    such that
+    \begin{gather}
+        D(u)(v) \bullet w = v \bullet D(u)(w) \quad \text{for $u, v, w \in \R^n$} \,, \\
+        D(u)(w) \in \Nor(M,x) \,, \qquad D(u)(w) = D(w)(u) \,, \qquad D(u)(v) \bullet w = v \bullet
+        D(w)(u)
+        \quad \text{for $u, w \in \Tan(M,x)$ and $v \in \R^n$} \,;
+    \end{gather}
+    thus $\langle v, \uD \tau(x) u \rangle = D(u)(v)$ for $u \in \Tan(M,x)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[4.2]{Kolasinski2026hor} asserts, for $x \in M$, $u, w \in \Tan(M,x)$
+    and $v \in \R^n$, that $\tau(x) = \uD \npp{M}(x)$, $\langle u, \uD \tau(x) w \rangle \in
+    \Nor(M,x)$, $\langle v, \uD \tau(x) u \rangle = \langle u \odot v, \uD^2 \npp{M}(x) \rangle$
+    and $\tau(x)$ is self-adjoint; then it derives a~chain of identities ending in $\langle v, \uD
+    \tau(x) u \rangle \bullet w = v \bullet \langle u, \uD \tau(x) w \rangle$, and, citing
+    \cite[Lemma~3.1(3)]{KolasnskiMenne}, the equation $\kappa_M = \sup \{
+    \|\mathbf{b}(M,x)\| : x \in M \}$. The Rocq statements differ from it in the following
+    respects.
+
+    The theorem~\ref{@mk2_4_2_nearest_projector@} formalises the first and the third identity,
+    together with the existence of the differentials, the existence of an~open neighbourhood
+    of~$x$ on which $\npp{M}$ is defined and of class~$1$, and the symmetry of $\uD^2
+    \npp{M}(x)$; the manuscript leaves these to the reference to~\cite[4.8]{Federer1959}. It
+    assumes $\kappa_M < \infty$, the standing hypothesis of~\cite[4.1]{Kolasinski2026hor}
+    (\ref{@mk2_4_1_height_setup@}). The lemma~\ref{@mk2_4_2_tangent_projector_self_adjoint@} formalises
+    the self-adjointness, and the theorem~\ref{@mk2_4_2_curvature_second_form@} the equation for
+    $\kappa_M$, without the hypothesis $\kappa_M < \infty$; its proof uses the formalisation
+    \rc{kolasinski\_menne\_2017\_3\_1} of the cited lemma in the library
+    \rc{KolasinskiMenne2017}.
+
+    The second identity, $\langle u, \uD \tau(x) w \rangle \in \Nor(M,x)$, and the result of the
+    chain of identities, $\langle v, \uD \tau(x) u \rangle \bullet w = v \bullet \langle u, \uD
+    \tau(x) w \rangle$, are the lemma~\ref{@mk2_4_2_projector_differential_pairings@}, which
+    states also the two facts of which the chain consists: each $D(u)$ is self-adjoint, and $D(u)(w)
+    = D(w)(u)$ for $u, w \in \Tan(M,x)$. The derivatives of the scalar functions $[ M \ni y
+    \mapsto \langle v, \tau(y) \rangle \bullet w ]$ in the chain are not stated. The lemma extends
+    $\uD \tau(x)$ to a~linear map~$D$ on~$\R^n$; only its values on $\Tan(M,x)$ matter for the
+    identities of the manuscript.
+
+    Both suprema contain the number~$0$, which changes nothing when $m \ge 1$ and $M \ne
+    \varnothing$, and gives the value~$0$ otherwise. The norm $\|\mathbf{b}(M,x)\|$ is computed for
+    every function~$b$ satisfying the conditions of~\cite[2.5(1)]{Allard1972} at~$x$; these
+    determine~$b$ on $\Tan(M,x) \times \Tan(M,x)$, and such a~function exists at every $x \in M$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The map~$\tau$ is `allard_finite_tangent_projector M`, a~total function on~$\R^n$ equal to
+    the orthogonal projection onto $\Tan(M,x)$ at points $x \in M$ and unspecified elsewhere; only
+    its values on~$M$ enter the relative differential. The differential $\uD \tau$ is the partial
+    function `mk2_height_tangent_projector_differential M`, whose values are partial functions
+    with domain $\Tan(M,x)$, and $\kappa_M$ is `mk2_height_curvature_bound M`, an~extended real
+    number. The norm $|\langle v, \uD \tau(y) u \rangle|$ is the Euclidean norm of a~vector.
+
+    The nearest point map $\npp{M}$ is `federer1959_nearest_point M`, a~total function equal to the
+    unique nearest point on $\Unp(M)$ and unspecified elsewhere; the theorem uses it only on the
+    open set $A \subseteq \Unp(M)$. Its differential is given by a~separate field on~$A$, and the
+    second differential at~$a$ by a~member of $\Hom(\R^n,\Hom(\R^n,\R^n))$, the differential of
+    that field at~$a$ for the operator norm.
+\end{miniremark}

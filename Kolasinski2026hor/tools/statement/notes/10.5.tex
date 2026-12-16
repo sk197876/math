@@ -1,0 +1,86 @@
+%% key: MK2.DecayJetCentered :: mk2_10_5_at_centered_good_point
+%% item: Lemma 10.5
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_10_5_at_centered_good_point@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$,
+    $Q$ and~$J$; let $d = k+1$ and $n = d+l$. Suppose $2 \le d$, $0 < l$, $0 < Q$, $2 \le J$, $0 <
+    \kappa < 1$, $0 < D$, $U \subseteq \R^n$ is open, $\cball 0D \subseteq U$, $V \in
+    \IVar{d}(U)$, $\|\delta V\|(U) = 0$, $T \in \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in
+    \orthproj{n}{l}$, $\im p^* = T$, $\im q^* = T^\perp$, $\density^d(\|V\|,0) = Q$,
+    $\Tan^d(\|V\|,0) \subseteq T$,
+    \begin{displaymath}
+        \limsup_{s \to 0+} s^{-d} \textint{\cball 0s \times \grass{n}{d}}{} \| \project S -
+        \project T \|^2 \ud V(z,S) = 0 \,,
+    \end{displaymath}
+    and, for every $\varepsilon > 0$, there is $\delta > 0$ with $\|V\| ( \cball 0s \without \{
+    z : \density^d(\|V\|,z) = Q \} ) \le \varepsilon s^d$ for $0 < s < \delta$. Let $\alpha =
+    \frac{1}{20} \log_2(1/\kappa)$. Then there exist numbers $r$, $r_0$, $r_1$, $\Gamma$, maps
+    $f_t, v_t : \R^d \to \R^l$ corresponding to $t \in \R$, and $\chi : \R^d \to \R$ such that,
+    with $M_s = \{ p^*(x) + q^*(f_s(x)) : x \in \R^d \}$, $b(s) = \beta(M_s,T,0,s)$ and
+    $\zeta(s) = \sup \{ b(\rho) : 0 < \rho \le s \}$, the following hold.
+    \begin{gather}
+        0 < r_0 \,, \qquad r = \min \{ 1 , 2^{-20} r_0 \} \,, \qquad 0 < r_1 \le \min \{ 2^{-18}
+        r_0 , 2^{-10} r \} \,, \qquad 1 \le \Gamma \,,
+        \\
+        f_s(x) = \chi(s^{-1}x) v_{2^5s}(x) \text{ for $x \in \oball 0{2^5s}$} \,, \qquad f_s(x) =
+        0 \text{ otherwise} \,.
+    \end{gather}
+    For $0 < s < r$, the map $f_s$ is of class~$\infty$, $M_s$ is a~$d$~dimensional submanifold
+    of class~$\infty$, $b(s) < \infty$, and $v_{2^5s}$ is of class~$\infty$ on $\oball 0{2^5s}$.
+    Moreover
+    \begin{gather}
+        \| \uD^h v_{2^5s}(x) - \uD^h v_{2^5t}(x) \| \le \Gamma s^{1-h} \zeta(2^{10}s)
+    \end{gather}
+    whenever $0 < s < r_1$, $s \le t \le 2s$, $0 \le h \le J$ and $|x| \le s/2$. If $J \le
+    \alpha$, then $\sup \{ \| \uD^h v_{2^5s}(x) \| : 0 < s < r_1 , 0 \le h \le J , |x| \le s/2 \}
+    < \infty$, and there exist $h$~linear maps $L_h$ of $\R^d \times \cdots \times \R^d$ into~$\R^l$ for $0 \le h \le J$ and
+    a~polynomial function $P : \R^d \to \R^l$ of degree at most~$J$ with $P(x) = \sum_{h=0}^J
+    (h!)^{-1} L_h(x,\ldots,x)$ such that, for $0 \le h \le J$, $\uD^h P(0) = L_h$, $\lim_{s \to
+    0+} \uD^h v_{2^5s}(0) = L_h$, and
+    \begin{displaymath}
+        \| \uD^h v_{2^5s}(0) - L_h \| \le \Gamma s^{1+\alpha-h} \quad \text{for $0 < s < r_1$} \,.
+    \end{displaymath}
+    Here $\| L \| = \sup \{ |L(x_1,\ldots,x_h)| : |x_1| \le 1 , \ldots , |x_h| \le 1 \}$ for
+    $h$~linear maps~$L$, and $\beta$ is the distance excess of 9.8.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[10.5]{Kolasinski2026hor} concerns a~point~$a$, moved to~$0$, and
+    the data furnished by 9.25 and its proof: for $J \ge 2$ there exist $0 < r_1 \le \min \{
+    2^{-18}r_0 , 2^{-10}r \}$ and $1 \le \Gamma < \infty$ such that 10.5(1) holds, and, if
+    $\alpha_\kappa \ge J$, then 10.5(2) holds, the limits $\uD^j P(0)$ exist and 10.5(3) holds.
+    The Rocq statement differs from it in the following respects.
+
+    The comparison map~$v_s$ of the manuscript is $v_{2^5s}$ here: the family is indexed by the
+    radius $2^5s$ of the ball on which the map is defined. The point is a~point at which the
+    conditions on good points of 9.2 and 9.6 hold, with $\Tan^d(\|V\|,0) \subseteq T$ in place
+    of equality; the data of 9.25 and its proof ($r$, $r_0$, the cutoff~$\chi$, the maps $v_t$
+    and~$f_s$) are produced by the statement, with their regularity, rather than taken from 9.25. The limits $\uD^j P(0)$ are given as
+    multilinear maps~$L_h$, and the conclusion adds a~polynomial~$P$ of degree at most~$J$ with
+    $\uD^h P(0) = L_h$. The norm $\| \cdot \|_{\infty;0,s/2}$ is expressed pointwise on $\cball
+    0{s/2}$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The differentials $\uD^h v_{2^5s}$ are `regularity_jet` on the open ball $\oball 0{2^5s}$,
+    members of the space of continuous $h$~linear maps (\rc{ContinuousMultilinear.space}); for $h
+    = 0$ this is the value itself. The supremum in 10.5(2) is the extended real supremum
+    `extended_real_sup`, asserted to be finite. The function~$\zeta$ is
+    \ref{@mk2_9_25_decay_supremum@}, formed with the supremum of MathComp from the real values
+    $b(s)$ by \rc{fine}; for $0 < s < r_1$ the radii $\rho \le 2^{10}s$ are less than~$r$, so that
+    there $b(\rho) = \beta(M_\rho,T,0,\rho)$. The theorem does not assert that the sets $\{
+    b(\rho) : 0 < \rho \le 2^{10}s \}$ are bounded above. For a~bounded set $\zeta(2^{10}s)$ is
+    the least upper bound; for an~unbounded one it is~$0$, while the supremum of the manuscript
+    is~$\infty$. In both cases 10.5(1) implies the inequality of the manuscript. The
+    boundedness, as $b(s) \le \zeta(s) \le H s^\alpha$ for $0 < s < r$, is a~conclusion of the
+    variant `mk2_10_5_with_comparison_geometry`, outside the account, which adds also the
+    comparison geometry of 9.13 and a~Lipschitz bound for~$v_{2^5s}$; it is the form used in the
+    proof of 10.7.
+
+    All the numbers and maps of the conclusion are chosen after $U$, $V$, $T$, $p$, $q$, $\kappa$,
+    $D$ and~$J$, so that they depend on these, as in the manuscript. The integrand of 7.4 does
+    not appear; it is fixed inside the proof. The exponent $\alpha$ is
+    \ref{@mk2_10_3_decay_exponent@}, the real number $\log(\kappa^{-1}) / (20 \log 2)$.
+\end{miniremark}

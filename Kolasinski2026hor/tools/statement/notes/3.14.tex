@@ -1,0 +1,61 @@
+%% key: MK2.GeodesicCurves :: mk2_3_14_geodesic_curve
+%% item: Definition 3.14
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_3_14_geodesic_curve@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$m$.
+    Suppose $M \subseteq \R^n$, $I \subseteq \R$ and $f : \R \to \R^n$, and let $\gamma = f|I$.
+    Then $\gamma$ is a~geodesic curve in~$M$ if and only if $M$ is an~$m$~dimensional
+    submanifold of class~$2$ of~$\R^n$ in the sense of~\cite[3.1.19]{Federer1969}, there are $a <
+    b$ with $a, b \in I$, $\{ t : c \le t \le d \} \subseteq I$ whenever $c, d \in I$, $\gamma(t)
+    \in M$ for $t \in I$, $\gamma$ is of class~$2$ relative to~$I$ in the sense
+    of~\cite[3.1.22]{Federer1969}, and, for each $t \in I$, there is a~function $b : \R^n \times
+    \R^n \to \R^n$ satisfying the conditions of~\cite[2.5(1)]{Allard1972} for $\mathbf{b}(M,\gamma(t))$
+    (`is_local_second_fundamental_form`) with
+    \begin{displaymath}
+        \gamma''(t) = b(\gamma'(t),\gamma'(t)) \,.
+    \end{displaymath}
+    Here $\gamma'$ is the derivative of~$\gamma$ and $\gamma''$ the derivative of~$\gamma'$, both
+    in the sense of~\cite[3.4]{Kolasinski2026hor}.
+
+    The lemma~\ref{@mk2_geodesic_with_second_fundamental_field@} states: if $M$ is
+    an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, $I$ is a~nondegenerate interval in the
+    sense above, $\gamma(t) \in M$ for $t \in I$, $\gamma$ is of class~$2$ relative to~$I$, and $B$
+    assigns to each $z \in \R^n$ a~function $B(z) : \R^n \times \R^n \to \R^n$ satisfying the
+    conditions of~\cite[2.5(1)]{Allard1972} for $\mathbf{b}(M,z)$ whenever $z \in M$, then $\gamma$
+    is a~geodesic curve in~$M$ if and only if
+    \begin{displaymath}
+        \gamma''(t) = B(\gamma(t))(\gamma'(t),\gamma'(t)) \quad \text{for $t \in I$} \,.
+    \end{displaymath}
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[3.14]{Kolasinski2026hor} assumes $M$ to be a~submanifold of class~$2$
+    of~$\R^n$ and calls $\gamma$ a~geodesic curve in~$M$ if $I = \dmn \gamma$ is
+    a~nondegenerate subinterval of~$\R$, $\gamma : I \to M$ is of class~$2$ relative to~$I$, and
+    $\gamma''(t) = \langle \gamma'(t) \odot \gamma'(t), \mathbf{b}(M,\gamma(t)) \rangle$ for $t \in
+    I$. The Rocq definition differs from it in the following respects.
+
+    The dimension~$m$ of~$M$ is a~parameter, and the hypothesis that $M$ is an~$m$~dimensional
+    submanifold of class~$2$ is a~clause of the definition. A~nondegenerate interval is a~set
+    containing two distinct numbers and the segment between any two of its members
+    (`mk2_nondegenerate_real_interval`); it may be open, closed, half open or unbounded.
+
+    The second fundamental form at $\gamma(t)$ is given by an~existential function~$b$ satisfying
+    the conditions of~\cite[2.5(1)]{Allard1972}. These conditions determine $b$ on $\Tan(M,\gamma(t))
+    \times \Tan(M,\gamma(t))$, and $\gamma'(t) \in \Tan(M,\gamma(t))$; hence the equation does not
+    depend on the choice of~$b$ and is the equation of the manuscript. The
+    lemma~\ref{@mk2_geodesic_with_second_fundamental_field@} states the equivalence with the
+    printed equation, in which a~field $B$ of second fundamental forms takes the place of
+    $\mathbf{b}(M,\cdot)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The curve~$\gamma$ is the pair of a~set $I \subseteq \R$ and a~total function~$f$ on~$\R$;
+    the definition uses only the values of~$f$ on~$I$. The derivatives are total functions
+    `mk2_real_interval_derivative I f` and `mk2_real_interval_derivative I (mk2_real_interval_derivative I f)`,
+    agreeing with $\gamma'$ and~$\gamma''$ on the domains of these partial functions and otherwise
+    unspecified; under the class~$2$ hypothesis these domains contain~$I$. The function~$b$ is
+    curried, and only its values on $\Tan(M,\gamma(t)) \times \Tan(M,\gamma(t))$ enter.
+\end{miniremark}

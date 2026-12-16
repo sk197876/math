@@ -1,0 +1,19 @@
+%% proof: 10.16-2
+%% decls: MK2.ComparisonSmoothCover :: mk2_10_13_2, MK2.ComparisonSmoothCover :: mk2_10_13_2_measure
+The Rocq proof follows the manuscript; the names follow an earlier numbering. The
+theorem~\ref{@mk2_10_13_2@} passes from sets of finite measure to the locally finite case by an
+exhaustion of~$U$ (`mk2_10_13_locally_finite_smooth_cover`). For a set of finite measure,
+`mk2_10_13_finite_smooth_cover` applies the formalisation of~\cite[3.2.29]{Federer1969} in the Federer
+library and covers each submanifold of class~$1$ by countably many Lipschitz graph charts
+(`mk2_10_13_smooth_cover_manifold_intersection`).
+
+On one chart the tangent comparison follows the manuscript
+(`mk2_10_13_chart_tangent_transversality`). It uses~\cite[2.10.19(4), 3.1.6, 3.2.17]{Federer1969}
+for the bi-Lipschitz graph parametrisation. It also uses the invariance of the approximate tangent cone under
+restriction to a subset whose complement has density zero, from~\cite[3.2.32]{Federer1969}. The
+transversality is stated for the cone $\Tan^d(\HM^d \restrict A,a)$, as in the formalisation of~10.12.
+Then `mk2_10_13_smooth_cover_in_chart` applies~\ref{@mk2_10_11_approximate_differentiability_from_set@}
+and~\ref{@mk2_10_10_countable_smooth_agreement@} to the graph map, and the covers of the charts
+are united by `mk2_10_13_join_smooth_chart_covers`. The theorem~\ref{@mk2_10_13_2_measure@} adds the
+assertions about~$\mu$ by absolute continuity (`mk2_10_13_smooth_cover_carries_measure`), with a set~$S$
+satisfying $\HM^d(S \without A) = 0$ in place of $\spt \mu$.

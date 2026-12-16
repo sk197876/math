@@ -1,0 +1,22 @@
+%% proof: 3.2-1
+%% decls: MK2.NormalBundleTangent :: mk2_3_2_normal_bundle_tangent
+The Rocq proof begins with the final dimension argument, in `mk2_normal_bundle_dimension_image`.
+The linear map~$L$ of~\ref{@mk2_normal_bundle_linear_model@} is univalent
+(`mk2_normal_bundle_linear_model_injective`); hence $L[\Tan(M,a) \times \Nor(M,a)]$ is an~$n$
+dimensional subspace. Since $\Tan(\Nor(M),(a,v))$ is an~$n$ dimensional subspace
+by~\cite[3.1.21]{Federer1969}, it suffices to prove that the first is contained in the second. The
+univalence of $\uD \phi(a,b)$ is not used.
+
+The frame comes from the formalisation of~\cite[5.4.12]{Federer1969} in the Federer library
+(`federer_5_4_12_local_osculating_normal_coordinates`), stated for submanifolds of class~$k+2$ and
+frames of class~$k+1$; applied with $k = 0$, it replaces the remark on~\cite[5.4.11]{Federer1969}.
+The frame is one map~$F$ on an open subset of~$\R^n$ with values in $\Hom(\R^{n-m},\R^n)$, and
+$R_x = F(x)$. Given $t \in \Tan(M,a)$ and $w \in \Nor(M,a)$, the proof chooses $b$ and~$z$ with
+$F(a)(b) = v$ and $F(a)(z) = w$. The map~$\phi$ is defined on an open subset of $\R^n \times
+\R^{n-m}$, and `mk2_normal_frame_bundle_differential` computes its differential as in~(1). The two
+displays following~(1) become `mk2_osculating_normal_shape_derivative`: the defining property of
+$\mathbf b(M,a)$ in~\cite[2.5(1)]{Allard1972} is applied to the single normal field $[x \mapsto
+F(x)(b)]$, which gives $\langle t, \uD F(a) \rangle (b) = - \langle t, Q_a(v) \rangle$ without
+passing through the fields~$\nu_i$. Hence $\langle (t,z), \uD \phi(a,b) \rangle = L(t,w)$. Since
+$(t,z)$ is tangent to $M \times \R^{n-m}$ at~$(a,b)$ and $\phi$ maps $M \times \R^{n-m}$ near
+$(a,b)$ into~$\Nor(M)$, the vector $L(t,w)$ belongs to $\Tan(\Nor(M),(a,v))$.

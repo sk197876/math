@@ -1,0 +1,559 @@
+\section{Local first variation and height estimates}
+\label{sec:local}
+
+\begin{miniremark}
+    This section follows~\cite[section~2]{OpenAI2026}. The notation and the standing hypotheses
+    are fixed in \ref{st:notation}--\ref{st:scaling}; they are in force only in statements that
+    suppose them explicitly. The section then contains the monotonicity identity, the lower
+    bound for the mass of balls centred on the support, and the mean value inequality
+    in~\ref{lt:monotonicity}; the first variation of the varifold on the lift of a tangent
+    vector field of the reference manifold in~\ref{lt:curvedvariation}; the Jacobian of the
+    nearest point projection along the varifold and the integer valued density of the
+    projected measure in~\ref{lt:jacobian}; and the counterparts of the scalar potential
+    estimate, the scalar mass estimate, the estimates of configurations, the Gaussian
+    identities, and the height tests
+    of~\cite[Lemmas~2.4, 2.5, 2.7, 2.9, 2.10 and Corollary~2.8]{OpenAI2026}.
+\end{miniremark}
+
+\subsection*{Standing setting}
+\addcontentsline{toc}{subsection}{Standing setting}
+
+\begin{miniremark}
+    \label{st:notation}
+    The notation follows~\cite[pp.~669--671]{Federer1969}; for varifolds it
+    follows~\cite[3.1, 3.5, 4.2]{Allard1972}. Throughout, $\vdim, \adim \in \natp$ and
+    $\vdim < \adim$. The manuscript~\cite[section~2]{OpenAI2026} writes $m$ for~$\vdim$ and $n$
+    for $\adim - \vdim$; its ambient space $\R^{m+n}$ is~$\R^{\adim}$.
+
+    Whenever $X$ and $Y$ are finite dimensional inner product spaces and $f, g \in \Hom(X,Y)$,
+    we set, as in~\cite[2.2]{Allard1972},
+    \begin{displaymath}
+        f \bullet g = \trace( \transpose{f} \circ g ) \,,
+        \quad
+        |f| = (f \bullet f)^{1/2} \,,
+        \quad
+        \|f\| = \sup \{ |f(x)| : x \in X ,\ |x| \le 1 \} \,.
+    \end{displaymath}
+    Then $\|f\| \le |f| \le (\dim X)^{1/2} \|f\|$ and $|f \bullet g| \le |f| \, |g|$. The norm
+    $\| \varphi \|$ of a multilinear map~$\varphi$ is the supremum of the norms of its values
+    on arguments of norm at most~$1$. For $\omega \in \Hom(X,\R)$ and $b \in Y$ the map
+    $\omega \cdot b \in \Hom(X,Y)$ is given by $(\omega \cdot b)(x) = \omega(x) b$ for
+    $x \in X$, so that $(\omega \cdot b) \bullet g = \omega( \transpose{g}(b) )$ for
+    $g \in \Hom(X,Y)$; see~\cite[2.3(4)]{Allard1972}. For $T \in \grass{\adim}{\vdim}$ the
+    orthogonal projection of~$\R^{\adim}$ onto~$T$ is $\project{T} \in \Hom(\R^{\adim},\R^{\adim})$
+    and $\perpproject{T} = \id{\R^{\adim}} - \project{T}$.
+
+    Suppose $S$ is a $\vdim$~dimensional submanifold of class~$j \ge 1$ of~$\R^{\adim}$ in the
+    sense of~\cite[3.1.19]{Federer1969}, $Y$~is a normed vector space, $f : S \to Y$, and $i$~is
+    an integer with $0 \le i \le j$. We say that $f$~is of class~$i$ if and only if every
+    $y \in S$ has an open neighbourhood~$W$ in~$\R^{\adim}$ for which there exists a map
+    $g : W \to Y$ of class~$i$ with $g | (S \cap W) = f | (S \cap W)$; class~$0$ means
+    continuity. If $i \ge 1$, then
+    \begin{displaymath}
+        \uD f(y) = \uD g(y) | \Tan(S,y) \in \Hom( \Tan(S,y), Y )
+        \quad \text{for $y \in S \cap W$}
+    \end{displaymath}
+    is the differential of~$f$ relative to~$S$ at~$y$; it does not depend on the choice of~$g$
+    by~\cite[3.1.22]{Federer1969}. By~\cite[3.1.19(4)]{Federer1969} every $y \in S$ has an open
+    neighbourhood~$W$ in~$\R^{\adim}$ together with a convex open set $G \subseteq \R^{\vdim}$ and
+    maps $\varphi : W \to G$ and $\psi : G \to W$ of class~$j$ such that
+    $S \cap W = \im \psi$ and $\varphi \circ \psi = \id{G}$; such a pair $(\varphi,\psi)$ is
+    called a \emph{chart of~$S$ at~$y$}. Then $\im \uD \psi(x) = \Tan(S,\psi(x))$ for $x \in G$
+    by~\cite[3.1.21]{Federer1969}, the map~$f$ is of class~$i$ if and only if $f \circ \psi$ is
+    of class~$i$ for every chart, and
+    $\uD (f \circ \psi)(x) = \uD f(\psi(x)) \circ \uD \psi(x)$ for $x \in G$ in case $i \ge 1$.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{st:manifold}
+    Suppose $S$ is a $\vdim$~dimensional submanifold of class~$2$ of~$\R^{\adim}$. The
+    second fundamental form $\mathbf{b}(S,y) : \Tan(S,y) \times \Tan(S,y) \to \Nor(S,y)$ and the
+    mean curvature vector $\mathbf{h}(S,y) \in \Nor(S,y)$ of~$S$ at $y \in S$ are those
+    of~\cite[2.5(1)(2)]{Allard1972}. The construction there is stated for smooth submanifolds;
+    it uses two derivatives of a chart and one derivative of a normal vector field, and
+    applies to submanifolds of class~$2$ and normal vector fields of class~$1$. Thus
+    $\mathbf{b}(S,y)$ is symmetric and bilinear, and it is characterised by
+    \begin{equation}
+        \label{eq:st:allard-b}
+        v \bullet \uD g(y)(w) = - \mathbf{b}(S,y)(v,w) \bullet g(y)
+        \quad \text{for $v, w \in \Tan(S,y)$}
+    \end{equation}
+    whenever $g : S \to \R^{\adim}$ is of class~$1$ and $g(x) \in \Nor(S,x)$ for $x \in S$. We
+    define
+    \begin{gather}
+        \Pi : S \to \Hom(\R^{\adim},\R^{\adim}) \,,
+        \quad
+        \Pi(y) = \project{\Tan(S,y)} \,,
+        \label{eq:st:Pi}
+        \\
+        \Xi : S \to \Hom( \R^{\adim}, \Hom(\R^{\adim},\R^{\adim}) ) \,,
+        \quad
+        \Xi(y)(u)(v) = \mathbf{b}(S,y)( \Pi(y) u, \Pi(y) v ) \,,
+        \label{eq:st:Xi}
+        \\
+        A(y,v) \in \Hom(\R^{\adim},\R^{\adim}) \,,
+        \quad
+        A(y,v) u \bullet w = \Xi(y)(u)(w) \bullet v
+        \label{eq:st:A}
+    \end{gather}
+    for $y \in S$ and $u, v, w \in \R^{\adim}$. Thus $\Xi(y)$ is the second fundamental form
+    extended by zero to the normal directions, and $A(y,v)$ is the shape operator of~$S$
+    at~$y$ in the direction~$v$; moreover,
+    \begin{equation}
+        \label{eq:st:h}
+        \| \mathbf{b}(S,y) \| = \| \Xi(y) \| \,,
+        \quad
+        \mathbf{h}(S,y) \bullet v = \trace A(y,v)
+        \quad \text{for $y \in S$ and $v \in \R^{\adim}$} \,,
+    \end{equation}
+    the second equation being~\cite[2.5(2)]{Allard1972}. The properties of $\Pi$, $\Xi$, and~$A$
+    are established in~\ref{lt:new-projection-field}. In case $S$ is of class~$3$, the map~$\Xi$
+    is of class~$1$ by~\ref{lt:new-projection-field}\ref{item:lt:pf:class}, and
+    for $y \in S$ the norm of $\uD \Xi(y)$ is
+    \begin{displaymath}
+        \| \uD \Xi(y) \|
+        = \sup \bigl\{ | (\uD \Xi(y) u)(v)(w) | :
+        u \in \Tan(S,y) ,\ v, w \in \R^{\adim} ,\ |u| \le 1 ,\ |v| \le 1 ,\ |w| \le 1 \bigr\}
+        \,.
+    \end{displaymath}
+\end{miniremark}
+
+\begin{miniremark}
+    \label{st:setting}
+    Whenever a statement supposes~\ref{st:setting}, the following hypotheses and notation are
+    in force.
+    \begin{gather}
+        J, Q \in \natp \,,
+        \quad
+        J \ge 3 \,,
+        \quad
+        0 \le \varkappa < \infty \,;
+        \label{eq:st:numbers}
+        \\
+        \text{$S$ is a $\vdim$~dimensional submanifold of class~$J$ of~$\R^{\adim}$} \,;
+        \label{eq:st:manifold}
+        \\
+        \| \Xi(y) \| \le \varkappa
+        \quad \text{and} \quad
+        \| \uD \Xi(y) \| \le \varkappa^2
+        \quad \text{for $y \in S$} \,;
+        \label{eq:st:curvature}
+        \\
+        \text{$\Omega \subseteq \R^{\adim}$ is open} \,,
+        \quad
+        \Omega \subseteq \Unp{\Clos{S}} \,,
+        \quad
+        \npp{\Clos{S}} \lIm \Omega \rIm \subseteq S \,;
+        \label{eq:st:tube}
+        \\
+        \varkappa \, | q - \npp{\Clos{S}}(q) | \le 1/2
+        \quad \text{for $q \in \Omega$} \,;
+        \label{eq:st:thin}
+        \\
+        V \in \IVar{\vdim}(\Omega) \,,
+        \quad
+        \delta V = 0 \,;
+        \label{eq:st:varifold}
+        \\
+        \text{$\spt \|V\| \cap \{ q : \npp{\Clos{S}}(q) \in K \}$ is compact whenever
+          $K \subseteq S$ is compact} \,.
+        \label{eq:st:proper}
+    \end{gather}
+    Here $\Xi$ is associated with~$S$ as in~\ref{st:manifold}, the set $\Unp{\Clos{S}}$ and the
+    nearest point projection $\npp{\Clos{S}}$ are those of~\cite[4.1]{Federer1959}, and
+    $\delta V = 0$ means that
+    \begin{displaymath}
+        \delta V (g) = \textint{}{} \uD g(q) \bullet \project{T} \ud V(q,T) = 0
+    \end{displaymath}
+    whenever $g : \Omega \to \R^{\adim}$ is of class~$\infty$ with compact support;
+    see~\cite[4.2]{Allard1972}. We define
+    \begin{gather}
+        \pi = \npp{\Clos{S}} | \Omega \,,
+        \quad
+        \pi : \Omega \to S \,,
+        \label{eq:st:pi}
+        \\
+        B(q,T) = \Pi(\pi(q)) \circ \perpproject{T} \circ \Pi(\pi(q))
+        \in \Hom(\R^{\adim},\R^{\adim}) \,,
+        \quad
+        e(q,T) = \Pi(\pi(q)) \bullet \perpproject{T}
+        \label{eq:st:Be}
+    \end{gather}
+    for $q \in \Omega$ and $T \in \grass{\adim}{\vdim}$. Since $\pi(q) \in S \subseteq \Clos{S}$
+    is the unique point of~$\Clos{S}$ nearest to~$q$, we have $\Omega \subseteq \Unp{S}$ and
+    $\pi = \npp{S} | \Omega$. The map~$\pi$ is of class~$J-1$
+    by~\ref{lt:new-nearest}\ref{item:lt:np:class}; the maps $B$ and~$e$ are continuous, and
+    their algebraic properties are collected in~\ref{lt:new-tilt}.
+\end{miniremark}
+
+\begin{remark}
+    \label{st:setting-comments}
+    The hypotheses of~\ref{st:setting} make precise the description of the reference disk
+    in~\cite[section~2]{OpenAI2026}.
+
+    The manuscript requires a fixed order $J \ge 6$, ``chosen sufficiently large for all
+    derivatives below''. The statements \ref{lt:curvedvariation} and~\ref{lt:jacobian} use
+    $J \ge 3$ only; a later statement which needs more derivatives says so.
+
+    The manuscript speaks of ``a fixed normal tube''. Since $S$~need not be closed, the unique
+    nearest point in~$S$ need not depend continuously on the point. Hypothesis
+    \eqref{eq:st:tube} refers to the closed set $\Clos{S}$, for which
+    \cite[4.8(2)(4)]{Federer1959} are available. It does not require $S \subseteq \Omega$, so
+    that in the flat case of~\ref{st:flat} the set~$\Omega$ may lie at any distance from~$S$.
+
+    The number~$\varkappa$ replaces the ``bounded coordinate derivatives'' and the ``uniformly
+    small tube'' of the manuscript as far as \ref{lt:curvedvariation} and~\ref{lt:jacobian}
+    are concerned. By~\eqref{eq:st:thin} and \ref{lt:new-shape}, the endomorphism
+    $\id{\R^{\adim}} - A(\pi(q), q - \pi(q))$, which the manuscript denotes~$J_z$, and its
+    inverse have norms at most~$2$. The exponents in~\eqref{eq:st:curvature} are chosen so that
+    the hypotheses are invariant under homotheties of~$\R^{\adim}$: if $0 < r < \infty$ and $S$,
+    $\Omega$, $V$, $\varkappa$ are replaced by $\scale{1/r} \lIm S \rIm$,
+    $\scale{1/r} \lIm \Omega \rIm$, $(\scale{1/r})_\# V$, $r \varkappa$, then
+    \eqref{eq:st:manifold}--\eqref{eq:st:proper} are preserved.
+
+    Hypothesis~\eqref{eq:st:proper} is the precise form of the requirement that the support
+    of the varifold restricted to the cylinder ``is separated from its vertical boundary over
+    every compact subset of the base''. It is used in two ways: the measures
+    of~\ref{st:measures} are Radon measures over~$S$, and the lift of a tangent vector field
+    of~$S$ with compact support may be multiplied by a function with compact support
+    in~$\Omega$ which equals~$1$ near the relevant part of~$\spt \|V\|$; see the proof
+    of~\ref{lt:curvedvariation}.
+
+    All constants in \ref{lt:curvedvariation} and~\ref{lt:jacobian} are explicit functions of
+    $\vdim$ and~$\varkappa$.
+\end{remark}
+
+\begin{miniremark}
+    \label{st:curved}
+    Suppose~\ref{st:setting}. The reference manifold~$S$ is called \emph{flat} if and only if
+    $\mathbf{b}(S,y) = 0$ for every $y \in S$, and \emph{curved} otherwise. We define the
+    function $\lambda : \Omega \to \R$ as follows. If $S$~is curved, then
+    \begin{equation}
+        \label{eq:st:lambda}
+        \lambda(q)
+        = | q - \pi(q) |^2 + | \mathbf{h}(S,\pi(q)) |^2
+        + \bigl| \perpproject{\Tan(S,\pi(q))} \circ \uD \mathbf{h}(S,\cdot)(\pi(q)) \circ
+        \Pi(\pi(q)) \bigr|^2
+        \quad \text{for $q \in \Omega$} \,,
+    \end{equation}
+    where $\mathbf{h}(S,\cdot) : S \to \R^{\adim}$ is of class~$J-2 \ge 1$
+    by~\ref{lt:new-projection-field}\ref{item:lt:pf:class}, $\uD \mathbf{h}(S,\cdot)(y)
+    \in \Hom( \Tan(S,y), \R^{\adim} )$ is its differential relative to~$S$, and the last norm
+    is the norm~$| \cdot |$ of~\ref{st:notation} on $\Hom(\R^{\adim},\R^{\adim})$. If $S$~is
+    flat, then $\lambda(q) = 0$ for $q \in \Omega$. The function~$\lambda$ is continuous.
+    Choose the formula for $\lambda$ on the original reference manifold. In
+    every subsequent restriction take the restriction of this function. In
+    particular, a planar open part of a curved reference retains the term
+    $|q-\pi(q)|^2$. The alternative $\lambda=0$ refers throughout to an
+    originally flat reference.
+
+
+    In the notation of~\cite[(2.3)]{OpenAI2026} the three summands
+    of~\eqref{eq:st:lambda} are $|z_{\mathrm{phys}}|^2$, $|H_S|^2$, and
+    $|\nabla^\perp H_S|^2$. They are computed with the Euclidean metric of~$\R^{\adim}$ and are
+    not rescaled in~\ref{st:scaling}.
+\end{miniremark}
+
+\begin{remark}
+    \label{st:flat}
+    Suppose~\ref{st:setting} and $S$~is flat. Then $\Xi(y) = 0$ and $A(y,v) = 0$ for $y \in S$
+    and $v \in \R^{\adim}$, the map~$\Pi$ is locally constant
+    by~\ref{lt:new-projection-field}\ref{item:lt:pf:b}, and \eqref{eq:st:curvature} holds
+    with $\varkappa = 0$. With this choice \eqref{eq:st:thin} is no restriction; this is the
+    meaning of the sentence ``the flat case permits an arbitrary vertical translate''
+    of~\cite[section~2]{OpenAI2026}. The estimates of \ref{lt:curvedvariation}
+    and~\ref{lt:jacobian} are stated so that every term which is not present in the flat case
+    carries a factor $\varkappa$, $\mathbf{h}(S,\cdot)$, or $\uD \mathbf{h}(S,\cdot)$. Hence
+    they hold in the flat case with $\lambda = 0$, as the manuscript prescribes by the
+    sentence ``for a flat reference we set $\lambda = 0$ and $\Lambda = 0$''.
+\end{remark}
+
+\begin{miniremark}
+    \label{st:measures}
+    Suppose~\ref{st:setting} and $\lambda$~is as in~\ref{st:curved}. Let
+    $\mathbf{p} : \Omega \times \grass{\adim}{\vdim} \to \Omega$ be given by
+    $\mathbf{p}(q,T) = q$. We define measures over~$S$ by
+    \begin{equation}
+        \label{eq:st:measures}
+        \nu = \pi_\# \|V\| \,,
+        \quad
+        D = ( \pi \circ \mathbf{p} )_\# ( V \restrict e ) \,,
+        \quad
+        \Lambda = \pi_\# ( \|V\| \restrict \lambda ) \,,
+    \end{equation}
+    in the notation of~\cite[2.1.2, 2.4.10]{Federer1969}; thus
+    \begin{displaymath}
+        \nu(A) = \|V\| ( \pi^{-1} \lIm A \rIm ) \,,
+        \quad
+        D(A) = \textint{\{ (q,T) : \pi(q) \in A \}}{} e \ud V \,,
+        \quad
+        \Lambda(A) = \textint{\pi^{-1} \lIm A \rIm}{} \lambda \ud \|V\|
+    \end{displaymath}
+    whenever $A$ is a Borel subset of~$S$. Since $\spt V \subseteq \spt \|V\| \times
+    \grass{\adim}{\vdim}$, the maps $\pi | \spt \|V\|$ and $( \pi \circ \mathbf{p} ) | \spt V$
+    are continuous by~\ref{lt:new-nearest}\ref{item:lt:np:class} and proper
+    by~\ref{st:setting}\eqref{eq:st:proper}. Since $e$ and~$\lambda$ are continuous and
+    nonnegative, $V \restrict e$ and $\|V\| \restrict \lambda$ are Radon measures. Hence
+    $\nu$, $D$, and~$\Lambda$ are Radon measures over~$S$ by~\cite[2.2.17]{Federer1969}. The
+    measure $\HM^{\vdim} \restrict S$ is a Radon measure over~$S$, because every compact subset
+    of~$S$ is covered by finitely many images of compact sets under charts of~$S$ and
+    \cite[2.10.11]{Federer1969} applies.
+
+    We define linear functions $M$ and~$L$ on~$\ccspace{S}$ by
+    \begin{equation}
+        \label{eq:st:ML}
+        M(\phi) = \textint{}{} \phi \ud \nu - Q \textint{S}{} \phi \ud \HM^{\vdim} \,,
+        \quad
+        L(\phi) = 2 M(\phi) - \textint{}{} \phi \ud D
+        \quad \text{for $\phi \in \ccspace{S}$} \,.
+    \end{equation}
+    Both are Daniell integrals on~$\ccspace{S}$ by~\cite[2.5.13]{Federer1969}. We denote by
+    $\|M\|$ the sum of the two $\ccspace{S}^+$ regular measures which
+    \cite[2.5.5]{Federer1969} associates with~$M$; it is a Radon measure over~$S$
+    by~\cite[2.5.14]{Federer1969}, and
+    \begin{equation}
+        \label{eq:st:variation}
+        \textint{}{} f \ud \|M\| = \sup \{ M(\phi) : \phi \in \ccspace{S} ,\ |\phi| \le f \}
+        \quad \text{for $f \in \ccspace{S}^+$} \,.
+    \end{equation}
+    Finally,
+    \begin{equation}
+        \label{eq:st:tau}
+        \tau = \|M\| + D + \Lambda \,.
+    \end{equation}
+    These are the objects $\nu$, $M$, $D$, $\Lambda$, $L$, $\tau$ of~\cite[(2.5)]{OpenAI2026}
+    ``in physical coordinates''; the manuscript writes $\mathrm{vol}_S$ for $\HM^{\vdim} \restrict S$
+    and $|M|$ for~$\|M\|$. For the originally flat choice of~\ref{st:curved} one has $\Lambda=0$.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{st:scaling}
+    Whenever a statement supposes~\ref{st:scaling}, the hypotheses and the notation of
+    \ref{st:setting}, \ref{st:curved}, and~\ref{st:measures}, and the following are in force.
+    \begin{gather}
+        \text{$F$ is a map of class~$J$ from an open convex subset $\dmn F$ of~$\R^{\vdim}$
+          into~$\R^{\adim}$} \,;
+        \label{eq:st:chart}
+        \\
+        \text{$F$ is a homeomorphism of~$\dmn F$ onto~$S$} \,,
+        \quad
+        \text{$\uD F(x)$ is univalent for $x \in \dmn F$} \,;
+        \label{eq:st:embedding}
+        \\
+        \text{$Z : \dmn F \to \Hom( \R^{\adim-\vdim}, \R^{\adim} )$ is of class~$J-2$} \,;
+        \label{eq:st:frame-class}
+        \\
+        Z(x) \in \orthinj{\adim}{\adim-\vdim} \,,
+        \quad
+        \im Z(x) = \Nor(S,F(x))
+        \quad \text{for $x \in \dmn F$} \,;
+        \label{eq:st:gauge}
+        \\
+        0 < l < \infty \,.
+        \label{eq:st:scale}
+    \end{gather}
+    If the original reference is flat and $\lambda=0$, take $Z$ constant.
+    On a connected planar chart the normal space is constant, so any
+    orthonormal basis at one point gives this frame on the chart.
+    For $x \in \dmn F$ we define $g(x) = \transpose{\uD F(x)} \circ \uD F(x)$, we let
+    $\mathsf{C}(x)$ be the unique positive symmetric endomorphism of~$\R^{\vdim}$ with
+    $\mathsf{C}(x) \circ \mathsf{C}(x) = g(x)$, and we set
+    $E(x) = \uD F(x) \circ \mathsf{C}(x)^{-1}$. Then
+    \begin{displaymath}
+        E(x) \in \orthinj{\adim}{\vdim} \,,
+        \quad
+        \im E(x) = \Tan(S,F(x)) \,,
+        \quad
+        \uD F(x) = E(x) \circ \mathsf{C}(x) \,,
+        \quad
+        E(x) \circ \transpose{E(x)} = \Pi(F(x))
+    \end{displaymath}
+    for $x \in \dmn F$, and the maps $g$, $\mathsf{C}$, and~$E$ are of class~$J-1$. The
+    remaining hypotheses are
+    \begin{gather}
+        \| \mathsf{C}(x) - \id{\R^{\vdim}} \| \le \varkappa |x| \,,
+        \label{eq:st:centre}
+        \\
+        \| \uD \mathsf{C}(x) \| + \| \uD E(x) \| + \| \uD Z(x) \| \le \varkappa \,,
+        \label{eq:st:chart-bound}
+        \\
+        \| \transpose{Z(x)} \circ ( \uD Z(x)(u) ) \| \le \varkappa^2 \, |x| \, |u|
+        \label{eq:st:gauge-bound}
+    \end{gather}
+    for $x \in \dmn F$ and $u \in \R^{\vdim}$. By \eqref{eq:st:centre}
+    and~\eqref{eq:st:chart-bound},
+    \begin{equation}
+        \label{eq:st:chart-consequence}
+        \| \mathsf{C}(x) - \id{\R^{\vdim}} \| + l \| \uD \mathsf{C}(x) \| + l \| \uD E(x) \|
+        \le \varkappa ( |x| + l )
+        \quad \text{for $x \in \dmn F$} \,.
+    \end{equation}
+    The point~$0$ of~$\R^{\vdim}$ is the centre of the chart; it need not belong to~$\dmn F$.
+    If $0 \in \dmn F$ and $\uD F(0) \in \orthinj{\adim}{\vdim}$, then $g(0) = \id{\R^{\vdim}}$
+    and $\mathsf{C}(0) = \id{\R^{\vdim}}$; since $\dmn F$ is convex, \eqref{eq:st:centre}
+    then follows from~\eqref{eq:st:chart-bound}. If $G$~is a nonempty open convex subset
+    of~$\dmn F$, then \eqref{eq:st:chart}--\eqref{eq:st:gauge-bound} remain valid with $F$,
+    $Z$, and~$S$ replaced by $F | G$, $Z | G$, and $F \lIm G \rIm$.
+
+    The \emph{scaled coordinates} of a point $q \in \Omega$ are the two components of
+    \begin{equation}
+        \label{eq:st:coordinates}
+        \Psi(q) = \bigl( l^{-1} F^{-1}(\pi(q)) ,\
+        l^{-1} \transpose{Z( F^{-1}(\pi(q)) )} ( q - \pi(q) ) \bigr)
+        \in \R^{\vdim} \times \R^{\adim-\vdim} \,;
+    \end{equation}
+    the manuscript calls them the base coordinate $y/l$ and the height coordinate
+    $\zeta = z_{\mathrm{phys}}/l$. Since $q - \pi(q) \in \Nor(S,\pi(q))$
+    by~\ref{lt:new-nearest}\ref{item:lt:np:normal}, a point $q \in \Omega$ with
+    $\Psi(q) = (x,\zeta)$ satisfies $q = F(l x) + l Z(l x) \zeta$ and
+    $|q - \pi(q)| = l |\zeta|$. We abbreviate
+    $\iota = \scale{1/l} \circ F^{-1} : S \to \R^{\vdim}$; this is a homeomorphism of~$S$ onto
+    the open convex set $\scale{1/l} \lIm \dmn F \rIm$. The \emph{scaled measures} are the
+    Radon measures over $\im \iota$ and the Daniell integrals on $\ccspace{\im \iota}$ given
+    by
+    \begin{gather}
+        \nu_l = l^{-\vdim} \iota_\# \nu \,,
+        \quad
+        D_l = l^{-\vdim} \iota_\# D \,,
+        \quad
+        \Lambda_l = l^{-\vdim} \iota_\# \Lambda \,,
+        \quad
+        \| M_l \| = l^{-\vdim} \iota_\# \|M\| \,,
+        \quad
+        \tau_l = \| M_l \| + D_l + \Lambda_l \,,
+        \label{eq:st:scaled-measures}
+        \\
+        M_l(\phi) = l^{-\vdim} M( \phi \circ \iota ) \,,
+        \quad
+        L_l(\phi) = l^{-\vdim} L( \phi \circ \iota )
+        \quad \text{for $\phi \in \ccspace{\im \iota}$} \,;
+        \label{eq:st:scaled-daniell}
+    \end{gather}
+    the measure $\| M_l \|$ is related to~$M_l$ as $\|M\|$ is related to~$M$
+    in~\ref{st:measures}\eqref{eq:st:variation}. The scaled reference measure is
+    \begin{equation}
+        \label{eq:st:scaled-volume}
+        l^{-\vdim} \iota_\# ( \HM^{\vdim} \restrict S )
+        = \LM^{\vdim} \restrict a_l \,,
+        \quad \text{where} \quad
+        a_l(x) = \det \mathsf{C}(l x)
+        \quad \text{for $x \in \im \iota$} \,,
+    \end{equation}
+    so that $M_l(\phi) = \textint{}{} \phi \ud \nu_l - Q \textint{}{} \phi \, a_l \ud \LM^{\vdim}$ for
+    $\phi \in \ccspace{\im \iota}$. Equation~\eqref{eq:st:scaled-volume} follows from
+    \cite[3.2.20]{Federer1969} applied to the restrictions of~$F$ to compact subsets
+    of~$\dmn F$, from \cite[3.2.16, 2.10.35]{Federer1969}, and from
+    $\| \extpower{\vdim} \uD F(x) \| = \| \extpower{\vdim} \mathsf{C}(x) \| = \det \mathsf{C}(x)$,
+    which holds by~\cite[1.7.6]{Federer1969}. Finally,
+    \begin{equation}
+        \label{eq:st:gamma}
+        \gamma = l + \sup \bigl( \{ 0 \} \cup \{ | q - \pi(q) | : q \in \spt \|V\| \} \bigr) \,.
+    \end{equation}
+\end{miniremark}
+
+\begin{remark}
+    \label{st:scaling-comments}
+    The following points of~\ref{st:scaling} interpret~\cite[section~2]{OpenAI2026}.
+
+    The manuscript retains the symbols $\nu$, $M$, $D$, $\Lambda$, $L$, $\tau$ for the scaled
+    measures; the blueprint writes the subscript~$l$. The functions $e$ and~$\lambda$ are not
+    rescaled: $D_l$ and~$\Lambda_l$ are images of $D$ and~$\Lambda$. A ball
+    $\oball{x}{s} \subseteq \im \iota$ corresponds to the subset
+    $F \lIm \oball{l x}{l s} \rIm$ of~$S$.
+
+    The manuscript asserts that $|\mathsf{C}_y - I| + |D_{y/l} \mathsf{C}_y| + |D_{y/l} E|
+    \le C l$ ``throughout the original chart''. In scaled coordinates the left hand side is
+    the left hand side of~\ref{st:scaling}\eqref{eq:st:chart-consequence}. The bound $C l$
+    therefore holds on $\dmn F \cap \cball{0}{c\,l}$ with $C = (c+1) \varkappa$, for every
+    $0 < c < \infty$; it holds on all of~$\dmn F$ only if the diameter of~$\dmn F$ is
+    comparable with~$l$. A statement which uses the bound must specify the region.
+
+    The manuscript normalises the coordinates ``at the center of the original physical
+    chart'' so that their metric is Euclidean there, and it applies its estimates ``under a
+    further interior rescaling'' with ``the original horizontal and normal frames''. The
+    blueprint expresses the normalisation by~\ref{st:scaling}\eqref{eq:st:centre}, which
+    refers to the centre~$0$ without requiring $0 \in \dmn F$. Thus the restriction of the
+    chart and of the frame to an open convex subset of~$\dmn F$ satisfies the same
+    hypotheses, and a statement on a ball $\cball{x}{r} \subseteq \dmn F$ needs no change of
+    chart.
+
+    The manuscript chooses the normal frame ``by parallel transport along radial geodesics
+    from the same centre'' and uses of this choice only that ``the normal connection one-form
+    vanishes at the chart center and has physical norm $O(l)$ throughout the chart''; see the
+    proof of~\cite[Lemma~2.10]{OpenAI2026}. The connection form of the frame~$Z$ at~$x$ is
+    $[ u \mapsto \transpose{Z(x)} \circ ( \uD Z(x)(u) ) ]$, and
+    \ref{st:scaling}\eqref{eq:st:gauge-bound} is the property used: for
+    $x \in \dmn F \cap \cball{0}{c\,l}$ the norm of the connection form is at most
+    $c \varkappa^2 l$. The frame~$Z$ is a datum of~\ref{st:scaling}. Lemma~\ref{lt:new-chart-frame} constructs such a frame
+    after restricting a centred chart to a ball of controlled radius.
+    A further restriction uses the same frame. The distinction between
+    flat and curved data is necessary even when the pointwise curvature
+    of the restricted chart vanishes, as \ref{lt:new-flat-frame} shows.
+
+    The number~$\gamma$ of~\ref{st:scaling}\eqref{eq:st:gamma} is~\cite[(2.6)]{OpenAI2026}. The
+    manuscript does not say over which set the supremum is taken; the blueprint takes all
+    of~$\spt \|V\|$, and $\gamma = \infty$ is possible. The number~$0$ is adjoined so that
+    $\gamma = l$ in case $V = 0$.
+\end{remark}
+
+\begin{remark}
+    \label{st:dictionary}
+    The symbols of~\cite[section~2]{OpenAI2026} correspond to those of the blueprint as
+    follows; here $q \in \Omega$, $y = \pi(q)$, $z = q - \pi(q)$, and
+    $T \in \grass{\adim}{\vdim}$.
+    \begin{center}
+        \begin{tabular}{L{0.36\textwidth}L{0.56\textwidth}}
+            \hline
+            Manuscript & Blueprint \\
+            \hline
+            $m$, $n$, $\R^{m+n}$ & $\vdim$, $\adim - \vdim$, $\R^{\adim}$ \\
+            $\mu$, $\omega_m$ & $\|V\|$, $\unitmeasure{\vdim}$ \\
+            $T_yS$, $N_yS$ & $\Tan(S,y)$, $\Nor(S,y)$ \\
+            $z_{\mathrm{phys}}$ & $z = q - \pi(q)$ \\
+            $\mathrm{II}$, $H_S$, $\nabla^\perp H_S$ &
+            $\mathbf{b}(S,y)$, $\mathbf{h}(S,y)$,
+            $\perpproject{\Tan(S,y)} \circ \uD \mathbf{h}(S,\cdot)(y)$ \\
+            $A_v$, $J_z$ & $A(y,v)$, $\id{\R^{\adim}} - A(y,z)$ \\
+            $P = P_{T_qV}$ & $\project{T}$ with $(q,T)$ in the domain of integration of~$V$ \\
+            $P_{hh}$, $P_{vh}$ &
+            $\Pi(y) \circ \project{T} \circ \Pi(y)$,
+            $( \id{\R^{\adim}} - \Pi(y) ) \circ \project{T} \circ \Pi(y)$ \\
+            $P_{hv}$, $P_{vv}$ &
+            $\Pi(y) \circ \project{T} \circ ( \id{\R^{\adim}} - \Pi(y) )$,
+            $( \id{\R^{\adim}} - \Pi(y) ) \circ \project{T} \circ ( \id{\R^{\adim}} - \Pi(y) )$ \\
+            $B$, $e$, $\lambda$ & $B(q,T)$, $e(q,T)$, $\lambda(q)$ \\
+            $\mathrm{vol}_S$, $|M|$ & $\HM^{\vdim} \restrict S$, $\|M\|$ \\
+            $J_\pi$, $N$ & $\J(q,T)$ and $N$ of~\ref{lt:jacobian} \\
+            $\operatorname{div}_S X$, $\nabla^S X$ &
+            $\uD X(y) \bullet \Pi(y)$, $\Pi(y) \circ \uD X(y) \circ \Pi(y)$ \\
+            $g$, $E$, $\mathsf{C}_y$ & $g(x)$, $E(x)$, $\mathsf{C}(x)$ with $y = F(x)$ \\
+            $y/l$, $\zeta$ & the components of~$\Psi(q)$ \\
+            \hline
+        \end{tabular}
+    \end{center}
+\end{remark}
+
+\begin{remark}
+    \label{st:library}
+    \sloppy
+    The following declarations of the Rocq libraries correspond to the objects
+    of~\ref{st:notation}--\ref{st:setting}; the paths are relative to the root of the
+    libraries. Submanifolds of class~$j$: \rocq{is_euclidean_submanifold} in
+    \file{Federer1969/theories/EuclideanSubmanifoldUP.v}. The set $\Unp{A}$ and the map
+    $\npp{A}$: \rocq{federer1959_unp} in
+    \file{Federer1959/theories/NearestPointDisplacements.v} and
+    \rocq{federer1959_nearest_point} in
+    \file{Federer1959/theories/NearestPointContinuity.v}. Varifolds in an open set, integral
+    varifolds, and the first variation: \rocq{allard_local_varifold} in
+    \file{Allard1972/theories/AllardLocalVarifolds.v}, \rocq{is_local_integral_varifold} in
+    \file{Allard1972/theories/AllardCompactnessStatement.v}, and \rocq{first_variation} in
+    \file{Allard1972/theories/AllardFirstVariationFunctional.v}. The second fundamental form
+    and the mean curvature vector of a submanifold of class~$2$:
+    \rocq{is_local_second_fundamental_form} and
+    \rocq{allard_2_5_1_local_second_fundamental_form} in
+    \file{Allard1972/theories/AllardFiniteSecondFundamentalForm.v}, and
+    \rocq{allard_2_5_2_finite_mean_curvature} in
+    \file{Allard1972/theories/AllardFiniteMeanCurvature.v}. The tangent projector:
+    \rocq{allard_finite_tangent_projector} in
+    \file{Allard1972/theories/AllardFiniteTangentProjector.v}.
+\end{remark}

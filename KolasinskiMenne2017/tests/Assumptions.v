@@ -1,0 +1,15 @@
+From KolasinskiMenne2017 Require Import ProjectionDerivativeBlocks ProjectionDerivativeSecondForm
+  ProjectionDerivativePairing SecondFormNorm ProjectionDerivativeNorm SecondFundamentalFormProjector.
+
+Print Assumptions km_3_1_projector_derivative_idempotence.
+Print Assumptions km_3_1_projector_derivative_blocks.
+Print Assumptions km_3_1_projector_derivative_symmetric.
+Print Assumptions km_3_1_second_form_projector_derivative.
+Print Assumptions km_3_1_projector_differential_pairings.
+Print Assumptions km_3_1_two_block_cauchy.
+Print Assumptions km_3_1_second_form_norm_bound.
+Print Assumptions km_3_1_projector_derivative_norm.
+Print Assumptions kolasinski_menne_2017_3_1.
+
+From KolasinskiMenne2017 Require Import ScalarCompositionApproximateDifferential.
+Print Assumptions kolasinski_menne_7_5_2_scalar_approximate_differential.

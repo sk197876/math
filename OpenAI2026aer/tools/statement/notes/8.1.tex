@@ -1,0 +1,89 @@
+%% key: OpenAI2026aer.CollarConclusion :: aer_collar_conclusion
+%% item: Lemma 8.1
+\begin{miniremark}
+  The theorem~\ref{@aer_collar_conclusion@} is the numerical form of the two collar estimates
+  in~\cite[(8.5)]{OpenAI2026}. Fix a MathComp `realType`, a natural number $Q>0$, real parameters
+  $B,J,t_0,C,L_0$ with $B,C\geq1$, $J>0$, $L_0\geq0$ and $L_0(1+C)\leq B$, and put
+  $\kappa=[8(2J+4)]^{-1}$. Write $d^{1/4}$ and $d^{3/2}$ for real powers, and let $K$ be the value
+  of `aer_collar_constant` at~$C$. The predicate `aer_bulk_cells` requires finite families
+  $A_i,P_i,Z_i,W_i,x_i,\gamma_i$ such that the bulk value is $\sum_i A_i$, every $W_i$ is
+  nonnegative, $0\leq x_i\leq Bd^{3/2}$, $\gamma_i\leq Bd^{1/4}$, and, whenever $t\geq t_0$,
+  $x_i\leq e^{-t}$ and $\gamma_i\leq e^{-\kappa t}$,
+  \begin{displaymath}
+    2A_i\leq P_i+CZ_i+e^{-F_Q(t)}W_ie^{-t}.
+  \end{displaymath}
+  Here $F_Q$ is the signed-excess barrier rate. The families also satisfy
+  \begin{gather}
+    \sum_iP_i\leq E_0,\qquad \sum_iZ_i\leq G,\qquad
+    \sum_iW_ix_i\leq C(E_0+G),\qquad \sum_iW_i\leq Cr^2.
+  \end{gather}
+
+  The theorem gives $\delta>0$ such that, for all $d,r,H,E_0,R_0,G$ with
+  \begin{gather}
+    0<d\leq\delta,\qquad d\leq1,\qquad 0<r\leq1,\qquad H>0,\qquad E_0,R_0\geq0,\\
+    d^J\leq B(H/r^2)\leq Bd^2,\qquad G\leq Cr^2(H+d^2E_0),
+  \end{gather}
+  the following two conclusions hold, with $g=[-\log(H/r^2)]^{-20}$ and $e=2Bd^{1/4}$. First, for
+  every $M\geq0$ and all real values $a,b$, the hypotheses
+  \begin{displaymath}
+    |a|\leq MC(E_0+G),\qquad |b|\leq ML_0d^{1/4}(E_0+R_0+G)
+  \end{displaymath}
+  imply
+  \begin{displaymath}
+    |a+b|\leq M\bigl[K(E_0+r^2H)+eR_0\bigr].
+  \end{displaymath}
+  Secondly, for all real values $a,b$, if `aer_bulk_cells` holds of $d,r,E_0,G,C,a$ and
+  $|b|\leq L_0d^{1/4}(E_0+R_0+G)$, then
+  \begin{displaymath}
+    2(a+b)\leq E_0+Kg(E_0+H)+Kr^2H+eR_0.
+  \end{displaymath}
+  The parameters $a,b$ in these two formulas are the bulk and thin signed-mass values, not the
+  multiplier of the manuscript. The first conclusion is homogeneous in its multiplier bound~$M$;
+  the second is the signed estimate obtained for the constant multiplier.
+\end{miniremark}
+
+\begin{miniremark}
+  The first formal conclusion is the manuscript's estimate for a general multiplier after that
+  multiplier has been removed by homogeneity. Its factor~$M$ plays the role of $\|a\|_{1,r}$ in the
+  source. The second formal conclusion is exactly the extra signed estimate: the term $E_0$ on the
+  right retains coefficient one, while the only other tilt contribution enters through
+  $Kg(E_0+H)$. In the application $E_0,R_0,H,G$ are the tilt energy, radial energy, height and
+  reference-curvature budget, and $a+b$ is the whole signed mass. The logarithmic factor agrees
+  with $T^{-20}$, since $T=\log(r^2/H)=-\log(H/r^2)$.
+
+  The theorem makes the smallness hypotheses and intermediate budgets explicit. The two height
+  comparisons correspond to the upper and lower height-power estimates, and the hypothesis on~$G$
+  is the weighted reference estimate. The finite-cell predicate records the local signed-excess
+  applications and their physical smallness. These are assumed inputs to this numerical theorem;
+  the construction of the cover, identification of the integer~$Q$, radial divergence field and
+  curved-variation tests occur in the geometric collar modules. The factor $2Bd^{1/4}$ is one
+  admissible form of the manuscript's $\eta_1$ after the choices $\sigma=\delta^{1/8}$ and
+  $\alpha=1/4$. Thus $\sigma^2=\delta^{1/4}$ and $\alpha=2\beta$ with $\beta=1/8<1/4$.
+
+  The constants $K,B,L_0$ and the threshold $\delta$ are explicit rather than being all denoted by
+  the same~$C$. The manuscript's uniform open radius interval is replaced by small relative height
+  $d$, together with $0<d,r\leq1$. The passage from sufficiently small radii to those hypotheses
+  belongs to the centre estimates.
+\end{miniremark}
+
+\begin{miniremark}
+  All scalar quantities in this declaration are real; no measure or extended-real value appears in
+  its statement. The signed masses are plain real numbers and can have either sign. Real powers
+  are used for $d^J$, $d^{1/4}$ and $d^{3/2}$, while $r^2$ is an ordinary natural power. The real
+  logarithm and exponential are total functions. Positivity of $H/r^2$ follows from the explicit
+  hypotheses and makes the logarithm meaningful in the intended sense.
+
+  Finite cells are indexed by a MathComp finite type, so both finiteness and arbitrary reindexing
+  are built into the encoding. The barrier $F_Q$ is used only through the cell inequality; no
+  differentiability or limiting assertion about it is needed at this numerical level. The record
+  separates tilt sums~$P_i$, reference sums~$Z_i$, cell weights~$W_i$ and physical smallness
+  parameters $x_i,\gamma_i$, which is what permits the proof to keep the main tilt coefficient
+  unchanged.
+
+  This declaration is an exact two-estimate numerical interface, not the whole geometric
+  construction of the cells. Its companion `aer_collar_from_split` identifies actual tube mass
+  values with $a+b$ and transports the result to `aer_collar_estimates`, while
+  `aer_frequency_ratios` later divides the two unit-multiplier estimates by the positive height for
+  the bootstrap. These downstream declarations do not change the content of the two formulas
+  proved here.
+\end{miniremark}

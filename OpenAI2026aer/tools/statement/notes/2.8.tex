@@ -1,0 +1,144 @@
+%% key: OpenAI2026aer.GaussianWeights :: aer_corollary_2_8
+%% item: Corollary 2.8
+\begin{miniremark}
+    In the notation of~\cite[Corollary~2.8]{OpenAI2026}, put
+    \begin{displaymath}
+        G_s(y)=(2\pi s^2)^{-m/2}\exp(-|y|^2/(2s^2))\,.
+    \end{displaymath}
+    The theorem~\ref{@aer_corollary_2_8@} is the conjunction of a Gaussian mass package and a
+    polynomial-dilation package. Throughout, $m,n,j,Q\in\nat$, $Q>0$, $0<m\le n$, $0\le k$,
+    $0<A_0$ and $0<L_0$. All real-power exponents below belong to $\R$.
+
+    For the first declaration, \ref{@aer_corollary_2_8_scalar@}, let $x\in\R^m$, $s>0$ and $t\ge0$,
+    let $\mu,\nu$ be Borel-regular measures on $\R^m$, and suppose $L\ge0$. Set
+    \begin{gather}
+        r(y)=\frac{s}{1+|y-x|/s}\,, \qquad h(y)=r(y)/4\,,\\
+        A_y=\oball{y}{h(y)}\,, \qquad Z_y=\oball{y}{r(y)}\,, \qquad
+        I=\cball{x}{ts}\,, \qquad O=\cball{x}{(t+1)s}\,.
+    \end{gather}
+    If $\mu(A_y)\le L\nu(Z_y)$ for every $y\in I$, then
+    \begin{displaymath}
+        \int_I G_s(y-x)\ud\mu(y)\le (\exp(1))^2L\,100^m\int_OG_s(y-x)\ud\nu(y)\,.
+    \end{displaymath}
+    The constant is independent of $t$. This abstract scalar declaration is only the covering and
+    weighting step, not by itself the whole corollary.
+
+    The declaration~\ref{@aer_corollary_2_8_mass@} specialises the comparison to the stationary
+    tube and chart hypotheses `aer_selection_tube`, a coordinate system of class $2$, and its
+    differential, metric and Jacobian bounds. There are $t_0>0$ and $C>0$, fixed before the chart,
+    centre and scale, with the following conclusion. For every $x,s,t$ with $0<s\le L_0$ and
+    $t\ge0$, suppose $O$ belongs to the compact parameter set and the preceding local data are
+    available. Let $\rho$ be the total variation of the signed mass excess
+    $M=\pi_\sharp\mu-Q\HM^m\restrict S$ transported to the chart
+    (`aer_chart_variation`), and let $\tau$ be the coordinate pushforward of the tilt and
+    reference-weight defect. Choose a finite cover of $I$ by balls $A_y$, with centres $y\in I$
+    and pairwise disjoint closed balls of radii $r(y)/24$. At every selected centre, require
+    $h(y)^{-m}\tau(\psi[Z_y])\le t_0$ and require the same integer $Q$ to be selected on the
+    dilated chart of scale $h(y)$. Then
+    \begin{displaymath}
+        \int_IG_s(y-x)\ud\rho(y)\le C\int_OG_s(y-x)\ud\tau(y)\,.
+    \end{displaymath}
+    The same statement works with any other such covering family. Integrals outside $I$ and $O$
+    are not evaluated or discarded.
+
+    For the polynomial-dilation package, suppose in addition $0\le C_0$, $0<h_0$ and $0\le G_0$.
+    There are $\delta_{\rm cmp}>0$, $C_1>0$, $t_1>0$ and functions $C_p,C_\beta$, with
+    $\delta_{\rm cmp}$ small enough relative to the upper and lower chart-volume constants. Consider
+    the common original chart and frame data of Lemma 2.7, a centre $a$, and nonnegative
+    $L,D_0,J_0,d$ with $4Lh_0\le1$. Let $s>0$ and $T\ge1$, and define
+    \begin{displaymath}
+        e(t)=D_0t^{J_0}d\,,\qquad w(t)=C_1(ts)\sqrt{e(t)}\,.
+    \end{displaymath}
+    For every $1\le t\le T$, require $e(t)\le t_1$ and the complete `aer_dilation_input` package:
+    $\cball{a}{32ts}$ remains in the chart, the metric and room bounds hold, the frame is retained,
+    $Q$ is propagated on the eightfold chart, and
+    \begin{displaymath}
+        \tau(B_{32ts})\le e(t)(ts)^m\,.
+    \end{displaymath}
+    Then one list $\mathcal A$ chosen at scale $s$ has the majority property there with width
+    $w(1)$. For every $1\le t\le T$ there is a list at scale $ts$ with the majority property and
+    width $w(t)$ which matches $\mathcal A$ within $4w(t)$. Moreover, for the original list and
+    every $p,\beta$ in the ranges of Lemma 2.7, the ordinary moment and all-support estimates at
+    radius $ts$ and defect $e(t)$ hold with constant functions $C_p,C_\beta$ which include the
+    matching loss. These are the two assertions abstracted as `aer_polynomial_dilations` and
+    established by~\ref{@aer_corollary_2_8_dilations@}.
+
+    The full declaration~\ref{@aer_corollary_2_8@} adds two Gaussian conclusions on the open ball
+    $\oball{a}{Ts}$, for the same list. Let $\eta_p$ be the projected measure with density
+    $\dist(g(x),\mathcal A)^p$ relative to $\mu$. For every admissible $p$, there is $K_p>0$,
+    depending only on $m,J_0,p$, such that
+    \begin{displaymath}
+        \int_{\oball{a}{Ts}}G_s(y-a)\ud\eta_p(y)
+        \le K_p\bigl(|C_p|s\sqrt{D_0d}\bigr)^p\,.
+    \end{displaymath}
+    There is a common positive constant $K_g=(2\pi)^{-m/2}K(J_0)$ such that for every admissible
+    $\beta$, every $x\in U\cap\spt\mu$ with $\pi x\in B_{Ts}$ satisfies
+    \begin{displaymath}
+        s^mG_s(\phi(\pi x)-a)\dist(g(x),\mathcal A)
+        \le K_g |C_\beta|s(D_0d)^\beta\,.
+    \end{displaymath}
+    Here $\phi$ is the parametrisation inverse and $B_{Ts}=\psi[\oball{a}{Ts}]$. All Gaussian
+    bounds retain the restriction to the admissible radius $T$.
+\end{miniremark}
+
+\begin{miniremark}
+    The mass statement represents the manuscript's weighted scalar inequality with $\rho=|M|$ and
+    the projected tilt-plus-reference-weight defect on the right; that defect is the manuscript's
+    $D+\Lambda$, not the larger $\tau=|M|+D+\Lambda$ used for dilations. The formal local ball $A_y$ has radius $r(y)/4$ and its
+    enlargement $Z_y$ has radius $r(y)$; thus the radii are comparable to
+    $s/(1+|y-x|/s)$, as required in the corollary. The explicit outer radius $(t+1)s$ chooses the
+    manuscript's additive enlargement constant to be $1$. The explicit coefficient $(\exp(1))^2L\,100^m$
+    is independent of $t$ and of the number of centres. Local energy and integer hypotheses are
+    imposed only at the selected centres in `aer_corollary_2_8_mass`, while the more abstract
+    scalar statement assumes a local measure inequality at every point of $I$. The source's tail
+    beyond the indicated region remains outside both integrals.
+
+    The dilation statement supplies one sufficiently small fixed comparison proportion, rather
+    than quantifying over every positive $\delta_{\rm cmp}$; its strict volume inequality is the
+    formal version of being smaller than the fixed comparison-overlap proportions. It uses
+    $e(t)=D_0t^{J_0}d$ as the upper bound on the normalised defect, and every readiness condition,
+    including propagation of $Q$, is imposed separately at every $1\le t\le T$. The defect in that
+    readiness package is again the projected tilt-plus-reference-weight measure: the formal input
+    does not add $|M|$ to it, since the local scalar selection data are supplied separately. The initial list
+    is compared with a local list within $4w(t)$, and it is the initial list whose moment and
+    support estimates are asserted at each larger radius. This is a precise form of the matching
+    assertion in the manuscript.
+
+    The final Gaussian moment is an integral on an open ball against the projected moment measure,
+    not an unqualified integral over the whole chart. The support conclusion is a pointwise
+    Gaussian-weighted bound and carries the factor $s^m$ which removes the Gaussian's volume
+    normalisation. It should not be described as another integrated moment. Both conclusions keep
+    the tail beyond $T$ out of their statements. The auxiliary declarations about masses of balls
+    and convergent Gaussian growth sums supply constants depending on $m,J_0,p$, in agreement with
+    the manuscript's absorption of a fixed polynomial loss.
+
+    The displayed corollary is distributed among several declarations. In particular,
+    `aer_corollary_2_8_scalar` does not contain the configuration conclusion, and
+    `aer_corollary_2_8_dilations` does not contain the Gaussian moment and pointwise support
+    conclusions. Only their assembly in~\ref{@aer_corollary_2_8@} states both packages; each has
+    its own smallness hypothesis.
+\end{miniremark}
+
+\begin{miniremark}
+    The Gaussian is a real-valued total function on the metric parameter space. The factor
+    $(2\pi)^{-m/2}s^{-m}$ is represented using real powers and the exponential function, and all
+    integrations use `measure_with_density` applied to `real_total_integrand`; their values are
+    extended real numbers. The signed mass is represented as `aer_mass_action` on pairs of Radon
+    measures, whereas $\rho$ is a separately constructed total-variation measure. Thus the left
+    side of the mass inequality is not a signed integral whose negative part has been silently
+    removed.
+
+    Coordinate transport is explicit. The projected moment first multiplies the local varifold
+    weight by $\dist(g(x),\mathcal A)^p$ and then applies $\pi_\sharp$ and the chart inverse. The
+    support formula uses $\phi(\pi x)$, so its Gaussian is evaluated on the base point in the
+    parameter chart. The majority measure is $\HM^m$ on the reference surface, not $\rho$ or
+    Lebesgue measure on $\R^m$.
+
+    Finite coverings have open covering balls but disjoint closed comparison balls of radii
+    $r(y)/24$. The packing estimate uses the explicit dimensional factor $100^m$, and Gaussian
+    comparisons on $Z_y$ use two bilateral comparisons by a factor $\exp(1)$. Polynomial dilations use
+    real powers $t^{J_0}$ and $(D_0d)^\beta$, including zero bases; the hypotheses $D_0,J_0,d\ge0$
+    and $t\ge1$ make the monotonicity arguments available. The growth constants are selected by
+    `xget` from an existence theorem, so the meaningful information is their positivity and the
+    uniform inequalities they satisfy, not a computational expression for the selector.
+\end{miniremark}

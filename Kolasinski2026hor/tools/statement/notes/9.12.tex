@@ -1,0 +1,88 @@
+%% key: MK2.DecayCommonComparisonDerivatives :: mk2_9_12_common_comparison_derivative_bounds
+%% item: Lemma 9.12
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_12_common_comparison_derivative_bounds@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$
+    and~$Q$; let $d = k+1$, $n = d+l$ and $H = \Hom(\R^d,\R^l)$. Suppose $2 \le d$, $W \subseteq
+    \R^n$, $V$ is a~varifold in~$W$ with $\|\delta V\|(W) = 0$, $T \in \grass{n}{d}$, $p \in
+    \Hom(\R^n,\R^d)$, $f : \R^d \to \qspace_Q(\R^l)$, $g, v : \R^d \to \R^l$, $F : \R^d \to H$,
+    $\uD \Phi, \uD G : H \to \Hom(H,\R)$, $\Gamma_j \in \R$ for $j \in \nat$, and $r_0$, $s$,
+    $\Lambda$, $\delta$, $\gamma$, $\varepsilon$, $\Gamma_8$, $c_*$, $\Gamma_0$ are real numbers
+    with
+    \begin{gather}
+        0 < s \,, \quad 2^8 s < r_0 \,, \quad 0 < \varepsilon \,, \quad 0 \le \Lambda \,, \quad
+        c_p \le c_* \,, \quad c_* \Lambda \le 2^{-4} \,, \quad 0 \le \Gamma_0 \,, \quad 0 \le
+        \Gamma_2 \,,
+        \\
+        \uD G(0) = 0 \,, \quad g(0) = 0 \,, \quad \Lip g \le \Lambda \,, \quad \cball 0{2r_0}
+        \subseteq W \,, \quad \Delta_1 \varepsilon \le \min \{ \Lambda , \gamma (8d)^{-1/2} \}
+        \,,
+    \end{gather}
+    where $c_p$ is the constant of 9.2 and $\Delta_1 = 2^{3d/2} (\Gamma_0 + \Gamma_2) \Gamma_8$.
+    Suppose $V$ satisfies 9.2(10) for $0 < \rho \le 2r_0$, the conclusion of 8.2(t) holds with
+    the constant~$\Gamma_8$ for $\Lambda$, $\delta$, $\gamma$, $r_0$, $h = r_0$, $T$, $p$, $W$,
+    $V$, $f$ and~$g$, and the additional hypotheses of 8.2(s) hold for $Q$, $\Lambda$,
+    $\delta$, $r_0$, $T$, $\|V\|$, $f$ and the set~$X$ of 8.2(i) formed with $A = \cylinder
+    T0{r_0}{r_0} \without B$, where $B$ is the set of 8.2(g) formed with $\gamma$. Let $r =
+    2^5 s$ and suppose $v$ has the properties furnished by 7.6 with $r$ in place of~$r$,
+    $\Gamma_0$, $\Gamma_j$, $\uD \Phi$ and $\uD G$, boundary values~$g$ and weak differential
+    $F$ of~$g$: $v|\oball 0r$ is of class~$\infty$, $g, v \in \VSob{1,2}(\oball 0r,\R^l)$, $v -
+    g \in \VSobz{1,2}(\oball 0r,\R^l)$, $L_G(v) = 0$, and 7.6(2)--(5) hold. Let $\tau =
+    \tau(T,0,2^8s)$ of 9.8. Then $0 \le \tau \le \varepsilon$,
+    \begin{gather}
+        \| \uD v(x) \| + 2^5 s \| \uD^2 v(y) \| \le \Delta_1 \tau
+        \quad \text{for $x \in \cball 0{4s}$ and $y \in \cball 0{2s}$} \,,
+        \\
+        \| \uD v(x) \| \le \gamma (8d)^{-1/2} \,, \qquad |v(x)| \le c_p \Lambda s \le 2^{-4} s
+        \quad \text{for $x \in \cball 0{4s}$} \,,
+        \\
+        \textstyle \bigl( \int_{\oball 0r} |F|^2 \ud \LM^d \bigr)^{1/2} \le \Gamma_8 (2^8s)^{d/2}
+        \varepsilon \,.
+    \end{gather}
+    Here $\VSob{1,2}$, $\VSobz{1,2}$ and $L_G$ are as in~\cite[6.2]{Kolasinski2026hor}, $\|
+    \uD v(x) \|$ is the operator norm, $\| \uD^2 v(y) \|$ the norm of a~bilinear map
+    of~\cite[1.10.5]{Federer1969}, and $|F(x)|$ the norm of~\cite[1.7.9]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.12]{Kolasinski2026hor} asserts, under 9.11, the estimates 9.12(1),
+    (2) and~(3) for the comparison maps~$v_s$ and $0 < s < 2^{-8} r_0$. The Rocq statement
+    differs from it in the following respects.
+
+    The hypotheses of 9.11 are made explicit, and only those used are assumed. The map~$v$ is
+    any map with the properties furnished by 7.6, for arbitrary differentials $\uD \Phi$ and
+    $\uD G$ with $\uD G(0) = 0$ and arbitrary constants $\Gamma_0$ and~$\Gamma_j$; the integrand
+    $G$ and the constants of 7.6 fixed in 9.2 are not used. The constant~$\Delta_1$ is formed
+    with these $\Gamma_0$, $\Gamma_2$ and the constant~$\Gamma_8$ of 8.2(t), and the inequalities
+    $\Delta_1 \varepsilon \le \Lambda$ and $\Delta_1 \varepsilon \le \gamma (8d)^{-1/2}$, which
+    follow from $\varepsilon \le \varepsilon_0$ in 9.2, are hypotheses, as is $c_* \Lambda \le
+    2^{-4}$. Of the properties of~$V$ only stationarity, the tilt bound 9.2(10), the conclusion of
+    8.2(t) and the hypotheses of 8.2(s) are used; the latter two are those which 9.10 provides.
+    The suprema over the open balls $\oball 0{4s}$ and $\oball 0{2s}$ are replaced by bounds at
+    every point of the closed balls, which is at least as strong. The bound $0 \le \tau \le
+    \varepsilon$ and the bound on $\int |F|^2$ are added; they are used later.
+
+    The existence of the map~$v$, the construction of~$v_s$ by 7.6 with constants $\kappa$,
+    $\Gamma_0$ and~$\Gamma_2$ depending only on the dimensions, is not part of the statement; it
+    is the theorem~\ref{@mk2_9_12_comparison_solution_dirichlet_data@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $g$, $v$ and~$F$ are total functions on~$\R^d$. The derivatives $\uD v$ and $\uD^2
+    v$ are taken relative to the open ball $\oball 0r$ (`current_map_differential` and
+    `regularity_jet`), so that only the values of~$v$ on $\oball 0r$ matter; the values of~$g$ and~$F$
+    matter on $\oball 0r$ through the Sobolev conditions, and $\Lip g \le \Lambda$ and $g(0) = 0$
+    are required on the whole of~$\R^d$. The weak differential~$F$ of~$g$ is given as a~separate
+    function and is required to be the differential of~$g$ at $\LM^d$~almost all points of
+    $\oball 0r$.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$W$;
+    it plays the role of the restricted varifold $V'$ of 9.2. The integrality of~$V$ and the
+    relation of~$p$ to~$T$ are not assumed here. The excess $\tau(T,0,2^8 s)$ is the extended
+    real number of~\ref{@mk2_9_8_tau@}, taken as a~real number by \rc{fine}, which maps $\infty$
+    to~$0$. Under the hypotheses it is finite, by 9.2(10) at the radius $2^9 s < 2 r_0$, since
+    $\cylinder T0tt \subseteq \cball 0{2t}$. All constants are parameters; none is
+    existential.
+\end{miniremark}

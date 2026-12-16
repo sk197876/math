@@ -1,0 +1,20 @@
+%% proof: 10.8
+%% decls: MK2.FiniteSupportRectifiability :: mk2_10_8_stationary_integral_finite_rectifiability, MK2.FiniteSupportRectifiability :: mk2_10_8_stationary_integral_countable_finite_class
+The Rocq proof follows the case distinction of the manuscript (`mk2_10_8_dimensions`). In the cases
+$d = 0$, $d = 1$ and $d = n$ it produces a countable cover by submanifolds of class~$\infty$, which are
+of class~$(k,\alpha)$ by `mk2_smooth_submanifold_is_holder`. For $d = 0$ the support meets every
+relatively compact open subset in a finite set (`mk2_10_8_zero_dimensional_support`). For $d = 1$ the
+straight arcs come from~\cite[3(2)--(4)]{Allard1976}, formalised in the Allard1976 subproject
+(`mk2_10_8_one_dimensional_straight_arc_cover`). For $d = n$ the distributional constancy is applied
+to the weight itself, which is a constant multiple of~$\LM^n$ on each connected open set where it is
+stationary (`mk2_10_8_full_dimensional_support`); the density~$\vartheta$ and the integrality are
+not used.
+
+For $2 \leq d < n$, `mk2_10_8_positive_codimension` applies~\cite[Theorem~5.6]{Santilli2019d} on
+compact cuts of the set~$A$ of~\cite[10.7]{Kolasinski2026hor}, with its approximate differentiability
+expressed in the form of~\cite{Santilli2019d} (`mk2_10_7_density_carrier_santilli_models`,
+`mk2_10_8_holder_cover_measure`). The remainder $\spt \|V\| \without A$ is $\HM^d$~null by the lower
+density bound and~\cite[2.10.19(3)]{Federer1969} (`mk2_10_8_support_null_remainder`). One countable
+family covers $\HM^d$~almost all of the support and carries~$\|V\|$. The
+corollary~\ref{@mk2_10_8_stationary_integral_countable_finite_class@} takes $\alpha = 1/2$ and
+keeps the same family.

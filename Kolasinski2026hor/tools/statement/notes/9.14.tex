@@ -1,0 +1,73 @@
+%% key: MK2.DecayComparisonExcessAtScale :: mk2_9_14_excesses_of_cutoff_comparison
+%% item: Lemma 9.14
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_14_excesses_of_cutoff_comparison@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$Q$ (the variables \rc{m}, \rc{l} and \rc{Q} of the source); let $n = d+l$. Suppose $0 <
+    d < n$, $0 < s$, $0 < \varepsilon$, $0 \le \Delta$, $0 \le \Lambda \le 2^{-4}$, $T \in
+    \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* =
+    T^\perp$, $W \subseteq \R^n$ with $\cylinder T0{2s}{2s} \subseteq W$, and $V$ is a~varifold
+    in~$W$ with $\|\delta V\|(W) = 0$. Suppose $u, v : \R^d \to \R^l$, $\uD v : \R^d \to
+    \Hom(\R^d,\R^l)$ and $\uD^2 v : \R^d \to \Hom(\R^d,\Hom(\R^d,\R^l))$ are such that $u$ is of
+    class~$\infty$ on $\oball 0{2^5s}$, $v$ is of class~$\infty$ with first and second
+    differentials $\uD v$ and $\uD^2 v$, $v(x) = u(x)$ for $|x| \le 3s/2$, and
+    \begin{gather}
+        |\uD v(x)(a)| \le \Lambda |a| \,, \qquad |\uD^2 v(x)(a,b)| \le \Lambda s^{-1} |a| \, |b|
+        \quad \text{for $x, a, b \in \R^d$} \,,
+        \\
+        \| \uD u(x) \| \le \Delta \varepsilon \,, \qquad P(x) = \im (p^* + q^* \circ \uD u(x))
+        \quad \text{for $x \in \cball 0{s/2}$} \,,
+    \end{gather}
+    where $P : \R^d \to \grass{n}{d}$. Let $M = \{ p^*(x) + q^*(v(x)) : x \in \R^d \}$ and suppose
+    $M$ has the properties 9.13(2)--(4) with $s$ in place of~$s$. Suppose
+    \begin{gather}
+        \|V\|(\cylinder T0tt) \le 2Q \unitmeasure{d} (4t)^d \quad \text{for $t \in \{ s , s/2 \}$}
+        \,,
+        \\
+        \textint{\cball 0s \times \grass{n}{d}}{} \| \project S - \project T \|^2 \ud V(z,S) \le
+        2^{-d-1} \varepsilon^2 s^d \,.
+    \end{gather}
+    Let $\psi = \psi(u|\oball 0{4s},p,0,s/2)$, formed with the field of planes~$P$ as
+    in~\ref{@mk2_9_8_psi@}, $\phi = \phi(u|\oball 0{4s},p,0,s)$ and $\beta = \beta(M,T,0,s)$, all
+    of 9.8. Then $\beta < \infty$ and
+    \begin{gather}
+        \psi \le c_\psi \varepsilon \,, \qquad \psi \le C_{HT} \beta \,, \qquad \beta \le \phi
+        \,, \qquad \beta \le \tfrac{17}{16} (2Q \unitmeasure{d} 4^d)^{1/2} \,,
+    \end{gather}
+    where $c_\psi = 1 + 2^d (2Q \unitmeasure{d})^{1/2} \Delta$ and $C_{HT} = 2^{1+d/2} (2^{1/2}
+    (4+n) + 1)$. Here $\| \uD u(x) \|$ and $\| \project S - \project T \|$ are operator norms.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.14]{Kolasinski2026hor} asserts, under 9.11 and for $0 < s <
+    2^{-8} r_0$, the three inequalities 9.14(1) with $\psi(s)$, $\phi(s)$ and
+    $\beta(M_s,T,0,s)$. The Rocq statement differs from it in the following respects.
+
+    The theorem is stated at one scale~$s$ for maps $u$ and~$v$ with the properties which
+    9.12, 9.13, 9.7(d) and 9.2(10) give for $v_s$ and~$\tilde v_s$; these are hypotheses.
+    The bound $\| \uD u \| \le \Delta \varepsilon$ on $\cball 0{s/2}$ stands for $\| \uD v_s \|
+    \le \Delta_1 \tau(T,0,2^8 s) \le \Delta_1 \varepsilon$, and $\Lambda$ stands for the number
+    $c_* \Lambda$ of 9.13(1); the constant $c_\psi$ is formed with the parameter~$\Delta$ in
+    place of~$\Delta_1$. The tangent planes $\Tan(M, w \circ p(z))$ of the graph of $v_s|\oball
+    0{4s}$ in $\psi$ are supplied as the field~$P$, identified with them on $\cball 0{s/2}$ by
+    hypothesis. Of the properties of~$V$ only stationarity, the two mass bounds and the tilt
+    bound at~$s$ are used; integrality is not assumed. The hypothesis $0 < d < n$ replaces $2
+    \le d < n$. The conclusions $\beta < \infty$ and the bound of~$\beta$ by $\frac{17}{16} (2Q
+    \unitmeasure{d} 4^d)^{1/2}$ are added.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The excesses $\phi$, $\psi$ and~$\beta$ are the extended real numbers of~\ref{@mk2_9_8_phi@},
+    \ref{@mk2_9_8_psi@} and~\ref{@mk2_9_8_beta@}, formed with upper integrals. The numbers
+    $\psi$ and~$\beta$ enter the real inequalities through \rc{fine}, which maps $\infty$ to~$0$;
+    the finiteness of~$\beta$ is a~conclusion, and that of~$\psi$, which is not stated, follows
+    from the mass bound for $t = s/2$, since $\| \project{P(x)} - \project S \| \le 1$. The
+    inequality $\beta \le \phi$ is between extended real numbers.
+
+    The maps $u$, $v$, $\uD v$, $\uD^2 v$ and~$P$ are total functions on~$\R^d$. The derivative
+    of~$u$ is taken relative to $\oball 0{2^5s}$; the values of~$u$ enter $\phi$ through $\oball
+    0{4s}$ and those of~$P$ enter $\psi$ through $\cball 0{s/2}$. The natural number~$Q$ enters
+    only through the mass bound and the constants; it is not required to be positive.
+\end{miniremark}

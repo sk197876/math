@@ -1,0 +1,54 @@
+%% proof: 5.2
+%% decls: OpenAI2026aer.ExcessRun :: aer_excess_run, OpenAI2026aer.ExcessRun :: aer_excess_run_exists
+The declaration~\ref{@aer_excess_run@} is a record, not a separate existence proof. It retains
+seven facts: strict containment of the terminal time in the original interval, positivity of the
+envelope there, the truncated future-envelope identity, the initial level estimate, equality with
+$T/2$ at the terminal time, the level and room bounds on the run, and the future dilation bound up
+to the original endpoint $b$. Keeping $b$ in the last field matters: a competitor after the
+terminal time can be charged to the endpoint value $I(e)$, while $W$ must still be controlled on
+the whole original future interval.
+
+The proof of~\ref{@aer_excess_run_exists@} begins by applying `aer_excess_envelope_exists` on
+$[a,b]$. Removing the common factor $e^{Kt}$ reduces the definition of $I$ to a compact maximum of
+the continuous function $[v\mapsto e^{-Kv}A(v)]$, together with an artificial endpoint. Thus $I$
+is continuous, positive and attained either by the endpoint or by a future value of $A$. This is
+the construction of~\cite[(5.7)]{OpenAI2026} in logarithmic coordinates.
+
+The dilation estimate is then obtained uniformly from `aer_excess_dilations`. For a fixed $t$,
+`aer_excess_controlled_maximum` chooses $v$ maximising $[u\mapsto e^{K(t-u)}W(u)]$ on $[t,b]$.
+Maximality gives the free growth condition $W(u)\le e^{K(u-v)}W(v)$ for every later $u$. If the
+maximum is already below $I(t)$, the desired estimate is immediate. Otherwise the lower benchmark
+$e^{2t-T/2}$ is also present at the maximum, by the assumption at $t$ and by $K\ge2$.
+`aer_excess_maximum_size` transports this benchmark to $v$, and the \rc{pay} hypothesis gives
+$W(v)\le CA(v)$. Since $A(v)$ is one of the future competitors defining $I(t)$, the maximum is at
+most $CI(t)$. The same argument covers the threshold, where the benchmark comes from $W(a)$, and
+a later run time, where it comes from $I(t)$.
+
+At the threshold, $W(a)=e^{2a-a_0}$ and $a_0\le T/2$ supply the initial benchmark. Consequently
+$e^{2a-a_0}\le CI(a)$. Taking logarithms in `aer_excess_level_start` gives
+$\ell_I(a)\le a_0+\log C$. Separately, `aer_excess_level_bounds` uses
+$A(t)\le W(t)\le e^{2t-a_0}$, $K\ge2$ and the endpoint inequality for $h$ to give
+$\ell_I(t)\ge a_0$ throughout $[a,b]$. This proves the stronger recorded lower level, rather than
+tracking a coefficient hidden in $a_0-O(1)$.
+
+The terminal time comes from `aer_excess_level_stop`. At $b$, the two alternatives in the
+envelope force $I(b)=h$, because $A(b)\le h$. The hypothesis $h\le e^{2b-T/2}$ therefore gives
+$\ell_I(b)\ge T/2$, while the initial estimate and $a_0+\log C<T/2$ give the strict reverse
+inequality at $a$. Continuity of $\ell_I$ and `aer_excess_first_crossing` produce the first time
+$e$ with $\ell_I(e)=T/2$. Before $e$ the level is below $T/2$, equivalently
+$e^{2t-T/2}\le I(t)$; equality also holds at $e$.
+
+It remains to restrict the envelope to $[a,e]$. The theorem `aer_excess_truncate` uses the future
+maximum growth $I(e)\le e^{K(e-t)}I(t)$. If a maximiser of $I(t)$ lies after $e$, it can be
+replaced by the new endpoint competitor $e^{K(t-e)}I(e)$; otherwise the original maximiser is
+retained. This yields the `aer_excess_envelope` field on the shortened interval. The space
+hypothesis, applied to $e^{2t-T/2}\le I(t)$, supplies $t+r<b$. Finally
+`aer_excess_dilations`, now using the envelope rather than the threshold for its lower benchmark,
+gives the future estimate for $W$ on $[t,b]$.
+
+This route follows the manuscript's threshold initialisation, maximiser and first-hitting
+arguments, but separates them into reusable declarations. The long density, cell and negative
+source calculation in the proof of~\cite[Lemma~5.2]{OpenAI2026} is represented by \rc{pay}; it is
+not reproved by the existence theorem. The Gaussian derivative and weighted scalar assertions are
+similarly supplied through the bank and path records discussed in the statement explanation,
+rather than being implicit consequences of `aer_excess_run_exists`.

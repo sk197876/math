@@ -1,0 +1,54 @@
+%% key: MK2.BendingCurves :: mk2_3_9_bending_curves
+%% item: Lemma 3.9
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_3_9_bending_curves@} reads
+    as follows, for every field of real numbers \rc{R} and every natural number~$n$. Suppose $a <
+    b$, $I = \{ t : a \le t \le b \}$, $0 \in I$, $f : \R \to \R^n$, $\gamma = f|I$ is of class~$2$
+    relative to~$I$ in the sense of~\cite[3.1.22]{Federer1969}, $u \in \R^n$, $\gamma'$ is the
+    derivative of~$\gamma$ and $\gamma''$ the derivative of~$\gamma'$, both in the sense
+    of~\cite[3.4]{Kolasinski2026hor}, and
+    \begin{gather}
+        \gamma(0) = 0 \,, \qquad \gamma'(0) = u \,, \\
+        |\gamma'(t)| = 1 \quad \text{and} \quad |\gamma''(t)| \le 1 \quad \text{whenever $t \in
+        I$ and $0 \le t \le \boldsymbol\pi/2$} \,.
+    \end{gather}
+    Let $P \in \Hom(\R^n,\R^n)$ be given by $P(x) = x - (x \bullet u) u$ for $x \in \R^n$. Then,
+    whenever $t \in I$ and $0 \le t \le \boldsymbol\pi/2$,
+    \begin{gather}
+        \cos(t) \le \gamma'(t) \bullet u \,, \qquad \sin(t) \le \gamma(t) \bullet u \,, \\
+        |P(\gamma'(t))| \le \sin(t) \,, \qquad |P(\gamma(t))| \le 1 - \cos(t) \,.
+    \end{gather}
+    Here $\boldsymbol\pi$ is the number of~\cite[3.3]{Kolasinski2026hor}, and $\sin$ and~$\cos$
+    are the functions of the Federer library.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[3.9]{Kolasinski2026hor} asserts the four inequalities, with
+    $S_\natural$ in place of~$P$, for a~compact nondegenerate interval $I \ni 0$ and $\gamma : I
+    \to \R^n$ of class~$2$ relative to~$I$ with $\gamma(0) = 0$, $\gamma'(0) = u$, $S = \{ y : u
+    \bullet y = 0 \}$, and the bounds on $|\gamma'|$ and $|\gamma''|$ on $I \cap \{ t : 0 \le t
+    \le \boldsymbol\pi/2 \}$. The Rocq statement differs from it in the following respects.
+
+    The projection $S_\natural$ is replaced by the map $P = [ x \mapsto x - (x \bullet u) u ]$
+    (`mk2_transverse_projection`). The two agree, since $0 \in I$ and $0 \le \boldsymbol\pi/2$
+    give $|u| = |\gamma'(0)| = 1$, and then $P$ is the orthogonal projection onto $\{ y : u
+    \bullet y = 0 \}$.
+
+    The compact nondegenerate interval is $\{ t : a \le t \le b \}$ with $a < b$. Apart from these
+    changes of form, the hypotheses and the conclusions are those of the manuscript.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The curve is a~total function~$f$ on~$\R$; only its values on~$I$ matter. Class~$2$
+    relative to~$I$ is `norm_class_relative`: each point of~$I$ has an~open neighbourhood~$U$
+    in~$\R$ and a~map of class~$2$ on~$U$ agreeing with~$f$ on $I \cap U$.
+
+    The derivatives are total functions. The function $v$ of the statement is
+    `mk2_interval_curve_derivative a b f`, a~total function agreeing with~$\gamma'$ on the domain
+    of~$\gamma'$ and otherwise unspecified, and $w$ is the same construction applied to~$v$. Since
+    $\gamma$ is of class~$2$ relative to~$I$ and $a < b$, the derivatives $\gamma'(t)$ and
+    $\gamma''(t)$ exist at every $t \in I$, including the end points, so that the unspecified
+    values do not enter the hypotheses or the conclusions.
+\end{miniremark}

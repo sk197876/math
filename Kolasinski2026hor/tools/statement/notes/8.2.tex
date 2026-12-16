@@ -1,0 +1,158 @@
+%% key: MK2.Section8Lemma :: mk2_8_2
+%% item: Lemma 8.2
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_8_2@}, which asserts the
+    proposition~\ref{@mk2_8_2_statement@}, reads as follows, for every field of real numbers
+    \rc{R} and all natural numbers $m$ and~$k$. Let $n = m+k$; members of $\grass nm$ are
+    identified with the orthogonal projections onto them; $|\cdot|$ is the norm of the inner
+    product of~\cite[1.7.9]{Federer1969} on $\Hom(\R^n,\R^n)$ or $\Hom(\R^m,\R^k)$, and
+    $\|\cdot\|$ the operator norm; balls $\cball z\rho$ and cylinders $\cylinder Tarh$ are
+    closed; $\qspace_Q(\R^k)$, its metric~$\mathscr{G}$, $\|S\|$ and $\boldsymbol{\eta}_Q$ are
+    as in~\cite[2.1, 2.2]{Menne2010}.
+
+    There exist a~positive integer~$N$ and real functions $\Gamma_t$ of $(Q,L,\gamma)$ and
+    $\Gamma_u$ of~$\gamma$ such that, whenever $Q$ is a~positive integer, $0 < L < \infty$, $1 \le
+    M < \infty$ and $0 < \delta < 1/2$, there exists $0 < \varepsilon \le 1$ with the following
+    property. Suppose (a) $0 < \gamma \le \varepsilon$, $2 \le m$, $0 < k$, $0 < r < \infty$, $0 <
+    h \le \infty$ and $2 \delta r < h$; (b) $T \in \grass nm$, $p \in \Hom(\R^n,\R^m)$, $q \in
+    \Hom(\R^n,\R^k)$, and there are $j \in \Hom(\R^m,\R^n)$ and $l \in \Hom(\R^k,\R^n)$
+    preserving the inner products with $p = j^*$, $q = l^*$, $\im j = T$ and $\im l = \ker T$; (c)
+    $U_0 = \cylinder T0rh + \oball 0{2r}$, $U$ is an~open subset of~$\R^n$ with $U_0 \cup \oball
+    0{4r} \subseteq U$, $V \in \IVar m(U)$ in the sense of~\cite[3.5]{Allard1972}, and $\|\delta
+    V\|(K) < \infty$ for every compact subset $K$ of~$U$; (d)--(f)
+    \begin{gather}
+        (Q - 1 + \delta) \unitmeasure m r^m \le \|V\|(\cylinder T0rh) \le (Q + 1 - \delta)
+        \unitmeasure m r^m \,, \\
+        \|V\| \bigl( \cylinder T0r{h + \delta r} \without \cylinder T0r{h - 2\delta r} \bigr) \le (1
+        - \delta) \unitmeasure m r^m \,, \quad \|V\|(U_0) \le M \unitmeasure m r^m \,;
+    \end{gather}
+    (g) $B$ is the set of all $z \in \cylinder T0rh$ with $\density^{*m}(\|V\|,z) > 0$ for which
+    there is $0 < \rho < 2r$ with
+    \begin{displaymath}
+        \|\delta V\|(\cball z\rho) > \gamma \|V\|(\cball z\rho)^{1-1/m} \quad \text{or} \quad
+        \textint{\cball z\rho \times \grass nm}{} |S - T| \ud V(\xi,S) > \gamma \|V\|(\cball z\rho)
+        \,;
+    \end{displaymath}
+    (h) $A = \cylinder T0rh \without B$ and $A(x) = A \cap \{ z : p(z) = x \}$ for $x \in \R^m$;
+    (i) $X$ is the set of all $x \in p \lIm A \rIm$ such that $\density^m(\|V\|,z)$ exists and is
+    a~natural number for $z \in A(x)$ and $\sum_{z \in A(x)} \density^{*m}(\|V\|,z) = Q$; (j) $f :
+    \R^m \to \qspace_Q(\R^k)$ and $\density^m(\|V\|,z) = \density^0(\|f(x)\|,q(z))$ whenever $x \in
+    X$ and $z \in A(x)$; (k) $g : \R^m \to \R^k$, $g(x) = \boldsymbol{\eta}_Q(f(x))$ for $x \in X$,
+    and $\Lip g \le c$ whenever $0 \le c$ and $\Lip(\boldsymbol{\eta}_Q \circ f|X) \le c$; (l)--(n)
+    for $0 < \rho < 4r$,
+    \begin{gather}
+        \|\delta V\|(\cball 0\rho) < 4^{-m-1} \gamma \|V\|(\cball 0\rho)^{1-1/m} \,, \quad
+        \textint{\cball 0\rho \times \grass nm}{} |S - T| \ud V(\xi,S) < 4^{-m-1} \gamma
+        \|V\|(\cball 0\rho) \,, \\
+        \tfrac12 \unitmeasure m \rho^m \theta \le \|V\|(\cball 0\rho) \le \tfrac32 \unitmeasure m
+        \rho^m \theta \,,
+    \end{gather}
+    where $\theta = \density^m(\|V\|,0)$ exists and $0 < \theta < \infty$; (o) $\Xi(s) = \|\delta
+    V\|(\cylinder T0{3s}{3s})^{m/(m-1)} + \int_{\cylinder T0{3s}{3s} \times \grass nm} \|S -
+    T\|^2 \ud V(\xi,S)$ for $s \in \R$; and (p) $|z - T(z)| \le \frac12 |z|$ for $z \in
+    \spt \|V\|$.
+
+    Then $\mathscr{G}(f(x),f(y)) \le L |x-y|$ for $x, y \in X$, and the following five
+    statements hold.
+
+    (q) If $z \in \cball 0{2r}$, $0 < \rho < 2r$ and $2|z| \le \rho$, then $\|\delta V\|(\cball
+    z\rho) < \gamma \|V\|(\cball z\rho)^{1-1/m}$ and $\int_{\cball z\rho \times \grass nm} |S - T|
+    \ud V(\xi,S) < \gamma \|V\|(\cball z\rho)$. If $0 < s < 2r$, then $B \cap \cball 0s$ equals the
+    set defined as~$B$ with $\rho \in (0, 2\min\{s,r\})$ in place of $\rho \in (0,2r)$, intersected
+    with $\cball 0s$.
+
+    (r) If $0 < s < 2r$, then $\|V\|(B \cap \cball 0s) \le 4 m N \gamma^{-2} \Xi(s)$.
+
+    (s) Suppose additionally $0 \in X$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$, $L \le
+    \delta/2$, and $\|V\|(\cylinder T0s{\delta s}) \ge (Q - \frac14) \unitmeasure m s^m$ for $0 <
+    s \le r/2$. Then, with $\Gamma_7 = 3 + 2Q + (12Q + 6) 5^m$, whenever $0 < s \le r/2$,
+    \begin{gather}
+        \LM^m(\cball 0s \without X) + \|V\| \bigl( A \cap \cylinder T0s{\delta s} \cap p^{-1} \lIm
+        \cball 0s \without X \rIm \bigr) \le \Gamma_7 \|V\| \bigl( B \cap \cylinder T0s{\delta s}
+        \bigr) \,, \\
+        \Gamma_7 \|V\| \bigl( B \cap \cylinder T0s{\delta s} \bigr) \le 4 m N \gamma^{-2} \Gamma_7
+        \Xi(2s) \,.
+    \end{gather}
+
+    (t) The number $\Gamma = \Gamma_t(Q,L,\gamma)$ satisfies $1 \le \Gamma$, and, under the
+    additional hypotheses of~(s), $\int_{\cball 0s} |\uD g(x)|^2 \ud \LM^m(x) \le \Gamma^2
+    \Xi(2s)$ for $0 < s \le r/2$, where $\uD g(x) = 0$ if $g$ is not differentiable at~$x$.
+
+    (u) The number $\Gamma = \Gamma_u(\gamma)$ satisfies $1 \le \Gamma$. Suppose $0 < s < r/2$, $W
+    \subseteq \R^m$, $\cball 0{8s} \subseteq W$, $u : \R^m \to \R^k$, $u|W$ is of class~$1$,
+    $|u(x) - u(y)| \le (8m)^{-1/2} \gamma |x-y|$ for $x, y \in W$, $j' = p^*$, $l' = q^*$, $w = j' + l'
+    \circ u$, $\Sigma = w \lIm W \rIm$, and $\tau(\xi)$ is the orthogonal projection onto
+    $\Tan(\Sigma, w(p(\xi)))$ if this cone is an~$m$~dimensional subspace and $\tau(\xi) = 0$
+    otherwise. Then (i) $\|T - \tau'(x)\| < (8m)^{-1/2} \gamma$ and $|T - \tau'(x)| < \frac12
+    \gamma$ for $x \in W$, where $\tau'(x)$ is the analogous projection for $\Tan(\Sigma,w(x))$;
+    (ii) every $z \in B \cap \cball 0{2s}$ satisfies $\density^{*m}(\|V\|,z) > 0$, and for some $0
+    < \rho \le 4s$
+    \begin{displaymath}
+        \|\delta V\|(\cball z\rho) > \gamma \|V\|(\cball z\rho)^{1-1/m} \quad \text{or} \quad
+        \textint{\cball z\rho \times \grass nm}{} |S - \tau(\xi)| \ud V(\xi,S) > \tfrac12 \gamma
+        \|V\|(\cball z\rho) \,;
+    \end{displaymath}
+    (iii) $\|V\|(B \cap \cylinder T0ss) \le \Gamma \bigl( \|\delta V\|(\cylinder
+    T0{8s}{8s})^{m/(m-1)} + \int_{\cylinder T0{8s}{8s} \times \grass nm} \|S - \tau(\xi)\|^2 \ud
+    V(\xi,S) \bigr)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[8.2]{Kolasinski2026hor} asserts, for given $n$, $d$, $Q$, $L$, $M$
+    and~$\delta$, the existence of~$\varepsilon$ such that the hypotheses (a)--(p) imply $\Lip f \le
+    L$ and the conclusions (q)--(u). The Rocq statement differs from it in the following respects.
+
+    The dimensions $d$ and $n-d$ are $m$ and~$k$. In~(r), the manuscript asserts the
+    existence of a~positive integer $\besicovitch n$ determined by $n$; it is called~$N$ in Rocq,
+    where it is likewise an~existential parameter determined by $m$ and~$k$. It is the number of
+    disjoint subfamilies in the covering theorem used; no optimal Besicovitch constant is
+    asserted. The numbers~$\Gamma$ of
+    (t) and~(u)(iii) are functions of $(Q,L,\gamma)$ and of~$\gamma$ alone, chosen before the data;
+    in the manuscript both are determined by $Q$, $d$, $n$, $L$ and~$\gamma$. The number
+    $\varepsilon$ satisfies $\varepsilon \le 1$ in addition.
+
+    In (b) the maps $p^*$ and~$q^*$ appear as~$j$ and~$l$. In (c) the Radon property of $\|\delta
+    V\|$ is the finiteness on compact subsets of~$U$. In (i) the sum is taken of upper densities,
+    which equal the densities by the second condition. In (k) the equality $\Lip g =
+    \Lip(\boldsymbol{\eta}_Q \circ f)$ is expressed by the inequality for every Lipschitz constant;
+    together with $g|X = \boldsymbol{\eta}_Q \circ f|X$ it is equivalent. In (n) the quotient of the
+    manuscript is multiplied out, which presupposes $0 < \theta < \infty$. In (t) the integral is
+    taken over the closed ball, which differs from the open ball by an~$\LM^m$~null set. In (u)
+    the set~$W$ is not assumed open, but the class~$1$ of $u|W$ requires every point of~$W$ to be
+    interior, so that $W$ is open; the adjoints $j'$ and~$l'$ are any maps with $p = j'^*$ and $q =
+    l'^*$, which are unique. In (u)(ii) the inequalities are those of the real numbers
+    $\mathrm{fine}$ of the measures of the balls, finite since $\cball z\rho \subseteq U$.
+
+    The source comments label the hypotheses (i)--(xvi) and the parts of~(u) (a)--(c), where the
+    manuscript has (a)--(p) and (i)--(iii); the conclusions (q)--(u) carry the same letters.
+
+    The proof uses~\cite[Lemma~5.7]{Menne2012a}, formalised as \rc{menne2012\_5\_7} in the
+    library \rc{Menne2012}. The
+    definitions~\ref{@mk2_8_2_data@}, \ref{@mk2_8_2_projections@}, \ref{@mk2_8_2_U0@},
+    \ref{@mk2_8_2_X@}, \ref{@mk2_8_2_f_requirement@}, \ref{@mk2_8_2_g_requirement@},
+    \ref{@mk2_8_2_centred@}, \ref{@mk2_8_2_Xi@}, \ref{@mk2_8_2_height@},
+    \ref{@mk2_8_2_s_hypotheses@}, \ref{@mk2_8_2_gradient@}, \ref{@mk2_8_2_energy_density@},
+    \ref{@mk2_8_2_s_conclusion@}, \ref{@mk2_8_2_t_conclusion@} and~\ref{@mk2_8_2_u_conclusion@}
+    express the hypotheses and conclusions.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~measure on the subsets of the part of the Grassmann bundle $\R^n \times
+    \grass nm$ over~$U$, satisfying `is_local_integral_varifold`; $\|V\|$ is
+    `local_varifold_weight`, $\|\delta V\|$ is `allard_local_total_first_variation`, both
+    measures on the subsets of~$\R^n$, and the tilt integrals are the measures
+    `menne_local_tilt`, `mk2_squared_tilt`, `mk2_field_hilbert_tilt` and
+    `mk2_field_squared_tilt` of the balls and cylinders. All masses are extended real numbers, and
+    the powers $t^{1-1/m}$ and $t^{m/(m-1)}$ are `extended_positive_power`. The height~$h$ is an
+    extended real number; the cylinders are `menne_cylinder` and `mk2_closed_cylinder`.
+
+    The maps $f$, $g$ and~$u$ are total functions on~$\R^m$; only the values of~$f$ on~$X$, and
+    of~$u$ on~$W$, matter. The bad set~$B$ is `menne_3_15_bad_set` of~\cite[3.15]{Menne2010}, and
+    the densities are `upper_metric_density` and `metric_density` for closed balls. The projection
+    onto a~tangent cone is `mk2_plane_projection`, a~default value~$0$ being taken when the cone
+    is not an~$m$~dimensional subspace; in~(u) all the cones used are such subspaces. The
+    differential $\uD g$ of~(t) is~\ref{@mk2_8_2_gradient@}, and $|\uD g|^2$ is
+    \ref{@mk2_8_2_energy_density@}.
+\end{miniremark}

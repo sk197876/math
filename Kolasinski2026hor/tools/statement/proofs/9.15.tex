@@ -1,0 +1,24 @@
+%% proof: 9.15
+%% decls: MK2.DecaySheetAtScale :: mk2_9_15_varifold_of_canonical_sheets, MK2.DecaySheetCount :: mk2_9_15_sheet_count_almost_everywhere, MK2.DecaySheetComparison :: mk2_9_15_sheet_comparison_on_good_fibres, MK2.DecaySheetCanonicalComparison :: mk2_9_15_canonical_comparison_over_base
+The Rocq proof follows the manuscript. The theorems~\ref{@mk2_9_15_sheet_count_almost_everywhere@}
+and~\ref{@mk2_9_15_sheet_comparison_on_good_fibres@} prove (1) and~(2) for any family of selections
+with the properties~9.11(3). The theorem~\ref{@mk2_9_15_varifold_of_canonical_sheets@} constructs such
+a family in `mk2_9_15_choose_differentiable_sheets`. It takes the countable family
+of~\cite[2.3]{Menne2012a}, extends each map with the same Lipschitz constant and removes the null
+sets where the extensions are not differentiable. It then applies the two theorems.
+
+In~\ref{@mk2_9_15_sheet_count_almost_everywhere@}, the set~$Z_0$ and~(4) are treated as in the
+manuscript. In~\ref{@mk2_9_15_sheet_comparison_on_good_fibres@}, the description of~$N$ by the
+points of positive density in the good fibres is `mk2_9_15_canonical_sheet_carrier`, and the
+multiplicity count~(5) is `mk2_9_15_sheet_fibre_multiplicity`. The rectifiability of the sets~$N_i$
+and the null sets over~$Z_0$ are `mk2_9_15_sheet_rectifiable_over`. The equality of tangent
+planes~(7) is `mk2_9_15_sheet_tangent_agreement`: the approximate tangent cones of a dominated
+measure lie in those of~$\|V\|$, and the cones agree where both are $d$~dimensional. The comparison
+of $W$ with~$V$ uses the representation of~$V$ as the image of~$\|V\|$ under the map $[z \mapsto
+(z, \Tan^d(\|V\|,z))]$ of~\cite[3.5(1)(b)]{Allard1972} (`mk2_9_15_sheet_series_dominated`,
+`mk2_9_15_sheet_series_weight_agrees`).
+
+The comparison~(3) is~\ref{@mk2_9_15_canonical_comparison_over_base@}. It combines~(9)
+(`mk2_9_15_sheet_carrier_null_deficit`), the common tangent planes of~(10)
+(`mk2_9_15_restricted_carrier_comparison`), and the inclusion $N' \subseteq \cylinder T0\rho\rho$
+(`mk2_9_15_sheet_carrier_in_cylinder`).

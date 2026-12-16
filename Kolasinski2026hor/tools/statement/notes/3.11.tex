@@ -1,0 +1,48 @@
+%% key: MK2.BendingHalfScale :: mk2_3_11_bending_half_scale
+%% item: Paragraph 3.11
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_3_11_bending_half_scale@}
+    reads as follows, for every field of real numbers \rc{R} and every natural number~$n$. Suppose
+    $a < b$, $I = \{ t : a \le t \le b \}$, $0 \in I$, $f : \R \to \R^n$, $\gamma = f|I$ is of
+    class~$2$ relative to~$I$ in the sense of~\cite[3.1.22]{Federer1969}, $\gamma'$ is the
+    derivative of~$\gamma$ and $\gamma''$ the derivative of~$\gamma'$, both in the sense
+    of~\cite[3.4]{Kolasinski2026hor}, and
+    \begin{displaymath}
+        \gamma(0) = 0 \,, \qquad |\gamma'(t)| = 1 \quad \text{and} \quad |\gamma''(t)| \le 1
+        \quad \text{whenever $t \in I$ and $0 \le t \le \boldsymbol\pi/2$} \,.
+    \end{displaymath}
+    Then, whenever $v \in \R^n$, $|v| = 1$, $\gamma'(0) \bullet v = 0$, $t \in I$ and $0 \le t \le
+    \boldsymbol\pi/2$,
+    \begin{displaymath}
+        |\gamma(t) - v| \ge 1 \quad \text{and} \quad \gamma(t) \notin \oball v1 \,.
+    \end{displaymath}
+    Here $\boldsymbol\pi$ is the number of~\cite[3.3]{Kolasinski2026hor} and $\oball v1$ is the
+    open ball of~\cite[2.8.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The first sentence of paragraph~\cite[3.11]{Kolasinski2026hor} asserts that the estimates
+    of~\cite[3.9, 3.10]{Kolasinski2026hor} exclude a~tangent ball for the first half of the
+    curvature scale; the second sentence describes the proof of~\cite[3.12]{Kolasinski2026hor}.
+    The Rocq statement differs from it in the following respects.
+
+    The assertion, stated in words in the manuscript, is made precise: under the hypotheses
+    of~\cite[3.9]{Kolasinski2026hor}, imposed only for parameters $t$ with $0 \le t \le \boldsymbol\pi/2$, the
+    curve does not enter the open unit ball tangent to it at $\gamma(0) = 0$, for $0 \le t \le
+    \boldsymbol\pi/2$. The unit vector~$v$ orthogonal to $\gamma'(0)$ corresponds to $v \in S$
+    with $|v| = 1$ in~\cite[3.10]{Kolasinski2026hor}; the case $|v| > 1$ of that remark is not
+    used. The two conclusions are equivalent; the distance form serves the proof
+    of~\cite[3.12]{Kolasinski2026hor}. The second sentence of the paragraph has no formal
+    counterpart.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The curve is a~total function~$f$ on~$\R$ of which only the values on~$I$ matter, and the
+    derivatives are total functions (`mk2_interval_curve_derivative`) agreeing with $\gamma'$
+    and~$\gamma''$ on~$I$, where these exist at every point by the class~$2$ hypothesis. The
+    hypotheses on $|\gamma'|$ and $|\gamma''|$ concern only the parameters in $I \cap \{ t : 0 \le
+    t \le \boldsymbol\pi/2 \}$; the conclusion concerns the same parameters. The ball is
+    \rc{ball v 1} of the metric space~$\R^n$ with the Euclidean distance.
+\end{miniremark}

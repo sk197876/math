@@ -1,0 +1,372 @@
+\section{The signed-excess estimate}
+\label{sec:signed}
+
+\begin{miniremark}
+    This section follows~\cite[section~3]{OpenAI2026}. The rate functions of the manuscript are
+    defined in~\ref{sx:new-rate}, and their growth is determined in \ref{sx:new-iterates}
+    and~\ref{sx:new-growth}. The signed-excess estimate~\cite[Theorem~3.1]{OpenAI2026} is
+    stated as~\ref{sx:signed}; it is proved in sections \ref{sec:contact}, \ref{sec:excess},
+    and~\ref{sec:packing} by induction on the integer~$Q$, and it is applied in sections
+    \ref{sec:centre} and~\ref{sec:inward}. The relation of~\ref{sx:signed} to the text of the
+    manuscript is described in~\ref{sx:new-comments}.
+\end{miniremark}
+
+\subsection*{Rate functions}
+\addcontentsline{toc}{subsection}{Rate functions}
+
+\begin{miniremark}
+    \label{sx:new-rate}
+    For every nonnegative integer~$j$ we define $\exp_j : \R \to \R$ by
+    \begin{displaymath}
+        \exp_0(x) = x \,,
+        \quad
+        \exp_{j+1}(x) = \exp ( \exp_j(x) )
+        \quad \text{for $x \in \R$} \,.
+    \end{displaymath}
+    By induction on~$j$, the function~$\exp_j$ is continuous and increasing, and
+    \begin{equation}
+        \label{eq:sx:rate:lower}
+        \exp_j(x) \ge x \quad \text{for $x \in \R$} \,,
+        \qquad
+        \exp_{j+1}(0) > \exp_j(0) \ge 0 \,,
+    \end{equation}
+    because $\exp(y) > y$ for $y \in \R$. Moreover,
+    \begin{equation}
+        \label{eq:sx:rate:image}
+        \im \exp_j = \R \cap \{ t : t > \exp_{j-1}(0) \}
+        \quad \text{whenever $j \ge 1$} \,.
+    \end{equation}
+    In fact, $\im \exp_1 = \R \cap \{ t : t > 0 \}$ and $\exp_0(0) = 0$; if
+    \eqref{eq:sx:rate:image} holds for some $j \ge 1$, then, since $\exp$ is continuous and
+    increasing with $\lim_{y \to \infty} \exp(y) = \infty$,
+    \begin{displaymath}
+        \im \exp_{j+1} = \exp \lIm \R \cap \{ t : t > \exp_{j-1}(0) \} \rIm
+        = \R \cap \{ t : t > \exp_j(0) \} \,.
+    \end{displaymath}
+    For $j \ge 1$ we denote by~$\log_j$ the function inverse to~$\exp_j$. It is a continuous
+    increasing function mapping $\R \cap \{ t : t > \exp_{j-1}(0) \}$ onto~$\R$; hence
+    \begin{equation}
+        \label{eq:sx:rate:log}
+        \log_j(t) \ge 0 \quad \text{if and only if} \quad t \ge \exp_j(0) \,,
+        \qquad
+        \lim_{t \to \infty} \log_j(t) = \infty \,.
+    \end{equation}
+    Whenever $Q$~is a positive integer, we define
+    \begin{equation}
+        \label{eq:sx:rate:F}
+        \rateF{Q}(t) = \exp_{2Q} \bigl( ( \log_{2Q} t )^{1/2} \bigr)
+        \quad \text{for $\exp_{2Q}(0) \le t < \infty$} \,.
+    \end{equation}
+    This is the function~$F_Q$ of~\cite[(3.1)]{OpenAI2026}. In the blueprint the letter~$F$
+    denotes the chart of~\ref{st:scaling} and the letter~$T$ denotes a member of
+    $\grass{\adim}{\vdim}$. Therefore the rate functions are written $\rateF{Q}$, and the
+    parameter which the manuscript denotes by~$T$ is written~$\parT$.
+\end{miniremark}
+
+\begin{lemma}
+    \label{sx:new-iterates}
+    Suppose $j$~is a nonnegative integer.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:sx:it:increment}
+        If $0 \le x \le y < \infty$, then $\exp_j(y) - \exp_j(x) \ge y - x$.
+    \item
+        \label{item:sx:it:root}
+        There holds
+        $\lim_{x \to \infty} \bigl( \exp_j(x) - \exp_j(x^{1/2}) \bigr) = \infty$.
+    \item
+        \label{item:sx:it:power}
+        If $0 < p < \infty$, then
+        $\lim_{x \to \infty} \bigl( \exp_{j+1}(x^{1/2}) - p \exp_j(x) \bigr) = \infty$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    We prove~\ref{item:sx:it:increment} by induction on~$j$. The case $j = 0$ is trivial.
+    Suppose \ref{item:sx:it:increment} holds for~$j$ and $0 \le x \le y < \infty$, and set
+    $u = \exp_j(x)$ and $v = \exp_j(y)$. Then $u \ge x \ge 0$
+    by~\ref{sx:new-rate}\eqref{eq:sx:rate:lower} and $v - u \ge y - x \ge 0$. Since
+    $\exp(s) \ge 1 + s$ for $s \in \R$ and $\exp(u) \ge 1$,
+    \begin{displaymath}
+        \exp_{j+1}(y) - \exp_{j+1}(x) = \exp(u) \bigl( \exp(v-u) - 1 \bigr)
+        \ge \exp(u) ( v - u ) \ge v - u \ge y - x \,.
+    \end{displaymath}
+
+    If $1 \le x < \infty$, then $0 \le x^{1/2} \le x$, and \ref{item:sx:it:increment} yields
+    \begin{displaymath}
+        \exp_j(x) - \exp_j(x^{1/2}) \ge x - x^{1/2} = x^{1/2} ( x^{1/2} - 1 ) \,.
+    \end{displaymath}
+    This proves~\ref{item:sx:it:root}.
+
+    We prove~\ref{item:sx:it:power} by induction on~$j$. If $0 \le y < \infty$, then
+    $\exp(y) = \exp(y/4)^4 \ge ( 1 + y/4 )^4 \ge y^4/256$. Hence, in case $j = 0$,
+    \begin{displaymath}
+        \exp_1(x^{1/2}) - p \exp_0(x) \ge x^2/256 - p x = x ( x/256 - p )
+        \quad \text{for $0 \le x < \infty$} \,,
+    \end{displaymath}
+    and the right hand side tends to~$\infty$ as $x$ tends to~$\infty$. Suppose
+    \ref{item:sx:it:power} holds for~$j$ and every~$p$, and suppose $0 < p < \infty$. Since
+    $\exp_{j+2}(x^{1/2}) = \exp ( \exp_{j+1}(x^{1/2}) )$ and
+    $\exp_{j+1}(x) = \exp ( \exp_j(x) )$,
+    \begin{equation}
+        \label{eq:sx:it:factor}
+        \exp_{j+2}(x^{1/2}) - p \exp_{j+1}(x)
+        = \exp_{j+1}(x) \bigl( \exp \bigl( \exp_{j+1}(x^{1/2}) - \exp_j(x) \bigr) - p \bigr)
+        \quad \text{for $0 \le x < \infty$} \,.
+    \end{equation}
+    By the inductive hypothesis with $p$ replaced by~$1$, there exists $0 \le x_0 < \infty$
+    such that $\exp_{j+1}(x^{1/2}) - \exp_j(x) \ge \log(p+1)$ for $x_0 \le x < \infty$.
+    By~\eqref{eq:sx:it:factor} and~\ref{sx:new-rate}\eqref{eq:sx:rate:lower},
+    \begin{displaymath}
+        \exp_{j+2}(x^{1/2}) - p \exp_{j+1}(x) \ge \exp_{j+1}(x) \ge x
+        \quad \text{for $x_0 \le x < \infty$} \,.
+    \end{displaymath}
+    Thus \ref{item:sx:it:power} holds for~$j+1$.
+\end{proof}
+
+\begin{lemma}
+    \label{sx:new-growth}
+    Suppose $Q$~is a positive integer and $c = \exp_{2Q}(0)$.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:sx:gr:monotone}
+        The function~$\rateF{Q}$ is continuous and increasing on
+        $\R \cap \{ t : c \le t < \infty \}$, $\rateF{Q}(c) = c \ge \exp(1)$, and
+        $\lim_{t \to \infty} \rateF{Q}(t) = \infty$.
+    \item
+        \label{item:sx:gr:log}
+        If $0 < p < \infty$ and $0 < \varepsilon < \infty$, then there exists
+        $c \le t_0 < \infty$ such that
+        \begin{displaymath}
+            ( \log t )^p \le \varepsilon \, \rateF{Q}(t)
+            \quad \text{for $t_0 \le t < \infty$} \,.
+        \end{displaymath}
+    \item
+        \label{item:sx:gr:power}
+        If $0 < \varepsilon < \infty$, then there exists $c \le t_0 < \infty$ such that
+        \begin{displaymath}
+            \rateF{Q}(t) \le t^\varepsilon
+            \quad \text{for $t_0 \le t < \infty$} \,.
+        \end{displaymath}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Set $j = 2Q - 2$; thus $j$~is a nonnegative integer and $2Q = j + 2$.
+    By~\ref{sx:new-rate}\eqref{eq:sx:rate:log}, the function $\log_{2Q}$ maps
+    $\R \cap \{ t : c \le t < \infty \}$ continuously and increasingly onto
+    $\R \cap \{ x : 0 \le x < \infty \}$. Since the function $[ x \mapsto x^{1/2} ]$ on
+    $\R \cap \{ x : 0 \le x < \infty \}$ and the function~$\exp_{2Q}$ are continuous and
+    increasing, so is~$\rateF{Q}$, and $\rateF{Q}(c) = \exp_{2Q}(0) = c$.
+    By~\ref{sx:new-rate}\eqref{eq:sx:rate:lower}, $c \ge \exp_2(0) = \exp(1)$ and
+    $\rateF{Q}(t) \ge ( \log_{2Q} t )^{1/2}$ for $c \le t < \infty$; hence
+    \ref{sx:new-rate}\eqref{eq:sx:rate:log} implies
+    $\lim_{t \to \infty} \rateF{Q}(t) = \infty$. This proves~\ref{item:sx:gr:monotone}.
+
+    Suppose $c \le t < \infty$ and set $x = \log_{2Q} t$. Then $0 \le x < \infty$,
+    $t = \exp_{j+2}(x)$, and $\log t \ge \log c \ge 1$. By the definition of the functions
+    $\exp_j$ and by~\ref{sx:new-rate}\eqref{eq:sx:rate:F},
+    \begin{gather}
+        \log t = \exp_{j+1}(x) = \exp ( \exp_j(x) ) \,,
+        \label{eq:sx:gr:logt}
+        \\
+        \log \rateF{Q}(t) = \exp_{j+1}(x^{1/2}) = \exp ( \exp_j(x^{1/2}) ) \,.
+        \label{eq:sx:gr:logF}
+    \end{gather}
+
+    Suppose $0 < p < \infty$ and $0 < \varepsilon < \infty$.
+    By~\ref{sx:new-iterates}\ref{item:sx:it:power}, there exists $0 \le x_0 < \infty$ such
+    that
+    \begin{displaymath}
+        \exp_{j+1}(x^{1/2}) - p \exp_j(x) \ge - \log \varepsilon
+        \quad \text{for $x_0 \le x < \infty$} \,.
+    \end{displaymath}
+    Set $t_0 = \exp_{2Q}(x_0)$; then $t_0 \ge c$. If $t_0 \le t < \infty$ and
+    $x = \log_{2Q} t$, then $x \ge x_0$, and \eqref{eq:sx:gr:logt}
+    and~\eqref{eq:sx:gr:logF} yield
+    \begin{displaymath}
+        \log \bigl( \varepsilon \, \rateF{Q}(t) \bigr) - \log \bigl( ( \log t )^p \bigr)
+        = \log \varepsilon + \exp_{j+1}(x^{1/2}) - p \exp_j(x) \ge 0 \,.
+    \end{displaymath}
+    This proves~\ref{item:sx:gr:log}.
+
+    Suppose $0 < \varepsilon < \infty$.
+    By~\ref{sx:new-iterates}\ref{item:sx:it:root}, there exists $0 \le x_0 < \infty$ such
+    that
+    \begin{displaymath}
+        \exp_j(x) - \exp_j(x^{1/2}) \ge - \log \varepsilon
+        \quad \text{for $x_0 \le x < \infty$} \,.
+    \end{displaymath}
+    Set $t_0 = \exp_{2Q}(x_0)$. If $t_0 \le t < \infty$ and $x = \log_{2Q} t$, then
+    $x \ge x_0$, and \eqref{eq:sx:gr:logt} and~\eqref{eq:sx:gr:logF} yield
+    \begin{displaymath}
+        \log \rateF{Q}(t) = \exp \bigl( - ( \exp_j(x) - \exp_j(x^{1/2}) ) \bigr) \log t
+        \le \varepsilon \log t \,,
+    \end{displaymath}
+    because $\log t > 0$. This proves~\ref{item:sx:gr:power}.
+\end{proof}
+
+\begin{remark}
+    \label{sx:new-growth-comments}
+    The statements \ref{sx:new-growth}\ref{item:sx:gr:log}
+    and~\ref{sx:new-growth}\ref{item:sx:gr:power} are the two relations
+    $(\log T)^p = o(F_Q(T))$ and $F_Q(T) = T^{o(1)}$ of~\cite[(3.2)]{OpenAI2026}. The
+    auxiliary functions~$b_Q$ of~\cite[(3.5)]{OpenAI2026} enter the proof
+    of~\ref{sx:signed} only; they are treated where they are used.
+\end{remark}
+
+\subsection*{The estimate}
+\addcontentsline{toc}{subsection}{The estimate}
+
+\begin{miniremark}
+    \label{sx:new-reading}
+    Theorem~\ref{sx:signed} is~\cite[Theorem~3.1]{OpenAI2026}. The manuscript states it ``in
+    the interior normal-cylinder setting'' with ``base coordinates scaled by a physical
+    radius~$l$ so that $B_4$ is available'', and it adds that the statement ``also holds after
+    an interior rescaling in the inherited frames''. Both forms are contained in the
+    following formulation, which refers to the chart~$F$ of~\ref{st:scaling}, to a ball
+    $\cball{x}{4r}$ in the domain of the chart, and to the measures $\tau$, $\Lambda$ and the
+    Daniell integral~$L$ of~\ref{st:measures} over the reference manifold~$S$; scaled
+    coordinates are not needed to state it. The number~$l$ enters through the requirement
+    $\cball{x}{4r} \subseteq \cball{0}{4l}$, which implies $r \le l$ and keeps the ball within
+    a distance comparable with~$l$ of the centre of the chart, and through the
+    number~$\gamma$ of~\ref{st:scaling}\eqref{eq:st:gamma}. The case of a flat reference plane
+    with an isometric affine chart corresponds to $\varkappa = 0$.
+\end{miniremark}
+
+\begin{theorem}[{\cite[Theorem~3.1]{OpenAI2026}}]
+    \label{sx:signed}
+    Suppose $\vdim, \adim \in \natp$ and $\vdim < \adim$.
+
+    Then there exists an integer $J_0 \ge 3$ with the following property. If $Q \in \natp$,
+    $0 < \kappa < \infty$, $0 \le \varkappa < \infty$, and $J$~is an integer with
+    $J \ge J_0$, then there exist $0 \le C < \infty$ and
+    $\exp_{2Q}(0) \le \parT_0 < \infty$ such that the following statement holds.
+
+    Suppose $S$, $\Omega$, $V$, $F$, $Z$, and~$l$ satisfy the hypotheses
+    of~\ref{st:scaling} with the numbers $Q$, $J$, and~$\varkappa$, and suppose
+    \begin{gather}
+        \| \uD^i F(y) \| \le \varkappa^{i-1}
+        \quad \text{for $y \in \dmn F$ and $i = 2, \ldots, J$} \,,
+        \label{eq:sx:signed:derivatives}
+        \\
+        x \in \R^{\vdim} \,,
+        \quad
+        0 < r < \infty \,,
+        \quad
+        \cball{x}{4r} \subseteq \dmn F \cap \cball{0}{4l} \,,
+        \label{eq:sx:signed:ball}
+        \\
+        \parT_0 \le \parT < \infty \,,
+        \quad
+        d = \exp ( - \parT ) \,,
+        \quad
+        \tau ( F \lIm \cball{x}{4r} \rIm ) \le d \, r^{\vdim} \,,
+        \label{eq:sx:signed:small}
+        \\
+        \text{either $\varkappa = 0$ or $\gamma \le \exp ( - \kappa \parT )$} \,,
+        \label{eq:sx:signed:physical}
+        \\
+        w : \R^{\vdim} \to \R \,,
+        \quad
+        \Lip w \le 1/r \,,
+        \quad
+        0 \le w(y) \le 1 \text{ for $y \in \R^{\vdim}$} \,,
+        \quad
+        w(y) = 0 \text{ for $y \in \R^{\vdim} \without \oball{x}{r}$} \,.
+        \label{eq:sx:signed:weight}
+    \end{gather}
+    Then $w \circ F^{-1} \in \ccspace{S}$ and
+    \begin{equation}
+        \label{eq:sx:signed:conclusion}
+        L ( w \circ F^{-1} ) - C \textint{}{} w \circ F^{-1} \ud \Lambda
+        \le \exp \bigl( - \rateF{Q}(\parT) \bigr) \, d \, r^{\vdim} \,.
+    \end{equation}
+\end{theorem}
+
+\begin{remark}
+    \label{sx:new-comments}
+    The proof of~\ref{sx:signed} is completed in section~\ref{sec:packing}. The following
+    points compare the statement with~\cite[Theorem~3.1]{OpenAI2026}.
+
+    The manuscript's statement is the case $x = 0$ and $r = l$. Suppose~\ref{st:scaling},
+    $\cball{0}{4l} \subseteq \dmn F$, and $v : \R^{\vdim} \to \R$ satisfies
+    \ref{sx:signed}\eqref{eq:sx:signed:weight} with $x = 0$ and $r = 1$. Then
+    $w = v \circ \scale{1/l}$ satisfies~\ref{sx:signed}\eqref{eq:sx:signed:weight} with
+    $x = 0$ and $r = l$, $w \circ F^{-1} = v \circ \iota$, and, in the notation
+    of~\ref{st:scaling}\eqref{eq:st:scaled-measures}
+    and~\ref{st:scaling}\eqref{eq:st:scaled-daniell},
+    \begin{displaymath}
+        \tau_l ( \cball{0}{4} ) = l^{-\vdim} \tau ( F \lIm \cball{0}{4l} \rIm ) \,,
+        \quad
+        L_l(v) - C \textint{}{} v \ud \Lambda_l
+        = l^{-\vdim} \bigl( L ( w \circ F^{-1} ) - C \textint{}{} w \circ F^{-1} \ud \Lambda
+        \bigr) \,.
+    \end{displaymath}
+    Thus \ref{sx:signed}\eqref{eq:sx:signed:small} and
+    \ref{sx:signed}\eqref{eq:sx:signed:conclusion} become the conditions
+    $\tau(B_4) \le d = e^{-T}$ and $\textint{}{} w \, ( L - C_Q \Lambda ) \le e^{-F_Q(T)} d$
+    of the manuscript for its scaled measures.
+
+    The manuscript's ``interior rescaling in the inherited frames'' is the case of a general
+    ball $\cball{x}{4r} \subseteq \cball{0}{4l}$: the chart~$F$, the frame~$Z$, the
+    number~$l$, and the number~$\gamma$ are those of the original chart, as the manuscript
+    requires by imposing the second smallness condition ``on the inherited
+    parameter~$\gamma$''. When the theorem is applied to the restriction of~$V$ to an open
+    subset of~$\Omega$, as in the induction on~$Q$, the chart is restricted to an open
+    convex subset of~$\dmn F$. The hypotheses of~\ref{st:scaling} on the chart and the frame
+    are inherited by such restrictions, and the statement which restricts the varifold
+    verifies the hypotheses of~\ref{st:setting} for the restriction.
+
+    The manuscript takes the supremum in $l + \sup |z_{\mathrm{phys}}|$ ``over the restricted
+    support above the available chart''. In~\ref{sx:signed} the number~$\gamma$ is that
+    of~\ref{st:scaling}\eqref{eq:st:gamma}, with the supremum over all of~$\spt \|V\|$; a
+    varifold is restricted to the part of~$\Omega$ above the relevant part of~$S$ before
+    the theorem is applied. The manuscript's sentence ``for a flat reference plane, take
+    $\Lambda = 0$ and omit the second condition'' corresponds to $\varkappa = 0$: then
+    \ref{sx:signed}\eqref{eq:sx:signed:derivatives} makes~$F$ affine,
+    \ref{st:scaling}\eqref{eq:st:centre} makes $\uD F$ an orthogonal injection, $S$~is
+    flat. On an originally flat reference $\Lambda=0$ by~\ref{st:curved}, and $\gamma=\infty$ is admitted.
+
+    The manuscript fixes ``a bound on~$Q$'', the ``coordinate geometry'', and~$\kappa$ before
+    the constant $C_Q$ and the threshold~$T_0$. In~\ref{sx:signed} the coordinate geometry
+    is represented by $\varkappa$ and~$J$ through the hypotheses
+    of~\ref{st:setting} and~\ref{st:scaling} and through
+    \ref{sx:signed}\eqref{eq:sx:signed:derivatives}, which expresses the manuscript's ``fixed
+    bounds through a sufficiently large fixed finite order~$J$''. The hypothesis of
+    induction for $Q > 1$ is the statement of~\ref{sx:signed} for every integer~$q$ with
+    $1 \le q < Q$ and every~$\kappa$; the manuscript notes that the lower-integer
+    applications weaken~$\kappa$. The theorem does not suppose that the density of~$\|V\|$ is
+    at most~$Q$.
+
+    The choice $J_0=6$ suffices for the chart estimates used in
+    sections~\ref{sec:contact}--\ref{sec:packing}. In fact
+    \ref{lt:potential} uses two derivatives of a mass test. For a test
+    multiplied by the volume density, these require three derivatives
+    of the immersion. The horizontal identity uses one derivative of the
+    second fundamental form. The normal tests use one derivative of the
+    frame and two of the scalar height multiplier. Further derivatives
+    of the Gaussian are derivatives of its Euclidean argument.
+    The higher orders chosen in \ref{ce:fit} concern the construction
+    of a minimal fit before the signed estimate is applied.
+
+    Three applications use different choices of chart. In
+    \ref{ct:separated} the smaller integer carries the original frame and
+    its own measure bound, with parameter at most $\parT$. In
+    \ref{ce:failed} the whole ambient space is dilated before the chart
+    is chosen. In \ref{in:collar} a new centred chart is taken at each
+    interior ball. A weight vanishing outside an open ball is uniformly
+    approximated by $[y\mapsto\max\{w(y)-\epsilon,0\}]$ for $\epsilon>0$.
+    These functions have the same Lipschitz bound and compact support in
+    the open ball. Finite variation on the closed outer ball permits
+    passage to the limit. The strict interior room used on auxiliary
+    enlargements is available before these weights are selected.
+
+    The paragraphs ``Order of choices'' and ``Margins and tails''
+    of~\cite[section~3]{OpenAI2026} describe the proof; their content is stated in
+    sections \ref{sec:contact}--\ref{sec:packing}, where it is used.
+\end{remark}

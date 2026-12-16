@@ -1,0 +1,71 @@
+
+@@ Giusti2003.DirichletGradientAssembly :: giusti_10_61_assemble_gradient
+> Definition giusti_10_61_assemble_gradient
+The linear map $\Hom(\R^m,\R^k)$ assembled from the scalar partial derivatives, as in the energy
+of~\cite[(10.61)]{Giusti2003}.
+
+> (u : 'I_m -> 'I_k -> R^o) : H :=
+The family~$u$ assigns a~real number $u_{ij}$ to $i < m$ and $j < k$; the value is a~member of
+$\Hom(\R^m,\R^k)$:
+
+> @coordinate_hom R m Y (fun i => [ffun j => u i j]).
+the map $[ h \mapsto \textsum{i < m}{} h_i \, v_i ]$ of~\cite[3.1.1]{Federer1969}, given by
+`coordinate_hom`, with $v_i = (u_{i0}, \ldots, u_{i,k-1}) \in \R^k$; so the vector~$v_i$ is the
+image of the $i$th coordinate vector.
+
+@@ Giusti2003.SquareIntegrablePairing :: giusti_ltwo_subspace
+> Definition giusti_ltwo_subspace : subspace F.
+The space $\Lp{2}(\mu)$ as a~linear subspace of the real functions on~$X$, used for the energy space
+in~\cite[Theorem~10.15]{Giusti2003}.
+
+> Proof.
+The script begins.
+
+> refine (@Subspace R F L2 _ _ _).
+The subspace is built by \rc{Subspace} from the set `L2` and three proofs.
+
+> - have hp : (1 <= two)%E by rewrite lee_fin ler1n.
+> exact: (@total_scalar_lp_zero R X mu hm two hp).
+The function~$0$ belongs to $\Lp{2}(\mu)$, since $1 \le 2$.
+
+> - move=> f g hf hg; exact: (@total_scalar_lp_add R X mu hm two f g hf hg).
+The space $\Lp{2}(\mu)$ is closed under addition.
+
+> - move=> s f hf; exact: (@total_scalar_lp_scale R X mu hm two s f hf).
+> Defined.
+The space $\Lp{2}(\mu)$ is closed under multiplication by scalars. The definition is closed by
+\rc{Defined}.
+
+@@ Giusti2003.SquareIntegrableQuotient :: giusti_ltwo_null_subspace
+> Definition giusti_ltwo_null_subspace : subspace V.
+The subspace of $\Lp{2}(\mu)$ of the functions with $\mu_{(2)}(f) = 0$; the quotient by it carries the
+inner product of the energy space in~\cite[Theorem~10.15]{Giusti2003}.
+
+> Proof.
+The script begins.
+
+> refine (@Subspace R V (fun f => len f = 0) _ _ _).
+The subspace is built by \rc{Subspace} from the set of the~$f$ with $\mu_{(2)}(f) = 0$ and three
+proofs.
+
+> - rewrite linear0.
+> have h2 : (1 <= two)%E by rewrite lee_fin ler1n.
+> by rewrite /finite_total_scalar_lp_norm (@total_scalar_lp_norm_zero R X mu hm two h2).
+The seminorm of~$0$ is~$0$.
+
+> - move=> f g hf hg.
+> have hn := function_seminorm_nonnegative hl (subspace_valP (f+g)).
+> have hh := function_seminorm_triangle hl (subspace_valP f) (subspace_valP g).
+> have hAdd : (fun x => valF f x + valF g x) = valF (f+g) by rewrite linearD.
+> rewrite hAdd hf hg addr0 in hh.
+> by apply/eqP; rewrite eq_le hn hh.
+If $\mu_{(2)}(f) = 0 = \mu_{(2)}(g)$, then $0 \le \mu_{(2)}(f + g) \le \mu_{(2)}(f) + \mu_{(2)}(g) = 0$.
+
+> - move=> c f hf.
+> have hs := function_seminorm_scale hl c (subspace_valP f).
+> have hScale : (fun x => c*valF f x) = valF (c*:f) by rewrite linearZ.
+> by rewrite hScale hf mulr0 in hs.
+> Defined.
+If $\mu_{(2)}(f) = 0$, then $\mu_{(2)}(c f) = |c| \mu_{(2)}(f) = 0$. The definition is closed by
+\rc{Defined}.
+

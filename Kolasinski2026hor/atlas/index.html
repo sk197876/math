@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hor atlas — Rocq statements of Rectifiability of every finite order for stationary integral varifolds</title>
+<meta name="description" content="Map of the Rocq statements of the items of Kolasiński, Rectifiability of every finite order for stationary integral varifolds, of the results it cites, and of the definitions they refer to.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%232a78d6'/%3E%3C/svg%3E">
+<!-- The script, the style and KaTeX are those of the DGPR atlas. -->
+<link rel="stylesheet" href="../../DPGPR2026/atlas/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../DPGPR2026/atlas/atlas.css">
+</head>
+<body>
+<header id="top">
+  <button id="home" class="sigil" title="Show the whole map (0)" aria-label="Show the whole map">Θ</button>
+  <div class="titles">
+    <h1>hor atlas</h1>
+    <p>Rocq statements of <i>Rectifiability of every finite order for stationary integral varifolds</i></p>
+  </div>
+  <nav>
+    <button id="btnIndex">Index</button>
+    <button id="btnMethod">Method</button>
+    <button id="btnTheme" title="Switch between light and dark">Theme</button>
+  </nav>
+</header>
+
+<div id="filters" role="group" aria-label="Filters">
+  <label class="field">Scope
+    <select id="scope">
+      <option value="all">Whole atlas</option>
+      <option value="proof">Proof of Theorem 1.1: the items and cited results it uses</option>
+      <option value="tree">Declarations of the account</option>
+      <option value="unused">Not used by the proof of Theorem 1.1</option>
+      <option value="princ">Items of the manuscript</option>
+    </select>
+  </label>
+  <fieldset class="checks" id="kinds">
+    <legend>Declarations</legend>
+    <label><input type="checkbox" data-kind="thm" checked><span class="mark thm"></span>lemmas and theorems</label>
+    <label><input type="checkbox" data-kind="def" checked><span class="mark def"></span>definitions</label>
+    <label><input type="checkbox" data-kind="sig" checked><span class="mark sig"></span>sealed signatures</label>
+    <label><input type="checkbox" data-kind="inst" checked><span class="mark inst"></span>structure instances</label>
+  </fieldset>
+  <fieldset class="checks" id="links">
+    <legend>Links of the selection</legend>
+    <label><input type="checkbox" data-link="s" checked><span class="stroke s"></span>statement refers to</label>
+    <label><input type="checkbox" data-link="p" checked><span class="stroke p"></span>proof uses</label>
+    <label><input type="checkbox" data-link="u" checked><span class="stroke u"></span>used by</label>
+  </fieldset>
+  <span id="count" aria-live="polite"></span>
+</div>
+
+<main>
+  <section id="viewport" aria-label="Map of declarations. Drag to pan, scroll to zoom, click a declaration to inspect it.">
+    <canvas id="map" tabindex="0"></canvas>
+    <div id="zoom">
+      <button id="zin" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button id="zout" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <button id="zfit" title="Whole map (0)" aria-label="Whole map">⤢</button>
+    </div>
+    <div id="tip" role="tooltip" hidden></div>
+  </section>
+  <div id="resizer" role="separator" aria-orientation="vertical" aria-controls="panel" tabindex="0"
+       aria-label="Width of the inspector" title="Drag to resize the inspector; double-click for the default width"></div>
+  <aside id="panel" aria-label="Inspector">
+    <div id="searchbox">
+      <input id="search" type="search" placeholder="Find a declaration: name or part of a name" autocomplete="off" spellcheck="false" aria-label="Find a declaration">
+      <kbd>/</kbd>
+      <ul id="results" hidden></ul>
+    </div>
+    <div id="content"></div>
+  </aside>
+</main>
+
+<dialog id="dlgIndex">
+  <header><h2>Index of declarations</h2><span id="indexCount"></span><button class="close" data-close>Close</button></header>
+  <div class="tablewrap"><table id="indexTable">
+    <thead><tr>
+      <th data-sort="n">Declaration</th><th data-sort="k">Kind</th><th data-sort="l">Library</th><th data-sort="f">File</th>
+      <th data-sort="ln" class="num">Line</th><th data-sort="os" class="num">Statement refers to</th>
+      <th data-sort="op" class="num">Proof uses</th><th data-sort="ub" class="num">Used by</th><th data-sort="pl" class="num">Proof lines</th>
+    </tr></thead><tbody></tbody></table></div>
+</dialog>
+
+<dialog id="dlgMethod">
+  <header><h2>Method and sources</h2><button class="close" data-close>Close</button></header>
+  <div class="prose">
+    <p>The atlas shows the Rocq declarations of the account <code>Kolasinski2026hor/blueprint/hor_statements.tex</code>:
+    the declarations of the subproject <b>Kolasinski2026hor</b> of the repository <code>math</code> which
+    formalise the numbered items of Kolasiński, <i>Rectifiability of every finite order for stationary integral
+    varifolds</i>; the declarations of other subprojects which formalise results cited in its sections 3–10 and to
+    which the code of Kolasinski2026hor refers; and every definition, record, signature and statement to which these
+    refer in their statements, down to the declarations of Rocq and MathComp. Lemmas used only in proofs are not
+    shown. The lists of declarations of the items and of the cited results are provisional; they are given in
+    section 2 of the account.</p>
+    <p id="methodCounts"></p>
+    <p><b>Extraction.</b> The Rocq compiler records the declaration denoted by every identifier of a source file. A reference in
+    the statement of a declaration (for a definition: in its body) gives a link <i>statement refers to</i>.
+    A link <i>proof uses</i> leads from the declaration of an item to the declaration of every item or cited result
+    which its proof reaches through lemmas of Kolasinski2026hor that formalise no item; these lemmas are not shown.
+    References through local abbreviations and section variables are followed. A section variable or hypothesis used
+    only in the proof of a lemma becomes a hypothesis of the lemma when the section closes; it is shown, with its
+    explanation, in the context of the lemma. A sealed module is one node: its
+    signature is the statement. Nothing is typed by hand; the code shown is the text of the sources with comments
+    removed, in the layout of the account, which differs from the source only in whitespace: each bracketed binder
+    of a header stands on a line of its own, and in a lemma or a theorem a line ends after each hypothesis.</p>
+    <p><b>Limits.</b> Structure instances that Rocq finds implicitly are not linked. A proof reference is what
+    the script names; lemmas found by automation or by canonical structures do not appear.</p>
+    <p><b>Map.</b> Position carries no metric meaning. Each file is a block. The files of Kolasinski2026hor are
+    grouped by the section of the manuscript whose items they formalise; the files of each other subproject form one
+    group; declarations of the Federer library are grouped by the section of Federer’s book named in their source
+    comment.</p>
+    <p><b>Explanations.</b> The declarations carry the explanations of the account, where they exist; they are
+    a reading of the code and are not checked by Rocq. Explanations written for the accounts of the
+    anisotropic Michael–Simon inequality and of the local boundedness theorem for <i>H</i>-systems are reused where
+    the code is the same. An explanation is a list: each item shows some lines of the code,
+    labelled by their line numbers, and explains them. A declaration of at most three lines is shown only in its
+    explanation. The context of a declaration, its section variables, hypotheses and local abbreviations, is
+    explained in the same way; its lines carry the numbers of the context box of the LaTeX file to which they
+    belong, and the line opening the enclosing section comes first. Other declarations show their source
+    comment.
+    The principal declaration of each formalised item of the manuscript carries three notes: its statement in
+    the notation of the manuscript, a comparison with the item, and the features of the encoding which bear on
+    its meaning. The results of other works cited by the manuscript have no such notes.</p>
+    <p><b>Article.</b> The button <i>Article</i> replaces the map by the manuscript, converted from its LaTeX source
+    by Pandoc; numbers and references are those of the LaTeX compilation, and the author’s marginal notes stand in
+    the text in red. A numbered item formalised by declarations of the atlas is marked when the pointer rests on it;
+    a click shows these declarations at the top of the inspector, with the explanation of the first. The address
+    <code>?item=9.25</code> opens the article at item 9.25, and <code>?article</code> opens the article.</p>
+  </div>
+</dialog>
+
+<script src="../../DPGPR2026/atlas/vendor/katex/katex.min.js"></script>
+<script src="../../DPGPR2026/atlas/macros.js"></script>
+<script src="macros-hor.js"></script>
+<script src="data.js"></script>
+<script src="article.js"></script>
+<script src="../../DPGPR2026/atlas/app.js"></script>
+</body>
+</html>

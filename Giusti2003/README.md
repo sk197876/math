@@ -239,9 +239,6 @@ transports the compact smooth tests with their actual gradients.
 uses the inverse scalar normalization of 10.7 to express the resulting
 gradient as a composition with the affine map.
 
-Run `make`, `make check`, or `make audit` from this folder. Build the latter with
-`make -C ../GT2001` before building this project.
-
 [BoundaryLaplaceCapMoments.v](theories/BoundaryLaplaceCapMoments.v)
 identifies the cap estimate for the actual global weak Hessian.
 [DirichletBallCampanatoHessian.v](theories/DirichletBallCampanatoHessian.v)

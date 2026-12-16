@@ -1,0 +1,67 @@
+%% key: MK2.DirichletLoneEstimate :: mk2_6_11_lone_estimate
+%% item: Lemma 6.11
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_6_11_lone_estimate@} reads
+    as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $1
+    \le d \le n$; the Rocq numbers \rc{n.+1} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$ and let $\Upsilon$ be the form of~\ref{@mk2_6_5_laplacian_form@}. There
+    is a~number~$\varepsilon$ with $0 < \varepsilon \le 1/2$ such that for every $0 \le \Lambda <
+    \infty$ there is a~number $\Gamma > 0$ with the following property. Whenever $a \in \R^d$, $0
+    < r < \infty$, $U = \oball ar$, $A : \R^d \to \bigodot^2 H$, $u : \R^d \to \R^{n-d}$, $g :
+    \R^d \to H$, $S \in \distr{U}{\R^{n-d}}$ and $0 \le L < \infty$ satisfy $rL \le \Lambda$,
+    \begin{gather}
+        u \in \VSobz{1,1}(U,\R^{n-d}) \text{ with the weak differential~$g$} \,, \qquad
+        S = T_{A;\R^d}(u) \text{ with $g$ in place of $\weakD u$} \,, \\
+        \|A(x) - \Upsilon\| \le \varepsilon \quad \text{for $\LM^d$ almost all $x \in U$} \,, \qquad
+        \|A(x) - A(y)\| \le L |x - y| \quad \text{for $x, y \in U$} \,,
+    \end{gather}
+    then
+    \begin{displaymath}
+        \norm{u}{1}{U} \le \Gamma r \norm{S}{-1,1}{U} \,.
+    \end{displaymath}
+    Here $u \in \VSobz{1,1}(U,\R^{n-d})$ with the weak differential~$g$ is the
+    definition~\ref{@mk2_6_16_vector_w1p_zero_trace@} with $p = 1$: the pair $(u,g)$ satisfies the
+    definition~\ref{@mk2_6_2_vector_w1p@} with $p = 1$, and for every $\delta > 0$ there is $\theta
+    \in \dspace{U}{\R^{n-d}}$ with $\norm{\theta - u}{1}{U} + \norm{\uD\theta - g}{1}{U} <
+    \delta$. The relation $S = T_{A;\R^d}(u)$ is that of~\ref{@mk2_6_2_T_action@}, the number
+    $\norm{S}{-1,1}{U}$ is that of~\ref{@mk2_6_6_negative_norm@} with $i = 0$ and $q = \infty$,
+    and $\|\Xi\|$ is the norm of~\cite[1.10.5]{Federer1969} relative to the norm of the inner
+    product of~\cite[1.7.9]{Federer1969} on~$H$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.11]{Kolasinski2026hor} assumes $U$, $A$, $T_A$ as
+    in~\cite[6.2]{Kolasinski2026hor}, $U = \oball ar$, $u \in \VSobz{1,1}(U,\R^{n-d})$ and $\Lip A
+    < \infty$, and asserts the existence of $0 < \varepsilon \le 1/2$ depending only on $n$
+    and~$d$, and for every $0 \le \Lambda < \infty$ of $\Gamma > 0$ depending only on $n$, $d$
+    and~$\Lambda$, such that $\norm{u}{1}{U} \le \Gamma r \norm{T_A(u)}{-1,1}{U}$ whenever
+    $\|A(x) - \Upsilon\| \le \varepsilon$ almost everywhere and $r \Lip A \le \Lambda$. The Rocq
+    statement differs from it in the following respects.
+
+    The dimension~$d$ is at least~$1$; the manuscript does not exclude $d = 0$, where the
+    statement is void. The condition $r \Lip A \le \Lambda$ is stated with a~Lipschitz
+    constant~$L$ of~$A$ on~$U$ with $rL \le \Lambda$, which is equivalent. The measurability and
+    local boundedness of~$A$ required in~\cite[6.2]{Kolasinski2026hor} are not assumed; they
+    follow on~$U$ from the Lipschitz condition. The distribution $T_A(u)$ is a~given
+    distribution~$S$ with $S = T_{A;\R^d}(u)$; since $\R^d \cap U = U$, this is $T_A(u)$ on~$U$.
+    The order of the quantifiers is that of the manuscript, so $\varepsilon$ depends only on
+    $d$ and $n-d$ (and on the field~\rc{R}), and $\Gamma$ only on these and~$\Lambda$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The conclusion is an~inequality of extended real numbers: $\norm{S}{-1,1}{U}$ is
+    a~supremum in~$\overline{\R}$, so the inequality holds trivially when it is $+\infty$, and
+    $\norm{u}{1}{U}$ is the real number of `finite_total_scalar_lp_norm`, finite since $|u| \in
+    \Lp{1}(\LM^d \restrict U)$. The constants are existential: $\varepsilon$ is chosen first,
+    then $\Gamma$ for each~$\Lambda$, and both precede the universal quantifiers over $a$, $r$,
+    $A$, $u$, $g$, $S$ and~$L$.
+
+    The maps $A$, $u$ and~$g$ are total functions on~$\R^d$; only their values on~$U$ enter the
+    hypotheses and the conclusion. The weak differential of~$u$ is the given field~$g$, which
+    serves both in the zero trace condition and in the action~$T_{A;\R^d}$. The ball~$U$ is the
+    predicate $|x - a| < r$, and its openness is an~argument of the theorem. The norm $\|\Xi\|$
+    is `symmetric_operator_norm`; with respect to the Euclidean norm of~$H$ the form~$\Upsilon$
+    has norm at most~$1$.
+\end{miniremark}

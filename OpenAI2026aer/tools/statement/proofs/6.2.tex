@@ -1,0 +1,67 @@
+%% proof: 6.2
+%% decls: OpenAI2026aer.FluxUniform :: aer_lemma_6_2
+The proof of~\ref{@aer_lemma_6_2@} is a uniform choice of constants around the physical-chart
+estimate `aer_flux_at_chart`. It first uses `aer_contact_base_metric` to obtain a dimensional
+constant $A_0 \ge 2$ and the associated chart comparison. The declaration
+`aer_patch_count_constants` then supplies the comparison-patch constants, and
+`aer_lemma_2_7_chart` supplies the constants and configuration law for a fixed chart. These
+choices include the cutoff parameter $1/2$, the normal-clipping parameter $1/128$, and the
+fixed configuration count $q$. They determine the area, mass and comparison losses before any
+power of the band parameter is selected.
+
+The moment exponent $p$ comes from `aer_flux_moment_range`: it satisfies $2<p \le 3$ and
+$m(1/2-1/p)<1$. With $A_1=80(40m+1)$, an Archimedean choice gives an integer $i$ satisfying
+$40A_1^2 \le i$. Another Archimedean choice, `aer_flux_exponent`, gives $i_1$ such that
+\begin{displaymath}
+    (d+10) \le (p-2)i_1 \,, \qquad d=7(i+6) \,.
+\end{displaymath}
+The strict inequality $p>2$ makes this choice possible and is subsequently used to offset the
+loss in the higher moment. The local lemma `aer_flux_degree` chooses $i_2$ larger than $1$, $m$
+and $K_1-2+m$. The exponent in the final dense-cube threshold is then fixed as
+$k_0=2i_1+16$, before $\varepsilon$ is quantified.
+
+After $\varepsilon \in (0,1]$ has been fixed, `aer_flux_band_plan` chooses $b>1$. Its inputs
+are the dimensional volume bounds, the area and configuration losses, the run exponents and
+the two integers just chosen. For every $B_1 \ge b$, it produces `aer_flux_band_prices`, a
+package of numerical estimates for $L=B_1^\varepsilon$. These comparisons include boundedness
+and positivity of the window $M=(80\log L)^{1/2}$, the polynomial dilation allowances, the
+Gaussian peak and tail prices, and the smallness of the remaining errors relative to powers
+of $L$. No comparison with an individual contact is needed for these choices.
+
+The final invocation, `aer_flux_at_chart`, supplies the mathematical input to
+`aer_flux_physical`. It derives metric and normal-frame bounds on the physical chart,
+transports the compact patch to unit coordinates, and obtains the separation rooms and the
+Lipschitz projection estimate. At the dilation $J_0=A_1M$, `aer_flux_run_bounds` converts the
+future-envelope estimate into three facts: the comparison ball remains in the available room,
+its mass is bounded by $L\delta s^m$, and the tilt at the doubled scale has the required
+fixed-power dilation bound. The radius lemmas place the physical ball in the unit chart.
+Separately, `aer_contact_mass_variation_order` and `aer_flux_area_order` give the projected-mass
+estimate in which the mass defect has not been discarded.
+
+The higher-moment input is constructed by `aer_flux_patch_height` inside
+`aer_flux_band_control`. It combines the configuration at the enlarged ball, matching of list
+entries, the curvature and transition prices, and the Gaussian summation window. The result is
+exactly the kind of polynomial dilation bound used in the manuscript before its annular
+summation. Next `aer_flux_witness_control` expands `aer_excess_flux_witness` into the varifold
+and weight integrals, transfers the higher moment to a majorant over the enlarged region, and
+prepares the tilt integrals at scales $s$ and $2s$.
+
+For each admissible cube, the union $H$ of dense descendants is formed first. The volume
+comparison gives a small upper bound for $|H|$; inclusion of $\mu$ in the projected-mass order
+yields the corresponding estimate for projected mass, not merely volume. The pointwise
+Cauchy--Schwarz inequality $F^2 \le U\,\mathrm{tilt}$ from the flux witness separates the flux
+on the remaining set from the exceptional flux. On the exceptional part, the higher moment with
+$p>2$ offsets the threshold losses through the choice of $i_1$. Gaussian window comparisons
+control the remote flux and tilt tails. On the complement of $H$, Cauchy--Schwarz and the
+second-moment bound give a lower bound for its mass. The numerical lemmas then arrange this
+bound as a fraction $L^{-10}$ of the mass of the whole cube and simultaneously give the two
+density estimates. Thus the chart half of the argument follows the manuscript's flux,
+higher-moment and exclusion route, while moving all transport and measurability details into
+named declarations.
+
+The top-level theorem does not itself repeat these integral calculations: its new contribution
+is to choose $k_0$ independently of $\varepsilon$ and then a uniform $b$ after $\varepsilon$.
+The downstream declaration `aer_grid_from_path_uniform` applies the resulting cube estimate at
+every scale supplied by~\cite[Lemma~6.1]{OpenAI2026}, feeding the grid construction that
+supplies the payment condition needed for~\cite[Lemma~6.3]{OpenAI2026} and, eventually, the contradiction
+completing~\cite[Theorem~3.1]{OpenAI2026}.

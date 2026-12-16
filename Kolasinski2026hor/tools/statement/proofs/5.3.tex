@@ -1,0 +1,20 @@
+%% proof: 5.3
+%% decls: MK2.ConvexGraphLemma :: mk2_5_3_convex_reach
+The Rocq proof first extends~$v$ to a map of class~$2$ on an open neighbourhood of~$C$, whose
+derivatives at the points of~$C$ form a jet in the sense of~\ref{@mk2_closed_graph_jet@}; the bound
+$\| \uD^2 v(x) \| \leq \Delta$ is stated for these jets. The two parts are then the step theorems
+`mk2_5_3_convex_graph_unique` and `mk2_5_3_compact_convex_graph_reach`. The first display, the
+splitting of $|y - w(x)|^2$, is `mk2_orthogonal_graph_splitting`.
+
+Part~(a) checks strict convexity along segments instead of through the Hessian on~$\R^d$. For
+$x, z \in C$ with $x \neq z$, the function $[ t \mapsto F((1-t)x + tz) ]$ is differentiated twice
+(`mk2_squared_residual_curve_jet`, `mk2_differential_along_line`); its second derivative
+is~(1) with $u = z - x$, hence positive for $0 < t < 1$. A real function with a positive second
+derivative on $\{ t : 0 < t < 1 \}$ lies strictly below its chords
+(`mk2_5_3_strict_scalar_chord`). Two distinct nearest points would give two distinct minimisers
+of~$F$, which contradicts this inequality.
+
+Part~(b) follows the manuscript. A nearest point exists by compactness. The estimate of $|q(y) -
+v(x)|$ allows part~(a), and the lower bound of the reach follows from the definitions of the
+distance and of~$\reach(M)$ in~\cite[4.1]{Federer1959}, formalised in the Federer1959 subproject
+(`federer1959_reach_lower`).

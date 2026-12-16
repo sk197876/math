@@ -1,0 +1,242 @@
+
+@@ MK2.FullDimensionalWeightConstancy :: mk2_10_8_full_local_weight_constancy
+> Theorem mk2_10_8_full_local_weight_constancy
+A~step of the proof of~\cite[10.8]{Kolasinski2026hor} in the case $d = \adim$: near every
+point of~$U$ the weight of a~stationary $\adim$~dimensional varifold in~$U$ is a~constant multiple
+of the Lebesgue measure. Here $n$ stands for $\adim = d$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^n$.
+
+> (V : set (@metric_subset R GB ((@grassmann_bundle_point R n n) @^-1` U)) -> \bar R) :
+The function~$V$ assigns an~extended real number to every subset of the preimage of~$U$ under
+the projection `grassmann_bundle_point` of $\R^n \times \pgrass{n}{n}$ onto~$\R^n$, that is, of $U
+\times \pgrass{n}{n}$, regarded as a~type by `metric_subset`. The type `\bar R` is the extended
+real line.
+
+> open U ->
+The set~$U$ is open.
+
+> allard_local_varifold V ->
+The function~$V$ is a~Radon measure over $U \times \pgrass{n}{n}$, by `allard_local_varifold`;
+thus $V \in \Var{n}(U)$ in the sense of~\cite[3.1]{Allard1972}.
+
+> (@allard_local_total_first_variation R n n U V U = 0)%E ->
+The total variation $\|\delta V\|(U)$ of the first variation of~$V$, given by
+`allard_local_total_first_variation`, is zero; that is, $\delta V = 0$. The scope \rc{\%E} reads
+the equation in the extended real numbers.
+
+> forall a, U a ->
+For every point $a \in U$,
+
+> exists (G : set X) (c : R),
+> [ /\ open G, G a, G `<=` U, 0 <= c &
+> forall A, A `<=` G -> local_varifold_weight V A = (c%:E * L A)%E ].
+there exist an~open set~$G$ with $a \in G \subseteq U$ and a~number $c \ge 0$ such that
+\begin{displaymath}
+    \|V\|(A) = c \, \LM^n(A) \quad \text{whenever $A \subseteq G$} \,;
+\end{displaymath}
+here `local_varifold_weight V` is the weight $\|V\|$, a~measure over~$\R^n$, and \rc{c\%:E} is~$c$
+as an~extended real number. The notation \rc{[ /\textbackslash{} ... \& ... ]} is the conjunction
+of its members.
+
+@@ MK2.FullDimensionalWeightConstancy :: mk2_10_8_full_dimensional_support
+> Theorem mk2_10_8_full_dimensional_support
+The case $d = \adim$ of~\cite[10.8]{Kolasinski2026hor}, in a~stronger form: the set $U \cap
+\spt \|V\|$ is open, it is an~$n$~dimensional submanifold of class~$\infty$, and it carries~$\|V\|$.
+Integrality of~$V$ is not assumed.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^n$.
+
+> (V : set (@metric_subset R GB ((@grassmann_bundle_point R n n) @^-1` U)) -> \bar R) :
+The function~$V$ assigns an~extended real number to every subset of $U \times \pgrass{n}{n}$, as
+in `mk2_10_8_full_local_weight_constancy`.
+
+> open U ->
+The set~$U$ is open.
+
+> allard_local_varifold V ->
+The function~$V$ is a~varifold in~$U$, $V \in \Var{n}(U)$.
+
+> (@allard_local_total_first_variation R n n U V U = 0)%E ->
+The varifold~$V$ is stationary in~$U$: $\|\delta V\|(U) = 0$.
+
+> let S := measure_support (local_varifold_weight V) `&` U in
+The set~$S$ is $U \cap \spt \|V\|$, where `measure_support` gives the support of a~measure
+\cite[2.2.1]{Federer1969} and `local_varifold_weight V` is the weight~$\|V\|$, a~measure
+over~$\R^n$.
+
+> [ /\ open S, @is_euclidean_smooth_submanifold R n n S &
+> measure_almost_everywhere (local_varifold_weight V) S ].
+The conclusion states that $S$ is open, that it is an~$n$~dimensional submanifold of~$\R^n$ of
+class~$\infty$ in the sense of `is_euclidean_smooth_submanifold`, and that $\|V\|(\R^n \without S)
+= 0$, by `measure_almost_everywhere`.
+
+@@ MK2.FullDimensionalWeightConstancy :: mk2_1_1_full_dimensional_support
+> Corollary mk2_1_1_full_dimensional_support
+Theorem~1.1 of~\cite[1.1]{Kolasinski2026hor} in the case $d = \adim$. Integrality of~$V$ is not
+assumed in this case.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^n$.
+
+> (V : set (@metric_subset R GB ((@grassmann_bundle_point R n n) @^-1` U)) -> \bar R) :
+The function~$V$ assigns an~extended real number to every subset of $U \times \pgrass{n}{n}$, as
+in `mk2_10_8_full_local_weight_constancy`.
+
+> open U -> allard_local_varifold V -> (@allard_local_total_first_variation R n n U V U = 0)%E ->
+The set~$U$ is open, $V \in \Var{n}(U)$, and $\|\delta V\|(U) = 0$.
+
+> let S := measure_support (local_varifold_weight V) `&` U in
+The set~$S$ is $U \cap \spt \|V\|$, as in `mk2_10_8_full_dimensional_support`.
+
+> (forall k alpha, (0 < k)%N -> 0 < alpha -> alpha < 1 ->
+> @mk2_has_countable_manifold_cover R n n (fun A => @mk2_is_holder_submanifold R n n A k alpha) S) /\
+For every positive integer~$k$ and every $0 < \alpha < 1$ the set~$S$ is
+$(\HM^n,n)$~rectifiable of class~$(k,\alpha)$: by `mk2_has_countable_manifold_cover`, $\HM^n$
+almost all of~$S$ is covered by countably many $n$~dimensional submanifolds of class~$(k,\alpha)$
+in the sense of `mk2_is_holder_submanifold`. The scope \rc{\%N} reads $0 < k$ in the natural
+numbers.
+
+> @mk2_has_countable_manifold_cover R n n (@is_euclidean_smooth_submanifold R n n) S.
+Moreover, $S$ is $(\HM^n,n)$~rectifiable of class~$\infty$: $\HM^n$ almost all of~$S$ is covered by
+countably many $n$~dimensional submanifolds of class~$\infty$.
+
+@@ MK2.FullDimensionalWeightConstancy :: mk2_10_14_full_dimensional_weight_cover
+> Corollary mk2_10_14_full_dimensional_weight_cover
+The second conclusion of~\cite[10.14]{Kolasinski2026hor} in the case $d = \adim$: the weight
+$\|V\|$ is carried by a~countable union of $n$~dimensional submanifolds of class~$\infty$.
+Integrality of~$V$ is not assumed.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^n$.
+
+> (V : set (@metric_subset R GB ((@grassmann_bundle_point R n n) @^-1` U)) -> \bar R) :
+The function~$V$ assigns an~extended real number to every subset of $U \times \pgrass{n}{n}$, as
+in `mk2_10_8_full_local_weight_constancy`.
+
+> open U -> allard_local_varifold V -> (@allard_local_total_first_variation R n n U V U = 0)%E ->
+The set~$U$ is open, $V \in \Var{n}(U)$, and $\|\delta V\|(U) = 0$.
+
+> exists C : set (set X), countable C /\ (forall A, C A -> @is_euclidean_smooth_submanifold R n n A) /\
+> measure_almost_everywhere (local_varifold_weight V) (\bigcup_(A in C) A).
+There exists a~countable family~$C$ of subsets of~$\R^n$, each an~$n$~dimensional submanifold of
+class~$\infty$, such that $\|V\|(\R^n \without \bigcup C) = 0$. The notation
+\rc{\textbackslash{}bigcup\_(A in C) A} is the union of the members of~$C$.
+
+@@ ctx MK2.MainTheorem :: 1
+> Section MainTheorem.
+The section~\rc{MainTheorem} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $n$
+and~$m$ are natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for $\R^n \times \pgrass{n}{m}$, the space over which
+$m$~dimensional varifolds in~$\R^n$ are measures, by `grassmann_bundle`.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,T) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Variable U : set X.
+The set~`U` is a~subset of~`X`.
+
+> Variable V : set (@metric_subset R GB (pi @^-1` U)) -> \bar R.
+The function~$V$ assigns an~extended real number to every subset of the preimage of~$U$ under
+`pi`, that is, of $U \times \pgrass{n}{m}$, regarded as a~type by `metric_subset`. A~Radon measure
+of this kind is an~$m$~dimensional varifold in~$U$~\cite[3.1]{Allard1972}.
+
+> Local Notation S := (measure_support (local_varifold_weight V) `&` U).
+The abbreviation `S` stands for $U \cap \spt \|V\|$. Here `local_varifold_weight V` is the
+weight~$\|V\|$, a~measure over~$\R^n$, and `measure_support` gives its support
+\cite[2.2.1]{Federer1969}.
+
+
+@@ MK2.MainTheorem :: mk2_1_1
+> Theorem mk2_1_1 :
+Theorem~1.1 of~\cite[1.1]{Kolasinski2026hor}, with $\adim = n$ and $d = m$: if $U \subseteq
+\R^n$ is open and $V \in \IVar{m}(U)$ satisfies $\delta V = 0$, then $\spt \|V\|$ is
+$(\HM^m,m)$~rectifiable of class~$(k,\alpha)$ for every $k \in \natp$ and $0 < \alpha < 1$, and of
+class~$\infty$. The weight is a~measure over~$\R^n$, so its support may meet $\Bdry U$; the
+intersection with~$U$ in the abbreviation~`S` gives the support of the manuscript, taken in~$U$.
+
+> (m <= n)%N ->
+The dimensions satisfy $m \le n$, read in the natural numbers by \rc{\%N}; the manuscript
+assumes $d \le \adim$ tacitly.
+
+> open U ->
+The set~$U$ is open.
+
+> is_local_integral_varifold V ->
+The function~$V$ is an~integral varifold, $V \in \IVar{m}(U)$, by `is_local_integral_varifold`.
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+The varifold~$V$ is stationary: $\|\delta V\|(U) = 0$, by `allard_local_total_first_variation`.
+
+> (forall k (alpha : R), (0 < k)%N -> 0 < alpha < 1 ->
+> @mk2_has_countable_manifold_cover R n m (fun B => @mk2_is_holder_submanifold R n m B k alpha) S) /\
+First conclusion: for every positive integer~$k$ and every real number $0 < \alpha < 1$, $\HM^m$
+almost all of~$S$ is covered by countably many $m$~dimensional submanifolds of~$\R^n$ of
+class~$(k,\alpha)$, the sets satisfying `mk2_is_holder_submanifold`; the cover is given by
+`mk2_has_countable_manifold_cover`. The term \rc{0 < alpha < 1} is the conjunction of $0 < \alpha$
+and $\alpha < 1$.
+
+> @mk2_has_countable_manifold_cover R n m (@is_euclidean_smooth_submanifold R n m) S.
+Second conclusion: $\HM^m$ almost all of~$S$ is covered by countably many $m$~dimensional
+submanifolds of~$\R^n$ of class~$\infty$ (`is_euclidean_smooth_submanifold`).
+
+@@ MK2.ZeroDimensionalSupport :: mk2_10_8_zero_dimensional_support
+> Theorem mk2_10_8_zero_dimensional_support :
+The case $d = 0$ of~\cite[10.8]{Kolasinski2026hor}, in a~stronger form: the set $U \cap \spt
+\|V\|$ is countable and is the union of countably many $0$~dimensional submanifolds of
+class~$\infty$. Stationarity of~$V$ is not assumed.
+
+> open U ->
+The set~$U$ is open.
+
+> is_local_integral_varifold V ->
+The function~$V$ is a~$0$~dimensional integral varifold in~$U$, by `is_local_integral_varifold`.
+
+> countable S /\ exists C : set (set X),
+> countable C /\ (forall A, C A -> @is_euclidean_smooth_submanifold R n 0 A) /\
+> (\bigcup_(A in C) A) = S.
+The set~$S$ is countable, and there exists a~countable family~$C$ of $0$~dimensional
+submanifolds of~$\R^n$ of class~$\infty$ whose union equals~$S$.
+
+@@ MK2.ZeroDimensionalSupport :: mk2_10_8_zero_dimensional_finite_class
+> Corollary mk2_10_8_zero_dimensional_finite_class k :
+> open U -> is_local_integral_varifold V -> has_countable_submanifold_measure_cover 0 k S.
+The case $d = 0$ of the first conclusion of~\cite[10.8]{Kolasinski2026hor}: for every natural
+number~$k$, if $U$ is open and $V$ is a~$0$~dimensional integral varifold in~$U$, then $\HM^0$
+almost all of~$S$ is covered by countably many $0$~dimensional submanifolds of~$\R^n$ of
+class~$k$, by `has_countable_submanifold_measure_cover`. Stationarity is not assumed.
+
+@@ MK2.ZeroDimensionalSupport :: mk2_1_1_zero_dimensional_support
+> Corollary mk2_1_1_zero_dimensional_support :
+> open U -> is_local_integral_varifold V ->
+> (forall k alpha, (0 < k)%N -> 0 < alpha -> alpha < 1 ->
+> @mk2_has_countable_manifold_cover R n 0 (fun A => @mk2_is_holder_submanifold R n 0 A k alpha) S) /\
+> @mk2_has_countable_manifold_cover R n 0 (@is_euclidean_smooth_submanifold R n 0) S.
+Theorem~1.1 of~\cite[1.1]{Kolasinski2026hor} in the case $d = 0$, without the hypothesis of
+stationarity: if $U$ is open and $V$ is a~$0$~dimensional integral varifold in~$U$, then for every
+positive integer~$k$ and every $0 < \alpha < 1$ the set~$S$ is covered, up to an~$\HM^0$ null set,
+by countably many $0$~dimensional submanifolds of class~$(k,\alpha)$, and also by countably many of
+class~$\infty$.
+
+@@ MK2.ZeroDimensionalSupport :: mk2_10_8_zero_dimensional_weight_cover
+> Corollary mk2_10_8_zero_dimensional_weight_cover k :
+> open U -> is_local_integral_varifold V ->
+> exists C : set (set X), countable C /\ (forall A, C A -> @is_euclidean_submanifold R n 0 k A) /\
+> measure_almost_everywhere (local_varifold_weight V) (\bigcup_(A in C) A).
+The case $d = 0$ of the second conclusion of~\cite[10.8]{Kolasinski2026hor}, without the
+hypothesis of stationarity: for every natural number~$k$, if $U$ is open and $V$ is
+a~$0$~dimensional integral varifold in~$U$, then $\|V\|$ is carried by the union of a~countable
+family~$C$ of $0$~dimensional submanifolds of~$\R^n$ of class~$k$ (`is_euclidean_submanifold`).
+

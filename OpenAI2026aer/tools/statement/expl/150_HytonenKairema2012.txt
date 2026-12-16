@@ -1,0 +1,31 @@
+
+@@ HytonenKairema2012.AdjacentGridCover :: hk_grid_cube
+> Definition hk_grid_cube
+The half-open cube $s ( [0,1)^n + j \pm t/3 )$ of side~$s$ in~$\R^n$, with the integer
+translation $j \in \Z^n$ and the shift $\pm t/3$, $t \in \Z^n$. With $s = 2^{-k}$, the sign
+$(-1)^k$ and $t \in \{0,1,2\}^n$ these are the cubes $2^{-k} ( [0,1)^n + m + (-1)^k t' )$, $m \in
+\Z^n$, of the adjacent dyadic systems $\mathscr{D}^{t'}$ with $t' \in \{0, 1/3, 2/3\}^n$
+of~\cite[p.~2]{HytonenKairema2012}.
+
+> (n : nat)
+The dimension~$n$ is a~natural number.
+
+> (s : R)
+The side length~$s$ is a~real number.
+
+> (positive_shift : bool)
+The boolean `positive_shift` selects the sign~$e$ of the shift: $e = 1$ if it is \rc{true}, and
+$e = -1$ otherwise.
+
+> (j t : 'I_n -> int) : set (R_n R n) :=
+The families $j$ and~$t$ assign an~integer to every coordinate index; the value is a~subset
+of~$\R^n$.
+
+> [set x | forall i : 'I_n,
+> let e : R := if positive_shift then 1 else -1 in
+> let a := s * ((j i)%:~R + e * (t i)%:~R / 3) in
+> a <= x i < a + s].
+The set consists of the points $x \in \R^n$ with $a_i \le x_i < a_i + s$ for every coordinate
+index~$i$, where $a_i = s ( j_i + e \, t_i / 3 )$; the term \rc{(j i)\%:\~{}R} is the
+integer~$j_i$ as a~real number.
+

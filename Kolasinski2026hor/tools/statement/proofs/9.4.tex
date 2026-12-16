@@ -1,0 +1,19 @@
+%% proof: 9.4
+%% decls: MK2.ComparisonDerivativeSuperlevels :: mk2_9_4_comparison_derivative_superlevels, MK2.ComparisonVarifoldMoment :: mk2_9_4_comparison_varifold_moment
+The theorem~\ref{@mk2_9_4_comparison_derivative_superlevels@} takes as hypotheses the superlevel
+estimate of~\cite[9.3]{Kolasinski2026hor} and the existence, at almost all points of~$A$, of the
+approximate affine model of~$k$ and of the approximate differentials of $g$ and~$h$; the manuscript
+derives these from~\cite[3.1.7]{Federer1969} and~\cite[9.3]{Kolasinski2026hor}. The two inequalities
+of~(1) are `mk2_9_4_comparison_derivative_bounds`, which applies the formalisation
+of~\cite[Lemma~7.5(2)]{KolasnskiMenne} in the KolasinskiMenne2017 subproject to the distance
+from~$Q \boldsymbol{[} 0 \boldsymbol{]}$ and to the components of~$\boldsymbol{\eta}_Q$. Only the
+weaker bound $\| \ap \uD g(a) \| \leq \| \ap \operatorname{A} k(a) \|$ is used afterwards, since the assertion
+concerns the maximum of the two norms.
+
+For the integral inequality, the theorem~\ref{@mk2_9_4_comparison_varifold_moment@} assumes the
+superlevel estimate. In `mk2_9_4_projected_moment_comparison` the Lebesgue measure of the image
+under~$p$ of each superlevel set of~$\psi$ is bounded by its Hausdorff measure, since $\Lip p \leq
+1$, and the integration over~$s$ is `mk2_9_4_integral_comparison_from_superlevels`. The passage to
+the varifold $\var{d}(N)$ uses the integration formula of~\cite[3.5]{Allard1972}, formalised in the
+Allard1972 subproject (`set_varifold_integral`), together with the existence of the approximate
+tangent plane at $\HM^{d}$~almost all points of~$N$.

@@ -1,0 +1,64 @@
+%% proof: 2.9
+%% decls: OpenAI2026aer.GaussianIdentity :: aer_lemma_2_9
+In the formal counterpart of~\cite[Lemma~2.9]{OpenAI2026}, the outer proof begins before fixing the centre and scale. It applies
+`aer_chart_variation_exists` to construct the coordinate measures, their Radon structures and the
+total variation $\rho$ of the signed mass excess $M$. This is important for the subsequent
+algebra: the differentiation of the Gaussian moment and the first-variation error must use the
+same measures at every radius. Once these objects have been exhibited, the proof specialises
+`aer_gaussian_identity_proof` to the centre $x$, scale $s$, cut-off data and support height bound
+$t$.
+
+The internal proof first uses `aer_gaussian_bundle_integrals` to obtain real values for the tilt,
+radial, bulk and cut-off integrals. Continuous compactly supported chart probes and continuity of
+the tilt and reference weight establish summability on the Grassmann bundle. Subtracting the tilt
+integral from the radial integral gives the stress integral, so these four real numbers are not
+independent formal placeholders. Separate arguments establish nonnegativity of the integrated
+weights over the error measure and of the integrals against $\rho$.
+
+The central inequality comes from `aer_gaussian_measure_balance`. It constructs a tangent field
+whose coordinate components are $M(y)(\chi(y)(y-x)G_s(y-x))$, using
+`aer_lifted_gaussian_exists`. The field is of class $1$, vanishes off the chart and is tangent to
+$S$. The chart metric and frame comparisons bound its length, divergence and tilt contraction by
+the Gaussian and its second radial moment. On the transition region, the derivative of $\chi$
+contributes the majorant $\eta$.
+
+Next `aer_gaussian_stationarity` applies stationarity to this lifted field and separates the
+stress, bulk and cut-off terms. Independently, `aer_gaussian_divergence_mass` compares the signed
+divergence integral with $M$. Subtracting the reference mass before this comparison prevents the
+background volume from being charged to the geometric error. The resulting two inequalities are
+combined by `aer_gaussian_combined_error` into a bound on the logarithmic scale derivative of the
+signed Gaussian moment plus the tilt-minus-radial integral. Written without the auxiliary error
+terms, this is the manuscript's identity
+\begin{displaymath}
+    \dot M_s=-D_s+R_s\,.
+\end{displaymath}
+The formal proof does not discard the other terms: it keeps one bulk term involving $W_s^\chi$
+and one transition term involving $W_s^\eta$, both integrated over the tilt and reference-weight
+measure and over $\rho$.
+
+The algebraic declaration `aer_gaussian_balance` then splits the discrepancy into $\mathcal E_s$
+and $\mathcal T_s$. After applying the product rule to $A(s)=s^2jM_s$, its identity rearranges
+exactly
+\begin{displaymath}
+    s^2j(2M_s+\dot M_s)=s^2j(2M_s-D_s)+s^2jR_s+\mathcal E_s+\mathcal T_s\,,
+    \qquad j=l^{-m}\,.
+\end{displaymath}
+The geometric coefficient combines the curved tensor
+factor with the coordinate deviation terms. If $d\le B_0l$,
+`aer_gaussian_combined_factor` bounds it by $c(B_0)(l+t)$, where $t$ is the available physical
+height bound on the support. The coefficient of the transition term is $4n+12$. This separation
+is why the flat case can assert $\mathcal E_s=0$ without pretending that the cut-off term also
+vanishes.
+
+Finally `aer_gaussian_mass_derivative` differentiates the signed Radon integral under the scale
+parameter. Both projected measures are treated with the same compactly supported Gaussian probe;
+linearity then differentiates their signed combination. The product rule for $s^2jM_s$ and the
+curve derivative at fixed $s$ convert the displayed derivative into a derivative with respect to
+$\log s$. The remaining steps only scale the integral values and assemble their bounds, including
+the zero geometric coefficient when `curved = false` and $d=0$.
+
+Relative to the manuscript, this is the same use of the field $(y-x)G_s$ and the same contraction
+of its derivative, supplemented by explicit coordinate lifts, measurability, finite integral
+witnesses and separate cut-off errors. The Rocq proof states the geometric estimates in terms of
+these majorant integrals rather than immediately rewriting them with a final exponential tail
+bound.

@@ -1,0 +1,783 @@
+
+@@ ctx MK2.BendingCurveProjection :: 1
+> Section BendingCurveProjection.
+The section~\rc{BendingCurveProjection} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+
+@@ MK2.BendingCurveProjection :: mk2_transverse_projection
+> Definition mk2_transverse_projection
+The linear map $\mathbf{1}_{\R^n} - [ x \mapsto (x \bullet u) u ]$ of~$\R^n$ into itself. For
+$|u| = 1$ it is the orthogonal projection~$S_\natural$ onto $S = \{ y : u \bullet y = 0 \}$ of
+Lemma~3.9 of the manuscript, \cite[3.9]{Kolasinski2026hor}.
+
+> (u : E) : Hom E E :=
+For $u \in \R^n$ the value is a~linear map of~$\R^n$ into itself.
+
+> hom_identity E - euclidean_rank_one_hom u u.
+The identity `hom_identity E` minus the rank one map `euclidean_rank_one_hom u u`, which is $[ x
+\mapsto (x \bullet u) u ]$.
+
+@@ ctx MK2.HeightClassOneStationarity :: 1
+> Section HeightClassOneStationarity.
+The section~\rc{HeightClassOneStationarity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+
+@@ MK2.HeightClassOneStationarity :: mk2_height_extend_differential
+> Definition mk2_height_extend_differential
+A~field of linear maps defined on~$G$, extended by~$0$ to all of~$\R^n$; it serves the test fields
+of the first variation in~\cite[4.8]{Kolasinski2026hor}.
+
+> (G : set X)
+The set~$G$ is a~subset of~$\R^n$.
+
+> (D : X -> H) x : H :=
+The map~$D$ assigns to each point a~linear map of~$\R^n$ into itself; for $x \in \R^n$ the value
+is a~member of $\Hom(\R^n,\R^n)$.
+
+> if `[<G x>] then D x else 0.
+The value is $D(x)$ if $x \in G$ and $0$ otherwise.
+
+@@ ctx MK2.HeightCylinderGeometry :: 1
+> Section HeightCylinderGeometry.
+The section~\rc{HeightCylinderGeometry} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation E := (inner_metric_space hP).
+The abbreviation `E` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation G := (projection_grassmann R n m).
+The abbreviation `G` stands for $\pgrass{n}{m}$, the set of the orthogonal projections of~$\R^n$
+of trace~$m$ regarded as a~metric space, given by `projection_grassmann`.
+
+> Local Notation ident := (hom_of_linear (linear_id X)).
+The abbreviation `ident` stands for the identity map of~`X` as a~member of `Hom`.
+
+> Local Notation pc q := (ident-set_val q).
+The abbreviation `pc q` stands for $\mathbf{1} - q$: for an~orthogonal projection $q = \project{T}$
+it is $\perpproject{T}$; `set_val` gives~$q$ as a~linear map.
+
+
+@@ MK2.HeightCylinderGeometry :: mk2_closed_cylinder
+> Definition mk2_closed_cylinder
+The closed cylinder $\cylinder{T}{a}{r}{s} = \{ z : |\project{T}(z - a)| \le r, |\perpproject{T}(z
+- a)| \le s \}$ of section~2 of the manuscript, \cite[section~2]{Kolasinski2026hor}, after
+\cite[section~1]{Menne2012a}. The plane~$T$ is given by its orthogonal projection~$q$.
+
+> (q : G)
+The member~$q$ of $\pgrass{n}{m}$ is the orthogonal projection $\project{T}$.
+
+> (a : E)
+The point~$a$ belongs to~$\R^n$.
+
+> (r s : R) : set E :=
+The radii $r$ and~$s$ are real numbers; the value is a~subset of~$\R^n$.
+
+> [set x | N (set_val q (x-a))<=r /\ N (pc q (x-a))<=s].
+The set of the points~$x$ with $|\project{T}(x - a)| \le r$ and $|\perpproject{T}(x - a)| \le s$;
+`set_val q` is $\project{T}$ as a~linear map and `pc q` is $\perpproject{T} = \mathbf{1}_{\R^n} -
+\project{T}$.
+
+@@ ctx MK2.HeightCylinderIntegrals :: 1
+> Section HeightCylinderIntegrals.
+The section~\rc{HeightCylinderIntegrals} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation E := (inner_metric_space hP).
+The abbreviation `E` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation D := (@federer1959_distance R n).
+The abbreviation `D` stands for the distance function of~\cite[4.1]{Federer1959}: `D A x` is
+$\dist(x,A) = \inf \{ |x - a| : a \in A \}$, an~extended real number, given by
+`federer1959_distance`.
+
+> Local Notation npp := (@federer1959_nearest_point R n).
+The abbreviation `npp` stands for the nearest point projection of~\cite[4.1]{Federer1959}: `npp A
+x` is $\npp{A}(x)$ when $x$ has a~unique nearest point in~$A$; elsewhere its value is not
+specified. It is given by `federer1959_nearest_point`.
+
+> Local Notation tau := (@allard_finite_tangent_projector R n m).
+The abbreviation `tau` stands for the tangent projection: `tau M x` is $\tau(x) =
+\project{\Tan(M,x)}$ of~\cite[4.1]{Kolasinski2026hor} for $x \in M$, given by
+`allard_finite_tangent_projector`; elsewhere its value is not specified.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+
+@@ MK2.HeightCylinderIntegrals :: mk2_height_on_closed
+> Definition mk2_height_on_closed
+The function $[ x \mapsto \dist(x,M)^2 ]$ on the set~$C$, extended by~$0$; the integrand of the
+right side of the final estimate of~\cite[4.9]{Kolasinski2026hor}.
+
+> (M C : set E)
+The sets $M$ and~$C$ are subsets of~$\R^n$.
+
+> (x : E) : R :=
+For $x \in \R^n$ the value is a~real number.
+
+> if `[<C x>] then (fine (D M x))^+2 else 0.
+If $x \in C$, the value is $\dist(x,M)^2$, the distance of~\cite[4.1]{Federer1959} made a~real
+number by `fine`; otherwise it is~$0$.
+
+@@ MK2.HeightCylinderIntegrals :: mk2_tilt_on_closed
+> Definition mk2_tilt_on_closed
+The function $[ (x,S) \mapsto \|S - \tau(\npp{M}(x))\|^2 ]$ for $x \in C$, extended by~$0$; the
+integrand of the left side of the final estimate of~\cite[4.9]{Kolasinski2026hor}.
+
+> (M C : set E)
+The sets $M$ and~$C$ are subsets of~$\R^n$.
+
+> (z : GB) : R :=
+The point~$z$ of $\R^n \times \pgrass{n}{m}$ is a~pair $(x,S)$; the value is real.
+
+> if `[<C (pi z)>] then ON (set_val z.2-tau M (npp M (pi z)))^+2 else 0.
+If $x = \pi(z) \in C$, the value is $\|S - \tau(\npp{M}(x))\|^2$, with the operator norm; otherwise
+it is~$0$.
+
+@@ ctx MK2.HeightTube :: 1
+> Section HeightTube.
+The section~\rc{HeightTube} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation K := (@mk2_height_curvature_bound R n m).
+The abbreviation `K` stands for `mk2_height_curvature_bound`: `K M` is the number $\kappa_M$
+of~\cite[4.1]{Kolasinski2026hor}.
+
+> Local Notation reach := (@federer1959_reach R n).
+The abbreviation `reach` stands for the reach of subsets of~$\R^n$ of~\cite[4.1]{Federer1959},
+given by `federer1959_reach`.
+
+> Local Notation dist := (@federer1959_distance R n).
+The abbreviation `dist` stands for the distance function of~\cite[4.1]{Federer1959}: `dist A x` is
+$\dist(x,A) = \inf \{ |x - a| : a \in A \}$, an~extended real number, given by
+`federer1959_distance`.
+
+
+@@ MK2.HeightTube :: mk2_height_curvature_radius
+> Definition mk2_height_curvature_radius
+The number $\kappa_M^{-1}$, with $0^{-1} = \infty$, used in the set~$U$
+of~\cite[4.4]{Kolasinski2026hor}.
+
+> (M : set X) : \bar R :=
+The set~$M$ is a~subset of~$\R^n$; the value is an~extended real number.
+
+> if pselect (K M = 0%E) is left _ then +oo else ((fine (K M))^-1)%:E.
+If $\kappa_M = 0$, the value is~$\infty$; otherwise it is the reciprocal of the real number of
+$\kappa_M$. The case distinction uses `pselect`, the decision of a~proposition by classical
+logic.
+
+@@ MK2.HeightTube :: mk2_height_tube
+> Definition mk2_height_tube
+The set $U = \{ x : \dist(x,M) < \min \{ \kappa_M^{-1}, \reach(M) \} \}$ of~\cite[4.4]{Kolasinski2026hor}.
+
+> (M : set X) : set X :=
+The set~$M$ is a~subset of~$\R^n$; the value is a~subset of~$\R^n$.
+
+> [set x | (dist M x < Order.min (mk2_height_curvature_radius M) (reach M))%E].
+The set of the points~$x$ with $\dist(x,M) < \min \{ \kappa_M^{-1}, \reach(M) \}$ in the extended
+real numbers, with $\kappa_M^{-1}$ given by~\ref{@mk2_height_curvature_radius@}.
+
+@@ ctx MK2.IntrinsicCurveLength :: 1
+> Section IntrinsicCurveLength.
+The section~\rc{IntrinsicCurveLength} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation RM := (real_line_metric R).
+The abbreviation `RM` stands for the real line regarded as a~metric space with the distance $|s -
+t|$, given by `real_line_metric`.
+
+> Local Notation mu := (@lebesgue_scalar_measure R).
+The abbreviation `mu` stands for the Lebesgue measure $\mathscr{L}^1$ over~$\R$, given by
+`lebesgue_scalar_measure`.
+
+
+@@ MK2.IntrinsicCurveLength :: mk2_intrinsic_curve_speed
+> Definition mk2_intrinsic_curve_speed
+The speed $|C'(t)|$ of a~curve on the interval $\{ t : a \le t \le b \}$, the integrand
+of~\cite[3.6]{Kolasinski2026hor}, as a~partial function with extended real values defined where
+the derivative of~\cite[3.4]{Kolasinski2026hor} exists.
+
+> (C : RM -> EM)
+The curve~$C$ maps the real line into~$\R^n$.
+
+> (a b : R) :
+The numbers $a$ and~$b$ are the endpoints of the interval.
+
+> partial_function RM (extended_real_line R).
+The value is a~partial function of~$\R$ into the extended real numbers.
+
+> Proof.
+The definition is given by a~proof script.
+
+> refine (@Build_partial_function _ _ (fun t z => exists v : E,
+> partial_function_graph (@mk2_derivative_on_subset R E N hN `[a,b] C) t v /\
+> z = (N v)%:E) _).
+The graph relates $t$ to~$z$ if there is $v \in \R^n$ with $C'(t) = v$, where $C'$ is the partial
+function `mk2_derivative_on_subset` for the interval and~$C$, and $z = |v|$.
+
+> move=> t z w [v [hv ->]] [u [hu ->]].
+The graph is single valued:
+
+> by rewrite (partial_function_single_valued hv hu).
+> Defined.
+two values come from the same $v$, by the single valuedness of~$C'$.
+
+@@ MK2.IntrinsicCurveLength :: mk2_intrinsic_curve_length
+> Definition mk2_intrinsic_curve_length
+The length $\int_a^b |C'(t)| \ud \mathscr{L}^1 \, t$ of~\cite[3.6]{Kolasinski2026hor}, as an~upper
+integral.
+
+> (C : RM -> EM)
+The curve~$C$ maps the real line into~$\R^n$.
+
+> (a b : R) :=
+The numbers $a$ and~$b$ are the endpoints of the interval.
+
+> measure_subset_upper_integral mu `[a,b] (mk2_intrinsic_curve_speed C a b).
+The upper integral `measure_subset_upper_integral` over the interval $\{ t : a \le t \le b \}$,
+with respect to the Lebesgue measure~$\mathscr{L}^1$, of the speed
+of~\ref{@mk2_intrinsic_curve_speed@}; the speed is extended by~$0$ off its domain.
+
+@@ ctx MK2.ReachClosedGraphJets :: 1
+> Section ReachClosedGraphJets.
+The section~\rc{ReachClosedGraphJets} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$q$ are
+natural numbers.
+
+> Local Notation V := (R_n R m).
+The abbreviation `V` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation W := (R_n R q).
+The abbreviation `W` stands for the vector space~$\R^q$, given by `R_n`.
+
+> Local Notation H := (Hom V W).
+The abbreviation `H` stands for the space $\Hom(V,W)$ of linear maps of~`V` into~`W`.
+
+> Local Notation hV := (@euclidean_inner_productP R m).
+The abbreviation `hV` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hW := (@euclidean_inner_productP R q).
+The abbreviation `hW` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^q$ is an~inner product.
+
+> Local Notation NV := (inner_norm hV).
+The abbreviation `NV` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product
+certified by~`hV`, given by `inner_norm`.
+
+> Local Notation NW := (inner_norm hW).
+The abbreviation `NW` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hW`, given by `inner_norm`.
+
+> Local Notation GV := (inner_norm_real_norm hV).
+The abbreviation `GV` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hV` is a~norm.
+
+> Local Notation GW := (inner_norm_real_norm hW).
+The abbreviation `GW` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hW` is a~norm.
+
+> Local Notation NH := (@euclidean_operator_norm R m q).
+The abbreviation `NH` stands for the operator norm on $\Hom(\R^m,\R^q)$, given by
+`euclidean_operator_norm`.
+
+> Local Notation GH := (@euclidean_operator_norm_is_norm R m q).
+The abbreviation `GH` stands for the proof that the operator norm on $\Hom(\R^m,\R^q)$ is a~norm.
+
+
+@@ MK2.ReachClosedGraphJets :: mk2_closed_graph_extension
+> Definition mk2_closed_graph_extension
+The proposition that $F$ is a~class~$2$ extension of~$f$ from $A \cap U$ to the open set~$U$, with
+$D = \uD F$ and $K = \uD^2 F$ on~$U$; it gives the derivatives of~$f$ at points of~$A$ in the proof
+of~\cite[3.17]{Kolasinski2026hor}.
+
+> (A U : set V)
+The sets $A$ and~$U$ are subsets of~$\R^m$.
+
+> (f F : V->W)
+The functions $f$ and~$F$ map~$\R^m$ into~$\R^q$.
+
+> (D : V->H)
+The map~$D$ assigns to each point a~member of $\Hom(\R^m,\R^q)$.
+
+> (K : V->Hom V H) :=
+The map~$K$ assigns to each point a~member of $\Hom(\R^m,\Hom(\R^m,\R^q))$.
+
+> norm_class GV GW U F 2%N /\ norm_class GV GH U D 1%N /\
+The function~$F$ is of class~$2$ on~$U$ and $D$ is of class~$1$ on~$U$, by `norm_class`
+\cite[3.1.11]{Federer1969}; this requires $U$ to be open.
+
+> (forall z, A z -> U z -> f z=F z) /\
+The functions $f$ and~$F$ agree on $A \cap U$.
+
+> (forall z, U z -> has_norm_differential NV NW U F z (D z)) /\
+For $z \in U$, $D(z) = \uD F(z)$.
+
+> (forall z, U z -> has_norm_differential NV NH U D z (K z)) /\
+For $z \in U$, $K(z) = \uD D(z) = \uD^2 F(z)$, with the operator norm on $\Hom(\R^m,\R^q)$.
+
+> (forall w, norm_class GV GH U (fun x=>K x w) 0%N).
+For each $w \in \R^m$ the map $[ x \mapsto K(x)(w) ]$ is continuous on~$U$.
+
+@@ MK2.ReachClosedGraphJets :: mk2_closed_graph_jet
+> Definition mk2_closed_graph_jet
+The proposition that $L$ and~$B$ are the first and second differentials of~$f$ at~$x$ computed from
+some local class~$2$ extension of $f | A$.
+
+> (A : set V)
+The set~$A$ is a~subset of~$\R^m$.
+
+> (f : V->W) x
+The function~$f$ maps~$\R^m$ into~$\R^q$, and $x$ is a~point of~$\R^m$.
+
+> (L : H)
+The map~$L$ is a~member of $\Hom(\R^m,\R^q)$.
+
+> (B : Hom V H) :=
+The map~$B$ is a~member of $\Hom(\R^m,\Hom(\R^m,\R^q))$.
+
+> exists U F D K, U x /\ mk2_closed_graph_extension A U f F D K /\ D x=L /\ K x=B.
+There are $U$, $F$, $D$, $K$ with $x \in U$, $(F,D,K)$ an~extension in the sense
+of~\ref{@mk2_closed_graph_extension@}, $D(x) = L$ and $K(x) = B$.
+
+@@ ctx MK2.ReachGraphCharts :: 1
+> Section ReachGraphCharts.
+The section~\rc{ReachGraphCharts} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$q$ are
+natural numbers.
+
+> Local Notation V := (R_n R m).
+The abbreviation `V` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation W := (R_n R q).
+The abbreviation `W` stands for the vector space~$\R^q$, given by `R_n`.
+
+> Local Notation X := (R_n R (m+q)).
+The abbreviation `X` stands for the vector space~$\R^{m+q}$, given by `R_n`.
+
+> Local Notation join := (@euclidean_block_join R m q).
+The abbreviation `join` stands for `euclidean_block_join`, the map of $\R^m \times \R^q$ onto
+$\R^{m+q}$ that concatenates the coordinates.
+
+
+@@ MK2.ReachGraphCharts :: mk2_graph_inclusion
+> Definition mk2_graph_inclusion
+The map $[ x \mapsto (x,f(x)) ]$ of~$\R^m$ into $\R^m \times \R^q$, represented as $\R^{m+q}$; it
+parametrises the graph in~\cite[3.17]{Kolasinski2026hor}.
+
+> (f : V -> W)
+The function~$f$ maps~$\R^m$ into~$\R^q$.
+
+> (x : V) : X := join (x,f x).
+For $x \in \R^m$ the value is the point of~$\R^{m+q}$ whose first $m$~coordinates are those of~$x$
+and whose last $q$~coordinates are those of $f(x)$, by `join`.
+
+@@ ctx MK2.ReachGraphDomain :: 1
+> Section ReachGraphDomain.
+The section~\rc{ReachGraphDomain} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$q$ are
+natural numbers.
+
+> Local Notation V := (R_n R m).
+The abbreviation `V` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation hV := (@euclidean_inner_productP R m).
+The abbreviation `hV` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation NV := (inner_norm hV).
+The abbreviation `NV` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product
+certified by~`hV`, given by `inner_norm`.
+
+
+@@ MK2.ReachGraphDomain :: mk2_graph_closed_base
+> Definition mk2_graph_closed_base
+The closed ball $\cball{c}{r} = \{ x : |x - c| \le r \}$ of~$\R^m$, with $\cball{c}{\infty} = \R^m$,
+as in~\cite[3.17]{Kolasinski2026hor}.
+
+> (c : V)
+The centre~$c$ belongs to~$\R^m$.
+
+> (r : \bar R) : set V :=
+The radius~$r$ is an~extended real number; the value is a~subset of~$\R^m$.
+
+> [set x | ((NV (x-c))%:E <= r)%E].
+The set of the points~$x$ with $|x - c| \le r$ in the extended real numbers.
+
+@@ ctx MK2.RelativeIntervalCurve :: 1
+> Section RelativeIntervalCurve.
+The section~\rc{RelativeIntervalCurve} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+
+@@ ctx MK2.RelativeIntervalCurve :: 2
+> Variables (Y : lmodType R) (NY : Y -> R).
+The type~$Y$ is a~vector space over~`R`, and the function `NY` maps~$Y$ into~`R`.
+
+> Hypothesis hNY : is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation derivative := (@mk2_derivative_on_subset R Y NY hNY).
+The abbreviation `derivative` stands for `mk2_derivative_on_subset` for maps into~$Y$ with the
+norm `NY`: `derivative S g` is the partial function~$\gamma'$ of~\cite[3.4]{Kolasinski2026hor}
+for $\gamma = g | S$.
+
+
+@@ MK2.RelativeIntervalCurve :: mk2_nondegenerate_real_interval
+> Definition mk2_nondegenerate_real_interval
+The proposition that $I$ is a~nondegenerate subinterval of~$\R$, as in~\cite[3.14]{Kolasinski2026hor}.
+The interval may be open, half open, closed or unbounded.
+
+> (I : set X) :=
+The set~$I$ is a~subset of the real line.
+
+> (exists a b : R, a < b /\ I a /\ I b) /\
+The set~$I$ contains two points $a < b$
+
+> forall a b : R, I a -> I b -> (`[a,b] : set X) `<=` I.
+and contains $\{ t : a \le t \le b \}$ whenever it contains $a$ and~$b$.
+
+@@ MK2.RelativeIntervalCurve :: mk2_real_interval_derivative
+> Definition mk2_real_interval_derivative
+A~function on~$\R$ that agrees with the derivative $\gamma'$ of~\cite[3.4]{Kolasinski2026hor} of $\gamma
+= f | I$ on $\dmn \gamma'$; its values elsewhere are not specified.
+
+> (I : set X)
+The set~$I$ is a~subset of the real line.
+
+> (f : X -> Y) : X -> Y :=
+The function~$f$ maps~$\R$ into the normed space~$Y$; the value is a~function of~$\R$ into~$Y$.
+
+> @PartialFunctionExtension.value X Y (derivative I f) 0.
+The total extension `PartialFunctionExtension.value` of the partial function `derivative I f`,
+which is~$\gamma'$; the argument~$0$ serves only the construction.
+
+@@ ctx MK2.Section8TiltMeasures :: 1
+> Section Section8TiltMeasures.
+The section~\rc{Section8TiltMeasures} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation H := (Hom E E).
+The abbreviation `H` stands for the space $\Hom(E,E)$ of linear maps of~`E` into itself.
+
+> Local Notation P := (@euclidean_inner_productP R n).
+The abbreviation `P` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation operator := (@euclidean_operator_norm R n n).
+The abbreviation `operator` stands for the operator norm on $\Hom(\R^n,\R^n)$, given by
+`euclidean_operator_norm`.
+
+> Variable T : projection_grassmann R n m.
+The plane~$T$ is a~member of $\pgrass{n}{m}$, an~orthogonal projection of~$\R^n$ of trace~$m$.
+
+
+
+@@ MK2.Section8TiltMeasures :: mk2_hilbert_tilt_weight
+> Definition mk2_hilbert_tilt_weight
+The function $[ (x,S) \mapsto |S - \project{T}| ]$ on $\R^n \times \pgrass{n}{m}$, with the norm
+of the inner product of $\Hom(\R^n,\R^n)$; it is the integrand of the tilt in the statement
+of~\cite[8.2]{Kolasinski2026hor}.
+
+> (z : GB) : R :=
+The point~$z$ of $\R^n \times \pgrass{n}{m}$ is a~pair $(x,S)$; the value is real.
+
+> Hilbert ((set_val z.2 : H) - set_val T).
+The value is $|S - \project{T}|$, where `Hilbert` is the norm of the inner product of~\cite[1.7.9]{Federer1969}
+on $\Hom(\R^n,\R^n)$ and `set_val` gives the projections as linear maps.
+
+@@ MK2.Section8TiltMeasures :: mk2_squared_tilt_weight
+> Definition mk2_squared_tilt_weight
+The function $[ (x,S) \mapsto \|S - \project{T}\|^2 ]$ on $\R^n \times \pgrass{n}{m}$, with the
+operator norm; the integrand of the squared tilt in~\cite[8.2]{Kolasinski2026hor}.
+
+> (z : GB) : R :=
+The point~$z$ of $\R^n \times \pgrass{n}{m}$ is a~pair $(x,S)$; the value is real.
+
+> operator ((set_val z.2 : H) - set_val T)^+2.
+The value is $\|S - \project{T}\|^2$, with the operator norm `operator`.
+
+@@ MK2.Section8TiltMeasures :: mk2_hilbert_tilt
+> Definition mk2_hilbert_tilt
+The measure over~$\R^n$ that assigns to a~set~$A$ the integral $\int_{A \times \pgrass{n}{m}} |S -
+\project{T}| \ud V(x,S)$.
+
+> (V : set GB -> \bar R) : set X -> \bar R :=
+The function~$V$ assigns an~extended real number to every subset of $\R^n \times \pgrass{n}{m}$;
+the value assigns one to every subset of~$\R^n$.
+
+> measure_pushforward pi (measure_with_density V (real_total_integrand mk2_hilbert_tilt_weight)).
+The image under the projection~`pi` (`measure_pushforward`, \cite[2.1.2]{Federer1969}) of the
+measure with density `mk2_hilbert_tilt_weight` with respect to~$V$
+(`measure_with_density`).
+
+@@ MK2.Section8TiltMeasures :: mk2_squared_tilt
+> Definition mk2_squared_tilt
+The measure over~$\R^n$ that assigns to a~set~$A$ the integral $\int_{A \times \pgrass{n}{m}} \|S
+- \project{T}\|^2 \ud V(x,S)$.
+
+> (V : set GB -> \bar R) : set X -> \bar R :=
+The function~$V$ assigns an~extended real number to every subset of $\R^n \times \pgrass{n}{m}$;
+the value assigns one to every subset of~$\R^n$.
+
+> measure_pushforward pi (measure_with_density V (real_total_integrand mk2_squared_tilt_weight)).
+The image under the projection~`pi` of the measure with density~\ref{@mk2_squared_tilt_weight@}
+with respect to~$V$.
+
+@@ ctx MK2.ShapeOperatorContraction :: 1
+> Section ShapeOperatorContraction.
+The section~\rc{ShapeOperatorContraction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+
+@@ MK2.ShapeOperatorContraction :: mk2_second_fundamental_form_norm
+> Definition mk2_second_fundamental_form_norm
+The norm of a~bilinear map on a~subspace, as in section~2 of the manuscript,
+\cite[section~2]{Kolasinski2026hor}: $\|b\| = \sup \{ |b(\sigma,\tau)| : \sigma, \tau \in T,
+|\sigma| = |\tau| = 1 \}$. The value~$0$ is adjoined to the set, so that the norm on the zero
+space is~$0$.
+
+> (T : set X)
+The set~$T$ is a~subset of~$\R^n$, in the applications a~tangent space.
+
+> (b : X -> X -> X) : \bar R :=
+The map~$b$ is a~bilinear map of $\R^n \times \R^n$ into~$\R^n$, in curried form; the value is
+an~extended real number.
+
+> ereal_sup [set s | s = 0%E \/ exists t u, T t /\ T u /\ N t = 1%R /\ N u = 1%R /\ s=(N (b t u))%:E].
+The supremum `ereal_sup` of the set of the extended real numbers~$s$ such that $s = 0$ or $s =
+|b(t,u)|$ for some $t, u \in T$ with $|t| = |u| = 1$.
+
+@@ ctx MK2.SupportRectifiability :: 1
+> Section SupportRectifiability.
+The section~\rc{SupportRectifiability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation P := (@euclidean_inner_productP R n).
+The abbreviation `P` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation HC := (is_holder_jet_class P).
+The abbreviation `HC` stands for `is_holder_jet_class`: `HC U g k alpha` states that $g$ is of
+class~$k$ on~$U$ and its $k$-th differential is locally H\"older continuous with
+exponent~$\alpha$.
+
+
+@@ MK2.SupportRectifiability :: mk2_is_holder_submanifold
+> Definition mk2_is_holder_submanifold
+The proposition that $A$ is an~$m$~dimensional submanifold of class $(k,\alpha)$ of~$\R^n$: near
+each of its points it is straightened by a~diffeomorphism of class~$k$ whose $k$-th differential
+and that of its inverse are locally H\"older continuous with exponent~$\alpha$. It is used for the
+rectifiability of class $(k,\alpha)$ in~\cite[10.8]{Kolasinski2026hor}.
+
+> (A : set E)
+The set~$A$ is a~subset of~$\R^n$.
+
+> (k : nat)
+The class~$k$ is a~natural number.
+
+> (alpha : R) :=
+The exponent~$\alpha$ is a~real number.
+
+> forall a, A a -> exists (T C : set E) (f g : E -> E) (Z : G E m),
+> is_submanifold_straightening k A a T C f g Z /\
+> HC T f k alpha /\ HC C g k alpha.
+For each $a \in A$ there are sets $T$ and~$C$, maps $f$ and~$g$ of~$\R^n$ into itself and an~$m$~dimensional
+subspace~$Z$ such that $f$ is a~diffeomorphism of class~$k$ of the neighbourhood~$T$ of~$a$ onto~$C$
+with inverse~$g$ that maps $A \cap T$ onto $Z \cap C$ (`is_submanifold_straightening`,
+after~\cite[3.1.19]{Federer1969}), and the $k$-th differentials of $f$ on~$T$ and of~$g$ on~$C$
+are locally H\"older continuous with exponent~$\alpha$ (`is_holder_jet_class`).
+
+@@ MK2.SupportRectifiability :: mk2_has_countable_manifold_cover
+> Definition mk2_has_countable_manifold_cover
+The proposition that $\HM^m$~almost all of~$A$ is covered by countably many sets of the given
+class, the form of rectifiability in~\cite[10.8, 10.14]{Kolasinski2026hor}.
+
+> (class : set E -> Prop)
+The family `class` is a~family of subsets of~$\R^n$.
+
+> (A : set E) :=
+The set~$A$ is a~subset of~$\R^n$.
+
+> exists C : set (set E), countable C /\ (forall B, C B -> class B) /\
+> measure_almost_included (@hausdorff_measure R X m) A (\bigcup_(B in C) B).
+There is a~countable family~$C$ of members of `class` whose union contains $\HM^m$~almost all
+of~$A$, where $\HM^m$ is the Hausdorff measure over~$\R^n$ (`measure_almost_included`).
+
+@@ ctx MK2.RegraphSlopeConstants :: 1
+> Section RegraphSlopeConstants.
+The section~\rc{RegraphSlopeConstants} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+
+@@ MK2.RegraphSlopeConstants :: mk2_regraph_slope_bound
+> Definition mk2_regraph_slope_bound
+The constant $C_\gamma = \gamma \bigl( 1 + (1 + \gamma^2)^{1/2} \bigr) (1 - \gamma^2)^{-1}$ of~\cite[5.2]{Kolasinski2026hor},
+which bounds $\| \uD (g - q^*)(y) \|$ and~$\|L\|$ there.
+
+> (gamma : R) :=
+The argument~$\gamma$ is real; in~5.2 of the manuscript $0 < \gamma < 1$, but the definition
+accepts every real number.
+
+> gamma*(1+Num.sqrt (1+gamma^+2))/(1-gamma^+2).
+The value is $\gamma \bigl( 1 + \sqrt{1 + \gamma^2} \bigr) / (1 - \gamma^2)$, where `Num.sqrt` is the
+square root of a~nonnegative real number and \rc{gamma\^{}+2} is~$\gamma^2$.
+
+@@ MK2.NormalBundleTangentImage :: mk2_normal_bundle_linear_model
+> Definition mk2_normal_bundle_linear_model
+The linear map $L_a(v)$ of~\cite[3.2]{Kolasinski2026hor}, extended to all of $\R^n \times \R^n$: it
+maps $(t,w)$ to $(t, w - Q(t))$, where $Q$ represents $Q_a(v)$.
+
+> (Q : Hom X X) : Hom Y Y :=
+The argument~$Q$ is a~linear map of~$\R^n$ into itself, and the value is a~linear map of
+$\R^{n+n}$, which represents $\R^n \times \R^n$, into itself.
+
+> hom_comp i p + hom_comp j (q - hom_comp Q p).
+The value is $i \circ p + j \circ (q - Q \circ p)$, with the compositions `hom_comp`; here $p$ and~$q$
+are the projections $[ (t,w) \mapsto t ]$ and $[ (t,w) \mapsto w ]$, and $i$ and~$j$ the injections
+$[ t \mapsto (t,0) ]$ and $[ w \mapsto (0,w) ]$. Hence $(t,w)$ is mapped to $(t, w - Q(t))$.
+

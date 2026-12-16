@@ -1,0 +1,72 @@
+%% key: MK2.FluxRecursion :: mk2_6_20_flux
+%% item: Paragraph 6.20
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_6_20_flux@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d
+    \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$, $U \subseteq \R^d$, $A : \R^d \to \bigodot^2 H$, $f : \R^d \to
+    \R^{n-d}$ and $\Omega : \R^d \to H$. For every finite sequence~$s$ of members of $\{ 1, \ldots,
+    d \}$ the map $\Omega_s : \R^d \to H$ is defined by recursion on the length of~$s$: the empty
+    sequence gives $\Omega$, and, if $s'$ is a~sequence of length $j-1$, $i \in \{ 1, \ldots, d
+    \}$ and $s$ is $s'$ followed by~$i$, so that $s(j) = i$, then, for $x \in \R^d$,
+    \begin{displaymath}
+        \Omega_s(x) = \textsum{\eta}{} F_x(\eta) \, \eta \,, \qquad
+        F_x(\sigma) = \uD_i \Omega_{s'}(x) \bullet \sigma - \uD_i \bigl[ y \mapsto A(y)\bigl(\uD
+        \uD_{s'} f(x), \sigma\bigr) \bigr](x)
+        \quad \text{for $\sigma \in H$} \,,
+    \end{displaymath}
+    where $\eta$ runs over the orthonormal basis of~$H$ formed by the maps $[ w \mapsto w_a e_b
+    ]$, so that $\Omega_s(x) \bullet \sigma = F_x(\sigma)$ for $\sigma \in H$ whenever $F_x$ is
+    linear (`regularity_linear_omega_step`). The derivatives $\uD_i$, $\uD$ and $\uD_{s'}$ are
+    taken relative to~$U$ and extended by~$0$ outside the sets where they are defined; $\uD_{s'}
+    f$ is the definition~\ref{@mk2_6_18_partial@}.
+
+    The other declarations of the item state the following. The
+    lemma~\ref{@mk2_6_20_flux_nil@}: $\Omega_s = \Omega$ for the empty sequence~$s$. The
+    lemma~\ref{@mk2_6_20_flux_rcons@}: if the maps $[ y \mapsto A(y)(\tau,\xi) ]$ are of
+    class~$1$ on~$U$ for $\tau, \xi \in H$, $x \in U$, $s$ is $s'$ followed by~$i$ and $\sigma
+    \in H$, then
+    \begin{displaymath}
+        \Omega_s(x) \bullet \sigma = \uD_i \Omega_{s'}(x) \bullet \sigma - \uD_i \bigl[ y \mapsto
+        A(y)\bigl(\uD \uD_{s'} f(x), \sigma\bigr) \bigr](x) \,.
+    \end{displaymath}
+    The lemma~\ref{@mk2_6_20_flux_class@}: if $s$ has length~$p$, $j$ is a~natural number, $f$ is
+    of class $p+j+1$ on~$U$, the maps $[ y \mapsto A(y)(\tau,\sigma) ]$ are of class $p+j$
+    on~$U$ for $\tau, \sigma \in H$, and $\Omega$ is of class $p+j$ on~$U$, then $\Omega_s$ is of
+    class~$j$ on~$U$. Classes are those of~\cite[3.1.11]{Federer1969} relative to~$U$, and
+    $\bullet$ is the inner product of~\cite[1.7.9]{Federer1969} on~$H$.
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[6.20]{Kolasinski2026hor} assumes $U$ open, $f$ of class~$q+1$, and $A$,
+    $\Omega$ and~$h$ of class~$q$, and defines, for $j \in \{ 1, \ldots, q \}$ and $s \in
+    \Sequence{d}{j}$, the maps $h_{s'} = \uD_{s'} h$ and $\Omega_s$ by $\Omega_{s'} = \Omega$ for
+    $s' \in \Sequence{d}{0}$ and the recursion~6.20(1). The Rocq definitions differ from it in
+    the following respects.
+
+    The definition~\ref{@mk2_6_20_flux@} is made for arbitrary $U$, $A$, $f$ and~$\Omega$ and
+    sequences of every length; the hypotheses of the paragraph serve only to make the recursion
+    meaningful, and appear in~\ref{@mk2_6_20_flux_rcons@}, which gives~6.20(1)
+    when the coefficients are of class~$1$, and in~\ref{@mk2_6_20_flux_class@}, which gives
+    the class $q - j$ of~$\Omega_s$ for $s \in \Sequence{d}{j}$ when the length~$j$ of~$s$ and the
+    class $q-j$ take the places of its $p$ and~$j$. In
+    6.20(1) the term $\langle \uD \uD_{s'} f(x) \odot \sigma , \uD_{s(j)} A(x) \rangle$ is the
+    partial derivative at~$x$ of $[ y \mapsto A(y)(\uD \uD_{s'} f(x), \sigma) ]$, with the pair of
+    arguments frozen at~$x$; the two agree when $A$ is differentiable at~$x$. The class of~$A$ is
+    required of its evaluations at pairs of members of~$H$, which is equivalent for maps into the
+    finite dimensional space $\bigodot^2 H$. The maps $h_{s'} = \uD_{s'} h$ are the
+    definition~\ref{@mk2_6_18_partial@} applied to~$h$ and have no declaration of their own.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The sequences are lists of members of the finite type \rc{'I\_m}, and $s$ followed by~$i$ is
+    \rc{rcons s i}; the recursion consumes the sequence from its first entry, so that the last
+    entry gives the outermost derivative of~$\Omega_s$, as in~6.20(1), while in $\uD_{s'} f$ the
+    first entry gives the outermost derivative. All maps are total functions on~$\R^d$; the
+    derivatives are extended by~$0$ outside their domains, so that the values of~$\Omega_s$ matter
+    only at the points of~$U$ at which the recursion is meaningful. The vector $\Omega_s(x)$ is
+    obtained from the function $F_x$ through the coefficients on an~orthonormal basis
+    (`regularity_riesz`), which represents $F_x$ by the inner product only when $F_x$ is linear.
+\end{miniremark}

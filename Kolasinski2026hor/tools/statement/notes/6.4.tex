@@ -1,0 +1,80 @@
+%% key: MK2.EllipticDivergenceDensity :: mk2_6_4_T_coordinate_divergence_density
+%% item: Remark 6.4
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_4_T_coordinate_divergence_density@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d \le n$; the Rocq numbers
+    \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$, let $e_1, \ldots, e_d$
+    and $v_1, \ldots, v_{n-d}$ be the standard bases of $\R^d$ and~$\R^{n-d}$, and let
+    $\epsilon_{i,j} = [ x \mapsto (x \bullet e_i) v_j ] \in H$, the map $\omega_i v_j$ of the
+    manuscript. Let $U$ be an~open subset of~$\R^d$, $S \in \distr{U}{\R^{n-d}}$ and $f : \R^d
+    \to \R^{n-d}$, and suppose that, for every $\theta \in \dspace{U}{\R^{n-d}}$, the function
+    $\theta \bullet f$ is $\LM^d \restrict U$ summable and
+    \begin{displaymath}
+        S(\theta) = \textint{U}{} \theta(x) \bullet f(x) \ud \LM^d x \,.
+    \end{displaymath}
+    Let $A : \R^d \to \bigodot^2 H$ and $g : \R^d \to H$, and suppose that, for $i = 1, \ldots,
+    d$ and $j = 1, \ldots, n-d$, the function
+    \begin{displaymath}
+        \phi_{i,j} = \bigl[ x \mapsto \langle \epsilon_{i,j} \odot g(x), A(x) \rangle \bigr]
+    \end{displaymath}
+    is of class~$1$ on~$U$, with differential given by a~function $\Phi_{i,j} : \R^d \to
+    \Hom(\R^d,\R)$. If $S = T_{A;U}(u)$ in the sense of~\ref{@mk2_6_2_T_action@}, with $g$ in
+    place of~$\weakD u$, then
+    \begin{displaymath}
+        \textsum{i=1}{d} \uD_i \phi_{i,j}(x) = f(x) \bullet v_j
+        \quad \text{for $\LM^d$ almost all $x \in U$ and $j = 1, \ldots, n-d$} \,,
+    \end{displaymath}
+    where $\uD_i \phi_{i,j}(x) = \Phi_{i,j}(x)(e_i)$. By `mk2_6_4_linear_flux_component`,
+    \begin{displaymath}
+        \phi_{i,j}(x) = \textsum{k=1}{d} \textsum{l=1}{n-d} \bigl( g(x)(e_k) \bullet v_l \bigr)
+        \langle \epsilon_{i,j} \odot \epsilon_{k,l}, A(x) \rangle
+        \quad \text{for $x \in \R^d$} \,,
+    \end{displaymath}
+    which is the function differentiated in the first equation of the remark. The
+    theorem~\ref{@mk2_6_4_L_coordinate_divergence_density@} reads in the same way for $G : H \to
+    \Hom(H,\R)$ in place of~$\uD F$, a~field $h : \R^d \to H$ in place of~$\uD w$, the functions
+    $\psi_{i,j} = [ x \mapsto G(h(x))(\epsilon_{i,j}) ]$ of class~$1$ on~$U$ in place of
+    $\phi_{i,j}$, and the hypothesis $S = L_{F;U}(w)$ of~\ref{@mk2_6_2_L_action@}; its conclusion
+    is $\sum_{i=1}^d \uD_i \psi_{i,j}(x) = f(x) \bullet v_j$ for $\LM^d$ almost all $x \in U$ and
+    all~$j$. Class~$1$ is that of~\cite[3.1.11]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[6.4]{Kolasinski2026hor} states, for the standard bases of $\R^d$
+    and~$\R^{n-d}$, for $A$ of class~$1$, $F$ of class~$2$, maps $u, w : U \to \R^{n-d}$ of
+    class~$2$, and $\LM^d \restrict U$ measurable densities $f$ and~$g$ of $T_A(u)$ and~$L_F(w)$,
+    the two coordinate equations displayed there. The Rocq statement differs from it in the
+    following respects.
+
+    The two equations are two theorems: \ref{@mk2_6_4_T_coordinate_divergence_density@} for
+    $T_A(u)$ and \ref{@mk2_6_4_L_coordinate_divergence_density@} for $L_F(w)$; the density of
+    $L_F(w)$, called~$g$ in the manuscript, is called~$f$ in Rocq. The hypotheses are weaker.
+    In place of the regularity of $A$, $F$, $u$ and~$w$, only the flux components $\phi_{i,j}$
+    and~$\psi_{i,j}$ are assumed of class~$1$ on~$U$, and the fields $g$ and~$h$ are not required
+    to be the differentials of maps $u$ and~$w$; under the hypotheses of the manuscript the flux
+    components are of class~$1$. The measurability of the density is replaced by the existence of
+    the integrals $\int_U \theta \bullet f \ud \LM^d$.
+
+    Both statements use the standard bases of $\R^d$ and~$\R^{n-d}$. The first equation is
+    stated with the flux component
+    $\phi_{i,j}$ in place of the double sum of the manuscript; the two functions are equal
+    by `mk2_6_4_linear_flux_component`, so the equations are the same.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The differentials of the flux components are given as separate functions $\Phi_{i,j}$, and
+    the hypothesis `is_norm_class_one_field` states that $\phi_{i,j}$ is continuous on~$U$,
+    has the differential $\Phi_{i,j}(x)$ at each $x \in U$, and that $\Phi_{i,j}$ is continuous
+    on~$U$; the partial derivative $\uD_i \phi_{i,j}(x)$ is $\Phi_{i,j}(x)(e_i)$. Only the values
+    on~$U$ of $f$, $g$, $A$, $\phi_{i,j}$ and $\Phi_{i,j}$ matter.
+
+    The distribution~$S$, the density~$f$, the functions $\Phi_{i,j}$ and the identity $S(\theta)
+    = \int_U \theta \bullet f \ud \LM^d$ are variables and a~hypothesis of the section; they
+    become parameters and a~premise of both theorems. The number $f(x) \bullet v_j$ is the
+    coordinate \rc{f x j} of $f(x) \in \R^{n-d}$, a~function on the finite type \rc{'I\_k}. The
+    hypothesis $S = T_{A;U}(u)$ includes the summability of the integrand of~$T_{A;U}$ for every
+    test.
+\end{miniremark}

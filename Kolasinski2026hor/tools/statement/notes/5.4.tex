@@ -1,0 +1,46 @@
+%% key: MK2.GraphHeightComparison :: mk2_5_4_height_comparison
+%% item: Lemma 5.4
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_5_4_height_comparison@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$m$.
+    Suppose $j \in \Hom(\R^m,\R^n)$ preserves the inner products, $p = j^*$, $f : \R^m \to \R^n$,
+    $p \circ f = \id{\R^m}$, $0 < \gamma < \infty$,
+    \begin{displaymath}
+        |(f(u) - j(u)) - (f(v) - j(v))| \le \gamma |u - v| \quad \text{for $u, v \in \R^m$} \,,
+    \end{displaymath}
+    $\Sigma = \im f$, $a, b, c \in \R^n$, $b \in \Sigma$, $c$ is a~point of~$\Sigma$ nearest to~$a$
+    in the sense of~\cite[1.7.13]{Federer1969}, $p(a-b) = 0$, and, if $a \ne c$, then $f$ is
+    differentiable at $p(c)$. Let $W = (1+\gamma^2)^{1/2}$. Then
+    \begin{gather}
+        |a-c| \le |a-b| \le W |a-c| \,, \qquad |b-c| \le \gamma |a-c| \le \gamma W |a-c| \,, \\
+        |p(a-c)| \le \gamma W^{-1} |a-c| \,.
+    \end{gather}
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[5.4]{Kolasinski2026hor} assumes $p \in \orthproj nd$, $0 < \gamma <
+    \infty$, $f : \R^d \to \R^n$ Lipschitzian with $p \circ f = \id{\R^d}$ and $\Lip(f - p^*) \le
+    \gamma$, $\Sigma = \im f$, $a \in \R^n$, $b, c \in \Sigma$, $|a-c| = \dist(a,\Sigma)$, $p(a-b)
+    = 0$, and the differentiability of~$f$ at $p(c)$ if $a \ne c$, and asserts the four
+    inequalities of the first line. The Rocq statement differs from it in the following respects.
+
+    The map $p \in \orthproj nm$ is given through its adjoint $j = p^*$, an~isometric injection;
+    the dimension~$d$ is~$m$. The hypothesis that $f$ is Lipschitzian is dropped; it follows from
+    $\Lip(f - p^*) \le \gamma$. The hypotheses $c \in \Sigma$ and $|a-c| = \dist(a,\Sigma)$ are
+    stated together as the nearest point property.
+
+    The inequality $|p(a-c)| \le \gamma (1+\gamma^2)^{-1/2} |a-c|$ is an~additional conclusion; in
+    the manuscript it is the inequality $|u| \le \gamma (1+\gamma^2)^{-1/2} |a-c|$ for $u = p(a-c)$,
+    established in the proof and used in the proof of~\cite[5.5]{Kolasinski2026hor}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The map~$j$ satisfies `is_orthogonal_map` and $p$ is its adjoint by `is_adjoint`; together
+    they say $p \in \orthproj nm$ and $j = p^*$. The function~$f$ is total on~$\R^m$, the
+    hypothesis $\Lip(f - p^*) \le \gamma$ is stated for all pairs of points, and the
+    differentiability of~$f$ at $p(c)$ is the existence of a~differential on all of~$\R^m$ at that
+    point. The nearest point~$c$ is not required to be unique, and the conclusion concerns every
+    nearest point. The root $(1+\gamma^2)^{1/2}$ is the square root \rc{Num.sqrt} of the field.
+\end{miniremark}

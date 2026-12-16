@@ -1,0 +1,53 @@
+%% key: MK2.EllipticOperators :: mk2_6_3_L_common_domain
+%% item: Remark 6.3
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the lemma~\ref{@mk2_6_3_L_common_domain@} reads
+    as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d
+    \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$,
+    let $U$ be an~open subset of~$\R^d$, and let $D, D' \subseteq \R^d$, $G : H \to \Hom(H,\R)$,
+    $g, g' : \R^d \to H$ and $S \in \distr{U}{\R^{n-d}}$. Suppose
+    \begin{displaymath}
+        D \cap U = D' \cap U \,, \qquad g(x) = g'(x) \quad \text{for $x \in D' \cap U$} \,,
+    \end{displaymath}
+    and $S = L_{F;D}(u)$ in the sense of~\ref{@mk2_6_2_L_action@}, with $G$ in place of~$\uD F$
+    and $g$ in place of~$\weakD u$. Then $S = L_{F;D'}(u)$ with $g'$ in place of~$\weakD u$.
+    The lemma~\ref{@mk2_6_3_T_common_domain@} is the analogue for~$T_{A;D}$ of~\ref{@mk2_6_2_T_action@},
+    with fields $A, A' : \R^d \to \bigodot^2 H$ such that $A(x) = A'(x)$ and $g(x) = g'(x)$ for $x
+    \in D' \cap U$. The theorem~\ref{@mk2_6_3_L_restrict@} reads: if $U$ and~$V$ are open subsets
+    of~$\R^d$ with $U \subseteq V$, $B \subseteq \R^d$, $S \in \distr{V}{\R^{n-d}}$, and $S =
+    L_{F;B}(u)$ relative to~$V$, then $S | \dspace{U}{\R^{n-d}} = L_{F;B}(u)$ relative to~$U$; here
+    $S | \dspace{U}{\R^{n-d}}$ is the distribution $[ \theta \mapsto S(\bar\theta) ]$ on~$U$, where
+    $\bar\theta$ is the extension of~$\theta$ by~$0$ to~$V$ (`mk2_6_3_restriction`). The
+    theorem~\ref{@mk2_6_3_T_restrict@} is the same statement for~$T_{A;B}$.
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[6.3]{Kolasinski2026hor} fixes the types of the operators: $T_A$ acts on
+    $\VSob{1,1}(U,\R^{n-d})$ with $U = \Int \dmn A$, the open set in $L_F(u)$ and $L_{F;D}(u)$ is
+    the domain of~$u$, and maps with different domains are restricted to a~common open set before
+    their images are compared. The Rocq statement differs from it in the following respects.
+
+    The maps $u$ (through~$g$) and~$A$ are total functions on~$\R^d$, so they have no domains, and
+    the open set~$U$ is an~explicit parameter of~\ref{@mk2_6_2_L_action@}
+    and~\ref{@mk2_6_2_T_action@}. The conventions $U = \Int \dmn A$ and ``$U$ is the domain
+    of~$u$'' have therefore no counterpart. What the remark uses of them is formalised by two
+    facts. The lemmas~\ref{@mk2_6_3_L_common_domain@} and~\ref{@mk2_6_3_T_common_domain@} show
+    that the action on~$U$ depends only on $D \cap U$ and on the values of $g$ and~$A$ on $D \cap
+    U$. The theorems~\ref{@mk2_6_3_L_restrict@} and~\ref{@mk2_6_3_T_restrict@} show that
+    restricting the distribution from~$V$ to an~open subset~$U$ gives the action on~$U$; thus
+    two maps defined on different open sets may be compared on a~common open subset.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The restriction `mk2_6_3_restriction` is the transpose of the extension of tests by zero, as
+    in~\cite[4.1.1]{Federer1969}; it is a~linear map of $\distr{V}{\R^{n-d}}$ into
+    $\distr{U}{\R^{n-d}}$. The differential of the extended test agrees with that of~$\theta$
+    on~$U$ and vanishes on $V \without U$, so the integrand on $B \cap V$ vanishes outside $B \cap
+    U$; this is why no hypothesis on~$B$, on~$g$ or on~$A$ is needed.
+
+    None of the four statements assumes measurability or summability: they transfer the
+    summability and the value of the integral contained in the definitions. The inclusion $U
+    \subseteq V$ is a~hypothesis of the section, which becomes a~premise of the two theorems.
+\end{miniremark}

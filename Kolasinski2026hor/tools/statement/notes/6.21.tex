@@ -1,0 +1,87 @@
+%% key: MK2.FluxRecursion :: mk2_6_21_loaded_equations
+%% item: Lemma 6.21
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_6_21_loaded_equations@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$, let $U$ be an~open subset of~$\R^d$, and let $A : \R^d \to \bigodot^2 H$,
+    $f : \R^d \to \R^{n-d}$ and $\Omega : \R^d \to H$. For a~finite sequence $s$ of members of $\{
+    1, \ldots, d \}$, let $\uD_s$ be the iterated partial derivative relative to~$U$ of~\cite[6.18]{Kolasinski2026hor}
+    (`regularity_partial`), and let $\Omega_s : \R^d \to H$ be the map of~\ref{@mk2_6_20_flux@},
+    defined by $\Omega_\varnothing = \Omega$ and, for a~sequence~$s$ and $i \in \{ 1, \ldots, d \}$,
+    \begin{displaymath}
+        \Omega_{(s,i)}(x) \bullet \sigma = \uD_i \Omega_s(x) \bullet \sigma
+        - \uD_i \bigl[ z \mapsto \langle \uD \uD_s f(x) \odot \sigma, A(z) \rangle \bigr](x)
+        \quad \text{for $x \in U$ and $\sigma \in H$} \,,
+    \end{displaymath}
+    whenever the functions $[ z \mapsto A(z)(\tau,\sigma) ]$ are of class~$1$ on~$U$; here $(s,i)$
+    is the sequence~$s$ followed by~$i$. Let $q$ be the length of~$s$, and $h : \R^d \to
+    \R^{n-d}$. Suppose that $f$ is of class~$q+1$ on~$U$, that $\Omega$, $h$ and the functions $[ z
+    \mapsto A(z)(\tau,\sigma) ]$ for $\tau, \sigma \in H$ are of class~$q$ on~$U$, and that
+    (\ref{@mk2_6_21_loaded_equation@}), for every function $\theta : \R^d \to \R^{n-d}$ of
+    class~$\infty$ on~$U$ vanishing outside a~compact subset of~$U$, the functions below are $\LM^d
+    \restrict U$ summable and
+    \begin{displaymath}
+        \textint{U}{} \langle \uD\theta \odot \uD f, A \rangle \ud \LM^d
+        = \textint{U}{} \theta \bullet h + \uD\theta \bullet \Omega \ud \LM^d \,.
+    \end{displaymath}
+    Then the same holds with $\uD_s f$, $\uD_s h$ and~$\Omega_s$ in place of $f$, $h$
+    and~$\Omega$.
+    The theorem~\ref{@mk2_6_21_flux_shuffles@} reads: if $f$ is of class~$q+1$ on~$U$, $\Omega$
+    and the functions $[ z \mapsto A(z)(\tau,\sigma) ]$ are of class~$q$ on~$U$, and $x \in U$,
+    then, for $\sigma \in H$,
+    \begin{displaymath}
+        \Omega_s(x) \bullet \sigma = \uD_s \Omega(x) \bullet \sigma
+        - \textsum{j=0}{q-1} \textsum{\eta \in \Shuffle{j}{q-j}}{}
+        \uD_{s \circ \eta|\{j+1,\ldots,q\}} \bigl[ z \mapsto \langle \uD \uD_{s \circ
+        \eta|\{1,\ldots,j\}} f(x) \odot \sigma, A(z) \rangle \bigr](x) \,,
+    \end{displaymath}
+    the sequence~$s$ being regarded as a~member of $\Sequence{d}{q}$. Here
+    $\Shuffle{j}{q-j}$ is the set of shuffles of~\cite[1.3.3]{Federer1969}, class~$q$ is that
+    of~\cite[3.1.11]{Federer1969}, $\langle \uD\theta \odot \uD f, A \rangle$ is the function $[ x
+    \mapsto A(x)(\uD\theta(x), \uD f(x)) ]$, and $\sigma \bullet \tau$ is the inner product
+    of~\cite[1.7.9]{Federer1969} on~$H$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.21]{Kolasinski2026hor} assumes the hypotheses
+    of~\cite[6.20]{Kolasinski2026hor}, namely $f$ of class~$q+1$ and $A$, $\Omega$, $h$ of
+    class~$q$ on~$U$, and the equation~6.21(1), and asserts for every $s \in \Sequence{d}{q}$:
+    (a)~the equation for $\uD_s f$ with $h_s = \uD_s h$ and~$\Omega_s$; (b)~the explicit formula
+    for $\Omega_s$ as a~sum over shuffles. The Rocq statement differs from it in the following
+    respects.
+
+    Part~(a) is~\ref{@mk2_6_21_loaded_equations@} and part~(b) is~\ref{@mk2_6_21_flux_shuffles@}.
+    Both are stated for one finite sequence~$s$ of length~$q$, which is equivalent to the
+    statement for every $s \in \Sequence{d}{q}$. The regularity of~$A$ is stated as the regularity
+    of its evaluations $[ z \mapsto A(z)(\tau,\sigma) ]$; since $\bigodot^2 H$ is finite
+    dimensional, this is equivalent to $A$ being of class~$q$. Accordingly, the derivative $\uD_{s
+    \circ \eta|\{j+1,\ldots,q\}} A(x)$ of the manuscript, paired with $\uD \uD_{s \circ
+    \eta|\{1,\ldots,j\}} f(x) \odot \sigma$, is written as the partial derivative of the
+    evaluation of~$A$ at these two fixed arguments, which is the same number.
+    Part~(b) does not assume that~$f$ solves an~equation, as in the manuscript, where it is
+    a~consequence of the recursion~6.20(1).
+
+    The recursion~6.20(1) is the definition~\ref{@mk2_6_20_flux@}; that its values satisfy the
+    displayed recursion at points of~$U$ is the lemma~\ref{@mk2_6_20_flux_rcons@}, under the
+    hypothesis that the evaluations of~$A$ are of class~$1$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $A$, $f$, $\Omega$, $h$ and the tests are total functions on~$\R^d$; the partial
+    derivatives and differentials are taken relative to~$U$ and extended by~$0$ outside the set
+    where they are defined, and only their values on~$U$ matter. A~member of $\Sequence{d}{q}$ is
+    a~list \rc{s : seq 'I\_m} of length~$q$; its first entry gives the outermost derivative, as
+    in $\uD_s = \uD_{s(1)} \cdots \uD_{s(q)}$. A~shuffle is a~pair $(j,\eta)$ of a~number $j \le
+    q$ and a~$(j,q-j)$ shuffle~$\eta$ (`shuffle_index`); the condition $j < q$ of the sum is the
+    condition that the complementary subsequence is not empty.
+
+    The equation~6.21(1) is stated with a~real number~$a$ equal to both integrals, so it includes the
+    summability of both integrands for every test; the tests are the smooth maps with compact
+    support in~$U$ of `is_elliptic_system_test`. The map $\Omega_s(x)$ is determined by the
+    values $\Omega_s(x) \bullet \sigma$ through the inner product of~$H$
+    (`regularity_linear_omega_step`). The openness of~$U$ is a~hypothesis of the section, which
+    becomes a~premise of the theorems.
+\end{miniremark}

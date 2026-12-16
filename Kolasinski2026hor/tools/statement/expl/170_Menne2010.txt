@@ -1,0 +1,717 @@
+
+@@ ctx Menne2010.LipschitzSheets :: 1
+> Section EuclideanLipschitzSheets.
+The section~\rc{EuclideanLipschitzSheets} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$, $m$ and~$Q$
+are natural numbers.
+
+> Local Notation X := [the metricType R of
+> inner_metric_space (@euclidean_inner_productP R n)].
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the Euclidean distance.
+
+> Local Notation V := [the metricType R of
+> inner_metric_space (@euclidean_inner_productP R m)].
+The abbreviation `V` stands for~$\R^m$ as a~metric space, with the Euclidean distance.
+
+> Local Notation M := [the metricType R of menne_multiple_point_space V Q].
+The abbreviation `M` stands for the space $\mathbf{Q}_Q(\R^m)$ of $Q$~points of~$\R^m$ with the
+metric~$\mathscr{G}$ of~\cite[2.1]{Menne2010}, given by `menne_multiple_point_space`.
+
+> Local Notation P := [the metricType R of metric_product X V].
+The abbreviation `P` stands for the product $\R^n \times \R^m$ as a~metric space, given by
+`metric_product`.
+
+> Local Notation I := (nat * nat * nat)%type.
+The abbreviation `I` stands for the type $\nat \times \nat \times \nat$, a~countable index set.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R n).
+The abbreviation `Leb` stands for the Lebesgue measure~$\LM^n$ over~$\R^n$, given by
+`euclidean_lebesgue_measure`.
+
+
+@@ Menne2010.LipschitzSheets :: menne_2_5_1
+> Theorem menne_2_5_1
+Theorem~\cite[2.5(1)]{Menne2010}: a~Lipschitzian $Q$~valued function is the union of countably
+many Lipschitzian single valued sheets, counted with multiplicity.
+
+> (D : set X)
+The set~$D$ is a~subset of~$\R^n$,
+
+> (f : X -> M)
+$f$ maps~$\R^n$ into $\mathbf{Q}_Q(\R^m)$; only its values on~$D$ matter,
+
+> (L : R) :
+and $L$ is a~real number.
+
+> measure_measurable Leb D ->
+If $D$ is $\LM^n$~measurable,
+
+> 0 <= L ->
+if $L \ge 0$,
+
+> (forall x y, D x -> D y ->
+> menne_matching_distance (f x) (f y) <= L * mdist x y) ->
+and if $\mathscr{G}(f(x),f(y)) \le L |x - y|$ for $x, y \in D$, by `menne_matching_distance`,
+
+> exists h : I ->
+then there exists a~family~$h$, indexed by~`I`,
+
+> partial_function X V,
+> (forall i, is_partial_metric_lipschitz_bound (h i) L /\
+> measure_measurable Leb (partial_function_domain (h i)) /\
+> (borel_set D -> borel_set (partial_function_domain (h i)) /\
+> borel_set [set z : P | partial_function_graph (h i) z.1 z.2]) /\
+> forall x y, partial_function_graph (h i) x y ->
+> menne_qvalued_graph D f (x,y)) /\
+> forall x y, D x ->
+of partial functions of~$\R^n$ into~$\R^m$ such that each $h_i$ is Lipschitzian with constant~$L$
+(`is_partial_metric_lipschitz_bound`) and has an~$\LM^n$~measurable domain, which is a~Borel set
+with Borel graph if $D$ is a~Borel set, and the graph of each $h_i$ is contained in $\mathrm{graph}_Q
+f = \{ (x,y) : x \in D, y \in \spt f(x) \}$ (`menne_qvalued_graph`); and for $x \in D$ and $y \in
+\R^m$
+
+> @counting_measure R _ [set i | partial_function_graph (h i) x y] =
+> (menne_multiplicity (f x) y)%:R%:E.
+the number of the indices~$i$ with $h_i(x) = y$, measured by `counting_measure`, equals the
+multiplicity $\density^0(\|f(x)\|,y)$ of~$y$ in~$f(x)$, given by `menne_multiplicity`.
+
+@@ ctx Menne2010.AffineMetricSlope :: 1
+> Section AffineMetricSlope.
+The section~\rc{AffineMetricSlope} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$, $m$ and~$Q$
+are natural numbers.
+
+> Local Notation P := (@euclidean_inner_productP R n).
+The abbreviation `P` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation EX := (R_n R n).
+The abbreviation `EX` stands for the vector space~$\R^n$.
+
+> Local Notation EY := (R_n R m).
+The abbreviation `EY` stands for the vector space~$\R^m$.
+
+> Local Notation N := (inner_norm P).
+The abbreviation `N` stands for the Euclidean norm of~$\R^n$.
+
+> Variables (values : 'I_Q -> EY) (linear : 'I_Q -> Hom EX EY).
+The families `values` and `linear` assign to every $i < Q$ a~vector $c_i \in \R^m$ and a~linear map
+$L_i \in \Hom(\R^n,\R^m)$.
+
+> Local Notation f := (menne_affine_multiple_point values linear).
+The abbreviation `f` stands for the affine $Q$~valued function $[ v \mapsto \textsum{i}{}
+\boldsymbol{[} c_i + L_i(v) \boldsymbol{]} ]$, given by `menne_affine_multiple_point`.
+
+
+@@ Menne2010.AffineMetricSlope :: menne_affine_quotient_level
+> Definition menne_affine_quotient_level
+The set of the difference quotients of~$f$ at~$a$ on the punctured ball of radius~$r$,
+with~$0$ added, as in~\cite[2.2]{Menne2010}.
+
+> (a : EX)
+The point~$a$ belongs to~$\R^n$,
+
+> (r : R) : set (\bar R) :=
+and $r$ is a~real number; the value is a~set of extended real numbers:
+
+> [set 0%E] `|` [set t | exists v : EX, (0 < N v < r) /\
+> t = (menne_matching_distance (f (a+v)) (f a) / N v)%:E].
+the set $\{0\} \cup \{ \mathscr{G}(f(a+v),f(a)) / |v| : 0 < |v| < r \}$.
+
+@@ Menne2010.AffineMetricSlope :: menne_affine_metric_slope
+> Definition menne_affine_metric_slope
+The local slope $\inf_{r > 0} \sup \{ \mathscr{G}(f(a+v),f(a)) / |v| : 0 < |v| < r \}$ of~$f$
+at~$a$.
+
+> (a : EX) :=
+The point~$a$ belongs to~$\R^n$.
+
+> extended_real_inf [set t | exists r : R, 0 < r /\
+> t = extended_real_sup (menne_affine_quotient_level a r)].
+The value is the infimum `extended_real_inf` over $r > 0$ of the suprema `extended_real_sup` of
+the sets `menne_affine_quotient_level a r`.
+
+@@ ctx Menne2010.AffineMultiplePoints :: 1
+> Section AffineMultiplePoints.
+The section~\rc{AffineMultiplePoints} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$, $m$ and~$Q$
+are natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation Y := [the metricType R of
+> inner_metric_space (@euclidean_inner_productP R m)].
+The abbreviation `Y` stands for~$\R^m$ as a~metric space, with the Euclidean distance.
+
+> Local Notation M := (menne_multiple_point_space Y Q).
+The abbreviation `M` stands for the space $\mathbf{Q}_Q(\R^m)$ of $Q$~points of~$\R^m$, given by
+`menne_multiple_point_space`.
+
+> Local Notation L := (Hom (R_n R n) (R_n R m)).
+The abbreviation `L` stands for the space $\Hom(\R^n,\R^m)$.
+
+
+@@ Menne2010.AffineMultiplePoints :: menne_affine_multiple_point
+> Definition menne_affine_multiple_point
+The affine $Q$~valued function of~\cite[2.2]{Menne2010} with values $c_i$ and linear parts $L_i$.
+
+> (values : 'I_Q -> R_n R m)
+The family `values` gives vectors $c_i \in \R^m$ for $i < Q$,
+
+> (linear : 'I_Q -> L)
+the family `linear` gives linear maps $L_i \in \Hom(\R^n,\R^m)$,
+
+> (v : R_n R n) : M :=
+and $v$ is a~vector of~$\R^n$; the value is a~$Q$~point of~$\R^m$:
+
+> menne_qpoint_of_tuple [tuple (values i + linear i v : Y) | i < Q].
+the $Q$~point $\textsum{i < Q}{} \boldsymbol{[} c_i + L_i(v) \boldsymbol{]}$, by
+`menne_qpoint_of_tuple`.
+
+@@ Menne2010.AffineMultiplePoints :: menne_equal_base_linear_parts
+> Definition menne_equal_base_linear_parts
+The condition of~\cite[2.2]{Menne2010} that sheets with the same value at~$0$ have the same
+linear part.
+
+> (values : 'I_Q -> R_n R m)
+The family `values` gives vectors $c_i \in \R^m$,
+
+> (linear : 'I_Q -> L) :=
+and the family `linear` gives linear maps $L_i \in \Hom(\R^n,\R^m)$.
+
+> forall i j, values i = values j -> linear i = linear j.
+Whenever $c_i = c_j$, there holds $L_i = L_j$.
+
+@@ Menne2010.AffineMultiplePoints :: menne_affine_remainder_quotient
+> Definition menne_affine_remainder_quotient
+The quotient $\mathscr{G}(f(x), g(x - a)) / |x - a|$ as a~partial function on $D \without \{a\}$.
+
+> (D : set X)
+The set~$D$ is a~subset of~$\R^n$,
+
+> (f : X -> M)
+$f$ maps~$\R^n$ into $\mathbf{Q}_Q(\R^m)$,
+
+> (a : X)
+$a$ is a~point of~$\R^n$,
+
+> (g : X -> M) :
+and $g$ maps~$\R^n$ into $\mathbf{Q}_Q(\R^m)$;
+
+> partial_function X (real_line_metric R) :=
+the value is a~partial function of~$\R^n$ into~$\R$:
+
+> partial_function_source_restrict [set x | D x /\ x != a]
+> (partial_function_total (fun x =>
+> menne_matching_distance (f x) (g (x-a)) /
+> inner_norm (@euclidean_inner_productP R n) (x-a))).
+the function $[ x \mapsto \mathscr{G}(f(x), g(x - a)) / |x - a| ]$ restricted to $D \cap \{ x : x
+\ne a \}$, by `partial_function_source_restrict`.
+
+@@ Menne2010.AffineMultiplePoints :: menne_approximate_affine_model
+> Definition menne_approximate_affine_model
+The function~$f$ is approximately affinely approximable at~$a$ with approximation~$g$,
+\cite[2.2]{Menne2010}.
+
+> (D : set X)
+The set~$D$ is a~subset of~$\R^n$,
+
+> (f : X -> M)
+$f$ maps~$\R^n$ into $\mathbf{Q}_Q(\R^m)$,
+
+> (a : X)
+$a$ is a~point of~$\R^n$,
+
+> (g : X -> M) :=
+and $g$ maps~$\R^n$ into $\mathbf{Q}_Q(\R^m)$.
+
+> D a /\ is_measure_approximate_limit (@euclidean_lebesgue_measure R n)
+> (@centered_closed_ball_relation R [the metricType R of X])
+> (menne_affine_remainder_quotient D f a g) a (0 : real_line_metric R).
+The conditions are $a \in D$ and $\ap \lim_{x \to a} \mathscr{G}(f(x), g(x-a)) / |x - a| = 0$, the
+approximate limit `is_measure_approximate_limit` with respect to~$\LM^n$ and the closed balls
+centred at~$a$ (`centered_closed_ball_relation`).
+
+@@ ctx Menne2010.ApproximationStatement :: 1
+> Section ApproximationNotation.
+The section~\rc{ApproximationNotation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R (n + m)).
+The abbreviation `E` stands for the vector space $\R^{n+m}$.
+
+> Local Notation P := (@euclidean_inner_productP R (n + m)).
+The abbreviation `P` stands for the proof that the Euclidean inner product of $\R^{n+m}$ is an~inner
+product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation G := (projection_grassmann R (n + m) n).
+The abbreviation `G` stands for $\pgrass{n+m}{n}$, the orthogonal projections of $\R^{n+m}$ of
+rank~$n$, given by `projection_grassmann`.
+
+> Local Notation N := (inner_norm P).
+The abbreviation `N` stands for the Euclidean norm of $\R^{n+m}$.
+
+> Local Notation Ball := (@metric_closed_ball R X).
+The abbreviation `Ball` stands for the closed balls of $\R^{n+m}$, given by `metric_closed_ball`.
+
+> Local Notation omega := (euclidean_unit_ball_volume R n).
+The abbreviation `omega` stands for $\unitmeasure{n}$, given by `euclidean_unit_ball_volume`.
+
+
+@@ ctx Menne2010.ApproximationStatement :: 2
+> End ApproximationNotation.
+The section~\rc{ApproximationNotation} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section JoinNorm.
+The section~\rc{JoinNorm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+
+@@ Menne2010.ApproximationStatement :: menne_3_14_projections
+> Definition menne_3_14_projections
+The orthogonal projections $\pi$ and~$\sigma$ of~\cite[3.14]{Menne2010} adapted to~$T$.
+
+> (T : G)
+The variable~$T$ is a~member of $\pgrass{n+m}{n}$,
+
+> (pi : Hom E (R_n R n))
+$\pi \in \Hom(\R^{n+m},\R^n)$,
+
+> (sigma : Hom E (R_n R m)) :
+and $\sigma \in \Hom(\R^{n+m},\R^m)$;
+
+> Prop :=
+the value is a~proposition:
+
+> exists (pis : Hom (R_n R n) E) (sigmas : Hom (R_n R m) E),
+> [/\ is_orthogonal_map (@euclidean_inner_product R n) (@euclidean_inner_product R (n + m))
+> (hom_as_linear pis) /\
+> is_adjoint (@euclidean_inner_product R n) (@euclidean_inner_product R (n + m))
+> (hom_as_linear pis) (hom_as_linear pi),
+> is_orthogonal_map (@euclidean_inner_product R m) (@euclidean_inner_product R (n + m))
+> (hom_as_linear sigmas) /\
+> is_adjoint (@euclidean_inner_product R m) (@euclidean_inner_product R (n + m))
+> (hom_as_linear sigmas) (hom_as_linear sigma),
+> (forall z, (set_val T : Hom E E) z = z <-> range pis z) &
+> (forall y, pi (sigmas y) = 0)].
+there are orthogonal injections $\pi^* : \R^n \to \R^{n+m}$ and $\sigma^* : \R^m \to \R^{n+m}$
+(`is_orthogonal_map`), adjoint to $\pi$ and~$\sigma$ (`is_adjoint`), such that $\im T = \im \pi^*$
+and $\pi \circ \sigma^* = 0$.
+
+@@ Menne2010.ApproximationStatement :: menne_cylinder
+> Definition menne_cylinder
+The closed cylinder $C(T,a,r,h)$ of~\cite[3.14]{Menne2010}.
+
+> (T : G)
+The variable~$T$ is a~member of $\pgrass{n+m}{n}$,
+
+> (a : X)
+$a$ is a~point of $\R^{n+m}$,
+
+> (r : R)
+$r$ is a~real number,
+
+> (h : \bar R) : set X :=
+and $h$ is an~extended real number, possibly~$\infty$; the value is a~subset of $\R^{n+m}$:
+
+> [set x | N ((set_val T : Hom E E) (x - a)) <= r /\
+> ((N ((x - a) - (set_val T : Hom E E) (x - a)))%:E <= h)%E].
+the set $\{ x : |T(x-a)| \le r, \, |(x - a) - T(x-a)| \le h \}$.
+
+@@ Menne2010.ApproximationStatement :: menne_3_15_bad_set
+> Definition menne_3_15_bad_set
+The set~$B$ of~\cite[3.15]{Menne2010} of the points of~$C$ with a~bad ball.
+
+> (mu variation tilt : set X -> \bar R)
+The functions $\mu$, `variation` and `tilt` are measures over $\R^{n+m}$: the weight, the total
+first variation and the tilt measure,
+
+> (C : set X)
+$C$ is a~subset of $\R^{n+m}$,
+
+> (r epsilon1 : R) : set X :=
+and $r$ and~$\varepsilon_1$ are real numbers; the value is a~subset of $\R^{n+m}$:
+
+> [set x | C x /\ (0 < upper_metric_density n mu x)%E /\
+> ((exists rho, 0 < rho < 2 * r /\
+> (epsilon1%:E * extended_positive_power (mu (Ball x rho)) (1 - n%:R^-1) <
+> variation (Ball x rho))%E) \/
+> (exists rho, 0 < rho < 2 * r /\
+> (epsilon1%:E * mu (Ball x rho) < tilt (Ball x rho))%E))].
+the set of the points $x \in C$ with $\density^{*n}(\mu,x) > 0$ for which there is $0 < \rho < 2r$
+with
+\begin{displaymath}
+    \|\delta \mu\| ( \cball{x}{\rho} ) > \varepsilon_1 \, \mu ( \cball{x}{\rho} )^{1 - 1/n}
+    \quad \text{or} \quad
+    \mathrm{tilt}(\cball{x}{\rho}) > \varepsilon_1 \, \mu ( \cball{x}{\rho} ) \,.
+\end{displaymath}
+
+@@ Menne2010.ApproximationStatement :: menne_3_15_H
+> Definition menne_3_15_H
+The set~$H$ of~\cite[3.15]{Menne2010}.
+
+> (mu variation tilt : set X -> \bar R)
+The functions $\mu$, `variation` and `tilt` are measures over $\R^{n+m}$,
+
+> (C : set X)
+$C$ is a~subset of $\R^{n+m}$,
+
+> (r epsilon delta5 : R) : set X :=
+and $r$, $\varepsilon$ and~$\delta_5$ are real numbers; the value is a~subset of $\R^{n+m}$:
+
+> [set x | C x /\
+> (variation (metric_open_ball x (2 * r)) <=
+> epsilon%:E * extended_positive_power (mu (metric_open_ball x (2 * r))) (1 - n%:R^-1))%E /\
+> (tilt (metric_open_ball x (2 * r)) <= epsilon%:E * mu (metric_open_ball x (2 * r)))%E /\
+> forall rho, 0 < rho < 2 * r -> ((delta5 * omega * rho ^+ n)%:E <= mu (Ball x rho))%E].
+the set of the points $x \in C$ with $\|\delta \mu\|(\oball{x}{2r}) \le \varepsilon \,
+\mu(\oball{x}{2r})^{1 - 1/n}$, $\mathrm{tilt}(\oball{x}{2r}) \le \varepsilon \, \mu(\oball{x}{2r})$,
+and $\mu(\cball{x}{\rho}) \ge \delta_5 \unitmeasure{n} \rho^n$ for $0 < \rho < 2r$.
+
+@@ Menne2010.ApproximationStatement :: menne_join_norm
+> Definition menne_join_norm
+The Euclidean norm $(|x|^2 + |y|^2)^{1/2}$ on $\R^n \times \R^m$.
+
+> (z : (R_n R n * R_n R m)%type) : R :=
+The argument~$z$ is a~pair $(x,y)$ with $x \in \R^n$ and $y \in \R^m$; the value is a~real number:
+
+> Num.sqrt (inner_norm (@euclidean_inner_productP R n) z.1 ^+ 2 +
+> inner_norm (@euclidean_inner_productP R m) z.2 ^+ 2).
+the number $( |x|^2 + |y|^2 )^{1/2}$.
+
+@@ ctx Menne2010.MatchingMetric :: 1
+> Section MatchingMetric.
+The section~\rc{MatchingMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (V : metricType R) (Q : nat).
+The type~`R` is a~field of real numbers, $V$ is a~metric space with distances in~`R`, and $Q$ is
+a~natural number.
+
+> Local Notation Atoms := (Q.-tuple V).
+The abbreviation `Atoms` stands for the type of $Q$~tuples of points of~$V$.
+
+> Local Notation Points := (menne_qpoint V Q).
+The abbreviation `Points` stands for the space $\mathbf{Q}_Q(V)$ of $Q$~points of~$V$, given by
+`menne_qpoint`.
+
+
+@@ ctx Menne2010.MatchingMetric :: 2
+> End MatchingMetric.
+The section~\rc{MatchingMetric} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+
+@@ Menne2010.MatchingMetric :: menne_matching_length
+> Definition menne_matching_length
+The length of a~matching of two $Q$~tuples by a~permutation, as in~\cite[2.1]{Menne2010}.
+
+> (a b : Atoms)
+The arguments $a$ and~$b$ are $Q$~tuples of points of~$V$,
+
+> (p : 'S_Q) :=
+and $p$ is a~permutation of $\{0, \ldots, Q-1\}$, a~member of \rc{'S\_Q};
+
+> Num.sqrt (\sum_i (mdist (tnth a i) (tnth b (p i)))^+2).
+the value is $\bigl( \textsum{i}{} d(a_i, b_{p(i)})^2 \bigr)^{1/2}$.
+
+@@ Menne2010.MatchingMetric :: menne_optimal_matching
+> Definition menne_optimal_matching
+A~permutation of least matching length.
+
+> (a b : Atoms) : 'S_Q :=
+The arguments $a$ and~$b$ are $Q$~tuples; the value is a~permutation:
+
+> Order.arg_min (disp := ring_display) (1%g : 'S_Q) predT
+> (menne_matching_length a b).
+a~minimiser of `menne_matching_length a b` over all permutations, chosen by \rc{Order.arg\_min}.
+
+@@ Menne2010.MatchingMetric :: menne_tuple_distance
+> Definition menne_tuple_distance
+The least matching length of two $Q$~tuples.
+
+> (a b : Atoms) :=
+The arguments $a$ and~$b$ are $Q$~tuples;
+
+> menne_matching_length a b (menne_optimal_matching a b).
+the value is the matching length at the optimal permutation, that is, $\min_p \bigl( \textsum{i}{}
+d(a_i, b_{p(i)})^2 \bigr)^{1/2}$.
+
+@@ Menne2010.MatchingMetric :: menne_matching_distance
+> Definition menne_matching_distance
+The metric $\mathscr{G}$ on $\mathbf{Q}_Q(V)$ of~\cite[2.1]{Menne2010}.
+
+> (A B : Points) :=
+The arguments $A$ and~$B$ are $Q$~points of~$V$;
+
+> menne_tuple_distance (menne_qpoint_atoms A) (menne_qpoint_atoms B).
+the value is the least matching length of the tuples of atoms of $A$ and~$B$, chosen by
+`menne_qpoint_atoms`.
+
+@@ Menne2010.MatchingMetric :: menne_multiple_point_space
+> Definition menne_multiple_point_space
+The space $\mathbf{Q}_Q(V)$ of~\cite[2.1]{Menne2010} as a~type, to which the metric~$\mathscr{G}$ is
+attached.
+
+> (R : realType)
+The type~`R` is a~field of real numbers,
+
+> (V : metricType R)
+$V$ is a~metric space with distances in~`R`,
+
+> (Q : nat) : Type :=
+and $Q$ is a~natural number; the value is a~type:
+
+> menne_qpoint V Q.
+the type `menne_qpoint V Q` of $Q$~points of~$V$.
+
+@@ ctx Menne2010.MultilayerStatements :: 1
+> Section MenneVarifoldNotation.
+The section~\rc{MenneVarifoldNotation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R (n + m)).
+The abbreviation `E` stands for the vector space $\R^{n+m}$.
+
+> Local Notation P := (@euclidean_inner_productP R (n + m)).
+The abbreviation `P` stands for the proof that the Euclidean inner product of $\R^{n+m}$ is an~inner
+product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R (n + m) n).
+The abbreviation `GB` stands for $\R^{n+m} \times \pgrass{n+m}{n}$, the space over which
+$n$~dimensional varifolds in $\R^{n+m}$ are measures.
+
+> Local Notation pi := (@grassmann_bundle_point R (n + m) n).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^{n+m} \times
+\pgrass{n+m}{n}$ onto $\R^{n+m}$.
+
+> Local Notation G := (projection_grassmann R (n + m) n).
+The abbreviation `G` stands for $\pgrass{n+m}{n}$, given by `projection_grassmann`.
+
+> Local Notation L W := (@metric_subset R GB (pi @^-1` W)).
+The abbreviation `L W` stands for the preimage of~$W$ under `pi`, the set $W \times
+\pgrass{n+m}{n}$, regarded as a~type by `metric_subset`.
+
+> Local Notation hilbert := (hom_norm P P (@coordinate_basisP R (n + m))).
+The abbreviation `hilbert` stands for the norm $|S| = (S \bullet S)^{1/2}$ of
+$\Hom(\R^{n+m},\R^{n+m})$ of~\cite[1.7.9]{Federer1969}, given by `hom_norm`.
+
+
+@@ Menne2010.MultilayerStatements :: menne_tilt_weight
+> Definition menne_tilt_weight
+The tilt $|S - T|$ of a~plane~$S$ relative to~$T$.
+
+> (T : G)
+The variable~$T$ is a~member of $\pgrass{n+m}{n}$,
+
+> (z : GB) : R :=
+and $z = (x,S)$ is a~point of $\R^{n+m} \times \pgrass{n+m}{n}$; the value is a~real number:
+
+> hilbert ((set_val z.2 : Hom E E) - set_val T).
+the norm $|S - T|$.
+
+@@ Menne2010.MultilayerStatements :: menne_tilt_measure
+> Definition menne_tilt_measure
+The tilt measure $[ A \mapsto \textint{A \times \pgrass{n+m}{n}}{} |S - T| \ud V(x,S) ]$
+of the multilayer lemmas~\cite[3.11, 3.12]{Menne2010}, written as an~integral with respect to the varifold.
+
+> (T : G)
+The variable~$T$ is a~member of $\pgrass{n+m}{n}$,
+
+> (V : set GB -> \bar R) : set X -> \bar R :=
+and $V$ is a~measure over $\R^{n+m} \times \pgrass{n+m}{n}$; the value is a~function on the
+subsets of $\R^{n+m}$:
+
+> measure_pushforward pi
+> (measure_with_density V (real_total_integrand (menne_tilt_weight T))).
+the image under `pi` of the measure with density $[ (x,S) \mapsto |S - T| ]$ with respect to~$V$,
+by `measure_with_density` and `measure_pushforward`.
+
+@@ Menne2010.MultilayerStatements :: menne_local_tilt
+> Definition menne_local_tilt
+The tilt measure of a~varifold in an~open set~$W$.
+
+> (T : G)
+The variable~$T$ is a~member of $\pgrass{n+m}{n}$,
+
+> (W : set X)
+$W$ is a~subset of $\R^{n+m}$,
+
+> (V : set (L W) -> \bar R) :
+and $V$ is defined on the subsets of $W \times \pgrass{n+m}{n}$;
+
+> set X -> \bar R :=
+the value is a~function on the subsets of $\R^{n+m}$:
+
+> menne_tilt_measure T (@allard_local_to_ambient R (n + m) n W V).
+the tilt measure of~$V$ regarded as a~measure over $\R^{n+m} \times \pgrass{n+m}{n}$, by
+`allard_local_to_ambient`.
+
+@@ Menne2010.MultilayerStatements :: menne_locally_bounded_variation
+> Definition menne_locally_bounded_variation
+The varifold~$V$ in~$W$ has locally bounded first variation.
+
+> (W : set X)
+The set~$W$ is a~subset of $\R^{n+m}$,
+
+> (V : set (L W) -> \bar R) : Prop :=
+and $V$ is defined on the subsets of $W \times \pgrass{n+m}{n}$; the value is a~proposition.
+
+> forall K : set X, compact K -> K `<=` W ->
+> (@allard_local_total_first_variation R (n + m) n W V K < +oo)%E.
+For every compact $K \subseteq W$ there holds $\|\delta V\|(K) < \infty$.
+
+@@ Menne2010.MultilayerStatements :: menne_ball_union
+> Definition menne_ball_union
+The set $\{ z : \dist(z, X) < r \}$, written as a~union of open balls.
+
+> (Xs : set X)
+The set~$X$ is a~subset of $\R^{n+m}$,
+
+> (r : R) : set X :=
+and $r$ is a~real number; the value is a~subset of $\R^{n+m}$:
+
+> \bigcup_(x in Xs) metric_open_ball x r.
+the union $\bigcup \{ \oball{x}{r} : x \in X \}$.
+
+@@ ctx Menne2010.MultiplePoints :: 1
+> Section MultiplePoints.
+The section~\rc{MultiplePoints} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (V : eqType) (Q : nat).
+The type~$V$ has a~decidable equality, a~structure `eqType` of MathComp, and $Q$ is a~natural
+number.
+
+
+@@ ctx Menne2010.MultiplePoints :: 2
+> End MultiplePoints.
+The section~\rc{MultiplePoints} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section MultipleGraph.
+The section~\rc{MultipleGraph} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (X : Type) (V : eqType) (Q : nat).
+The type~$X$ is arbitrary, $V$ has a~decidable equality, and $Q$ is a~natural number.
+
+
+@@ Menne2010.MultiplePoints :: menne_atom_count
+> Definition menne_atom_count
+The number of occurrences of a~point in a~$Q$~tuple.
+
+> (a : Q.-tuple V)
+The argument~$a$ is a~$Q$~tuple of members of~$V$,
+
+> (y : V) : nat :=
+and $y$ is a~member of~$V$; the value is a~natural number:
+
+> count_mem y a.
+the number of the indices~$i$ with $a_i = y$, given by `count_mem`.
+
+@@ Menne2010.MultiplePoints :: menne_qpoint
+> Definition menne_qpoint :=
+> {m : V -> nat | exists a : Q.-tuple V, m = menne_atom_count a}.
+The set $\mathbf{Q}_Q(V)$ of~\cite[2.1]{Menne2010}: a~$Q$~point $\textsum{i}{} \boldsymbol{[} a_i
+\boldsymbol{]}$ is represented by its multiplicity function $V \to \nat$, which must be the atom
+count of some $Q$~tuple~$a$.
+
+@@ Menne2010.MultiplePoints :: menne_qpoint_of_tuple
+> Definition menne_qpoint_of_tuple
+The $Q$~point $\textsum{i}{} \boldsymbol{[} a_i \boldsymbol{]}$ of a~$Q$~tuple~$a$.
+
+> (a : Q.-tuple V) : menne_qpoint :=
+The argument~$a$ is a~$Q$~tuple of members of~$V$, and the value is a~$Q$~point:
+
+> exist _ (menne_atom_count a) (ex_intro _ a erefl).
+the atom count of~$a$ with the proof, by `ex_intro`, that it is the count of a~tuple.
+
+@@ Menne2010.MultiplePoints :: menne_multiplicity
+> Definition menne_multiplicity
+The multiplicity $\density^0(\|A\|,y)$ of a~point~$y$ in a~$Q$~point~$A$.
+
+> (A : menne_qpoint) : V -> nat :=
+The argument~$A$ is a~$Q$~point; the value is a~function of~$V$ into~$\nat$:
+
+> proj1_sig A.
+the multiplicity function underlying~$A$, extracted by `proj1_sig`.
+
+@@ Menne2010.MultiplePoints :: menne_qpoint_support
+> Definition menne_qpoint_support
+The support $\spt A$ of a~$Q$~point~$A$.
+
+> (A : menne_qpoint) : set V :=
+The argument~$A$ is a~$Q$~point; the value is a~subset of~$V$:
+
+> [set y | (0 < menne_multiplicity A y)%N].
+the set of the points of positive multiplicity.
+
+@@ Menne2010.MultiplePoints :: menne_qpoint_tuple_exists
+> Lemma menne_qpoint_tuple_exists
+Every $Q$~point is the $Q$~point of some $Q$~tuple.
+
+> (A : menne_qpoint) :
+The argument~$A$ is a~$Q$~point.
+
+> exists a, menne_qpoint_of_tuple a = A.
+There is a~$Q$~tuple~$a$ with $\textsum{i}{} \boldsymbol{[} a_i \boldsymbol{]} = A$.
+
+@@ Menne2010.MultiplePoints :: menne_qpoint_atoms
+> Definition menne_qpoint_atoms
+A~$Q$~tuple of atoms of a~$Q$~point, chosen once for all.
+
+> (A : menne_qpoint) : Q.-tuple V :=
+The argument~$A$ is a~$Q$~point; the value is a~$Q$~tuple:
+
+> proj1_sig (cid (menne_qpoint_tuple_exists A)).
+the tuple supplied by `menne_qpoint_tuple_exists A`, chosen by `cid` and extracted by `proj1_sig`.
+
+@@ Menne2010.MultiplePoints :: menne_repeated_point
+> Definition menne_repeated_point
+The $Q$~point $Q \boldsymbol{[} y \boldsymbol{]}$.
+
+> (y : V) : menne_qpoint :=
+For $y \in V$ the value is a~$Q$~point:
+
+> menne_qpoint_of_tuple [tuple y | i < Q].
+the $Q$~point of the constant tuple $(y, \ldots, y)$.
+
+@@ Menne2010.MultiplePoints :: menne_qvalued_graph
+> Definition menne_qvalued_graph
+The graph $\mathrm{graph}_Q f$ of a~$Q$~valued function on~$D$, \cite[2.1]{Menne2010}.
+
+> (D : set X)
+The set~$D$ is a~subset of~$X$,
+
+> (f : X -> menne_qpoint V Q) :
+and $f$ maps~$X$ into $\mathbf{Q}_Q(V)$;
+
+> set (X * V) :=
+the value is a~subset of $X \times V$:
+
+> [set z | D z.1 /\ menne_qpoint_support (f z.1) z.2].
+the set of the pairs $(x,y)$ with $x \in D$ and $y \in \spt f(x)$.
+

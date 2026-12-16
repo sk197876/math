@@ -1,0 +1,111 @@
+%% key: OpenAI2026aer.InwardBootstrap :: aer_bounded_inward_frequency
+%% item: Proposition 8.3
+\begin{miniremark}
+  The main declaration~\ref{@aer_bounded_inward_frequency@} and its companions use inward time
+  $s=-\log r$ and the scalar interface `aer_inward_estimates`. Following
+  \cite[(8.1)]{OpenAI2026}, write $P=A/H$ and set $T(s)=-2s-\log H(s)$. The formal record fixes
+  functions $A,H,N,w,v,h,\eta$ and constants $m,C,c,a$ with $m\geq0$, $C\geq1$ and $c>0$. For
+  every $s\geq a$ it requires $H(s)>0$ and
+  \begin{gather}
+    |A(s)|\leq Ce^{-2s},\qquad 2s-C\leq T(s),\qquad 0\leq\eta(s)\leq Ce^{-cT(s)},\\
+    A_s(s)=-v(s)H(s),\qquad H_s(s)=-h(s)H(s).
+  \end{gather}
+  It also requires `aer_frequency_estimates` with $r=e^{-s}$ and $g=T^{-20}$. Thus $N=n_*$,
+  $w=q_*^{1/2}$, $v$ represents $\dot A/H$, and $h$ represents $\dot H/H$; the minus signs convert
+  outward logarithmic derivatives into inward-time derivatives.
+
+  The theorem~\ref{@aer_bounded_inward_frequency@} states that there are $b$ and~$B$ with
+  $a\leq b$ and $B\geq1$ such that
+  \begin{displaymath}
+    |P(s)|\leq B\qquad\text{for every $s\geq b$}.
+  \end{displaymath}
+  This is the two-sided bound for~$P$ in the manuscript. The next declaration,
+  \ref{@aer_inward_energy_bound@}, gives a possibly different pair $b,B$ with the same bounds and,
+  for every $s\geq b$,
+  \begin{gather}
+    |P(s)|\leq B,\qquad P_s(s)\leq F-w(s)^2/2,\\
+    h(s)\leq12+w(s)^2,\qquad N(s)\leq2w(s)+1,
+  \end{gather}
+  where $F=(4B+6)^2+B(m+5)+4$. These are the uniform estimates obtained after fixing~$B$ and then
+  reducing the radius again to make $\eta(1+B)$ small.
+
+  The theorem~\ref{@aer_inward_doubling@} returns to the radius variable. There are $r_0>0$ and
+  $B\geq1$ such that $|P(-\log r)|\leq B$ whenever $0<r\leq r_0$. Moreover, for every
+  $0<\lambda<1$ there are $u_\lambda,U_\lambda>0$ such that every $0<r\leq r_0$ satisfies
+  \begin{displaymath}
+    u_\lambda H(-\log r)\leq H(-\log(\lambda r))\leq U_\lambda H(-\log r).
+  \end{displaymath}
+  This is height doubling in~\cite[(8.19)]{OpenAI2026}. The theorem~\ref{@aer_selected_radii@}
+  supplies a sequence $r_j$ and a constant~$M$ such that $0<r_{j+1}<r_j$ for every~$j$, the
+  sequence tends to zero, $0<r_j\leq e^{-a}$, and
+  \begin{displaymath}
+    w(-\log r_j)^2\leq M,\qquad N(-\log r_j)\leq M.
+  \end{displaymath}
+  These are the selected radii on which both $q_*$ and $n_*$ are bounded.
+
+  A supporting declaration, \ref{@aer_inward_integral@}, contains the separate logarithmic energy
+  bound. There is $r_0>0$ such that, for every $0<\lambda<1$, some $U_\lambda>0$ gives
+  \begin{displaymath}
+    \overline{\int_{\lambda r}^{r}}q_*(x)\,\frac{\ud x}{x}\leq U_\lambda
+    \qquad\text{for every $0<r\leq r_0$}.
+  \end{displaymath}
+  Here $q_*(x)=w(-\log x)^2$, and the bar denotes the Lebesgue subset upper integral. The initial
+  radius is independent of~$\lambda$.
+
+  Finally, \ref{@aer_tube_inward@} constructs the common input record from the actual tube. Its
+  standing hypotheses include a nearest-point tube and base-distance record, a proper local
+  varifold with class-one nearest-point differential, compact $K\subseteq S,W$, $p\geq4$, a
+  reference tensor on a class-three submanifold with $m\leq n$, the horizontal radial and
+  curvature-derivative bounds, stationarity, the sign and smallness conditions on the constants,
+  and `aer_tube_scale` whenever `aer_tube_values` holds at $s\geq a_0$. Its conclusion supplies
+  radial moments $I,J_2$ and tube values $A,E_0,R_0,M,J_0$, with $H_0(s)=e^{ms}I(e^{2s})$, and
+  \begin{gather}
+    N=E_0/H_0,\qquad w=(R_0/H_0)^{1/2},\qquad
+    v=((2-m)A+M)/H_0,\qquad h=(J_0-mH_0)/H_0,\\
+    \eta(s)=C\exp[-(\alpha/J_1)(-2s-\log H_0(s))].
+  \end{gather}
+  The tube values and `aer_inward_estimates` hold for every $s\geq a_0$.
+\end{miniremark}
+
+\begin{miniremark}
+  Taken together, these declarations represent the assertions of
+  \cite[Proposition~8.3]{OpenAI2026}: the principal theorem bounds~$P$, `aer_inward_doubling`
+  compares height at fixed radius ratios, `aer_inward_integral` bounds the logarithmic integral
+  of~$q_*$, and `aer_selected_radii` supplies the sequence on which both energies are bounded.
+  `aer_inward_energy_bound` packages the stronger intermediate estimates needed to derive these
+  conclusions; it is not an extra source assertion. No one displayed theorem combines all four
+  conclusions of the manuscript item. In particular, the integrated bound for~$q_*$ is separate
+  from `aer_inward_doubling`, despite that declaration's name.
+
+  The geometric constructor is another separate layer. `aer_tube_inward` proves the hypotheses of
+  the scalar bootstrap, not its conclusions. The positive-height exclusion belongs downstream in
+  Proposition~8.4 and is not part of this package. This keeps the input, scalar bootstrap,
+  integrated estimate and final application distinct.
+
+  The manuscript permits derivatives almost everywhere as functions of $\log r$. The record
+  instead uses actual pointwise derivatives throughout $s\geq a$, established for the particular
+  radial-moment representatives. The upper integral avoids adding a measurability premise about
+  $q_*(x)/x$; it is not asserted to be an integral attained by a chosen measurable representative.
+  Constants for height comparison and the logarithmic energy estimate may depend on~$\lambda$,
+  just as in the manuscript. The selected radii need not be the manuscript's particular dyadic
+  choices: the formal proof uses disjoint inward-time intervals chosen from the energy estimate.
+\end{miniremark}
+
+\begin{miniremark}
+  All frequency quantities are total real functions. The exponential and logarithm are total
+  MathComp operations, and positivity of the radius is imposed explicitly before substituting
+  $s=-\log r$. The normalised moment $H_0(s)=e^{ms}I(e^{2s})$ uses $u=e^{2s}=r^{-2}$ as the radial
+  kernel parameter. Actual real curve derivatives are encoded by `D`, not by a weak-derivative
+  predicate.
+
+  The integrated estimate uses one-dimensional Lebesgue measure and a subset upper integral valued
+  in the extended real numbers. Its bound $U_\lambda$ is real and embedded by a coercion. The
+  integrand has a total real value at every point, with $x>0$ on every interval considered.
+  Nonnegativity of the energies and the square root is retained explicitly in the scalar record.
+
+  In `aer_tube_inward`, the underlying varifold measure remains extended real, but
+  `aer_tube_values` chooses finite real values for the radial integrals. The exponential error is
+  defined with the real exponent $\alpha/J_1$ and $T=-2s-\log H_0$. These conventions separate the
+  geometric measure theory from the purely real differential and algebraic arguments used in the
+  five scalar conclusions.
+\end{miniremark}

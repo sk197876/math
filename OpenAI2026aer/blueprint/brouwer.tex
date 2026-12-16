@@ -1,0 +1,636 @@
+\section{Brouwer's fixed point theorem}
+\label{sec:brouwer}
+
+\begin{miniremark}
+    \label{br:mr:summary}
+    This section proves Brouwer's fixed point theorem: if $n$ is a positive integer and $B =
+    \cball 01 \subseteq \R^n$, then every continuous map of $B$ into $B$ has a fixed point;
+    see~\ref{br:thm:brouwer}. Corollary~\ref{br:cor:convex} extends the theorem to non-empty
+    compact convex subsets of~$\R^n$, and \ref{br:cor:simplex} is the case of the
+    probability simplex, which is used in the proof of~\cite[Lemma~4.1]{OpenAI2026}. The
+    manuscript cites~\cite[Theorem~2]{Milnor1978} for the theorem. The proof given here
+    uses~\cite[4.1.14, 4.1.15, 4.1.18]{Federer1969} instead, and Milnor's note is not
+    formalised. The section contains the following items. A flat chain of
+    dimension~$n$ in~$\R^n$ whose support has $\LM^n$ measure zero vanishes,
+    by~\ref{br:lem:null}. There is no Lipschitzian retraction of $B$ onto its boundary,
+    by~\ref{br:thm:retraction}. Every Lipschitzian map of $B$ into $B$ has a fixed point,
+    by~\ref{br:thm:lipschitz}. A continuous map of a compact set into a closed convex set
+    is uniformly approximated by Lipschitzian maps into the same convex set,
+    by~\ref{br:lem:approx}. Paragraph~\ref{br:mr:currents} recalls the notions and the
+    statements of~\cite[4.1.2, 4.1.7, 4.1.12, 4.1.14, 4.1.15, 4.1.18]{Federer1969} that are
+    used. Table~\ref{br:tab:library} names the corresponding declarations in the folder
+    \file{Federer1969/theories} of the repository.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{br:mr:currents}
+    Suppose $n$ and $\nu$ are positive integers, $m$ is a non-negative integer, $U$ is an
+    open subset of~$\R^n$, and $V$ is an open subset of~$\R^\nu$. We use the following
+    notions of~\cite[4.1.1, 4.1.6, 4.1.7]{Federer1969}. The space $\mathscr{D}^m(U)$ consists
+    of the differential forms of degree~$m$ and class~$\infty$ on~$U$ with compact support,
+    and $\mathscr{D}_m(U)$ is the space of $m$ dimensional currents in~$U$. For $T \in
+    \mathscr{D}_m(U)$ the support $\spt T$ is the complement in~$U$ of the union of all open
+    subsets $G$ of~$U$ such that $T(\phi) = 0$ whenever $\phi \in \mathscr{D}^m(U)$ and $\spt
+    \phi \subseteq G$. If $m \ge 1$, then $\partial T \in \mathscr{D}_{m-1}(U)$ is defined by
+    $(\partial T)(\psi) = T(d \psi)$ for $\psi \in \mathscr{D}^{m-1}(U)$, where $d$ is the
+    exterior derivative. The standard coordinate functions $X_1, \ldots, X_n$ on~$\R^n$ form
+    the base of $\aforms 1 \R^n$ dual to the standard base $e_1, \ldots, e_n$ of~$\R^n$, the
+    differential form $\uD X_i$ has the constant value~$X_i$, and
+    \begin{equation}
+        \label{br:eq:dual}
+        \langle e_1 \wedge \cdots \wedge e_n, X_1 \wedge \cdots \wedge X_n \rangle = 1 \,.
+    \end{equation}
+    If $\xi$ is an $\LM^n$ measurable $m$-vectorfield on~$\R^n$ and $\int_K \| \xi \| \ud
+    \LM^n < \infty$ for every compact subset $K$ of~$\R^n$, then the current $\LM^n \wedge
+    \xi \in \mathscr{D}_m(\R^n)$ is defined by
+    \begin{equation}
+        \label{br:eq:density}
+        (\LM^n \wedge \xi)(\phi) = \int \langle \xi(x), \phi(x) \rangle \ud \LM^n x
+        \quad \text{for $\phi \in \mathscr{D}^m(\R^n)$} \,.
+    \end{equation}
+    In particular $\mathbf{E}^n = \LM^n \wedge e_1 \wedge \cdots \wedge e_n \in
+    \mathscr{D}_n(\R^n)$, and $\partial \mathbf{E}^n = 0$ by~\cite[4.1.7]{Federer1969}.
+
+    Suppose $K$ is a compact subset of~$U$. For $\phi \in \mathscr{D}^m(U)$ the flat
+    seminorm $\mathbf{F}_K(\phi)$ of~\cite[4.1.12]{Federer1969} is the larger of the numbers
+    $\sup \{ \| \phi(x) \| : x \in K \}$ and $\sup \{ \| d \phi(x) \| : x \in K \}$; it is
+    finite, and $\mathbf{F}_K(t \phi) = |t| \mathbf{F}_K(\phi)$ for $t \in \R$. For $R \in
+    \mathscr{D}_m(U)$,
+    \begin{displaymath}
+        \mathbf{F}_K(R) = \sup \{ R(\phi) : \phi \in \mathscr{D}^m(U), \mathbf{F}_K(\phi) \le 1
+        \} \,.
+    \end{displaymath}
+    Hence $\mathbf{F}_K(R) = 0$ implies $R(\phi) = 0$ for $\phi \in \mathscr{D}^m(U)$, that
+    is, $R = 0$. If $\mathbf{F}_K(R) < \infty$, then $\spt R \subseteq K$
+    by~\cite[4.1.12]{Federer1969}. The vectorspace $\mathbf{F}_{m,K}(U)$ is the
+    $\mathbf{F}_K$ closure of the space of $m$ dimensional normal currents in~$U$ with
+    support in~$K$. The space $\mathbf{F}_m(U)$ of $m$ dimensional flat chains in~$U$ is the
+    union of the spaces $\mathbf{F}_{m,K}(U)$ corresponding to all compact subsets $K$
+    of~$U$. If $f : U \to V$ is locally Lipschitzian and $T \in \mathbf{F}_{m,K}(U)$, then
+    the current $f_\# T$ is defined in~\cite[4.1.14]{Federer1969}. Suppose $K$ is a compact subset
+    of~$U$, $T \in \mathbf{F}_{m,K}(U)$, and $f : U \to V$ and $g : U \to V$ are locally
+    Lipschitzian. Then the following statements hold.
+    \begin{enumerate}
+        \item \label{br:currents:boundary} The support of $T$ is contained in~$K$, since
+        $\mathbf{F}_K(T) < \infty$. If $m \ge 1$, then $\partial T \in
+        \mathbf{F}_{m-1,K}(U)$; this is stated in~\cite[4.1.12]{Federer1969}.
+        \item \label{br:currents:push} The current $f_\# T$ belongs to $\mathbf{F}_{m,f \lIm K
+        \rIm}(V)$, and $\spt f_\# T \subseteq f \lIm \spt T \rIm$. If $m \ge 1$, then
+        $\partial ( f_\# T ) = f_\# ( \partial T )$. The first assertion is part of the
+        definition in~\cite[4.1.14]{Federer1969}. The other two are stated there for
+        locally flat currents~$T$ such that $f | \spt T$ is proper; this condition holds
+        because $\spt T$ is compact.
+        \item \label{br:currents:identity} The current $(\id U)_\# T$ equals~$T$. In fact,
+        choose a compact subset $E$ of~$U$ with $K \subseteq \Int E$. The convergence
+        condition of~\cite[4.1.14]{Federer1969}, applied with $Z = U$, $S = T$ and each
+        approximating map equal to~$\id U$, yields $\mathbf{F}_E ( (\id U)_\# T - R ) = 0$,
+        where $R$ is the image of~$T$ under the map $\id U$ of class~$\infty$ in the sense
+        of~\cite[4.1.7]{Federer1969}. That definition gives $R = T$.
+        \item \label{br:currents:agree} If $f(x) = g(x)$ for $x \in \spt T$, then $f_\# T =
+        g_\# T$. This is stated in~\cite[4.1.15]{Federer1969}.
+        \item \label{br:currents:top} If $\xi$ is an $\LM^n$ summable $n$-vectorfield
+        on~$\R^n$ with compact support, then $\LM^n \wedge \xi \in \mathbf{F}_{n,C}(\R^n)$
+        for $C = \R^n \cap \{ x : \dist (x, \spt \xi) \le 1 \}$. Each member of
+        $\mathbf{F}_n(\R^n)$ equals $\LM^n \wedge \xi$ for some $\LM^n$ summable
+        $n$-vectorfield $\xi$ on~$\R^n$ with compact support. Both assertions are stated
+        in~\cite[4.1.18]{Federer1969}.
+        \item \label{br:currents:smoothing} Let $\Phi$ be the function chosen
+        in~\cite[4.1.2]{Federer1969}: it is non-negative and of class~$\infty$ on~$\R^n$,
+        $\spt \Phi \subseteq \oball 01$ and $\int \Phi \ud \LM^n = 1$. For $0 < \varepsilon
+        < \infty$ let $\Phi_\varepsilon(x) = \varepsilon^{-n} \Phi(\varepsilon^{-1} x)$ for
+        $x \in \R^n$; thus $\spt \Phi_\varepsilon \subseteq \oball 0\varepsilon$ and $\int
+        \Phi_\varepsilon \ud \LM^n = 1$. If $h : \R^n \to \R$ is $\LM^n$ measurable and
+        $\int_K |h| \ud \LM^n < \infty$ for every compact subset $K$ of~$\R^n$, then the
+        function $\Phi_\varepsilon * h$ defined by
+        \begin{displaymath}
+            (\Phi_\varepsilon * h)(x) = \int \Phi_\varepsilon(x - z) h(z) \ud \LM^n z
+            \quad \text{for $x \in \R^n$}
+        \end{displaymath}
+        is of class~$\infty$, and $\lim_{\varepsilon \to 0+} (\Phi_\varepsilon * h)(x) =
+        h(x)$ for $\LM^n$ almost all~$x$. This is stated in~\cite[4.1.2]{Federer1969}, with
+        reference to~\cite[2.9.9]{Federer1969}.
+    \end{enumerate}
+\end{miniremark}
+
+\begin{longtable}{L{0.53\textwidth}L{0.41\textwidth}}
+    \caption{Declarations of \file{Federer1969/theories} corresponding to the statements
+    used in section~\ref{sec:brouwer}.}
+    \label{br:tab:library} \\
+    Declaration and file & Content \\
+    \hline
+    \endfirsthead
+    Declaration and file & Content \\
+    \hline
+    \endhead
+    \rocq{euclidean_fundamental_current_boundary_zero},
+    \file{EuclideanFundamentalCurrent.v}
+    & the equation $\partial \mathbf{E}^n = 0$ \\
+    \rocq{flat_current_supported_support}, \file{FlatCurrentFinite.v}
+    & the first assertion of~\ref{br:mr:currents}\ref{br:currents:boundary} \\
+    \rocq{flat_current_boundary_supported}, \file{FlatCurrentBoundary.v}
+    & the second assertion of~\ref{br:mr:currents}\ref{br:currents:boundary} \\
+    \rocq{CurrentFlatLipschitzPushforward.value},
+    \file{CurrentFlatLipschitzPushforwardSealed.v}
+    & the current $f_\# T$ for a flat chain~$T$ and a locally Lipschitzian map~$f$ \\
+    \rocq{current_flat_lipschitz_pushforward_support},
+    \file{CurrentFlatLipschitzPushforwardBasic.v}
+    & the inclusion $\spt f_\# T \subseteq f \lIm \spt T \rIm$
+    of~\ref{br:mr:currents}\ref{br:currents:push} \\
+    \rocq{current_flat_lipschitz_pushforward_boundary},
+    \file{CurrentFlatLipschitzPushforwardBoundary.v}
+    & the equation $\partial ( f_\# T ) = f_\# ( \partial T )$
+    of~\ref{br:mr:currents}\ref{br:currents:push} \\
+    \rocq{current_flat_lipschitz_identity_pushforward},
+    \file{CurrentFlatIdentityPushforward.v}
+    & statement~\ref{br:mr:currents}\ref{br:currents:identity} \\
+    \rocq{current_flat_lipschitz_support_agreement},
+    \file{CurrentFlatLipschitzSupportAgreement.v}
+    & statement~\ref{br:mr:currents}\ref{br:currents:agree} \\
+    \rocq{current_top_flat_density}, \file{CurrentTopFlatDensity.v}
+    & a current of dimension~$n$ in an open subset of~$\R^n$ is a flat chain if and only if
+    it has an $\LM^n$ summable density with compact support;
+    compare~\ref{br:mr:currents}\ref{br:currents:top} \\
+    \rocq{current_top_flat_null_support}, \file{CurrentTopFlatNullSupport.v}
+    & Lemma~\ref{br:lem:null}, for an arbitrary open subset of~$\R^n$ \\
+    \rocq{euclidean_convex_nearest_map_exists},
+    \file{EuclideanConvexNearestMapExistence.v}
+    & existence of the nearest point retraction onto a non-empty closed convex set;
+    \cite[4.1.16]{Federer1969} \\
+    \rocq{euclidean_convex_nearest_map_fixed}, \rocq{euclidean_convex_nearest_map_lipschitz},
+    \file{EuclideanConvexNearestMapLaws.v}
+    & that retraction fixes the points of the convex set and has Lipschitz constant at
+    most~$1$
+\end{longtable}
+
+\begin{lemma}[Flat chains of dimension~$n$ in~$\R^n$ with null support]
+    \label{br:lem:null}
+    Suppose $n$ is a positive integer, $S \in \mathbf{F}_n(\R^n)$ and $\LM^n(\spt S) = 0$.
+    Then $S = 0$.
+\end{lemma}
+
+\begin{proof}
+    By~\ref{br:mr:currents}\ref{br:currents:top} there exists an $\LM^n$ summable
+    $n$-vectorfield $\xi$ on~$\R^n$ with compact support such that $S = \LM^n \wedge \xi$.
+    Define $h : \R^n \to \R$ by
+    \begin{displaymath}
+        h(x) = \langle \xi(x), X_1 \wedge \cdots \wedge X_n \rangle \quad \text{for $x \in
+        \R^n$} \,.
+    \end{displaymath}
+    The vectorspace $\extpower n \R^n$ has the base consisting of $e_1 \wedge \cdots \wedge
+    e_n$, and $\| e_1 \wedge \cdots \wedge e_n \| = | e_1 \wedge \cdots \wedge e_n | = 1$
+    by~\cite[1.7.5, 1.8.1]{Federer1969}. Hence~\ref{br:mr:currents}\eqref{br:eq:dual} yields
+    \begin{displaymath}
+        \xi(x) = h(x) \, e_1 \wedge \cdots \wedge e_n \,, \quad \| \xi(x) \| = |h(x)|
+        \quad \text{for $x \in \R^n$} \,.
+    \end{displaymath}
+    Therefore $h$ is $\LM^n$ summable, and~\ref{br:mr:currents}\eqref{br:eq:density} yields
+    \begin{equation}
+        \label{br:eq:null:action}
+        S ( g \, \uD X_1 \wedge \cdots \wedge \uD X_n ) = \int g h \ud \LM^n
+        \quad \text{for $g \in \mathscr{D}^0(\R^n)$} \,.
+    \end{equation}
+
+    Let $W = \R^n \without \spt S$, and suppose $x \in W$. By the definition of $\spt S$
+    there exists an open subset $G$ of~$\R^n$ with $x \in G$ such that $S(\phi) = 0$
+    whenever $\phi \in \mathscr{D}^n(\R^n)$ and $\spt \phi \subseteq G$. Choose $\delta$
+    with $0 < \delta < \infty$ and $\cball x\delta \subseteq G$. If $0 < \varepsilon <
+    \delta$ and $g = [ \R^n \ni z \mapsto \Phi_\varepsilon(x - z) ]$, then $g \in
+    \mathscr{D}^0(\R^n)$ and $\spt g \subseteq \cball x\varepsilon \subseteq G$
+    by~\ref{br:mr:currents}\ref{br:currents:smoothing}, hence~\eqref{br:eq:null:action}
+    yields
+    \begin{displaymath}
+        (\Phi_\varepsilon * h)(x) = \int \Phi_\varepsilon(x - z) h(z) \ud \LM^n z
+        = S ( g \, \uD X_1 \wedge \cdots \wedge \uD X_n ) = 0 \,.
+    \end{displaymath}
+    Thus $\lim_{\varepsilon \to 0+} (\Phi_\varepsilon * h)(x) = 0$ for $x \in W$.
+    By~\ref{br:mr:currents}\ref{br:currents:smoothing} this limit equals $h(x)$ for $\LM^n$
+    almost all $x \in \R^n$. Hence $h(x) = 0$ for $\LM^n$ almost all $x \in W$. Since
+    $\LM^n(\R^n \without W) = \LM^n(\spt S) = 0$, we infer $h(x) = 0$ and $\xi(x) = 0$ for
+    $\LM^n$ almost all $x \in \R^n$. Hence $S = \LM^n \wedge \xi = 0$
+    by~\ref{br:mr:currents}\eqref{br:eq:density}.
+\end{proof}
+
+\begin{remark*}
+    The lemma is the inference from~\cite[4.1.18]{Federer1969} made in the proof
+    of~\cite[4.1.20]{Federer1969}.
+\end{remark*}
+
+\begin{miniremark}
+    \label{br:mr:retraction}
+    Suppose $n$ is a positive integer and $B = \cball 01 \subseteq \R^n$. The boundary
+    of~$B$ is the sphere $\sphere{n-1} = \R^n \cap \{ x : |x| = 1 \}$. A Lipschitzian
+    retraction $r$ of $B$ onto this sphere would map the current $T = \mathbf{E}^n \restrict
+    B$ onto a flat chain of dimension~$n$ with support in the sphere, hence onto zero
+    by~\ref{br:lem:null}. The support of $\partial T$ lies in the
+    sphere, where $r$ agrees with the identity map. Hence $r$ would map $\partial T$ onto
+    itself, and $\partial T$ would be the boundary of the image of~$T$, which is zero. This
+    is impossible, since $(\partial T)(\psi) = \LM^n(B)$ for a form $\psi$ whose exterior
+    derivative equals $\uD X_1 \wedge \cdots \wedge \uD X_n$ near~$B$. The push-forward
+    of~\cite[4.1.14]{Federer1969} requires a locally Lipschitzian map of an open set.
+    Therefore $r$ is first composed with the nearest point retraction of~$\R^n$ onto~$B$
+    of~\cite[4.1.16]{Federer1969}; Kirszbraun's theorem~\cite[2.10.43]{Federer1969} is not
+    needed. Theorem~\ref{br:thm:retraction} is formulated with the sphere in place of
+    $\Bdry B$, so that the computation of $\Bdry B$ does not enter the proof.
+\end{miniremark}
+
+\begin{theorem}[No Lipschitzian retraction]
+    \label{br:thm:retraction}
+    Suppose $n$ is a positive integer and $B = \cball 01 \subseteq \R^n$. Then there exists
+    no Lipschitzian map $r : B \to \R^n$ such that
+    \begin{displaymath}
+        |r(x)| = 1 \quad \text{for $x \in B$} \,, \qquad
+        r(x) = x \quad \text{whenever $x \in B$ and $|x| = 1$} \,.
+    \end{displaymath}
+\end{theorem}
+
+\begin{proof}
+    Suppose $r$ is such a map, and let $\sphere{n-1} = \R^n \cap \{ x : |x| = 1 \}$. The set
+    $B$ is non-empty, closed and convex. By~\cite[4.1.16]{Federer1969} there exists a map
+    $\rho : \R^n \to B$ with $\Lip \rho \le 1$ and $\rho(x) = x$ for $x \in B$. Let $f = r
+    \circ \rho$. Then $f : \R^n \to \R^n$ is Lipschitzian with $\Lip f \le \Lip r$, and
+    \begin{equation}
+        \label{br:eq:ret:f}
+        f(x) = r(x) \in \sphere{n-1} \quad \text{for $x \in B$} \,, \qquad
+        f(x) = x \quad \text{for $x \in \sphere{n-1}$} \,.
+    \end{equation}
+
+    Define the $n$-vectorfield $\xi$ on~$\R^n$ by $\xi(x) = e_1 \wedge \cdots \wedge e_n$
+    for $x \in B$ and $\xi(x) = 0$ for $x \in \R^n \without B$, and let $T = \LM^n \wedge
+    \xi$. By~\ref{br:mr:currents}\eqref{br:eq:density},
+    \begin{equation}
+        \label{br:eq:ret:T}
+        T(\phi) = \int_B \langle e_1 \wedge \cdots \wedge e_n, \phi(x) \rangle \ud \LM^n x
+        \quad \text{for $\phi \in \mathscr{D}^n(\R^n)$} \,;
+    \end{equation}
+    thus $T = \mathbf{E}^n \restrict B$ in the notation of~\cite[4.1.7]{Federer1969}. The
+    set $B$ is closed and contained in $\R^n \cap \{ x : | x \bullet e_i | \le 1 \text{ for $i
+    = 1, \ldots, n$} \}$, whose $\LM^n$ measure equals~$2^n$
+    by~\cite[2.5.17, 2.6.2(2), 2.6.5]{Federer1969}. Hence $\xi$ is $\LM^n$ summable;
+    moreover $\spt \xi = B$. Let $K = \R^n \cap \{ x :
+    \dist (x, B) \le 1 \}$, a compact set. By~\ref{br:mr:currents}\ref{br:currents:top},
+    \begin{equation}
+        \label{br:eq:ret:flat}
+        T \in \mathbf{F}_{n,K}(\R^n) \,.
+    \end{equation}
+    If $\phi \in \mathscr{D}^n(\R^n)$ and $\spt \phi \subseteq \R^n \without B$, then
+    $T(\phi) = 0$ by~\eqref{br:eq:ret:T}. Since $\R^n \without B$ is open, we infer
+    \begin{equation}
+        \label{br:eq:ret:spt}
+        \spt T \subseteq B \,.
+    \end{equation}
+    By~\eqref{br:eq:ret:flat}, \ref{br:mr:currents}\ref{br:currents:push},
+    \eqref{br:eq:ret:spt} and~\eqref{br:eq:ret:f},
+    \begin{displaymath}
+        f_\# T \in \mathbf{F}_n(\R^n) \,, \quad
+        \spt f_\# T \subseteq f \lIm \spt T \rIm \subseteq f \lIm B \rIm \subseteq
+        \sphere{n-1} \,.
+    \end{displaymath}
+    The set $\sphere{n-1}$ is the set of zeros of the non-zero polynomial map $[ \R^n \ni x
+    \mapsto |x|^2 - 1 ]$; hence $\LM^n(\sphere{n-1}) = 0$ by~\cite[2.6.5]{Federer1969}. Thus
+    $\LM^n(\spt f_\# T) = 0$, and \ref{br:lem:null} yields
+    \begin{equation}
+        \label{br:eq:ret:zero}
+        f_\# T = 0 \,.
+    \end{equation}
+
+    Next we show that
+    \begin{equation}
+        \label{br:eq:ret:sptbdry}
+        \spt \partial T \subseteq \sphere{n-1} \,.
+    \end{equation}
+    Suppose $\psi \in \mathscr{D}^{n-1}(\R^n)$ and $\spt \psi \subseteq \R^n \without
+    \sphere{n-1}$. Define $\omega : \R^n \to \aforms{n-1} \R^n$ by $\omega(x) = \psi(x)$ for $x
+    \in \oball 01$ and $\omega(x) = 0$ for $x \in \R^n \without \oball 01$, and let $G =
+    \R^n \without ( B \cap \spt \psi )$. The sets $\oball 01$ and $G$ are open. Their union
+    is~$\R^n$, because $B \without \oball 01 = \sphere{n-1}$ and $\sphere{n-1} \cap \spt \psi =
+    \varnothing$. The form $\omega$ agrees with $\psi$ on $\oball 01$, and $\omega(x) = 0$
+    for $x \in G$, because $\psi(x) = 0$ for $x \in \oball 01 \without \spt \psi$.
+    Moreover $\R^n \without \oball 01 \subseteq G$, because $\sphere{n-1} \cap \spt \psi =
+    \varnothing$. Hence $\omega$ is of class~$\infty$, $\spt \omega \subseteq B \cap \spt
+    \psi$, and
+    \begin{displaymath}
+        \omega \in \mathscr{D}^{n-1}(\R^n) \,, \quad
+        d \omega(x) = d \psi(x) \text{ for $x \in \oball 01$} \,, \quad
+        d \omega(x) = 0 \text{ for $x \in \R^n \without \oball 01$} \,.
+    \end{displaymath}
+    Since $B = \oball 01 \cup \sphere{n-1}$ and $\LM^n(\sphere{n-1}) = 0$, we infer
+    from~\eqref{br:eq:ret:T} and~\ref{br:mr:currents}\eqref{br:eq:density} that
+    \begin{align*}
+        (\partial T)(\psi) = T(d \psi)
+        & = \int_{\oball 01} \langle e_1 \wedge \cdots \wedge e_n, d \psi(x) \rangle \ud
+        \LM^n x \\
+        & = \int \langle e_1 \wedge \cdots \wedge e_n, d \omega(x) \rangle \ud \LM^n x
+        = \mathbf{E}^n(d \omega) = (\partial \mathbf{E}^n)(\omega) = 0 \,.
+    \end{align*}
+    Since $\R^n \without \sphere{n-1}$ is open, this proves~\eqref{br:eq:ret:sptbdry}.
+
+    By~\eqref{br:eq:ret:flat} and~\ref{br:mr:currents}\ref{br:currents:boundary}, $\partial
+    T \in \mathbf{F}_{n-1,K}(\R^n)$. By~\eqref{br:eq:ret:f}
+    and~\eqref{br:eq:ret:sptbdry}, $f(x) = x$ for $x \in \spt \partial T$.
+    Hence~\ref{br:mr:currents}\ref{br:currents:agree},
+    \ref{br:mr:currents}\ref{br:currents:identity},
+    \ref{br:mr:currents}\ref{br:currents:push} and~\eqref{br:eq:ret:zero} yield
+    \begin{equation}
+        \label{br:eq:ret:bdryzero}
+        \partial T = ( \id{\R^n} )_\# ( \partial T ) = f_\# ( \partial T ) = \partial ( f_\#
+        T ) = 0 \,.
+    \end{equation}
+
+    Let $\chi$ be the characteristic function of $\cball 03$, and let $\gamma = \Phi_1 *
+    \chi$. By~\ref{br:mr:currents}\ref{br:currents:smoothing} the function $\gamma$ is of
+    class~$\infty$. If $x, z \in \R^n$, $|x| \le 2$ and $\Phi_1(x - z) \ne 0$, then $|x - z|
+    < 1$, hence $|z| < 3$ and $\chi(z) = 1$; thus $\gamma(x) = \int \Phi_1(x - z) \ud \LM^n z
+    = 1$ whenever $|x| \le 2$. If $x, z \in \R^n$, $|x| \ge 4$ and $|z| \le 3$, then $|x -
+    z| \ge 1$ and $\Phi_1(x - z) = 0$; thus $\gamma(x) = 0$ whenever $|x| \ge 4$. Hence
+    \begin{displaymath}
+        \gamma \in \mathscr{D}^0(\R^n) \,, \quad \gamma(x) = 1 \text{ for $x \in \oball 02$}
+        \,.
+    \end{displaymath}
+    Let $\zeta = \uD X_2 \wedge \cdots \wedge \uD X_n$ in case $n \ge 2$, let $\zeta$ be the
+    constant function with value~$1$ in case $n = 1$, and let
+    \begin{displaymath}
+        \psi = ( \gamma X_1 ) \wedge \zeta \in \mathscr{D}^{n-1}(\R^n) \,.
+    \end{displaymath}
+    The form $\zeta$ is constant. Hence $d \zeta = 0$ by the first of the four equations for
+    the exterior derivative in~\cite[4.1.6]{Federer1969}, and the third of these equations
+    yields
+    \begin{displaymath}
+        d \psi = d ( \gamma X_1 ) \wedge \zeta = \uD ( \gamma X_1 ) \wedge \zeta \,.
+    \end{displaymath}
+    The functions $\gamma X_1$ and $X_1$ agree on the open set $\oball 02$. Hence $\uD (
+    \gamma X_1 )(x) = X_1$ and $d \psi(x) = X_1 \wedge \cdots \wedge X_n$ for $x \in \oball
+    02$. Since $B \subseteq \oball 02$, we infer from~\eqref{br:eq:ret:T}
+    and~\ref{br:mr:currents}\eqref{br:eq:dual} that
+    \begin{displaymath}
+        (\partial T)(\psi) = T(d \psi) = \int_B \langle e_1 \wedge \cdots \wedge e_n, X_1
+        \wedge \cdots \wedge X_n \rangle \ud \LM^n = \LM^n(B) \,.
+    \end{displaymath}
+    The set $B$ contains $\R^n \cap \{ x : | x \bullet e_i | \le n^{-1/2} \text{ for $i = 1,
+    \ldots, n$} \}$. This set is the Cartesian product of $n$ closed intervals of length $2
+    n^{-1/2}$, and its $\LM^n$ measure equals $(2 n^{-1/2})^n$, again
+    by~\cite[2.5.17, 2.6.2(2), 2.6.5]{Federer1969}. Hence $(\partial T)(\psi) > 0$,
+    contrary to~\eqref{br:eq:ret:bdryzero}.
+\end{proof}
+
+\begin{miniremark}
+    \label{br:mr:ray}
+    Suppose $n$ is a positive integer, $B = \cball 01 \subseteq \R^n$, and $g : B \to B$
+    has no fixed point. For $x \in B$ the ray from $g(x)$ through~$x$ leaves $B$ at the
+    point $r(x) = x + t(x) ( x - g(x) )$, where $t(x)$ is the larger root of the quadratic
+    polynomial $[ \R \ni t \mapsto | x + t ( x - g(x) ) |^2 - 1 ]$. With $u(x) = x - g(x)$, a
+    quarter of the discriminant of this polynomial is $( x \bullet u(x) )^2 + |u(x)|^2 ( 1 -
+    |x|^2 )$.
+    By~\ref{br:thm:lipschitz}\eqref{br:eq:lip:disc} it is at least $|u(x)|^4/16$, and
+    $|u|$ is bounded from below by a positive number on the compact set~$B$. Hence $t$ and
+    $r$ are Lipschitzian whenever $g$ is. Since $t(x) = 0$ in case $|x| = 1$, the map $r$
+    contradicts~\ref{br:thm:retraction}.
+\end{miniremark}
+
+\begin{theorem}[Fixed points of Lipschitzian maps]
+    \label{br:thm:lipschitz}
+    Suppose $n$ is a positive integer, $B = \cball 01 \subseteq \R^n$, and $g : B \to B$ is
+    Lipschitzian. Then there exists $x \in B$ with $g(x) = x$.
+\end{theorem}
+
+\begin{proof}
+    Suppose $g(x) \ne x$ for $x \in B$. Let $L = \Lip g$, and define
+    \begin{gather*}
+        u(x) = x - g(x) \,, \quad
+        p(x) = x \bullet u(x) \,, \quad
+        b(x) = |u(x)|^2 \,, \\
+        a(x) = 1 - |x|^2 \,, \quad
+        w(x) = p(x)^2 + a(x) b(x)
+    \end{gather*}
+    for $x \in B$. Since $|x| \le 1$ and $|g(x)| \le 1$ for $x \in B$, we have
+    \begin{equation}
+        \label{br:eq:lip:bounds}
+        |u(x)| \le 2 \,, \quad |p(x)| \le 2 \,, \quad 0 \le a(x) \le 1 \,, \quad
+        b(x) \le 4 \,, \quad p(x)^2 \le w(x) \le 8
+        \quad \text{for $x \in B$} \,.
+    \end{equation}
+    The function $[ B \ni x \mapsto |u(x)| ]$ is continuous and positive on the non-empty
+    compact set~$B$; hence it attains its infimum, and
+    \begin{equation}
+        \label{br:eq:lip:delta}
+        \delta = \inf \{ |u(x)| : x \in B \} > 0 \,, \quad
+        b(x) \ge \delta^2 \quad \text{for $x \in B$} \,.
+    \end{equation}
+    If $x \in B$, then $2 p(x) = 2 |x|^2 - 2 x \bullet g(x) = |x|^2 - |g(x)|^2 + | x - g(x)
+    |^2$ and $|g(x)| \le 1$, hence
+    \begin{equation}
+        \label{br:eq:lip:p}
+        2 p(x) \ge b(x) - a(x) \quad \text{for $x \in B$} \,.
+    \end{equation}
+    Suppose $x \in B$. If $2 a(x) \ge b(x)$, then $w(x) \ge a(x) b(x) \ge b(x)^2/2$. If $2
+    a(x) < b(x)$, then $2 p(x) > b(x)/2 > 0$ by~\eqref{br:eq:lip:p}, and $w(x) \ge p(x)^2
+    > b(x)^2/16$. By~\eqref{br:eq:lip:delta} we conclude
+    \begin{equation}
+        \label{br:eq:lip:disc}
+        w(x) \ge b(x)^2/16 \ge \delta^4/16 \quad \text{for $x \in B$} \,.
+    \end{equation}
+
+    Define
+    \begin{displaymath}
+        q(x) = - p(x) + w(x)^{1/2} \,, \quad
+        t(x) = q(x) / b(x) \,, \quad
+        r(x) = x + t(x) u(x)
+        \quad \text{for $x \in B$} \,.
+    \end{displaymath}
+    By~\eqref{br:eq:lip:bounds} we have $|p(x)| \le w(x)^{1/2} \le 3$ for $x \in B$.
+    Hence~\eqref{br:eq:lip:bounds} and~\eqref{br:eq:lip:delta} yield
+    \begin{equation}
+        \label{br:eq:lip:t}
+        0 \le q(x) \le 5 \,, \quad 0 \le t(x) \le 5 \delta^{-2}
+        \quad \text{for $x \in B$} \,.
+    \end{equation}
+    If $x \in B$, then $( b(x) t(x) + p(x) )^2 = w(x) = p(x)^2 + a(x) b(x)$ and $b(x) > 0$,
+    hence $b(x) t(x)^2 + 2 p(x) t(x) = a(x)$ and
+    \begin{equation}
+        \label{br:eq:lip:sphere}
+        |r(x)|^2 = |x|^2 + 2 t(x) p(x) + t(x)^2 b(x) = |x|^2 + a(x) = 1
+        \quad \text{for $x \in B$} \,.
+    \end{equation}
+    If $x \in B$ and $|x| = 1$, then $a(x) = 0$, $w(x) = p(x)^2$, and $p(x) > 0$
+    by~\eqref{br:eq:lip:p} and~\eqref{br:eq:lip:delta}; hence $w(x)^{1/2} = p(x)$, $t(x) =
+    0$, and
+    \begin{equation}
+        \label{br:eq:lip:fix}
+        r(x) = x \quad \text{whenever $x \in B$ and $|x| = 1$} \,.
+    \end{equation}
+
+    Suppose $x, y \in B$. Then $| u(x) - u(y) | \le (1 + L) |x - y|$. Using
+    \eqref{br:eq:lip:bounds}, we estimate
+    \begin{align*}
+        | p(x) - p(y) | & = | (x - y) \bullet u(x) + y \bullet ( u(x) - u(y) ) | \le (3 + L)
+        |x - y| \,, \\
+        | b(x) - b(y) | & = ( |u(x)| + |u(y)| ) \, \bigl| |u(x)| - |u(y)| \bigr| \le 4 (1 +
+        L) |x - y| \,, \\
+        | a(x) - a(y) | & = ( |x| + |y| ) \, \bigl| |x| - |y| \bigr| \le 2 |x - y| \,, \\
+        | w(x) - w(y) | & \le | p(x) + p(y) | \, | p(x) - p(y) | + a(x) | b(x) - b(y) | +
+        b(y) | a(x) - a(y) | \\
+        & \le (24 + 8 L) |x - y| \,.
+    \end{align*}
+    Since $w(x)^{1/2} + w(y)^{1/2} \ge \delta^2/2$ by~\eqref{br:eq:lip:disc}, we infer
+    \begin{displaymath}
+        \bigl| w(x)^{1/2} - w(y)^{1/2} \bigr|
+        = \frac{| w(x) - w(y) |}{w(x)^{1/2} + w(y)^{1/2}}
+        \le 2 \delta^{-2} (24 + 8 L) |x - y| \,.
+    \end{displaymath}
+    Since
+    \begin{displaymath}
+        t(x) - t(y) = \frac{q(x) - q(y)}{b(x)} + \frac{q(y) ( b(y) - b(x) )}{b(x) b(y)} \,,
+    \end{displaymath}
+    we obtain from~\eqref{br:eq:lip:delta} and~\eqref{br:eq:lip:t} that
+    \begin{displaymath}
+        | t(x) - t(y) | \le \lambda |x - y|
+        \quad \text{with $\lambda = \delta^{-2} (3 + L) + 2 \delta^{-4} (24 + 8 L) + 20
+        \delta^{-4} (1 + L)$} \,.
+    \end{displaymath}
+    Finally $r(x) - r(y) = (x - y) + t(x) ( u(x) - u(y) ) + ( t(x) - t(y) ) u(y)$, hence
+    \begin{displaymath}
+        | r(x) - r(y) | \le \bigl( 1 + 5 \delta^{-2} (1 + L) + 2 \lambda \bigr) |x - y| \,.
+    \end{displaymath}
+    Thus $r : B \to \R^n$ is Lipschitzian. By~\eqref{br:eq:lip:sphere}
+    and~\eqref{br:eq:lip:fix} this contradicts~\ref{br:thm:retraction}.
+\end{proof}
+
+\begin{lemma}[Uniform approximation by Lipschitzian maps]
+    \label{br:lem:approx}
+    Suppose $n$ and $\nu$ are positive integers, $K$ is a non-empty compact subset
+    of~$\R^n$, $C$ is a non-empty closed convex subset of~$\R^\nu$, $f : K \to C$ is
+    continuous, and $0 < \varepsilon < \infty$. Then there exists a Lipschitzian map $g : K
+    \to C$ such that
+    \begin{displaymath}
+        | g(x) - f(x) | \le \varepsilon \quad \text{for $x \in K$} \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Since $K$ is compact and $f$ is continuous, $f$ is bounded and uniformly continuous.
+    Hence there exist $M$ and $s$ with $0 \le M < \infty$ and $0 < s < \infty$ such that
+    \begin{equation}
+        \label{br:eq:approx:uc}
+        | f(x) | \le M \text{ for $x \in K$} \,, \qquad
+        | f(x) - f(y) | \le \nu^{-1/2} \varepsilon \text{ whenever $x, y \in K$ and $|x -
+        y| \le s$} \,.
+    \end{equation}
+    Let $\kappa = 2 M / s$. For $i = 1, \ldots, \nu$ let $f_i = [ K \ni x \mapsto f(x)
+    \bullet e_i ]$, where $e_1, \ldots, e_\nu$ is the standard base of~$\R^\nu$, and define
+    \begin{displaymath}
+        F_i(x) = \inf \{ f_i(y) + \kappa |x - y| : y \in K \} \quad \text{for $x \in K$} \,.
+    \end{displaymath}
+    Since $f_i(y) + \kappa |x - y| \ge - M$ for $x, y \in K$, the infimum is a real number.
+    Taking $y = x$, we see that
+    \begin{equation}
+        \label{br:eq:approx:upper}
+        F_i(x) \le f_i(x) \quad \text{for $x \in K$} \,.
+    \end{equation}
+    Suppose $x, y \in K$. If $|x - y| \le s$, then $f_i(y) + \kappa |x - y| \ge f_i(y) \ge
+    f_i(x) - \nu^{-1/2} \varepsilon$ by~\eqref{br:eq:approx:uc}. If $|x - y| > s$, then
+    $f_i(y) + \kappa |x - y| \ge - M + \kappa s = M \ge f_i(x)$. Hence
+    \begin{equation}
+        \label{br:eq:approx:lower}
+        F_i(x) \ge f_i(x) - \nu^{-1/2} \varepsilon \quad \text{for $x \in K$} \,.
+    \end{equation}
+    Suppose $x, z \in K$. For $y \in K$ we have $F_i(x) \le f_i(y) + \kappa |x - y| \le
+    f_i(y) + \kappa |z - y| + \kappa |x - z|$. Taking the infimum over~$y$ and exchanging
+    $x$ and~$z$, we obtain
+    \begin{equation}
+        \label{br:eq:approx:lip}
+        | F_i(x) - F_i(z) | \le \kappa |x - z| \quad \text{for $x, z \in K$} \,.
+    \end{equation}
+
+    Define $F : K \to \R^\nu$ by $F(x) = \textsum{i=1}{\nu} F_i(x) e_i$ for $x \in K$.
+    By~\eqref{br:eq:approx:upper}, \eqref{br:eq:approx:lower}
+    and~\eqref{br:eq:approx:lip},
+    \begin{displaymath}
+        | F(x) - f(x) | \le \varepsilon \,, \quad
+        | F(x) - F(z) | \le \nu^{1/2} \kappa |x - z|
+        \quad \text{for $x, z \in K$} \,.
+    \end{displaymath}
+    By~\cite[4.1.16]{Federer1969} there exists a map $\rho : \R^\nu \to C$ with $\Lip \rho
+    \le 1$ and $\rho(y) = y$ for $y \in C$. Let $g = \rho \circ F$. Then $g : K \to C$,
+    $\Lip g \le \nu^{1/2} \kappa$, and, since $f(x) \in C$,
+    \begin{displaymath}
+        | g(x) - f(x) | = | \rho(F(x)) - \rho(f(x)) | \le | F(x) - f(x) | \le \varepsilon
+        \quad \text{for $x \in K$} \,. \qedhere
+    \end{displaymath}
+\end{proof}
+
+\begin{theorem}[Brouwer's fixed point theorem]
+    \label{br:thm:brouwer}
+    Suppose $n$ is a positive integer, $B = \cball 01 \subseteq \R^n$, and $f : B \to B$ is
+    continuous. Then there exists $x \in B$ with $f(x) = x$.
+\end{theorem}
+
+\begin{proof}
+    Suppose $f(x) \ne x$ for $x \in B$. The function $[ B \ni x \mapsto | x - f(x) | ]$ is
+    continuous and positive on the non-empty compact set~$B$; hence it attains its infimum,
+    and
+    \begin{displaymath}
+        \varepsilon = \inf \{ | x - f(x) | : x \in B \} > 0 \,.
+    \end{displaymath}
+    The set $B$ is non-empty, compact and convex. By~\ref{br:lem:approx}, applied with $K =
+    C = B$ and with $\varepsilon/2$ in place of~$\varepsilon$, there exists a Lipschitzian
+    map $g : B \to B$ with $| g(x) - f(x) | \le \varepsilon/2$ for $x \in B$.
+    By~\ref{br:thm:lipschitz} there exists $x \in B$ with $g(x) = x$. Then
+    \begin{displaymath}
+        \varepsilon \le | x - f(x) | = | g(x) - f(x) | \le \varepsilon/2 \,,
+    \end{displaymath}
+    a contradiction.
+\end{proof}
+
+\begin{remark*}
+    This is~\cite[Theorem~2]{Milnor1978}, with a different proof.
+\end{remark*}
+
+\begin{corollary}[Compact convex sets]
+    \label{br:cor:convex}
+    Suppose $n$ is a positive integer, $C$ is a non-empty compact convex subset of~$\R^n$,
+    and $f : C \to C$ is continuous. Then there exists $x \in C$ with $f(x) = x$.
+\end{corollary}
+
+\begin{proof}
+    Choose $s$ with $0 < s < \infty$ and $C \subseteq \cball 0s$. By~\cite[4.1.16]{Federer1969}
+    there exists a map $\rho : \R^n \to C$ with $\Lip \rho \le 1$ and $\rho(y) = y$ for $y
+    \in C$. Let $B = \cball 01 \subseteq \R^n$, and define
+    \begin{displaymath}
+        h(x) = s^{-1} f ( \rho ( s x ) ) \quad \text{for $x \in B$} \,.
+    \end{displaymath}
+    The map $h$ is continuous, and $| h(x) | \le 1$ for $x \in B$, because $f ( \rho ( s x
+    ) ) \in C \subseteq \cball 0s$. By~\ref{br:thm:brouwer} there exists $x \in B$ with
+    $h(x) = x$. Then $s x = f ( \rho ( s x ) ) \in C$, hence $\rho ( s x ) = s x$ and $f ( s
+    x ) = s x$.
+\end{proof}
+
+\begin{corollary}[The probability simplex]
+    \label{br:cor:simplex}
+    Suppose $N$ is a positive integer, $e_1, \ldots, e_N$ is the standard base of~$\R^N$,
+    and
+    \begin{displaymath}
+        \Delta = \R^N \cap \bigl\{ p : \text{$p \bullet e_i \ge 0$ for $i = 1, \ldots, N$
+        and $\textsum{i=1}{N} p \bullet e_i = 1$} \bigr\} \,.
+    \end{displaymath}
+    If $f : \Delta \to \Delta$ is continuous, then there exists $p \in \Delta$ with $f(p) =
+    p$.
+\end{corollary}
+
+\begin{proof}
+    The point $e_1$ belongs to~$\Delta$. The set $\Delta$ is closed, since it is the
+    intersection of the closed sets $\R^N \cap \{ p : p \bullet e_i \ge 0 \}$ corresponding
+    to $i = 1, \ldots, N$ and of the closed set $\R^N \cap \{ p : \textsum{i=1}{N} p \bullet
+    e_i = 1 \}$. Each of these sets is convex; hence $\Delta$ is convex. If $p \in \Delta$,
+    then $0 \le p \bullet e_i \le 1$ for $i = 1, \ldots, N$, hence
+    \begin{displaymath}
+        |p|^2 = \textsum{i=1}{N} ( p \bullet e_i )^2 \le \textsum{i=1}{N} p \bullet e_i = 1
+        \,.
+    \end{displaymath}
+    Thus $\Delta$ is a non-empty compact convex subset of~$\R^N$, and the assertion follows
+    from~\ref{br:cor:convex} with $n = N$ and $C = \Delta$.
+\end{proof}
+
+\begin{remark*}
+    The proof of~\ref{br:cor:simplex} applies~\ref{br:thm:brouwer} in~$\R^N$. The affine
+    hyperplane containing~$\Delta$ is not identified with $\R^{N-1}$, and the case $N = 1$
+    needs no separate treatment.
+\end{remark*}

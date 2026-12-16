@@ -1,0 +1,89 @@
+%% proof: 4.3
+%% decls: OpenAI2026aer.SeparationPhysical :: aer_separation_physical, OpenAI2026aer.SeparationUniform :: aer_separation_uniform
+The declaration `aer_separation_physical` is a definition, so it has no separate proof script. Its
+universally quantified proposition is what `aer_separation_uniform` proves with common constants.
+The latter first fixes all coordinate and recursion data, invokes the separated downward induction
+on a normalised ball, and then uses `aer_separation_at_chart` to meet the four rule hypotheses of
+that induction in the physical chart. The route follows the finite recursion in the proof
+of~\cite[Proposition~4.3]{OpenAI2026}, with the contact and charging mechanisms encapsulated in the
+auxiliary rule theorems.
+
+The initial constants are chosen independently of the signed measures. The theorem
+`aer_contact_base_metric` supplies the chart metric constant $A_0$, and
+`aer_patch_count_constants` supplies the scalar-selection constants $L$ and $t_1$.
+`aer_horizontal_scaling` gives the constant $C_2$ used in the horizontal chart construction, while
+`aer_separation_configuration_exponent` chooses an exponent $\beta$ with
+$0<\beta<1/2$ and $m\beta<1$. Applying `aer_lemma_2_7_chart` produces the configuration constants
+$C_p,C_b$ and the choice rule for an exceptional fraction. Finally,
+`aer_separation_fraction` chooses $\delta_0$ small enough that every $0<\delta\le\delta_0$
+satisfies both $\delta\le1/2$ and the strict volume comparison needed for configuration selection.
+This explains the quantifier order in the conclusion: $\delta_0$ is fixed first, then
+$\delta,P_0,C_{\mathrm{maj}}$ are arbitrary within their stated ranges.
+
+For fixed $\delta,P_0,C_{\mathrm{maj}}$, the configuration rule supplies the overlap and a pair
+$C_1,t_c$. Next, `aer_separation_descent_constants` selects the envelope and depth constants
+$D_1,N_0,J_1$, including the polynomial loss needed for the final exponent. The theorem
+`aer_contact_inherited_uniform` is the critical lower-multiplicity input. It takes the assumed
+interior signed estimates at all integers $0<p<q$, makes their coefficients $C$ and starting
+thresholds $t_2$ uniform, and then chooses $T_0>1$ so that all the small-cell scale conditions
+hold. This combines the lower-integer induction hypothesis with the scalar exceptional-volume and
+exponential-rate choices; it is not an alternative proof of the signed theorem at multiplicity $q$.
+
+The remaining scalar constants are defined explicitly from these data. They include the reference
+and first-variation costs, the scalar summation loss, the Gaussian error coefficient and the patch
+constant. Nonnegativity is established from the chart estimates before these constants enter the
+recursion. The theorem `aer_separation_induction` then supplies a logarithmic lower bound $H_0$ and
+an `aer_separation_plan`. Such a plan is precisely the abstract root estimate: given refinement,
+small-node, scalar-Gaussian and first-variation rules on a normalised ball, it bounds every
+admissible signed weight at the root by $T^{-P_0}e^{-T}$ after the mass scaling.
+
+Inside the proof of `aer_separation_induction`, the terminal generation is estimated directly by
+`aer_separation_terminal`, which uses the absolute value of the signed combination and the total
+measure on its fourfold ball. `aer_separation_root_price` is applied with this terminal bound, the
+small-node rule and the explicit geometric-depth and price parameters. At a nonterminal small node,
+`aer_separation_cells` supplies the required descendant estimate. At a large node,
+`aer_separation_large` produces a contact and its continuation data. A cutoff is placed around the
+translated contact centre, and `aer_separation_visit_point` combines the cumulative contact sign,
+Gaussian descendants, localisation margin and variation estimate to produce the next-generation
+input. The remaining call to `aer_separation_visit_rates` fixes all rate and threshold choices
+before the induction. Thus the small-ball lower-integer argument and the large-ball contact argument
+are indeed used where the manuscript uses them, rather than the full proposition following merely
+from generic measure domination.
+
+Two further uniform choices prepare the chart application. The theorem
+`aer_separation_accuracy_uniform` produces $B_2$ and $B_1$ for the two scalar-accuracy regimes,
+respectively with density envelopes $D_1$ and $10^mD_1$. These bounds ensure the smallness and
+fractional exceptional-set conditions on every permitted intermediate ball. The theorem
+`aer_separation_schedule_exists` then supplies $T_1$ such that, for every $t\ge T_1$, the
+logarithm, separation scale, bottom scale, configuration motion and curvature bounds hold
+simultaneously. Setting $t_0=\max\{T_0,T_1\}$ places all these choices after the common
+lower-multiplicity threshold but before any particular physical chart or test weight.
+
+The proof finally applies `aer_separation_at_chart`. Its first arguments are precisely the fixed
+constants and the plan above. Its remaining two obligations are discharged by choosing the
+appropriate accuracy bound for each intermediate radius and using $t_0\ge T_0,T_1$. In the physical
+chart, `aer_separation_chart_scales` identifies the defect $d=e^{-t}$, bottom and separation scales,
+and curvature error. The interior reference condition supplies metric comparison for $\psi$, the
+normal-frame bounds supply `aer_inward_normal_gauge`, and `aer_contact_cell_family_interior`
+converts the common lower-multiplicity hypothesis into signed estimates on the required interior
+cells. Meanwhile `aer_contact_far_height_laws` proves that the actual far measure and the two
+projected energy measures are Radon and that the far measure is dominated by the full tilt.
+
+The chart proof next transports the compact coordinate domain through the inverse base dilation.
+`aer_separation_chart_lists` constructs the root majority datum and the preservation and supply
+rules for configurations along chains. `aer_separation_bottom_rule` handles small nodes and their
+separated stationary pieces; `aer_separation_scalar_supply` provides the Gaussian scalar estimate;
+and the horizontal chart construction together with `aer_separation_transport_rule` provides the
+first-variation error rule. These are exactly the four specialised inputs required by the abstract
+plan, now expressed with the fixed root list and far cutoff.
+
+At the end, `aer_separation_plan_application` transports the five measures in the signed
+combination, together with their controlling variation, to the unit ball. It
+verifies transport of the mass variation, Radon regularity and far domination, and converts the
+physical mass bound using the factor $l^{-m}$ in `aer_separation_unit_mass`. The abstract descent
+can then be applied at the unit root. Finally `aer_separation_unit_action` pulls its conclusion back
+to the physical test without changing the list or far cutoff. Multiplication by $l^m$ yields the
+bound $t^{-P_0}d\,l^m$ asserted by `aer_separation_physical`, with coefficient $C$ and far
+coefficient $(\log t)^2/t$. The proof therefore establishes the full uniform-constant predicate,
+while the manuscript's additional optional polynomial weight and enlargement losses remain outside
+this particular statement.

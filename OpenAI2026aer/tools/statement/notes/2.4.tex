@@ -1,0 +1,89 @@
+%% key: OpenAI2026aer.LocalPotential :: aer_lemma_2_4
+%% item: Lemma 2.4
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.4]{OpenAI2026}, the
+    theorem~\ref{@aer_lemma_2_4@} states, for every positive dimension $m$, that there is
+    a constant $D>0$, depending only on $m$, with the following property. Let $v$ be a
+    finite signed measure on $\R^m$, represented by a pair of finite positive Borel-regular
+    measures, and let signed measures $F_{ij}$ and $g_j$ be represented in the same way for
+    all coordinate indices $i,j$. Denote the sum of the two positive masses in such a
+    representation by $\operatorname{mass}(v)$, and assume that
+    \begin{displaymath}
+        \operatorname{cost}(F,g)
+        =\sum_j\left(\sum_i\operatorname{mass}(F_{ij})
+        +\operatorname{mass}(g_j)\right)\le\varepsilon.
+    \end{displaymath}
+    Suppose the weak gradient equation holds in the ball of radius $4$: for every $j$, every
+    smooth $f$ vanishing outside a closed ball of radius $s<4$, and its coordinate partial
+    derivatives $u_i$,
+    \begin{displaymath}
+        \langle v,u_j\rangle
+        =\sum_i\langle F_{ij},u_i\rangle-\langle g_j,f\rangle.
+    \end{displaymath}
+    This is the integrated form of
+    $\partial_jv=\sum_i\partial_iF_{ij}+g_j$.
+
+    There is then one real constant $c$ satisfying both conclusions. First, for every $t>0$,
+    \begin{displaymath}
+        \LM^m\left(\mathbf B_2(0)\cap
+        \{y:t<|v_{\mathrm{ac}}(y)-c|\}\right)
+        \le\frac{D\varepsilon}{t},
+    \end{displaymath}
+    where $v_{\mathrm{ac}}$ is the absolutely continuous density represented by the chosen
+    centred-ball derivate. Second, for every smooth $f$ vanishing outside a closed ball of
+    radius $s<2$, all smooth coordinate partial derivatives $u_i$ of $f$ with the same
+    support property, and every $M\ge0$ such that $|f|\le M$ and $|u_i|\le M$ for every $i$,
+    \begin{displaymath}
+        \left|\langle v,f\rangle-c\int f\,\ud\LM^m\right|
+        \le D\varepsilon M.
+    \end{displaymath}
+    The same $c$ and $D$ serve both estimates, and there is no smallness assumption on
+    $\varepsilon$.
+\end{miniremark}
+
+\begin{miniremark}
+    This is the scalar potential estimate of~\cite[Lemma~2.4]{OpenAI2026} with the radii $4$
+    and $2$ fixed.
+    The weak-$L^1$ estimate and the distribution estimate have the same form, but the formal
+    distribution bound uses the explicit order $1$ seminorm controlled by $M$. The test is
+    nevertheless required to be smooth of all orders. The unspecified order $k$ of~\cite[Lemma~2.4]{OpenAI2026},
+    depending only on $m$, is therefore realised here by $k=1$.
+
+    The formulation of~\cite[Lemma~2.4]{OpenAI2026} considers finite measures on $B_4$ and
+    bounds their masses on that ball. The
+    Rocq statement uses globally finite measures, tests the equation inside $B_4$, and
+    bounds their total masses on $\R^m$. The comment on the theorem records the intended
+    zero extension of local data. A pair of positive measures is not required to be a Jordan
+    decomposition; its prescribed mass is the sum of the two finite total masses and can
+    exceed the total variation of its difference. Taking Jordan parts recovers the more
+    familiar signed-measure formulation.
+
+    The formal density is a selected real representative of the difference of two centred
+    ball derivates. It agrees almost everywhere with the density of the absolutely continuous
+    part, but its conventional value at an exceptional point has no effect on the level-set
+    estimate. The theorem explicitly asserts $D>0$ and existence before any input measure is
+    introduced. It does not literally quantify over the alternative fixed radii mentioned in
+    the final sentence of~\cite[Lemma~2.4]{OpenAI2026}.
+\end{miniremark}
+
+\begin{miniremark}
+    The scalar field `R` is an arbitrary MathComp `realType`, and the coordinate space is
+    `R_n R m` with its Euclidean norm. Coordinate indices range over the finite type
+    `I_m`; $F$ is a curried family of signed measures, not a matrix.
+
+    Each positive measure is an extended-real-valued Federer measure on all subsets, with
+    Borel regularity and a finite real total-mass witness. The action of a signed measure is
+    the difference of two real integral values. Those values are selected by `xget`, with the
+    accompanying integral-graph results ensuring uniqueness for all tests used here. The
+    support predicate `cz_supported s f` says $f(x)=0$ whenever $s<|x|$, so support lies in
+    the closed ball of radius $s$; the strict inequalities $s<4$ and $s<2$ provide the
+    interior room.
+
+    The weak level-set volume is an extended-real value, while $D$, $\varepsilon$, $t$, $c$
+    and $M$ are finite real numbers inserted by coercions. The condition
+    `aer_gradient_cost F g <= eps` itself forces $\varepsilon\ge0$, since every prescribed
+    signed mass is nonnegative. In the test estimate, `aer_bounded_test` packages smoothness,
+    support, identification of all first coordinate partial derivatives, and their common
+    bound. It does not impose bounds on higher derivatives, even though they exist by the
+    smoothness hypothesis.
+\end{miniremark}

@@ -1,0 +1,72 @@
+%% key: MK2.DecaySheetVariationNorm :: mk2_9_18_sum_sheet_variation_negative_norm
+%% item: Lemma 9.18
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_18_sum_sheet_variation_negative_norm@}
+    reads as follows, for every field of real numbers \rc{R}, all natural numbers $d$ and~$l$
+    (the variables \rc{k} and \rc{l} of the source), and every countable type~$J$; let $n =
+    d+l$, $U = \oball 0{2^6s} \subseteq \R^d$ and
+    \begin{displaymath}
+        D = \cylinder T0{2^6s}{2^6 \delta s} \cap \{ z : |p(z)| < 2^6 s \} \,.
+    \end{displaymath}
+    Suppose $T \in \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* =
+    T$, $\im q^* = T^\perp$, $0 < 2^{18} s < r_0$, $0 \le \varepsilon \le 1/8$, $\varepsilon \le
+    2\delta$, $\delta \le 1$, $V \in \Var{d}(\R^n)$, $\|V\|(\R^n) < \infty$, $\delta V = 0$, and
+    $|q(z)| \le \varepsilon |z| / 4$ whenever $z \in \spt \|V\|$ and $|z| < 4 r_0$. Suppose $G
+    \subseteq \R^n$ is $\|V\|$~measurable, $F_j \subseteq G$ is locally $(\HM^d,d)$~rectifiable
+    for $j \in J$, $W = \sum_{j \in J} \var{d}(F_j) \le V$ and $\|W\|(G) = \|V\|(G)$. Suppose $S
+    \in \distr{U}{\R^l}$ and $a(\theta,j) \in \R$ for $\theta \in \dspace{U}{\R^l}$ and $j \in J$
+    are such that, whenever $\theta \in \dspace{U}{\R^l}$ and $Z$ is a~vector field of class~$1$
+    with compact support whose differential satisfies $\uD Z(z) = 0$ for $|p(z)| \ge 2^6 s$ and
+    $\uD Z(z) = q^* \circ \uD \theta(p(z)) \circ p$ for $|q(z)| < 2^7 s$, we have $a(\theta,j) =
+    - \delta \var{d}(F_j)(Z)$ for $j \in J$, and $\sum_{j \in J} a(\theta,j) = S(\theta)$. Then
+    \begin{displaymath}
+        \norm{S}{-1,1}{U} \le d \, \|V\| ( D \without G ) \,.
+    \end{displaymath}
+    Here $\Var{d}(\R^n)$, $\var{d}$, $\|V\|$ and $\delta V$ are as in~\cite[3.1, 3.5,
+    4.2]{Allard1972}, and $\norm{S}{-1,1}{U} = \sup \{ S(\theta) : \norm{\uD \theta}{\infty}{U}
+    \le 1 \}$ is the negative norm of 6.6.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.18]{Kolasinski2026hor} asserts, under 9.11 and for $0 < 2^{18} s <
+    r_0$ and Lipschitzian extensions $f_{i,s}$ of $f_i|\oball 0{2^6s} \cap \dmn f_i$, the bound
+    9.18(1) of $\| \sum_{i \in I} L_{G;D_i}(f_{i,s}) \|_{-1,1;0,2^6s}$ by $d \|V - W\|(D)$. The
+    Rocq statement differs from it in the following respects.
+
+    The theorem is stated in abstract form. The distribution $\sum_{i \in I} L_{G;D_i}(f_{i,s})$
+    is replaced by a~distribution~$S$ assumed to be the sum, over the sheets~$F_j$, of minus
+    their first variations along vertical fields built from the tests; the identification of
+    $L_{G;D_i}(f_{i,s})(\theta)$ with such a~first variation, which the manuscript makes in its
+    proof, is not part of the statement. The selections and the sheets $N_i$ are replaced by
+    arbitrary locally rectifiable sets $F_j \subseteq G$ with $W \le V$ and $\|W\|(G) =
+    \|V\|(G)$, as in 9.15(2) with $G = A \cap p^{-1} \lIm X \rIm$. The mass $\|V - W\|(D)$ is
+    replaced by $\|V\|(D \without G)$; the two agree by 9.15(2), as the
+    lemma `mk2_9_15_sheet_omitted_weight`, outside the account, states. The hypotheses of 9.2 are replaced by those used:
+    $\delta V = 0$, finite mass, the height bound, and $0 \le \varepsilon \le 1/8$, $\varepsilon
+    \le 2\delta$, $\delta \le 1$ in place of $\varepsilon \le \varepsilon_0$ and $\delta =
+    2^{-4}$.
+
+    The theorem \ref{@mk2_9_18_integrated_sheet_flux_bound@} is the estimate for one test map in
+    the form closer to the manuscript: for sheets $u_a$ on sets~$A_a$ with Jacobian $\Phi(\uD
+    u_a)$, the sum of $\int_{A_a} \uD \Phi(\uD u_a(x))(\uD \theta(x)) \ud \LM^d x$ converges to
+    a~number~$b$ with $|b| \le d B \|V\|(D \without G)$ when $\| \uD \theta \| \le B$. The
+    agreement of $\uD G$ and $\uD \Phi$ at the small slopes of the sheets, by which the
+    integrals of $\uD \Phi(\uD u_a)$ are those of $\uD G(\uD f_{i,s})$ of the manuscript, is not
+    part of the statement.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~varifold in~$\R^n$ with finite mass; the stationarity $\delta V = 0$
+    is stated for all test fields on~$\R^n$. The distribution~$S$ is a~member of the space of
+    distributions on the open ball~$U$ (`distribution_space`), and the series $\sum_j
+    a(\theta,j)$ is required to converge to $S(\theta)$ (`numerical_sum`). The test fields~$Z$
+    are given together with their differentials $\uD Z$, and the conditions on~$Z$ concern $\uD
+    Z$ only.
+
+    The negative norm is the extended real number~\ref{@mk2_6_6_negative_norm@} with $i = 0$ and the
+    exponent $\infty$ on the test side. The right side $\|V\|(D \without G)$ is taken as a~real
+    number by \rc{fine}; it is finite since $\|V\|(\R^n) < \infty$. The number~$r_0$ enters only
+    through the height bound and $2^{18} s < r_0$.
+\end{miniremark}

@@ -1,0 +1,1007 @@
+
+@@ ctx Menne2012.Lemma57Gamma :: 1
+> Section Lemma57Gamma.
+The section~\rc{Lemma57Gamma} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+
+@@ Menne2012.Lemma57Gamma :: menne2012_5_7
+> Theorem menne2012_5_7 : menne2012_5_7_statement R.
+Lemma~\cite[5.7]{Menne2012a}, parts (1)--(7), in the form `menne2012_5_7_statement`; the number
+$\gamma_m$ of~\cite[3.3]{Menne2010} needed in the proof is supplied explicitly.
+
+@@ ctx Menne2012.Lemma57Height :: 1
+> Section MenneHeight.
+The section~\rc{MenneHeight} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation E m k := (R_n R (m+k)).
+The abbreviation `E m k` stands for the vector space $\R^{m+k}$.
+
+> Local Notation X m k := (inner_metric_space (@euclidean_inner_productP R (m+k))).
+The abbreviation `X m k` stands for $\R^{m+k}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation Xm m := (inner_metric_space (@euclidean_inner_productP R m)).
+The abbreviation `Xm m` stands for $\R^m$ as a~metric space, with the Euclidean distance.
+
+> Local Notation G m k := (projection_grassmann R (m+k) m).
+The abbreviation `G m k` stands for $\pgrass{m+k}{m}$, given by `projection_grassmann`.
+
+> Local Notation Loc m k W := (@metric_subset R (grassmann_bundle R (m+k) m)
+> (@grassmann_bundle_point R (m+k) m @^-1` W)).
+The abbreviation `Loc m k W` stands for the set $W \times \pgrass{m+k}{m}$ of the points of
+$\R^{m+k} \times \pgrass{m+k}{m}$ whose first component belongs to~$W$, regarded as a~type by
+`metric_subset`.
+
+
+@@ Menne2012.Lemma57Height :: menne2012_5_7_8
+> Theorem menne2012_5_7_8
+Lemma~\cite[5.7(8)]{Menne2012a}, the height estimate, with $n = m + k$. The number $\varepsilon_{(8)}$
+depends only on $m$, $\delta_2$ and~$\delta_4$; the number~$\varepsilon$ of~5.7 is chosen after
+the remaining parameters.
+
+> (m : nat)
+The dimension~$m$ is a~natural number,
+
+> (delta2 delta4 : R) :
+and $\delta_2$ and~$\delta_4$ are real numbers.
+
+> (0 < m)%N ->
+If $m \ge 1$,
+
+> 0 < delta2 <= 1 ->
+$0 < \delta_2 \le 1$
+
+> 0 < delta4 <= 1 ->
+and $0 < \delta_4 \le 1$,
+
+> exists epsilon8 : R, 0 < epsilon8 /\
+then there is $\varepsilon_{(8)} > 0$ such that
+
+> forall (k Q : nat) (L M delta1 delta3 delta5 : R),
+> (0 < k)%N ->
+for all natural numbers $k$ and~$Q$ and real numbers $L$, $M$, $\delta_1$, $\delta_3$, $\delta_5$, if
+$k \ge 1$,
+
+> (0 < Q)%N ->
+$Q \ge 1$,
+
+> 0 < L ->
+$L > 0$,
+
+> 1 <= M ->
+$M \ge 1$,
+
+> 0 < delta1 <= 1 ->
+$0 < \delta_1 \le 1$,
+
+> 0 < delta3 <= 1 ->
+$0 < \delta_3 \le 1$
+
+> 0 < delta5 <= 1 ->
+and $0 < \delta_5 \le 1$,
+
+> exists epsilon : R, 0 < epsilon /\
+then there is $\varepsilon > 0$ such that
+
+> forall (r : R) (h : \bar R) (T : G m k) (p : Hom (E m k) (R_n R m)) (q : Hom (E m k) (R_n R k))
+> (V : set (Loc m k (menne_ball_union (menne_cylinder T 0 r h) (2*r))) -> \bar R)
+> (delta tolerance : R) (f : R_n R m -> menne_multiple_point_space (Xm k) Q),
+> let C := menne_cylinder T 0 r h in
+> let U := menne_ball_union C (2*r) in
+> let mu := local_varifold_weight V in
+> let variation := @allard_local_total_first_variation R (m+k) m U V in
+> let tilt := menne_local_tilt T V in
+> let A := C `\` menne_3_15_bad_set mu variation tilt C r delta in
+> let H := menne_3_15_H mu variation tilt C r tolerance delta5 in
+> let X1 := menne2012_X1 mu p A r Q in
+> 0 < tolerance <= epsilon ->
+for all $r$, $h$, $T \in \pgrass{m+k}{m}$, $p \in \Hom(\R^{m+k},\R^m)$, $q \in \Hom(\R^{m+k},\R^k)$,
+varifolds~$V$ in $U = \{ z : \dist(z, C(T,0,r,h)) < 2r \}$, numbers $\delta$ and $\varepsilon'$
+(\rc{tolerance}) and maps $f : \R^m \to \mathbf{Q}_Q(\R^k)$, with $C = C(T,0,r,h)$, $\mu = \|V\|$,
+$A = C \without B$ for the bad set~$B$ of~\cite[3.15]{Menne2010} with~$\delta$, the set~$H$
+of~\cite[3.15]{Menne2010} with $\varepsilon'$ and~$\delta_5$, and $X_1$ of~5.7, if $0 < \varepsilon'
+\le \varepsilon$,
+
+> menne2012_5_7_hypotheses (m+k) Q M delta1 delta2 delta3 delta4 epsilon p q V delta ->
+if the hypotheses of~5.7 hold with~$\varepsilon$, by `menne2012_5_7_hypotheses`,
+
+> menne2012_f_requirement mu p q A r f ->
+and if $f$ satisfies the requirement $\density^m(\|V\|,z) = \density^0(\|f(x)\|,q(z))$ of~5.7,
+
+> exists (j : Hom (R_n R m) (E m k)) (jperp : Hom (R_n R k) (E m k)),
+> (forall y, p (j y) = y) /\ (forall z, q (jperp z) = z) /\
+> (forall x : X m k, j (p x)+jperp (q x) = x) /\
+> @menne2012_5_7_8_height_conclusion R m k Q T p q j X1 f mu H r L h jperp epsilon8
+> (@menne2012_5_7_8_height_constant R m).
+then there are $j \in \Hom(\R^m,\R^{m+k})$ and $j^\perp \in \Hom(\R^k,\R^{m+k})$ with $p \circ j =
+\id{\R^m}$, $q \circ j^\perp = \id{\R^k}$ and $j \circ p + j^\perp \circ q = \id{\R^{m+k}}$, for
+which the height estimate `menne2012_5_7_8_height_conclusion` holds with $\varepsilon_{(8)}$ and
+the constant `menne2012_5_7_8_height_constant`.
+
+@@ ctx Menne2012.Approximation315Function :: 1
+> Section ApproximationFunction.
+The section~\rc{ApproximationFunction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R (n + m)).
+The abbreviation `E` stands for the vector space $\R^{n+m}$.
+
+> Local Notation P := (@euclidean_inner_productP R (n + m)).
+The abbreviation `P` stands for the proof that the Euclidean inner product of $\R^{n+m}$ is an~inner
+product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation Xn := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `Xn` stands for~$\R^n$ as a~metric space, with the Euclidean distance.
+
+> Local Notation Xm := (inner_metric_space (@euclidean_inner_productP R m)).
+The abbreviation `Xm` stands for~$\R^m$ as a~metric space, with the Euclidean distance.
+
+> Local Notation QQ := (menne_multiple_point_space Xm).
+The abbreviation `QQ` stands for the family of the spaces $\mathbf{Q}_Q(\R^m)$ of $Q$~points
+of~$\R^m$, given by `menne_multiple_point_space`.
+
+> Variables (mu : set X -> \bar R) (pi : Hom E (R_n R n)) (sigma : Hom E (R_n R m)).
+The function~$\mu$ is a~measure over $\R^{n+m}$, and $\pi \in \Hom(\R^{n+m},\R^n)$ and $\sigma \in
+\Hom(\R^{n+m},\R^m)$ are linear maps.
+
+> Variables (A : set X) (Q : nat).
+The set~$A$ is a~subset of $\R^{n+m}$, and $Q$ is a~natural number.
+
+> Local Notation upper := (upper_metric_density n mu).
+The abbreviation `upper` stands for the upper density $\density^{*n}(\mu,\cdot)$.
+
+> Local Notation fibre y := (menne2012_fibre pi A y).
+The abbreviation `fibre y` stands for the set $A(y) = A \cap \{ x : \pi(x) = y \}$, given by
+`menne2012_fibre`.
+
+
+@@ Menne2012.Approximation315Function :: menne_3_15_positive_fibre
+> Definition menne_3_15_positive_fibre
+The points of the fibre $A(y)$ with positive upper density, as in the proof
+of~\cite[3.15]{Menne2010}.
+
+> (y : Xn) : set X :=
+For $y \in \R^n$ the value is a~subset of $\R^{n+m}$:
+
+> [set x | fibre y x /\ (0 < upper x)%E].
+the set $A(y) \cap \{ x : \density^{*n}(\mu,x) > 0 \}$.
+
+@@ Menne2012.Approximation315Function :: menne_3_15_theta
+> Definition menne_3_15_theta
+The integer part of the upper density, which equals $\density^n(\mu,x)$ when this is an~integer.
+
+> (x : X) : nat := Num.truncn (fine (upper x)).
+For $x \in \R^{n+m}$ the value is the natural number obtained by truncating
+$\density^{*n}(\mu,x)$, read as a~real number by `fine`, with \rc{Num.truncn}.
+
+@@ Menne2012.Approximation315Function :: menne_3_15_atoms
+> Definition menne_3_15_atoms
+The list of the atoms of $f(y) = \sigma_\# \bigl( \textsum{x \in A(y)}{} \density^n(\mu,x)
+\boldsymbol{[} x \boldsymbol{]} \bigr)$, as in the proof of~\cite[3.15(1)]{Menne2010}.
+
+> (y : Xn) : seq Xm :=
+For $y \in \R^n$ the value is a~list of points of~$\R^m$:
+
+> flatten [seq nseq (menne_3_15_theta x) (sigma x : Xm) |
+> x <- fset_set (menne_3_15_positive_fibre y)].
+the points $\sigma(x)$ for $x$ in the finite set of the points of $A(y)$ with positive upper
+density, each repeated $\theta(x)$ times, concatenated by `flatten`; \rc{fset\_set} turns the set
+into a~finite set, and gives the empty set if it is infinite.
+
+@@ Menne2012.Approximation315Function :: menne_3_15_f
+> Definition menne_3_15_f
+The function $f : \R^n \to \mathbf{Q}_Q(\R^m)$ of the proof of~\cite[3.15(1)]{Menne2010} and
+of~\cite[3.14, 5.7]{Menne2012a}.
+
+> (y : R_n R n) : QQ Q :=
+For $y \in \R^n$ the value is a~$Q$~point of~$\R^m$:
+
+> if insub (menne_3_15_atoms y) is Some t then menne_qpoint_of_tuple t
+if the list `menne_3_15_atoms y` has exactly $Q$ members (`insub`), the $Q$~point of this list,
+
+> else menne_repeated_point Q (0 : Xm).
+and otherwise $Q \boldsymbol{[} 0 \boldsymbol{]}$.
+
+@@ ctx Menne2012.ApproximationBadSet :: 1
+> Section BadSet.
+The section~\rc{BadSet} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (X : metricType R).
+The type~`R` is a~field of real numbers, and $X$ is a~metric space with distances in~`R`.
+
+> Variables (mu variation tilt : set X -> \bar R) (m : nat).
+The functions $\mu$, `variation` and `tilt` are measures over~$X$: the weight, the total first
+variation and the tilt measure; $m$ is a~natural number, the dimension.
+
+> Variables (cylinder : set X) (r gamma : R).
+The set `cylinder` is a~subset of~$X$, and $r$ and~$\gamma$ are real numbers.
+
+> Local Notation Ball := (@metric_closed_ball R X).
+The abbreviation `Ball` stands for the closed balls of~$X$.
+
+> Local Notation exponent := (1 - (m%:R : R)^-1).
+The abbreviation `exponent` stands for $1 - 1/m$.
+
+
+@@ Menne2012.ApproximationBadSet :: menne_variation_bad_ball
+> Definition menne_variation_bad_ball
+The ball $\cball{z}{\rho}$ is bad for the first variation, as in~\cite[3.14(2), 5.7(2)]{Menne2012a}.
+
+> (z : X)
+The point~$z$ belongs to~$X$,
+
+> (rho : R) : Prop :=
+and $\rho$ is a~real number; the value is a~proposition:
+
+> gamma * real_power (fine (mu (Ball z rho))) exponent <
+> fine (variation (Ball z rho)).
+$\gamma \, \mu(\cball{z}{\rho})^{1 - 1/m} < \|\delta V\|(\cball{z}{\rho})$, with the values read as
+real numbers by `fine`.
+
+@@ Menne2012.ApproximationBadSet :: menne_tilt_bad_ball
+> Definition menne_tilt_bad_ball
+The ball $\cball{z}{\rho}$ is bad for the tilt.
+
+> (z : X)
+The point~$z$ belongs to~$X$,
+
+> (rho : R) : Prop :=
+and $\rho$ is a~real number; the value is a~proposition:
+
+> gamma * fine (mu (Ball z rho)) < fine (tilt (Ball z rho)).
+$\gamma \, \mu(\cball{z}{\rho}) < \mathrm{tilt}(\cball{z}{\rho})$, with the values read as real
+numbers.
+
+@@ Menne2012.ApproximationBadSet :: menne_bad_ball_witness
+> Definition menne_bad_ball_witness
+The ball $\cball{z}{\rho}$ is bad.
+
+> (z : X)
+The point~$z$ belongs to~$X$,
+
+> (rho : R) : Prop :=
+and $\rho$ is a~real number; the value is a~proposition:
+
+> menne_variation_bad_ball z rho \/ menne_tilt_bad_ball z rho.
+the ball is bad for the first variation or for the tilt.
+
+@@ Menne2012.ApproximationBadSet :: menne_approximation_bad_set
+> Definition menne_approximation_bad_set : set X :=
+> [set z | cylinder z /\ (0 < upper_metric_density m mu z)%E /\
+> exists rho, 0 < rho < 2 * r /\ menne_bad_ball_witness z rho].
+The bad set~$B$ of~\cite[3.14, 5.7]{Menne2012a}: the points~$z$ of the cylinder with
+$\density^{*m}(\mu,z) > 0$ for which some ball $\cball{z}{\rho}$ with $0 < \rho < 2r$ is bad. The
+values of the measures are read as real numbers by `fine`, which agrees with the manuscript when
+they are finite.
+
+@@ ctx Menne2012.Lemma57HeightCoverNorm :: 1
+> Section ComparisonHeightCoverNorm.
+The section~\rc{ComparisonHeightCoverNorm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (X : choiceType) (m Q : nat).
+The type~`R` is a~field of real numbers, $X$ is a~type with a~choice function, and $m$ and~$Q$ are
+natural numbers.
+
+> Local Notation omega := (euclidean_unit_ball_volume R m).
+The abbreviation `omega` stands for $\unitmeasure{m}$, given by `euclidean_unit_ball_volume`.
+
+
+@@ Menne2012.Lemma57HeightCoverNorm :: menne2012_5_7_8_height_constant
+> Definition menne2012_5_7_8_height_constant :=
+> Num.max (2+(12:R)^+m.+1) (4*(12:R)^+m.+2*(real_power omega (m%:R)^-1)^-1).
+The constant $\Gamma_{(8)} = \max \{ 2 + 12^{m+1}, 4 \cdot 12^{m+2} \unitmeasure{m}^{-1/m} \}$
+obtained in the proof of~\cite[5.7(8)]{Menne2012a}.
+
+@@ ctx Menne2012.Lemma57HeightStatement :: 1
+> Section ComparisonHeightStatement.
+The section~\rc{ComparisonHeightStatement} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$, $k$ and~$Q$
+are natural numbers.
+
+> Local Notation IP k := (@euclidean_inner_productP R k).
+The abbreviation `IP k` stands for the proof that the Euclidean inner product of~$\R^k$ is an~inner
+product.
+
+> Local Notation E := (R_n R (m+k)).
+The abbreviation `E` stands for the vector space $\R^{m+k}$.
+
+> Local Notation X := (inner_metric_space (IP (m+k))).
+The abbreviation `X` stands for $\R^{m+k}$ as a~metric space.
+
+> Local Notation Y := (inner_metric_space (IP m)).
+The abbreviation `Y` stands for $\R^m$ as a~metric space.
+
+> Local Notation Z := (inner_metric_space (IP k)).
+The abbreviation `Z` stands for $\R^k$ as a~metric space.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R m).
+The abbreviation `Leb` stands for the Lebesgue measure $\mathscr{L}^m$ on~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation omega := (euclidean_unit_ball_volume R m).
+The abbreviation `omega` stands for $\unitmeasure{m}$.
+
+> Variables (T : projection_grassmann R (m+k) m)
+> (p : Hom E (R_n R m)) (q : Hom E (R_n R k)).
+The variable~$T$ is a~member of $\pgrass{m+k}{m}$, and $p \in \Hom(\R^{m+k},\R^m)$ and $q \in
+\Hom(\R^{m+k},\R^k)$ are linear maps.
+
+> Variable j : Hom (R_n R m) E.
+The map $j \in \Hom(\R^m,\R^{m+k})$ is linear.
+
+> Variables (X1 : set Y) (f : Y -> menne_multiple_point_space Z Q).
+The set $X_1$ is a~subset of~$\R^m$, and $f : \R^m \to \mathbf{Q}_Q(\R^k)$.
+
+> Variables (mu : set X -> \bar R) (H : set X) (r L : R) (h : \bar R).
+The function~$\mu$ is a~measure over $\R^{m+k}$, $H$ is a~subset of $\R^{m+k}$, $r$ and~$L$ are
+real numbers, and $h$ is an~extended real number.
+
+
+@@ ctx Menne2012.Lemma57HeightStatement :: 2
+> Variable jperp : Hom (R_n R k) E.
+The map $j^\perp \in \Hom(\R^k,\R^{m+k})$ is linear.
+
+> Local Notation lift x y := ((j x+jperp y) : X).
+The abbreviation `lift x y` stands for the point $j(x) + j^\perp(y)$ of $\R^{m+k}$, the point
+$(x,y)$ of~\cite[5.7]{Menne2012a}.
+
+
+@@ Menne2012.Lemma57HeightStatement :: menne2012_5_7_8_comparison_transport
+> Definition menne2012_5_7_8_comparison_transport
+The comparison set~$P$ reaches every base fibre over the set `base` with transverse displacement
+at most the base displacement.
+
+> (base : set Y)
+The set `base` is a~subset of~$\R^m$,
+
+> (P : set X) : Prop :=
+and $P$ is a~subset of $\R^{m+k}$; the value is a~proposition:
+
+> forall z, P z -> forall x, base x ->
+> exists w : X, P w /\ p w = x /\ mdist (q w : Z) (q z) <= mdist x (p z : Y).
+for $z \in P$ and $x$ in `base` there is $w \in P$ with $p(w) = x$ and $|q(w) - q(z)| \le |x - p(z)|$.
+
+@@ Menne2012.Lemma57HeightStatement :: menne2012_5_7_8_fibre_distance
+> Definition menne2012_5_7_8_fibre_distance
+The function~$d$ is the distance in the fibre to the comparison set.
+
+> (C P : set X)
+The sets $C$ and~$P$ are subsets of $\R^{m+k}$,
+
+> (d : X -> R) : Prop :=
+and $d$ is a~real function on $\R^{m+k}$; the value is a~proposition:
+
+> forall z, C z -> exists distance : Z -> R,
+> is_metric_set_distance [set (q w : Z) | w in P `&` [set w | p w = p z]] distance /\
+> d z = distance (q z).
+for $z \in C$, $d(z) = \dist \bigl( q(z), q[P \cap \{ w : p(w) = p(z) \}] \bigr)$, the distance in
+$\R^k$ given by `is_metric_set_distance`.
+
+@@ Menne2012.Lemma57HeightStatement :: menne2012_5_7_8_relative_height
+> Definition menne2012_5_7_8_relative_height
+The function~$g$ is the height of the graph of~$f$ measured by~$d$.
+
+> (F : set Y)
+The set~$F$ is a~subset of~$\R^m$,
+
+> (d : X -> R)
+$d$ is a~real function on $\R^{m+k}$,
+
+> (g : Y -> R) : Prop :=
+and $g$ is a~real function on~$\R^m$; the value is a~proposition:
+
+> forall x, F x ->
+> (forall y, menne_qpoint_support (f x) y -> d (lift x y) <= g x) /\
+> exists2 y, menne_qpoint_support (f x) y & d (lift x y) = g x.
+for $x \in F$, $g(x) = \max \{ d(x,y) : y \in \spt f(x) \}$, the maximum being attained.
+
+@@ Menne2012.Lemma57HeightStatement :: menne2012_5_7_8_height_conclusion
+> Definition menne2012_5_7_8_height_conclusion
+The conclusion of~\cite[5.7(8)]{Menne2012a}.
+
+> (epsilon8 Gamma8 : R) : Prop :=
+The numbers $\varepsilon_{(8)}$ and $\Gamma_{(8)}$ are real; the value is a~proposition:
+
+> forall (c : Y) (rho : R) (P : set X),
+> let base := metric_closed_ball c rho in
+> let F := base `&` X1 in
+> let C := menne_cylinder T (j c) rho h in
+> let E_psi := H `&` C in
+> let defect := Leb (base `\` X1) in
+> metric_open_ball (0:Y) r c -> 0 < rho -> rho <= r-inner_norm (IP m) c ->
+> (defect <= (epsilon8*omega*rho^+m)%:E)%E ->
+> (exists z, P z) -> P `<=` menne_cylinder T (j c) rho (+oo)%E ->
+> menne2012_5_7_8_comparison_transport base P ->
+> forall (d : X -> real_line_metric R) (g : Y -> real_line_metric R),
+> menne2012_5_7_8_fibre_distance C P d -> menne2012_5_7_8_relative_height F d g ->
+> [ /\ is_metric_lipschitz_bound C d (Num.sqrt 2),
+> is_metric_lipschitz_bound F g (Num.sqrt 2*(1+L)) &
+> forall exponent : \bar R, (1 <= exponent)%E ->
+> let reciprocal := match exponent with EFin s => s^-1 | _ => 0 end in
+> (total_scalar_lp_norm (measure_restrict mu E_psi) exponent d <=
+> (Gamma8*Q%:R)%:E * (total_scalar_lp_norm (measure_restrict Leb F) exponent g +
+> extended_positive_power defect (reciprocal+(m%:R)^-1)))%E ].
+for $c \in \R^m$ with $|c| < r$, $0 < \rho \le r - |c|$, and a~nonempty set $P \subseteq C(T, j(c),
+\rho, \infty)$, with $\mathrm{base} = \cball{c}{\rho}$, $F = \mathrm{base} \cap X_1$, $C = C(T, j(c),
+\rho, h)$, $E_\psi = H \cap C$ and $\mathrm{defect} = \LM^m(\mathrm{base} \without X_1)$, if
+$\mathrm{defect} \le \varepsilon_{(8)} \unitmeasure{m} \rho^m$ and $P$ satisfies
+`menne2012_5_7_8_comparison_transport`, then for every~$d$ and~$g$ related as in
+`menne2012_5_7_8_fibre_distance` and `menne2012_5_7_8_relative_height`: $d$ is Lipschitzian on~$C$
+with constant $2^{1/2}$, $g$ is Lipschitzian on~$F$ with constant $2^{1/2}(1 + L)$, and for every
+$1 \le s \le \infty$
+\begin{displaymath}
+    \Lpnorm{\mu \restrict E_\psi}{s}{d} \le \Gamma_{(8)} Q \bigl( \Lpnorm{\LM^m \restrict F}{s}{g} +
+    \mathrm{defect}^{1/s + 1/m} \bigr) \,,
+\end{displaymath}
+with $1/s = 0$ for $s = \infty$, by `total_scalar_lp_norm` and `extended_positive_power`.
+
+@@ ctx Menne2012.Lemma57Statement :: 1
+> Section ApproximationObjects.
+The section~\rc{ApproximationObjects} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation E := (R_n R (m + k)).
+The abbreviation `E` stands for the vector space~$\R^{m+k}$, given by `R_n`.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R (m + k))).
+The abbreviation `X` stands for $\R^{m+k}$ as a~metric space.
+
+> Local Notation Xm := (inner_metric_space (@euclidean_inner_productP R m)).
+The abbreviation `Xm` stands for $\R^m$ as a~metric space.
+
+> Local Notation Xk := (inner_metric_space (@euclidean_inner_productP R k)).
+The abbreviation `Xk` stands for~$\R^k$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation Ball := (@metric_closed_ball R _).
+The abbreviation `Ball` stands for the closed balls of a~metric space.
+
+> Variables (mu : set X -> \bar R) (p : Hom E (R_n R m)) (q : Hom E (R_n R k)).
+The function~$\mu$ is a~measure over $\R^{m+k}$, and $p \in \Hom(\R^{m+k},\R^m)$ and $q \in
+\Hom(\R^{m+k},\R^k)$ are linear maps.
+
+
+@@ ctx Menne2012.Lemma57Statement :: 2
+> End ApproximationObjects.
+The section~\rc{ApproximationObjects} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section Lemma57Statement.
+The section~\rc{Lemma57Statement} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation E m k := (R_n R (m + k)).
+The abbreviation `E m k` stands for the vector space $\R^{m+k}$.
+
+> Local Notation X m k := (inner_metric_space (@euclidean_inner_productP R (m + k))).
+The abbreviation `X m k` stands for $\R^{m+k}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation Xm m := (inner_metric_space (@euclidean_inner_productP R m)).
+The abbreviation `Xm m` stands for $\R^m$ as a~metric space, with the Euclidean distance.
+
+> Local Notation G m k := (projection_grassmann R (m + k) m).
+The abbreviation `G m k` stands for $\pgrass{m+k}{m}$, given by `projection_grassmann`.
+
+> Local Notation Loc m k W :=
+> (@metric_subset R (grassmann_bundle R (m + k) m)
+> (@grassmann_bundle_point R (m + k) m @^-1` W)).
+The abbreviation `Loc m k W` stands for the set $W \times \pgrass{m+k}{m}$ of the points of
+$\R^{m+k} \times \pgrass{m+k}{m}$ whose first component belongs to~$W$, regarded as a~type by
+`metric_subset`.
+
+> Local Notation Nk k := (inner_norm (@euclidean_inner_productP R k)).
+The abbreviation `Nk k` stands for the Euclidean norm of~$\R^k$.
+
+> Local Notation omega m := (euclidean_unit_ball_volume R m).
+The abbreviation `omega m` stands for $\unitmeasure{m}$.
+
+> Local Notation QQ k Q := (menne_multiple_point_space
+> (inner_metric_space (@euclidean_inner_productP R k)) Q).
+The abbreviation `QQ k Q` stands for the space $\mathbf{Q}_Q(\R^k)$ of $Q$~points of~$\R^k$.
+
+
+@@ Menne2012.Lemma57Statement :: menne2012_fibre
+> Definition menne2012_fibre
+The fibre $A(x) = A \cap \{ z : p(z) = x \}$ of~\cite[3.14, 5.7]{Menne2012a}.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$,
+
+> (x : Xm) : set X := [set z | A z /\ p z = x].
+and for $x \in \R^m$ the value is the set of the points $z \in A$ with $p(z) = x$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_natural_density
+> Definition menne2012_natural_density
+The condition $\density^m(\mu,z) \in \natp \cup \{0\}$ of~\cite[5.7]{Menne2012a}, including the
+existence of the density.
+
+> (z : X) : Prop :=
+The point~$z$ belongs to $\R^{m+k}$; the value is a~proposition:
+
+> exists j : nat, partial_function_graph (metric_density m mu) z (j%:R)%:E.
+there is a~natural number~$j$ with $\density^m(\mu,z) = j$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_X1
+> Definition menne2012_X1
+The set~$X_1$ of~\cite[5.7]{Menne2012a}.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$,
+
+> (r : R)
+$r$ is a~real number,
+
+> (Q : nat) : set Xm :=
+and $Q$ a~natural number; the value is a~subset of~$\R^m$:
+
+> [set x | Ball (0 : Xm) r x /\
+> nonnegative_sum (menne2012_fibre A x) (upper_metric_density m mu) = (Q%:R)%:E /\
+> forall z, menne2012_fibre A x z -> menne2012_natural_density z].
+the set of the points $x \in \cball{0}{r}$ with $\textsum{z \in A(x)}{} \density^{*m}(\mu,z) = Q$
+(`nonnegative_sum`) and $\density^m(\mu,z) \in \natp \cup \{0\}$ for $z \in A(x)$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_X2
+> Definition menne2012_X2
+The set~$X_2$ of~\cite[5.7]{Menne2012a}.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$,
+
+> (r : R)
+$r$ is a~real number,
+
+> (Q : nat) : set Xm :=
+and $Q$ a~natural number; the value is a~subset of~$\R^m$:
+
+> [set x | Ball (0 : Xm) r x /\
+> (nonnegative_sum (menne2012_fibre A x) (upper_metric_density m mu) <=
+> (Q%:R - 1)%:E)%E /\
+> forall z, menne2012_fibre A x z -> menne2012_natural_density z].
+the set of the points $x \in \cball{0}{r}$ with $\textsum{z \in A(x)}{} \density^{*m}(\mu,z) \le Q -
+1$ and $\density^m(\mu,z) \in \natp \cup \{0\}$ for $z \in A(x)$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_N
+> Definition menne2012_N
+The set $N = \R^m \cap \cball{0}{r} \without (X_1 \cup X_2)$ of~\cite[5.7]{Menne2012a}.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$,
+
+> (r : R)
+$r$ is a~real number,
+
+> (Q : nat) : set Xm :=
+and $Q$ a~natural number; the value is a~subset of~$\R^m$:
+
+> Ball (0 : Xm) r `\` (menne2012_X1 A r Q `|` menne2012_X2 A r Q).
+the set $\cball{0}{r} \without (X_1 \cup X_2)$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_f_requirement
+> Definition menne2012_f_requirement
+The requirement on~$f$ in~\cite[5.7]{Menne2012a}.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$,
+
+> (r : R)
+$r$ is a~real number,
+
+> (Q : nat)
+$Q$ is a~natural number,
+
+> (f : R_n R m -> menne_multiple_point_space Xk Q) : Prop :=
+and $f : \R^m \to \mathbf{Q}_Q(\R^k)$; only the values on~$X_1$ matter. The value is a~proposition:
+
+> forall (x : Xm) z, menne2012_X1 A r Q x -> menne2012_fibre A x z ->
+> partial_function_graph (metric_density m mu) z
+> ((menne_multiplicity (f x) (q z : Xk))%:R)%:E.
+$\density^m(\mu,z) = \density^0(\|f(x)\|,q(z))$ whenever $x \in X_1$ and $z \in A(x)$; the right
+side is `menne_multiplicity`.
+
+@@ Menne2012.Lemma57Statement :: menne2012_graph_in_cylinder
+> Definition menne2012_graph_in_cylinder
+The inclusion $\mathrm{graph}_Q (f|\mathrm{base}) \subseteq C$ of~\cite[5.7(7)]{Menne2012a}, with
+$(x,y)$ the point~$z$ with $p(z) = x$ and $q(z) = y$.
+
+> (Q : nat)
+The number~$Q$ is natural,
+
+> (X1 : set Xm)
+$X_1$ is a~subset of~$\R^m$,
+
+> (f : R_n R m -> menne_multiple_point_space Xk Q)
+$f$ maps~$\R^m$ into $\mathbf{Q}_Q(\R^k)$,
+
+> (base : set Xm)
+`base` is a~subset of~$\R^m$,
+
+> (C : set X) : Prop :=
+and $C$ is a~subset of $\R^{m+k}$; the value is a~proposition:
+
+> forall (x : Xm) (y : Xk), X1 x -> base x -> menne_qpoint_support (f x) y ->
+> forall z : X, p z = x -> q z = y -> C z.
+for $x \in X_1 \cap \mathrm{base}$ and $y \in \spt f(x)$, every~$z$ with $p(z) = x$ and $q(z) = y$
+belongs to~$C$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_height_bound
+> Definition menne2012_height_bound
+The height bound $q[A \cap \spt \mu] \subseteq \cball{0}{h - s}$ of~\cite[3.14(2), 5.7(2)]{Menne2012a},
+here for the points of positive upper density.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$,
+
+> (h : \bar R)
+$h$ is an~extended real number,
+
+> (s : R) : Prop :=
+and $s$ is a~real number; the value is a~proposition:
+
+> forall z, A z -> measure_support mu z -> (0 < upper_metric_density m mu z)%E ->
+> ((inner_norm (@euclidean_inner_productP R k) (q z))%:E <= h - s%:E)%E.
+$|q(z)| \le h - s$ whenever $z \in A \cap \spt \mu$ and $\density^{*m}(\mu,z) > 0$. The manuscript of
+Menne states this for all of $A \cap \spt \mu$; the source records that this fails at points of
+upper density zero.
+
+@@ Menne2012.Lemma57Statement :: menne2012_lipschitz_bound
+> Definition menne2012_lipschitz_bound
+The bound $\Lip f \le L$ on~$X_1$ of~\cite[3.14(3), 5.7(4)]{Menne2012a}.
+
+> (Q : nat)
+The number~$Q$ is natural,
+
+> (X1 : set Xm)
+$X_1$ is a~subset of~$\R^m$,
+
+> (f : R_n R m -> menne_multiple_point_space Xk Q)
+$f$ maps~$\R^m$ into $\mathbf{Q}_Q(\R^k)$,
+
+> (L : R) : Prop :=
+and $L$ is a~real number; the value is a~proposition:
+
+> forall x y, X1 x -> X1 y -> mdist (f x) (f y) <= L * mdist x y.
+$\mathscr{G}(f(x),f(y)) \le L |x - y|$ for $x, y \in X_1$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_tangent_property
+> Definition menne2012_tangent_property
+Condition~\cite[3.14(4), 5.7(5)]{Menne2012a} on the approximate affine approximation of~$f$ and the
+tangent planes of~$V$.
+
+> (Q : nat)
+The number~$Q$ is natural,
+
+> (X1 : set Xm)
+$X_1$ is a~subset of~$\R^m$,
+
+> (f : R_n R m -> menne_multiple_point_space Xk Q) : Prop :=
+and $f$ maps~$\R^m$ into $\mathbf{Q}_Q(\R^k)$; the value is a~proposition:
+
+> measure_almost_everywhere_on (@euclidean_lebesgue_measure R m) X1 [set x |
+> exists (values : 'I_Q -> R_n R k) (linear : 'I_Q -> Hom (R_n R m) (R_n R k)),
+> let g := menne_affine_multiple_point values linear in
+> (menne_approximate_affine_model X1 f x g /\
+> (forall (values' : 'I_Q -> R_n R k) (linear' : 'I_Q -> Hom (R_n R m) (R_n R k)),
+> (forall v, menne_affine_multiple_point values' linear' v = g v) ->
+> menne_equal_base_linear_parts values' linear')) /\
+> forall z : X, p z = x -> menne_qpoint_support (f x) (q z) ->
+> exists S : projection_grassmann R (m + k) m,
+> partial_function_graph (@approximate_tangent_plane R (m + k) m mu) z S /\
+> [set (p v, q v) | v in range (set_val S : Hom E E)] =
+> norm_tangent_cone (@menne_join_norm R m k)
+> (menne_qvalued_graph setT (fun w => g (w - x))) (x, q z)].
+for $\LM^m$~almost all $x \in X_1$ there is an~affine $Q$~valued function~$g$
+(`menne_affine_multiple_point`) such that (a) $f$ is approximately affinely approximable at~$x$
+with $\ap A f(x) = g$, and every representation of~$g$ by sheets has equal linear parts on sheets
+with equal values (`menne_equal_base_linear_parts`); and (b) whenever $p(z) = x$ and $q(z) \in \spt
+f(x)$, the approximate tangent plane $\Tan^m(\mu,z)$ exists as some $S \in \pgrass{m+k}{m}$
+(`approximate_tangent_plane`) and $\{ (p(v),q(v)) : v \in \im S \}$ equals the tangent cone
+$\Tan(\mathrm{graph}_Q\, g(\cdot - x), (x,q(z)))$ in $\R^m \times \R^k$ with the norm
+`menne_join_norm`.
+
+@@ Menne2012.Lemma57Statement :: menne2012_gamma7
+> Definition menne2012_gamma7
+The constant $\Gamma_{(7)}$ of~\cite[5.7(7)]{Menne2012a}.
+
+> (m Q : nat) : R :=
+The numbers $m$ and~$Q$ are natural; the value is real:
+
+> 3 + 2 * Q%:R + (12 * Q%:R + 6) * 5 ^+ m.
+$\Gamma_{(7)} = 3 + 2Q + (12 Q + 6) 5^m$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_5_7_hypotheses
+> Definition menne2012_5_7_hypotheses
+The hypotheses of~\cite[5.7]{Menne2012a} on $m$, $r$, $h$, $T$, $p$, $q$, $V$ and~$\delta$, for given
+$n$, $Q$, $M$, $\delta_1, \ldots, \delta_4$ and~$\varepsilon$.
+
+> (n Q m k : nat)
+The numbers $n$, $Q$, $m$, $k$ are natural,
+
+> (M delta1 delta2 delta3 delta4 epsilon : R)
+$M$, $\delta_1, \ldots, \delta_4$ and~$\varepsilon$ are real,
+
+> (r : R)
+$r$ is real,
+
+> (h : \bar R)
+$h$ is an~extended real number,
+
+> (T : G m k)
+$T \in \pgrass{m+k}{m}$,
+
+> (p : Hom (E m k) (R_n R m))
+$p \in \Hom(\R^{m+k},\R^m)$,
+
+> (q : Hom (E m k) (R_n R k))
+$q \in \Hom(\R^{m+k},\R^k)$,
+
+> (V : set (Loc m k (menne_ball_union (menne_cylinder T 0 r h) (2 * r))) -> \bar R)
+$V$ is defined on the subsets of $U \times \pgrass{m+k}{m}$ for the set~$U$ below,
+
+> (delta : R) : Prop :=
+and $\delta$ is real; the value is a~proposition.
+
+> let C := menne_cylinder T 0 r h in
+The set~$C$ is the cylinder $C(T,0,r,h)$,
+
+> let U := menne_ball_union C (2 * r) in
+the set~$U$ is $\{ z : \dist(z,C) < 2r \}$, by `menne_ball_union`,
+
+> let mu := local_varifold_weight V in
+and $\mu = \|V\|$.
+
+> [/\ [/\ (0 < m)%N, (0 < k)%N, (m + k)%N = n, 0 < r & (0 < h)%E],
+> ((2 * delta4 * r)%:E < h)%E /\ menne_3_14_projections T p q,
+> is_local_integral_varifold V /\ menne_locally_bounded_variation V,
+> [/\ (((Q%:R - 1 + delta1) * omega m * r ^+ m)%:E <= mu C)%E,
+> (mu C <= ((Q%:R + 1 - delta2) * omega m * r ^+ m)%:E)%E,
+> (mu (menne_cylinder T 0%R r (h + (delta4 * r)%:E)%E `\`
+> menne_cylinder T 0%R r (h - (2 * delta4 * r)%:E)%E) <=
+> ((1 - delta3) * omega m * r ^+ m)%:E)%E &
+> (mu U <= (M * omega m * r ^+ m)%:E)%E] &
+> 0 < delta <= epsilon].
+The conditions: $m \ge 1$, $k \ge 1$, $m + k = n$, $r > 0$, $h > 0$; $2 \delta_4 r < h$, and $p$, $q$
+are orthogonal projections adapted to~$T$ (`menne_3_14_projections`); $V \in \IVar{m}(U)$ and
+$\|\delta V\|$ is locally bounded; the mass bounds
+\begin{gather*}
+    (Q - 1 + \delta_1) \unitmeasure{m} r^m \le \mu(C) \le (Q + 1 - \delta_2) \unitmeasure{m} r^m \,,
+    \\
+    \mu \bigl( C(T,0,r,h + \delta_4 r) \without C(T,0,r,h - 2 \delta_4 r) \bigr) \le (1 - \delta_3)
+    \unitmeasure{m} r^m \,, \qquad
+    \mu(U) \le M \unitmeasure{m} r^m \,;
+\end{gather*}
+and $0 < \delta \le \varepsilon$.
+
+@@ Menne2012.Lemma57Statement :: menne2012_5_7_conclusion
+> Definition menne2012_5_7_conclusion
+The conclusions (1)--(7) of~\cite[5.7]{Menne2012a}, part~(2) for the points of positive upper
+density.
+
+> (Q m k : nat)
+The numbers $Q$, $m$, $k$ are natural,
+
+> (L delta4 : R)
+$L$ and~$\delta_4$ are real,
+
+> (r : R)
+$r$ is real,
+
+> (h : \bar R)
+$h$ is an~extended real number,
+
+> (T : G m k)
+$T \in \pgrass{m+k}{m}$,
+
+> (p : Hom (E m k) (R_n R m))
+$p \in \Hom(\R^{m+k},\R^m)$,
+
+> (q : Hom (E m k) (R_n R k))
+$q \in \Hom(\R^{m+k},\R^k)$,
+
+> (V : set (Loc m k (menne_ball_union (menne_cylinder T 0 r h) (2 * r))) -> \bar R)
+$V$ is defined on the subsets of $U \times \pgrass{m+k}{m}$,
+
+> (delta : R)
+$\delta$ is real,
+
+> (f : R_n R m -> QQ k Q) : Prop :=
+and $f : \R^m \to \mathbf{Q}_Q(\R^k)$; the value is a~proposition.
+
+> let C := menne_cylinder T 0 r h in
+The set~$C$ is $C(T,0,r,h)$,
+
+> let U := menne_ball_union C (2 * r) in
+$U = \{ z : \dist(z,C) < 2r \}$,
+
+> let mu := local_varifold_weight V in
+$\mu = \|V\|$,
+
+> let variation := @allard_local_total_first_variation R (m + k) m U V in
+the measure `variation` is $\|\delta V\|$,
+
+> let tilt := menne_local_tilt T V in
+the measure `tilt` is the tilt measure relative to~$T$, `menne_local_tilt`,
+
+> let B := menne_3_15_bad_set mu variation tilt C r delta in
+$B$ is the bad set of~\cite[3.15]{Menne2010} with~$\delta$,
+
+> let A := C `\` B in
+$A = C \without B$,
+
+> let X1 := menne2012_X1 mu p A r Q in
+$X_1$ is the set of~5.7,
+
+> let X2 := menne2012_X2 mu p A r Q in
+$X_2$ is the set of~5.7,
+
+> let Leb := @euclidean_lebesgue_measure R m in
+`Leb` is~$\LM^m$,
+
+> let pm := (fun z : X m k => (p z : Xm m)) in
+`pm` is $[ z \mapsto p(z) ]$,
+
+> let density := metric_density m mu in
+and `density` is the density $\density^m(\mu,\cdot)$.
+
+> [/\ menne_universally_measurable R X1, menne_universally_measurable R X2 &
+> Leb (menne2012_N mu p A r Q) = 0%E] /\
+Part~(1): $X_1$ and~$X_2$ are universally measurable and $\LM^m(N) = 0$;
+
+> [/\ borel_set A, borel_set B & menne2012_height_bound mu q A h (delta4 * r)] /\
+part~(2): $A$ and~$B$ are Borel sets and $|q(z)| \le h - \delta_4 r$ for $z \in A \cap \spt \mu$ with
+$\density^{*m}(\mu,z) > 0$;
+
+> pm @` (A `&` [set z | partial_function_graph density z (Q%:R)%:E]) `<=` X1 /\
+part~(3): $p[A \cap \{ z : \density^m(\mu,z) = Q \}] \subseteq X_1$;
+
+> menne2012_lipschitz_bound X1 f L /\
+part~(4): $\Lip (f|X_1) \le L$;
+
+> menne2012_tangent_property mu p q X1 f /\
+part~(5): the condition `menne2012_tangent_property`;
+
+> forall (a : X m k) (rho : R),
+> let Ca := menne_cylinder T a rho (delta4 * rho)%:E in
+> let base := metric_closed_ball (p a : Xm m) rho in
+> let Baro := menne_local_bad_set B Ca in
+> let Caro := menne_base_defect_set pm B Ca base X1 in
+> let Daro := menne_cylinder_defect_set pm B Ca base X1 in
+> C a -> 0 < rho -> rho <= r - inner_norm (@euclidean_inner_productP R m) (p a) ->
+> ((Nk k (q a) + delta4 * rho)%:E <= h)%E ->
+> [/\ borel_set Baro, menne_universally_measurable R Caro &
+> menne_universally_measurable R Daro] /\
+> (menne2012_graph_in_cylinder p q X1 f base (menne_cylinder T a rho (delta4 * rho / 2)%:E) ->
+> (((Q%:R - 1 / 4) * omega m * rho ^+ m)%:E <= mu Ca)%E ->
+> (Leb Caro + mu Daro <= (menne2012_gamma7 m Q)%:E * mu Baro)%E).
+parts~(6) and~(7): for $a \in C$ and $\rho$ with $0 < \rho \le r - |p(a)|$ and $|q(a)| + \delta_4
+\rho \le h$, with $C_a = C(T,a,\rho,\delta_4 \rho)$, $\mathrm{base} = \cball{p(a)}{\rho}$ and the
+sets $B_{a,\rho}$, $C_{a,\rho}$, $D_{a,\rho}$ of `menne_local_bad_set`, `menne_base_defect_set` and
+`menne_cylinder_defect_set`: $B_{a,\rho}$ is a~Borel set and $C_{a,\rho}$, $D_{a,\rho}$ are
+universally measurable; and if $\mathrm{graph}_Q (f|\mathrm{base}) \subseteq C(T,a,\rho,\delta_4
+\rho/2)$ and $(Q - 1/4) \unitmeasure{m} \rho^m \le \mu(C_a)$, then
+\begin{displaymath}
+    \LM^m(C_{a,\rho}) + \mu(D_{a,\rho}) \le \Gamma_{(7)} \, \mu(B_{a,\rho}) \,.
+\end{displaymath}
+
+@@ Menne2012.Lemma57Statement :: menne2012_5_7_statement
+> Definition menne2012_5_7_statement : Prop :=
+> forall (n Q : nat) (L M delta1 delta2 delta3 delta4 delta5 : R),
+> (0 < n)%N -> (0 < Q)%N -> 0 < L -> 1 <= M ->
+> 0 < delta1 <= 1 -> 0 < delta2 <= 1 -> 0 < delta3 <= 1 -> 0 < delta4 <= 1 ->
+> 0 < delta5 <= 1 ->
+> exists epsilon : R, 0 < epsilon /\
+> forall (m k : nat) (r : R) (h : \bar R) (T : G m k) (p : Hom (E m k) (R_n R m))
+> (q : Hom (E m k) (R_n R k))
+> (V : set (Loc m k (menne_ball_union (menne_cylinder T 0 r h) (2 * r))) -> \bar R)
+> (delta : R) (f : R_n R m -> QQ k Q),
+> menne2012_5_7_hypotheses n Q M delta1 delta2 delta3 delta4 epsilon p q V delta ->
+> menne2012_f_requirement (local_varifold_weight V) p q
+> (menne_cylinder T 0 r h `\` menne_3_15_bad_set (local_varifold_weight V)
+> (@allard_local_total_first_variation R (m + k) m
+> (menne_ball_union (menne_cylinder T 0 r h) (2 * r)) V)
+> (menne_local_tilt T V) (menne_cylinder T 0 r h) r delta) r f ->
+> menne2012_5_7_conclusion L delta4 p q V delta f.
+The statement of~\cite[5.7]{Menne2012a}, parts (1)--(7), with $n = m + k$: for $n, Q \ge 1$, $L > 0$, $M
+\ge 1$ and $0 < \delta_i \le 1$ ($i = 1, \ldots, 5$) there is $\varepsilon > 0$ such that, for all
+$m$, $k$, $r$, $h$, $T$, $p$, $q$, $V$, $\delta$ and $f : \R^m \to \mathbf{Q}_Q(\R^k)$ satisfying the
+hypotheses `menne2012_5_7_hypotheses` and the requirement `menne2012_f_requirement` for $A = C
+\without B$, the conclusions `menne2012_5_7_conclusion` hold. As the source records, $p$ and~$q$
+are arbitrary orthogonal projections adapted to~$T$, part~(2) is stated at points of positive
+upper density, and parts (8) and~(9) are not included; 5.7(8) is~\ref{@menne2012_5_7_8@}.
+
+@@ ctx Menne2012.MultiplePointAverage :: 1
+> Section MultiplePointAverage.
+The section~\rc{MultiplePointAverage} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$Q$ are
+natural numbers.
+
+> Local Notation hV := (@euclidean_inner_productP R n).
+The abbreviation `hV` stands for the proof that the Euclidean inner product of~$\R^n$ is an~inner
+product.
+
+> Local Notation V := [the metricType R of inner_metric_space hV].
+The abbreviation `V` stands for~$\R^n$ as a~metric space.
+
+> Local Notation Points := (menne_qpoint V Q).
+The abbreviation `Points` stands for the space $\mathbf{Q}_Q(\R^n)$ of $Q$~points of~$\R^n$.
+
+
+@@ Menne2012.MultiplePointAverage :: menne_multiple_point_average
+> Definition menne_multiple_point_average
+The average $\boldsymbol{\eta}_Q(A) = Q^{-1} \textsum{i}{} a_i$ of a~$Q$~point $A = \textsum{i}{}
+\boldsymbol{[} a_i \boldsymbol{]}$, \cite[2.1]{Menne2012a}.
+
+> (A : Points) : V :=
+The argument~$A$ is a~$Q$~point of~$\R^n$, and the value is a~point of~$\R^n$:
+
+> (Q%:R)^-1 *: \sum_i tnth (menne_qpoint_atoms A) i.
+$Q^{-1}$ times the sum of the atoms of~$A$, given by `menne_qpoint_atoms`; \rc{tnth} selects
+a~member of a~tuple.
+
+@@ ctx Menne2012.BadFibreRegions :: 1
+> Section BadFibreRegions.
+The section~\rc{BadFibreRegions} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (X Y : Type) (p : X -> Y).
+The types $X$ and~$Y$ are arbitrary, and $p : X \to Y$ is a~map.
+
+> Variables (B cylinder : set X) (base_ball X1 : set Y).
+The sets $B$ and `cylinder` are subsets of~$X$, and `base_ball` and~$X_1$ are subsets of~$Y$.
+
+
+@@ Menne2012.BadFibreRegions :: menne_local_bad_set
+> Definition menne_local_bad_set : set X := cylinder `&` B.
+The set $B_{a,\rho} = \mathrm{cylinder} \cap B$ of~\cite[5.7(6)]{Menne2012a}.
+
+@@ Menne2012.BadFibreRegions :: menne_base_defect_set
+> Definition menne_base_defect_set : set Y :=
+> base_ball `\` (X1 `\` (p @` menne_local_bad_set)).
+The set $C_{a,\rho} = \mathrm{base} \without (X_1 \without p[B_{a,\rho}])$ of~\cite[5.7(6)]{Menne2012a}.
+
+@@ Menne2012.BadFibreRegions :: menne_cylinder_defect_set
+> Definition menne_cylinder_defect_set : set X :=
+> cylinder `&` (p @^-1` menne_base_defect_set).
+The set $D_{a,\rho} = \mathrm{cylinder} \cap p^{-1}[C_{a,\rho}]$ of~\cite[5.7(6)]{Menne2012a}.
+
+@@ Menne2012.UniversalMeasurability :: menne_universally_measurable
+> Definition menne_universally_measurable
+Universal measurability of~\cite[5.1]{Menne2012a}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers,
+
+> (X : topologicalType)
+$X$ is a~topological space,
+
+> (A : set X) : Prop :=
+and $A$ is a~subset of~$X$; the value is a~proposition:
+
+> forall (mu : set X -> \bar R), is_measure mu ->
+for every measure~$\mu$ over~$X$
+
+> (forall C, closed C -> measure_measurable mu C) ->
+for which every closed set is $\mu$~measurable,
+
+> measure_measurable mu A.
+the set~$A$ is $\mu$~measurable.
+

@@ -1,0 +1,2030 @@
+% Blueprint of OpenAI2026aer, section 4, first part: the entrance boundary and the contact
+% measure. Source: build/sections/contact.tex, lines 1--141, of the manuscript. Labels: ct:.
+% The second part of the section is contact_separated.tex.
+
+% Federer's symbol for the Laplacian, see 5.2.10 of his book.
+\providecommand{\ctLap}{\operatorname{Lap}}
+
+\section{Heat-potential contacts and separated configurations}
+\label{sec:contact}
+
+\begin{miniremark}
+    \label{ct:mr:summary}
+    This section follows~\cite[section~4]{OpenAI2026}. Its first part,
+    \ref{ct:new-conventions} to~\ref{ct:new-comments}, follows~\cite[section~4.1]{OpenAI2026}
+    and involves no varifold. A~signed measure~$f$ of positive total mass on a flat torus is
+    given, together with a closed set~$D$ of pairs of a point and a scale. The set~$D$ is
+    called a continuation set, and $K = D \without \Int D$ is its entrance boundary. The
+    contact measure of~\cite[Lemma~4.1]{OpenAI2026}, which is~\ref{ct:contact}, replaces $f$
+    by a nonnegative measure~$h$ of the same total mass. The measure~$h$ is the projection of
+    a measure~$\sigma$ carried by~$K$. At every point of~$\spt \sigma$ the Gaussian averages of
+    $f - h$ satisfy one inequality at the scale of the point and one inequality for their
+    integrals over the larger scales.
+
+    The items of this part are the following. Paragraph~\ref{ct:new-conventions} fixes the
+    formalism; the torus is represented by periodic objects on~$\R^{\vdim}$.
+    Lemma~\ref{ct:new-diff} concerns the differentiation of integrals with respect to
+    parameters. The Gaussian kernel, its periodisation, and the convergence of the periodised
+    kernel to its mean value are treated in \ref{ct:new-gaussian}, \ref{ct:new-periodised},
+    and~\ref{ct:new-decay}. The kernel of the heat potential is defined
+    in~\ref{ct:new-kernel-def} and studied in~\ref{ct:new-kernel}. The Gaussian averages and
+    the heat potentials of measures are the subject of \ref{ct:new-smoothing}
+    and~\ref{ct:new-potential}. Continuation sets are defined in~\ref{ct:new-continuation}.
+    Their entrance boundaries are described in~\ref{ct:new-boundary}; the two types of
+    continuation sets of the manuscript are treated in \ref{ct:new-mesh}
+    and~\ref{ct:new-continuous}. Lemma~\ref{ct:new-maximum} is the maximum principle on a
+    continuation set. The measure~$\sigma$ results from~\ref{ct:new-selfmax}, whose proof
+    rests on Brouwer's fixed point theorem in the form~\ref{br:cor:simplex}, on the finite
+    case~\ref{ct:new-finite}, on the weak compactness of~\cite[2.6(2)(a)]{Allard1972}, and
+    on the continuity of potentials with respect to the weak topology
+    in~\ref{ct:new-weak-uniform}. Lemma~\ref{ct:new-projection} concerns the projection of
+    a measure with compact support. Remark~\ref{ct:new-comments} records the differences
+    from the manuscript.
+
+    The second part of the section is to follow~\cite[sections~4.2 and~4.3]{OpenAI2026}. It
+    concerns the localisation of the signed source~\cite[Lemma~4.2]{OpenAI2026} and the
+    estimate for separated configurations~\cite[Proposition~4.3]{OpenAI2026}.
+\end{miniremark}
+
+\subsection*{The periodic formalism and the differentiation of integrals}
+\addcontentsline{toc}{subsection}{The periodic formalism and the differentiation of integrals}
+
+\begin{miniremark}
+    \label{ct:new-conventions}
+    The conventions of this paragraph are in force up to and including~\ref{ct:new-comments}.
+
+    Suppose $\vdim$ is a positive integer and $0 < \ell < \infty$. Let $e_1, \ldots,
+    e_{\vdim}$ be the standard base of~$\R^{\vdim}$ and define
+    \begin{gather*}
+        \Z^{\vdim} = \R^{\vdim} \cap \{ z : \text{$z \bullet e_i \in \Z$ for $i = 1, \ldots,
+        \vdim$} \} \,, \\
+        C = \R^{\vdim} \cap \{ x : \text{$0 \le x \bullet e_i < \ell$ for $i = 1, \ldots,
+        \vdim$} \} \,.
+    \end{gather*}
+    As in~\cite[2.7.16]{Federer1969} we write $\trans{a}(x) = a + x$ for $a, x \in
+    \R^{\vdim}$. The flat torus of~\cite[section~4.1]{OpenAI2026} is understood as the quotient
+    of~$\R^{\vdim}$ by its subgroup $\{ \ell z : z \in \Z^{\vdim} \}$. The manuscript does not
+    specify the lattice; its only explicit choice is ``a torus of period~$CR$'' in the proof
+    of~\cite[Proposition~4.3]{OpenAI2026}. The quotient is not formed in this note. Functions,
+    sets, and measures on the torus are represented by objects on~$\R^{\vdim}$, as described
+    below. The reasons are these. The later sections work in a chart with Euclidean balls and
+    with lifts of points of the torus. The repository contains Lebesgue measure, Radon
+    measures, Daniell integrals, the weak topology of~\cite[2.6(2)]{Allard1972}, and the heat
+    kernel on~$\R^{\vdim}$; a search on 11~December 2026 found in it no flat torus, no
+    periodisation, and no Fourier series.
+
+    A~function~$u$ whose domain is~$\R^{\vdim}$, or $\R^{\vdim} \times J$ for some $J
+    \subseteq \R$, is called \emph{periodic} if and only if
+    \begin{displaymath}
+        u(x + \ell z) = u(x) \,, \quad \text{respectively} \quad u(x + \ell z, s) = u(x,s) \,,
+    \end{displaymath}
+    whenever $x \in \R^{\vdim}$, $z \in \Z^{\vdim}$, and $s \in J$. A~subset $A$ of~$\R^{\vdim}
+    \times \R$ is called \emph{periodic} if and only if $(x + \ell z, s) \in A$ whenever $(x,s)
+    \in A$ and $z \in \Z^{\vdim}$. For every $x \in \R^{\vdim}$ there exists exactly one $z \in
+    \Z^{\vdim}$ with $x - \ell z \in C$; it is characterised by the conditions $z \bullet e_i
+    \le \ell^{-1} ( x \bullet e_i ) < z \bullet e_i + 1$ for $i = 1, \ldots, \vdim$. Hence
+    \begin{equation}
+        \label{eq:ct:conv:partition}
+        \text{the sets $\trans{\ell z} \lIm C \rIm$ corresponding to $z \in \Z^{\vdim}$ are
+        disjoint and their union is~$\R^{\vdim}$} \,.
+    \end{equation}
+    The set~$C$ is a Borel set, $\Clos{C}$ is compact, and $\LM^{\vdim}(C) = \ell^{\vdim}$
+    by~\cite[2.6.2(2), 2.6.5]{Federer1969}. The measure $\LM^{\vdim} \restrict C$ represents
+    the volume measure of the torus. Since $\LM^{\vdim}$ is invariant under translations
+    by~\cite[2.7.16(1)]{Federer1969}, we infer from~\eqref{eq:ct:conv:partition}
+    and~\cite[2.4.8, 2.4.18(1)]{Federer1969} that
+    \begin{equation}
+        \label{eq:ct:conv:unfold}
+        \textint{}{} u \ud \LM^{\vdim}
+        = \textsum{z \in \Z^{\vdim}}{} \textint{C}{} u(y + \ell z) \ud \LM^{\vdim} y
+    \end{equation}
+    whenever $u$ is an $\LM^{\vdim}$ measurable function on~$\R^{\vdim}$ with values in $\{ t
+    : 0 \le t \le \infty \}$. Since every continuous periodic function on~$\R^{\vdim} \times
+    Q$, where $Q$ is a compact subset of~$\R$, has the same values on $\Clos{C} \times Q$ as
+    on~$\R^{\vdim} \times Q$, such a function is bounded.
+
+    Sums over countable sets are the numerical sums of~\cite[2.1.1]{Federer1969}. If $A$ is a
+    countable set, $u : A \to \R$, and $\textsum{A}{} |u| < \infty$, then $\textsum{A}{} u$
+    equals the integral of~$u$ with respect to the counting measure over~$A$
+    of~\cite[2.1.2]{Federer1969}. In fact, \cite[2.4.8]{Federer1969} applies with the
+    counting measure to the functions which have the value $u^+(\alpha)$ at~$\alpha$ and the
+    value~$0$ elsewhere, corresponding to $\alpha \in A$, and to the similar functions
+    constructed from~$u^-$.
+
+    Radon measures are those of~\cite[2.2.5]{Federer1969}, and $\spt \phi$ is the support of a
+    measure~$\phi$ as in~\cite[2.2.1]{Federer1969}. Suppose $X$ is a finite dimensional normed
+    vectorspace. The Radon measures over~$X$ coincide with the Radon measures on~$X$
+    of~\cite[2.6(1), 2.6(2)]{Allard1972}, which are the Borel regular measures that are finite
+    on compact sets. In fact, if $\mu$ is a Radon measure over~$X$, then all Borel sets are
+    $\mu$~measurable by~\cite[2.2.1]{Federer1969}, and every subset~$A$ of~$X$ is contained in
+    the intersection~$B$ of a sequence of open sets with $\mu(B) = \mu(A)$. Conversely, suppose
+    $\mu$ is a Borel regular measure over~$X$ which is finite on compact sets. Since $X$ is the
+    union of a sequence of open sets with compact closure, \cite[2.2.2(2),
+    2.2.3]{Federer1969} yields $\mu(A) = \inf \{ \mu(V) : \text{$V$ is open and $A \subseteq
+    V$} \}$ for $A \subseteq X$. Since every open subset~$V$ of~$X$ is the union of an
+    increasing sequence of compact sets, \cite[2.1.3(4)]{Federer1969} yields $\mu(V) = \sup \{
+    \mu(Q) : \text{$Q$ is compact and $Q \subseteq V$} \}$. The weak topology on the set of
+    Radon measures over~$X$ is that of~\cite[2.6(2)]{Allard1972}; we write $\mu(g) =
+    \textint{}{} g \ud \mu$ for $g \in \ccspace{X}$.
+
+    The finite signed Borel measures on the torus are represented as follows. A~Daniell
+    integral~$f$ on~$\ccspace{\R^{\vdim}}$ is understood as in~\cite[2.5.6]{Federer1969}. By
+    \cite[2.5.5, 2.5.14]{Federer1969} it determines two Radon measures $\psi^+$ and~$\psi^-$
+    over~$\R^{\vdim}$ with $f(u) = \textint{}{} u \ud \psi^+ - \textint{}{} u \ud \psi^-$ for
+    $u \in \ccspace{\R^{\vdim}}$; we call them the measures associated with~$f$. The variation
+    measure of~$f$ is $\| f \| = \psi^+ + \psi^-$. If $\| f \|(\R^{\vdim}) < \infty$ and $u :
+    \R^{\vdim} \to \R$ is a bounded Borel function, then we define
+    \begin{displaymath}
+        \textint{}{} u \ud f = \textint{}{} u \ud \psi^+ - \textint{}{} u \ud \psi^- \,,
+    \end{displaymath}
+    so that $| \textint{}{} u \ud f | \le \textint{}{} |u| \ud \| f \|$; the number
+    $\textint{}{} 1 \ud f$ is the total mass of~$f$. The values $\textint{}{} u \ud f$
+    corresponding to periodic continuous functions~$u$ are the integrals of the functions on
+    the torus with respect to the signed measure which $f$~represents. A~finite signed Borel
+    measure on the torus is represented, for instance, by its lift to~$C$.
+
+    We denote by $\pp : \R^{\vdim} \times \R \to \R^{\vdim}$ the projection, $\pp(x,s) = x$
+    for $(x,s) \in \R^{\vdim} \times \R$. Whenever $\sigma$ measures $\R^{\vdim} \times \R$,
+    the measure $\pp_\# \sigma$ over~$\R^{\vdim}$ is defined as
+    in~\cite[2.1.2]{Federer1969}, that is, $( \pp_\# \sigma )(B) = \sigma ( \pp^{-1} \lIm B
+    \rIm )$ for $B \subseteq \R^{\vdim}$.
+
+    Suppose $J$ is an open subset of~$\R$ and $u : \R^{\vdim} \times J \to \R$. We write $u_s
+    = u(\cdot,s)$ for $s \in J$. The function~$u$ is said to be \emph{of class~$(2,1)$} if and
+    only if the following four conditions hold. The function~$u$ is continuous. For $s \in J$
+    the function $u_s$ is of class~$2$ in the sense of~\cite[3.1.11]{Federer1969}. For $(x,s)
+    \in \R^{\vdim} \times J$ the limit
+    \begin{displaymath}
+        \partial_s u_s(x) = \lim_{t \to 0} t^{-1} ( u_{s+t}(x) - u_s(x) )
+    \end{displaymath}
+    exists in~$\R$. The three functions mapping $(x,s) \in \R^{\vdim} \times J$ onto
+    \begin{displaymath}
+        \uD u_s(x) \in \Hom(\R^{\vdim},\R) \,, \quad
+        \uD^2 u_s(x) \in \textstyle\bigodot^2 ( \R^{\vdim}, \R ) \,, \quad
+        \partial_s u_s(x) \in \R
+    \end{displaymath}
+    are continuous. Here $\Hom(\R^{\vdim},\R)$ and the space $\bigodot^2(\R^{\vdim},\R)$ of
+    symmetric bilinear forms carry the norms
+    \begin{displaymath}
+        \| \alpha \| = \sup \{ | \alpha(w) | : |w| \le 1 \} \,, \quad
+        \| \beta \| = \sup \{ | \beta(w,w') | : |w| \le 1 , |w'| \le 1 \} \,.
+    \end{displaymath}
+    In accordance with~\cite[5.2.10]{Federer1969} the Laplacian of a function~$g$ of class~$2$
+    on~$\R^{\vdim}$ is
+    \begin{displaymath}
+        \ctLap g(x) = \textsum{i=1}{\vdim} \uD^2 g(x)(e_i,e_i)
+        \quad \text{for $x \in \R^{\vdim}$} \,.
+    \end{displaymath}
+    Functions of two variables denoted by $G$, $P$, and~$\Upsilon$ below are written with
+    the scale as an index, $G_s(y) = G(y,s)$.
+\end{miniremark}
+
+\begin{lemma}
+    \label{ct:new-diff}
+    Suppose $\phi$ measures a set~$Y$.
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:diff:continuous}
+        Suppose $U$ is an open subset of a finite dimensional normed vectorspace~$X$, $F : U
+        \times Y \to \R$, the function $F(x,\cdot)$ is $\phi$~measurable for $x \in U$, the
+        function $F(\cdot,y)$ is continuous for $y \in Y$, and every point of~$U$ has a
+        neighbourhood $N \subseteq U$ for which there exists a $\phi$~summable function
+        $\gamma : Y \to \{ t : 0 \le t \le \infty \}$ with
+        \begin{equation}
+            \label{eq:ct:diff:dom}
+            | F(x,y) | \le \gamma(y) \quad \text{for $x \in N$ and $y \in Y$} \,.
+        \end{equation}
+        Then $\textint{}{} F(x,y) \ud \phi y \in \R$ for $x \in U$, and the function $[ U \ni
+        x \mapsto \textint{}{} F(x,y) \ud \phi y ]$ is continuous.
+    \item
+        \label{item:ct:diff:class-one}
+        Suppose, in addition to the hypotheses of~\ref{item:ct:diff:continuous}, that the
+        function $F(\cdot,y)$ is of class~$1$ for $y \in Y$ and that the neighbourhoods~$N$
+        and the functions~$\gamma$ can be chosen so that also
+        \begin{equation}
+            \label{eq:ct:diff:dom-one}
+            \| \uD F(\cdot,y)(x) \| \le \gamma(y) \quad \text{for $x \in N$ and $y \in Y$} \,.
+        \end{equation}
+        Then the function $g = [ U \ni x \mapsto \textint{}{} F(x,y) \ud \phi y ]$ is of
+        class~$1$ and
+        \begin{displaymath}
+            \uD g(x)(w) = \textint{}{} \uD F(\cdot,y)(x)(w) \ud \phi y
+            \quad \text{for $x \in U$ and $w \in X$} \,.
+        \end{displaymath}
+    \item
+        \label{item:ct:diff:family}
+        Suppose $J$ is an open subset of~$\R$, $H : \R^{\vdim} \times J \times Y \to \R$, the
+        function $H(x,s,\cdot)$ is $\phi$~measurable for $(x,s) \in \R^{\vdim} \times J$, the
+        function $H(\cdot,\cdot,y)$ is of class~$(2,1)$ for $y \in Y$,
+        \begin{gather*}
+            A(x,s,y) = \uD H(\cdot,s,y)(x) \,, \quad
+            B(x,s,y) = \uD^2 H(\cdot,s,y)(x) \,, \\
+            T(x,s,y) = \lim_{t \to 0} t^{-1} ( H(x,s+t,y) - H(x,s,y) )
+        \end{gather*}
+        for $(x,s) \in \R^{\vdim} \times J$ and $y \in Y$, and every point of~$\R^{\vdim}
+        \times J$ has a neighbourhood $N \subseteq \R^{\vdim} \times J$ for which there
+        exists a $\phi$~summable function $\gamma : Y \to \{ t : 0 \le t \le \infty \}$ with
+        \begin{equation}
+            \label{eq:ct:diff:dom-family}
+            | H(x,s,y) | + \| A(x,s,y) \| + \| B(x,s,y) \| + | T(x,s,y) | \le \gamma(y)
+            \quad \text{for $(x,s) \in N$ and $y \in Y$} \,.
+        \end{equation}
+        Then the function $u = [ \R^{\vdim} \times J \ni (x,s) \mapsto \textint{}{} H(x,s,y)
+        \ud \phi y ]$ is of class~$(2,1)$ and
+        \begin{gather*}
+            \uD u_s(x)(w) = \textint{}{} A(x,s,y)(w) \ud \phi y \,, \quad
+            \uD^2 u_s(x)(w,w') = \textint{}{} B(x,s,y)(w,w') \ud \phi y \,, \\
+            \partial_s u_s(x) = \textint{}{} T(x,s,y) \ud \phi y
+        \end{gather*}
+        for $(x,s) \in \R^{\vdim} \times J$ and $w, w' \in \R^{\vdim}$.
+    \item
+        \label{item:ct:diff:convolution}
+        Suppose $Y = \R^{\vdim}$, all open subsets of~$\R^{\vdim}$ are $\phi$~measurable,
+        $\phi(\R^{\vdim}) < \infty$, the function $q : \R^{\vdim} \to \R$ is bounded and
+        $\phi$~measurable, $J$ is an open subset of~$\R$, and $H : \R^{\vdim} \times J \to
+        \R$ is periodic and of class~$(2,1)$. Then the function $u = [ \R^{\vdim} \times J
+        \ni (x,s) \mapsto \textint{}{} H_s(x-y) q(y) \ud \phi y ]$ is periodic and of
+        class~$(2,1)$, and
+        \begin{gather*}
+            \uD u_s(x)(w) = \textint{}{} \uD H_s(x-y)(w) q(y) \ud \phi y \,, \\
+            \uD^2 u_s(x)(w,w') = \textint{}{} \uD^2 H_s(x-y)(w,w') q(y) \ud \phi y \,, \\
+            \partial_s u_s(x) = \textint{}{} \partial_s H_s(x-y) q(y) \ud \phi y
+        \end{gather*}
+        for $(x,s) \in \R^{\vdim} \times J$ and $w, w' \in \R^{\vdim}$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:ct:diff:continuous}]
+    Suppose $a \in U$, the neighbourhood~$N$ of~$a$ and the function~$\gamma$
+    satisfy~\eqref{eq:ct:diff:dom}, $x_1, x_2, x_3, \ldots$ belong to~$N$, and $x_j \to a$ as
+    $j \to \infty$. The functions $F(x_j,\cdot)$ and $F(a,\cdot)$ are $\phi$~measurable, $|
+    F(x_j,y) | \le \gamma(y)$, and $F(x_j,y) \to F(a,y)$ as $j \to \infty$ for $y \in Y$.
+    Hence \cite[2.4.9]{Federer1969} yields $\textint{}{} F(a,y) \ud \phi y \in \R$ and
+    \begin{displaymath}
+        \lim_{j \to \infty} \textint{}{} F(x_j,y) \ud \phi y = \textint{}{} F(a,y) \ud \phi y \,.
+    \end{displaymath}
+    Since $N$ is a neighbourhood of~$a$ in the metric space~$X$, the function $[ x \mapsto
+    \textint{}{} F(x,y) \ud \phi y ]$ is continuous at~$a$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:diff:class-one}]
+    Suppose $x \in U$ and $w \in X$. For all sufficiently large positive integers~$j$ we
+    have $x + j^{-1} w \in U$, and
+    \begin{displaymath}
+        \uD F(\cdot,y)(x)(w) = \lim_{j \to \infty} j \bigl( F(x + j^{-1} w, y) - F(x,y) \bigr)
+        \quad \text{for $y \in Y$} \,.
+    \end{displaymath}
+    Hence the function $[ y \mapsto \uD F(\cdot,y)(x)(w) ]$ is $\phi$~measurable. Its
+    absolute value does not exceed $|w| \gamma$ whenever $N$ and~$\gamma$ are as
+    in~\eqref{eq:ct:diff:dom-one} and $x \in N$. For $y \in Y$ the function $[ x \mapsto \uD
+    F(\cdot,y)(x)(w) ]$ is continuous, because $F(\cdot,y)$ is of class~$1$. Therefore
+    \ref{item:ct:diff:continuous} applies with $F$ and~$\gamma$ replaced by $[ (x,y) \mapsto
+    \uD F(\cdot,y)(x)(w) ]$ and~$|w| \gamma$. We define
+    \begin{displaymath}
+        L(x)(w) = \textint{}{} \uD F(\cdot,y)(x)(w) \ud \phi y \in \R
+        \quad \text{for $x \in U$ and $w \in X$}
+    \end{displaymath}
+    and conclude that $L(x) \in \Hom(X,\R)$ for $x \in U$ and that $[ x \mapsto L(x)(w) ]$ is
+    continuous for $w \in X$. Since $\dim X < \infty$, the map $L : U \to \Hom(X,\R)$ is
+    continuous.
+
+    Suppose $a \in U$, the neighbourhood~$N$ of~$a$ and the function~$\gamma$ satisfy
+    \eqref{eq:ct:diff:dom} and~\eqref{eq:ct:diff:dom-one}, and $0 < r < \infty$ is such that
+    $\oball{a}{r} \subseteq N$. Since $\oball{a}{r}$ is convex, we infer
+    from~\eqref{eq:ct:diff:dom-one} and~\cite[2.2.7]{Federer1969} that
+    \begin{equation}
+        \label{eq:ct:diff:lip}
+        | F(a + w, y) - F(a,y) | \le \gamma(y) |w|
+        \quad \text{for $y \in Y$ and $w \in X$ with $|w| < r$} \,.
+    \end{equation}
+    If $g$ were not differentiable at~$a$ with $\uD g(a) = L(a)$, then there would exist $0 <
+    \varepsilon < \infty$ and $w_1, w_2, w_3, \ldots$ in~$X$ such that $0 < |w_j| < r$ for
+    every~$j$, $w_j \to 0$ as $j \to \infty$, and
+    \begin{equation}
+        \label{eq:ct:diff:contra}
+        | g(a + w_j) - g(a) - L(a)(w_j) | > \varepsilon |w_j|
+        \quad \text{for every positive integer~$j$} \,.
+    \end{equation}
+    The functions $g_j : Y \to \R$ defined by
+    \begin{displaymath}
+        g_j(y) = |w_j|^{-1} \bigl( F(a + w_j, y) - F(a,y) - \uD F(\cdot,y)(a)(w_j) \bigr)
+        \quad \text{for $y \in Y$}
+    \end{displaymath}
+    are $\phi$~measurable. They satisfy $|g_j| \le 2 \gamma$ by~\eqref{eq:ct:diff:lip}
+    and~\eqref{eq:ct:diff:dom-one}, and $g_j(y) \to 0$ as $j \to \infty$ for $y \in Y$,
+    because $F(\cdot,y)$ is differentiable at~$a$. Hence $\textint{}{} g_j \ud \phi \to 0$ as
+    $j \to \infty$ by~\cite[2.4.9]{Federer1969}. Since
+    \begin{displaymath}
+        \textint{}{} g_j \ud \phi = |w_j|^{-1} \bigl( g(a + w_j) - g(a) - L(a)(w_j) \bigr) \,,
+    \end{displaymath}
+    this contradicts~\eqref{eq:ct:diff:contra}. Consequently $g$ is differentiable at each
+    point of~$U$ and $\uD g = L$. Since $L$ is continuous, $g$ is of class~$1$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:diff:family}]
+    For $(x,s) \in \R^{\vdim} \times J$ and $w, w' \in \R^{\vdim}$ the functions $[ y
+    \mapsto A(x,s,y)(w) ]$, $[ y \mapsto B(x,s,y)(w,w') ]$, and $T(x,s,\cdot)$ are
+    $\phi$~measurable, because they are limits of sequences of difference quotients of
+    $\phi$~measurable functions, as in the proof of~\ref{item:ct:diff:class-one}. Since
+    $H(\cdot,\cdot,y)$ is of class~$(2,1)$ for $y \in Y$, the functions
+    \begin{displaymath}
+        H(\cdot,\cdot,y) \,, \quad [ (x,s) \mapsto A(x,s,y)(w) ] \,, \quad
+        [ (x,s) \mapsto B(x,s,y)(w,w') ] \,, \quad T(\cdot,\cdot,y)
+    \end{displaymath}
+    are continuous on~$\R^{\vdim} \times J$. By~\eqref{eq:ct:diff:dom-family} their absolute
+    values do not exceed $(1 + |w|)(1 + |w'|) \gamma(y)$ on~$N$. Hence
+    \ref{item:ct:diff:continuous}, applied with $X = \R^{\vdim} \times \R$ and $U =
+    \R^{\vdim} \times J$, shows that $u$ and the three functions mapping $(x,s) \in \R^{\vdim}
+    \times J$ onto
+    \begin{equation}
+        \label{eq:ct:diff:three}
+        \textint{}{} A(x,s,y)(w) \ud \phi y \,, \quad
+        \textint{}{} B(x,s,y)(w,w') \ud \phi y \,, \quad
+        \textint{}{} T(x,s,y) \ud \phi y
+    \end{equation}
+    are real valued and continuous.
+
+    Suppose $s \in J$. Every $x \in \R^{\vdim}$ has a neighbourhood~$N'$ in~$\R^{\vdim}$ such
+    that $N' \times \{ s \}$ is contained in a set~$N$ as in~\eqref{eq:ct:diff:dom-family}.
+    Applying~\ref{item:ct:diff:class-one} with $X = U = \R^{\vdim}$ and $F = H(\cdot,s,\cdot)$,
+    we see that $u_s$ is of class~$1$ and that $\uD u_s(x)(w)$ equals the first integral
+    in~\eqref{eq:ct:diff:three}. Suppose also $w \in \R^{\vdim}$. Since $H(\cdot,s,y)$ is of
+    class~$2$, the function $[ x \mapsto A(x,s,y)(w) ]$ is of class~$1$ with the differential
+    $[ w' \mapsto B(x,s,y)(w',w) ]$ at~$x$, whose norm does not exceed $|w| \gamma(y)$ for
+    $(x,s) \in N$. Applying~\ref{item:ct:diff:class-one} with $F = [ (x,y) \mapsto A(x,s,y)(w)
+    ]$ and with $\gamma$ replaced by $|w| \gamma$, we see that $[ x \mapsto \uD u_s(x)(w) ]$ is
+    of class~$1$ and that its differential at~$x$ maps $w'$ onto $\textint{}{} B(x,s,y)(w',w)
+    \ud \phi y$. Taking $w = e_1, \ldots, e_{\vdim}$ and using~\cite[3.1.1(5)]{Federer1969},
+    we infer that $\uD u_s$ is of class~$1$. Hence $u_s$ is of class~$2$ and $\uD^2
+    u_s(x)(w,w')$ equals the second integral in~\eqref{eq:ct:diff:three}.
+
+    Suppose $x \in \R^{\vdim}$. Applying~\ref{item:ct:diff:class-one} with $X = \R$, $U = J$,
+    and $F = H(x,\cdot,\cdot)$, we see that $\partial_s u_s(x)$ exists and equals the third
+    integral in~\eqref{eq:ct:diff:three} for $s \in J$. Since the functions
+    in~\eqref{eq:ct:diff:three} are continuous for all $w$ and~$w'$, and since $\dim
+    \R^{\vdim} < \infty$, the function~$u$ is of class~$(2,1)$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:diff:convolution}]
+    We apply~\ref{item:ct:diff:family} to the function mapping $(x,s,y) \in \R^{\vdim} \times
+    J \times \R^{\vdim}$ onto $H_s(x-y) q(y)$. It is $\phi$~measurable with respect to~$y$,
+    because $H_s$ is continuous and all Borel sets are $\phi$~measurable. It is of
+    class~$(2,1)$ with respect to $(x,s)$, with
+    \begin{displaymath}
+        A(x,s,y) = q(y) \uD H_s(x-y) \,, \quad B(x,s,y) = q(y) \uD^2 H_s(x-y) \,, \quad
+        T(x,s,y) = q(y) \partial_s H_s(x-y) \,.
+    \end{displaymath}
+    Suppose $(a,t) \in \R^{\vdim} \times J$ and $Q \subseteq J$ is a compact neighbourhood
+    of~$t$ in~$\R$. The function mapping $(x,s) \in \R^{\vdim} \times Q$ onto $| H_s(x) | + \|
+    \uD H_s(x) \| + \| \uD^2 H_s(x) \| + | \partial_s H_s(x) |$ is continuous and periodic,
+    hence bounded by some $0 \le c < \infty$; see~\ref{ct:new-conventions}.
+    Thus~\eqref{eq:ct:diff:dom-family} holds with $N = \R^{\vdim} \times Q$ and with $\gamma$
+    equal to the constant $c \sup \im |q|$, which is $\phi$~summable because $\phi(\R^{\vdim})
+    < \infty$. The conclusion of~\ref{item:ct:diff:family} is the assertion on the class
+    of~$u$ and on its derivatives. Finally, $u$~is periodic because $H$~is periodic.
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:new-diff-library}
+    The first two statements of~\ref{ct:new-diff} are in the library, for functions with
+    values in a normed space, as \rocq{dgpr_parameter_integral_continuous} in
+    \file{DPGPR2026/theories/DgprParameterIntegralSmooth.v} and
+    \rocq{dgpr_parameter_integral_class_one} in
+    \file{DPGPR2026/theories/DgprParameterIntegralDifferential.v}.
+\end{miniremark}
+
+\subsection*{The Gaussian kernel and its periodisation}
+\addcontentsline{toc}{subsection}{The Gaussian kernel and its periodisation}
+
+\begin{definition}
+    \label{ct:new-kernels}
+    For $y \in \R^{\vdim}$ and $0 < s < \infty$ we define
+    \begin{gather*}
+        G_s(y) = ( 2 \boldsymbol{\pi} s^2 )^{-\vdim/2} \exp \bigl( - |y|^2 / ( 2 s^2 ) \bigr)
+        \,, \\
+        P_s(y) = \textsum{z \in \Z^{\vdim}}{} G_s(y + \ell z) \,.
+    \end{gather*}
+    Thus $0 < G_s(y) \le P_s(y) \le \infty$. The functions $G_s$ and~$P_s$ are the Gaussian
+    kernel at the scale~$s$ and the periodised Gaussian kernel on the torus
+    of~\cite[section~4.1]{OpenAI2026}.
+\end{definition}
+
+\begin{lemma}
+    \label{ct:new-gaussian}
+    Suppose $x, y, w, w' \in \R^{\vdim}$, $0 < s < \infty$, and $0 < v < \infty$.
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:gauss:class}
+        The function~$G$ is of class~$(2,1)$ on $\R^{\vdim} \times \{ t : 0 < t < \infty \}$
+        and
+        \begin{gather*}
+            \uD G_s(y)(w) = - s^{-2} ( y \bullet w ) G_s(y) \,, \\
+            \uD^2 G_s(y)(w,w') = \bigl( s^{-4} ( y \bullet w ) ( y \bullet w' ) - s^{-2} ( w
+            \bullet w' ) \bigr) G_s(y) \,, \\
+            \partial_s G_s(y) = ( s^{-3} |y|^2 - \vdim s^{-1} ) G_s(y) = s \ctLap G_s(y) \,.
+        \end{gather*}
+    \item
+        \label{item:ct:gauss:bounds}
+        We have $G_s(y) = 2^{\vdim/2} \exp \bigl( - |y|^2 / ( 4 s^2 ) \bigr) G_{2^{1/2}
+        s}(y)$ and
+        \begin{gather*}
+            \| \uD G_s(y) \| \le 2^{\vdim/2} s^{-1} G_{2^{1/2} s}(y) \,, \quad
+            \| \uD^2 G_s(y) \| \le 5 \cdot 2^{\vdim/2} s^{-2} G_{2^{1/2} s}(y) \,, \\
+            | \partial_s G_s(y) | \le ( \vdim + 4 ) 2^{\vdim/2} s^{-1} G_{2^{1/2} s}(y) \,.
+        \end{gather*}
+    \item
+        \label{item:ct:gauss:mass}
+        We have $\textint{}{} G_s \ud \LM^{\vdim} = 1$.
+    \item
+        \label{item:ct:gauss:semigroup}
+        We have $\textint{}{} G_v(x-y) G_s(y) \ud \LM^{\vdim} y = G_{(v^2+s^2)^{1/2}}(x)$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:ct:gauss:class}]
+    We have $G_s(y) = ( 2 \boldsymbol{\pi} )^{-\vdim/2} s^{-\vdim} \exp ( - ( y \bullet y )
+    / ( 2 s^2 ) )$. The differential of $[ y \mapsto - ( y \bullet y ) / ( 2 s^2 ) ]$ at~$y$
+    maps $w$ onto $- s^{-2} ( y \bullet w )$ by~\cite[3.1.1(4)]{Federer1969}; hence
+    \cite[3.1.1(2)]{Federer1969} gives the formula for $\uD G_s(y)(w)$. Differentiating $[ y
+    \mapsto - s^{-2} ( y \bullet w ) G_s(y) ]$ in the direction~$w'$ we obtain
+    \begin{displaymath}
+        \uD^2 G_s(y)(w',w) = - s^{-2} ( w' \bullet w ) G_s(y) + s^{-4} ( y \bullet w ) ( y
+        \bullet w' ) G_s(y) \,.
+    \end{displaymath}
+    Differentiating $[ s \mapsto s^{-\vdim} \exp ( - |y|^2 / ( 2 s^2 ) ) ]$ we obtain
+    \begin{displaymath}
+        \partial_s G_s(y) = - \vdim s^{-1} G_s(y) + s^{-3} |y|^2 G_s(y) \,.
+    \end{displaymath}
+    The three derivatives are continuous functions of $(y,s)$; hence $G$ is of class~$(2,1)$.
+    Taking $w = w' = e_i$ in the second formula and summing over $i = 1, \ldots, \vdim$ we
+    find $\ctLap G_s(y) = ( s^{-4} |y|^2 - \vdim s^{-2} ) G_s(y)$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:gauss:bounds}]
+    The first equation holds because
+    \begin{displaymath}
+        G_{2^{1/2} s}(y) = ( 4 \boldsymbol{\pi} s^2 )^{-\vdim/2} \exp \bigl( - |y|^2 / ( 4
+        s^2 ) \bigr) \,.
+    \end{displaymath}
+    Set $t = |y| / s$. Since $\exp ( t^2 / 4 ) \ge 1 + t^2 / 4 \ge \sup \{ t, t^2/4 \}$, we
+    have
+    \begin{displaymath}
+        t \exp ( - t^2 / 4 ) \le 1 \,, \quad t^2 \exp ( - t^2 / 4 ) \le 4 \,.
+    \end{displaymath}
+    From~\ref{item:ct:gauss:class} and the inequality $| y \bullet w | \le |y| \, |w|$ we
+    infer
+    \begin{displaymath}
+        \| \uD G_s(y) \| \le s^{-1} t \, G_s(y) \,, \quad
+        \| \uD^2 G_s(y) \| \le s^{-2} ( t^2 + 1 ) G_s(y) \,, \quad
+        | \partial_s G_s(y) | \le s^{-1} ( t^2 + \vdim ) G_s(y) \,.
+    \end{displaymath}
+    Replacing $G_s(y)$ by $2^{\vdim/2} \exp ( - t^2 / 4 ) G_{2^{1/2} s}(y)$ we obtain the
+    three inequalities.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:gauss:mass}]
+    By~\cite[3.2.13]{Federer1969} we have $\textint{}{} \exp ( - |x|^2 ) \ud \LM^{\vdim} x =
+    \Gamma(1/2)^{\vdim}$ and $\Gamma(1/2)^2 = \unitmeasure{2} = \boldsymbol{\pi}$. The linear
+    automorphism $\scale{2^{1/2} s}$ of~$\R^{\vdim}$ has the determinant $( 2 s^2
+    )^{\vdim/2}$. Hence \cite[2.7.16(1), 2.4.18(1)]{Federer1969} yield
+    \begin{displaymath}
+        \textint{}{} \exp \bigl( - |y|^2 / ( 2 s^2 ) \bigr) \ud \LM^{\vdim} y
+        = ( 2 s^2 )^{\vdim/2} \textint{}{} \exp ( - |x|^2 ) \ud \LM^{\vdim} x
+        = ( 2 \boldsymbol{\pi} s^2 )^{\vdim/2} \,.
+    \end{displaymath}
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:gauss:semigroup}]
+    Set $u = ( v^2 + s^2 )^{1/2}$, $r = v s / u$, and $a = ( s / u )^2 x$. Since $1 / r^2 = 1
+    / v^2 + 1 / s^2$ and $a / r^2 = x / v^2$, we compute
+    \begin{displaymath}
+        \frac{|y-a|^2}{2 r^2} + \frac{|x|^2}{2 u^2}
+        = \frac{|y|^2}{2 v^2} + \frac{|y|^2}{2 s^2} - \frac{x \bullet y}{v^2}
+        + \frac{s^2 |x|^2}{2 u^2 v^2} + \frac{|x|^2}{2 u^2}
+        = \frac{|x-y|^2}{2 v^2} + \frac{|y|^2}{2 s^2} \,.
+    \end{displaymath}
+    Since $v s = u r$, it follows that
+    \begin{displaymath}
+        G_v(x-y) G_s(y) = G_u(x) G_r(y-a) \,.
+    \end{displaymath}
+    Integrating with respect to~$y$ and using \ref{item:ct:gauss:mass} and the invariance
+    of~$\LM^{\vdim}$ under translations~\cite[2.7.16(1)]{Federer1969} we obtain the
+    assertion.
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:new-gaussian-library}
+    The function $G_s$ is the heat kernel at the time~$s^2/2$. The library contains the
+    function mapping $(t,y)$ onto $( 4 \boldsymbol{\pi} t )^{-\vdim/2} \exp ( - |y|^2 / ( 4
+    t ) )$ as \rocq{dgpr_heat_kernel} in \file{DPGPR2026/theories/DgprHeatKernel.v}, the
+    statement \ref{ct:new-gaussian}\ref{item:ct:gauss:mass} as \rocq{dgpr_kernel_mass} in the
+    same file, and the heat equation for that kernel as \rocq{dgpr_kernel_heat} in
+    \file{DPGPR2026/theories/DgprHeatKernelDifferential.v}. A~search of the repository on
+    11~December 2026 found no declaration
+    of~\ref{ct:new-gaussian}\ref{item:ct:gauss:semigroup}.
+\end{miniremark}
+
+\begin{lemma}
+    \label{ct:new-periodised}
+    Suppose $x, y, a, w, w' \in \R^{\vdim}$, $0 < s < \infty$, and $0 < v < \infty$.
+
+    Then the following five statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:per:class}
+        The function~$P$ is real valued, periodic, and of class~$(2,1)$ on $\R^{\vdim}
+        \times \{ t : 0 < t < \infty \}$. Moreover $P_s(-y) = P_s(y)$ and
+        \begin{gather*}
+            \uD P_s(y)(w) = \textsum{z \in \Z^{\vdim}}{} \uD G_s(y + \ell z)(w) \,, \quad
+            \uD^2 P_s(y)(w,w') = \textsum{z \in \Z^{\vdim}}{} \uD^2 G_s(y + \ell z)(w,w') \,,
+            \\
+            \partial_s P_s(y) = \textsum{z \in \Z^{\vdim}}{} \partial_s G_s(y + \ell z)
+            = s \ctLap P_s(y) \,.
+        \end{gather*}
+    \item
+        \label{item:ct:per:unfold}
+        If $u : \R^{\vdim} \to \R$ is bounded, $\LM^{\vdim}$~measurable, and periodic, then
+        \begin{displaymath}
+            \textint{C}{} P_s(x-y) u(y) \ud \LM^{\vdim} y
+            = \textint{}{} G_s(x-y) u(y) \ud \LM^{\vdim} y \,.
+        \end{displaymath}
+        In particular $\textint{C}{} P_s(x-y) \ud \LM^{\vdim} y = 1$.
+    \item
+        \label{item:ct:per:semigroup}
+        We have $\textint{C}{} P_v(x-y) P_s(y-a) \ud \LM^{\vdim} y = P_{(v^2+s^2)^{1/2}}(x-a)$.
+    \item
+        \label{item:ct:per:comparison}
+        If $s \le \ell$ and $| y \bullet e_i | \le \ell / 2$ for $i = 1, \ldots, \vdim$, then
+        $P_s(y) \le 5^{\vdim} G_s(y)$. If $s \le \ell$, then $P_s(y) \le 5^{\vdim} ( 2
+        \boldsymbol{\pi} s^2 )^{-\vdim/2}$.
+    \item
+        \label{item:ct:per:lower}
+        We have $P_s(y) \ge ( 2 \boldsymbol{\pi} s^2 )^{-\vdim/2} \exp \bigl( - \vdim \ell^2
+        / ( 8 s^2 ) \bigr)$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:ct:per:class}]
+    Suppose $0 < \varepsilon < \infty$. If $z \in \Z^{\vdim}$ and $\xi \in \trans{\ell z}
+    \lIm C \rIm$, then $| \xi - \ell z |^2 \le \vdim \ell^2$, hence $|\xi|^2 \le 2 | \ell z
+    |^2 + 2 \vdim \ell^2$ and
+    \begin{displaymath}
+        \exp ( - \varepsilon | \ell z |^2 )
+        \le \exp ( \varepsilon \vdim \ell^2 ) \exp ( - \varepsilon |\xi|^2 / 2 ) \,.
+    \end{displaymath}
+    We integrate this inequality with respect to~$\xi$ over $\trans{\ell z} \lIm C \rIm$,
+    whose $\LM^{\vdim}$ measure equals~$\ell^{\vdim}$, and sum over $z \in \Z^{\vdim}$.
+    Using \ref{ct:new-conventions}\eqref{eq:ct:conv:partition}, \cite[2.4.8]{Federer1969},
+    and \ref{ct:new-gaussian}\ref{item:ct:gauss:mass} with $s$ replaced
+    by~$\varepsilon^{-1/2}$, we obtain
+    \begin{equation}
+        \label{eq:ct:per:lattice}
+        \ell^{\vdim} \textsum{z \in \Z^{\vdim}}{} \exp ( - \varepsilon | \ell z |^2 )
+        \le \exp ( \varepsilon \vdim \ell^2 )
+        \textint{}{} \exp ( - \varepsilon |\xi|^2 / 2 ) \ud \LM^{\vdim} \xi
+        = \exp ( \varepsilon \vdim \ell^2 ) ( 2 \boldsymbol{\pi} / \varepsilon )^{\vdim/2}
+        < \infty \,.
+    \end{equation}
+
+    Suppose $b \in \R^{\vdim}$, $0 < t < \infty$, and
+    \begin{displaymath}
+        N = \oball{b}{1} \times \{ s : t/2 < s < 2 t \} \,.
+    \end{displaymath}
+    If $(y,s) \in N$ and $z \in \Z^{\vdim}$, then $| \ell z |^2 \le 2 | y + \ell z |^2 + 2
+    ( |b| + 1 )^2$, hence
+    \begin{multline*}
+        G_{2^{1/2} s}(y + \ell z)
+        = ( 4 \boldsymbol{\pi} s^2 )^{-\vdim/2} \exp \bigl( - | y + \ell z |^2 / ( 4 s^2 )
+        \bigr)
+        \le ( \boldsymbol{\pi} t^2 )^{-\vdim/2} \exp \bigl( - | y + \ell z |^2 / ( 16 t^2 )
+        \bigr) \\
+        \le ( \boldsymbol{\pi} t^2 )^{-\vdim/2} \exp \bigl( ( |b| + 1 )^2 / ( 16 t^2 ) \bigr)
+        \exp \bigl( - | \ell z |^2 / ( 32 t^2 ) \bigr) \,,
+    \end{multline*}
+    and \ref{ct:new-gaussian}\ref{item:ct:gauss:bounds} with $s^{-1} < 2 t^{-1}$ yields
+    \begin{multline*}
+        G_s(y + \ell z) + \| \uD G_s(y + \ell z) \| + \| \uD^2 G_s(y + \ell z) \|
+        + | \partial_s G_s(y + \ell z) | \\
+        \le 2^{\vdim/2} \bigl( 1 + 2 ( \vdim + 5 ) t^{-1} + 20 t^{-2} \bigr)
+        G_{2^{1/2} s}(y + \ell z) \,.
+    \end{multline*}
+    Let $\phi$ be the counting measure over~$\Z^{\vdim}$ and let $H(y,s,z) = G_s(y + \ell
+    z)$ for $y \in \R^{\vdim}$, $0 < s < \infty$, and $z \in \Z^{\vdim}$. The function
+    $H(\cdot,\cdot,z)$ is of class~$(2,1)$
+    by~\ref{ct:new-gaussian}\ref{item:ct:gauss:class}. The two preceding estimates show that
+    \ref{ct:new-diff}\eqref{eq:ct:diff:dom-family} holds on~$N$ with $\gamma(z) = c \exp ( -
+    | \ell z |^2 / ( 32 t^2 ) )$ for $z \in \Z^{\vdim}$, where
+    \begin{displaymath}
+        c = 2^{\vdim/2} \bigl( 1 + 2 ( \vdim + 5 ) t^{-1} + 20 t^{-2} \bigr)
+        ( \boldsymbol{\pi} t^2 )^{-\vdim/2} \exp \bigl( ( |b| + 1 )^2 / ( 16 t^2 ) \bigr) \,.
+    \end{displaymath}
+    The function~$\gamma$ is $\phi$~summable by~\eqref{eq:ct:per:lattice}
+    and~\ref{ct:new-conventions}. Hence \ref{ct:new-diff}\ref{item:ct:diff:family} shows that
+    $P$ is real valued and of class~$(2,1)$, and that the three sums in the assertion
+    represent the derivatives of~$P$. The equation $\partial_s P_s(y) = s \ctLap P_s(y)$
+    follows from these formulas and~\ref{ct:new-gaussian}\ref{item:ct:gauss:class}.
+
+    If $\zeta \in \Z^{\vdim}$, then the maps $[ z \mapsto z + \zeta ]$ and $[ z \mapsto - z
+    ]$ are permutations of~$\Z^{\vdim}$, and $G_s(-y + \ell z) = G_s(y - \ell z)$. Hence
+    \cite[2.1.1(9)]{Federer1969} yields $P_s(y + \ell \zeta) = P_s(y)$ and $P_s(-y) =
+    P_s(y)$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:per:unfold}]
+    Suppose first that $u \ge 0$. By~\cite[2.4.8]{Federer1969}, the permutation $[ z \mapsto
+    - z ]$ of~$\Z^{\vdim}$, the periodicity of~$u$,
+    and~\ref{ct:new-conventions}\eqref{eq:ct:conv:unfold},
+    \begin{multline*}
+        \textint{C}{} P_s(x-y) u(y) \ud \LM^{\vdim} y
+        = \textsum{z \in \Z^{\vdim}}{} \textint{C}{} G_s(x - y + \ell z) u(y) \ud \LM^{\vdim} y
+        \\
+        = \textsum{z \in \Z^{\vdim}}{} \textint{C}{} G_s ( x - ( y + \ell z ) ) u(y + \ell z)
+        \ud \LM^{\vdim} y
+        = \textint{}{} G_s(x-y) u(y) \ud \LM^{\vdim} y \,.
+    \end{multline*}
+    The last integral does not exceed $\sup \im u$, because $\textint{}{} G_s(x-y) \ud
+    \LM^{\vdim} y = 1$ by~\ref{ct:new-gaussian}\ref{item:ct:gauss:mass}
+    and~\cite[2.7.16(1)]{Federer1969}. In the general case we apply the result to $u^+$
+    and~$u^-$ and subtract. The second assertion is the case $u = 1$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:per:semigroup}]
+    The function $[ y \mapsto P_s(y-a) ]$ is continuous and periodic, hence bounded;
+    see~\ref{ct:new-conventions}. Set $u = ( v^2 + s^2 )^{1/2}$. By~\ref{item:ct:per:unfold},
+    \cite[2.4.8]{Federer1969}, the invariance of~$\LM^{\vdim}$ under translations,
+    and~\ref{ct:new-gaussian}\ref{item:ct:gauss:semigroup},
+    \begin{multline*}
+        \textint{C}{} P_v(x-y) P_s(y-a) \ud \LM^{\vdim} y
+        = \textint{}{} G_v(x-y) P_s(y-a) \ud \LM^{\vdim} y \\
+        = \textsum{z \in \Z^{\vdim}}{} \textint{}{} G_v(x-y) G_s(y - a + \ell z) \ud
+        \LM^{\vdim} y
+        = \textsum{z \in \Z^{\vdim}}{} \textint{}{} G_v(x - a + \ell z - y) G_s(y) \ud
+        \LM^{\vdim} y \\
+        = \textsum{z \in \Z^{\vdim}}{} G_u(x - a + \ell z) = P_u(x-a) \,.
+    \end{multline*}
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:per:comparison}]
+    Suppose $s \le \ell$ and $| y \bullet e_i | \le \ell / 2$ for $i = 1, \ldots, \vdim$. If
+    $t \in \R$, $|t| \le \ell / 2$, and $j \in \Z$, then
+    \begin{displaymath}
+        ( t + \ell j )^2 = t^2 + 2 \ell t j + \ell^2 j^2 \ge t^2 + \ell^2 |j| ( |j| - 1 ) \,.
+    \end{displaymath}
+    Define $\alpha(j) = \exp \bigl( - \ell^2 |j| ( |j| - 1 ) / ( 2 s^2 ) \bigr)$ for $j \in
+    \Z$. Applying the inequality with $t = y \bullet e_i$ and $j = z \bullet e_i$ and
+    summing over~$i$ we obtain
+    \begin{displaymath}
+        G_s(y + \ell z) \le G_s(y) \textstyle\prod_{i=1}^{\vdim} \alpha(z \bullet e_i)
+        \quad \text{for $z \in \Z^{\vdim}$} \,.
+    \end{displaymath}
+    Identifying $\Z^{\vdim}$ with the cartesian product of $\vdim$~factors equal to~$\Z$ and
+    applying~\cite[2.1.1(10), 2.1.1(11)]{Federer1969} to one factor after another, we find
+    \begin{displaymath}
+        \textsum{z \in \Z^{\vdim}}{} \textstyle\prod_{i=1}^{\vdim} \alpha(z \bullet e_i)
+        = \bigl( \textsum{j \in \Z}{} \alpha(j) \bigr)^{\vdim} \,.
+    \end{displaymath}
+    We have $\alpha(j) = 1$ if $|j| \le 1$. If $|j| \ge 2$, then $\ell^2 |j| / ( 2 s^2 ) \ge
+    1$ and $\alpha(j) \le \exp ( 1 - |j| )$. Hence
+    \begin{displaymath}
+        \textsum{j \in \Z}{} \alpha(j) \le 3 + 2 \textsum{i=1}{\infty} \exp ( - i )
+        = 3 + 2 / ( \exp ( 1 ) - 1 ) \le 5 \,,
+    \end{displaymath}
+    and $P_s(y) \le 5^{\vdim} G_s(y)$.
+
+    Suppose now that $s \le \ell$ and $y$~is arbitrary. For every $t \in \R$ there exists $j
+    \in \Z$ with $| t + \ell j | \le \ell / 2$. Hence there exists $z \in \Z^{\vdim}$ with
+    $| ( y + \ell z ) \bullet e_i | \le \ell / 2$ for $i = 1, \ldots, \vdim$, and
+    by~\ref{item:ct:per:class} and the first part
+    \begin{displaymath}
+        P_s(y) = P_s(y + \ell z) \le 5^{\vdim} G_s(y + \ell z)
+        \le 5^{\vdim} ( 2 \boldsymbol{\pi} s^2 )^{-\vdim/2} \,.
+    \end{displaymath}
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:per:lower}]
+    Choose $z \in \Z^{\vdim}$ with $| ( y + \ell z ) \bullet e_i | \le \ell / 2$ for $i = 1,
+    \ldots, \vdim$, as in the proof of~\ref{item:ct:per:comparison}. Then $| y + \ell z |^2
+    \le \vdim \ell^2 / 4$ and
+    \begin{displaymath}
+        P_s(y) \ge G_s(y + \ell z) \ge ( 2 \boldsymbol{\pi} s^2 )^{-\vdim/2} \exp \bigl( -
+        \vdim \ell^2 / ( 8 s^2 ) \bigr) \,.
+    \end{displaymath}
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:mr:decay}
+    The next lemma replaces the Fourier series of the manuscript. By~\ref{ct:new-periodised}
+    the kernel~$P_\ell$ is bounded from below by the positive constant $\theta
+    \ell^{-\vdim}$. Therefore the convolution with~$P_\ell$ over~$C$ reduces the supremum of
+    the absolute value of a periodic function with integral zero over~$C$ by the factor $1 -
+    \theta$. By the semigroup property~\ref{ct:new-periodised}\ref{item:ct:per:semigroup}
+    this yields the geometric convergence of~$P_v$ to its mean value~$\ell^{-\vdim}$ as
+    $v^2$~increases by multiples of~$\ell^2$. Differentiating the semigroup identity we
+    obtain the same rate for the first and second differentials of~$P_v$.
+\end{miniremark}
+
+\begin{definition}
+    \label{ct:new-decay-def}
+    We define $\theta = ( 2 \boldsymbol{\pi} )^{-\vdim/2} \exp ( - \vdim / 8 )$ and, for $0 <
+    v < \infty$,
+    \begin{gather*}
+        \kappa(v) = \sup \{ | P_v(y) - \ell^{-\vdim} | : y \in \R^{\vdim} \} \,, \\
+        \omega(v) = \sup \{ \| \uD P_v(y) \| + \| \uD^2 P_v(y) \| : y \in \R^{\vdim} \} \,.
+    \end{gather*}
+\end{definition}
+
+\begin{lemma}
+    \label{ct:new-decay}
+    Suppose $0 < s < \infty$ and $0 < v < \infty$.
+
+    Then the following five statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:decay:theta}
+        We have $0 < \theta < 1$ and $P_\ell(y) \ge \theta \ell^{-\vdim}$ for $y \in
+        \R^{\vdim}$.
+    \item
+        \label{item:ct:decay:finite}
+        The functions $\kappa$ and~$\omega$ are real valued Borel functions, and they are
+        bounded on every compact subset of $\{ t : 0 < t < \infty \}$.
+    \item
+        \label{item:ct:decay:monotone}
+        We have $\kappa \bigl( ( v^2 + s^2 )^{1/2} \bigr) \le \kappa(s)$. In particular
+        $\kappa$~is nonincreasing.
+    \item
+        \label{item:ct:decay:contraction}
+        We have
+        \begin{displaymath}
+            \kappa \bigl( ( \ell^2 + s^2 )^{1/2} \bigr) \le ( 1 - \theta ) \kappa(s) \,,
+            \quad
+            \omega \bigl( ( \ell^2 + s^2 )^{1/2} \bigr) \le \ell^{\vdim} \omega(\ell)
+            \kappa(s) \,.
+        \end{displaymath}
+    \item
+        \label{item:ct:decay:summable}
+        We have $\kappa(t) \to 0$ as $t \to \infty$ and
+        \begin{displaymath}
+            \textint{s}{\infty} t ( \kappa(t) + \omega(t) ) \ud \LM^1 t < \infty \,.
+        \end{displaymath}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:ct:decay:theta}]
+    The first assertion holds because $2 \boldsymbol{\pi} > 1$. The second assertion
+    is~\ref{ct:new-periodised}\ref{item:ct:per:lower} with $s = \ell$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:decay:finite}]
+    By~\ref{ct:new-periodised}\ref{item:ct:per:class} the functions mapping $(y,t)$ onto $|
+    P_t(y) - \ell^{-\vdim} |$ and onto $\| \uD P_t(y) \| + \| \uD^2 P_t(y) \|$ are
+    continuous and periodic. Hence they are bounded on $\R^{\vdim} \times Q$ for every
+    compact subset~$Q$ of $\{ t : 0 < t < \infty \}$; see~\ref{ct:new-conventions}. Moreover
+    the set $\{ t : \kappa(t) > c \}$ is the union of the open sets $\{ t : | P_t(y) -
+    \ell^{-\vdim} | > c \}$ corresponding to $y \in \R^{\vdim}$, whenever $c \in \R$; the
+    same holds for~$\omega$. Hence $\kappa$ and~$\omega$ are Borel functions.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:decay:monotone}]
+    Set $u = ( v^2 + s^2 )^{1/2}$. Suppose $x \in \R^{\vdim}$. By
+    \ref{ct:new-periodised}\ref{item:ct:per:semigroup} with $a = 0$
+    and~\ref{ct:new-periodised}\ref{item:ct:per:unfold},
+    \begin{equation}
+        \label{eq:ct:decay:rep}
+        P_u(x) - \ell^{-\vdim}
+        = \textint{C}{} P_v(x-y) ( P_s(y) - \ell^{-\vdim} ) \ud \LM^{\vdim} y \,,
+    \end{equation}
+    hence $| P_u(x) - \ell^{-\vdim} | \le \kappa(s) \textint{C}{} P_v(x-y) \ud \LM^{\vdim} y
+    = \kappa(s)$. If $0 < s < t < \infty$, we apply this with $v = ( t^2 - s^2 )^{1/2}$ and
+    obtain $\kappa(t) \le \kappa(s)$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:decay:contraction}]
+    Set $u = ( \ell^2 + s^2 )^{1/2}$. Suppose $x \in \R^{\vdim}$.
+    By~\ref{ct:new-periodised}\ref{item:ct:per:class}
+    and~\ref{ct:new-periodised}\ref{item:ct:per:unfold} we have $\textint{C}{} P_s(y) \ud
+    \LM^{\vdim} y = \textint{C}{} P_s(0-y) \ud \LM^{\vdim} y = 1$. Since $\LM^{\vdim}(C) =
+    \ell^{\vdim}$, this implies
+    \begin{displaymath}
+        \textint{C}{} ( P_s(y) - \ell^{-\vdim} ) \ud \LM^{\vdim} y = 0 \,.
+    \end{displaymath}
+    Combining this with~\eqref{eq:ct:decay:rep}, where we take $v = \ell$, we obtain
+    \begin{displaymath}
+        P_u(x) - \ell^{-\vdim} = \textint{C}{} \bigl( P_\ell(x-y) - \theta \ell^{-\vdim}
+        \bigr) ( P_s(y) - \ell^{-\vdim} ) \ud \LM^{\vdim} y \,.
+    \end{displaymath}
+    The first factor of the integrand is nonnegative by~\ref{item:ct:decay:theta}, and its
+    integral over~$C$ equals $1 - \theta$
+    by~\ref{ct:new-periodised}\ref{item:ct:per:unfold}. Hence $| P_u(x) - \ell^{-\vdim} | \le
+    ( 1 - \theta ) \kappa(s)$.
+
+    To prove the second inequality we apply \ref{ct:new-diff}\ref{item:ct:diff:convolution}
+    with $\phi = \LM^{\vdim} \restrict C$, with $q = [ y \mapsto P_s(y) - \ell^{-\vdim} ]$,
+    which is bounded by~\ref{item:ct:decay:finite}, and with $H = P$. By
+    \eqref{eq:ct:decay:rep} with $v = \ell$ we infer, for $w, w' \in \R^{\vdim}$,
+    \begin{gather*}
+        \uD P_u(x)(w) = \textint{C}{} \uD P_\ell(x-y)(w) ( P_s(y) - \ell^{-\vdim} ) \ud
+        \LM^{\vdim} y \,, \\
+        \uD^2 P_u(x)(w,w') = \textint{C}{} \uD^2 P_\ell(x-y)(w,w') ( P_s(y) - \ell^{-\vdim} )
+        \ud \LM^{\vdim} y \,.
+    \end{gather*}
+    Consequently
+    \begin{displaymath}
+        \| \uD P_u(x) \| + \| \uD^2 P_u(x) \|
+        \le \kappa(s) \textint{C}{} \bigl( \| \uD P_\ell(x-y) \| + \| \uD^2 P_\ell(x-y) \|
+        \bigr) \ud \LM^{\vdim} y
+        \le \ell^{\vdim} \omega(\ell) \kappa(s) \,.
+    \end{displaymath}
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:ct:decay:summable}]
+    By induction on~$j$ we infer from~\ref{item:ct:decay:contraction} that $\kappa \bigl( (
+    j + 1 )^{1/2} \ell \bigr) \le ( 1 - \theta )^j \kappa(\ell)$ for every nonnegative
+    integer~$j$. Hence \ref{item:ct:decay:monotone} and~\ref{item:ct:decay:contraction}
+    yield, for every nonnegative integer~$j$,
+    \begin{gather}
+        \label{eq:ct:decay:kappa}
+        \kappa(t) \le ( 1 - \theta )^j \kappa(\ell)
+        \quad \text{whenever $( j + 1 )^{1/2} \ell \le t < \infty$} \,, \\
+        \label{eq:ct:decay:omega}
+        \omega(t) \le \ell^{\vdim} \omega(\ell) ( 1 - \theta )^j \kappa(\ell)
+        \quad \text{whenever $( j + 2 )^{1/2} \ell \le t < \infty$} \,;
+    \end{gather}
+    for~\eqref{eq:ct:decay:omega} we apply~\ref{item:ct:decay:contraction} with $s$ replaced
+    by $( t^2 - \ell^2 )^{1/2} \ge ( j + 1 )^{1/2} \ell$. Since $0 < 1 - \theta < 1$,
+    \eqref{eq:ct:decay:kappa} implies $\kappa(t) \to 0$ as $t \to \infty$. Since
+    $\textint{a}{b} t \ud \LM^1 t = \ell^2 / 2$ for $a = ( j + 2 )^{1/2} \ell$ and $b = ( j +
+    3 )^{1/2} \ell$, we infer from \eqref{eq:ct:decay:kappa} and~\eqref{eq:ct:decay:omega}
+    that
+    \begin{displaymath}
+        \textint{2^{1/2} \ell}{\infty} t ( \kappa(t) + \omega(t) ) \ud \LM^1 t
+        \le \textsum{j=0}{\infty} ( 1 + \ell^{\vdim} \omega(\ell) ) \kappa(\ell) ( 1 - \theta
+        )^j \ell^2 / 2
+        = ( 1 + \ell^{\vdim} \omega(\ell) ) \kappa(\ell) \ell^2 / ( 2 \theta ) \,.
+    \end{displaymath}
+    If $s < 2^{1/2} \ell$, then the integrand is bounded on $\{ t : s \le t \le 2^{1/2} \ell
+    \}$ by~\ref{item:ct:decay:finite}.
+\end{proof}
+
+\subsection*{Gaussian averages and heat potentials}
+\addcontentsline{toc}{subsection}{Gaussian averages and heat potentials}
+
+\begin{miniremark}
+    \label{ct:mr:potential}
+    For a signed measure~$g$ of total mass zero on the torus the manuscript defines the
+    potential $b(x,s) = G_s * ( - \Delta_X )^{-1} g(x)$ and describes its kernel by the
+    Fourier coefficients $\exp ( - \lambda s^2 / 2 ) / \lambda$ corresponding to the nonzero
+    eigenvalues~$\lambda$ of~$- \Delta_X$; see~\cite[proof of Lemma~4.1]{OpenAI2026}. Since
+    \begin{displaymath}
+        \textint{s}{\infty} v \exp ( - \lambda v^2 / 2 ) \ud \LM^1 v
+        = \exp ( - \lambda s^2 / 2 ) / \lambda
+        \quad \text{for $0 < \lambda < \infty$ and $0 < s < \infty$} \,,
+    \end{displaymath}
+    and since the Gaussian average at the scale~$v$ multiplies the Fourier coefficient of
+    index~$\lambda$ by $\exp ( - \lambda v^2 / 2 )$, that kernel is formally the
+    function~$\Upsilon_s$ of~\ref{ct:new-kernel-def}. This note takes
+    \ref{ct:new-kernel-def} as the definition. No Fourier series is then needed: the
+    integral converges by~\ref{ct:new-decay}\ref{item:ct:decay:summable}, and the properties
+    of the potential stated in~\cite[(4.3)]{OpenAI2026} follow from the equation
+    $\partial_s P_s = s \ctLap P_s$; see \ref{ct:new-kernel} and~\ref{ct:new-potential}. The
+    potential enters only the proof of~\ref{ct:contact}. Its identification with the
+    expression of the manuscript is therefore not needed and is not proved here.
+\end{miniremark}
+
+\begin{definition}
+    \label{ct:new-kernel-def}
+    For $y \in \R^{\vdim}$ and $0 < s < \infty$ we define
+    \begin{displaymath}
+        \Upsilon_s(y) = \textint{s}{\infty} v ( P_v(y) - \ell^{-\vdim} ) \ud \LM^1 v \,.
+    \end{displaymath}
+    The integrand is a continuous function of~$v$
+    by~\ref{ct:new-periodised}\ref{item:ct:per:class}, and its absolute value does not exceed
+    $v \kappa(v)$. Hence $\Upsilon_s(y) \in \R$
+    by~\ref{ct:new-decay}\ref{item:ct:decay:summable}.
+\end{definition}
+
+\begin{lemma}
+    \label{ct:new-kernel}
+    Suppose $y \in \R^{\vdim}$ and $0 < s < \infty$.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:kernel:class}
+        The function~$\Upsilon$ is periodic and of class~$(2,1)$ on $\R^{\vdim} \times \{ t
+        : 0 < t < \infty \}$, and
+        \begin{displaymath}
+            | \Upsilon_s(y) | \le \textint{s}{\infty} v \kappa(v) \ud \LM^1 v \,.
+        \end{displaymath}
+    \item
+        \label{item:ct:kernel:scale}
+        We have $\partial_s \Upsilon_s(y) = - s ( P_s(y) - \ell^{-\vdim} )$.
+    \item
+        \label{item:ct:kernel:laplace}
+        We have $\ctLap \Upsilon_s(y) = - ( P_s(y) - \ell^{-\vdim} )$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    The function~$\Upsilon$ is periodic because $P$~is periodic, and the estimate
+    in~\ref{item:ct:kernel:class} follows from the definition of~$\kappa$.
+
+    We fix $0 < s < \infty$ and apply~\ref{ct:new-diff}\ref{item:ct:diff:class-one} with $X
+    = U = \R^{\vdim}$, $Y = \R$, $\phi = \LM^1 \restrict \{ v : s \le v < \infty \}$, and
+    with the function~$F$ defined by $F(y,v) = v ( P_v(y) - \ell^{-\vdim} )$ for $y \in
+    \R^{\vdim}$ and $0 < v < \infty$, and $F(y,v) = 0$ for $y \in \R^{\vdim}$ and $- \infty
+    < v \le 0$. The function $F(y,\cdot)$ is $\LM^1$~measurable and $F(\cdot,v)$ is of
+    class~$2$ by~\ref{ct:new-periodised}\ref{item:ct:per:class}. The conditions
+    \ref{ct:new-diff}\eqref{eq:ct:diff:dom} and~\ref{ct:new-diff}\eqref{eq:ct:diff:dom-one}
+    hold with $N = \R^{\vdim}$ and with $\gamma(v) = v ( \kappa(v) + \omega(v) )$ for $0 < v
+    < \infty$, $\gamma(v) = 0$ for $v \le 0$; this function is $\phi$~summable
+    by \ref{ct:new-decay}\ref{item:ct:decay:finite}
+    and~\ref{ct:new-decay}\ref{item:ct:decay:summable}. We conclude that $\Upsilon_s$ is of
+    class~$1$ and
+    \begin{displaymath}
+        \uD \Upsilon_s(y)(w) = \textint{s}{\infty} v \, \uD P_v(y)(w) \ud \LM^1 v
+        \quad \text{for $y, w \in \R^{\vdim}$} \,.
+    \end{displaymath}
+    Suppose $w \in \R^{\vdim}$. We apply~\ref{ct:new-diff}\ref{item:ct:diff:class-one} again,
+    with $F$ replaced by the function which maps $(y,v)$ onto $v \, \uD P_v(y)(w)$ for $0 <
+    v < \infty$ and onto~$0$ for $v \le 0$, and with $\gamma$ replaced by $|w| \gamma$. The
+    differential of this function with respect to~$y$ maps $w'$ onto $v \, \uD^2
+    P_v(y)(w',w)$. We conclude that $[ y \mapsto \uD \Upsilon_s(y)(w) ]$ is of class~$1$ and
+    that its differential at~$y$ maps $w'$ onto $\textint{s}{\infty} v \, \uD^2 P_v(y)(w',w)
+    \ud \LM^1 v$. Taking $w = e_1, \ldots, e_{\vdim}$ and
+    using~\cite[3.1.1(5)]{Federer1969}, we infer that $\Upsilon_s$ is of class~$2$ and
+    \begin{equation}
+        \label{eq:ct:kernel:second}
+        \uD^2 \Upsilon_s(y)(w,w') = \textint{s}{\infty} v \, \uD^2 P_v(y)(w,w') \ud \LM^1 v
+        \quad \text{for $y, w, w' \in \R^{\vdim}$} \,.
+    \end{equation}
+
+    Suppose $0 < s < t < \infty$ and $y \in \R^{\vdim}$. The formulas just proved and the
+    definitions of $\Upsilon$, $\kappa$, and~$\omega$ give
+    \begin{gather}
+        \label{eq:ct:kernel:difference}
+        \Upsilon_s(y) - \Upsilon_t(y) = \textint{s}{t} v ( P_v(y) - \ell^{-\vdim} ) \ud
+        \LM^1 v \,, \\
+        \label{eq:ct:kernel:uniform}
+        | \Upsilon_s(y) - \Upsilon_t(y) | + \| \uD \Upsilon_s(y) - \uD \Upsilon_t(y) \|
+        + \| \uD^2 \Upsilon_s(y) - \uD^2 \Upsilon_t(y) \|
+        \le \textint{s}{t} v ( \kappa(v) + \omega(v) ) \ud \LM^1 v \,.
+    \end{gather}
+    The right-hand side of~\eqref{eq:ct:kernel:uniform} does not exceed $( t - s ) \sup \{
+    v ( \kappa(v) + \omega(v) ) : s \le v \le t \}$, and this supremum is bounded for $s$
+    and~$t$ in a compact subset of $\{ v : 0 < v < \infty \}$
+    by~\ref{ct:new-decay}\ref{item:ct:decay:finite}. Since $\Upsilon_s$, $\uD \Upsilon_s$,
+    and $\uD^2 \Upsilon_s$ are continuous for each~$s$, we infer
+    from~\eqref{eq:ct:kernel:uniform} that the functions mapping $(y,s)$ onto
+    $\Upsilon_s(y)$, $\uD \Upsilon_s(y)$, and $\uD^2 \Upsilon_s(y)$ are continuous on
+    $\R^{\vdim} \times \{ s : 0 < s < \infty \}$.
+
+    Suppose $y \in \R^{\vdim}$ and $0 < s < \infty$. The function $g = [ v \mapsto v ( P_v(y)
+    - \ell^{-\vdim} ) ]$ is continuous. For $0 < t < \infty$ with $t \ne s$ we infer
+    from~\eqref{eq:ct:kernel:difference} that
+    \begin{displaymath}
+        \bigl| ( t - s )^{-1} ( \Upsilon_t(y) - \Upsilon_s(y) ) + g(s) \bigr|
+        \le \sup \{ | g(v) - g(s) | : | v - s | \le | t - s | \} \,,
+    \end{displaymath}
+    and the right-hand side tends to~$0$ as $t \to s$. This
+    proves~\ref{item:ct:kernel:scale}. Since $\partial_s \Upsilon_s(y)$ is a continuous
+    function of $(y,s)$ by~\ref{ct:new-periodised}\ref{item:ct:per:class}, the
+    function~$\Upsilon$ is of class~$(2,1)$.
+
+    To prove~\ref{item:ct:kernel:laplace} we take $w = w' = e_i$
+    in~\eqref{eq:ct:kernel:second}, sum over $i = 1, \ldots, \vdim$, and
+    use~\ref{ct:new-periodised}\ref{item:ct:per:class}:
+    \begin{displaymath}
+        \ctLap \Upsilon_s(y) = \textint{s}{\infty} v \ctLap P_v(y) \ud \LM^1 v
+        = \textint{s}{\infty} \partial_v P_v(y) \ud \LM^1 v \,.
+    \end{displaymath}
+    The absolute value of the last integrand does not exceed $\vdim v \omega(v)$. The
+    function $[ v \mapsto P_v(y) ]$ is of class~$1$, hence Lipschitzian on compact intervals
+    by~\cite[2.2.7]{Federer1969}, and \cite[2.9.20]{Federer1969} gives $\textint{s}{t}
+    \partial_v P_v(y) \ud \LM^1 v = P_t(y) - P_s(y)$ for $s < t < \infty$. Letting $t \to
+    \infty$ and using \cite[2.4.9]{Federer1969}
+    and~\ref{ct:new-decay}\ref{item:ct:decay:summable} we obtain $\ctLap \Upsilon_s(y) =
+    \ell^{-\vdim} - P_s(y)$.
+\end{proof}
+
+\begin{definition}
+    \label{ct:new-smoothing-def}
+    Suppose $\phi$ measures~$\R^{\vdim}$, all open subsets of~$\R^{\vdim}$ are
+    $\phi$~measurable, and $\phi(\R^{\vdim}) < \infty$. For $x \in \R^{\vdim}$ and $0 < s <
+    \infty$ we define the \emph{Gaussian average}
+    \begin{displaymath}
+        \phi_s(x) = \textint{}{} P_s(x-y) \ud \phi y \,.
+    \end{displaymath}
+    Suppose $f$ is a Daniell integral on~$\ccspace{\R^{\vdim}}$ with $\| f \|(\R^{\vdim}) <
+    \infty$, and $\psi^+$ and~$\psi^-$ are the measures associated with~$f$;
+    see~\ref{ct:new-conventions}. For $x \in \R^{\vdim}$ and $0 < s < \infty$ we define
+    \begin{displaymath}
+        f_s(x) = \textint{}{} P_s(x-y) \ud f y = ( \psi^+ )_s(x) - ( \psi^- )_s(x) \,.
+    \end{displaymath}
+    These are the functions denoted by~$f_s$ in~\cite[section~4.1]{OpenAI2026}.
+\end{definition}
+
+\begin{lemma}
+    \label{ct:new-smoothing}
+    Suppose $\phi$ measures~$\R^{\vdim}$, all open subsets of~$\R^{\vdim}$ are
+    $\phi$~measurable, $\phi(\R^{\vdim}) < \infty$, $x \in \R^{\vdim}$, $0 < s < \infty$, and
+    $0 < v < \infty$.
+
+    Then the following six statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:smooth:class}
+        The function $[ (x,s) \mapsto \phi_s(x) ]$ is nonnegative, periodic, and of
+        class~$(2,1)$ on $\R^{\vdim} \times \{ t : 0 < t < \infty \}$, and $\partial_s
+        \phi_s(x) = s \ctLap \phi_s(x)$.
+    \item
+        \label{item:ct:smooth:lift}
+        We have $\phi_s(x) = \textsum{z \in \Z^{\vdim}}{} \textint{}{} G_s(x + \ell z - y) \ud
+        \phi y$. In particular $\textint{}{} G_s(x-y) \ud \phi y \le \phi_s(x)$.
+    \item
+        \label{item:ct:smooth:mass}
+        We have $\textint{C}{} \phi_s \ud \LM^{\vdim} = \phi(\R^{\vdim})$.
+    \item
+        \label{item:ct:smooth:semigroup}
+        We have $\textint{C}{} P_v(x-y) \phi_s(y) \ud \LM^{\vdim} y =
+        \phi_{(v^2+s^2)^{1/2}}(x)$.
+    \item
+        \label{item:ct:smooth:mean}
+        We have $| \phi_s(x) - \ell^{-\vdim} \phi(\R^{\vdim}) | \le \kappa(s)
+        \phi(\R^{\vdim})$.
+    \item
+        \label{item:ct:smooth:constant}
+        If $\phi = \LM^{\vdim} \restrict C$, then $\phi_s(x) = 1$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Statement~\ref{item:ct:smooth:class} follows
+    from~\ref{ct:new-diff}\ref{item:ct:diff:convolution} with $H = P$ and $q = 1$, and
+    from~\ref{ct:new-periodised}\ref{item:ct:per:class}: the derivatives of $[ (x,s) \mapsto
+    \phi_s(x) ]$ are the integrals of the corresponding derivatives of $[ (x,s) \mapsto
+    P_s(x-y) ]$ with respect to $\phi$, and $\partial_s P_s = s \ctLap P_s$.
+    Statement~\ref{item:ct:smooth:lift} follows from the definition of~$P_s$
+    and~\cite[2.4.8]{Federer1969}; the term corresponding to $z = 0$ gives the inequality.
+    Statement~\ref{item:ct:smooth:mean} holds because $\phi_s(x) - \ell^{-\vdim}
+    \phi(\R^{\vdim}) = \textint{}{} ( P_s(x-y) - \ell^{-\vdim} ) \ud \phi y$.
+    Statement~\ref{item:ct:smooth:constant}
+    is~\ref{ct:new-periodised}\ref{item:ct:per:unfold}.
+
+    The function mapping $(\xi,y) \in \R^{\vdim} \times \R^{\vdim}$ onto $P_v(x-\xi)
+    P_s(\xi-y)$ is continuous and nonnegative. Every open subset of~$\R^{\vdim} \times
+    \R^{\vdim}$ is the union of countably many products of open sets and is therefore $(
+    \LM^{\vdim} \restrict C ) \times \phi$ measurable by~\cite[2.6.2(2)]{Federer1969}. Since
+    both measures are finite, Fubini's theorem~\cite[2.6.2(4)]{Federer1969}
+    and~\ref{ct:new-periodised}\ref{item:ct:per:semigroup} yield
+    \begin{displaymath}
+        \textint{C}{} P_v(x-\xi) \phi_s(\xi) \ud \LM^{\vdim} \xi
+        = \textint{}{} \textint{C}{} P_v(x-\xi) P_s(\xi-y) \ud \LM^{\vdim} \xi \ud \phi y
+        = \textint{}{} P_{(v^2+s^2)^{1/2}}(x-y) \ud \phi y \,,
+    \end{displaymath}
+    which is~\ref{item:ct:smooth:semigroup}. Similarly, by~\cite[2.6.2(4)]{Federer1969}, the
+    equation $P_s(\xi - y) = P_s(y - \xi)$,
+    and~\ref{ct:new-periodised}\ref{item:ct:per:unfold},
+    \begin{displaymath}
+        \textint{C}{} \phi_s \ud \LM^{\vdim}
+        = \textint{}{} \textint{C}{} P_s(y-\xi) \ud \LM^{\vdim} \xi \ud \phi y
+        = \phi(\R^{\vdim}) \,,
+    \end{displaymath}
+    which is~\ref{item:ct:smooth:mass}.
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:new-signed-smoothing}
+    Suppose $f$ is a Daniell integral on~$\ccspace{\R^{\vdim}}$ with $\| f \|(\R^{\vdim}) <
+    \infty$. Applying~\ref{ct:new-smoothing} to the measures $\psi^+$ and~$\psi^-$
+    associated with~$f$ and subtracting, we obtain the following facts. The function $[
+    (x,s) \mapsto f_s(x) ]$ is periodic and of class~$(2,1)$ on $\R^{\vdim} \times \{ s : 0
+    < s < \infty \}$, and
+    \begin{gather*}
+        \partial_s f_s(x) = s \ctLap f_s(x) \,, \quad
+        | f_s(x) | \le \| f \|_s(x) \,, \quad
+        \textint{C}{} f_s \ud \LM^{\vdim} = \textint{}{} 1 \ud f \,, \\
+        \textint{C}{} P_v(x-y) f_s(y) \ud \LM^{\vdim} y = f_{(v^2+s^2)^{1/2}}(x) \,, \quad
+        f_s(x) = \textsum{z \in \Z^{\vdim}}{} \textint{}{} G_s(x + \ell z - y) \ud f y
+    \end{gather*}
+    for $x \in \R^{\vdim}$, $0 < s < \infty$, and $0 < v < \infty$. These are the properties
+    which~\cite[section~4.1]{OpenAI2026} summarises by saying that Gaussian kernels on the
+    torus are periodised and preserve constants; the preservation of constants
+    is~\ref{ct:new-smoothing}\ref{item:ct:smooth:constant}.
+\end{miniremark}
+
+\begin{lemma}
+    \label{ct:new-potential}
+    Suppose $\phi$ measures~$\R^{\vdim}$, all open subsets of~$\R^{\vdim}$ are
+    $\phi$~measurable, $\phi(\R^{\vdim}) < \infty$, and
+    \begin{displaymath}
+        b(x,s) = \textint{}{} \Upsilon_s(x-y) \ud \phi y
+        \quad \text{for $x \in \R^{\vdim}$ and $0 < s < \infty$} \,.
+    \end{displaymath}
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:pot:class}
+        The function~$b$ is periodic and of class~$(2,1)$ on $\R^{\vdim} \times \{ s : 0 < s
+        < \infty \}$.
+    \item
+        \label{item:ct:pot:derivatives}
+        If $x \in \R^{\vdim}$ and $0 < s < \infty$, then
+        \begin{displaymath}
+            \partial_s b_s(x) = - s \bigl( \phi_s(x) - \ell^{-\vdim} \phi(\R^{\vdim}) \bigr)
+            \,, \quad
+            \ctLap b_s(x) = - \bigl( \phi_s(x) - \ell^{-\vdim} \phi(\R^{\vdim}) \bigr) \,.
+        \end{displaymath}
+    \item
+        \label{item:ct:pot:integral}
+        If $x \in \R^{\vdim}$ and $0 < s < \infty$, then
+        \begin{displaymath}
+            b(x,s) = \textint{s}{\infty} v \bigl( \phi_v(x) - \ell^{-\vdim} \phi(\R^{\vdim})
+            \bigr) \ud \LM^1 v \,.
+        \end{displaymath}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    By~\ref{ct:new-kernel}\ref{item:ct:kernel:class} the function~$\Upsilon$ is periodic and
+    of class~$(2,1)$. Hence \ref{ct:new-diff}\ref{item:ct:diff:convolution} with $H =
+    \Upsilon$ and $q = 1$ yields~\ref{item:ct:pot:class} and, for $x \in \R^{\vdim}$ and $0
+    < s < \infty$,
+    \begin{displaymath}
+        \partial_s b_s(x) = \textint{}{} \partial_s \Upsilon_s(x-y) \ud \phi y \,, \quad
+        \ctLap b_s(x) = \textint{}{} \ctLap \Upsilon_s(x-y) \ud \phi y \,.
+    \end{displaymath}
+    Now~\ref{item:ct:pot:derivatives} follows
+    from \ref{ct:new-kernel}\ref{item:ct:kernel:scale},
+    \ref{ct:new-kernel}\ref{item:ct:kernel:laplace}, and the definition of~$\phi_s$.
+
+    Suppose $x \in \R^{\vdim}$ and $0 < s < t < \infty$. The function $[ v \mapsto b(x,v) ]$
+    is of class~$1$. Hence \cite[2.2.7, 2.9.20]{Federer1969}
+    and~\ref{item:ct:pot:derivatives} give
+    \begin{displaymath}
+        b(x,s) - b(x,t) = \textint{s}{t} v \bigl( \phi_v(x) - \ell^{-\vdim} \phi(\R^{\vdim})
+        \bigr) \ud \LM^1 v \,.
+    \end{displaymath}
+    By~\ref{ct:new-kernel}\ref{item:ct:kernel:class}
+    and~\ref{ct:new-decay}\ref{item:ct:decay:summable} we have
+    \begin{displaymath}
+        | b(x,t) | \le \phi(\R^{\vdim}) \textint{t}{\infty} v \kappa(v) \ud \LM^1 v \to 0
+        \quad \text{as $t \to \infty$} \,.
+    \end{displaymath}
+    The absolute value of the integrand in the preceding equation does not exceed
+    $\phi(\R^{\vdim}) v \kappa(v)$ by~\ref{ct:new-smoothing}\ref{item:ct:smooth:mean}.
+    Letting $t \to \infty$ and using~\cite[2.4.9]{Federer1969} we
+    obtain~\ref{item:ct:pot:integral}.
+\end{proof}
+
+\subsection*{Continuation sets and the entrance boundary}
+\addcontentsline{toc}{subsection}{Continuation sets and the entrance boundary}
+
+\begin{miniremark}
+    \label{ct:mr:continuation}
+    The manuscript considers a closed subset~$\mathcal{D}$ of the product of the torus with
+    $\{ s : a \le s < \infty \}$, which is closed under increase of the scale and contains
+    all pairs whose scale is at least some~$s_{\mathrm{top}} > a$. Its entrance boundary is
+    the complement in~$\mathcal{D}$ of the interior of~$\mathcal{D}$, taken in the product of
+    the torus with $\{ s : 0 < s < \infty \}$. In~\ref{ct:new-continuation} the
+    set~$\mathcal{D}$ is replaced by its preimage~$D$ in~$\R^{\vdim} \times \R$, and
+    $s_{\mathrm{top}}$ is denoted by~$c$. Since $a > 0$, the interior of~$D$ relative to
+    $\R^{\vdim} \times \{ s : 0 < s < \infty \}$ equals its interior relative to $\R^{\vdim}
+    \times \R$. The entrance boundary of the manuscript is compact. Its preimage~$K$ is
+    periodic and not compact; its intersection with $E \times \R$ is compact for every
+    compact set~$E$, see~\ref{ct:new-boundary}\ref{item:ct:bdry:compact}.
+\end{miniremark}
+
+\begin{definition}
+    \label{ct:new-continuation}
+    Suppose $0 < a < c < \infty$. A~subset~$D$ of~$\R^{\vdim} \times \R$ is called a
+    \emph{continuation set with bottom scale~$a$ and top scale~$c$} if and only if the
+    following four conditions hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:cont:closed}
+        The set~$D$ is closed and $D \subseteq \R^{\vdim} \times \{ s : a \le s < \infty
+        \}$.
+    \item
+        \label{item:ct:cont:periodic}
+        The set~$D$ is periodic.
+    \item
+        \label{item:ct:cont:upward}
+        If $(x,s) \in D$ and $s \le v < \infty$, then $(x,v) \in D$.
+    \item
+        \label{item:ct:cont:top}
+        We have $\R^{\vdim} \times \{ s : c \le s < \infty \} \subseteq D$.
+    \end{enumerate}
+    The \emph{entrance boundary} of~$D$ is the set $D \without \Int D$, where $\Int D$ is
+    the interior of~$D$ relative to~$\R^{\vdim} \times \R$.
+\end{definition}
+
+\begin{lemma}
+    \label{ct:new-boundary}
+    Suppose $0 < a < c < \infty$, $D$ is a continuation set with bottom scale~$a$ and top
+    scale~$c$, and $K = D \without \Int D$.
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:bdry:compact}
+        The set~$K$ is closed and periodic, $K \subseteq \R^{\vdim} \times \{ s : a \le s
+        \le c \}$, and $K \cap ( E \times \R )$ is compact whenever $E$ is a compact subset
+        of~$\R^{\vdim}$.
+    \item
+        \label{item:ct:bdry:bottom}
+        We have $D \cap ( \R^{\vdim} \times \{ a \} ) \subseteq K$.
+    \item
+        \label{item:ct:bdry:vertical}
+        If $x \in \R^{\vdim}$ and $t = \inf \{ s : (x,s) \in D \}$, then $a \le t \le c$,
+        $(x,t) \in K$, and $\{ s : (x,s) \in D \} = \{ s : t \le s < \infty \}$. In
+        particular $K \cap ( \{ x \} \times \R )$ is nonempty.
+    \item
+        \label{item:ct:bdry:parabolic}
+        If $(x,s) \in \R^{\vdim} \times \R$, $0 < r < \infty$, and $\oball{x}{r} \times \{ v
+        : s - r < v \le s \} \subseteq D$, then $(x,s) \in \Int D$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    The set~$K$ is closed because $D$~is closed and $\Int D$ is open. For $z \in \Z^{\vdim}$
+    the homeomorphism mapping $(x,s)$ onto $(x + \ell z, s)$ maps $D$ onto~$D$, hence $\Int
+    D$ onto~$\Int D$; thus $K$~is periodic. The set $\R^{\vdim} \times \{ s : c < s < \infty
+    \}$ is open and contained in~$D$ by~\ref{ct:new-continuation}\ref{item:ct:cont:top},
+    hence contained in~$\Int D$. Together
+    with~\ref{ct:new-continuation}\ref{item:ct:cont:closed} this gives $K \subseteq
+    \R^{\vdim} \times \{ s : a \le s \le c \}$. If $E$~is compact, then $K \cap ( E \times
+    \R )$ is a closed subset of the compact set $E \times \{ s : a \le s \le c \}$. This
+    proves~\ref{item:ct:bdry:compact}.
+
+    If $(x,a) \in D$ and $0 < r < \infty$, then $(x, a - r) \notin D$
+    by~\ref{ct:new-continuation}\ref{item:ct:cont:closed}; hence $(x,a) \notin \Int D$. This
+    proves~\ref{item:ct:bdry:bottom}.
+
+    Suppose $x \in \R^{\vdim}$ and $S = \{ s : (x,s) \in D \}$. The set~$S$ is closed,
+    contains $\{ s : c \le s < \infty \}$, is contained in $\{ s : a \le s < \infty \}$, and
+    contains every $v \ge s$ whenever it contains~$s$. Hence $t = \inf S$ satisfies $a \le t
+    \le c$ and $S = \{ s : t \le s < \infty \}$. Since $(x, t - r) \notin D$ for $0 < r <
+    \infty$, we have $(x,t) \notin \Int D$. This proves~\ref{item:ct:bdry:vertical}.
+
+    Under the hypotheses of~\ref{item:ct:bdry:parabolic},
+    condition~\ref{ct:new-continuation}\ref{item:ct:cont:upward} shows that the open set
+    $\oball{x}{r} \times \{ v : s - r < v < \infty \}$ is contained in~$D$; it
+    contains~$(x,s)$.
+\end{proof}
+
+\begin{lemma}
+    \label{ct:new-mesh}
+    Suppose $0 < a < c < \infty$, $N$ is a positive integer, and for $j = 1, \ldots, N$
+    there are given $t_j \in \R$ with $a \le t_j < c$, a continuous periodic function $q_j :
+    \R^{\vdim} \to \R$, and $\lambda_j \in \R$. Let
+    \begin{equation}
+        \label{eq:ct:mesh-domain}
+        D = \bigl( \R^{\vdim} \times \{ s : a \le s < \infty \} \bigr) \cap
+        \tbcap_{j=1}^N \bigl( ( \R^{\vdim} \times \{ s : t_j \le s < \infty \} ) \cup ( \{ x
+        : q_j(x) \le \lambda_j \} \times \R ) \bigr)
+    \end{equation}
+    and $K = D \without \Int D$.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:mesh:set}
+        The set~$D$ is a continuation set with bottom scale~$a$ and top scale~$c$. A~pair
+        $(x,s) \in \R^{\vdim} \times \R$ belongs to~$D$ if and only if $a \le s$ and $q_j(x)
+        \le \lambda_j$ for every $j \in \{ 1, \ldots, N \}$ with $s < t_j$.
+    \item
+        \label{item:ct:mesh:boundary}
+        If $(x,s) \in K$ and $a < s$, then there exists $j \in \{ 1, \ldots, N \}$ such that
+        either $t_j = s$ and $q_j(x) \ge \lambda_j$, or $s < t_j$ and $q_j(x) = \lambda_j$.
+    \item
+        \label{item:ct:mesh:hit}
+        If $j \in \{ 1, \ldots, N \}$, $(x,t_j) \in D$, and $q_j(x) > \lambda_j$, then
+        $(x,t_j) \in K$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Each of the $N + 1$ sets whose intersection is~$D$ is closed, because the
+    functions~$q_j$ are continuous. Each is periodic, because the functions~$q_j$ are
+    periodic. Each satisfies~\ref{ct:new-continuation}\ref{item:ct:cont:upward}, and each
+    contains $\R^{\vdim} \times \{ s : c \le s < \infty \}$, because $a < c$ and $t_j < c$.
+    Hence $D$ has the four properties of~\ref{ct:new-continuation}. The description of the
+    members of~$D$ in~\ref{item:ct:mesh:set} restates~\eqref{eq:ct:mesh-domain}.
+
+    To prove~\ref{item:ct:mesh:boundary} we suppose that $(x,s) \in D$, $a < s$, and no
+    index~$j$ has the asserted property, and we show $(x,s) \in \Int D$. If $t_j = s$, then
+    $q_j(x) < \lambda_j$. If $s < t_j$, then $q_j(x) \le \lambda_j$
+    by~\ref{item:ct:mesh:set} and $q_j(x) \ne \lambda_j$. Hence
+    \begin{displaymath}
+        q_j(x) < \lambda_j \quad \text{whenever $j \in \{ 1, \ldots, N \}$ and $s \le t_j$}
+        \,.
+    \end{displaymath}
+    Since the functions~$q_j$ are continuous, there exists $0 < r < \infty$ such that $r < s
+    - a$, such that $r < s - t_j$ whenever $t_j < s$, and such that $q_j(y) < \lambda_j$
+    whenever $y \in \oball{x}{r}$ and $s \le t_j$. Suppose $y \in \oball{x}{r}$ and $s - r <
+    v < \infty$. Then $a < v$. If $v < t_j$, then $s - r < t_j$, hence $s \le t_j$ by the
+    choice of~$r$, and $q_j(y) < \lambda_j$. Thus $(y,v) \in D$
+    by~\ref{item:ct:mesh:set}. Consequently the open set $\oball{x}{r} \times \{ v : s - r <
+    v < \infty \}$ is contained in~$D$, and $(x,s) \in \Int D$.
+
+    Under the hypotheses of~\ref{item:ct:mesh:hit} we have $(x,v) \notin D$ whenever $v <
+    t_j$, by~\ref{item:ct:mesh:set}. Hence $(x,t_j) \notin \Int D$.
+\end{proof}
+
+\begin{lemma}
+    \label{ct:new-continuous}
+    Suppose $0 < a < c < \infty$, $\lambda \in \R$, the function $q : \R^{\vdim} \times \{ v
+    : a \le v \le c \} \to \R$ is continuous and periodic, $q(x,c) \le \lambda$ for $x \in
+    \R^{\vdim}$,
+    \begin{gather*}
+        D = ( \R^{\vdim} \times \R ) \cap \{ (x,s) : \text{$a \le s$, and $q(x,v) \le
+        \lambda$ whenever $s \le v \le c$} \} \,, \\
+        K = D \without \Int D \,, \quad
+        Z = K \cap \{ (x,s) : \text{$q(x,v) = \lambda$ for some $v$ with $s \le v \le
+        c$} \} \,.
+    \end{gather*}
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:cts:set}
+        The set~$D$ is a continuation set with bottom scale~$a$ and top scale~$c$. A~pair
+        $(x,s) \in \R^{\vdim} \times \R$ belongs to~$D$ if and only if $a \le s$ and $q(x,v)
+        \le \lambda$ whenever $s < v \le c$.
+    \item
+        \label{item:ct:cts:interior}
+        If $(x,s) \in D$, $a < s$, and $q(x,v) < \lambda$ whenever $s \le v \le c$, then
+        $(x,s) \in \Int D$.
+    \item
+        \label{item:ct:cts:event}
+        The set~$Z$ is closed and $K \without Z \subseteq \R^{\vdim} \times \{ a
+        \}$.
+    \item
+        \label{item:ct:cts:strict}
+        If $q(x,c) < \lambda$ for $x \in \R^{\vdim}$, then $K \subseteq \R^{\vdim} \times \{
+        s : a \le s < c \}$, and for every $(x,s) \in Z$ there exists~$v$ with $s \le v
+        < c$ and $q(x,v) = \lambda$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Suppose $(x,s) \in \R^{\vdim} \times \R$, $a \le s$, and $q(x,v) \le \lambda$ whenever
+    $s < v \le c$. If $s < c$, then $q(x,s) = \lim_{v \to s+} q(x,v) \le \lambda$, because
+    $q$~is continuous. If $s = c$, then $q(x,s) \le \lambda$ by hypothesis. Hence $(x,s) \in
+    D$. Since the converse implication is part of the definition of~$D$, this proves the
+    second assertion of~\ref{item:ct:cts:set}.
+
+    Suppose $(x_1,s_1), (x_2,s_2), (x_3,s_3), \ldots$ belong to~$D$ and converge to $(x,s)
+    \in \R^{\vdim} \times \R$. Then $a \le s$. If $s < v \le c$, then $s_i < v$ for all
+    sufficiently large~$i$, hence $q(x_i,v) \le \lambda$ for these~$i$, and $q(x,v) \le
+    \lambda$ by the continuity of~$q$. Hence $(x,s) \in D$ by the second assertion
+    of~\ref{item:ct:cts:set}, and $D$~is closed. The set~$D$ is periodic because $q$~is
+    periodic. If $(x,s) \in D$ and $s \le v < \infty$, then $a \le v$ and $q(x,t) \le
+    \lambda$ whenever $v \le t \le c$; hence $(x,v) \in D$. If $c \le s
+    < \infty$, then the conditions $s \le v \le c$ imply $v = s = c$; since $q(x,c) \le
+    \lambda$, we have $(x,s) \in D$. This proves~\ref{item:ct:cts:set}.
+
+    To prove~\ref{item:ct:cts:interior} we suppose $(x,s) \in D$, $a < s$, and $q(x,v) <
+    \lambda$ whenever $s \le v \le c$. If $c < s$, then $(x,s)$ belongs to the open subset
+    $\R^{\vdim} \times \{ v : c < v < \infty \}$ of~$D$. Suppose $s \le c$. The set
+    \begin{displaymath}
+        B = ( \R^{\vdim} \times \{ v : a \le v \le c \} ) \cap \{ (y,v) : q(y,v) \ge \lambda
+        \}
+    \end{displaymath}
+    is closed and does not meet the compact set $\{ x \} \times \{ v : s \le v \le c \}$.
+    Hence there exists $0 < r < s - a$ such that
+    \begin{displaymath}
+        | y - x |^2 + | v - t |^2 \ge 4 r^2
+        \quad \text{whenever $(y,v) \in B$ and $s \le t \le c$} \,.
+    \end{displaymath}
+    Suppose $y \in \oball{x}{r}$ and $s - r < u < \infty$. Then $a < u$. If $u \le v \le c$,
+    then $t = \sup \{ v, s \}$ satisfies $s \le t \le c$ and $| y - x |^2 + | v - t |^2 < 2
+    r^2$; hence $(y,v) \notin B$ and $q(y,v) < \lambda$. Thus $(y,u) \in D$. Consequently
+    the open set $\oball{x}{r} \times \{ u : s - r < u < \infty \}$ is contained in~$D$, and
+    $(x,s) \in \Int D$.
+
+    To prove~\ref{item:ct:cts:event} we suppose $(x_1,s_1), (x_2,s_2), (x_3,s_3), \ldots$
+    belong to~$Z$ and converge to $(x,s)$, and we choose $v_i$ with $s_i \le v_i \le c$
+    and $q(x_i,v_i) = \lambda$. Then $(x,s) \in K$
+    by~\ref{ct:new-boundary}\ref{item:ct:bdry:compact}. Since $a \le v_i \le c$, some
+    subsequence of $v_1, v_2, v_3, \ldots$ converges to some~$v$ with $s \le v \le c$, and
+    $q(x,v) = \lambda$ by the continuity of~$q$. Hence $(x,s) \in Z$, and $Z$~is
+    closed. If $(x,s) \in K \without Z$, then $(x,s) \in D$ and $q(x,v) \ne \lambda$
+    whenever $s \le v \le c$, hence $q(x,v) < \lambda$ for these~$v$; since $(x,s) \notin
+    \Int D$, \ref{item:ct:cts:interior} implies $s = a$.
+
+    Suppose finally that $q(x,c) < \lambda$ for $x \in \R^{\vdim}$. If $x \in \R^{\vdim}$,
+    then $(x,c) \in D$ and \ref{item:ct:cts:interior} with $s = c$ yields $(x,c) \in \Int
+    D$. Hence $K \subseteq \R^{\vdim} \times \{ s : a \le s < c \}$
+    by~\ref{ct:new-boundary}\ref{item:ct:bdry:compact}. If $s \le v \le c$ and $q(x,v) =
+    \lambda$, then $v \ne c$. This proves~\ref{item:ct:cts:strict}.
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:mr:maximum}
+    The following lemma is the maximum principle on a continuation set. The manuscript
+    applies it to the potential, which satisfies $\partial_s b_s = s \ctLap b_s$; in the
+    variable $t = s^2/2$ this is the heat equation. The function $u(x,s) - \varepsilon s^2 /
+    2$ is maximised over the part of~$D$ below an artificial top scale. At a maximiser in
+    the interior of~$D$ the differential with respect to~$x$ vanishes, the second
+    differential with respect to~$x$ is nonpositive, and the derivative with respect to the
+    scale is nonnegative, because by upward closure the comparison with smaller scales is
+    available also at the artificial top. This contradicts the differential inequality.
+    Therefore the maximiser lies in the entrance boundary. No regularity of the entrance
+    boundary enters.
+\end{miniremark}
+
+\begin{lemma}
+    \label{ct:new-maximum}
+    Suppose $0 < a < c < \infty$, $D$ is a continuation set with bottom scale~$a$ and top
+    scale~$c$, $K = D \without \Int D$, the function $u : \R^{\vdim} \times \{ s : 0 < s <
+    \infty \} \to \R$ is periodic and of class~$(2,1)$, and
+    \begin{equation}
+        \label{eq:ct:max:sub}
+        \partial_s u_s(x) \le s \ctLap u_s(x) \quad \text{whenever $(x,s) \in \Int D$} \,.
+    \end{equation}
+
+    Then $\sup u \lIm K \rIm < \infty$ and
+    \begin{displaymath}
+        u(x,s) \le \sup u \lIm K \rIm \quad \text{for $(x,s) \in D$} \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    For every $(x,s) \in K$ there exists $z \in \Z^{\vdim}$ with $x - \ell z \in C$;
+    see~\ref{ct:new-conventions}. Then $(x - \ell z, s) \in K$ and $u(x - \ell z, s) =
+    u(x,s)$, because $K$ and~$u$ are periodic. Hence $u \lIm K \rIm = u \lIm K \cap ( \Clos{C}
+    \times \R ) \rIm$. This set is nonempty and compact by
+    \ref{ct:new-boundary}\ref{item:ct:bdry:compact},
+    \ref{ct:new-boundary}\ref{item:ct:bdry:vertical}, and the continuity of~$u$. In
+    particular $\sup u \lIm K \rIm < \infty$.
+
+    Suppose $(x_0,s_0) \in D$ and $0 < \varepsilon < \infty$. Choose $S$ with $s_0 < S <
+    \infty$ and define
+    \begin{displaymath}
+        g(x,s) = u(x,s) - \varepsilon s^2 / 2
+        \quad \text{for $x \in \R^{\vdim}$ and $0 < s < \infty$} \,.
+    \end{displaymath}
+    The set $D \cap ( \Clos{C} \times \{ s : s \le S \} )$ is compact
+    by~\ref{ct:new-continuation}\ref{item:ct:cont:closed}, and it is nonempty because
+    $(x_0,s_0) \in D$ and $D$~is periodic. Hence the continuous function~$g$ attains its
+    maximum over this set at some point~$(x_1,s_1)$. Since $D$ and~$g$ are periodic, we
+    infer as in the first paragraph that
+    \begin{equation}
+        \label{eq:ct:max:max}
+        g(x,s) \le g(x_1,s_1) \quad \text{whenever $(x,s) \in D$ and $s \le S$} \,.
+    \end{equation}
+
+    We show that $(x_1,s_1) \in K$. If not, then $(x_1,s_1) \in \Int D$ and there exists $0
+    < r < \infty$ with
+    \begin{displaymath}
+        \oball{x_1}{r} \times \{ s : s_1 - r < s \le s_1 \} \subseteq D \,.
+    \end{displaymath}
+    By~\eqref{eq:ct:max:max} the function $g_{s_1}$ has a local maximum at~$x_1$. Since
+    $g_{s_1}$ is of class~$2$, for every $w \in \R^{\vdim}$ the second derivative at~$0$ of
+    the function $[ t \mapsto g_{s_1}(x_1 + t w) ]$ is nonpositive, that is, $\uD^2
+    g_{s_1}(x_1)(w,w) \le 0$. Since $g_{s_1} - u_{s_1}$ is constant, we obtain
+    \begin{displaymath}
+        \ctLap u_{s_1}(x_1) = \textsum{i=1}{\vdim} \uD^2 g_{s_1}(x_1)(e_i,e_i) \le 0 \,.
+    \end{displaymath}
+    By~\eqref{eq:ct:max:max} we also have $g(x_1,s) \le g(x_1,s_1)$ for $s_1 - r < s <
+    s_1$. Hence
+    \begin{displaymath}
+        \partial_s u_{s_1}(x_1) - \varepsilon s_1
+        = \lim_{s \to s_1-} ( s_1 - s )^{-1} ( g(x_1,s_1) - g(x_1,s) ) \ge 0 \,.
+    \end{displaymath}
+    Since $s_1 \ge a > 0$, these two inequalities and~\eqref{eq:ct:max:sub} give
+    \begin{displaymath}
+        0 < \varepsilon s_1 \le \partial_s u_{s_1}(x_1) \le s_1 \ctLap u_{s_1}(x_1) \le 0
+        \,,
+    \end{displaymath}
+    which is impossible. Hence $(x_1,s_1) \in K$.
+
+    From~\eqref{eq:ct:max:max} with $(x,s) = (x_0,s_0)$ we now obtain
+    \begin{displaymath}
+        u(x_0,s_0) - \varepsilon s_0^2 / 2 \le g(x_1,s_1) \le u(x_1,s_1) \le \sup u \lIm K
+        \rIm \,.
+    \end{displaymath}
+    Letting $\varepsilon \to 0+$ we conclude $u(x_0,s_0) \le \sup u \lIm K \rIm$.
+\end{proof}
+
+\subsection*{The contact measure}
+\addcontentsline{toc}{subsection}{The contact measure}
+
+\begin{lemma}
+    \label{ct:new-finite}
+    Suppose $N$ is a positive integer, $e_1, \ldots, e_N$ is the standard base of~$\R^N$,
+    \begin{displaymath}
+        \Delta = \R^N \cap \bigl\{ p : \text{$p \bullet e_i \ge 0$ for $i = 1, \ldots, N$ and
+        $\textsum{i=1}{N} p \bullet e_i = 1$} \bigr\} \,,
+    \end{displaymath}
+    and $F : \Delta \to \R^N$ is continuous.
+
+    Then there exists $p \in \Delta$ such that
+    \begin{displaymath}
+        F(p) \bullet e_i \ge F(p) \bullet e_j
+        \quad \text{whenever $i, j \in \{ 1, \ldots, N \}$ and $p \bullet e_i > 0$} \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    For every positive integer~$\nu$ we define $g_\nu : \Delta \to \R^N$ by
+    \begin{displaymath}
+        g_\nu(p) \bullet e_i = \frac{\exp ( \nu F(p) \bullet e_i )}{\textsum{j=1}{N} \exp (
+        \nu F(p) \bullet e_j )}
+        \quad \text{for $p \in \Delta$ and $i = 1, \ldots, N$} \,.
+    \end{displaymath}
+    The map~$g_\nu$ is continuous and $g_\nu \lIm \Delta \rIm \subseteq \Delta$. By
+    \ref{br:cor:simplex} there exists $p_\nu \in \Delta$ with $g_\nu(p_\nu) = p_\nu$. Since
+    $\Delta$~is compact, there exists $p \in \Delta$ such that
+    \begin{equation}
+        \label{eq:ct:finite:cluster}
+        \text{the set of positive integers~$\nu$ with $| p_\nu - p | < r$ is infinite
+        whenever $0 < r < \infty$} \,.
+    \end{equation}
+
+    Suppose $i, j \in \{ 1, \ldots, N \}$, $p \bullet e_i > 0$, and $\delta = F(p) \bullet
+    e_j - F(p) \bullet e_i > 0$. Since $F$~is continuous at~$p$, there exists $0 < r \le ( p
+    \bullet e_i ) / 2$ such that $| F(q) - F(p) | \le \delta / 4$ whenever $q \in \Delta$
+    and $| q - p | < r$. By~\eqref{eq:ct:finite:cluster} there exists a positive
+    integer~$\nu$ with $| p_\nu - p | < r$ and $\exp ( - \nu \delta / 2 ) < ( p \bullet e_i
+    ) / 2$. Then $F(p_\nu) \bullet e_j - F(p_\nu) \bullet e_i \ge \delta / 2$ and
+    \begin{displaymath}
+        p_\nu \bullet e_i = g_\nu(p_\nu) \bullet e_i
+        \le \exp \bigl( \nu F(p_\nu) \bullet e_i - \nu F(p_\nu) \bullet e_j \bigr)
+        \le \exp ( - \nu \delta / 2 ) < ( p \bullet e_i ) / 2 \,.
+    \end{displaymath}
+    On the other hand $p_\nu \bullet e_i > p \bullet e_i - r \ge ( p \bullet e_i ) / 2$.
+    This contradiction shows that $F(p) \bullet e_i \ge F(p) \bullet e_j$ whenever $p
+    \bullet e_i > 0$.
+\end{proof}
+
+\begin{lemma}
+    \label{ct:new-weak-uniform}
+    Suppose $X$ is a finite dimensional normed vectorspace, $K$ is a compact subset of~$X$,
+    $g : X \times X \to \R$ is continuous, $\sigma$ is a Radon measure over~$X$ with
+    $\sigma(X) \le 1$ and $\spt \sigma \subseteq K$, and $0 < \varepsilon < \infty$.
+
+    Then there exists a neighbourhood~$W$ of~$\sigma$ in the weak topology on the set of
+    Radon measures over~$X$ such that
+    \begin{displaymath}
+        \bigl| \textint{}{} g(\zeta,\xi) \ud \mu \xi - \textint{}{} g(\zeta,\xi) \ud \sigma
+        \xi \bigr| \le \varepsilon
+    \end{displaymath}
+    whenever $\zeta \in K$ and $\mu \in W$ satisfies $\mu(X) \le 1$ and $\spt \mu \subseteq
+    K$.
+\end{lemma}
+
+\begin{proof}
+    If $K = \varnothing$, then no $\zeta \in K$ exists and the set of all Radon measures
+    over~$X$ has the asserted property. We assume $K \ne \varnothing$ and define $\chi(\xi) = \sup \{ 0, 1 - \dist(\xi,K) \}$ for
+    $\xi \in X$. Then $\chi \in \ccspace{X}$, because $\spt \chi$ is closed and bounded, and
+    $\chi(\xi) = 1$ for $\xi \in K$. Since $g | ( K \times K )$ is uniformly continuous,
+    there exists $0 < \rho < \infty$ such that
+    \begin{equation}
+        \label{eq:ct:wu:modulus}
+        | g(\zeta,\xi) - g(\eta,\xi) | \le \varepsilon / 3
+        \quad \text{whenever $\zeta, \eta, \xi \in K$ and $| \zeta - \eta | \le \rho$} \,.
+    \end{equation}
+    Since $K$~is compact, there exists a finite subset~$B$ of~$K$ with $K \subseteq \tbcup
+    \{ \oball{\beta}{\rho} : \beta \in B \}$. For $\beta \in B$ let $g_\beta = [ \xi \mapsto
+    \chi(\xi) g(\beta,\xi) ] \in \ccspace{X}$. The set
+    \begin{displaymath}
+        W = \tbcap_{\beta \in B} \{ \mu : \sigma(g_\beta) - \varepsilon / 3 < \mu(g_\beta)
+        < \sigma(g_\beta) + \varepsilon / 3 \}
+    \end{displaymath}
+    is a neighbourhood of~$\sigma$ in the weak topology.
+
+    Suppose $\zeta \in K$, $\mu \in W$, $\mu(X) \le 1$, and $\spt \mu \subseteq K$. Then
+    $\mu ( X \without K ) = 0$ and $\sigma ( X \without K ) = 0$
+    by~\cite[2.2.5]{Federer1969}. Hence $\mu(g_\beta) = \textint{K}{} g(\beta,\xi) \ud \mu
+    \xi$ and $\sigma(g_\beta) = \textint{K}{} g(\beta,\xi) \ud \sigma \xi$ for $\beta \in
+    B$. Choosing $\beta \in B$ with $| \zeta - \beta | < \rho$ and
+    using~\eqref{eq:ct:wu:modulus} we estimate
+    \begin{multline*}
+        \bigl| \textint{}{} g(\zeta,\xi) \ud \mu \xi - \textint{}{} g(\zeta,\xi) \ud \sigma
+        \xi \bigr| \\
+        \le \textint{K}{} | g(\zeta,\xi) - g(\beta,\xi) | \ud \mu \xi
+        + | \mu(g_\beta) - \sigma(g_\beta) |
+        + \textint{K}{} | g(\beta,\xi) - g(\zeta,\xi) | \ud \sigma \xi
+        \le \varepsilon \,.
+    \end{multline*}
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:mr:selfmax}
+    The next lemma is the fixed point argument of~\cite[proof of Lemma~4.1]{OpenAI2026} in
+    an abstract form. A~function~$u$ and a kernel~$g$ assign to every probability
+    measure~$\mu$ on a compact set~$K$ the function $u + \textint{}{} g(\cdot,\xi) \ud \mu
+    \xi$ on~$K$; the lemma yields a measure carried by the maximisers of its own function.
+    On a finite subset of~$K$ this is~\ref{ct:new-finite}, which is deduced from Brouwer's
+    theorem applied to the maps considered in the manuscript. The passage from finite
+    $1/j$-nets to~$K$ uses the weak compactness of~\cite[2.6(2)(a)]{Allard1972}
+    and~\ref{ct:new-weak-uniform}, which expresses the continuity of the potential, as a
+    function on~$K$ with the supremum norm, with respect to the weak topology. The proof
+    works with a cluster point of the sequence of measures on the nets; no convergent
+    subsequence is needed. The library contains~\cite[2.6(2)(a)]{Allard1972} as
+    \rocq{allard_2_6_2_a} in \file{Allard1972/theories/AllardWeakTopology.v}, and the
+    existence of weakly convergent subsequences as \rocq{new_weak_metric} in
+    \file{Allard1972/theories/AllardWeakMetric.v}.
+\end{miniremark}
+
+\begin{lemma}
+    \label{ct:new-selfmax}
+    Suppose $X$ is a finite dimensional normed vectorspace, $K$ is a nonempty compact
+    subset of~$X$, and $u : X \to \R$ and $g : X \times X \to \R$ are continuous.
+
+    Then there exists a Radon measure~$\sigma$ over~$X$ such that $\sigma(X) = 1$, $\spt
+    \sigma \subseteq K$, and
+    \begin{equation}
+        \label{eq:ct:self-maximizers}
+        u(\zeta) + \textint{}{} g(\zeta,\xi) \ud \sigma \xi
+        = \sup \bigl\{ u(\eta) + \textint{}{} g(\eta,\xi) \ud \sigma \xi : \eta \in K
+        \bigr\}
+        \quad \text{whenever $\zeta \in \spt \sigma$} \,.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Whenever $\mu$ is a Radon measure over~$X$ with $\mu(X) \le 1$ and $\spt \mu \subseteq
+    K$, we define
+    \begin{displaymath}
+        b_\mu(\zeta) = u(\zeta) + \textint{}{} g(\zeta,\xi) \ud \mu \xi
+        \quad \text{for $\zeta \in K$} \,.
+    \end{displaymath}
+
+    Suppose $j$~is a positive integer. Since $K$~is compact and nonempty, there exists a
+    finite nonempty subset~$A_j$ of~$K$ with
+    \begin{equation}
+        \label{eq:ct:sm:net}
+        K \subseteq \tbcup \{ \oball{\alpha}{1/j} : \alpha \in A_j \} \,.
+    \end{equation}
+    Let $N$ be the number of elements of~$A_j$, let $\alpha_1, \ldots, \alpha_N$ be its
+    distinct elements, and let $\Delta$ be as in~\ref{ct:new-finite}. For $p \in \Delta$ we
+    define the measure~$\mu_p$ over~$X$ by
+    \begin{displaymath}
+        \mu_p(S) = \textsum{i \in I(S)}{} p \bullet e_i \,, \quad \text{where $I(S) = \{ 1,
+        \ldots, N \} \cap \{ i : \alpha_i \in S \}$} \,,
+    \end{displaymath}
+    for $S \subseteq X$. All subsets of~$X$ are $\mu_p$~measurable and $\mu_p(X) = 1$. If
+    $S \subseteq X$, then $\mu_p(S) = \mu_p ( S \cap A_j ) = \mu_p ( X \without ( A_j
+    \without S ) )$, where $S \cap A_j$ is a compact subset of~$S$ and $X \without ( A_j
+    \without S )$ is an open set containing~$S$. Hence $\mu_p$ is a Radon measure with
+    $\spt \mu_p \subseteq A_j \subseteq K$, and $\textint{}{} v \ud \mu_p =
+    \textsum{i=1}{N} ( p \bullet e_i ) v(\alpha_i)$ for every function $v : X \to \R$. The
+    map $F : \Delta \to \R^N$ defined by
+    \begin{displaymath}
+        F(p) \bullet e_i = b_{\mu_p}(\alpha_i)
+        = u(\alpha_i) + \textsum{\iota=1}{N} ( p \bullet e_\iota )
+        g(\alpha_i,\alpha_\iota)
+        \quad \text{for $p \in \Delta$ and $i = 1, \ldots, N$}
+    \end{displaymath}
+    is continuous. Applying~\ref{ct:new-finite} we obtain $p \in \Delta$ such that the
+    measure $\sigma_j = \mu_p$ satisfies
+    \begin{equation}
+        \label{eq:ct:sm:finite}
+        b_{\sigma_j}(\alpha) \ge b_{\sigma_j}(\beta)
+        \quad \text{whenever $\alpha, \beta \in A_j$ and $\sigma_j ( \{ \alpha \} ) > 0$}
+        \,.
+    \end{equation}
+
+    By~\cite[2.6(2)(a)]{Allard1972}, applied with the family consisting of the single open
+    set~$X$ and with the value~$1$ at~$X$, the set of all Radon measures~$\mu$ over~$X$ with
+    $\mu(X) \le 1$ is compact with respect to the weak topology;
+    see~\ref{ct:new-conventions}. It contains~$\sigma_j$ for every positive integer~$j$.
+    Hence it contains a measure~$\sigma$ such that
+    \begin{equation}
+        \label{eq:ct:sm:cluster}
+        \text{every neighbourhood of~$\sigma$ in the weak topology contains~$\sigma_j$ for
+        infinitely many~$j$} \,.
+    \end{equation}
+    In fact, otherwise every member of the compact set would have an open neighbourhood
+    containing~$\sigma_j$ for only finitely many~$j$, and finitely many of these
+    neighbourhoods would cover the compact set, which contains~$\sigma_j$ for every~$j$.
+
+    Let $\chi$ be as in the proof of~\ref{ct:new-weak-uniform}. Then $\sigma_j(\chi) = 1$
+    for every~$j$. If $\sigma(\chi) \ne 1$, then the neighbourhood $\{ \mu : | \mu(\chi) -
+    \sigma(\chi) | < | \sigma(\chi) - 1 | \}$ of~$\sigma$ would contain no~$\sigma_j$,
+    contrary to~\eqref{eq:ct:sm:cluster}. Hence $1 = \sigma(\chi) \le \sigma(X) \le 1$.
+    Similarly, if $v \in \ccspace{X}$ and $v(\xi) = 0$ for $\xi \in K$, then $\sigma_j(v) =
+    0$ for every~$j$, hence $\sigma(v) = 0$. For every positive integer~$i$ this applies to
+    the function~$v_i$ defined by
+    \begin{displaymath}
+        v_i(\xi) = \inf \{ 1, i \dist(\xi,K) \} \cdot \sup \{ 0, \inf \{ 1, i - |\xi| \} \}
+        \quad \text{for $\xi \in X$} \,.
+    \end{displaymath}
+    Since $0 \le v_i(\xi) \le v_{i+1}(\xi)$ for $\xi \in X$ and $v_i(\xi) \to 1$ as $i \to
+    \infty$ for $\xi \in X \without K$, we infer $\sigma ( X \without K ) = 0$
+    from~\cite[2.4.7]{Federer1969}. Thus $\sigma(X) = 1$ and $\spt \sigma \subseteq K$.
+
+    We abbreviate $b = b_\sigma$ and $b_j = b_{\sigma_j}$. Since $u | K$ and $g | ( K
+    \times K )$ are uniformly continuous and $\sigma(K) = 1$, the function~$b$ is
+    continuous. Hence there exists $\zeta_1 \in K$ with $b(\zeta_1) = \sup b \lIm K \rIm$.
+    If~\eqref{eq:ct:self-maximizers} failed, there would exist $\zeta_0 \in \spt \sigma$
+    with $b(\zeta_0) < b(\zeta_1)$. We define $\delta = ( b(\zeta_1) - b(\zeta_0) ) / 5$ and
+    choose $0 < \rho < \infty$ such that
+    \begin{equation}
+        \label{eq:ct:sm:modulus}
+        | b(\zeta) - b(\eta) | \le \delta
+        \quad \text{whenever $\zeta, \eta \in K$ and $| \zeta - \eta | \le \rho$} \,.
+    \end{equation}
+    Let $w \in \ccspace{X}$ be defined by $w(\xi) = \sup \{ 0, 1 - 2 \rho^{-1} | \xi -
+    \zeta_0 | \}$ for $\xi \in X$. Since $\zeta_0 \in \spt \sigma$ and $w(\xi) \ge 1/2$ for
+    $\xi \in \oball{\zeta_0}{\rho/4}$, we have $\sigma(w) > 0$. Let $W$ be the neighbourhood
+    of~$\sigma$ which~\ref{ct:new-weak-uniform} yields with $\varepsilon = \delta$. By
+    \eqref{eq:ct:sm:cluster} there exists a positive integer $j \ge 1 / \rho$ with
+    \begin{displaymath}
+        \sigma_j \in W \cap \{ \mu : 0 < \mu(w) < 2 \sigma(w) \} \,.
+    \end{displaymath}
+    Since $\sigma_j(w) = \textsum{\alpha \in A_j}{} \sigma_j ( \{ \alpha \} ) w(\alpha) >
+    0$, there exists $\alpha \in A_j$ with $\sigma_j ( \{ \alpha \} ) > 0$ and $w(\alpha) >
+    0$, hence $| \alpha - \zeta_0 | < \rho / 2$. By~\eqref{eq:ct:sm:net} there exists $\beta
+    \in A_j$ with $| \beta - \zeta_1 | < 1 / j \le \rho$. Since $\sigma_j \in W$,
+    $\sigma_j(X) = 1$, and $\spt \sigma_j \subseteq K$, we have $| b_j(\zeta) - b(\zeta) |
+    \le \delta$ for $\zeta \in K$. Combining this with \eqref{eq:ct:sm:modulus}
+    and~\eqref{eq:ct:sm:finite} we obtain
+    \begin{displaymath}
+        b(\zeta_1) - 2 \delta \le b(\beta) - \delta \le b_j(\beta) \le b_j(\alpha)
+        \le b(\alpha) + \delta \le b(\zeta_0) + 2 \delta = b(\zeta_1) - 3 \delta \,,
+    \end{displaymath}
+    which is impossible because $\delta > 0$.
+\end{proof}
+
+\begin{lemma}
+    \label{ct:new-projection}
+    Suppose $\sigma$ is a Radon measure over~$\R^{\vdim} \times \R$ and $\spt \sigma$ is
+    compact.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:ct:proj:radon}
+        The measure $\pp_\# \sigma$ is a Radon measure over~$\R^{\vdim}$, $( \pp_\# \sigma
+        )(\R^{\vdim}) = \sigma ( \R^{\vdim} \times \R ) < \infty$, and $\spt \pp_\# \sigma
+        \subseteq \pp \lIm \spt \sigma \rIm$.
+    \item
+        \label{item:ct:proj:integral}
+        If $g : \R^{\vdim} \to \R$ is a bounded Borel function, then $\textint{}{} g \ud
+        \pp_\# \sigma = \textint{}{} g(x) \ud \sigma (x,s)$.
+    \item
+        \label{item:ct:proj:outer}
+        If $A \subseteq \R^{\vdim} \times \R$, then $\sigma(A) \le ( \pp_\# \sigma ) ( \pp
+        \lIm A \rIm )$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Set $S = \spt \sigma$ and $\beta = \pp_\# \sigma$. Then $\sigma ( ( \R^{\vdim} \times
+    \R ) \without S ) = 0$ and $\sigma(S) < \infty$ by~\cite[2.2.5]{Federer1969}. Hence
+    $\beta(\R^{\vdim}) = \sigma ( \R^{\vdim} \times \R ) < \infty$. If $V$ is an open subset
+    of~$\R^{\vdim}$, then $\pp^{-1} \lIm V \rIm$ is open, hence $\sigma$~measurable, and
+    $V$~is $\beta$~measurable by~\cite[2.1.2]{Federer1969}.
+
+    Suppose $V$ is an open subset of~$\R^{\vdim}$ and $t < \beta(V)$. Since $\sigma$ is a
+    Radon measure, there exists a compact set $Q \subseteq \pp^{-1} \lIm V \rIm$ with
+    $\sigma(Q) > t$. Then $\pp \lIm Q \rIm$ is a compact subset of~$V$ and $\beta ( \pp \lIm
+    Q \rIm ) \ge \sigma(Q) > t$.
+
+    Suppose $A \subseteq \R^{\vdim}$ and $0 < \varepsilon < \infty$. Since $\sigma$ is a
+    Radon measure, there exists an open subset~$W$ of~$\R^{\vdim} \times \R$ with $\pp^{-1}
+    \lIm A \rIm \subseteq W$ and $\sigma(W) \le \beta(A) + \varepsilon$. The set $S \without
+    W$ is compact; hence $V = \R^{\vdim} \without \pp \lIm S \without W \rIm$ is open. If $x
+    \in A$ and $\xi \in S$ with $\pp(\xi) = x$, then $\xi \in \pp^{-1} \lIm A \rIm \subseteq
+    W$; hence $A \subseteq V$. If $\xi \in S$ and $\pp(\xi) \in V$, then $\xi \in W$; hence
+    $S \cap \pp^{-1} \lIm V \rIm \subseteq W$ and
+    \begin{displaymath}
+        \beta(V) = \sigma ( S \cap \pp^{-1} \lIm V \rIm ) \le \sigma(W) \le \beta(A) +
+        \varepsilon \,.
+    \end{displaymath}
+    The three preceding paragraphs show that $\beta$ is a Radon measure. Since $\pp \lIm S \rIm$
+    is compact and
+    \begin{displaymath}
+        \beta ( \R^{\vdim} \without \pp \lIm S \rIm ) \le \sigma ( ( \R^{\vdim} \times \R )
+        \without S ) = 0 \,,
+    \end{displaymath}
+    we have $\spt \beta \subseteq \pp \lIm S \rIm$. This proves~\ref{item:ct:proj:radon}.
+    Statement~\ref{item:ct:proj:integral} is a case of~\cite[2.4.18(1)]{Federer1969}, and
+    \ref{item:ct:proj:outer} holds because $A \subseteq \pp^{-1} \lIm \pp \lIm A \rIm
+    \rIm$.
+\end{proof}
+
+\begin{miniremark}
+    \label{ct:mr:contact}
+    The proof of~\ref{ct:contact} follows~\cite[proof of Lemma~4.1]{OpenAI2026}. For a
+    probability measure~$\sigma$ carried by the entrance boundary we consider the measure $h
+    = m \pp_\# \sigma$ and the potential~$b$ of $f - h$, which has total mass zero.
+    Lemma~\ref{ct:new-selfmax} yields a measure~$\sigma$ whose potential attains its maximum
+    over the entrance boundary at every point of~$\spt \sigma$. By~\ref{ct:new-potential}
+    the potential satisfies $\partial_s b_s = s \ctLap b_s$ and $\partial_s b_s = - s ( f_s
+    - h_s )$. By the maximum principle~\ref{ct:new-maximum} the maximum of~$b$ over the
+    entrance boundary is its maximum over the continuation set. Therefore $b$ does not
+    increase along the vertical above a point of~$\spt \sigma$, and the two inequalities
+    follow from the formula for~$\partial_s b_s$. In order to apply~\ref{ct:new-selfmax}
+    the compact set is taken to be $K \cap ( E \times \R )$, where $E$ is a compact set
+    meeting every class of~$\R^{\vdim}$ modulo the lattice, and the kernel is extended to
+    scales below~$a$ by means of $\sup \{ s, a \}$. For the torus of the manuscript one may
+    take $E = \Clos{C}$.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~4.1]{OpenAI2026}}]
+    \label{ct:contact}
+    Suppose $0 < a < c < \infty$, $D$ is a continuation set with bottom scale~$a$ and top
+    scale~$c$, $K = D \without \Int D$, $E$ is a compact subset of~$\R^{\vdim}$ with
+    \begin{displaymath}
+        \R^{\vdim} = \tbcup \{ \trans{\ell z} \lIm E \rIm : z \in \Z^{\vdim} \} \,,
+    \end{displaymath}
+    $f$ is a Daniell integral on~$\ccspace{\R^{\vdim}}$ with $\| f \|(\R^{\vdim}) <
+    \infty$, and
+    \begin{displaymath}
+        m = \textint{}{} 1 \ud f > 0 \,.
+    \end{displaymath}
+
+    Then there exists a Radon measure~$\sigma$ over~$\R^{\vdim} \times \R$ with the
+    following three properties.
+    \begin{enumerate}
+    \item
+        \label{item:ct:contact:sigma}
+        We have $\sigma ( \R^{\vdim} \times \R ) = 1$ and $\spt \sigma \subseteq K \cap ( E
+        \times \R )$.
+    \item
+        \label{item:ct:contact:h}
+        The measure $h = m \, \pp_\# \sigma$ is a Radon measure over~$\R^{\vdim}$ with
+        $h(\R^{\vdim}) = m$ and $\spt h \subseteq E$.
+    \item
+        \label{item:ct:contact:signs}
+        If $(x,s_0) \in \spt \sigma$, then
+        \begin{equation}
+            \label{eq:ct:contact-signs}
+            f_{s_0}(x) - h_{s_0}(x) \ge 0 \,, \quad
+            \textint{s_0}{s} v ( f_v(x) - h_v(x) ) \ud \LM^1 v \ge 0
+            \quad \text{for $s_0 \le s < \infty$} \,.
+        \end{equation}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Let $\psi^+$ and~$\psi^-$ be the measures associated with~$f$;
+    see~\ref{ct:new-conventions}. They are Radon measures with $\psi^+(\R^{\vdim}) +
+    \psi^-(\R^{\vdim}) < \infty$ and $\psi^+(\R^{\vdim}) - \psi^-(\R^{\vdim}) = m$. For $x
+    \in \R^{\vdim}$ and $0 < s < \infty$ let
+    \begin{displaymath}
+        b^+(x,s) = \textint{}{} \Upsilon_s(x-y) \ud \psi^+ y \,, \quad
+        b^-(x,s) = \textint{}{} \Upsilon_s(x-y) \ud \psi^- y \,.
+    \end{displaymath}
+    By \ref{ct:new-kernel}\ref{item:ct:kernel:class}
+    and~\ref{ct:new-potential}\ref{item:ct:pot:class} the functions $\Upsilon$, $b^+$,
+    and~$b^-$ are continuous on $\R^{\vdim} \times \{ s : 0 < s < \infty \}$. Hence the
+    functions $u : \R^{\vdim} \times \R \to \R$ and $g : ( \R^{\vdim} \times \R ) \times (
+    \R^{\vdim} \times \R ) \to \R$ defined by
+    \begin{gather*}
+        u(x,s) = b^+ ( x, \sup \{ s, a \} ) - b^- ( x, \sup \{ s, a \} ) \,, \\
+        g ( (x,s), (y,t) ) = - m \Upsilon_{\sup \{ s, a \}}(x-y)
+    \end{gather*}
+    for $(x,s), (y,t) \in \R^{\vdim} \times \R$ are continuous. The set $Q = K \cap ( E
+    \times \R )$ is compact by~\ref{ct:new-boundary}\ref{item:ct:bdry:compact}. It is
+    nonempty by~\ref{ct:new-boundary}\ref{item:ct:bdry:vertical}, because $E$~is nonempty.
+    We apply~\ref{ct:new-selfmax} with $X = \R^{\vdim} \times \R$, normed by $| (x,s) | = (
+    |x|^2 + s^2 )^{1/2}$, and with $K$ replaced by~$Q$. We obtain a Radon
+    measure~$\sigma$ over~$\R^{\vdim} \times \R$ with $\sigma ( \R^{\vdim} \times \R ) =
+    1$, $\spt \sigma \subseteq Q$, and
+    \begin{equation}
+        \label{eq:ct:contact:selfmax}
+        u(\zeta) + \textint{}{} g(\zeta,\xi) \ud \sigma \xi
+        = \sup \bigl\{ u(\eta) + \textint{}{} g(\eta,\xi) \ud \sigma \xi : \eta \in Q
+        \bigr\}
+        \quad \text{whenever $\zeta \in \spt \sigma$} \,.
+    \end{equation}
+    This proves~\ref{item:ct:contact:sigma}. Since $\spt \sigma$ is compact and $m > 0$,
+    \ref{ct:new-projection}\ref{item:ct:proj:radon} shows that $h = m \, \pp_\# \sigma$ is
+    a Radon measure over~$\R^{\vdim}$ with $h(\R^{\vdim}) = m$ and $\spt h \subseteq \pp \lIm
+    \spt \sigma \rIm \subseteq E$. This proves~\ref{item:ct:contact:h}.
+
+    We define
+    \begin{displaymath}
+        b(x,s) = b^+(x,s) - b^-(x,s) - \textint{}{} \Upsilon_s(x-y) \ud h y
+        \quad \text{for $x \in \R^{\vdim}$ and $0 < s < \infty$} \,.
+    \end{displaymath}
+    Applying~\ref{ct:new-potential} to the measures $\psi^+$, $\psi^-$, and~$h$, and using
+    $\psi^+(\R^{\vdim}) - \psi^-(\R^{\vdim}) - h(\R^{\vdim}) = 0$
+    and~\ref{ct:new-smoothing-def}, we see that $b$~is periodic and of class~$(2,1)$ and
+    that
+    \begin{equation}
+        \label{eq:ct:potential-derivative}
+        \partial_s b_s(x) = - s ( f_s(x) - h_s(x) ) \,, \quad
+        \ctLap b_s(x) = - ( f_s(x) - h_s(x) ) \,, \quad
+        \partial_s b_s(x) = s \ctLap b_s(x)
+    \end{equation}
+    for $x \in \R^{\vdim}$ and $0 < s < \infty$. If $(x,s) \in \R^{\vdim} \times \R$ and $a
+    \le s$, then \ref{ct:new-projection}\ref{item:ct:proj:integral} yields
+    \begin{displaymath}
+        \textint{}{} g ( (x,s), \xi ) \ud \sigma \xi
+        = - m \textint{}{} \Upsilon_s ( x - \pp(\xi) ) \ud \sigma \xi
+        = - \textint{}{} \Upsilon_s(x-y) \ud h y \,,
+    \end{displaymath}
+    hence
+    \begin{equation}
+        \label{eq:ct:contact:agree}
+        b(x,s) = u(x,s) + \textint{}{} g ( (x,s), \xi ) \ud \sigma \xi
+        \quad \text{whenever $(x,s) \in \R^{\vdim} \times \R$ and $a \le s$} \,.
+    \end{equation}
+    Since $Q \subseteq K \subseteq \R^{\vdim} \times \{ s : a \le s < \infty \}$, we infer
+    from \eqref{eq:ct:contact:selfmax} and~\eqref{eq:ct:contact:agree} that
+    \begin{equation}
+        \label{eq:ct:contact:max}
+        b(\zeta) = \sup b \lIm Q \rIm \quad \text{whenever $\zeta \in \spt \sigma$} \,.
+    \end{equation}
+
+    If $(x,s) \in K$, then there exists $z \in \Z^{\vdim}$ with $x - \ell z \in E$; then
+    $(x - \ell z, s) \in Q$ and $b(x - \ell z, s) = b(x,s)$, because $K$ and~$b$ are
+    periodic. Hence $\sup b \lIm K \rIm = \sup b \lIm Q \rIm$. By
+    \eqref{eq:ct:potential-derivative} the function~$b$ satisfies the hypotheses
+    of~\ref{ct:new-maximum}. Therefore
+    \begin{equation}
+        \label{eq:ct:contact:global}
+        b(x,s) \le \sup b \lIm Q \rIm \quad \text{for $(x,s) \in D$} \,.
+    \end{equation}
+
+    Suppose $(x,s_0) \in \spt \sigma$. Then $(x,s_0) \in D$ and $a \le s_0$. If $s_0 \le s <
+    \infty$, then $(x,s) \in D$ by~\ref{ct:new-continuation}\ref{item:ct:cont:upward}, and
+    \eqref{eq:ct:contact:global} and~\eqref{eq:ct:contact:max} give
+    \begin{equation}
+        \label{eq:ct:contact:vertical}
+        b(x,s) \le b(x,s_0) \quad \text{for $s_0 \le s < \infty$} \,.
+    \end{equation}
+    The function $[ v \mapsto b(x,v) ]$ is of class~$1$ on $\{ v : 0 < v < \infty \}$.
+    Hence \cite[2.2.7, 2.9.20]{Federer1969}, \eqref{eq:ct:potential-derivative},
+    and~\eqref{eq:ct:contact:vertical} yield
+    \begin{displaymath}
+        \textint{s_0}{s} v ( f_v(x) - h_v(x) ) \ud \LM^1 v = b(x,s_0) - b(x,s) \ge 0
+        \quad \text{for $s_0 \le s < \infty$} \,.
+    \end{displaymath}
+    Moreover \eqref{eq:ct:contact:vertical} and~\eqref{eq:ct:potential-derivative} give
+    \begin{displaymath}
+        - s_0 ( f_{s_0}(x) - h_{s_0}(x) ) = \partial_s b_{s_0}(x)
+        = \lim_{s \to s_0+} ( s - s_0 )^{-1} ( b(x,s) - b(x,s_0) ) \le 0 \,.
+    \end{displaymath}
+    Since $s_0 > 0$, this proves~\eqref{eq:ct:contact-signs}.
+\end{proof}
+
+\begin{remark}
+    \label{ct:new-comments}
+    Lemma~\ref{ct:contact} is~\cite[Lemma~4.1]{OpenAI2026} in the formalism
+    of~\ref{ct:new-conventions}; no error was found in the statement of the manuscript. The
+    second integral in~\cite[(4.2)]{OpenAI2026} is written there with the integrand $v^2 (
+    f - h )_v(x)$ and the measure $\ud \log v$; this is the integral
+    in~\ref{ct:contact}\eqref{eq:ct:contact-signs}. The measure~$m \sigma$ is the contact
+    measure of~\cite[section~5.1]{OpenAI2026}, where it is denoted by~$\widehat{h}$ with the
+    bottom scale as an index; we have $m \sigma(A) \le h ( \pp \lIm A \rIm )$ for $A
+    \subseteq \R^{\vdim} \times \R$ by~\ref{ct:new-projection}\ref{item:ct:proj:outer}. The following points differ from
+    the manuscript.
+
+    The torus is the quotient of~$\R^{\vdim}$ by the cubic lattice of period~$\ell$, and it
+    is represented by periodic objects. The probability measure of the manuscript on its
+    compact entrance boundary corresponds to the measure~$\sigma$ on the compact set $K
+    \cap ( E \times \R )$; the compact set~$E$ is an additional datum. Since the Gaussian
+    averages are periodic, the inequalities \ref{ct:contact}\eqref{eq:ct:contact-signs} hold
+    also at $(x + \ell z, s_0)$ whenever $(x,s_0) \in \spt \sigma$ and $z \in \Z^{\vdim}$.
+
+    The potential is defined by means of the kernel~$\Upsilon$ and not by a Fourier
+    series; see~\ref{ct:mr:potential}. The manuscript asserts that the potential is smooth.
+    It is shown here to be of class~$(2,1)$ on $\R^{\vdim} \times \{ s : 0 < s < \infty \}$,
+    which is what the maximum principle and the integration along verticals require. The
+    equations \ref{ct:contact}\eqref{eq:ct:potential-derivative} correspond
+    to~\cite[(4.3)]{OpenAI2026}, because the derivative with respect to~$\log s$ is $s
+    \partial_s$ and the derivative with respect to $t = s^2/2$ is $s^{-1} \partial_s$.
+
+    The manuscript derives the uniform convergence of the potentials of weakly convergent
+    probability measures from an approximation of the kernel by finite sums of products of
+    continuous functions, and it obtains~\cite[(4.4)]{OpenAI2026} by exhausting the
+    complement of the set of maximisers by compact sets. In the proofs
+    of \ref{ct:new-weak-uniform} and~\ref{ct:new-selfmax} these arguments are replaced by
+    the uniform continuity of the kernel on a compact set, finite nets, and a comparison at
+    one point of the support.
+
+    The manuscript states that the entrance boundary includes bottom points, current hits,
+    and vertical sides below an equality at a larger scale. The statements proved here, which
+    are those used in the later sections, are the following. The points of~$D$ at the bottom
+    scale belong to~$K$, by~\ref{ct:new-boundary}\ref{item:ct:bdry:bottom}. Every point
+    of~$K$ above the bottom scale is a current hit or lies below an equality at a larger
+    scale, by \ref{ct:new-mesh}\ref{item:ct:mesh:boundary}
+    and~\ref{ct:new-continuous}\ref{item:ct:cts:event}. A~current hit with strict inequality
+    belongs to~$K$, by~\ref{ct:new-mesh}\ref{item:ct:mesh:hit}. A~point of~$D$ above the
+    bottom scale which lies below an equality at a larger scale need not belong to~$K$: if
+    the function~$q$ of~\ref{ct:new-continuous} is constant and equal to~$\lambda$, then $D =
+    \R^{\vdim} \times \{ s : a \le s < \infty \}$ and $K = \R^{\vdim} \times \{ a \}$.
+
+    The manuscript justifies the closedness of the continuation set with tests continuous
+    in the scale by the strictness of the tests near the top scale. By
+    \ref{ct:new-continuous}\ref{item:ct:cts:set} the inequality $q(x,c) \le \lambda$
+    suffices; the strict inequality is needed only
+    for~\ref{ct:new-continuous}\ref{item:ct:cts:strict}.
+
+    The manuscript treats a maximum below the artificial top scale and a maximum at the
+    artificial top scale separately. In the proof of~\ref{ct:new-maximum} both cases are
+    covered by the comparison with smaller scales at the same point.
+\end{remark}

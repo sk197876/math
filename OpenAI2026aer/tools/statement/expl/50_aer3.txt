@@ -1,0 +1,341 @@
+
+@@ OpenAI2026aer.SignedCurved :: aer_theorem_3_1_curved
+> Theorem aer_theorem_3_1_curved q :
+The curved case of~\cite[Theorem~3.1]{OpenAI2026aer}, the signed excess estimate, in the form with
+an~arbitrary ball in an~inherited chart. The section fixes natural numbers $n$, $m$, $j$ and real
+numbers $k$ and~$\kappa$ with $0 < m \le n$, $j \ge 2$, $k > 0$ and $\kappa > 0$; the proof uses
+these hypotheses `md`, `jp`, `kp` and `ep`, so they become hypotheses of the theorem when the
+section closes. Here $n$ is the ambient dimension, $m+n$ in the manuscript; $j$ is the class of
+the reference manifold and of its chart; $k$ is the bound~$\varkappa$ on the curvature of the
+reference and on the derivatives of the chart; and $\kappa$ is the exponent
+of~\cite[(3.3)]{OpenAI2026aer}. The constants depend only on these numbers and on~$q$, as $C_Q$
+and~$T_0$ in the manuscript. The flat case of the manuscript, with $\Lambda = 0$ and without the
+second condition of~\cite[(3.3)]{OpenAI2026aer}, is not part of this theorem.
+
+> (0 < q)%N ->
+The integer~$q$, the reference count~$Q$ of the manuscript, is positive.
+
+> exists C t0,
+There are real numbers $C$ and~$t_0$, the constant~$C_Q$ and the threshold~$T_0$ of the
+manuscript,
+
+> [ /\ 1 <= C, 1 < t0 & interior q C t0 ].
+such that $1 \le C$, $1 < t_0$, and the estimate `aer_contact_signed_interior` holds in the curved
+case with the class~$j$, the count~$q$, the bound~$k$, the exponent~$\kappa$ and the
+constants $C$ and~$t_0$. The abbreviation \rc{interior d} stands for `aer_contact_signed_interior`
+with the flag \rc{curved} equal to \rc{true}. Thus, for every admissible reference, varifold, chart
+and ball and every $t \ge t_0$ satisfying the smallness conditions, the weighted integral of $L -
+C \Lambda$ is at most $\exp(-F_q(t)) \, e^{-t} \, l^m$, the conclusion~\cite[(3.4)]{OpenAI2026aer}
+in physical units.
+
+@@ OpenAI2026aer.ContactInterior :: aer_contact_interior_metric
+> Definition aer_contact_interior_metric
+A~bound on the metric of a~chart~$\psi$ with domain~$A$: at $z \in A$ the differential
+of~$\psi$ changes lengths by a~factor between $1 - k|z|$ and $1 + k|z|$. It expresses on vectors
+the normalisation of the base coordinates at the centre of the original chart
+in~\cite[section~2]{OpenAI2026aer}, the bound $\| \mathsf{C}(x) - \id{\R^m} \| \le \varkappa |x|$
+for the square root~$\mathsf{C}(x)$ of the metric; the centre~$0$ need not belong to~$A$. Here
+$\R^m$ is the space of the base coordinates and $\R^n$ the ambient space.
+
+> (A : set Y)
+The set~$A$ is a~subset of~$\R^m$, the domain of the chart.
+
+> (psi : T -> E)
+The map~$\psi$ maps $\R^m$ into~$\R^n$.
+
+> (k : R) :=
+The number~$k$ is real, the bound~$\varkappa$; the value is a~proposition.
+
+> forall z, A z -> exists M : Hom T E,
+> has_norm_differential NT N A psi z M /\
+> forall u, `|N (M u)-NT u| <= k*NT z*NT u.
+For every $z \in A$ there is $M \in \Hom(\R^m,\R^n)$ such that $M = \uD \psi(z)$, the
+differential of~$\psi$ on~$A$ at~$z$ (`has_norm_differential`), and
+\begin{displaymath}
+    \bigl| |M(u)| - |u| \bigr| \le k \, |z| \, |u| \quad \text{for $u \in \R^m$} \,.
+\end{displaymath}
+
+@@ OpenAI2026aer.ContactInterior :: aer_contact_interior_reference
+> Definition aer_contact_interior_reference
+A~comparison of the differentials of a~chart~$\psi$ with one fixed linear isometry~$I$:
+$\| \uD \psi(z) - I \| \le k |z|$ for $z \in A$. It refers to the centre~$0$ of the chart, at which
+the manuscript normalises the base coordinates~\cite[section~2]{OpenAI2026aer}, without requiring
+$0 \in A$, so that it persists when the chart is restricted to a~subset of~$A$. If $0 \in A$, then
+the condition at $z = 0$ forces $I = \uD \psi(0)$.
+
+> (A : set Y)
+The set~$A$ is a~subset of~$\R^m$, the domain of the chart.
+
+> (psi : T -> E)
+The map~$\psi$ maps $\R^m$ into~$\R^n$.
+
+> (k : R) :=
+The number~$k$ is real, the bound~$\varkappa$; the value is a~proposition.
+
+> exists I : Hom T E, (forall v, N (I v) = NT v) /\
+> forall z, A z -> exists M : Hom T E,
+> has_norm_differential NT N A psi z M /\
+> forall u, N (M u-I u) <= k*NT z*NT u.
+There is $I \in \Hom(\R^m,\R^n)$ with $|I(v)| = |v|$ for $v \in \R^m$ such that for every $z \in
+A$ the differential $M = \uD \psi(z)$ of~$\psi$ on~$A$ at~$z$ (`has_norm_differential`) satisfies
+\begin{displaymath}
+    |M(u) - I(u)| \le k \, |z| \, |u| \quad \text{for $u \in \R^m$} \,.
+\end{displaymath}
+
+@@ OpenAI2026aer.ContactInterior :: aer_contact_signed_interior
+> Definition aer_contact_signed_interior
+The conclusion of~\cite[Theorem~3.1]{OpenAI2026aer} for given constants $C$ and~$t_0$, in the form
+with a~ball $\cball{y}{4l}$ inside the ball $\cball{0}{4p_0}$ of an~inherited chart of
+scale~$p_0$, which covers the interior rescaling in the inherited frames admitted by the
+manuscript. For every reference manifold~$S$ in a~tube~$U$, stationary integral varifold~$V$ in~$U$,
+chart $(\varphi,\psi)$ of~$S$ with the bounds of the setting of~\cite[section~2]{OpenAI2026aer},
+and such a~ball, the estimate `aer_inward_signed_estimate` holds with the base measures $\nu$,
+$D$, $\Lambda$ of~\cite[(2.5)]{OpenAI2026aer}, the variation measure~$\sigma$ of~$M$ in the
+coordinates, and $\gamma = p_0 + b$ in place of $l + \sup |z_{\mathrm{phys}}|$
+in~\cite[(3.3)]{OpenAI2026aer}. Here $n$ is the ambient dimension and $m$ the dimension of the
+varifold; the ball has physical radius~$l$.
+
+> (curved : bool)
+The flag `curved` selects the curved case, in which the weight~$\lambda$ of `aer_tube_weight` is
+used, or the flat case, in which $\lambda = 0$ and the reference tensor~$\Xi$ vanishes.
+
+> (j Q : nat)
+The number~$j$ is the class of the reference manifold and of the chart, and $Q$ is the reference
+count of the manuscript.
+
+> (k kappa C t0 : R) :=
+The real numbers are the bound $k = \varkappa$ on the curvature and on the chart, the
+exponent~$\kappa$ of~\cite[(3.3)]{OpenAI2026aer}, the constant~$C$ and the threshold~$t_0$; the
+value is a~proposition.
+
+> forall (S U W : set X) (A K : set Y) (phi : E -> T) (psi : T -> E)
+> (tube : @aer_nearest_tube R n m S U k) (Xi : E -> J) (D : E -> H)
+> (V : set (bundle U) -> \bar R) (P : E -> H)
+> (sigma : set Y -> \bar R) (p0 b : R) (y : Y) (l : R),
+The proposition concerns all sets $S, U, W \subseteq \R^n$ and $A, K \subseteq \R^m$, maps
+$\varphi : \R^n \to \R^m$ and $\psi : \R^m \to \R^n$, proofs `tube` that $S$, $U$ and~$k$ satisfy
+the tube hypotheses `aer_nearest_tube`, maps $\Xi : \R^n \to \Hom(\R^n,\Hom(\R^n,\R^n))$ and $D,
+P : \R^n \to \Hom(\R^n,\R^n)$, functions~$V$ on the subsets of $U \times \pgrass{n}{m}$
+and~$\sigma$ on the subsets of~$\R^m$, real numbers $p_0$, $b$, $l$ and points $y \in \R^m$.
+
+> @is_euclidean_submanifold R n m j S ->
+The set~$S$ is an~$m$~dimensional submanifold of~$\R^n$ of class~$j$.
+
+> aer_selection_tube k S Xi D curved V P ->
+The standing hypotheses `aer_selection_tube` hold: $S$ is of class~$3$, $\Xi$ is the second
+fundamental form of~$S$ extended by zero and $D$ the tangential derivative of its trace, $\Xi = 0$
+on~$S$ in the flat case, $\| \uD \Xi \| \le k^2$ along~$S$, $V \in \IVar{m}(U)$ with
+$\|\delta V\|(U) = 0$, the support of~$\|V\|$ is proper over~$S$, and the nearest point
+projection is of class~$1$ on~$U$ with differential~$P$.
+
+> is_norm_coordinate_system GN GT S W A phi psi 2%N ->
+The pair $(\varphi,\psi)$ is a~chart of~$S$ of class~$2$ in the sense
+of~\cite[3.1.19(4)]{Federer1969} (`is_norm_coordinate_system`): $\varphi$ is of class~$2$ on~$W$
+with values in~$A$, $\psi$ is of class~$2$ on~$A$, $\psi[A] = S \cap W$, and $\varphi(\psi(u)) =
+u$ for $u \in A$.
+
+> open W -> open A -> is_inner_convex A -> psi @` A = S ->
+The sets $W$ and~$A$ are open, $A$ is convex (`is_inner_convex`), and $\psi[A] = S$.
+
+> compact K -> K `<=` A ->
+The set~$K$ is compact and contained in~$A$.
+
+> norm_class GT GN A psi j -> cls A psi j k ->
+The map~$\psi$ is of class~$j$ on~$A$ (`norm_class`), and $\| \uD^i \psi(z) \| \le k^{i-1}$ at
+the points~$z$ of~$A$ for $i = 2, \ldots, j$ (`aer_inward_derivatives`, with the norm of
+multilinear maps); these are the fixed bounds on the chart through the order~$j$.
+
+> aer_contact_interior_reference A psi k ->
+The differentials of~$\psi$ differ from one linear isometry~$I$ by at most $k |z|$ in norm, by
+`aer_contact_interior_reference`.
+
+> aer_contact_interior_metric A psi k ->
+The differentials of~$\psi$ change lengths by a~factor between $1 - k|z|$ and $1 + k|z|$, by
+`aer_contact_interior_metric`.
+
+> aer_inward_normal_gauge S A psi j k ->
+There is an~orthonormal frame of the normal spaces of~$S$ over the chart, of class $j-2$, whose
+differential is bounded by~$k$ and whose connection is bounded by $k^2 |z|$, as required by
+`aer_inward_normal_gauge`.
+
+> aer_chart_variation S V K phi psi Q sigma ->
+The function~$\sigma$ is the variation measure~$\|M\|$ in the coordinates: by
+`aer_chart_variation`, it is the total variation measure of the functional $[ f \mapsto
+\textint{}{} f \ud \varphi_\# ( \nu \restrict \psi[K] ) - Q \textint{}{} f \ud \varphi_\# (
+\HM^m \restrict \psi[K] ) ]$ on the continuous functions with compact support on~$\R^m$, where
+$\nu = \pi_\# \|V\|$.
+
+> 0 <= b ->
+The number~$b$ is nonnegative.
+
+> (forall x, U x -> measure_support (@local_varifold_weight R n m U V) x ->
+> N (x-point S x) <= b) ->
+The height of the support is at most~$b$: $|x - \pi(x)| \le b$ for $x \in U \cap \spt \|V\|$,
+where `point S` is the nearest point projection $\pi = \npp{\Clos S}$ of~\cite[4.1]{Federer1959}.
+
+> l <= p0 -> cb y (4* l) `<=` cb 0 (4* p0) ->
+The radius satisfies $l \le p_0$, and $\cball{y}{4l} \subseteq \cball{0}{4p_0}$ in~$\R^m$; thus
+the ball lies in the region of scale~$p_0$ about the centre~$0$ of the original chart.
+
+> let F := fun v : bundle U => point S (pt (set_val v)) in
+The map~$F$ is $[ (q,T) \mapsto \pi(q) ]$ on $U \times \pgrass{n}{m}$.
+
+> let proj := fun w : bundle U -> R =>
+> measure_pushforward F (measure_with_density V (real_total_integrand w)) in
+For a~real function~$w$ on $U \times \pgrass{n}{m}$, $\mathrm{proj}(w) = F_\# ( V \restrict w )$
+is the image under~$F$ of the measure with density~$w$ with respect to~$V$.
+
+> let nu := measure_pushforward (point S) (@local_varifold_weight R n m U V) in
+The measure~$\nu$ is $\pi_\# \|V\|$.
+
+> @aer_inward_signed_estimate R m n S nu Ha (proj (aer_tube_tilt tube))
+> (proj (@aer_tube_weight R n m S U Xi D curved)) sigma phi psi K Q
+> k kappa C t0 y l (p0+b).
+Conclusion: the estimate `aer_inward_signed_estimate` holds for the reference~$S$, the
+measures~$\nu$ and~$\HM^m$, $D = \mathrm{proj}(e)$ with the tilt~$e$ of `aer_tube_tilt`, $\Lambda =
+\mathrm{proj}(\lambda)$ with the weight~$\lambda$ of `aer_tube_weight`, the variation~$\sigma$ in
+the coordinates, the chart $(\varphi,\psi)$, the compact set~$K$, the count~$Q$, the numbers $k$,
+$\kappa$, $C$, $t_0$, the ball of centre~$y$ and radius~$l$, and $\gamma = p_0 + b$.
+
+@@ OpenAI2026aer.ContactSignedCentre :: aer_contact_signed_centre
+> Definition aer_contact_signed_centre
+The conclusion of~\cite[Theorem~3.1]{OpenAI2026aer} for given constants $C$ and~$t_0$, in the
+centred form of the manuscript: the ball is $\cball{0}{4l}$ about the centre of the chart, the
+differential of the chart at~$0$ is a~linear isometry, and $\gamma = l + b$ with an~upper
+bound~$b$ of the heights on the support, the number $l + \sup |z_{\mathrm{phys}}|$
+of~\cite[(3.3)]{OpenAI2026aer}. The form with a~general ball in an~inherited chart is
+`aer_contact_signed_interior`. Here $n$ is the ambient dimension and $m$ the dimension of the
+varifold.
+
+> (curved : bool)
+The flag `curved` selects the curved case, in which the weight~$\lambda$ of `aer_tube_weight` is
+used, or the flat case, in which $\lambda = 0$ and the reference tensor~$\Xi$ vanishes.
+
+> (j Q : nat)
+The number~$j$ is the class of the reference manifold and of the chart, and $Q$ is the reference
+count of the manuscript.
+
+> (k kappa C t0 : R) :=
+The real numbers are the bound $k = \varkappa$ on the curvature and on the chart, the
+exponent~$\kappa$ of~\cite[(3.3)]{OpenAI2026aer}, the constant~$C$ and the threshold~$t_0$; the
+value is a~proposition.
+
+> forall (S U W : set X) (A K : set Y) (phi : E -> T) (psi : T -> E)
+> (tube : @aer_nearest_tube R n m S U k) (Xi : E -> J) (D : E -> H)
+> (V : set (bundle U) -> \bar R) (P : E -> H)
+> (sigma : set Y -> \bar R) (l b : R),
+The proposition concerns all sets $S, U, W \subseteq \R^n$ and $A, K \subseteq \R^m$, maps
+$\varphi : \R^n \to \R^m$ and $\psi : \R^m \to \R^n$, proofs `tube` that $S$, $U$ and~$k$ satisfy
+the tube hypotheses `aer_nearest_tube`, maps $\Xi : \R^n \to \Hom(\R^n,\Hom(\R^n,\R^n))$ and $D,
+P : \R^n \to \Hom(\R^n,\R^n)$, functions~$V$ on the subsets of $U \times \pgrass{n}{m}$
+and~$\sigma$ on the subsets of~$\R^m$, and real numbers $l$ and~$b$.
+
+> @is_euclidean_submanifold R n m j S ->
+The set~$S$ is an~$m$~dimensional submanifold of~$\R^n$ of class~$j$.
+
+> aer_selection_tube k S Xi D curved V P ->
+The standing hypotheses `aer_selection_tube` hold: $S$ is of class~$3$, $\Xi$ is the second
+fundamental form of~$S$ extended by zero and $D$ the tangential derivative of its trace, $\Xi = 0$
+on~$S$ in the flat case, $\| \uD \Xi \| \le k^2$ along~$S$, $V \in \IVar{m}(U)$ with
+$\|\delta V\|(U) = 0$, the support of~$\|V\|$ is proper over~$S$, and the nearest point
+projection is of class~$1$ on~$U$ with differential~$P$.
+
+> is_norm_coordinate_system GN GT S W A phi psi 2%N ->
+The pair $(\varphi,\psi)$ is a~chart of~$S$ of class~$2$ in the sense
+of~\cite[3.1.19(4)]{Federer1969} (`is_norm_coordinate_system`): $\varphi$ is of class~$2$ on~$W$
+with values in~$A$, $\psi$ is of class~$2$ on~$A$, $\psi[A] = S \cap W$, and $\varphi(\psi(u)) =
+u$ for $u \in A$.
+
+> open W -> open A -> is_inner_convex A -> psi @` A = S ->
+The sets $W$ and~$A$ are open, $A$ is convex (`is_inner_convex`), and $\psi[A] = S$.
+
+> compact K -> K `<=` A ->
+The set~$K$ is compact and contained in~$A$.
+
+> norm_class GT GN A psi j -> cls A psi j k ->
+The map~$\psi$ is of class~$j$ on~$A$ (`norm_class`), and $\| \uD^i \psi(z) \| \le k^{i-1}$ at
+the points~$z$ of~$A$ for $i = 2, \ldots, j$ (`aer_inward_derivatives`); the bounds on the chart
+start at the second derivative.
+
+> (exists M : Hom T E, has_norm_differential NT N A psi 0 M /\
+> forall v, N (M v) = NT v) ->
+The differential $M = \uD \psi(0)$ of~$\psi$ on~$A$ at the centre~$0$ is a~linear isometry: $|M(v)|
+= |v|$ for $v \in \R^m$.
+
+> aer_inward_normal_gauge S A psi j k ->
+There is an~orthonormal frame of the normal spaces of~$S$ over the chart, of class $j-2$, whose
+differential is bounded by~$k$ and whose connection is bounded by $k^2 |z|$, as required by
+`aer_inward_normal_gauge`.
+
+> aer_chart_variation S V K phi psi Q sigma ->
+The function~$\sigma$ is the variation measure~$\|M\|$ in the coordinates: by
+`aer_chart_variation`, it is the total variation measure of the functional $[ f \mapsto
+\textint{}{} f \ud \varphi_\# ( \nu \restrict \psi[K] ) - Q \textint{}{} f \ud \varphi_\# (
+\HM^m \restrict \psi[K] ) ]$ on the continuous functions with compact support on~$\R^m$, where
+$\nu = \pi_\# \|V\|$.
+
+> 0 <= b ->
+The number~$b$ is nonnegative.
+
+> (forall x, U x -> measure_support (@local_varifold_weight R n m U V) x ->
+> N (x-point S x) <= b) ->
+The height of the support is at most~$b$: $|x - \pi(x)| \le b$ for $x \in U \cap \spt \|V\|$,
+where `point S` is the nearest point projection $\pi = \npp{\Clos S}$ of~\cite[4.1]{Federer1959}.
+
+> let F := fun v : bundle U => point S (pt (set_val v)) in
+The map~$F$ is $[ (q,T) \mapsto \pi(q) ]$ on $U \times \pgrass{n}{m}$.
+
+> let proj := fun w : bundle U -> R =>
+> measure_pushforward F (measure_with_density V (real_total_integrand w)) in
+For a~real function~$w$ on $U \times \pgrass{n}{m}$, $\mathrm{proj}(w) = F_\# ( V \restrict w )$
+is the image under~$F$ of the measure with density~$w$ with respect to~$V$.
+
+> let nu := measure_pushforward (point S) (@local_varifold_weight R n m U V) in
+The measure~$\nu$ is $\pi_\# \|V\|$.
+
+> @aer_inward_signed_estimate R m n S nu Ha (proj (aer_tube_tilt tube))
+> (proj (@aer_tube_weight R n m S U Xi D curved)) sigma phi psi K Q
+> k kappa C t0 0 l (l+b).
+Conclusion: the estimate `aer_inward_signed_estimate` holds for the reference~$S$, the
+measures~$\nu$ and~$\HM^m$, $D = \mathrm{proj}(e)$ with the tilt~$e$ of `aer_tube_tilt`, $\Lambda =
+\mathrm{proj}(\lambda)$ with the weight~$\lambda$ of `aer_tube_weight`, the variation~$\sigma$ in
+the coordinates, the chart $(\varphi,\psi)$, the compact set~$K$, the count~$Q$, the numbers $k$,
+$\kappa$, $C$, $t_0$, the ball of centre~$0$ and radius~$l$, and $\gamma = l + b$.
+
+@@ OpenAI2026aer.InwardSignedEstimate :: aer_inward_signed_estimate
+> Definition aer_inward_signed_estimate :=
+> 0 < l -> cell `<=` K ->
+> forall t : R, t0 <= t ->
+> (tau <= (E (-t)* l^+m)%:E)%E ->
+> (varkappa = 0 \/ gamma <= E (-(kappa*t))) ->
+> forall (w : Y -> R) (a b : R),
+> aer_inward_signed_weight z l w ->
+> action (back w) a -> int Lambda (back w) b ->
+> a-C*b <= E (-rate Q t)*E (-t)* l^+m.
+The conclusion~\cite[(3.4)]{OpenAI2026aer} of~\cite[Theorem~3.1]{OpenAI2026aer} on a~ball of the
+base, in physical units, for given constants $C$ and~$t_0$. The section fixes $S \subseteq \R^n$;
+functions $\nu$, $H$, $D$, $\Lambda$ on the subsets of~$\R^n$ and~$\rho$ on the subsets of~$\R^m$;
+maps $\varphi : \R^n \to \R^m$ and $\psi : \R^m \to \R^n$; a~set $K \subseteq \R^m$; the
+integer~$Q$; real numbers $\varkappa$, $\kappa$, $C$, $t_0$, $l$, $\gamma$; and a~point $z \in
+\R^m$. The abbreviations are $\mathrm{cell} = \cball{z}{4l}$, $\mathrm{patch} =
+\psi[\cball{z}{4l}]$ and
+\begin{displaymath}
+    \tau = \rho(\cball{z}{4l}) + D(\psi[\cball{z}{4l}]) + \Lambda(\psi[\cball{z}{4l}]) \,.
+\end{displaymath}
+The proposition states: if $l > 0$ and $\cball{z}{4l} \subseteq K$, then for every $t \ge t_0$
+with $\tau \le e^{-t} l^m$ and with $\varkappa = 0$ or $\gamma \le e^{-\kappa t}$, for every
+function $w : \R^m \to \R$ with the properties of `aer_inward_signed_weight` ($0 \le w \le 1$,
+$\Lip w \le 1/l$, and $w(x) = 0$ whenever $|x - z| \ge l$), and all real numbers $a$ and~$b$ with
+$a = L(\tilde{w})$ and $b = \textint{}{} \tilde{w} \ud \Lambda$,
+\begin{displaymath}
+    a - C b \le \exp ( - F_Q(t) ) \, e^{-t} \, l^m \,.
+\end{displaymath}
+Here $\tilde{w}$ is the function `aer_chart_lift`, equal to $w \circ \varphi$ on $\psi[K]$ and
+to~$0$ elsewhere; $L(f) = 2 \bigl( \textint{}{} f \ud \nu - Q \textint{S}{} f \ud H \bigr) -
+\textint{}{} f \ud D$ is the functional of `aer_corrected_excess`, the functional $L = 2M - D$
+of~\cite[(2.5)]{OpenAI2026aer}; and $F_Q(t) = \exp_{2Q} \bigl( (\log_{2Q} t)^{1/2} \bigr)$ is the
+rate `aer_signed_rate` of~\cite[(3.1)]{OpenAI2026aer}. The value $e^{-t}$ is the number~$d$ of the
+manuscript. In the applications $H = \HM^m$ and $\rho$ is the variation measure of~$M$ in the
+coordinates, so that $\tau$ is the measure $\tau = \|M\| + D + \Lambda$ of the patch; the case
+$\varkappa = 0$ is that of a~flat reference, in which the condition on~$\gamma$ is omitted.
+

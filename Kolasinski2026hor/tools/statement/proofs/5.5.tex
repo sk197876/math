@@ -1,0 +1,17 @@
+%% proof: 5.5
+%% decls: MK2.GraphTiltComparison :: mk2_5_5_graph_tilt
+The Rocq proof does not separate the case $a = c$. It applies~\ref{@mk2_5_4_height_comparison@}
+with $c$ the nearest point $\npp{\Sigma}(a)$ and $b = f(p(a))$. The membership $p(b) \in W$ is
+obtained from $|p(b) - p(c)| = |p(a-c)| \leq |a-c|$, using $|p(z)| \leq |z|$ for $z \in \R^n$ instead
+of the sharper first display. At $u = p(c)$ and $u = p(b)$, the proof uses $p \circ \uD f(u) =
+\mathbf 1_{\R^d}$ (`mk2_5_2_original_graph_derivative_bound`) and $\Tan(\Sigma,f(u)) = \im \uD
+f(u)$ (`mk2_graph_section_tangent`); the orthogonal projections onto these images are constructed
+by `mk2_injective_range_projector`.
+
+The second inequality of the chain is `mk2_5_5_graph_projection_gap`. It
+uses~\cite[8.9(3)]{Allard1972} from the Allard library, as the manuscript does. In place
+of~(1), with its normalisation $|\uD f(u)v| = 1$, it writes $\project{\Tan(\Sigma,c)}(z) = \uD
+f(p(c))(v)$ with $|v| \leq |z|$ for $z \in \R^n$, and estimates the normal component of
+$(\uD f(p(c)) - \uD f(p(b)))(v)$. The third inequality is the Lipschitz hypothesis on $\uD f|W$
+with $|p(c) - p(b)| \leq |b-c|$. The last one comes from~\ref{@mk2_5_4_height_comparison@} and
+$\dist(a,\Sigma) = |a - c|$. The first is the triangle inequality for the operator norm.

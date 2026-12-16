@@ -1,0 +1,26 @@
+%% proof: 9.6
+%% decls: MK2.DecayStationaryMass :: mk2_9_6_stationary_mass_lower, MK2.DecayStationaryMass :: mk2_9_6_support_density_lower, MK2.DecayLocalGoodPoints :: mk2_9_6_local_good_points, MK2.DecayTranslation :: mk2_9_6_translate_stationary_similarity, MK2.DecayTranslation :: mk2_9_6_translate_tangent_cone, MK2.DecayGoodPointScale :: mk2_9_6_centered_setup_scale
+The inequality~(4) is~\ref{@mk2_9_6_stationary_mass_lower@}, from the monotonicity
+of~\cite[5.1]{Allard1972} formalised in the Allard1972 subproject
+(`allard_monotonicity_density`). The bound~(5), \ref{@mk2_9_6_support_density_lower@}, follows the
+manuscript.
+
+The equation~(6), \ref{@mk2_9_6_local_good_points@}, is proved on relatively compact open subsets
+of~$U$, for the part of~$V$ over a compact set (`allard_local_base_cut`); the good points of
+these parts are transferred back to~$V$. On such a part, `mk2_9_6_good_points_on_finite_cut`
+proves~(2) as the manuscript does: the density, read on its strata of positive integer values as
+a real valued function, is measurable, since the strata are Borel sets, and hence approximately
+continuous almost everywhere by~\cite[2.9.13]{Federer1969}; at such a point the stratum containing
+it has density one (`mk2_9_6_density_stratum_points`). The Lebesgue points~(8) of the
+Borel tangent map of~\cite[3.5(1)(b)]{Allard1972} come from~\cite[2.9.9]{Federer1969}
+(`mk2_9_6_finite_tangent_lebesgue_points`), and~(3) follows from~(8) as in the manuscript
+(`mk2_9_6_finite_quadratic_tilt_at_lebesgue_point`).
+
+The translation is the image under a similarity with scale one, as in~\cite[3.2(2)]{Allard1972};
+\ref{@mk2_9_6_translate_stationary_similarity@} and~\ref{@mk2_9_6_translate_tangent_cone@} transfer
+integrality, stationarity, densities and tangent cones. The choice of~$r_0$,
+\ref{@mk2_9_6_centered_setup_scale@}, is made for the translated varifold, centred at~$0$. The
+height bound is stated there as $|q(z)| \leq \eta |z|$ for $z \in \spt \|W\| \cap \cball
+0{4r_0}$. It follows from~(12), which is proved with the cone~$K$, (11)
+and~\cite[3.2.16]{Federer1969} in `mk2_9_6_stationary_support_height`. The
+mass bound for the cylinder, from~(10) and~(13), is `mk2_9_6_supported_cylinder_radius`.

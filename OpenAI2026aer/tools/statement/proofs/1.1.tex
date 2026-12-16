@@ -1,0 +1,67 @@
+%% proof: 1.1
+%% decls: OpenAI2026aer.RegularityTheorem :: aer_theorem_1_1
+The displayed proof of \ref{@aer_theorem_1_1@} is the final assembly of the statement proved in
+`aer_theorem_1_1_statement`. It begins with `aer_typical_reduction`, which rewrites the ambient
+dimension $N$ as $m+(N-m)$. Positivity of $N-m$ follows from $m<N$, so it remains to prove the
+result in this decomposed form under the hypothesis `aer_typical_construction`: at every typical
+point one must produce a comparison construction and the centred curved signed estimate at the
+corresponding positive integer multiplicity.
+
+The next reduction, `aer_typical_fitting`, separates that task into the signed-excess step and two
+fitting assertions. For the signed-excess step the displayed script sets
+\begin{displaymath}
+  J=2+(m+3) \,, \qquad
+  \kappa=\frac{1}{8(2J+4)}
+\end{displaymath}
+with the natural sum coerced into the scalar field, and checks $\kappa>0$. Whenever $j\ge4$, $\varkappa>0$, $q>0$, and the curved interior estimate is
+available at every positive integer below $q$, it applies `aer_signed_curved_step`. This supplies
+the induction step of `aer_signed_step` with a fixed $\kappa$ throughout the multiplicity descent.
+The displayed script does not repeat the signed-excess packing argument; `aer_signed_curved_step`
+and its dependencies provide it.
+
+At a typical point with multiplicity $Q$, tangent plane $T$, initial chart and adapted projections,
+the script chooses derivative order $4$ for the fitting interface. The first fit assertion is
+`aer_fit_induction`, formalising the successive minimal fits and their compatibility estimates of
+\cite[Lemma~7.1]{OpenAI2026}. The second is `aer_lemma_7_2_for_centre`, formalising the estimate at a
+failed fit of~\cite[Lemma~7.2]{OpenAI2026}. Inside `aer_typical_fitting`, the auxiliary theorem `aer_fit_from_induction` combines
+these into `aer_glued_fitting`. The characteristic scale is chosen only after the fit order and the
+failed-fit charge; this makes explicit the parameter order on which the gluing argument
+of~\cite[Proposition~7.3]{OpenAI2026} depends.
+
+The signed hypothesis is supplied by `aer_signed_induction_centre`, whose induction uses the same
+curvature bound and the same $\kappa$ at every smaller positive reference count. The resulting
+centred estimate, at order $4$ and multiplicity $Q$, is then passed with the fitting data to
+`aer_glued_reduction`. The glue produces `aer_glued_construction`. Thus `aer_typical_construction`
+holds without making the regularity claim part of the typical-point choice.
+
+The reduction closes through `aer_typical_singular_null`, reached inside `aer_typical_reduction`.
+First, `aer_singular_measure_on_typical_points` shows that removing typical points does not alter
+either the weight or the $\HM^m$ measure of the singular set. Its exceptional-set estimate uses
+`aer_typical_points_ae` for the rectifiable tangent, varifold-tangent, tilt and density-stratum
+conditions. This includes convergence of the tangent planes as well as convergence to the
+multiplicity-$Q$ plane, corresponding to the appeal to the weighted tangent and density theorems and
+to differentiation of the multiplicity sets in the completion of the proof
+of~\cite[Theorem~1.1]{OpenAI2026}.
+
+At every typical point, `aer_glued_point` chooses the initial data supplied by the construction,
+selects a sufficiently small cylinder, and forms the glued comparison graph. The actual argument
+of~\cite[section~8]{OpenAI2026} is then nested in `aer_glued_estimate`: it invokes
+`aer_inward_graph_regularity`, whose proof transfers the graph criterion to geodesic coordinates and
+calls `aer_inward_local_regularity`. These declarations formalise the collar and frequency estimates,
+inward bootstrap and exclusion of positive height of~\cite[Proposition~8.4]{OpenAI2026}. The final support-on-the-centre and constant-multiplicity argument
+then gives membership in `aer_regular_points`. Consequently the intersection of the singular set
+with the typical points is empty, and the preceding null-modification identity gives
+$\HM^m(\operatorname{Sing}V)=0$.
+
+There is a useful difference from the final paragraph of the completion of the proof
+of~\cite[Theorem~1.1]{OpenAI2026}. That paragraph turns a
+weight-null subset of the support into an $\HM^m$-null set by monotonicity at support balls and a
+fivefold disjoint-ball covering. The Rocq route encapsulates this implication in
+`aer_support_weight_null_hausdorff_null`, used by `aer_singular_measure_on_typical_points`.
+After compact exhaustion and restriction of the varifold weight, the formal proof obtains the
+comparison through the lower density bound, Federer's density estimate~\cite[2.10.19(3)]{Federer1969},
+and the comparison of Hausdorff and spherical measures. It therefore proves the same passage for
+support points outside a chosen rectifiable representative, but does not reproduce the explicit
+fivefold covering. The displayed script itself contains only the two preceding reductions and the
+two fitting applications; all the typical-point work and the work of~\cite[section~8]{OpenAI2026}
+are carried by the named auxiliary declarations.

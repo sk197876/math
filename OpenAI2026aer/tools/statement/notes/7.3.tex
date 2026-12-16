@@ -1,0 +1,37 @@
+%% key: OpenAI2026aer.GluedOutput :: aer_glued_construction
+%% item: Proposition 7.3
+\begin{miniremark}
+    In the notation of~\cite[Proposition~7.3]{OpenAI2026}, the predicate \ref{@aer_glued_construction@} has the following meaning. Let $n=m+l$, let $a\in\R^n$ and $U\subseteq\R^n$, and let $V$ be a set function on the Grassmann bundle over $U$ with $\mu=\|V\|$. Let $T$ be a reference $m$-plane with complementary orthogonal projections $p,q$, and fix a multiplicity $Q$ and output order $h$. The predicate asserts that there are positive $\varepsilon,c,u$ such that, for every $0<r\le u$ satisfying `aer_glued_cylinder` with tolerance $\varepsilon$, one can choose an integer $j\ge m+4$, positive $a_0,b_0,M$ with $a_0\le1$, and a failure family $F\subseteq\R^m\times\R$ with the following properties.
+
+    Every $(y,\ell)\in F$ satisfies $|y|+\ell\le r$. The family satisfies `aer_inward_failed_pairs`, so every failure has positive scale and every centre within distance $30\ell$ of its centre has a failed patch with the same constants. If, additionally, `aer_failure_limits` holds for $F$ with enlargement bound $2$, then `aer_glued_comparison` holds. With
+    \begin{displaymath}
+        t(y)=\sup\bigl(\{0\}\cup\{\ell-|x-y|:(x,\ell)\in F\}\bigr),
+    \end{displaymath}
+    this gives an open convex neighbourhood $A$ of $0$ in $\R^m$, a function $f:\R^m\to\R^l$ of class $h+2$ on $A$, and $C>0$ such that $f(0)=0$ and $\uD f(0)=0$. The associated graph is parametrised by $a+\transpose{p}(x)+\transpose{q}(f(x))$. For every $X\in\spt\mu$ in some open ball about $a$,
+    \begin{displaymath}
+        |q(X-a)-f(p(X-a))|\le C\,t(p(X-a))^j .
+    \end{displaymath}
+    For every reference tensor on this graph and every representative $D$ of the tangential derivative of its mean-curvature field, the sum of the mean-curvature norm and the norm of $D$ at a graph point $Y$ is at most $C\,t(p(Y-a))^{2j-4}$.
+
+    The declaration \ref{@aer_glued_reduction@} proves this predicate under its explicit inputs. It assumes $m>0$, $h\ge4$, $\mu$ is a measure and the approximate tangent-plane partial function of $\mu$ at $a$ has value $T$. Its input `aer_glued_fitting` supplies $\varepsilon,c,u$ and, on every sufficiently small admissible cylinder, a family $F$ with $j\ge\max\{m+4,h+4\}$, the separated-pair property and compatible local fits of order $h+2$. The theorem retains those data, possibly decreases $u$ to $\min\{u,1\}$ so that every failure scale is at most $1$, and proves the comparison conclusion whenever `aer_failure_limits` is supplied.
+
+    The declarations `aer_centre_control` and \ref{@aer_centre_uniform@} concern the use of the same influence region on a geodesic reference surface rather than the definition of the graph. The first conjunct of `aer_centre_control` says that a support point whose nearest footpoint is outside the influence region satisfies $X=\pi(X)$. Its second conjunct gives, for every $l,e>0$, a scale below which $\HM^m(B_{lr}\cap E)\le e r^m$ for the transported influence region $E$. The theorem `aer_centre_uniform` proves these assertions and the later weighted centre estimates under its singular-centre, chart, failure, curvature and graph-inverse hypotheses.
+\end{miniremark}
+
+\begin{miniremark}
+    The comparison graph in \ref{@aer_glued_construction@} corresponds to the glued centre in~\cite[Proposition~7.3]{OpenAI2026}. Taking $h=J-2$ gives class $J$, while the reduction may assume $h\ge4$ and choose $j\ge h+4$ so that two further derivative orders remain available. Passage through $a$ with tangent plane $T$ is encoded by $f(0)=0$ and $\uD f(0)=0$. The exponent $j$ plays the role of $k_0$, and constants depending on the fixed fitting data are absorbed into $C$. The predicate does not separately assert the manuscript's bound of the $C^J$ graph norm by $Cm_0$.
+
+    The influence-region conclusions must be distinguished from the graph conclusion. `aer_failure_limits` states $t(0)=0$, the small-failure estimate, $\sup_{|y|\le r}t(y)=o(r)$ and $\LM^m(\{t>0\}\cap\cball{0}{r})=o(r^m)$ by explicit epsilon--delta quantifiers. These are hypotheses of the implication leading to `aer_glued_comparison`, not consequences asserted for every family in the definition. The initial defect measure establishes them in `aer_initial_influence`, using a charge fixed before the initial cylinder. Thus the proof represented by \ref{@aer_glued_reduction@} is conditional even though the complete development supplies the missing input elsewhere.
+
+    The graph's height estimate uses vertical distance in the original coordinates and evaluates the tent at the original horizontal coordinate. It does not itself contain the alternative evaluation at the horizontal coordinate of the nearest footpoint. That conversion is treated by `aer_glued_height`. The declaration `aer_failure_limits` measures the influence region on the original base; the transported density estimate on the reference surface is a separate assertion in `aer_centre_control`. The final quadratic normal-distance bound $|z|\le C\rho^2$ is likewise a subsequent centre-displacement estimate, not part of `aer_glued_comparison`.
+
+    The first two conjuncts of `aer_centre_control` therefore record two different downstream roles: zero normal height outside the influence region and small $\HM^m$-density after transfer to the surface. Its third conjunct belongs to the weighted estimates of~\cite[Proposition~7.4]{OpenAI2026}. Moreover, `aer_centre_uniform` assumes that the centre is singular, which is the branch in which the support cannot already lie locally on the smooth minimal centre without contradicting the constancy corollary. The union of these declarations covers substantial parts of the manuscript construction and its continuation, but no single one is the whole statement of Proposition~7.3.
+\end{miniremark}
+
+\begin{miniremark}
+    The tent is the real supremum of zero and all values $\ell-|x-y|$, encoding the positive-part supremum without a separate truncation. `aer_failure_limits` uses closed base balls, and its influence region is exactly the set where this real supremum is positive. The failed-pair and compatible-fit predicates specify families extensionally; no measurable selection of a fit as a function of its centre is required.
+
+    A graph is a total function $\R^m\to\R^l$, with `norm_class` imposing relative regularity only on $A$. The graph map uses the adjoints $\transpose{p},\transpose{q}$ to embed base and fibre vectors in $\R^{m+l}$. Mean curvature is an ambient field obtained from a reference tensor, and its derivative is a representative-valued normal derivative; the comparison quantifies over all such representatives. Natural-number subtraction in $2j-4$ is harmless in the applications because $j\ge m+4$ and the reduction also assumes $m>0$.
+
+    The reduction requires only measure and tangent-plane data, not the full local integral-varifold structure as an explicit hypothesis; that stronger structure enters in the construction of its inputs. In `aer_centre_control`, $B_r$ is the geodesic ball $\{Y\in S:s(Y)<r^2\}$, while the influence region is transported by base coordinates. Its measure is $\HM^m$ on the ambient set, rather than $\LM^m$ on the initial horizontal plane. The weighted third conjunct uses `aer_centre_estimates`, with finite real constants and extended-real measure values.
+\end{miniremark}

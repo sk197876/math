@@ -1,0 +1,57 @@
+%% key: MK2.IntrinsicDistance :: mk2_intrinsic_distance
+%% item: Definition 3.6
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_intrinsic_distance@}
+    reads as follows, for every field of real numbers \rc{R} and every natural number~$n$. Suppose
+    $M \subseteq \R^n$ and $x, y \in \R^n$. Then the value of the intrinsic metric on~$M$ at
+    $(x,y)$ is the infimum, in the extended real numbers, of the upper integrals $\textint{}{*} f
+    \ud \LM^1$ of~\cite[2.4.2]{Federer1969} corresponding to real numbers $a < b$ and functions
+    $\gamma : \R \to \R^n$ such that
+    \begin{displaymath}
+        \Lip \bigl( \gamma | \{ t : a \le t \le b \} \bigr) < \infty \,, \quad \gamma(t) \in M
+        \quad \text{for $a \le t \le b$} \,, \quad \gamma(a) = x \,, \quad \gamma(b) = y \,,
+    \end{displaymath}
+    where $\gamma'$ is the derivative of $\gamma | \{ t : a \le t \le b \}$ in the sense
+    of~\cite[3.4]{Kolasinski2026hor} and $f : \R \to \overline{\R}$ is given by
+    \begin{displaymath}
+        f(t) = |\gamma'(t)| \quad \text{for $t \in \dmn \gamma'$} \,, \qquad f(t) = 0 \quad
+        \text{for $t \in \R \without \dmn \gamma'$} \,.
+    \end{displaymath}
+    The domain of~$\gamma'$ is contained in $\{ t : a \le t \le b \}$.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[3.6]{Kolasinski2026hor} assumes $M$ to be a~connected submanifold of
+    class~$1$ of~$\R^n$ and defines the intrinsic metric at $(x,y) \in M \times M$ as the infimum
+    of $\int_a^b |\gamma'(t)| \ud \LM^1 \, t$ over the Lipschitzian curves $\gamma : \{ t : a \le
+    t \le b \} \to M$ from~$x$ to~$y$ with $-\infty < a < b < \infty$. The Rocq definition differs
+    from it in the following respects.
+
+    The set~$M$ is an~arbitrary subset of~$\R^n$, and $x$ and~$y$ are arbitrary points; the value
+    is $\infty$ if no admissible curve exists, in particular if $x \notin M$ or $y \notin M$. The
+    value is an~extended real number.
+
+    The integral is an~upper integral of the function extended by~$0$ off the domain
+    of~$\gamma'$. For a~Lipschitzian curve, $\gamma'(t)$ exists for $\LM^1$ almost all $t$ in the
+    interval, and $|\gamma'|$ is bounded and $\LM^1$ measurable there; hence the upper integral is
+    the integral of the manuscript. The development proves this
+    (\rc{mk2\_intrinsic\_curve\_length\_integral} of \rc{IntrinsicCurveLength.v}), and identifies
+    the definition with the infimum of~\cite[3.2.46]{Federer1969} for the constant Euclidean inner
+    product (\rc{mk2\_intrinsic\_distance\_federer} of \rc{IntrinsicDistance.v}), as
+    in~\cite[3.7]{Kolasinski2026hor}; neither is a~declaration of this account.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    A~curve is a~total function $\gamma : \R \to \R^n$ with real numbers $a < b$; only its values
+    on $\{ t : a \le t \le b \}$ matter, as required by `is_riemannian_admissible_curve`. The
+    condition $\Lip \gamma < \infty$ is the existence of a~Lipschitz constant on the interval,
+    for the Euclidean distance (`is_metric_lipschitz`).
+
+    The speed $|\gamma'|$ is the partial function `mk2_intrinsic_curve_speed`, defined where the
+    derivative~\ref{@mk2_derivative_on_subset@} of $\gamma$ on the interval exists, and the length is
+    `mk2_intrinsic_curve_length`, the upper integral `measure_subset_upper_integral` over the
+    interval with respect to the Lebesgue measure of~$\R$, a~measure in the sense
+    of~\cite[2.1.2]{Federer1969}. The infimum is `extended_real_inf`.
+\end{miniremark}

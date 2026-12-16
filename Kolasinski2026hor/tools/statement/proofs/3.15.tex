@@ -1,0 +1,21 @@
+%% proof: 3.15
+%% decls: MK2.GeodesicTangentBall :: mk2_3_15_geodesic_leaves_ball
+The Rocq proof argues by contradiction at one parameter~$t$. The case $t = 0$ is the identity
+$|\gamma(0) - (a+v)| = |v|$. For $t > 0$ it sets $\lambda = |v|^{-1}$ and $\tau = \lambda t$, and
+works on the compact interval $\{ z : 0 \leq z \leq \tau \}$ only: since $I$ need not be compact,
+`mk2_real_interval_compact_restriction` first gives the class~$2$ of $\gamma|\{ z : 0 \leq z \leq
+t \}$ relative to this interval. As in the manuscript, the proof uses the curve $[ z \mapsto
+\lambda (\gamma(\lambda^{-1} z) - \gamma(0)) ]$, which lies in the image of~$M$ under the
+similarity $[ x \mapsto \lambda x - \lambda a ]$. This image is a submanifold of class~$2$
+(`mk2_affine_dilation_submanifold`), and its second fundamental form is $\lambda^{-1}$ times that
+of~$M$ (`mk2_affine_dilation_second_fundamental_form`); this is the third identity of~(1). The
+derivatives of the new curve are computed by `mk2_bending_affine_parameter_fields` and
+`mk2_compact_curve_target_scale`, and the proof checks that it is a geodesic curve in the sense
+of~\ref{@mk2_3_14_geodesic_curve@}. The bound on its second derivative in~(1) comes from the
+geodesic equation (`mk2_geodesic_acceleration`) and the bound on $\|\mathbf b(M,x)\|$.
+
+The manuscript uses tacitly that $\gamma'(0) \bullet v = 0$. The proof derives it from $\gamma'(0)
+\in \Tan(M,a)$ (`mk2_relative_interval_velocity_tangent`) and $v \in \Nor(M,a)$
+(`mk2_submanifold_normal_pairing`). Then~\ref{@mk2_3_12_bending_curves@} is applied on $\{ z : 0
+\leq z \leq \tau \}$ at the parameter~$\tau$; this is~(2) at the single point needed, and it
+contradicts $\gamma(t) \in \mathbf U(a+v,|v|)$.

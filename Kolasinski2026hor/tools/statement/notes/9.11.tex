@@ -1,0 +1,88 @@
+%% key: MK2.DecayComparisonCutoff :: mk2_9_11_comparison_cutoff_properties
+%% item: Paragraph 9.11
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_9_11_comparison_cutoff_properties@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $d$ and~$l$ (the Rocq numbers \rc{k} and~\rc{l}).
+    Suppose $0 < s < \infty$, $\chi : \R^d \to \R$ is of class~$\infty$ on~$\R^d$, $v : \R^d \to
+    \R^l$ is of class~$\infty$ on $\oball 0{2^5s}$, $\chi(x) = 1$ for $|x| \le 3/2$, and $\chi(x) =
+    0$ for $|x| > 7/4$. Let $\tilde v : \R^d \to \R^l$ be the
+    definition~\ref{@mk2_9_11_comparison_cutoff@},
+    \begin{displaymath}
+        \tilde v(x) = \chi(s^{-1}x) v(x) \quad \text{if $|x| < 2^5s$} \,, \qquad \tilde v(x) = 0
+        \quad \text{if $|x| \ge 2^5s$} \,.
+    \end{displaymath}
+    Then $\tilde v$ is of class~$\infty$ on~$\R^d$, $\tilde v(x) = v(x)$ for $|x| \le 3s/2$,
+    $\tilde v(x) = 0$ for $|x| > 7s/4$, and $\spt |\tilde v| \subseteq \oball 0{2s}$. Classes are
+    those of~\cite[3.1.11]{Federer1969} for the Euclidean norms.
+
+    The other declarations of the item formalise its remaining assertions and definitions, with
+    $n = d+l$. The theorem~\ref{@mk2_9_11_barycentre_extension@} gives the map~$g$ of~9.11(1): if
+    $0 < Q$, $0 \in A$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$ and $f$ is Lipschitzian with
+    constant~$\Lambda$ on~$A$, then there is $g : \R^d \to \R^l$ with $g(0) = 0$, $g(x) =
+    \boldsymbol{\eta}_Q(f(x))$ for $x \in A$, $\Lip g \le Q^{-1/2} \Lambda$, and $|g(x) - g(y)| \le
+    \Lambda |x-y|$ for $x, y \in \R^d$. The theorem~\ref{@mk2_9_11_lipschitz_ball_sobolev@} states
+    that $g|\oball 0\rho \in \VSob{1,1}(\oball 0\rho,\R^l)$ whenever $0 < \rho < \infty$ and $g :
+    \R^d \to \R^l$ is Lipschitzian, for $d \geq 1$. The theorem~\ref{@mk2_9_12_comparison_solution_dirichlet_data@}
+    gives the maps~$v_s$ of~9.11(2): there are $\kappa$, $\Gamma_0$, $\Gamma_2$ such that, for $0
+    < s$ and every~$g$ with $g(0) = 0$ and Lipschitz constant $\Lambda \le \kappa$, under the
+    smallness conditions of~\cite[9.12]{Kolasinski2026hor}, there is~$u$ of class~$\infty$ on
+    $\oball 0{2^5s}$ with $u - g \in \VSobz{1,2}(\oball 0{2^5s},\R^l)$ and $L_G(u) = 0$, together
+    with the bounds of~\cite[9.12]{Kolasinski2026hor}. The
+    theorem~\ref{@mk2_10_13_smooth_graph_is_submanifold@} states that $\{ p^*(x) + q^*(g(x)) : x
+    \in \R^d \}$ is a~$d$~dimensional submanifold of~$\R^n$ of class~$\infty$ whenever $g$ is of
+    class~$\infty$ on~$\R^d$ and $p$, $q$ are as in~9.2, which applies to $M_s$. The
+    definition~\ref{@mk2_9_11_comparison_tilt@} is $\psi(s)$, the excess~$\psi$ of~9.8 at radius
+    $s/2$ over $\oball 0{4s}$ with the planes given by a~field~$P$ as a~parameter;
+    the theorem~\ref{@mk2_9_11_tangent_field_of_comparison_family@} gives a~field~$P$ for which
+    $P(s)(x)$ is the plane $\im ( p^* + q^* \circ \uD v_{2^5s}(x) )$ for $|x| \le s/2$, with the
+    integrand of the excess continuous with values in $\{ t : 0 \le t \le 1 \}$; and the
+    definition~\ref{@mk2_9_11_comparison_tilt_supremum@} is $\xi(s) = \sup \{ \psi(\rho) : 0 <
+    \rho \le s \}$. The theorem~\ref{@mk2_9_11_lipschitz_sheet_cover@} gives the maps~$f_i$
+    of~9.11(3): if $A$ is $\LM^d$~measurable and $f$ is Lipschitzian with constant $\Lambda \ge 0$
+    on~$A$, there are partial functions~$f_i$, indexed by $i \in \nat \times \nat \times \nat$, with measurable domains and
+    $\Lip f_i \le \Lambda$, such that $\HM^0 ( \{ i : f_i(x) = y \} ) = \density^0(\|f(x)\|,y)$ for
+    $x \in A$ and the $Q$~valued graph of~$f$ over~$A$ is the union of the graphs of the~$f_i$.
+    The definition~\ref{@mk2_9_15_sheet_carrier@} is $N = \{ p^*(x) + q^*(y) : x \in A , y \in
+    \spt \|f(x)\| \}$.
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[9.11]{Kolasinski2026hor} adds to the hypotheses of~9.2 the map~$g$
+    with~9.11(1), the convention on $\norm{L_G(g)}{-1,1}{0,\rho}$, the maps~$v_s$ with~9.11(2),
+    the maps $w_s$, $\chi_s$, $\tilde v_s$, $\tilde w_s$ and~$M_s$ with the properties of $\tilde
+    v_s$ and~$M_s$, the numbers $\phi(s)$, $\psi(s)$, $\xi(s)$, the maps~$f_i$
+    with~9.11(3), and the objects $D_i$, $N_i$, $I(x)$, $N$, $W$, $Y$ and~$k_s$. The Rocq
+    declarations differ from it in the following respects.
+
+    The paragraph is not packaged in a~definition; its parts are separate declarations, which the
+    later statements combine. The properties of~$\tilde v_s$ are stated for any $s > 0$, any
+    cutoff~$\chi$ and any map~$v$ of class~$\infty$ on $\oball 0{2^5s}$, with $\tilde v_s = 0$
+    already for $|x| > 7s/4$. The maps $v_s$ and~$g$ are produced existentially, the former
+    together with the estimates of~9.12, rather than fixed once. The inequality $Q^{-1/2}
+    \Lambda \le \kappa_{7.6}$ follows from $\Lambda \le \kappa_{7.6}$ in~9.2. The number
+    $\phi(s)$ is~\ref{@mk2_9_8_phi@} with the arguments of the paragraph, and $\tau(T,0,s)$
+    is~\ref{@mk2_9_8_tau@}; $w_s$, $\chi_s$, $\tilde w_s$, $D_i$, $N_i$, $I(x)$, $W$, $Y$ and~$k_s$ have no
+    definitions of their own and are written out in the statements of 9.15--9.22. The
+    countable index set is $\nat \times \nat \times \nat$, and the~$f_i$ are partial functions.
+
+    The membership $g|\oball 0\rho \in \VSob{1,1}(\oball 0\rho,\R^{n-d})$ is that of Definition~6.2
+    with $p = 1$, which keeps a~weak gradient. The weak gradient is that of~7.6, and the
+    exponent~$1$ follows since the ball has finite measure.
+    The later statements take a~Sobolev datum for~$g$ as a~hypothesis or obtain it from the
+    Dirichlet data of~$v_s$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps are total functions on~$\R^d$; the class~$\infty$ is `norm_class_all_orders` on the
+    set indicated, and $\spt |\tilde v|$ is the support of the real function $|\tilde v|$
+    (`real_function_support`). The family of comparison maps is a~function $v : \R \to (\R^d \to
+    \R^l)$ indexed by the radius of its ball, so that $v_{2^5s}$ in the Rocq statements is
+    the~$v_s$ of the manuscript, as in~\ref{@mk2_10_5_at_centered_good_point@}. The numbers
+    $\psi(s)$ are the real numbers of the extended real excesses by \rc{fine}, and $\xi$ is
+    formed with the supremum of MathComp (\ref{@mk2_9_25_decay_supremum@}), which is~$0$ for a~set not
+    bounded above. The $Q$~valued functions are those of Menne's library, with the matching
+    distance $\mathscr G$ and the mean $\boldsymbol{\eta}_Q$.
+\end{miniremark}

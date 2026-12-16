@@ -1,0 +1,23 @@
+
+@@ Federer.RadonCompactScalarIntegral :: radon_compact_summability
+> Lemma radon_compact_summability:
+> @compactly_supported_continuous_functions R X `<=` summable_real_functions mu.
+Every continuous function $f : X \to \R$ with compact support is $\mu$~summable: the set
+$\ccspace{X}$ of `compactly_supported_continuous_functions` is contained in the set
+`summable_real_functions mu`. Here $X$ is a~topological space and $\mu$ is a~Radon measure
+over~$X$, by the hypotheses `hm` and `hr` of the section (`is_measure` and `is_radon_measure`).
+The lemma supports~\cite[4.1.7]{Federer1969}, where Radon measures are integrated against such
+functions, and it enters through the lattice $\ccspace{X}$ of~\cite[2.5.13]{Federer1969}.
+
+@@ Federer.RadonCompactScalarIntegral :: radon_compact_integral
+> Definition radon_compact_integral:(X->R)->R:=
+> @RealIntegralFunctional.value R X mu (@compactly_supported_continuous_functions R X)
+> radon_compact_summability.
+The integral $[ f \mapsto \textint{}{} f \ud \mu ]$ on~$\ccspace{X}$ for a~Radon measure~$\mu$
+over~$X$, as a~real valued function on all functions $f : X \to \R$. It is the value of the sealed
+module `RealIntegralFunctional` for the lattice $\ccspace{X}$, which consists of $\mu$~summable
+functions by `radon_compact_summability`. By the specification `is_real_integral_functional`,
+its value at $f \in \ccspace{X}$ is the integral $\textint{}{} f \ud \mu$
+of~\cite[2.4.2]{Federer1969}; outside~$\ccspace{X}$ the value is not specified. It supports the
+integration of~\cite[4.1.7]{Federer1969}.
+

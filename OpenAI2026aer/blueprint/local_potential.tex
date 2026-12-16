@@ -1,0 +1,382 @@
+\subsection*{The projected mass}
+\addcontentsline{toc}{subsection}{The projected mass}
+
+\begin{miniremark}
+A potential for the Laplacian determines the scalar measure up to a
+harmonic distribution. The full gradient equation bounds the oscillation
+of the latter. The weak estimate selects the integer on a set of large
+volume. A second estimate against a smooth function bounds the positive
+part of the mass error. In the proof formalised in Rocq, the difference
+between two regularisations is the divergence of a field of compact
+support. The regularisation at unit scale determines the constant.
+For the application to the count, the area formula and first variation
+bound the action on a derivative. Extension of this linear function
+gives the measures in the gradient equation.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~2.4]{OpenAI2026}}]
+\label{lt:potential}
+Let $U_b=\oball{0}{b}\subseteq\R^{\vdim}$ for $b>0$. Suppose $v,F_{ij},g_j$
+are finite signed measures on $U_4$ for $1\le i,j\le\vdim$. With directional
+derivatives in an orthonormal basis, suppose
+\begin{equation}\label{eq:lt:gradient-equation}
+ \partial_j v=\sum_{i=1}^{\vdim}\partial_i F_{ij}+g_j,\qquad
+ \sum_{i,j}\|F_{ij}\|(U_4)+\sum_j\|g_j\|(U_4)\le\epsilon
+\end{equation}
+in the sense of distributions, for every $j$ in the first equality.
+Let $v_0$ denote the density of the absolutely continuous part of $v$
+with respect to $\LM^{\vdim}$. There exist $c\in\R$ and $C$ depending
+only on $\vdim$ in the case of $C$, such that
+\begin{align}
+ \LM^{\vdim}(U_2\cap\{y:|v_0(y)-c|>t\})&\le C\epsilon/t
+       &&\text{for $t>0$},\label{eq:lt:weak-one}\\
+ |v(\varphi)-c\int\varphi\,\ud\LM^{\vdim}|&\le
+ C\epsilon\max_{0\le i\le2}\sup\|\uD^i\varphi\|
+       &&\text{for $\varphi\in\dspace{U_2}{\R}$}.\label{eq:lt:distribution-control}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Convolve the measures, extended by zero, with a nonnegative smooth radial
+function of integral one supported in $\oball{0}{h}$, where $0<h<1/8$.
+The resulting functions satisfy \eqref{eq:lt:gradient-equation} on $U_{7/2}$
+and the sum of the integrals of the absolute values of their data is at
+most $\epsilon$. In the following calculation these functions carry a
+superscript $h$. Choose $\chi\in\dspace{U_{7/2}}{\R}$ with $0\le\chi\le1$
+and $\chi=1$ on $U_3$. For the fundamental solution $\Phi$ with
+$\Delta\Phi=\Dirac{0}$ define
+\[
+ u=\sum_{i,j}\partial_i\partial_j\bigl(\Phi*(\chi F_{ij}^h)\bigr)
+       +\sum_j\partial_j\Phi*(\chi g_j^h).
+\]
+The weak type inequality of Theorem~5.4 of
+\file{CalderonZygmund1952/blueprint/cz_blueprint.tex} applies to each
+$\chi F_{ij}^h$. Since $\partial_j\Phi$ is integrable on $U_7$, Fubini's
+theorem bounds the integral on $U_3$ of the absolute value of the second
+sum by $C\epsilon$. If a sum of $\vdim^2+\vdim$ terms has absolute value
+greater than $t$, one term has absolute value greater than
+$t/(\vdim^2+\vdim)$. Thus
+\begin{equation}\label{eq:lt:new-potential-bounds}
+ \LM^{\vdim}(U_3\cap\{y:|u(y)|>t\})\le C\epsilon/t,\qquad
+ \left|\int u\varphi\,\ud\LM^{\vdim}\right|
+ \le C\epsilon\max_{0\le i\le2}\sup\|\uD^i\varphi\|
+\end{equation}
+for $t>0$ and $\varphi\in\dspace{U_3}{\R}$. For the second bound transfer
+the derivatives to $\varphi$ and integrate $|\Phi|$ on $U_7$.
+These arguments include dimension one with $\Phi(y)=|y|/2$.
+
+The function $H=v^h-u$ is harmonic on $U_3$ by
+\eqref{eq:lt:gradient-equation}. Choose a smooth radial probability
+density $\eta$ supported in $U_{1/4}$ and set $\eta_x(y)=\eta(y-x)$.
+The mean value identity for $\partial_jH$ yields, for $x\in U_{5/2}$,
+\[
+ \partial_j H(x)=-\sum_i\int F_{ij}^h\partial_i\eta_x\,\ud\LM^{\vdim}
+       +\int g_j^h\eta_x\,\ud\LM^{\vdim}+\int u\partial_j\eta_x\,\ud\LM^{\vdim}.
+\]
+It follows from \eqref{eq:lt:new-potential-bounds} that
+$|H(x)-H(0)|\le C\epsilon$. Set $c_h=H(0)$. The second estimate of
+\eqref{eq:lt:new-potential-bounds} gives \eqref{eq:lt:distribution-control}
+for $v^h,c_h$. For $t>2C\epsilon$ the first estimate applies with $t/2$.
+For $0<t\le2C\epsilon$ use the volume of $U_2$.
+Testing with $\eta$ gives $|c_h|\le\sup|\eta|\,\|v\|(U_4)+C\epsilon$.
+Choose $h\downarrow0$ along which $c_h\to c$. Differentiation of measures
+gives $v^h\to v_0$ almost everywhere for $\LM^{\vdim}$, including the
+vanishing density of the singular part. Fatou's lemma for the strict
+superlevel sets gives \eqref{eq:lt:weak-one}. Weak convergence on smooth
+tests gives \eqref{eq:lt:distribution-control}.
+\end{proof}
+
+\begin{proof}[Second proof of~\ref{lt:potential}]
+Extend the measures by zero. Let $\zeta$ be a nonincreasing smooth
+function on $\R$ equal to one on $(-\infty,0]$ and zero on $[1,\infty)$,
+as in~\cite[3.1.11, p.~223]{Federer1969}. For $x\in\R^\vdim$ set
+\[
+ t=|x|^2,\qquad T=t+\zeta(t),\qquad G(x)=T^{-\vdim/2}x.
+\]
+Since $T>0$, the field $G$ is smooth. Taking the trace of $\uD G(x)$
+one obtains
+\[
+ \eta(x)=\operatorname{div}G(x)
+ =\vdim T^{-\vdim/2-1}\bigl(\zeta(t)-t\zeta'(t)\bigr).
+\]
+Thus $\eta$ is nonnegative, radial, supported in $\cball{0}{1}$ and
+$\eta(0)=\vdim$. In particular $a=\int\eta\,\ud\LM^\vdim>0$.
+For $0<h\le1$ set
+\[
+ W_h(x)=h^{1-\vdim}G(x/h)-G(x),\qquad
+ \eta_h(x)=h^{-\vdim}\eta(x/h).
+\]
+For $|x|>1$ both terms defining $W_h(x)$ equal $|x|^{-\vdim}x$.
+Moreover, $\operatorname{div}W_h=\eta_h-\eta$ and
+$\int\eta_h\,\ud\LM^\vdim=a$.
+
+For $x\in U_2$ test~\eqref{eq:lt:gradient-equation} with
+$[y\mapsto W_{h,j}(x-y)]$. The support lies in $\cball{0}{3}$.
+Summing in $j$ yields
+\begin{equation}\label{eq:lt:two-scales}
+ (\eta_h*v)(x)-(\eta*v)(x)
+ =\sum_{i,j}(\partial_i W_{h,j}*F_{ij})(x)
+   +\sum_j(W_{h,j}*g_j)(x).
+\end{equation}
+For each summand of the first sum the estimate of
+\rocq{cz_newtonian_weak} in \file{NewtonianWeak.v} of
+\file{CalderonZygmund1952} gives
+\[
+ \LM^\vdim\bigl(U_2\cap
+ \{x:|(\partial_i W_{h,j}*F_{ij})(x)|>b\}\bigr)
+ \le C\|F_{ij}\|(U_4)/b
+ \quad\text{for $b>0$}.
+\]
+Indeed, apply the estimate to each part of the Jordan decomposition
+with threshold $b/2$. For the second sum use
+$\int|W_{h,j}|\,\ud\LM^\vdim\le 2\vdim\LM^\vdim(U_1)$
+by \rocq{cz_primitive_integral} in \file{NewtonianIntegral.v} and
+apply~\cite[2.6.2(4)]{Federer1969}. All constants denoted by $C$ in
+this proof depend only on $\vdim$.
+
+Set $H=\eta*v$. Testing~\eqref{eq:lt:gradient-equation} with
+$[y\mapsto\eta(x-y)]$ gives
+\[
+ \partial_jH(x)=\sum_i(\partial_i\eta*F_{ij})(x)+(\eta*g_j)(x)
+ \quad\text{for $x\in U_2$}.
+\]
+Differentiation under the integral follows from the uniform
+continuity of $\uD\eta$ and the finiteness of $\|v\|$. Hence
+$|H(x)-H(0)|\le C\epsilon$ for $x\in U_2$. By~\eqref{eq:lt:two-scales},
+\begin{equation}\label{eq:lt:fixed-centre}
+ \LM^\vdim\bigl(U_2\cap\{x:|(\eta_h*v)(x)-H(0)|>b\}\bigr)
+ \le C\epsilon/b
+ \quad\text{for $b>0$}.
+\end{equation}
+
+Suppose $\mu$ is a finite positive Borel regular measure. At each
+$x$ with finite closed ball derivate $p$ of $\mu$ with respect to
+$\LM^\vdim$ one has
+\[
+ \lim_{h\downarrow0}(\eta_h*\mu)(x)=ap.
+\]
+In fact, for $\gamma>0$ use the uniform continuity of the radial
+profile to approximate $\eta$, with uniform error at most $\gamma$,
+by a finite sum $\sum_i c_i\CF{\cball{0}{r_i}}$, where $0<r_i\le2$.
+The corresponding assertion for this sum follows from
+\[
+ \lim_{h\downarrow0}h^{-\vdim}\mu(\cball{x}{hr_i})
+ =p\LM^\vdim(\cball{0}{r_i}).
+\]
+The error in the convolution is at most
+$\gamma h^{-\vdim}\mu(\cball{x}{2h})$ and the error in the asserted
+limit at most $\gamma p\LM^\vdim(\cball{0}{2})$. Let $\gamma$
+decrease to zero. By~\cite[2.9.5, 2.9.7]{Federer1969} applied to
+both parts of $v$, it follows that $\eta_h*v$ converges to $av_0$
+$\LM^\vdim$ almost everywhere. Set $c=H(0)/a$. At each point of
+convergence with $|v_0(x)-c|>b$, one has
+$|(\eta_h*v)(x)-H(0)|>ab$ for all sufficiently small $h$. Apply
+\cite[2.1.5(1)]{Federer1969} to the increasing sequence of subsets of $U_2$ on
+which the last inequality holds for all $0<h\le 1/i$, where
+$i=1,2,\ldots$. By~\eqref{eq:lt:fixed-centre} this proves
+\eqref{eq:lt:weak-one}.
+
+For $\varphi\in\dspace{U_2}{\R}$ define
+\[
+ (T_k\varphi)(y)=\int k(x-y)\varphi(x)\,\ud\LM^\vdim x
+\]
+whenever $k$ is smooth and supported in $\cball{0}{1}$.
+By~\cite[4.1.2]{Federer1969}, $T_k\varphi$ is smooth, supported
+in $\cball{0}{3}$ and
+$\partial_i T_k\varphi=T_k\partial_i\varphi=-T_{\partial_i k}\varphi$.
+Thus
+\[
+ \sum_j\partial_j T_{W_{h,j}}\varphi
+ =T_\eta\varphi-T_{\eta_h}\varphi.
+\]
+Testing~\eqref{eq:lt:gradient-equation} with $T_{W_{h,j}}\varphi$,
+summing in $j$ and using the integral bound for $W_{h,j}$ gives
+\[
+ \bigl|v(T_\eta\varphi)-v(T_{\eta_h}\varphi)\bigr|
+ \le C\epsilon\max_{0\le i\le1}\sup\|\uD^i\varphi\|.
+\]
+Since $T_{\eta_h}\varphi$ converges uniformly to $a\varphi$ and
+$v(T_\eta\varphi)=\int H\varphi\,\ud\LM^\vdim$
+by~\cite[2.6.2(4)]{Federer1969}, the bound for $|H-H(0)|$ on $U_2$
+implies~\eqref{eq:lt:distribution-control}.
+\end{proof}
+
+\begin{lemma}\label{lt:new-chart-volume}
+Suppose \ref{st:scaling}. In a coordinate ball where the eigenvalues of
+$\mathsf C$ lie in $[1/2,2]$, set $a=\det\mathsf C$.
+Then $2^{-\vdim}\le a\le2^{\vdim}$ and
+$\|\uD\log a\|\le2\vdim\|\uD\mathsf C\|$. If $Y$ is a compactly
+supported coordinate vector field of class one and
+$X(F(y))=\uD F(y)(Y(y)/a(y))$, then
+\[
+ (\operatorname{div}_S X)(F(y))=a(y)^{-1}\operatorname{div}Y(y).
+\]
+\end{lemma}
+\begin{proof}
+The determinant is the product of the eigenvalues. Its logarithmic
+differential in direction $u$ is
+$\trace(\mathsf C^{-1}\circ\uD\mathsf C(u))$. For the last identity
+integrate against a smooth test using
+\ref{st:scaling}\eqref{eq:st:scaled-volume} in physical coordinates.
+Integration by parts in the coordinate ball cancels $a$ and gives
+$\int\varphi\,\operatorname{div}Y\,\ud\LM^{\vdim}$.
+Both sides of the asserted identity are continuous.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~2.5]{OpenAI2026}}]
+\label{lt:scalar}
+Suppose \ref{st:scaling}. Use units of a working radius $s$ on a ball
+with four times that radius available. Assume that the normalised mass
+on the outer ball is at most $K$, the eigenvalues in
+\ref{lt:new-chart-volume} belong to $[1/2,2]$, and the chart, its
+inverse metric and volume factor have bounded derivatives through order
+three in these units. Retain the physical integrands of $\Lambda$.
+Write $\epsilon$ for the mass of $D_l+\Lambda_l$ on the outer ball
+divided by $s^{\vdim}$. For each $0<\delta<1/2$ there is
+$\epsilon_0>0$, depending on $\delta,K$, the dimensions and the
+bounds of the setting, such that if $\epsilon\le\epsilon_0$, the
+integer count $N$ equals one integer $q$ off a set of relative reference
+volume at most $\delta$ on the concentric ball of radius $2s$.
+If $N=Q$ on more than half that ball, or a nonnegative smooth mass
+test of reference integral one there has value within $1/4$ of $Q$,
+then $q=Q$. In the second case the threshold depends also on the
+scaled derivatives through order two of the test. For $q=Q$,
+\begin{equation}\label{eq:lt:scalar-mass}
+ \|M_l\|(U_s)+\int_{U_s\cap\{y:N(y)\ne Q\}} a_l\,\ud\LM^{\vdim}
+ \le C (D_l+\Lambda_l)(U_{4s}),
+\end{equation}
+where $U_t$ denotes the open ball of radius $t$ about the working centre.
+On a chain of intermediate balls the selected integers agree whenever
+the sum of each adjacent pair's exceptional volumes is less than the
+volume of their intersection.
+\end{lemma}
+
+\begin{proof}
+Translate the centre to zero and take $s$ for the unit of length.
+Divide the measures by $s^\vdim$ and write $a$ for the reference
+density, $\nu$ for the projected mass and $\mu$ for the measure
+with density $a$ with respect to $\LM^\vdim$. Set $A=2^\vdim$.
+By~\ref{lt:new-chart-volume}, $A^{-1}\le a\le A$. By~\ref{lt:jacobian},
+for each bounded Borel function $g$ vanishing outside $U_4$,
+\begin{equation}\label{eq:lt:count-area}
+ \left|\int g\,\ud\nu-\int gN\,\ud\mu\right|
+ \le C_0\epsilon\sup |g|.
+\end{equation}
+In particular $N$ is summable on $U_4$ with respect to $\LM^\vdim$.
+Extend $N$ by zero and set $v=N\LM^\vdim$.
+
+Suppose $\varphi\in\dspace{U_4}{\R}$. Set
+\[
+ H=\sup\bigl\{|\varphi(x)|,|\partial_i\varphi(x)|:x\in U_4,\,1\le i\le\vdim\bigr\}.
+\]
+Take $Y=\varphi e_j$ in~\ref{lt:new-chart-volume}. The resulting
+field $X$ and its first tangential derivative have norms at most
+$C H$ by the bounds on the chart. The integral of
+$\operatorname{div}_S X$ with respect to reference volume is zero.
+In~\ref{lt:curvedvariation}\ref{item:lt:cv:main} use
+$\|B\|\le e$ and $\varkappa|q-\pi(q)|\le 1/2$. In the curved case
+use also
+\[
+ 2\eta(\pi(q))|q-\pi(q)|\le\lambda(q),\qquad
+ 2\sqrt{e(q,T)}|q-\pi(q)|\le e(q,T)+\lambda(q).
+\]
+In the flat case apply~\ref{lt:curvedvariation}\ref{item:lt:cv:flat}.
+Consequently
+\[
+ \left|\int a^{-1}\partial_j\varphi\,\ud\nu\right|
+ \le C\epsilon H.
+\]
+By~\eqref{eq:lt:count-area} applied to $a^{-1}\partial_j\varphi$
+we obtain $|v(\partial_j\varphi)|\le C_1\epsilon H$.
+
+On the linear subspace of $\ccspace{\R^\vdim}^{\,1+\vdim}$
+consisting of the tuples
+$(\varphi,\partial_1\varphi,\ldots,\partial_\vdim\varphi)$
+assign to each such tuple the number $v(\partial_j\varphi)$.
+By~\cite[2.4.12]{Federer1969} this linear function has an extension
+bounded in absolute value by $C_1\epsilon$ times the sum of the
+uniform norms. Restrict the extension to each factor. By
+\cite[2.5.5, 2.5.13, 2.5.14]{Federer1969} each restriction is the
+difference of two Radon measures. Each measure has mass at most
+$C_1\epsilon$, by the formula for the positive variation applied to
+functions between zero and one. Denote the signed measures, in
+order, by $-g_j,F_{1j},\ldots,F_{\vdim j}$. Thus
+\[
+ v(\partial_j\varphi)
+ =\sum_{i=1}^{\vdim}F_{ij}(\partial_i\varphi)-g_j(\varphi).
+\]
+Apply~\ref{lt:potential} with $2\vdim(1+\vdim)C_1\epsilon$ in place
+of $\epsilon$. By the second proof of~\ref{lt:potential} there
+exist $c\in\R$ and $b=C_2\epsilon$ such that
+\begin{align}
+ \LM^\vdim(U_2\cap\{y:|N(y)-c|>t\})&\le b/t
+       &&\text{for $t>0$},\label{eq:lt:count-exception}\\
+ \left|\int p(N-c)\,\ud\LM^\vdim\right|
+       &\le b\sup\{\sup |p|,\Lip p\}\label{eq:lt:count-lipschitz}
+\end{align}
+whenever $p$ is Lipschitz with compact support in $U_2$. In fact,
+convolution with a nonnegative smooth kernel of integral one
+supported in $\oball{0}{h}$ increases neither bound for $p$.
+For sufficiently small $h$ the convolution has compact support in
+$U_2$. Each partial derivative is bounded by $\Lip p$. Let $h$
+decrease to zero and use uniform convergence.
+
+Set $W=\LM^\vdim(U_2)$ and $w=\mu(U_2)$. Since $w\ge W/A$, choose
+$\epsilon_0>0$ so that $16b<W$ and $2Ab\le\delta w$ whenever
+$\epsilon\le\epsilon_0$. By~\eqref{eq:lt:count-exception} with
+$t=1/8$ there exists an integer $q\ge0$ with $|q-c|\le1/8$.
+Set $Z=U_2\cap\{y:N(y)\ne q\}$. Every other integer has distance
+greater than $1/2$ from $c$. Hence
+\begin{equation}\label{eq:lt:count-volume}
+ \LM^\vdim(Z)\le 2b,\qquad \mu(Z)\le 2Ab\le\delta w,\qquad
+ |q-c|W\le4b.
+\end{equation}
+For the last inequality, if $q\ne c$, apply
+\eqref{eq:lt:count-exception} with $t=|q-c|/2$ and use
+$\LM^\vdim(U_2\without Z)>W/2$. These deductions include $b=0$.
+
+Since $\delta<1/2$, the integer is unique and agrees with any
+majority value. For a normalised mass test $\varphi$ take
+$p=a\varphi$ in~\eqref{eq:lt:count-lipschitz}. Since
+$\int p\,\ud\LM^\vdim=1$, by~\eqref{eq:lt:count-area} we have
+\[
+ \left|\int\varphi\,\ud\nu-c\right|
+ \le C_0\epsilon\sup|\varphi|+b\sup\{\sup|p|,\Lip p\}.
+\]
+Decrease $\epsilon_0$ to make the right hand side at most $1/4$.
+If the integral differs from $Q$ by at most $1/4$, then
+$|q-Q|\le1/8+1/4+1/4<1$, hence $q=Q$.
+
+Define $\psi(x)=\inf\{1,\sup\{0,3-2|x|\}\}$. By
+\eqref{eq:lt:count-lipschitz} and~\eqref{eq:lt:count-volume},
+\[
+ \left|\int\psi(N-q)\,\ud\LM^\vdim\right|\le 2b+|q-c|W\le6b.
+\]
+Since $N\ge0$ and $\psi=1$ on $U_1$, we have
+\[
+ \CF{U_1}|N-q|\le\psi(N-q)+2q\CF{Z}
+ \quad\text{$\LM^\vdim$ almost everywhere}.
+\]
+Integration gives $\int_{U_1}|N-q|\,\ud\mu\le A(6+4q)b$.
+For $q=Q$ apply~\eqref{eq:lt:count-area} to each continuous
+function of compact support in $U_1$ bounded in absolute value
+by one. By~\ref{st:measures}\eqref{eq:st:variation},
+\cite[2.5.14]{Federer1969} and~\eqref{eq:lt:count-volume},
+\[
+ \|M\|(U_1)+\mu(U_1\cap Z)\le C_0\epsilon+A(8+4Q)b.
+\]
+Multiplication by $s^\vdim$ gives~\eqref{eq:lt:scalar-mass}.
+On each of the specified intersections some point lies outside
+both exceptional sets. The count there equals both integers.
+\end{proof}
+
+\begin{remark}[{\cite[Remark~2.6]{OpenAI2026}}]\label{rem:lt-scalar-radii}
+For a prescribed outer radius $cs$, $c>1$, cover the closed inner ball
+by finitely many balls of radius $\min\{1,c-1\}s/10$. Their fourfold
+enlargements lie in the outer ball. Choose the cover from a lattice of
+mesh less than the small radius divided by $2\sqrt{\vdim}$. Adjacent
+intermediate balls have an intersection containing a ball of half the
+small radius. The preceding propagation argument applies once the count
+is identified on one of them. Summing \ref{lt:scalar}\eqref{eq:lt:scalar-mass}
+introduces only the overlap bound of the lattice cover.
+\end{remark}

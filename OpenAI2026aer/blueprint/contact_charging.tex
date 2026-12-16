@@ -1,0 +1,302 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+For any remaining contact, configurations on the Gaussian cells at
+$s_0$ match the node configuration with movement at most $e^b\sqrt d$.
+Here is the comparison chain for a cell with work radius comparable to
+$s_0/U$, where $U=1+|y-x|/s_0\le C\sqrt \parT{}$. First shrink concentrically
+at $x_*$ to a small fixed multiple of $R$, move the centre to $x$ at
+that radius, and then shrink concentrically to a work radius comparable
+to $Us_0$. Move the centre to $y$ at that radius and finally shrink to
+the cell radius. At each stage change radii by factors at most two and
+make centre steps at most one quarter of the smaller inner majority
+radius. All these inner balls satisfy \ref{ct:new-matching}\eqref{eq:ct:majority-overlap}, so
+\ref{ct:new-matching}\eqref{eq:ct:majority-matching} bounds the changes by the sum of their
+local matching errors. The initial fixed chain stays inside
+$B_{4R}(x_*)$; the off-centre chain at scale $s_0$ lies in
+$B_{CUs_0}(x)\subset B_{2R}(x_*)$. The envelope bounds these increments by
+\eqref{eq:ct:motion-budget}, with fixed polynomial losses.  More
+explicitly, above $\rho$ the node total gives, for
+$\rho\le t\le cR$,
+\[
+ t\sqrt{t^{-\vdim{}}\tau(B_{ct}(x))}
+ \le C R\sqrt{E_{2i}(R)}\,
+              \parT{}^{2N\max(\vdim{}-2,0)}.
+\]
+Off-centre balls nested from scale $Us_0$ down to $s_0/U$ have the
+same increment bound as $s_0\sqrt{E_{2i+1}(s_0)}$, with another
+fixed power of $U\le C\sqrt \parT{}$, by the raw estimates proving
+\eqref{eq:ct:cell-density}. All normalised bounds used for intermediate
+configurations are at most a fixed power of $\parT{}$ times $E_{2i}(R)$ or
+$E_{2i+1}(t)$ for $t\ge cr_b/\parT{}^2$. Hence they tend to zero by
+\eqref{eq:ct:small-envelope}. Their $\|M\|$ terms give the same smooth mass
+test selecting $Q$, and \ref{lt:config} is applied with the fixed
+$\delta_{\rm maj}$ before each matching. The logarithms of all these factors are
+bounded by $C_{J_0,N,\vdim}((\log\parT)^2+(\log\parT)^{60})$ after division by
+$\sqrt d$.  Since the number of steps is at most $C\parT$,
+\eqref{eq:ct:motion-budget} proves the claimed $e^b\sqrt d$ allowance.
+
+A smooth partition of
+unity on $|u|\le C\sqrt \parT{}$, where $u=(y-x)/s_0$, can be chosen with
+bounded overlap on balls $B_{r_j}(y_j)$, with
+\begin{equation}\label{eq:ct:gaussian-cells}
+ r_j=c_0\frac{s_0}{1+|y_j-x|/s_0},\qquad
+ |\grad\chi_j|\le C/r_j.
+\end{equation}
+Choose $0<c_0<1/32$ and decrease it to accommodate the fixed enlargement
+$B_{4r_j}(y_j)$.  This follows, for example, by a maximal disjoint
+selection for the Lipschitz radius function in
+\eqref{eq:ct:gaussian-cells}, followed by normalised smooth bumps.
+On the enlarged ball, $G_{s_0}(x-y)$ differs from
+$G_{s_0}(x-y_j)$ by a fixed factor, and its logarithmic gradient has norm at most
+$C/r_j$.  Thus
+\[
+ w_j(y)=\frac{\chi_j(y)G_{s_0}(x-y)}{C G_{s_0}(x-y_j)}
+\]
+is an admissible child weight after a fixed normalisation.  In
+particular, this normalisation has no power of $\parT{}$.
+
+The child's unweighted density was estimated in
+\eqref{eq:ct:cell-density}.  The identity
+\[
+ E_{2i+2}(r_j)=\parT{}^{J_0}E_{2i+1}(s_0)(s_0/r_j)^{2+\varepsilon}
+\]
+then gives
+\[
+ r_j^{-\vdim{}}\tau(B_{4r_j}(y_j))
+ \le C \parT{}^{\max(\vdim{}-1,0)}E_{2i+1}(s_0)
+ \le C E_{2i+2}(r_j),
+\]
+by the choice of $J_0$, with $C$ independent of $i,\parT{}$.
+Also $r_j\ge cr_b/\sqrt \parT{}\ge cr_b/\parT{}^2$.
+The smooth mass test following \eqref{eq:ct:cell-density} identifies $Q$
+on each child. After scaling its work ball to one, choose from
+\ref{lt:config} a majority configuration on $B_{r_{\rm maj}}$
+with local upper bound $C r_{\rm maj}^{-\vdim{}}E_{2i+2}(r_j)$.
+Using the same normal frame, multiply its heights by $r_j$ to return
+to the root coordinates.
+The matching argument above gives its allowance relative to
+$\mathcal A$, so these are admissible next-generation
+nodes.  Although the raw density estimate loses a polynomial factor,
+summation of the resulting estimates does not: bounded overlap and
+Gaussian comparability give
+\begin{equation}\label{eq:ct:cell-sum}
+ \sum_jG_{s_0}(x-y_j)
+       \bigl[\tau(B_{4r_j}(y_j))+dr_j^\vdim{}\bigr]
+ \le C\bigl(\tau_{s_0}(x)+d\bigr).
+\end{equation}
+The fixed $d$ floors therefore sum to the correct constant-density
+Gaussian average.
+
+At a bottom contact $s_0=r_b$, these cells are small nodes.  The
+stationary-piece argument above, including
+\eqref{eq:ct:child-parameter}, bounds $L'_{s_0}$ by
+$C\exp(-(\log\parT)^3)\nu_{s_0}$.  The Gaussian tail outside $C\sqrt \parT{}$ is
+at most $\eta d/8$ for a sufficiently large fixed $C$: combine its
+$e^{-C^2\parT{}/4}$ factor with total node mass and
+$s_0^{-\vdim{}}\le\exp(C_1\parT)$.  This contradicts
+\ref{ct:localization}\eqref{eq:ct:localized-cumulative}; there are no bottom contacts.
+At any other remaining contact the next-generation bound and
+\eqref{eq:ct:cell-sum} give
+\begin{equation}\label{eq:ct:child-contact-bound}
+ h_{s_0}(x)\le C_0p_{i+1}\nu_{s_0}(x).
+\end{equation}
+All omitted tails are absorbed by the subtractive margin in
+\ref{ct:localization}\eqref{eq:ct:localized-cumulative}.  In particular, every remaining contact
+is a vertical-side contact with some equality scale
+\begin{equation}\label{eq:ct:remote-side}
+ v_1/s_0>(\log \parT{})^{20}.
+\end{equation}
+
+Put $J=\log \parT{}$ and $p=p_{i+1}$.  Call a contact $(x,s)$ good if some
+closed ball of radius $0<r\le Js$ satisfies
+\begin{equation}\label{eq:ct:good-ball}
+ h(\overline B_r(x))\le A_0p\nu(\overline B_r(x)),
+\end{equation}
+where $A_0\ge2C_0$ is a fixed constant.  Otherwise call it bad.
+We first show that all bad centres together carry at most
+$\eta\mathcal N_R/8$ mass of $h$.
+
+For the Euclidean Gaussian, radial layer cake gives
+\[
+ \nu_s(x)=c_\vdim{}s^{-\vdim{}}\int_0^\infty
+                  t e^{-t^2/2}\nu(B_{ts}(x))\,\ud t.
+\]
+At a bad contact the failure of \eqref{eq:ct:good-ball} for every
+$r\le Js$ bounds the part with $t\le J$ by $h_s/(A_0p)$.
+Define the remaining layer-cake tail by
+\[
+ \mathcal T_{J,s}\nu(x)=c_\vdim{}s^{-\vdim{}}\int_J^\infty
+                   t e^{-t^2/2}\nu(B_{ts}(x))\,\ud t.
+\]
+This is a tail in the layer-cake radius: it includes the residual
+weight $c_\vdim{}s^{-\vdim{}}e^{-J^2/2}\nu(B_{Js}(x))$ as well as mass farther
+away.  Combining
+$\nu_s\le h_s/(A_0p)+\mathcal T_{J,s}\nu$ with
+\eqref{eq:ct:child-contact-bound} gives
+\begin{equation}\label{eq:ct:bad-tail}
+ h(B_{5s}(x))\le C_\vdim{} s^\vdim{} h_s(x)
+              \le C_\vdim{}p s^\vdim{}\mathcal T_{J,s}\nu(x).
+\end{equation}
+
+Let $E_{\rm bad}$ consist of spatial contact centres that admit no
+good representative; for each of them assign one contact scale.
+The elementary $5r$ covering lemma selects disjoint assigned balls
+whose fivefold enlargements cover these centres.  Their scales lie in
+$[r_b,\rho]$, hence in at most $1+\log(\rho/r_b)/\log 2\le C\parT$ dyadic bins.  In a bin $[a,2a)$,
+disjointness implies, for every $y$ and $t\ge1$,
+\[
+ \sum_j\boldsymbol{1}_{B_{ts_j}(x_j)}(y)\le C_\vdim{}(1+t)^\vdim{}:
+\]
+the disjoint balls of radius at least $a$ have centres in a ball of
+radius $Cta$.  Sum \eqref{eq:ct:bad-tail}, use Tonelli, and then sum the
+bins to obtain
+\begin{equation}\label{eq:ct:bad-total}
+ h^*(E_{\rm bad})
+ \le C_\vdim{}p\parT{}(1+J)^{\vdim{}+1}e^{-J^2/2}\nu(X)
+ \le\eta\mathcal N_R/8 .
+\end{equation}
+Here $h^*$ denotes outer measure, so no measurable choice of a contact
+above each centre is needed.  For periodic convolution extend $h,\nu$ by lattice translates.
+The selected balls lie inside the central cube. Their translates
+are disjoint in each bin, so the same overlap bound applies on
+$\R^\vdim$. Integrating over one cube and summing the translates
+gives the stated estimate for the periodic Gaussian.
+
+Every good ball lies in a set determined only by the node's tests and
+thresholds.  To see this, let $(x,s)$ be its contact and choose the
+equality scale $v_1$ in \eqref{eq:ct:remote-side}.  For every mesh scale
+$v\ge v_1$ and every $|y-x|\le Js$, Gaussian differentiation gives
+\begin{equation}\label{eq:ct:q-gradient}
+ |\grad q_v(y)|\le C/v.
+\end{equation}
+Indeed $|\nabla G_v(y-z)|$ is bounded by
+$Cv^{-1}G_{2v}(x-z)$ when $|y-x|\le v/10$; the envelope at $2v$
+proves the assertion when $2v\le\rho$.  For $2v>\rho$ the node total
+and the top slack following \eqref{eq:ct:stopping-q} give the same bound.
+Since $Js/v_1<J^{-19}$, for sufficiently large $\parT{}$ every point of
+the good ball satisfies
+\begin{equation}\label{eq:ct:charged-tests}
+ q_v(y)\le\lambda_v+\delta\quad\text{for $v>v_1$},\qquad
+ |q_{v_1}(y)-\lambda_{v_1}|\le\delta,
+ \qquad\delta=J^{-15}.
+\end{equation}
+
+Order the mesh scales $v_1',\ldots,v_K'$ from largest to smallest,
+and define the Borel set
+\begin{equation}\label{eq:ct:threshold-event}
+ \mathcal E_\lambda=
+ \bigcup_{h=1}^K\left[
+  \{|q_{v_h'}-\lambda_{v_h'}|\le\delta\}
+  \cap\bigcap_{j<h}\{q_{v_j'}\le\lambda_{v_j'}+\delta\}
+                    \right].
+\end{equation}
+Equation \eqref{eq:ct:charged-tests} says that every original good ball,
+not just its centre, lies in $\mathcal E_\lambda$.
+
+We use the following form of the Besicovitch covering theorem
+\cite[2.8.9, 2.8.14]{Federer1969}.
+For a bounded set with one assigned positive-radius ball at each
+point and bounded assigned radii, there is a countable subfamily
+covering the set by the original balls, with multiplicity bounded by
+a dimensional constant $N_\vdim{}$.  Arbitrarily small assigned radii are
+allowed.  One proof groups the radii into dyadic bins and, in decreasing
+bins, greedily selects uncovered centres.  The selected centres in
+each bin are separated by that bin's minimum radius, so only finitely
+many are needed in a bounded region.  For the overlap bound at a point,
+divide directions into finitely many cones of angular diameter less
+than $\pi/3$.  In a cone take the first selected centre $x_i$ among
+balls containing the point $y$.  For a later such centre $x_j$, the
+cosine law gives
+$|x_i-x_j|<\max(|x_i-y|,|x_j-y|)\le\max(r_i,r_j)$.
+Since $x_j$ was not covered by the earlier ball, $|x_i-x_j|>r_i$;
+hence $r_j>r_i$.  The decreasing order of the dyadic bins forces
+these two radii into the same bin.  Packing in that bin bounds the
+number.  A selected centre equal to $y$ contributes at most one
+additional ball.  This proves the dimensional multiplicity bound.
+
+Choose one good contact and one good ball above each centre that has
+such a representative, and apply this covering fact.  Since the
+original balls lie in $\mathcal E_\lambda$, \eqref{eq:ct:good-ball}
+gives
+\begin{equation}\label{eq:ct:good-total}
+ h^*(E_{\rm good})
+ \le A_0p\sum_j\nu(B_j)
+ \le A_0N_\vdim{}p\nu(\mathcal E_\lambda).
+\end{equation}
+This is the reason for using original balls in this second covering;
+the inequality \eqref{eq:ct:good-ball} need not hold on an enlargement.
+
+The measure $\nu$ and the functions $q_v$ are already fixed by the
+node.  Choose independent thresholds at the mesh scales with
+distribution function
+\begin{equation}\label{eq:ct:threshold-law}
+ \mathsf{D}(t)=
+ \begin{cases}
+ 0,&t\le1,\\
+ \exp\bigl(1-1/(t-1)\bigr),&1<t<2,\\
+ 1,&t\ge2.
+ \end{cases}
+\end{equation}
+For every fixed $K_0>0$, uniformly in real $z$,
+\begin{equation}\label{eq:ct:threshold-probability}
+ \mathbb P\{|\lambda-z|\le\delta\}
+ \le \parT{}^{-K_0}+C_{K_0}(\log \parT{})^{-13}\mathsf{D}(z-\delta).
+\end{equation}
+If $\mathsf{D}(z+\delta)\le \parT{}^{-K_0}$ this is immediate.  Otherwise, put
+$a_*=(1+K_0\log \parT{})^{-1}$.  One has $z+\delta-1\ge a_*$,
+also when $z+\delta\ge2$, and consequently
+$z-\delta-1\ge a_*-2\delta\ge a_*/2$ for large $\parT{}$.
+Thus this case does not meet the lower endpoint $1$.  On the part
+of $[z-\delta,z+\delta]$ below $2$ one has
+$(\log \mathsf{D})'=(t-1)^{-2}\le4/a_*^2\le C_{K_0}(\log \parT{})^2$;
+above $2$, $\log \mathsf{D}=0$.  Integration proves
+$\mathsf{D}(z+\delta)-\mathsf{D}(z-\delta)
+ \le C_{K_0}(\log \parT{})^{-13}\mathsf{D}(z-\delta)$.
+Truncation at $2$ only decreases this difference.  This proves
+\eqref{eq:ct:threshold-probability}, including intervals meeting either
+endpoint.
+
+Fix $y$, and write $z_h=q_{v_h'}(y)$ and $r_h=\mathsf{D}(z_h-\delta)$.
+At the $h$th event in \eqref{eq:ct:threshold-event}, all preceding
+thresholds have survived, namely $\lambda_{v_j'}\ge z_j-\delta$.
+Independence, \eqref{eq:ct:threshold-probability}, and a union bound give
+\begin{align*}
+ \mathbb P\{y\in\mathcal E_\lambda\}
+ &\le K\parT{}^{-K_0}
+  +C_{K_0}(\log \parT{})^{-13}
+       \sum_{h=1}^K r_h\prod_{j<h}(1-r_j)\\
+ &\le K\parT{}^{-K_0}+C_{K_0}(\log \parT{})^{-13}.
+\end{align*}
+The sum telescopes to $1-\prod_h(1-r_h)\le1$; no disjointness of
+the candidate events has been assumed.  Since $K\le C\parT$, any fixed
+$K_0>2$ suffices.  Integrating against the fixed measure $\nu$ and
+using Tonelli supplies thresholds with
+\[
+ \nu(\mathcal E_\lambda)\le \big(K\parT^{-K_0}+C_{K_0}(\log\parT)^{-13}\big)\nu(X).
+\]
+Choose such thresholds first, and only then construct the contact
+measure.  This order makes independence explicit: the contact measure
+may depend on the chosen thresholds, but neither $\nu$ nor $q_v$ does.
+For large $\parT{}$, the last bound pays for $A_0,N_\vdim{}$ and the fixed factor
+between $\nu(X)$ and $\mathcal N_R$.  Equations
+\eqref{eq:ct:bad-total} and \eqref{eq:ct:good-total} imply
+\[
+ h(X)\le\tfrac12p_{i+1}\mathcal N_R+\eta\mathcal N_R/8.
+\]
+Because $h(X)=\int w\,\ud L'-\eta\nu(X)$, this is
+\eqref{eq:ct:node-conclusion} after increasing the fixed $C$.
+
+Finally solve the recurrence:
+\[
+ p_0\le2C\eta+2^{-j_0}C_*,\qquad
+ 2^{-j_0}\le \parT{}^{-10N\log2}.
+\]
+At the initial node $\mathcal N_1\le2d$.  Increasing the fixed $N$
+relative to the requested $P$ gives \eqref{eq:ct:separated-estimate}.
+There have been at most $j_0$ configuration changes, costing
+$(j_0+1)e^b\sqrt d\le S(\parT)\sqrt d/2$ in total.  Thus the fixed root
+separation and far cut-off used at every step are valid.  A polynomial
+weight or dilation loss is handled by starting with a correspondingly
+larger $P$ and using the same Gaussian cell normalisation.  This proves
+the final assertion as well.
+\end{proof}

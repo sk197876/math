@@ -1,0 +1,954 @@
+
+@@ ctx MK2.AreaApproximation :: 1
+> Section AreaApproximation.
+The section~\rc{AreaApproximation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$k$ are
+natural numbers.
+
+> Local Notation m := (n.+1).
+The abbreviation~$m$ stands for $n + 1$, the dimension~$d$ of the manuscript; it is positive.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^m$.
+
+> Local Notation NY := (inner_norm hY).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hY`, given by `inner_norm`.
+
+> Local Notation NH := (inner_norm hH).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of the inner product
+certified by~`hH`, given by `inner_norm`.
+
+> Local Notation NO := (@euclidean_operator_norm R m k).
+The abbreviation `NO` stands for the operator norm $\|\sigma\| = \sup \{ |\sigma(x)| : |x| \le 1 \}$
+on $\Hom(\R^m,\R^k)$.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^m$ is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation GH := (inner_norm_real_norm hH).
+The abbreviation `GH` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hH` is a~norm.
+
+> Local Notation GS := (@scalar_absolute_value_norm R).
+The abbreviation `GS` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$. With `GX` it fixes the norms of the arguments and of the values of the test
+functions.
+
+> Local Notation NS := (fun z : R^o => `|z|).
+The abbreviation `NS` stands for the absolute value $[ z \mapsto |z| ]$, the norm of the real line.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation TH := (inner_metric_space hH).
+The abbreviation `TH` stands for the vector space of the inner product certified by~`hH`, regarded
+as a~metric space with the distance $|A - B|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation TO := (real_norm_metric_space (@euclidean_operator_norm_is_norm R m k)).
+The abbreviation `TO` stands for $\Hom(\R^m,\R^k)$ as a~metric space with the distance of the
+operator norm.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R m).
+The abbreviation `Leb` stands for the Lebesgue measure $\mathscr{L}^m$ on~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation U r := (@metric_open_ball R T 0 r).
+The abbreviation `U r` stands for the open ball $\oball{0}{r}$ in~$\R^m$.
+
+> Local Notation K r := (@metric_closed_ball R T 0 r).
+The abbreviation `K r` stands for the closed ball $\cball{0}{r}$ in~$\R^m$.
+
+> Local Notation hU r := (@ho_open_ball_interior R m (0:T) r).
+The abbreviation `hU r` stands for the proof that $\oball{0}{r}$ is open.
+
+> Local Notation mu W := (measure_restrict Leb W).
+The abbreviation `mu W` stands for the measure $\mathscr{L}^m \restrict W$.
+
+> Local Notation N W p := (finite_total_scalar_lp_norm (mu W) p%:E).
+The abbreviation `N W p f` stands for the $L^p$ norm of~$f$ with respect to $\mathscr{L}^m
+\restrict W$, as a~real number.
+
+> Local Notation D := (@current_map_differential R m k).
+The abbreviation `D V u` stands for the differential of~$u$ on the open set~$V$, extended to
+a~total function on~$\R^m$.
+
+> Local Notation Grad F := (fun x : T => NH (F x)).
+The abbreviation `Grad F` stands for the function $[ x \mapsto |F(x)| ]$.
+
+> Local Notation W0 V hV := (@mk2_6_2_vector_w1p R m k V hV 2).
+The abbreviation `W0 V hV u F` states that $(u,F)$ belongs to $\VSob{1,2}(V,\R^k)$ with weak
+gradient~$F$.
+
+> Local Notation Tr0 V hV := (@mk2_6_16_vector_w1p_zero_trace R m k V hV 2).
+The abbreviation `Tr0 V hV u F` states that $(u,F)$ belongs to $\VSob{1,2}(V,\R^k)$ and has zero
+trace.
+
+> Local Notation Act0 V hV := (@mk2_6_2_L_action R m k V hV V).
+The abbreviation `Act0 V hV dF Du S` stands for the equation $L_F(u) = S$
+of~\cite[6.2(1)]{Kolasinski2026hor} on the open set~$V$.
+
+> Local Notation Phi := (@mk2_7_2_area_integrand R m k).
+The abbreviation `Phi` stands for the area integrand~$\Phi$ of~\cite[7.2]{Kolasinski2026hor} on
+$\Hom(\R^m,\R^k)$.
+
+> Local Notation Z := (fun j => @ContinuousMultilinear.space R j H R^o NH NS GH GS).
+The abbreviation `Z j` stands for the space of continuous $j$~linear maps of $H^j$ into~$\R$.
+
+> Local Notation ev := (fun j => @ContinuousMultilinear.evaluation R j H R^o NH NS GH GS).
+The abbreviation `ev j` stands for the evaluation of a~member of `Z j` at a~$j$-tuple of vectors
+of~$H$.
+
+> Local Notation ZN := (fun j => @ContinuousMultilinear.norm R j H R^o NH NS GH GS).
+The abbreviation `ZN j` stands for the norm of~\cite[3.1.11]{Federer1969} on the space `Z j` of
+continuous $j$~linear real forms on~$H$.
+
+> Local Notation hZ := (fun j => @ContinuousMultilinear.laws R j H R^o NH NS GH GS).
+The abbreviation `hZ j` stands for the proof of the algebraic and norm laws of the space `Z j`.
+
+> Local Notation DN f j x z := (has_norm_higher_differential NH ev ZN setT f j x z).
+The abbreviation `DN f j x z` states that $f$ has $j$-th differential $\uD^j f(x) = z$ at~$x$,
+computed on the whole space~$H$.
+
+> Local Notation first E x := (continuous_multilinear_one_operator (hZ 1%N) (E 1%N x)).
+The abbreviation `first E x` stands for $E(1,x)$, a~member of `Z 1`, regarded as a~linear form
+on~$H$; for $E = \uD^{\cdot} G$ it is $\uD G(x)$.
+
+> Local Notation sol V hV g Fg u dG :=
+> (norm_class_all_orders GX GY V u /\
+> W0 V hV g Fg /\ W0 V hV u (D V u) /\
+> Tr0 V hV (fun x => u x-g x) (fun x => D V u x-Fg x) /\
+> Act0 V hV dG (D V u) 0 /\
+> (forall (w : X -> Y) (Fw : X -> H), W0 V hV w Fw -> Act0 V hV dG Fw 0 ->
+> N V (2:R) (Grad (fun x => D V u x-Fg x)) <= 3 * N V (2:R) (Grad (fun x => Fg x-Fw x)))).
+The abbreviation `sol V hV g Fg u dG` states 7.6(1) and~(3) of~\cite[7.6]{Kolasinski2026hor} on the
+open set~$V$: $u$ is of class~$\infty$ on~$V$; $(g,F_g)$ and $(u,\uD u)$ belong to
+$\VSob{1,2}(V,\R^k)$; $u - g$ has zero trace; $L_G(u) = 0$ with $\uD G$ given by~`dG`; and $\|\uD
+u - F_g\|_{2;V} \le 3 \|F_g - F_w\|_{2;V}$ whenever $(w,F_w) \in \VSob{1,2}(V,\R^k)$ and $L_G(w)
+= 0$.
+
+> Local Notation comparison_threshold :=
+> (sval (cid (@mk2_6_14_lone_nonlinear_comparison R n k))).
+The abbreviation `comparison_threshold` stands for the number~$\varepsilon$ chosen
+in~\ref{@mk2_6_14_lone_nonlinear_comparison@} for dimensions $n+1$ and~$k$, extracted by `cid`.
+
+
+@@ MK2.AreaApproximation :: mk2_7_6_smooth_area_approximation
+> Theorem mk2_7_6_smooth_area_approximation :
+Lemma~7.6 of the manuscript, \cite[7.6]{Kolasinski2026hor}, with $d = m = n + 1$ and $\adim -
+d = k$. It states: there are $0 < \kappa \le 1$, $0 < \varepsilon < \min \{ 1/2,
+\varepsilon_{6.14} \}$, a~function $G : \Hom(\R^m,\R^k) \to \R$ of class~$\infty$ and constants
+$\Gamma_0$ and~$\Gamma_j$ such that $\uD^j\Phi(\sigma) = \uD^j G(\sigma)$ for $|\sigma| \le \kappa$,
+$(1 - \varepsilon) |\tau|^2 \le \langle \tau \odot \tau, \uD^2 G(\sigma) \rangle \le (1 +
+\varepsilon) |\tau|^2$, $\Lip \uD^2 G < \infty$, and, whenever $0 < r < \infty$ and $\Lip g \le
+\kappa$, there is $u$ of class~$\infty$ on $\oball{0}{r}$ satisfying 7.6(1)--(5). Three
+differences from the manuscript: the derivatives of $\Phi$ and~$G$ agree to all orders, not only
+for $i \in \{0,1,2\}$; the weak gradient of~$g$ is a~representative $F_g$ that equals $\uD g$
+almost everywhere; and the estimate 7.6(4) is stated both for the Euclidean norm and for the
+operator norm on $\Hom(\R^m,\R^k)$.
+
+> exists (kappa epsilon Gamma0 : R) (G : H -> R) (Dphi Dg : forall j, H -> Z j) (Gamma : nat -> R),
+> 0 < kappa <= 1 /\
+> 0 < epsilon < Num.min (1/2) comparison_threshold /\
+> 0 < Gamma0 /\ (forall j, 0 < Gamma j) /\
+> norm_class_all_orders GH GS setT G /\
+> (forall j x, DN Phi j x (Dphi j x) /\ DN G j x (Dg j x)) /\
+> (forall j x, NH x <= kappa -> Dphi j x=Dg j x) /\
+> (forall x u, (1-epsilon) * (NH u)^+2 <= ev 2%N [ffun _ : 'I_2 => u] (Dg 2%N x)
+> <= (1+epsilon) * (NH u)^+2) /\
+> (exists C, 0 < C /\ forall x y, ZN 2%N (Dg 2%N x-Dg 2%N y) <= C * NH (x-y)) /\
+> forall r (g : X -> Y) lambda, 0 < r ->
+There are real numbers $\kappa$, $\varepsilon$, $\Gamma_0$, a~function~$G$, families `Dphi` and
+`Dg` of the differentials $\uD^j\Phi(x)$ and $\uD^j G(x)$ (members of the spaces `Z j` of
+continuous $j$~linear maps), and constants $\Gamma_j$ such that: $0 < \kappa \le 1$; $0 <
+\varepsilon < \min \{ 1/2, \varepsilon_{6.14} \}$, where `comparison_threshold` is the number
+$\varepsilon$ chosen in~\ref{@mk2_6_14_lone_nonlinear_comparison@}; $\Gamma_0 > 0$ and $\Gamma_j >
+0$; $G$ is of class~$\infty$; `Dphi j x` and `Dg j x` are $\uD^j\Phi(x)$ and $\uD^j G(x)$ (`DN`);
+$\uD^j\Phi(x) = \uD^j G(x)$ for $|x| \le \kappa$ and all~$j$; $(1 - \varepsilon) |u|^2 \le
+\uD^2 G(x)(u,u) \le (1 + \varepsilon) |u|^2$; $\uD^2 G$ is Lipschitzian with some constant~$C$ in
+the norm `ZN 2`; and, for every $r > 0$, every $g : \R^m \to \R^k$ and every~$\lambda$ with
+
+> 0 <= lambda <= kappa ->
+$0 \le \lambda \le \kappa$
+
+> (forall x y, NY (g x-g y) <= lambda * NX (x-y)) ->
+and $|g(x) - g(y)| \le \lambda |x - y|$, that is, $\Lip g \le \lambda \le \kappa$:
+
+> exists (u : X -> Y) (Fg : X -> H),
+> sol (U r) (hU r) g Fg u (fun z => first Dg z) /\
+> measure_almost_everywhere (mu (U r)) [set x : T | has_norm_differential NX NY setT g x (Fg x)] /\
+> (forall theta, is_elliptic_system_test (U (r/4)) theta ->
+> is_measure_subset_integral Leb (U (r/4))
+> (real_total_integrand (fun x => first Dphi (D (U (r/4)) u x) (D (U (r/4)) theta x))) 0%:E) /\
+> (forall theta, is_elliptic_system_test (U (r/4)) theta ->
+> is_measure_integral Leb (real_total_integrand (fun x => first Dphi (D (U r) u x) (D setT theta x))) 0%:E) /\
+> (@ho_scaled_norm R T TH NH (D (U r) u) (K ((r/4)%R)) r (1/2) <=
+> ((Gamma0 * real_power r (-(m%:R/2)) * N (U r) (2:R) (Grad Fg))%R)%:E)%E /\
+> (@ho_scaled_norm R T TO NO (D (U r) u) (K ((r/4)%R)) r (1/2) <=
+> ((Gamma0 * real_power r (-(m%:R/2)) * N (U r) (2:R) (Grad Fg))%R)%:E)%E /\
+> forall j, (mk2_7_6_sixteenth_ball_sum u (0%R:T) r j <=
+> ((Gamma j * real_power r (-(m%:R/2)) * N (U r) (2:R) (Grad Fg))%R)%:E)%E.
+there are $u$ and $F_g$ (named `Fg`) such that: `sol` holds on $U = \oball{0}{r}$, that is, $u$
+is of class~$\infty$ on~$U$, $(g,F_g)$ and $(u,\uD u)$ belong to $\VSob{1,2}(U,\R^k)$, $u - g$ has
+zero trace, $L_G(u) = 0$ with $\uD G(z)$ given by `first Dg z`, and $\|\uD u - F_g\|_{2;U} \le 3
+\|F_g - \uD w\|_{2;U}$ whenever $w \in \VSob{1,2}(U,\R^k)$ and $L_G(w) = 0$ (7.6(1) and~(3));
+$F_g(x) = \uD g(x)$ for $\mathscr{L}^m$~almost all $x \in U$; for every test map~$\theta$ with
+compact support in $\oball{0}{r/4}$ (`is_elliptic_system_test`) the integral of $\uD\Phi(\uD
+u(x))(\uD\theta(x))$ vanishes, with the differentials taken on $\oball{0}{r/4}$ and, in the next
+line, on $\oball{0}{r}$ and on~$\R^m$ (7.6(2)); $\sup |\uD u| + r^{1/2}
+\hoelder{1/2}{\uD u | \cball{0}{r/4}} \le \Gamma_0 r^{-m/2} \|F_g\|_{2;0,r}$, by
+`ho_scaled_norm`, once for the Euclidean norm (`TH`, `NH`) and once for the operator norm (`TO`,
+`NO`) (7.6(4)); and for every~$j$ the sum of~\ref{@mk2_7_6_sixteenth_ball_sum@} is at most
+$\Gamma_j r^{-m/2} \|F_g\|_{2;0,r}$ (7.6(5)). Here $\|F_g\|_{2;0,r}$ is the $L^2$ norm of $|F_g|$
+on~$U$, and `real_power` gives $r^{-m/2}$.
+
+@@ MK2.AreaDirichletAlmostAgreement :: mk2_7_6_sobolev_representative_agreement
+> Theorem mk2_7_6_sobolev_representative_agreement p
+The membership in $\VSob{1,p}(U,\R^k)$ of~\ref{@mk2_6_2_vector_w1p@} does not depend on the
+representatives: a~step in the proof of~\cite[7.6]{Kolasinski2026hor}. The exponent~$p$ is real.
+
+> (u v : X -> Y)
+The maps $u$ and~$v$ map~$\R^m$ into~$\R^k$.
+
+> (F G : X -> H) :
+The maps $F$ and~$G$ assign to each point a~member of $\Hom(\R^m,\R^k)$.
+
+> AE u v ->
+The maps $u$ and~$v$ agree $\mathscr{L}^m \restrict U$~almost everywhere,
+
+> AE F G ->
+and so do $F$ and~$G$.
+
+> W p u F ->
+If $(u,F)$ belongs to $\VSob{1,p}(U,\R^k)$, with $F$ as weak gradient of~$u$,
+
+> W p v G.
+then so does $(v,G)$.
+
+@@ MK2.AreaDirichletAlmostAgreement :: mk2_7_6_trace_representative_agreement
+> Theorem mk2_7_6_trace_representative_agreement p
+The zero trace condition of~\ref{@mk2_6_16_vector_w1p_zero_trace@} does not depend on the
+representatives; a~step in the proof of~\cite[7.6]{Kolasinski2026hor}. The exponent~$p$ is real.
+
+> (u v : X -> Y)
+The maps $u$ and~$v$ map~$\R^m$ into~$\R^k$.
+
+> (F G : X -> H) :
+The maps $F$ and~$G$ assign to each point a~member of $\Hom(\R^m,\R^k)$.
+
+> AE u v ->
+The maps $u$ and~$v$ agree almost everywhere on~$U$,
+
+> AE F G ->
+and so do $F$ and~$G$.
+
+> Trace p u F ->
+If $(u,F)$ belongs to $\VSob{1,p}(U,\R^k)$ and has zero trace,
+
+> Trace p v G.
+then so has $(v,G)$.
+
+@@ MK2.AreaDirichletAlmostAgreement :: mk2_7_6_stationary_representative_agreement
+> Theorem mk2_7_6_stationary_representative_agreement
+The equation $L_{F;U}(u) = S_0$ of~\cite[6.2(1)]{Kolasinski2026hor} depends only on the almost
+everywhere class of the weak gradient.
+
+> (dG : H -> Hom H R^o)
+The map `dG` assigns to each $\sigma \in \Hom(\R^m,\R^k)$ a~linear form on $\Hom(\R^m,\R^k)$; it
+plays the role of~$\uD F$.
+
+> (F G : X -> H)
+The maps $F$ and~$G$ assign to each point a~member of $\Hom(\R^m,\R^k)$; they are representatives
+of a~weak gradient.
+
+> (S0 : DD) :
+The distribution~$S_0$ belongs to $\distr{U}{\R^k}$ (`DD`).
+
+> measure_measurable Leb U ->
+The set~$U$ is $\mathscr{L}^m$~measurable.
+
+> AE F G ->
+The maps $F$ and~$G$ agree almost everywhere on~$U$.
+
+> Act dG F S0 ->
+If the action of~\ref{@mk2_6_2_L_action@} with weak gradient~$F$ equals~$S_0$,
+
+> Act dG G S0.
+then so does the action with weak gradient~$G$.
+
+@@ MK2.AreaDirichletEnergy :: mk2_7_6_normalized_area_energy
+> Theorem mk2_7_6_normalized_area_energy
+A~consequence of~\cite[7.4]{Kolasinski2026hor} used in the proof of~\cite[7.6]{Kolasinski2026hor}:
+for $0 < \varepsilon \le 1$ there are $0 < \eta \le 1$ and~$G$ of class~$\infty$ with $\uD^j\Phi =
+\uD^j G$ on $\{ \sigma : |\sigma| \le \eta \}$ for all~$j$, $(1 - \varepsilon)|u|^2 \le \uD^2
+G(x)(u,u) \le (1 + \varepsilon)|u|^2$, $\Lip \uD^2 G < \infty$, $G(0) = 1$, $\uD G(0) = 0$ and
+$\frac12 (1 - \varepsilon)|x|^2 \le G(x) - G(0) \le \frac12 (1 + \varepsilon)|x|^2$.
+
+> (epsilon : R) :
+The number~$\varepsilon$ is real.
+
+> 0 < epsilon <= 1 ->
+The hypothesis $0 < \varepsilon \le 1$.
+
+> exists (eta : R) (G : H -> R) (D E : forall j, H -> Z j),
+> 0 < eta <= 1 /\
+> norm_class_all_orders hN hNS setT G /\
+> (forall j x, DN Phi j x (D j x) /\ DN G j x (E j x)) /\
+> (forall j x, N x <= eta -> D j x=E j x) /\
+> (forall x u, (1-epsilon)*(N u)^+2 <= ev 2%N [ffun _ : 'I_2 => u] (E 2%N x)
+> <= (1+epsilon)*(N u)^+2) /\
+> (exists L : R, 0 < L /\ forall x y, ZN 2%N (E 2%N x-E 2%N y) <= L*N (x-y)) /\
+> G 0 = 1 /\ DG E 0 = 0 /\
+> forall x, (1-epsilon)*(N x)^+2/2 <= G x-G 0 <= (1+epsilon)*(N x)^+2/2.
+There are $\eta$, $G$ and families $D$, $E$ of differentials such that: $0 < \eta \le 1$; $G$ is
+of class~$\infty$; $D(j,x) = \uD^j\Phi(x)$ and $E(j,x) = \uD^j G(x)$; these agree for $|x| \le
+\eta$; $(1 - \varepsilon)|u|^2 \le \uD^2 G(x)(u,u) \le (1 + \varepsilon)|u|^2$, the evaluation
+`ev 2` at the pair $(u,u)$; $\uD^2 G$ is Lipschitzian with some constant~$L$; $G(0) = 1$; $\uD
+G(0) = 0$, by `DG`; and $\frac12 (1 - \varepsilon)|x|^2 \le G(x) - G(0) \le \frac12 (1 +
+\varepsilon)|x|^2$ for all~$x$.
+
+@@ MK2.AreaDirichletGradientBound :: mk2_7_6_dirichlet_zero_comparison
+> Lemma mk2_7_6_dirichlet_zero_comparison
+A~step in the proof of~\cite[7.6]{Kolasinski2026hor}: the comparison 7.6(3) with $w = 0$ gives
+$\|F - F_g\|_{2;U} \le 3 \|F_g\|_{2;U}$.
+
+> (F Fg : X -> H)
+The maps $F$ and $F_g$ (named `Fg`) assign to each point a~member of $\Hom(\R^m,\R^k)$.
+
+> (dG : H -> Hom H R^o) :
+The map `dG` plays the role of~$\uD G$.
+
+> dG 0 = 0 ->
+The hypothesis $\uD G(0) = 0$; it makes $w = 0$ a~solution of $L_G(w) = 0$.
+
+> (forall (w : X -> Y) (Fw : X -> H), W w Fw -> Act dG Fw 0 ->
+> NF (fun x => F x-Fg x) <= 3*NF (fun x => Fg x-Fw x)) ->
+For every $(w, F_w)$ in $\VSob{1,2}(U,\R^k)$ with $L_G(w) = 0$, $\|F - F_g\|_{2;U} \le 3 \|F_g -
+F_w\|_{2;U}$, the norms being $L^2$ norms of the Euclidean norms (`NF`).
+
+> NF (fun x => F x-Fg x) <= 3*NF Fg.
+The conclusion $\|F - F_g\|_{2;U} \le 3 \|F_g\|_{2;U}$.
+
+@@ MK2.AreaIntegrand :: mk2_7_2_area_integrand
+> Definition mk2_7_2_area_integrand
+Definition~7.2 of the manuscript, \cite[7.2]{Kolasinski2026hor}: $\Phi(\tau) = \bigl(
+\textsum{i=0}{m} |\extpower{i} \tau|^2 \bigr)^{1/2}$ for $\tau \in \Hom(\R^m,\R^n)$. Here $m$ is
+the dimension of the source and $n$ that of the target; in the manuscript they are $d$ and
+$\adim - d$.
+
+> (R : realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (L : Hom (R_n R m) (R_n R n)) : R :=
+The argument~$L$ is a~member of $\Hom(\R^m,\R^n)$; the value is real.
+
+> Num.sqrt (\sum_(i : 'I_m.+1) euclidean_exterior_gram (val i) L).
+The square root of the sum over $i = 0, \ldots, m$ (the index set `'I_m.+1`) of
+`euclidean_exterior_gram i L`, which is $|\extpower{i} L|^2$, the square of the norm of the inner
+product of~\cite[1.7.9]{Federer1969} on $\Hom(\extpower{i}\R^m, \extpower{i}\R^n)$.
+
+@@ MK2.AreaIntegrandGraph :: mk2_7_3_area_nonparametric
+> Theorem mk2_7_3_area_nonparametric
+The first assertion of Remark~7.3 of the manuscript, \cite[7.3]{Kolasinski2026hor}: $\Phi$ is the
+nonparametric integrand associated with area, \cite[5.1.1, 5.1.9]{Federer1969}.
+
+> (R : realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (z : R_n R (m+n))
+The point~$z$ belongs to $\R^{m+n}$.
+
+> (L : Hom (R_n R m) (R_n R n)) :
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$.
+
+> nonparametric_integrand (@parametric_area_integrand R (m+n) m) z L =
+The nonparametric integrand of~\cite[5.1.9]{Federer1969} derived from the parametric area
+integrand $[ (z,\xi) \mapsto |\xi| ]$ on $\R^{m+n} \times \extpower{m}\R^{m+n}$, evaluated at
+$(z,L)$,
+
+> mk2_7_2_area_integrand L.
+equals $\Phi(L)$.
+
+@@ MK2.AreaIntegrandGraph :: mk2_7_3_area_graph_jacobian
+> Corollary mk2_7_3_area_graph_jacobian
+A~form of~\cite[7.3]{Kolasinski2026hor}: $\Phi(L)$ is the Jacobian $\| \extpower{m} (i_1 + i_2
+\circ L) \|$ of~\cite[3.2.1]{Federer1969} of the graph map $[ x \mapsto (x, L(x)) ]$, where $i_1$
+and~$i_2$ are the injections of $\R^m$ and~$\R^n$ into $\R^{m+n}$, \cite[5.1.9]{Federer1969}.
+
+> (R : realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (L : Hom (R_n R m) (R_n R n)) :
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$.
+
+> mk2_7_2_area_integrand L = euclidean_linear_jacobian m
+> (@euclidean_first_injection_map R m n +
+> hom_comp (@euclidean_last_injection_map R m n) L).
+The value $\Phi(L)$ equals `euclidean_linear_jacobian m` of $i_1 + i_2 \circ L$, given by
+`euclidean_first_injection_map` and `euclidean_last_injection_map`.
+
+@@ ctx MK2.AreaIntegrandModification :: 1
+> Section Modification.
+The section~\rc{Modification} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables m n : nat.
+The numbers $m$ and~$n$ are natural numbers.
+
+> Local Notation H := (Hom (R_n R m.+1) (R_n R n)).
+The abbreviation~$H$ stands for $\Hom(\R^{m+1},\R^n)$, the space of the arguments of~$\Phi$.
+
+> Local Notation Phi := (@mk2_7_2_area_integrand R m.+1 n).
+The abbreviation `Phi` stands for the area integrand~$\Phi$ of~\cite[7.2]{Kolasinski2026hor} on
+$\Hom(\R^{m+1},\R^n)$.
+
+> Local Notation hB := (@euclidean_hom_inner_productP R m.+1 n).
+The abbreviation `hB` stands for the proof that the inner product of~\cite[1.7.9]{Federer1969} on
+$\Hom(\R^{m+1},\R^n)$ is an~inner product.
+
+> Local Notation N := (inner_norm hB).
+The abbreviation `N` stands for the norm $|x| = B(x,x)^{1/2}$ of the inner product~`B`, given by
+`inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hB).
+The abbreviation `hN` stands for the proof that the norm of the inner product certified by~`hB`
+is a~norm.
+
+> Local Notation NS := (fun t : R^o => `|t|).
+The abbreviation `NS` stands for the absolute value $[ t \mapsto |t| ]$, the norm of the real line.
+
+> Local Notation hNS := (scalar_absolute_value_norm R).
+The abbreviation `hNS` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation Z := (fun j => @ContinuousMultilinear.space R j H R^o N NS hN hNS).
+The abbreviation `Z j` stands for the space of continuous $j$~linear maps of $H^j$ into~$\R$, the
+values of $j$-th differentials of real functions on~$H$.
+
+> Local Notation ev := (fun j => @ContinuousMultilinear.evaluation R j H R^o N NS hN hNS).
+The abbreviation `ev j` stands for the evaluation of a~member of `Z j` at a~$j$-tuple of vectors
+of~$H$.
+
+> Local Notation ZN := (fun j => @ContinuousMultilinear.norm R j H R^o N NS hN hNS).
+The abbreviation `ZN j` stands for the norm of~\cite[3.1.11]{Federer1969} on the space `Z j` of
+continuous $j$~linear real forms on~$H$.
+
+> Local Notation DN f j x z := (has_norm_higher_differential N ev ZN setT f j x z).
+The abbreviation `DN f j x z` states that $f$ has $j$-th differential $\uD^j f(x) = z$ at~$x$,
+computed on the whole space.
+
+
+@@ MK2.AreaIntegrandModification :: mk2_7_4_area_integrand_modification
+> Theorem mk2_7_4_area_integrand_modification
+Lemma~7.4 of the manuscript, \cite[7.4]{Kolasinski2026hor}, with source dimension $m+1$: for $0 <
+\varepsilon \le 1$ there are $0 < \eta \le 1$ and~$G$ of class~$\infty$ such that $\uD^j\Phi(\sigma)
+= \uD^j G(\sigma)$ for $|\sigma| \le \eta$, $\|\uD^2 G(\sigma) - \uD^2\Phi(0)\| \le \varepsilon$,
+$G(\sigma) = 1 + \frac12 |\sigma|^2$ for $|\sigma| > 2\eta$, $\langle \tau \odot \tau, \uD^2
+G(\sigma) \rangle \ge (1 - \varepsilon) |\tau|^2$ and $\|\uD^2 G(\sigma)\| \le 1 + \varepsilon$.
+The derivatives agree to all orders, not only for $i \in \{0,1,2\}$. The source dimension is
+positive.
+
+> (epsilon : R) :
+The number~$\varepsilon$ is real.
+
+> 0 < epsilon <= 1 ->
+The hypothesis $0 < \varepsilon \le 1$.
+
+> exists (eta : R) (G : H -> R) (D E : forall j, H -> Z j),
+> 0 < eta <= 1 /\
+> norm_class_all_orders hN hNS setT G /\
+> (forall j x, DN Phi j x (D j x) /\ DN G j x (E j x)) /\
+> (forall j x, N x <= eta -> D j x=E j x) /\
+> (forall x, ZN 2%N (E 2%N x-D 2%N 0) <= epsilon) /\
+> (forall x, 2*eta < N x -> G x = 1 + (N x)^+2 / 2) /\
+> (forall x v, (1-epsilon) * (N v)^+2 <= ev 2%N [ffun _ : 'I_2 => v] (E 2%N x)) /\
+> forall x, ZN 2%N (E 2%N x) <= 1+epsilon.
+There are $\eta$, $G$ and families $D$, $E$ such that: $0 < \eta \le 1$; $G$ is of
+class~$\infty$; $D(j,x) = \uD^j\Phi(x)$ and $E(j,x) = \uD^j G(x)$ (`DN`); these agree for $|x|
+\le \eta$; $\|\uD^2 G(x) - \uD^2\Phi(0)\| \le \varepsilon$, in the norm `ZN 2` of continuous
+bilinear forms \cite[3.1.11]{Federer1969}; $G(x) = 1 + \frac12 |x|^2$ for $|x| > 2\eta$; $\uD^2
+G(x)(v,v) \ge (1 - \varepsilon) |v|^2$; and $\|\uD^2 G(x)\| \le 1 + \varepsilon$.
+
+@@ ctx MK2.AreaIntegrandOrigin :: 1
+> Section Origin.
+The section~\rc{Origin} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables m n : nat.
+The numbers $m$ and~$n$ are natural numbers.
+
+> Local Notation H := (Hom (R_n R m.+1) (R_n R n)).
+The abbreviation~$H$ stands for $\Hom(\R^{m+1},\R^n)$, the space of the arguments of~$\Phi$.
+
+> Local Notation Phi := (@mk2_7_2_area_integrand R m.+1 n).
+The abbreviation `Phi` stands for the area integrand~$\Phi$ of~\cite[7.2]{Kolasinski2026hor} on
+$\Hom(\R^{m+1},\R^n)$.
+
+> Local Notation B := (@euclidean_hom_inner_product R m.+1 n).
+The abbreviation~$B$ stands for the inner product $\sigma \bullet \rho$
+of~\cite[1.7.9]{Federer1969} on $\Hom(\R^{m+1},\R^n)$.
+
+> Local Notation hB := (@euclidean_hom_inner_productP R m.+1 n).
+The abbreviation `hB` stands for the proof that the inner product of~\cite[1.7.9]{Federer1969} on
+$\Hom(\R^{m+1},\R^n)$ is an~inner product.
+
+> Local Notation N := (inner_norm hB).
+The abbreviation `N` stands for the norm $|x| = B(x,x)^{1/2}$ of the inner product~`B`, given by
+`inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hB).
+The abbreviation `hN` stands for the proof that the norm of the inner product certified by~`hB`
+is a~norm.
+
+> Local Notation NS := (fun t : R^o => `|t|).
+The abbreviation `NS` stands for the absolute value $[ t \mapsto |t| ]$, the norm of the real line.
+
+> Local Notation hNS := (scalar_absolute_value_norm R).
+The abbreviation `hNS` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation Z := (fun k => @ContinuousMultilinear.space R k H R^o N NS hN hNS).
+The abbreviation `Z k` stands for the space of continuous $k$~linear maps of $H^k$ into~$\R$.
+
+> Local Notation ev := (fun k => @ContinuousMultilinear.evaluation R k H R^o N NS hN hNS).
+The abbreviation `ev k` stands for the evaluation of a~member of `Z k` at a~$k$-tuple of vectors
+of~$H$.
+
+> Local Notation ZN := (fun k => @ContinuousMultilinear.norm R k H R^o N NS hN hNS).
+The abbreviation `ZN k` stands for the norm of~\cite[3.1.11]{Federer1969} on the space `Z k` of
+continuous $k$~linear real forms on~$H$.
+
+> Local Notation two u v := ([ffun i : 'I_2 => if i == ord0 then u else v]).
+The abbreviation `two u v` stands for the pair $(u,v)$, at which a~bilinear form is evaluated.
+
+
+@@ MK2.AreaIntegrandOrigin :: mk2_7_3_area_origin_differentials
+> Theorem mk2_7_3_area_origin_differentials :
+> Phi 0 = 1 /\
+> has_norm_differential N NS setT Phi 0 0 /\
+> exists A : Z 2%N,
+> has_norm_higher_differential N ev ZN setT Phi 2%N 0 A /\
+> forall u v, ev 2%N (two u v) A = B u v.
+The second assertion of Remark~7.3 of the manuscript, \cite[7.3]{Kolasinski2026hor}, with source
+dimension $m+1$: $\Phi(0) = 1$, $\uD\Phi(0) = 0$, and $\uD^2\Phi(0)$ exists with $\langle \sigma
+\odot \rho, \uD^2\Phi(0) \rangle = \sigma \bullet \rho$. The value $\uD^2\Phi(0)$ is a~member~$A$
+of `Z 2`, evaluated at the pair $(u,v)$ by `ev 2` and `two u v`; `B` is the inner product of
+$\Hom(\R^{m+1},\R^n)$.
+
+@@ MK2.AreaIntegrandSmooth :: mk2_7_2_area_integrand_smooth
+> Theorem mk2_7_2_area_integrand_smooth
+The function $\Phi$ of~\cite[7.2]{Kolasinski2026hor} is of class~$\infty$ on $\Hom(\R^m,\R^n)$, as
+used in the proof of~\cite[7.4]{Kolasinski2026hor}.
+
+> (R : realType) m n :
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> norm_class_all_orders (inner_norm_real_norm (@euclidean_hom_inner_productP R m n))
+> (scalar_absolute_value_norm R) (fun _ => True) (@mk2_7_2_area_integrand R m n).
+The function~$\Phi$ is of class~$\infty$ on the whole space (the set `fun _ => True`), for the
+Euclidean norm on $\Hom(\R^m,\R^n)$ and the absolute value on~$\R$.
+
+@@ MK2.AreaRegularityCutoff :: mk2_7_6_scaled_area_regularity_cutoff
+> Theorem mk2_7_6_scaled_area_regularity_cutoff :
+A~cutoff function used in the proof of~\cite[7.6]{Kolasinski2026hor}: there are constants $A_j > 0$
+such that for every $r > 0$ there is $\varphi$ of class~$\infty$ on~$\R^m$ with compact support in
+$\oball{0}{r/2}$, $0 \le \varphi \le 1$, $\varphi = 1$ on $\cball{0}{3r/8}$ and $\|\uD^j\varphi\|
+\le A_j r^{-j}$ for all~$j$.
+
+> exists A : nat ->
+There is a~sequence~$A$ of real numbers
+
+> R, (forall j, 0 < A j) /\
+with $A_j > 0$ for all~$j$,
+
+> forall r, 0 < r ->
+such that for every $r > 0$
+
+> exists (phi : X -> R^o) (D : forall j, X -> Z j) (K : set XT),
+> norm_class_all_orders GX GS setT phi /\ compact K /\
+> K `<=` [set x : XT | NX x < r/2] /\
+> (forall x, ~ K x -> phi x = 0) /\
+> (forall x, 0 <= phi x <= 1) /\
+> (forall x, NX x <= 3*r/8 -> phi x = 1) /\
+> forall j x, DN phi j x (D j x) /\ ZN j (D j x) <= A j*(r^+j)^-1.
+there are $\varphi$, a~family~$D$ of its differentials and a~set~$K$ such that: $\varphi$ is of
+class~$\infty$; $K$ is compact, contained in $\{ x : |x| < r/2 \}$, and $\varphi = 0$ off~$K$;
+$0 \le \varphi \le 1$; $\varphi(x) = 1$ for $|x| \le 3r/8$; and $D(j,x) = \uD^j\varphi(x)$ with
+$\|\uD^j\varphi(x)\| \le A_j r^{-j}$.
+
+@@ ctx MK2.AreaSchauderFinalEstimate :: 1
+> Section SchauderFinalEstimate.
+The section~\rc{SchauderFinalEstimate} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^m$.
+
+> Local Notation NY := (inner_norm hY).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hY`, given by `inner_norm`.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^m$ is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation B := (@metric_closed_ball R T).
+The abbreviation `B a r` stands for the closed ball $\cball{a}{r}$.
+
+> Local Notation Bo := (@metric_open_ball R T).
+The abbreviation `Bo a r` stands for the open ball $\oball{a}{r}$.
+
+> Local Notation ZN j := (@ContinuousMultilinear.norm R j X Y NX NY GX GY).
+The abbreviation `ZN j` stands for the norm of~\cite[3.1.11]{Federer1969} on the space of
+continuous $j$~linear maps of $X^j$ into~$Y$.
+
+> Local Notation ZM j := (ho_jet_metric R m k j).
+The abbreviation `ZM j` stands for the space of continuous $j$~linear maps of $(\R^m)^j$
+into~$\R^k$ as a~metric space with the distance of the norm `ZN j`.
+
+> Local Notation Hnorm V f j W t :=
+> (@ho_scaled_norm R T (ZM j) (ZN j) (regularity_jet hY V f j : T -> ZM j) W t (1/2)).
+The abbreviation `Hnorm V f j W t` stands for $\sup \{ \|\uD^j f(x)\| : x \in W \} + t^{1/2}
+\hoelder{1/2}{\uD^j f | W}$, an~extended real number, where $\uD^j f$ is the $j$-th differential
+of~$f$ computed on~$V$ (`regularity_jet`).
+
+
+@@ MK2.AreaSchauderFinalEstimate :: mk2_7_6_sixteenth_ball_sum
+> Definition mk2_7_6_sixteenth_ball_sum
+The left side of~7.6(5) of the manuscript, \cite[7.6]{Kolasinski2026hor}: $\textsum{j=1}{q} \bigl(
+r^{j-1} \sup \{ \|\uD^j f(x)\| : x \in \cball{a}{r/16} \} + r^{j-1/2} \hoelder{1/2}{\uD^j f |
+\cball{a}{r/16}} \bigr)$, with the differentials computed on $\oball{a}{r}$.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (a : T)
+The centre~$a$ belongs to~$\R^m$.
+
+> (r : R)
+The radius~$r$ is real.
+
+> (q : nat) :=
+The order~$q$ is a~natural number.
+
+> (\sum_(1 <= j < q.+1) (r^+j.-1)%:E * Hnorm (Bo a r) f j (B a (r/16)) r)%E.
+The sum over $1 \le j \le q$ of $r^{j-1}$ times `Hnorm` for the $j$-th differential of~$f$ on
+$\oball{a}{r}$, which is $\sup \|\uD^j f\| + r^{1/2} \hoelder{1/2}{\uD^j f}$ on $\cball{a}{r/16}$,
+in the extended real numbers.
+
+@@ MK2.AreaSobolevContinuousCoordinates :: mk2_7_6_continuous_weak_hessian_coordinate
+> Theorem mk2_7_6_continuous_weak_hessian_coordinate
+A~Sobolev embedding step in the proof of~\cite[7.6]{Kolasinski2026hor}: if $u \in L^2$ has weak
+derivatives $f_i \in L^2$, which in turn have weak derivatives $w_{ij} \in L^p$ with $p > m$, on
+$\oball{a}{r}$, then on $\oball{a}{s}$, $s < r$, $u$ agrees almost everywhere with a~function~$v$
+of class~$1$ whose partial derivatives agree almost everywhere with the~$f_i$.
+
+> (a : T)
+The centre~$a$ belongs to~$\R^m$.
+
+> (s r p : R)
+The numbers $s$, $r$ and~$p$ are real.
+
+> (u : X -> R^o)
+The function~$u$ maps~$\R^m$ into~$\R$.
+
+> (f : 'I_m -> X -> R^o)
+The family~$f$ consists of $m$~real functions, the candidate weak derivatives of~$u$.
+
+> (w : 'I_m -> 'I_m -> X -> R^o) :
+The family~$w$ consists of $m^2$~real functions, the candidate weak derivatives of the~$f_i$.
+
+> (0 < m)%N ->
+The hypothesis $m > 0$.
+
+> m%:R < p ->
+The hypothesis $m < p$.
+
+> 0 < s ->
+The hypothesis $0 < s$.
+
+> s < r ->
+The hypothesis $s < r$.
+
+> L (B a r) (2:R) u ->
+The function~$u$ belongs to $L^2$ on $\oball{a}{r}$ with respect to $\mathscr{L}^m$, by
+`total_scalar_lp`.
+
+> (forall i, L (B a r) (2:R) (f i) /\ Weak a r i u (f i)) ->
+For each~$i$, $f_i \in L^2$ and $f_i$ is the weak derivative of~$u$ in the direction~$e_i$, in the
+sense of~\cite[(7.16)]{Gilbarg2001}.
+
+> (forall i j, L (B a r) p (w i j) /\ Weak a r j (f i) (w i j)) ->
+For all $i$ and~$j$, $w_{ij} \in L^p$ and $w_{ij}$ is the weak derivative of~$f_i$ in the
+direction~$e_j$.
+
+> exists (v : X -> R^o) (D : X -> Hom X R^o),
+> C1 (B a s) v D /\
+> measure_almost_everywhere (mu (B a s)) [set x : T | v x=u x] /\
+> forall i, measure_almost_everywhere (mu (B a s)) [set x : T | D x (ex i)=f i x].
+There are $v$ and~$D$ such that $v$ is of class~$1$ on $\oball{a}{s}$ with $\uD v = D$, $v = u$
+almost everywhere on $\oball{a}{s}$, and $D(x)(e_i) = f_i(x)$ for almost all $x \in
+\oball{a}{s}$ and every~$i$.
+
+@@ MK2.DirichletEnergyIntegrability :: mk2_7_6_autonomous_energy_integrable
+> Theorem mk2_7_6_autonomous_energy_integrable
+A~step of the direct method in the proof of~\cite[7.6]{Kolasinski2026hor}: the energy $\int G \circ
+U \ud\mu$ is finite and bounded by quadratic bounds. The section hypotheses that do not appear in
+the box are parameters of the theorem: $0 \le c$, $0 \le G(0)$, $G$ is continuous,
+$\frac12 c\,N(v)^2 \le G(v) - G(0) \le \frac12 C\,N(v)^2$ for all~$v$, $\mu$ is a~measure, and
+$\mu(X) = \mathrm{mass}$.
+
+> (U : X -> NH) q :
+The map~$U$ assigns to each point of~$X$ a~member of~$H$, regarded as a~point of the metric space
+`NH`; the number~$q$ is real.
+
+> is_measure_measurable_function mu (partial_function_total U) ->
+The map~$U$ is $\mu$~measurable.
+
+> Int (fun x => (N (U x))^+2) q ->
+The function $[ x \mapsto N(U(x))^2 ]$ is $\mu$~integrable with integral~$q$.
+
+> exists a : R, Int (fun x => G (U x)) a /\
+> G 0*mass+c*q/2 <= a <= G 0*mass+C*q/2.
+There is a~real number~$a$ that is the integral of $G \circ U$, with $G(0)\,\mathrm{mass} + c q/2 \le
+a \le G(0)\,\mathrm{mass} + C q/2$.
+
+@@ MK2.DirichletGradientFields :: mk2_7_6_gradient_field
+> Definition mk2_7_6_gradient_field
+The field of linear maps assembled from an~$m \times k$ family of square integrable scalar
+functions, the candidate weak gradients of the direct method in the proof
+of~\cite[7.6]{Kolasinski2026hor}.
+
+> (u : {ffun I -> F})
+The family~$u$ assigns to each index $(i,j)$ a~member of the subspace of the square
+$\mu$~integrable functions.
+
+> (x : X) : H :=
+For a~point~$x$ the value is a~member of $\Hom(\R^m,\R^k)$.
+
+> giusti_10_61_assemble_gradient (fun i j => value (u (i,j)) x).
+The linear map with $\langle e_i, \cdot \rangle$ component $( u_{(i,j)}(x) )_j$, assembled by
+`giusti_10_61_assemble_gradient` from the values of the functions; `value` gives the underlying
+function.
+
+@@ MK2.DirichletQuotientEnergy :: mk2_7_6_quotient_representative
+> Definition mk2_7_6_quotient_representative
+A~choice of representatives for a~family of classes of square integrable functions modulo null
+functions.
+
+> (u : P) : {ffun I -> F} :=
+The argument~$u$ is a~family, indexed by~`I`, of members of the quotient `Q`; the value is
+a~family of square integrable functions.
+
+> [ffun i => repr (u i)].
+For each index~$i$ the value is `repr (u i)`, a~representative of the class $u_i$.
+
+@@ MK2.DirichletQuotientEnergy :: mk2_7_6_quotient_energy
+> Definition mk2_7_6_quotient_energy
+The energy $\int G(W(x)) \ud\mu(x)$ of the gradient field~$W$ of `mk2_7_6_gradient_field`
+assembled from representatives of the classes~$u$; it is the functional minimised in the proof
+of~\cite[7.6]{Kolasinski2026hor}.
+
+> (u : P) : R :=
+The argument~$u$ is a~family of classes of square integrable functions; the value is real.
+
+> fine (measure_upper_integral mu (real_total_integrand (fun x => G (W (lift u) x)))).
+The real number of the upper integral of $[ x \mapsto G(W(x)) ]$ with respect to~$\mu$, made
+real by `fine`.
+
+@@ MK2.DirichletSobolevCoordinateData :: mk2_7_6_vector_sobolev_coordinate_data
+> Theorem mk2_7_6_vector_sobolev_coordinate_data mass
+The coordinates of a~member of $\VSob{1,2}(U,\R^k)$ on a~set of finite measure belong to $L^2$,
+and so do the coordinates of the weak gradient, which are the weak partial derivatives of the
+coordinates; a~step in the proof of~\cite[7.6]{Kolasinski2026hor}. The number `mass` is real.
+
+> (u : X -> Y)
+The map~$u$ maps~$\R^m$ into~$\R^k$.
+
+> (F : X -> H) :
+The map~$F$ assigns to each point a~member of $\Hom(\R^m,\R^k)$.
+
+> 0 <= mass ->
+The hypothesis $0 \le \mathrm{mass}$.
+
+> mu setT=mass%:E ->
+The measure $\mathscr{L}^m \restrict U$ of~$\R^m$ equals $\mathrm{mass}$; thus $U$ has finite
+measure.
+
+> W12 u F ->
+The pair $(u,F)$ belongs to $\VSob{1,2}(U,\R^k)$.
+
+> (forall j, Late (fun x => u x j)) /\
+Each coordinate $u_j$ belongs to $L^2(\mathscr{L}^m \restrict U)$;
+
+> forall i j, Late (fun x => F x (ex i) j) /\
+> has_weak_derivative hU (gt_one_coordinate_multiindex i) (fun x => u x j) (fun x => F x (ex i) j).
+for all $i$ and~$j$, the function $[ x \mapsto F(x)(e_i)_j ]$ belongs to $L^2$ and is the weak
+derivative of~$u_j$ in the direction~$e_i$, in the sense of~\cite[(7.16)]{Gilbarg2001}.
+
+@@ MK2.AreaClassicalLocalSolution :: mk2_7_6_classical_local_area_solution
+> Theorem mk2_7_6_classical_local_area_solution :
+Lemma~7.6 of the manuscript, \cite[7.6]{Kolasinski2026hor}, in part: the integrand~$G$, the
+solution~$u$ of $L_G(u) = 0$ with $u - g \in \VSobz{1,2}(\oball 0r,\R^k)$ and the comparison
+estimate for $\weakD(u-g)$, and the regularity of~$u$ in the weak form stated below. Here $k$
+stands for $\adim - d$.
+
+> exists (epsilon eta : R) (G : H -> R) (D E : forall j, H -> Z j) (Hess : H -> Form),
+> 0 < epsilon <= 1/2 /\ 0 < eta <= 1 /\
+> norm_class_all_orders GH GS setT G /\
+> (forall j x, DN Phi j x (D j x) /\ DN G j x (E j x)) /\
+> (forall j x, NH x <= eta -> D j x=E j x) /\
+> (forall x u, (1-epsilon)*(NH u)^+2 <= evG 2%N [ffun _ : 'I_2 => u] (E 2%N x)
+> <= (1+epsilon)*(NH u)^+2) /\
+> (forall x, ZN 2%N (E 2%N x-D 2%N 0) <= epsilon) /\
+> (exists K : R, 0 < K /\ forall x y, ZN 2%N (E 2%N x-E 2%N y) <= K*NH (x-y)) /\
+> Hess 0=A0 /\
+> (forall x, (op (Hess x-A0)%R <= epsilon%:E)%E) /\
+> forall r (g : X -> Y) lambda, 0 < r ->
+There are numbers $\varepsilon$ and~$\eta$, a~function $G : H \to \R$, families $D$ and~$E$ of maps
+with $D(j,\sigma), E(j,\sigma) \in$ `Z j`, and a~map $\mathrm{Hess} : H \to \bigodot^2(H,\R)$ such
+that $0 < \varepsilon \le 1/2$, $0 < \eta \le 1$, $G$ is of class~$\infty$, $D(j,\sigma) = \uD^j
+\Phi(\sigma)$ and $E(j,\sigma) = \uD^j G(\sigma)$ for all~$j$ and~$\sigma$, and
+\begin{gather*}
+    \uD^j \Phi(\sigma) = \uD^j G(\sigma) \quad \text{for every~$j$ and $|\sigma| \le \eta$} \,, \\
+    (1 - \varepsilon) |\tau|^2 \le \uD^2 G(\sigma)(\tau,\tau) \le (1 + \varepsilon) |\tau|^2
+    \quad \text{for $\sigma, \tau \in H$} \,, \\
+    \| \uD^2 G(\sigma) - \uD^2 \Phi(0) \| \le \varepsilon \quad \text{for $\sigma \in H$} \,, \qquad
+    \Lip \uD^2 G \le K \quad \text{for some $0 < K < \infty$} \,, \\
+    \mathrm{Hess}(0) = \Upsilon \,, \qquad
+    \| \mathrm{Hess}(\sigma) - \Upsilon \| \le \varepsilon \quad \text{for $\sigma \in H$} \,,
+\end{gather*}
+where $\|\cdot\|$ is the norm `ZN 2` of continuous bilinear forms and, on the last line, the norm
+`op` of~\cite[1.10.5]{Federer1969}; moreover, for every $r > 0$, map $g : \R^m \to \R^k$ and
+number~$\lambda$, the conclusion below holds under the next two hypotheses. The number~$\eta$ is
+the~$\kappa$ of the manuscript, and $\uD^2 G(\sigma)(\tau,\tau) = \langle \tau \odot \tau,
+\uD^2 G(\sigma) \rangle$. Observations: the agreement of $\Phi$ and~$G$ holds for every order~$j$,
+not only for $j \le 2$; the bound $\varepsilon < \varepsilon_{6.11}(\adim,d)$ is replaced by
+the bound on $\uD^2 G - \uD^2 \Phi(0)$; and $\mathrm{Hess}$ is not tied to~$G$ in the statement, so
+that its two conditions hold already for the constant map with value~$\Upsilon$.
+
+> 0 <= lambda ->
+The hypothesis $\lambda \ge 0$.
+
+> (forall x y, NY (g x-g y) <= lambda*NX (x-y)) ->
+The hypothesis $|g(x) - g(y)| \le \lambda |x - y|$ for $x, y \in \R^m$, that is, $\Lip g \le
+\lambda$. Observation: the manuscript assumes $\Lip g \le \kappa$; here $\lambda$ is arbitrary.
+
+> exists (u : X -> Y) (F Fg : X -> H),
+> W12 r g Fg /\ W12 r u F /\
+> Trace r (fun x => u x-g x) (fun x => F x-Fg x) /\
+> dg r (fun z => first E z) F 0 /\
+> measure_almost_everywhere (mu r) [set x |
+> has_norm_differential NX NY setT g x (Fg x) /\ NH (Fg x) <= Num.sqrt m%:R*lambda] /\
+> (forall (w : X -> Y) (Fw : X -> H), W12 r w Fw -> dg r (fun z => first E z) Fw 0 ->
+> (l2 r (fun x => F x-Fg x) <= (3 * l2 r (fun x => Fg x-Fw x))%R)%R) /\
+> forall s, 0 < s ->
+Then there are maps $u : \R^m \to \R^k$ and $F, F_g : \R^m \to H$ such that $g$ and~$u$ belong to
+$\VSob{1,2}(\oball 0r,\R^k)$ with weak gradients $F_g$ and~$F$, $u - g \in
+\VSobz{1,2}(\oball 0r,\R^k)$ with weak gradient $F - F_g$, and $L_G(u) = 0$: by
+`dg r` and `first E`,
+\begin{displaymath}
+    \textint{\oball 0r}{} \uD G(F(x)) \bigl( \uD \theta(x) \bigr) \ud \LM^m(x) = 0
+    \quad \text{for $\theta \in \dspace{\oball 0r}{\R^k}$} \,.
+\end{displaymath}
+Moreover, for $\LM^m$ almost all $x \in \oball 0r$ the map~$g$ is differentiable at~$x$ with $\uD
+g(x) = F_g(x)$ and $|F_g(x)| \le m^{1/2} \lambda$; and $\| F - F_g \|_2 \le 3 \| F_g - F_w \|_2$,
+the norms of $\Lp{2}(\LM^m \restrict \oball 0r)$, whenever $w$ belongs to $\VSob{1,2}(\oball
+0r,\R^k)$ with weak gradient~$F_w$ and $L_G(w) = 0$. This is the comparison estimate of the
+manuscript for $\weakD(u - g) = F - F_g$. Finally, for every $s > 0$
+
+> s < r ->
+with $s < r$
+
+> exists (v : X -> Y) (Dv : X -> H),
+> is_norm_class_one_field NX NY (U s) v Dv /\
+> measure_almost_everywhere (mu s) [set x : T | v x=u x] /\
+> measure_almost_everywhere (mu s) [set x : T | Dv x=F x].
+there are $v : \R^m \to \R^k$ and $Dv : \R^m \to H$ such that $v$ is of class~$1$ on $\oball 0s$
+with $\uD v = Dv$ there, and $v = u$ and $Dv = F$ hold $\LM^m$ almost everywhere on $\oball 0s$.
+Observation: the manuscript asserts $u \in \espace{\oball 0r}{\R^k}$, the equation for $L_\Phi$
+on $\oball 0{r/4}$ and the estimates of $\uD^i u$; the statement gives only a~representative of
+class~$1$ on each smaller ball and omits these conclusions.
+
+@@ MK2.ApproximationNorms :: mk2_7_5_differential_norm_comparison
+> Lemma mk2_7_5_differential_norm_comparison
+The inequalities $\|\sigma\| \le |\sigma| \le d^{1/2} \|\sigma\|$ of~\cite[7.5]{Kolasinski2026hor}
+between the operator norm and the Euclidean norm of a~linear map. The manuscript states them for
+$\sigma \in \Hom(\R^d,\R^{n-d})$; here the source is~$\R^m$, with $m$ in place of~$d$, and the
+target~$\R^n$ is arbitrary.
+
+> (R : realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (L : Hom (R_n R m) (R_n R n)) :
+The map~$L$ is a~linear map of~$\R^m$ into~$\R^n$.
+
+> euclidean_operator_norm L <= inner_norm (@euclidean_hom_inner_productP R m n) L /\
+The first conclusion $\|L\| \le |L|$: the operator norm `euclidean_operator_norm` is at most the
+norm of the inner product `euclidean_hom_inner_product` of~\cite[1.7.9]{Federer1969}, $|L| = (L
+\bullet L)^{1/2} = \trace(L^* \circ L)^{1/2}$;
+
+> inner_norm (@euclidean_hom_inner_productP R m n) L <=
+> Num.sqrt m%:R * euclidean_operator_norm L.
+the second conclusion $|L| \le m^{1/2} \|L\|$.
+

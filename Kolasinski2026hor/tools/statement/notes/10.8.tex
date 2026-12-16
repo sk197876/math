@@ -1,0 +1,47 @@
+%% key: MK2.FiniteSupportRectifiability :: mk2_10_8_stationary_integral_finite_rectifiability
+%% item: Theorem 10.8
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_10_8_stationary_integral_finite_rectifiability@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$d$
+    (the variables \rc{n} and \rc{m} of the source). Suppose $d \le n$, $U \subseteq \R^n$ is
+    open, $V \in \IVar{d}(U)$ and $\|\delta V\|(U) = 0$. Then, for every positive integer~$k$ and
+    every $0 < \alpha < 1$, there exists a~countable family~$C$ of $d$~dimensional submanifolds
+    of~$\R^n$ of class~$(k,\alpha)$ such that
+    \begin{displaymath}
+        \HM^d \bigl( (U \cap \spt \|V\|) \without \tbcup C \bigr) = 0 \quad \text{and} \quad
+        \|V\| \bigl( \R^n \without \tbcup C \bigr) = 0 \,.
+    \end{displaymath}
+    Here a~set $B \subseteq \R^n$ is a~$d$~dimensional submanifold of class~$(k,\alpha)$ if each
+    $b \in B$ has a~neighbourhood~$W$ with a~diffeomorphism~$\phi$ of class~$k$ of~$W$ onto a~set
+    $C_b$ such that $\phi \lIm B \cap W \rIm = Z \cap C_b$ for some $d$~dimensional subspace~$Z$,
+    after~\cite[3.1.19]{Federer1969}, and such that $\uD^k \phi$ and $\uD^k (\phi^{-1})$ are locally
+    H\"older continuous with exponent~$\alpha$; this is~\ref{@mk2_is_holder_submanifold@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[10.8]{Kolasinski2026hor} asserts, for open $U \subseteq \R^n$ and $V
+    \in \IVar{d}(U)$ with $\delta V = 0$, that $\spt \|V\|$ is $(\HM^d,d)$~rectifiable of
+    class~$(k,\alpha)$ for every $k \in \natp$ and $0 < \alpha < 1$, and that $\|V\|$ is carried
+    by a~countable union of $d$~dimensional submanifolds of class~$k$ for every $k \in \natp$. The
+    Rocq statement differs from it in the following respects.
+
+    The rectifiability concerns $U \cap \spt \|V\|$, and one countable family of submanifolds of
+    class~$(k,\alpha)$ serves both conclusions: it covers $\HM^d$~almost all of $U \cap \spt
+    \|V\|$ and carries~$\|V\|$. The second conclusion of the manuscript, with submanifolds of
+    class~$k$, is the corollary \ref{@mk2_10_8_stationary_integral_countable_finite_class@}. The
+    cases $d = 0$, $d = 1$ and $d = n$, which the proof treats separately, are included.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$;
+    its weight $\|V\|$ is a~measure over~$\R^n$ vanishing outside~$U$, and $\spt \|V\|$ is its
+    support in~$\R^n$, which is why it is intersected with~$U$. Both null conditions refer to
+    measures defined on all subsets of~$\R^n$: $\HM^d$ is the Hausdorff measure
+    of~\cite[2.10.2]{Federer1969}, and $\|V\|(\R^n \without \tbcup C) = 0$ is
+    `measure_almost_everywhere`. The family~$C$ is a~countable set of subsets of~$\R^n$.
+
+    The submanifolds are not required to lie in~$U$. The order~$k$ is a~natural number with $0
+    < k$, and $\alpha$ a~real number; for every pair the family may be different.
+\end{miniremark}

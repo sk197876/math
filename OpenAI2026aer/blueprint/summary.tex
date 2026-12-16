@@ -1,0 +1,76 @@
+\section{Dependencies of the regularity theorem}
+\label{sec:summary}
+
+\begin{miniremark}\label{su:new-order}
+For a multiplicity $Q$ the signed estimate is proved using its
+instances at the integers $1,\ldots,Q-1$. The construction of the
+comparison graph and the argument with inward radii then use the
+estimate at $Q$. The constancy argument applies once the support
+lies on the comparison graph in an open neighbourhood.
+\end{miniremark}
+
+\begin{miniremark}\label{su:new-analysis}
+The area formula of~\cite[3.2.3, 3.2.22]{Federer1969} relates
+projected mass to the integer count on a fibre in~\ref{lt:jacobian}.
+The difference of the two measures is controlled by tilt and
+curvature. In~\ref{lt:potential} the weak estimate is for the
+second derivatives of the Newtonian potential of smooth data.
+Theorem~5.4 of \file{CalderonZygmund1952/blueprint/cz_blueprint.tex}
+deduces it from the decomposition of~\cite[Chapter~I, Lemmas~1 and~2]{Calderon1952}.
+Regularisation and harmonic subtraction give the assertion for
+measure data on a smaller ball. This yields the common integer in
+\ref{lt:scalar} and the height moments in~\ref{lt:config}.
+The moment exponent exceeds two in~\ref{pk:reverse} and
+\ref{in:finish}. In both cases Hölder's inequality then supplies a
+positive power of the measure of an exceptional set.
+\end{miniremark}
+
+\begin{miniremark}\label{su:new-induction}
+The contact measure in~\ref{ct:contact} uses the finite-dimensional
+fixed point theorem of~\ref{br:cor:simplex}. Its proof in
+section~\ref{sec:brouwer} uses the boundary and push-forward of flat
+chains from~\cite[4.1.14, 4.1.15, 4.1.18]{Federer1969}.
+For $Q>1$, the separated groups in~\ref{ct:separated} give stationary
+restrictions of positive multiplicities strictly less than $Q$.
+For $Q=1$ the proof starts with a single height.
+
+Lemma~\ref{ex:new-band-spacing} chooses the bands from the rate functions and the fixed loss exponents before the barrier is propagated. The initial inequality
+in~\ref{ex:initialization} is~\ref{ex:new-multipliers}\eqref{eq:ex:comparison}
+at $s_0$. Its proof uses the contact sign and the Gaussian identity.
+Proposition~\ref{ex:barrier} propagates it and bounds the loss at each
+of at most $Q-1$ mergers. Lemma~\ref{pk:reverse} uses the original
+hypothesis~\ref{sx:signed}\eqref{eq:sx:signed:physical} for the curved
+chart. The signed conclusion at $Q$ first follows after the estimate
+of the union of cubes in~\ref{pk:new-witness-union} and the estimate
+of the outer measure of the contact centres in~\ref{pk:new-periodic-charge}.
+The adjacent cubic systems used there are constructed in
+\file{HytonenKairema2012/blueprint/hk_blueprint.tex}
+from~\cite[p.~2]{Hytoenen2012}.
+\end{miniremark}
+
+\begin{miniremark}\label{su:new-centre}
+The interior estimate of~\cite[Theorem~6.2]{Gilbarg2001} applies
+componentwise to derivatives of the minimal graphs in~\ref{ce:fit}.
+It gives bounds on each smaller ball with constants independent of
+its dyadic generation in scaled coordinates. Lemma~\ref{ce:failed}
+applies~\ref{sx:signed} after an ambient homothety. In
+\ref{in:collar} the estimate is applied on a fresh chart at each
+interior ball. The boundary term is estimated by a vector field with
+prescribed divergence. The resulting coefficient of the tilt in the
+signed inequality is one. This coefficient enters the factorisation
+in~\ref{in:bootstrap}. At the selected radii~\ref{in:finish} excludes
+positive height. Constancy and the elliptic regularity
+of~\cite[5.2.15(7)]{Federer1969} then give~\ref{ce:constancy}.
+Differentiation of the multiplicity sets and the density lower bound
+at every support point yield~\ref{thm:main}.
+\end{miniremark}
+
+\begin{remark}\label{su:new-hypotheses}
+The mean value inequality in~\cite[Lemma~2.1]{OpenAI2026} is used
+in~\ref{ce:failed} for a function of class two. The version of
+\ref{lt:monotonicity} for functions of class one suffices.
+The estimates in~\ref{lt:new-chart-frame} give the connection
+bound on a centred chart and on each restriction with its inherited
+frame. Example~\ref{lt:new-flat-frame} explains the constant-frame
+convention when the flat curvature energy is set equal to zero.
+\end{remark}

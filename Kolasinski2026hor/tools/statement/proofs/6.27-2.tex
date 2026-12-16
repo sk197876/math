@@ -1,0 +1,19 @@
+%% proof: 6.27-2
+%% decls: MK2.LinearTowerFullData :: mk2_6_27_linear_quantitative_norms, MK2.LinearTowerFullData :: mk2_6_27_linear_quantitative_full_data
+The theorem~\ref{@mk2_6_27_linear_quantitative_norms@} takes the norms of the data as bounds and
+applies~\ref{@mk2_6_27_linear_quantitative_full_data@}. The latter passes from bounds on the full
+derivatives of~$A$ and~$\Omega$ to bounds on their coordinate derivatives
+(`mk2_6_27_coefficient_partials`) and calls `mk2_6_27_linear_quantitative`, which carries out the
+argument of the manuscript. The data live on a set~$K$ with $\oball b\varrho \subseteq K \subseteq
+U$, and the regularity of part~(e) is taken from~\ref{@mk2_6_27_linear_qualitative@}.
+
+The radii $r_p$ are those of the manuscript (`mk2_6_27_tower_gap_laws`). The finiteness of~$N_p$
+and the maximum over words are `mk2_6_27_scaled_ball_finite` and `mk2_6_27_coordinate_word_max`.
+The recursion~(1) is `mk2_6_27_coordinate_interior_step`. It applies the iterated form of the interior
+estimate in~\cite[6.25]{Kolasinski2026hor} (\ref{@mk2_6_25_weighted_interior@}), with the equation
+for $\uD_s f$ supplied by `mk2_6_21_homogeneous_equations_finite`. The bound on the fluxes~$\Omega_w$ entering~(1),
+from~6.21(b) and the count of the shuffles, is `mk2_6_27_flux_scaled_sum`, in which the shuffles appear as selections of positions. The induction
+leading to~(2) is `mk2_6_27_tower_weighted_bound`. The passage from the coordinate derivatives to
+the full derivatives $\uD^p f$ is `mk2_6_27_jet_scaled_bound` and `mk2_6_27_tower_sum_full`. It uses
+the coarser comparison of norms of the Federer library, with the factor $d^{2p}$ in place
+of~$d^{p/2}$, and the factor $(\varrho/\tau)^q$; both are absorbed into~$\Gamma$.

@@ -1,0 +1,457 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\subsection*{Comparison between mergers}
+\addcontentsline{toc}{subsection}{Comparison between mergers}
+\begin{miniremark}
+Between successive mergers the centres of the height functions are constant. The derivative comparison uses the normal test where a multiplier is quadratic and the separated estimate on the remainder. At a merger its coefficient is decreased before the comparison is continued.
+\end{miniremark}
+
+\begin{proposition}[{\cite[Proposition~5.4]{OpenAI2026}}]
+\label{ex:barrier}
+Along every path in \ref{ex:envelope}, the wells can be chosen
+piecewise constantly, with at most \(Q-1\) mergers. There is a
+positive piecewise smooth parameter \(\omega{}\), bounded above by a small
+fixed constant and satisfying between mergers
+\begin{equation}
+ \frac{\omega{}_a}{\omega{}}=q=-\frac{\omega{}}{a^2},
+ \label{eq:ex:k-evolution}
+\end{equation}
+such that the comparison \ref{ex:new-multipliers}\eqref{eq:ex:comparison} holds.
+Here \(C_1\) is fixed and sufficiently large. Uniformly along the
+path, \(\log(1/\omega)\le C_Q(1+\sqrt{a_0})\) for $\parT$ above a threshold depending on the fixed data.
+Before any hypothetical first failure of the barrier, the following
+estimates hold, with \(\mathcal E\le a^{-P_0/2}\):
+\begin{align}
+ \dot U&\le2s^2D_s+Cs^2D_{\mathrm{tr}}+\mathcal E I,
+ \label{eq:ex:moment-derivative}\\
+ s^2R_s&\ge4\omega{}(s^2D_s-Cs^2D_{\mathrm{tr}})
+             -4\omega{}^2U-\mathcal E \omega{}I.
+ \label{eq:ex:radial-bound}
+\end{align}
+With more than one well, in addition,
+\begin{equation}
+ \dot Z+c_2\frac{(\log a)^2}{a}s^2D_{\mathrm{tr}}
+       \le a^{-P_0}I.
+ \label{eq:ex:transition}
+\end{equation}
+The transition terms are absent with one well. By increasing the
+fixed exponents in the construction, \(\mathcal E\) can be smaller
+than any prescribed inverse power of \(a\).
+\end{proposition}
+
+\begin{proof}
+We specify the mergers first. At stage \(j\), merge a closest pair
+as soon as its gap \(g\) satisfies
+\begin{equation}
+ g\le s\min\{C_j e^{-\gamma a},\,
+                   S_1(a)e^{-a/2}\omega{}^{-1}\}.
+ \label{eq:ex:merge-rule}
+\end{equation}
+Retain one of the two centres. Take \(\gamma>0\) sufficiently small,
+\(C_{j+1}\) a sufficiently large fixed multiple of \(QC_j\), and
+replace \(\omega{}\) by
+\begin{equation}
+ \omega{}_{\mathrm{new}}=c \omega{}^6S_1(a)^{-6}.
+ \label{eq:ex:merge-k}
+\end{equation}
+Perform further mergers immediately if required. For \(Q=1\)
+there is no merger rule. A common-well initialisation when \(Q>1\)
+may be counted as an initial merger; it uses no more than the
+available \(Q-1\) losses.
+
+The solution of \eqref{eq:ex:k-evolution} on a stage starting at
+level \(a_j\) is
+\[
+ \omega{}(a)^{-1}=\omega{}(a_j)^{-1}+a_j^{-1}-a^{-1}.
+\]
+Retracing levels therefore causes no accumulated loss. Since
+\(a\ge a_0-C\), \(\omega{}\) changes by at most a fixed factor on a
+stage. There are at most \(Q-1\) mergers, and their levels are at
+most \(\parT{}/2\). Thus
+\[
+ \log(1/\omega)\le C_Q\{1+b(\parT)+b(a_0)\}\le C_2(1+\sqrt{a_0}),
+\]
+where \ref{ex:new-band-spacing} gives the second inequality for $Q\ge2$. For $Q=1$ the initial coefficient is constant and the stage formula bounds its reciprocal by $\omega(a_0)^{-1}+1/a_0$. In particular
+\(e^{-a}/\omega{}\) is exponentially small uniformly along the path.
+
+We next verify that the wells continue to represent the configuration.
+At a scale \(s\), let \(\mathcal A_s\) be a length-\(Q\) majority list
+on a fixed inner ball, using the fixed convention above when \(Q>1\).
+For support control, choose joint majority-and-support witnesses from
+\ref{lt:config} on the balls under consideration and match their
+centres to these lists. The support and matching bounds, together with
+\ref{ex:envelope}\eqref{eq:ex:dilations}, bound configuration changes on a ball of scale
+\(v\), including polynomial enlargements, by
+\(Cv e^{-\beta a(v)}\) for some fixed \(\beta>0\).
+Decrease \(\beta\) if necessary so that
+\(\beta|\dot a|\le1/2\). Summing on a geometric sequence from
+\(s_0\) to \(s\) gives \(Cs e^{-\beta a(s)}\). The same estimate
+tracks each initial configuration entry. The additional displacement
+caused by previous mergers is bounded by the sum of their gaps.
+Choose \(0<\gamma<\beta/2\) and \(\gamma|\dot a|\le1/2\). Then
+\(s e^{-\gamma a(s)}\) increases outwards, and the successive
+enlargements of \(C_j\) make all earlier capped gaps a small fixed
+fraction of the current cap. These facts give, in particular,
+\begin{equation}
+ \dist(z,\mathcal W)\le Cs e^{-\gamma' a}
+ \quad\text{on }|y-x|/s\le C\sqrt a
+ \label{eq:ex:rough-height}
+\end{equation}
+for some fixed \(\gamma'>0\). This estimate does not use the
+barrier. It also bounds the distance from retained wells to the
+corresponding tracked configurations. The common-well initialisation
+has the same property, since $\log S_h(a_0)\le\gamma a_0/4$ above a threshold depending on $\gamma$.
+
+While the barrier holds, each entry of \(\mathcal A_s\) is matched on
+a fixed majority of the inner ball to a projection entry within
+\(Cs e^{-a/2}\). The area formula and the uniform upper bound for
+\(J_\pi\) give that entry a fixed amount of Gaussian mass. The bound
+\(|D\Gamma_s|^2\le C\Gamma_s\) and the numerical barrier therefore give
+\[
+ \max_{\xi\in\mathcal A_s}\Gamma_s(\xi)
+ \le C U+Cs^2e^{-a}
+ \le Cs^2e^{-a}/\omega{}.
+\]
+Since \(\Gamma_s\) is comparable to
+\(\min\{\dist(z,\mathcal W)^2,s^2\}\) and \(e^{-a}/\omega{}\to0\), every
+entry lies within \(Cs\sqrt{e^{-a}/\omega{}}\) of a well. This distance is a small
+fraction of \(S_1(a)se^{-a/2}\omega{}^{-1}\). It is also a small fraction
+of the cap, using $\log(1/\omega)\le C_Q(1+\sqrt{a_0})$; alternatively
+\eqref{eq:ex:rough-height} gives that conclusion directly. When no
+merger is triggered, the resulting neighbourhoods of the wells are
+disjoint. The group represented by a well is the sublist of
+\(\mathcal A_s\) in its neighbourhood. When \(Q>1\), its integer count
+cannot change: on two sufficiently nearby scales the majority balls
+obey \ref{ct:new-matching}\eqref{eq:ct:majority-overlap}, their lists match by
+\ref{ct:new-matching}\eqref{eq:ct:majority-matching}, and the matching error is much smaller
+than the gap. For \(Q=1\), the sole length-one group remains represented.
+At initialisation each well is represented. At a merger
+the surviving neighbourhood contains the entries of both merged wells
+after any further immediate mergers. This proves representation at
+every stage, including a first barrier equality.
+
+With several wells, \(Q>1\), so we may apply \ref{ct:separated}.
+For a Gaussian cell with \(R_y=|y-x|/s\le C\sqrt a\) and
+\(r=cs/(1+R_y)\), the dilation bound at \(C(1+R_y)s\) gives
+\begin{equation}
+ \begin{split}
+ r^{-\vdim{}}\tau(B_{4r}(y))
+   &\le d_c=C(1+R_y)^{2\vdim{}+K-2}e^{-a},\\
+ \parT{}_c=-\log d_c
+   &=a-(2\vdim{}+K-2)\log(1+R_y)-\log C,\\
+ r\sqrt{d_c}
+   &\le Cs(1+R_y)^{\vdim{}+K/2-2}e^{-a/2}.
+ \end{split}
+ \label{eq:ex:transition-cells}
+\end{equation}
+The cell and its fixed enlargements lie in the chart, and
+$a-C\log a\le\parT_c\le a$. As in \ref{ex:initialization}\eqref{eq:ex:threshold-cells},
+the \(\|M\|\) bound selects \(Q\). In the cell coordinates choose a
+length-\(Q\) majority list \(\mathcal A_{s,y}\) on
+\(B_{r_{\rm maj}}\), with local upper bound \(r_{\rm maj}^{-\vdim{}}d_c\)
+and the fixed \(\delta_{\rm maj},C_{\rm maj}\), and multiply its
+heights by \(r\) for comparison in the section coordinates. The
+off-centre overlap chain from initialisation now uses
+\ref{ex:envelope}\eqref{eq:ex:dilations}; matching to \(\mathcal A_s\) costs at most a
+fixed polynomial in \(a\) times \(s e^{-a/2}\).
+
+Group the \(Q\) entries of \(\mathcal A_{s,y}\) by the represented
+wells to which their matches in \(\mathcal A_s\) belong. The wells
+index these nonempty groups; the input list still has length \(Q\)
+after mergers. Before a merger, if the second threshold in
+\eqref{eq:ex:merge-rule} is smaller, the gap is larger than
+\(S_1(a)s e^{-a/2}\omega{}^{-1}\). This dominates the entry-to-well and
+cell matching errors and \(10S(\parT{}_c)r\sqrt{d_c}\), by the choice of
+\(S_1\). If the cap is smaller, the ratio of its gap to the last
+quantity tends to infinity, since it is bounded below by
+\(\exp((1/2-\gamma)a-C_2 b(a)-C_3\log a)\). Thus the groups meet
+the separation premise in both regimes. Away from the clipping tails,
+every point of the transition set is a fixed fraction of a gap from
+the represented groups, and remains in the cell's far region after
+matching. This includes every extra annulus in \(D_{\mathrm{tr}}\).
+
+Apply \ref{ct:separated} to the nonnegative normalised cell weights.
+Their polynomial Lipschitz costs are absorbed by taking its exponent
+larger than \(P_0\), while
+\((\log a)^2/(4a)\le c(\parT_c)\le2(\log a)^2/a\). Bounded overlap and the Gaussian tails
+give a remainder of absolute value at most $Ca^{-P_0}I/s^2$. The curved hypothesis is
+inherited because the physical cell radius is \(lr\) and
+\(\parT{}_c\le \parT{}/2+C\). This proves \eqref{eq:ex:transition}.
+
+We prove the two differential inequalities explicitly. In flat
+coordinates the horizontal test with multiplier \(\Gamma_s\) gives
+\[
+ \dot U=\int G_s\{\Gamma_s(B[u,u]-e)
+             +s\uD\Gamma_s(P_{vh}u)+\dot\Gamma_s\}\,\ud\mu,
+ \qquad u=(y-x)/s.
+\]
+Normal stationarity with \(G_s\grad\Gamma_s\) converts the cross term
+to \(s^2\int G_s\uD(\grad\Gamma_s)\bullet P_{vv}\,\ud\mu\).
+On the pure regions \(\uD(\grad\Gamma_s)=2\operatorname{Id}\), and
+elsewhere its norm is bounded. Dropping \(-\Gamma_se\), and using
+\eqref{eq:ex:rough-height} to bound the \(\Gamma_s B[u,u]\) term,
+gives \eqref{eq:ex:moment-derivative}. The explicit derivative
+\(\dot\Gamma_s=2s^2[\chi(t)-t\chi'(t)]\),
+\(t=\Gamma_0/s^2\), is supported on the clipping region. That region
+does not meet the Gaussian body by \eqref{eq:ex:rough-height}.
+
+For the second inequality use \(|P_{vh}u|^2\le B[u,u]\) and
+complete the square:
+\[
+ s^2R_s\ge
+ 4\omega{}s\int G_sV_b\bullet P_{vh}u\,\ud\mu-4\omega{}^2U.
+\]
+Normal stationarity gives
+\[
+ s\int G_sV_b\bullet P_{vh}u\,\ud\mu
+   =s^2\int G_s\uD V_b\bullet P_{vv}\,\ud\mu
+   \ge s^2D_s-Cs^2D_{\mathrm{tr}}
+\]
+up to the already specified tails. This proves
+\eqref{eq:ex:radial-bound} in flat coordinates.
+
+For completeness the tails here also include terms involving mass
+without a tilt factor. Since \(\Gamma_s\le Cs^2\), the mass tail
+beyond \(C\sqrt a\) is bounded by
+\(Cs^2e^{-cC^2a}\), plus the dilation-controlled defect. Taking
+\(C\) large makes this smaller than any required multiple of
+\(a^{-P}I\). Terms with tilt use \ref{ex:envelope}\eqref{eq:ex:dilations} directly.
+No inverse power of \(\omega{}\) is required for these flat errors, because
+the derivative bounds in \ref{ex:new-multipliers}\eqref{eq:ex:multiplier-bounds} are uniform.
+For the curved errors, keep the original coordinates scaled by the
+physical radius \(l\), and write \(\mathcal G_s(f)=\int G_sf\,\ud\mu\)
+and \(\gamma_{\rm geom}=l+\sup|z_{\mathrm{phys}}|\). The dilation bound gives
+\(\mathcal G_s\big((1+|u|^2)(e+\lambda)\big)\le P(a)I/s^2\),
+where \(P\) is a fixed polynomial and
+\(\lambda=|z_{\mathrm{phys}}|^2+|H_S|^2+|\nabla H_S|^2\).
+For either \(v=V_b\) or \(v=\grad\Gamma_s\),
+\(\mathcal G_s\big(|v|^2\big)\le CU\le CI/\omega{}\) and \(|Dv|\le C\).
+After multiplying the normal identity by \(s^2\), the errors in
+\ref{lt:heighttests} satisfy
+\begin{align*}
+ s^2l\mathcal G_s\big(|z_{\mathrm{phys}}|\sqrt e\big)
+ &\le s^2l\sqrt{\Lambda_sD_s}\le CP(a)lI,\\
+ s^2l\mathcal G_s\big(|v|(|H_S|+|z_{\mathrm{phys}}|+e+\sqrt e)\big)
+ &\le Cs^2l\sqrt U\sqrt{\Lambda_s+D_s}
+       \le CP(a)ls \omega{}^{-1/2}I,\\
+ \gamma_{\rm geom} s\mathcal G_s\big(|u||v|\sqrt e\big)
+ &\le\gamma_{\rm geom} s\sqrt U\sqrt{\mathcal G_s\big(|u|^2e\big)}
+       \le CP(a)\gamma_{\rm geom} \omega{}^{-1/2}I.
+\end{align*}
+Here \(e\le \vdim{}\) controls the term \(|v|e\); the last line is
+the error from differentiating the Gaussian. In the horizontal test,
+\(\Gamma_s\le Cs^2\) bounds the error carrying
+\(\Gamma_s(e+\lambda)\) by \(C\gamma_{\rm geom} P(a)I\), while
+\[
+ \gamma_{\rm geom} s\mathcal G_s\big(|u||D\Gamma_s|(\sqrt e+\sqrt\lambda)\big)
+ \le C\gamma_{\rm geom} s\sqrt U
+             \sqrt{\mathcal G_s\big(|u|^2(e+\lambda)\big)}
+ \le C\gamma_{\rm geom} P(a)\omega{}^{-1/2}I.
+\]
+Coordinate and base-volume comparison may also produce a term
+\(C\gamma_{\rm geom}\mathcal G_s\big((1+|u|^2)\Gamma_s\big)\).
+Split at \(C\sqrt a\); its body is bounded by
+\(C\gamma_{\rm geom} P(a)U\), and its clipped tail has the already proved
+negligible bound. Thus it costs at most
+\(C\gamma_{\rm geom} P(a)\omega{}^{-1}I\). These estimates retain physical heights
+and curvature inside \(\Lambda\) until after Cauchy--Schwarz;
+the displayed factors of \(s\) cancel the Gaussian inverse-scale
+factors. They give total error
+\(Ce^{-\kappa \parT{}}(1+a+\omega^{-1})^{N_1}I\) for a fixed integer $N_1$ in the moment
+inequality and this bound times \(\omega{}\) after square completion in
+the radial inequality. Since
+$\log(1/\omega)\le C_Q(1+\sqrt{a_0})$, these errors are smaller than the stated
+\(\mathcal E I\) and \(\mathcal E \omega{}I\). Chart-cut-off errors are
+still smaller because \(s\le e^{-c\parT{}}\). This proves both
+differential inequalities with their asserted uniform errors.
+
+It remains to prove the comparison, including its signs. Work at
+an equality \(\omega{}U+\alpha Z=I\) on a fixed stage and put
+\[
+ \delta_\alpha=\alpha_a-q\alpha,\qquad
+ h_1=q+\delta_\alpha Z/I.
+\]
+Differentiating \(I-\omega{}U-\alpha Z\), and using
+\(\dot a=2-\dot I/I\), gives
+\begin{equation}
+ (I-\omega{}U-\alpha Z)^{\boldsymbol\cdot}
+ =(1+h_1)\dot I-2h_1I-\omega{}\dot U-\alpha\dot Z.
+ \label{eq:ex:barrier-derivative}
+\end{equation}
+At a reset write \(\mathcal D=s^2D_s\),
+\(\mathcal R=s^2R_s\). Apart from the absorbed geometric error,
+\[
+ \dot A=2I-\mathcal D+\mathcal R,\qquad
+ \mathcal D=2I-\dot Z-J.
+\]
+Insert \eqref{eq:ex:moment-derivative} and
+\eqref{eq:ex:radial-bound} into \eqref{eq:ex:barrier-derivative} and
+use \(\omega{}U=I-\alpha Z\). The resulting lower bound is
+\begin{align}
+ &(4\omega{}-2)h_1 I+4\omega{}(1+h_1)\alpha Z
+    +c_Z\dot Z-C\omega{}s^2D_{\mathrm{tr}}-C\mathcal E\omega I
+       +c_JJ,\label{eq:ex:reset-algebra}\\
+ &c_Z=1+h_1-2\omega{}-4\omega{}h_1-\alpha,\qquad
+ c_J=2\omega{}-(4\omega{}-1)(1+h_1).\notag
+\end{align}
+In both cases $|h_1|\le1/8$ by the bounds below, so \(c_J>0\); discarding the
+margin therefore has the indicated favourable sign. The first-variation
+error in \(\dot A\), which initially need not contain \(\omega{}\), is
+absorbed by a fixed fraction of this positive margin. Equivalently,
+its remaining contribution divided by \(\omega{}I\) can be included in
+\(\mathcal E\), since $\log(1/\omega)\le C_Q(1+\sqrt{a_0})$.
+
+With one well,
+\[
+ \delta_\alpha=\frac{\omega{}}{a^2}
+       +\frac{2\omega{}(1-4\omega{})}{a^3}-\frac{4\omega{}^3}{a^4},\qquad |\delta_\alpha|\le4\omega/a^2,\qquad
+ c_Z=(1-4\omega{})\delta_\alpha Z/I.
+\]
+Thus the \(\dot Z\) coefficient cancels exactly at \(Z=0\).
+The estimate \(|\dot Z|\le CI\) bounds its remaining contribution
+by $C\omega Z/a^2$. The term \((4\omega{}-2)qI\) is at least
+\(c\omega{}I/a^2\); the coefficient of \(Z\) left in the first two
+terms of \eqref{eq:ex:reset-algebra} is at least \(c\omega{}\).
+Hence the reset derivative is strictly positive for large \(a\).
+
+With several wells there is the useful exact cancellation
+\[
+ \delta_\alpha=\frac{\omega{}}{a^2}
+       +C_1\omega{}\frac{\log a-1}{(\log a)^2}.
+\]
+In particular $|\delta_\alpha|\le(1/a^2+C_1/\log a)\omega$,
+\(|h_1|\le C/a\), and
+\[
+ -C C_1\omega{}a/\log a\le c_Z\le-c C_1\omega{}a/\log a.
+\]
+Multiply \eqref{eq:ex:transition} by this negative coefficient.
+It supplies a favourable multiple of
+\(C_1\omega{}\log a\,s^2D_{\mathrm{tr}}\), which absorbs the
+transition loss in \eqref{eq:ex:reset-algebra}. Its adverse error is
+at most $C\omega a^{1-P_0}I/\log a\le\omega I/(4a^2)$ for $P_0>3$ above a fixed threshold. The remaining \(Z\)
+terms are positive, since their possible loss is
+at most $C|\delta_\alpha|Z\le\omega Z/4$ above a further threshold. Again
+\((4\omega{}-2)qI\ge c\omega{}I/a^2\) supplies strict positivity.
+
+Off the reset set \(\dot I=KI\), and
+\(\mathcal D\le2I-\dot Z\). The coarser consequence
+\(\dot U\le C\mathcal D+\mathcal E I\) gives
+\[
+ (I-\omega{}U-\alpha Z)^{\boldsymbol\cdot}
+ \ge\{(1+h_1)K-2h_1-2C\omega{}\}I
+          +(C\omega{}-\alpha)\dot Z-C\mathcal E\omega I.
+\]
+The coefficient \(C\omega{}-\alpha\) is negative. A negative \(\dot Z\)
+therefore helps. For one well, \(\dot Z\le2I\); for several wells,
+\eqref{eq:ex:transition} gives \(\dot Z\le a^{-P_0}I\), and
+$\alpha a^{-P_0}\le1/4$. Taking \(K\) large and the initial
+upper bound for \(\omega{}\) small makes the derivative strictly positive.
+For the comparison at a possible first equality, set
+$W=(I-\omega U-\alpha Z)/I$. In the preceding estimates for the
+positions of the wells, the only use of $W\ge0$ was the bound
+$U\le I/\omega$. The bound $U\le2I/\omega$ holds when $|W|\le1$,
+since $Z\ge0$. Doubling the constant in the distance estimate
+retains the strict separation at every scale interior to this stage.
+The integer groups there continue by the overlap estimate.
+Write
+\[
+ h=q(1-W)+\delta_\alpha Z/I.
+\]
+At points of differentiability the derivative formula is
+$(IW)^{\boldsymbol\cdot}=(1+h)\dot I-2hI-\omega\dot U-\alpha\dot Z$.
+Relative to the calculation at $W=0$ one has
+$h-h_1=-qW$ and $\omega U-(I-\alpha Z)=-IW$.
+On a compact interval interior to the stage, the resulting additional
+terms have absolute value at most $C_* I|W|$ by
+\ref{ex:envelope}\eqref{eq:ex:derivatives}. The lower bounds at a reset and off a reset
+have a common positive lower bound $mI$ there, since $\omega/a^2$
+has positive minimum. Thus $(IW)^{\boldsymbol\cdot}\ge mI/2$ almost
+everywhere where $|W|\le\min\{1,m/(2C_*)\}$. Integration precludes
+a passage from zero to a negative value. The same one-sided
+argument reaches a merger by continuity.
+Initialisation is supplied by
+\ref{ex:initialization}; in its multiple-well case choose
+\(P>3\), so that the initially large coefficient \(\alpha\)
+still leaves strict room.
+
+Finally consider a merger. Pointwise distance comparison and bounded
+Gaussian mass imply
+\[
+ U_{\mathrm{new}}\le C(U+g^2),\qquad
+ g^2\le S_1(a)^2\omega{}^{-2}I.
+\]
+Moreover \(\alpha_{\mathrm{new}}\le(1-c\omega{})\alpha\), whether
+several wells remain or the last two merge: in the first case use
+the formula linear in \(\omega{}\). In the second case write
+\(\alpha=1+x\), where \(x=C_1\omega{}a/\log a\). The fixed upper bound
+for \(\omega{}\) and large \(a\) give \(x/(1+x)\ge c\omega{}\), so
+\(\alpha_{\mathrm{new}}<1\le(1-c\omega{})\alpha\).
+Set \(\theta=C\omega{}_{\mathrm{new}}/\omega{}\) and
+\(\lambda=C\omega{}_{\mathrm{new}}S_1^2\omega{}^{-2}\). By
+\eqref{eq:ex:merge-k}, \(\theta\le1/4\) and \(\lambda\le\min\{1/4,c\omega/2\}\) after decreasing the constant in the merger rule.
+The old comparison then gives
+\[
+ \omega{}_{\mathrm{new}}U_{\mathrm{new}}+\alpha_{\mathrm{new}}Z
+ \le(\theta+\lambda)I+
+        (\alpha_{\mathrm{new}}-\theta\alpha)Z\le I.
+\]
+For the last inequality take the maximum over
+\(0\le Z\le I/\alpha\); both endpoint values are below \(I\).
+Thus every merger preserves the barrier, completing its proof.
+\end{proof}
+
+\subsection*{Uniform bands of levels}
+\addcontentsline{toc}{subsection}{Uniform bands of levels}
+
+\begin{miniremark}
+The positions of the bands depend only on the rate functions. Each merger removes an entry. Thus one of the bands can be crossed without a merger, provided that every earlier loss of the coefficient is bounded at the lower end of that band.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~5.5]{OpenAI2026}}]
+\label{ex:bands}
+Fix \(\varepsilon_0>0\), sufficiently small for the later packing
+argument, and any fixed loss exponent \(C_*\). For large \(\parT{}\),
+there are \(Q\) ordered disjoint bands
+\([B_i,2B_i]\subset(2a_0,\parT{}/2)\), independent of the contact,
+such that
+\begin{equation}
+ B_1^{1/10}\ge 2\rateF{Q}(\parT{})^3,\qquad
+ S_h(a_0)^{C_*}\le B_1^{\varepsilon_0/2},\qquad
+ S_1(2B_i)^{C_*}\le B_{i+1}^{\varepsilon_0/2}.
+ \label{eq:ex:band-spacing}
+\end{equation}
+For \(Q=1\), only the first condition is needed, and a single
+band of size comparable to \(\parT{}\) suffices. Every contact path has
+a traversal contained in one band, from \(a=B\) to \(a=2B\),
+which contains no merger and on which \(\omega{}\ge B^{-\varepsilon_0}\).
+The estimates \ref{ex:new-path}\eqref{eq:ex:bank}, \ref{ex:envelope}\eqref{eq:ex:dilations},
+\ref{ex:envelope}\eqref{eq:ex:derivatives}, \ref{ex:envelope}\eqref{eq:ex:weighted-scalar}, and
+\ref{ex:new-multipliers}\eqref{eq:ex:comparison}--\ref{ex:barrier}\eqref{eq:ex:transition} hold on that traversal.
+If it has several wells, the bound
+\(\dot Z\le a^{-P_0}I\) holds on every preceding stage with
+several wells as well, and the initial value of \(Z\) is the
+arbitrarily small quantity in \ref{ex:initialization}.
+\end{lemma}
+
+\begin{proof}
+Enlarge $C_*$ to cover the powers of $S_1$ and $S_h$ in $Q-1$
+applications of~\ref{ex:barrier}\eqref{eq:ex:merge-k}. Choose the
+bands given by~\ref{ex:new-band-spacing} for this exponent. They
+satisfy~\eqref{eq:ex:band-spacing} for the original exponent as well.
+
+Consider the path from initialisation to its first hit of each
+successive level \(2B_i\). There are \(Q\) resulting consecutive
+time intervals and fewer than \(Q\) merger events, counting a
+common-well initialisation if needed. At least one interval has no
+event. On it take the last preceding hit of \(B_i\) before the
+first hit of \(2B_i\); this is a traversal staying in that band.
+All earlier mergers have levels at most \(2B_{i-1}\) (or are
+initialisation events). Iterating \ref{ex:barrier}\eqref{eq:ex:merge-k}, with at most
+\(Q-1\) steps, bounds their total loss by a fixed power of
+\(S_1(2B_{i-1})\), the initial \(S_h(a_0)\), and fixed constants.
+Equation \eqref{eq:ex:band-spacing} and the explicit solution of
+\ref{ex:barrier}\eqref{eq:ex:k-evolution} then give \(\omega{}\ge B_i^{-\varepsilon_0}\)
+throughout the traversal. The remaining assertions are the estimates
+already proved. The number of wells only decreases, so a traversal
+with several wells has had several wells at every earlier stage.
+\end{proof}

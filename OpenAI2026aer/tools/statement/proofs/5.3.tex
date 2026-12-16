@@ -1,0 +1,60 @@
+%% proof: 5.3
+%% decls: OpenAI2026aer.ExcessState :: aer_excess_state, OpenAI2026aer.ExcessInitialState :: aer_excess_initial_state
+The record~\ref{@aer_excess_state@} determines what must be constructed at the threshold. It
+requires a distinct list of at most $Q+1$ wells, a lower bound on the inverse moment parameter,
+proximity of wells to configuration entries, a nonnegative normalised barrier, and, with several
+wells, small initial $Z$ and the earlier source estimate. The history is stored on a half-open
+interval so that several mergers can later occur at one time. At initialisation this interval is
+empty, leaving the small-$Z$ condition as the substantive history requirement.
+
+The proof of~\ref{@aer_excess_initial_state@} chooses the list by
+`aer_excess_initial_wells`. The finite dichotomy `aer_excess_split_list` is applied to the large
+configuration list at separation radius $r$. If all its entries are within $(Q+1)r$ of one
+distinguished entry, one chooses an inner-list point matched to that entry. The triangle
+inequality then gives the covering distance $(Q+1)r+g$ directly. In the separated
+alternative, the proof takes the deduplicated inner list. It is nonempty, has distinct entries and
+has length at most $Q+1$. The supplied matching gives covering essentially at cost $g$, while the
+two Boolean groups supply the required separation label whenever several wells remain.
+
+All selected wells are inner-list entries, so their distance to the configuration set at $x$ is
+zero. Since $p\ge\min_0\ge1$ and the tolerance coefficient is nonnegative, this proves the
+representation field of the state without using a positive lower bound for $\sqrt{I(x)}$. The
+covering property also makes the \rc{moment} hypothesis available, giving $U(W,x)\le MI(x)$ in
+both alternatives.
+
+If several wells remain, the separation label and \rc{history} give
+$Z(x)\le a_0^{-P}I(x)$. The bank supplies $0\le Z(x)\le I(x)$. With $a=\ell(x)$ and
+$B(a)=p-a^{-1}$, the conclusion follows from `aer_excess_initial_multiple`. Its calculation uses
+$P\ge1$ and $a_0\le a\le2a_0$ to obtain $a_0Z(x)\le I(x)$ and hence
+$(a/64)Z(x)\le I(x)$. It also uses $a_0Z(x)\le I(x)$ and $a_0\ge2$ to obtain
+$I(x)/2\le I(x)-Z(x)$. Finally $p\ge1+2(M+1)$ gives $B(a)\ge2(M+1)$, so
+\begin{displaymath}
+    B(a)(I(x)-Z(x))-U(W,x)-(a/64)Z(x)
+    \ge(M+1)I(x)-MI(x)-I(x)=0.
+\end{displaymath}
+The preceding source field at the initial time is immediate because its interval is empty.
+
+The singleton branch invokes `aer_excess_initial_start`. Set $h_0=(8L_0)^{-1}$,
+$d_0=(8C_0)^{-1}$ and $w_0=d_0/(8M)$. On a preceding interval of length $h_0$, only times with
+$A(t)\ge I(x)/4$ need the radial estimate. There the \rc{earlier} hypothesis supplies the scalar
+bound and $V,\mathrm{error}$. The theorem `aer_excess_initial_price` turns these into
+\begin{displaymath}
+    w_0d_0I(x)\le H(t)+CY(t).
+\end{displaymath}
+The bank retains $H+CY$ in the difference between $dA$ and $f$, while the uniform bound
+$f\le2L_0I(x)$ and the counterfactual case $A(t)<I(x)/4$ control the complementary contribution.
+`aer_excess_initial_gap` integrates over this fixed short interval and recovers
+$w_0d_0I(x)h_0\le I(x)-Z(x)$. This is the packaged counterpart of the manuscript's earlier-mass
+and normal-flux surplus argument.
+
+The numerical lemma `aer_excess_initial_payment` checks that $2L_0I(x)h_0\le I(x)/4$ and that the
+chosen allowance converts the recovered gap into $MI(x)$:
+\begin{displaymath}
+    A_{\mathrm{init}}w_0d_0I(x)h_0=MI(x).
+\end{displaymath}
+Finally `aer_excess_initial_single` combines $p\ge1+A_{\mathrm{init}}$ with $U(W,x)\le MI(x)$,
+$0\le Z(x)\le I(x)$ and the negative singleton offset to prove the nonnegative barrier. Thus the
+main proof performs the finite one-well/separated-well dichotomy and all its normalised comparison
+algebra. The Gaussian tails, support heights and normal stationarity in the proof
+of~\cite[Lemma~5.3]{OpenAI2026} enter only through the labelled source, moment and earlier-radial
+hypotheses; they are not repeated in `ExcessInitialState.v`.

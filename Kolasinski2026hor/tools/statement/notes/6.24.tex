@@ -1,0 +1,77 @@
+%% key: MK2.HigherOrderEstimates :: mk2_6_24_interior_estimates
+%% item: Lemma 6.24
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_6_24_interior_estimates@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $1 \le d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H =
+    \Hom(\R^d,\R^{n-d})$, and suppose $0 < c < M$ and $0 < \delta < 1$. There are real numbers
+    $\varepsilon > 0$ and $\Gamma > 0$ with the following property. Whenever $A : \R^d \to
+    \bigodot^2 H$, $\Omega : \R^d \to H$, $g : \R^d \to \R^{n-d}$, $b \in \R^d$, and $r$, $r'$, $h$
+    are real numbers such that
+    \begin{gather}
+        0 < r < r' \,, \qquad A(x) \in W(c,M) \quad \text{for $x \in \cball b{r'}$} \,, \\
+        0 \le h \,, \qquad \|A(x) - A(y)\| \le h |x - y|^\delta \quad \text{for $x, y \in \cball
+        b{r'}$} \,, \qquad (r')^\delta h \le \varepsilon \,,
+    \end{gather}
+    $g$ is of class~$1$ on $\oball b{r'}$ with $\hoelder{\delta}{\uD g|\oball b{r'}} < \infty$,
+    $\Omega$ is continuous on $\oball b{r'}$, and
+    \begin{displaymath}
+        \textint{\oball b{r'}}{} \langle \uD g \odot \uD\theta, A \rangle \ud \LM^d
+        = \textint{\oball b{r'}}{} \Omega \bullet \uD\theta \ud \LM^d
+        \quad \text{for $\theta \in \dspace{\oball b{r'}}{\R^{n-d}}$} \,,
+    \end{displaymath}
+    both integrands being $\LM^d \restrict \oball b{r'}$ summable
+    (`regularity_weak_equation`), then, with $\tau = r' - r$,
+    \begin{gather}
+        \hnorm{\delta}{\uD g}{b,r}{\tau} \le \Gamma \bigl( \tau^{-d/2} \norm{\uD g}{2}{b,r'}
+        + \tau^\delta \hoelder{\delta}{\Omega|\cball b{r'}} \bigr) \,, \\
+        \hnorm{\delta}{\uD g}{b,r}{\tau} \le \Gamma \bigl( \tau^{-1} \sup \{ |g(x)| : x \in
+        \oball b{r'} \} + \hnorm{\delta}{\Omega}{b,r'}{\tau} \bigr) \,.
+    \end{gather}
+    Here $W(c,M)$ is the set of~\ref{@mk2_6_19_W@}; $\|\Xi\|$ is the norm
+    of~\cite[1.10.5]{Federer1969} relative to the norm of the inner product
+    of~\cite[1.7.9]{Federer1969} on~$H$; $\hoelder{\delta}{f|K}$ is the Hölder constant
+    of~\cite[5.2.1]{Federer1969}, an~extended real number; $\hnorm{\delta}{f}{b,r}{t} = \sup \{
+    |f(x)| : x \in \cball br \} + t^\delta \hoelder{\delta}{f|\cball br}$ (`ho_scaled_norm`); and
+    $\norm{\uD g}{2}{b,r'}$ is the norm of $|\uD g|$ in $\Lp{2}(\LM^d \restrict \oball b{r'})$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.24]{Kolasinski2026hor} takes $d$, $n$, $\delta$, $c$, $M$ as
+    in~\cite[6.22]{Kolasinski2026hor} and asserts the existence of $\varepsilon > 0$ and
+    $\Gamma(d,n,\delta,c,M)$ such that the two estimates 6.24(1) and~6.24(2) hold for $A :
+    \cball b{r'} \to W(c,M)$ of class~$\cnt{0,\delta}$ with $(r')^\delta
+    \hoelder{\delta}{A|\cball b{r'}} \le \varepsilon$, for $g : \cball b{r'} \to \R^{n-d}$ of
+    class~$\cnt{1}$ with $\hoelder{\delta}{\uD g|\cball b{r'}} < \infty$, for $\Omega$ of
+    class~$\cnt{0,\delta}$ on $\cball b{r'}$, and the equation on $\oball b{r'}$. The Rocq statement
+    differs from it in the following respects.
+
+    In both statements, $\varepsilon$ and~$\Gamma$ are existential and are chosen after $c$, $M$,
+    $\delta$ and before all other data. Hence they depend only on $d$, $n-d$, $\delta$, $c$, $M$
+    (and on the field~\rc{R}). Both proofs choose $\varepsilon = \min \{ \varepsilon_0, c/4 \}$
+    with the constant~$\varepsilon_0$ of~\cite[5.2.14]{Federer1969}, although the statements do
+    not impose this choice. The standing
+    hypothesis $0 < d < n$ of~\cite[6.22]{Kolasinski2026hor} is weakened to $1 \le d \le n$.
+
+    The hypotheses on $g$ and~$\Omega$ are weaker: $g$ is of class~$1$ only on the open ball
+    $\oball b{r'}$, with the Hölder condition on~$\uD g$ there, and $\Omega$ is only continuous on
+    the open ball. If $\Omega$ is not Hölder continuous on $\cball b{r'}$, the right hand sides
+    are $+\infty$ and the estimates hold trivially. The condition $(r')^\delta
+    \hoelder{\delta}{A|\cball b{r'}} \le \varepsilon$ is stated with a~Hölder constant~$h$ of~$A$
+    on $\cball b{r'}$, which is equivalent. The norm $\norm{g}{\infty}{b,r'}$ is written as the
+    supremum of $|g|$ over $\oball b{r'}$, equal to it since $g$ is continuous there.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The estimates are inequalities of extended real numbers: the Hölder constants and the
+    suprema may be $+\infty$, and the products and sums on the right are those of~$\overline{\R}$.
+    The norm $|\uD g(x)|$ is the Euclidean norm of~$H$, and the forms are measured by
+    `symmetric_operator_norm` with respect to it, as stated for the fields
+    of~\cite[6.22]{Kolasinski2026hor}. The maps $A$, $\Omega$ and~$g$ are total functions
+    on~$\R^d$; only their values on $\cball b{r'}$ enter, and the differential $\uD g$ is taken
+    relative to $\oball b{r'}$. The left hand sides use the values of~$\uD g$ on $\cball br
+    \subseteq \oball b{r'}$, and the tests of the equation are the smooth maps with compact support
+    in $\oball b{r'}$ (`is_elliptic_system_test`).
+\end{miniremark}

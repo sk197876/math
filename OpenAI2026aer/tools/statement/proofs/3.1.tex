@@ -1,0 +1,94 @@
+%% proof: 3.1
+%% decls: OpenAI2026aer.SignedCurved :: aer_theorem_3_1_curved
+The displayed proof establishes the curved theorem by strong induction on the positive reference
+count. Its first auxiliary result, `aer_signed_curved_step`, is essentially an application of
+`aer_excess_uniform`. Suppose all positive counts below $Q$ have curved interior estimates. The
+latter declaration fixes the finite hierarchy of scales, sources, chart constants and band data,
+then chooses the scalar price `aer_excess_scalar_price` before the remaining threshold. It returns
+`aer_signed_step`, in which a sufficiently large eventual coefficient $Q_0$ pays both for the scalar
+comparison and for the curvature charge. Since the curved flag is true, its flat-case side condition
+is vacuous. The induction supplied to this step uses only the signs at smaller multiplicities; the
+contact construction itself does not.
+
+The main proof calls `aer_signed_induction` with this step to obtain `allq`, namely the interior
+estimate at every positive count. It then applies the step again at $Q$, using `allq` at every
+strictly smaller positive count. The dismantling of $Q$ into a successor is only for the type of the
+quantified `aer_signed_step`; it also disposes of the zero count using the premise $Q>0$. Reusing
+the same fixed $\varkappa$ and $\kappa$ throughout prevents the thresholds of the lower-count
+applications from changing the fixed geometry of the induction.
+
+The conclusion of~\cite[section~6]{OpenAI2026} is organised separately by `aer_signed_route`. It enlarges the eventual
+curvature coefficient beyond the scalar price and beyond $2^m+2\,2^{2m}\varkappa^2$, chooses
+$\varepsilon=1/80$, and applies `aer_lemma_6_2` to obtain the uniform controlled-density threshold.
+The declaration `aer_grid_from_path_uniform` turns the excess path and that threshold into a grid
+obstruction. Then `aer_signed_packing`, with the underlying declarations for the ordered witnesses,
+dyadic packing and contact charge, produces `aer_signed_no_contact`: for all sufficiently large
+levels, the proposed contact configuration cannot exist.
+
+In the notation of the completion of the proof of~\cite[Theorem~3.1]{OpenAI2026}, this contradiction
+starts by putting
+$F=F_Q(T)$, $\eta=e^{-2F}$ and $a_0=F^2$. One supposes that the localised source has mass at least
+$\eta d$, where $d=e^{-T}$. For every bottom scale $\sigma$, let $\widehat h_\sigma$ be the contact
+measure on the entrance boundary and let $h_\sigma$ be its spatial projection. Outside the supported
+threshold event, the bottom estimate gives
+\begin{displaymath}
+  \widehat h_\sigma(K_\sigma\without\mathcal G_\sigma)
+    \le o(1)+Ce^{-a_0}d \,.
+\end{displaymath}
+At a supported good contact, a threshold equality on the outward vertical supplies the scale $s_0$
+after the derivative scale $\underline s$. Localisation and the stopping rule yield
+$\tau_{s_0}(x)=e^{-a_0}$, the same bound for $\tau_v(x)$ throughout the continued interval, and the
+corresponding bound for $h_{\underline s}(x)$. Fixed enlargements remain in the chart because
+$a_0=o(T)$ while the total mass of the original patch is bounded by $d$ up to a fixed factor. Thus
+the Gaussian hypotheses of the contact-charge lemma hold with threshold $e^{-a_0}$.
+
+For each band $i$ and grid $g$, the completion of the proof of~\cite[Theorem~3.1]{OpenAI2026} groups
+the contacts admitting an eligible chain into $A_{i,g}$ and lets $E_{i,g}$ be the corresponding union
+of full innermost dyadic cubes. Each
+$E_{i,g}$ is Borel because the dyadic family is countable. The packing estimate is
+\begin{displaymath}
+  \nu(E_{i,g})\le Ce^{-B_i^{1/8}}d \,.
+\end{displaymath}
+The ordered witnesses imply
+$\log(s_{\min}/s_0)\ge c(B_i-a_0-\operatorname O(1))$, so the threshold ball of each contact lies in
+that innermost cube. The sets $A_{i,g}$ need not be measurable. The proof therefore compares outer
+measures through $\widehat h_\sigma^*(A)\le h_\sigma^*(\pi_XA)$ and chooses any contact over
+each projected centre when applying the charge estimate. Repeated centres then create no
+multiplicity factor. Summing over the finitely many bands and grids gives
+\begin{displaymath}
+  \widehat h_\sigma(\mathcal G_\sigma)
+    \le C\sum_{i=1}^Q e^{-B_i^{1/8}}d \,.
+\end{displaymath}
+The band choice makes $B_1^{1/10}$ dominate $F^3$, so this sum and $Ce^{-a_0}d$ are both
+$o(\eta d)$. Taking $T$ large and then the bottom scale small contradicts the lower bound
+$\widehat h_\sigma(K_\sigma)\ge\eta d$. Restoring the subtractive margin, whose integral is at most
+$C\eta d$, yields
+\begin{displaymath}
+  \int w(L-C_Q\Lambda)
+    \le Ce^{-2F_Q(T)}d \le e^{-F_Q(T)}d \,.
+\end{displaymath}
+The packing contradiction is what `aer_signed_packing` obtains: the selected contact satisfies the
+excess application `aer_excess_application`, while the grid obstruction `aer_grid_obstruction`
+excludes it. When $Q=1$, the one-well path is used without a separated lower-count estimate or a
+multiple-well construction. The Rocq predicate `aer_signed_no_contact` packages the hypotheses of
+this contradiction rather than directly exposing all the intermediate outer-measure sets in the
+completion of the proof of~\cite[Theorem~3.1]{OpenAI2026}.
+
+The proof next converts the no-contact result into an estimate for an arbitrary admissible test.
+The declaration `aer_signed_on_chart` contradicts positivity of a violating test in dilated unit
+coordinates. It transports the projected mass, reference area, variation, tilt and curvature
+measures, uses `aer_signed_unit_split`, `aer_signed_unit_mass` and `aer_signed_total` to supply the
+required smallness and charge identities, and constructs the contact data from the assumed
+violation. Applying `aer_signed_no_contact` gives the required inequality for the test.
+
+Finally, `aer_signed_interior` localises this chart result to the actual interior ball. It cuts the
+compact parameter set down to the fourfold closed ball, restricts the reference and the varifold to
+an open neighbourhood, and constructs the restricted chart, normal gauge and variation measure.
+The lemmas `aer_signed_patch` and `aer_inward_open_signed` identify the resulting measures and
+signed action with those of `aer_contact_signed_interior`. The physical smallness parameter is
+$p_0+b$ and the source bound is $\tau\le e^{-t}l^m$, so the restored error is
+$\exp(-F_Q(T))e^{-t}l^m$. The displayed proof returns the coefficient produced by
+`aer_signed_route` and the threshold produced by `aer_signed_interior`, with their required bounds
+$C\ge1$ and $T_0>1$. These last two transformations are explicit formal work that the completion of
+the proof of~\cite[Theorem~3.1]{OpenAI2026} summarises by rescaling to an inherited frame and
+restoring the subtractive margin.

@@ -1,0 +1,117 @@
+%% key: OpenAI2026aer.CentreExclusion :: aer_centre_exclusion
+%% item: Proposition 8.4
+\begin{miniremark}
+  The theorem~\ref{@aer_centre_exclusion@} formalises exclusion of the positive-height alternative
+  at a fixed centre. Fix a stationary local integral varifold~$V$ on a nearest-point tube over
+  $S\subseteq\R^n$, base-distance data, a class-one nearest-point differential, properness on the
+  support, an open set~$W$ and compact $K\subseteq S,W$. The standing hypotheses also require
+  $m\leq n$, $p\geq4$, a class-three submanifold~$S$, the reference tensor and its tangential and
+  curvature derivative bounds, and a class-one horizontal field~$Z$ which is tangent to~$S$ and
+  equals $\rho u$ on~$W$. Let $\pi$ be nearest-point projection onto $\Clos S$, let
+  $r(w)=e^{-w}$, and let `aer_tube_values` identify the signed mass, height, energies and radial
+  rates at scale~$w$.
+
+  The hypothesis `centre`, an instance of `aer_centre_control` for a set called `region`, has three
+  assertions. Every support point whose nearest base point lies outside the region satisfies
+  $x=\pi(x)$, so its normal displacement vanishes. For every $\lambda,\epsilon>0$ there is
+  $\delta>0$ such that $\HM^m(B_{\lambda r}\cap\operatorname{region})\leq\epsilon r^m$ whenever
+  $0<r\leq\delta$. Finally, there are positive $d_0,D_0,C_0,B_1$, with $d_0\leq1$, such that
+  `aer_centre_estimates` holds at every scale with $r(w)\leq d_0$, all cutoffs supported inside
+  $K$, and admissible tube values. Those estimates include $H>0$, the mass and height-power
+  comparisons, weighted curvature and support-displacement bounds.
+
+  The hypothesis `aer_collar_control` states that these centre data can be supplemented, after any
+  such choice of $d_0,D_0,C_0,B_1$, by $d_1,Q,c,\alpha,K_1$ with $d_1>0$, $Q,c,K_1\geq0$ and
+  $0<\alpha\leq1$. Below $d_1$ the base disk is contained in~$K$, the horizontal test satisfies
+  its $Q$ and $Qr^2$ operator-norm bounds, and `aer_collar_estimates` holds for the unit and
+  divergence-defect multipliers with error bounded by $K_1d^\alpha$.
+
+  The hypothesis `aer_inner_control` supplies the higher-moment and influence estimates only after
+  an energy bound has been fixed. For every $L_0>0$ there are $C,d_0,\epsilon>0$ such that, if
+  $0<r\leq d_0$, $H>0$, $H/r^2\leq\epsilon$ and `aer_unweighted_energy` holds with constant~$L_0$,
+  then `aer_inner_bounds` holds with constant~$C$. The energy condition asserts that there are real
+  integral values $B,T_1,G$ over $\rho<3r/4$ for which
+  \begin{displaymath}
+    B+r^2(T_1+G)\leq L_0Hr^m,
+  \end{displaymath}
+  corresponding to~\cite[(8.23)]{OpenAI2026}. The inner bounds require every integral value of the
+  restricted $\beta$~moment to satisfy $G_\beta\leq CH^{\beta/2}r^m$, and require projected mass in
+  the inner influence tube to be bounded by the reference-count times its base volume plus
+  $C(H/r^2)r^m$.
+
+  Under these standing hypotheses, the theorem says that if $0<\lambda<1$, $\beta>2$, and the
+  centre, collar and inner controls hold simultaneously, then `False` follows. This is precisely
+  the incompatibility of the positive-height system at the fixed centre.
+
+  The companion theorem~\ref{@aer_glued_point@} states the typical-point regularity conclusion.
+  Let $V$ be a stationary local integral varifold on an open set $U\subseteq\R^{m+l}$ with $m>0$.
+  A typical point~$a$ belongs to~$U$, lies in a positive-integer density stratum, has an
+  approximate tangent plane and varifold dilations converging to that integer-multiplicity plane,
+  has vanishing upper limiting squared tilt, and satisfies the relative measure-smallness
+  condition away from its density stratum. These are the additional data encoded by
+  `aer_typical_point`.
+
+  The theorem assumes a construction hypothesis for every integer~$Q$, tangent projector~$T$ and
+  adapted horizontal and vertical projections $p,q$ satisfying the initial-chart conditions at~$a$.
+  There must be $h\geq4$ such that, with $J_0=m+5$ and $\kappa=[8(2J_0+4)]^{-1}$, every $k>0$
+  admits constants for `aer_inward_signed_centre`, and `aer_glued_construction` holds. The latter
+  supplies sufficiently small cylinders, failure sets and pairs, and a comparison graph of class
+  $h+2$ with vanishing value and differential at the origin and the required vertical and
+  curvature tent estimates. Under these assumptions and typicality of~$a$, the conclusion is that
+  $a$ belongs to `aer_regular_points`: near~$a$, the varifold agrees with a positive-integer
+  multiple of a smooth minimal submanifold.
+\end{miniremark}
+
+\begin{miniremark}
+  The first formal theorem corresponds to the contradiction occupying almost all of the proof of
+  \cite[Proposition~8.4]{OpenAI2026}; the second corresponds to its local regularity conclusion at
+  a typical point. The centre theorem does not merely say that an abstract integral vanishes. Its
+  hypotheses include the positive height inside `aer_centre_estimates`, all the collar and
+  frequency inputs, and the higher-moment and influence estimates needed on selected radii. Its
+  conclusion `False` says that this entire positive-height configuration cannot exist.
+  `aer_glued_point` then produces regularity once the fitting, separation, comparison-graph and
+  signed-excess constructions have been supplied.
+
+  The formal parameters $0<\lambda<1$ and $\beta>2$ generalise the manuscript's $\lambda=1/4$ and
+  higher-moment exponent~$p_*$. The additional condition $m(1/2-1/p_*)<1$ belongs to the
+  construction of the inner higher-moment estimate from configurations, not to the abstract use
+  made of that estimate here. Similarly, the constants in `aer_inner_control` may depend on the
+  prescribed energy bound~$L_0$. This is exactly why the proof first bounds the frequencies and
+  selects radii, and only afterwards fixes the inner-ball constants.
+
+  The centre-control hypothesis packages both alternatives geometrically. Off the influence
+  region, support points already lie on the centre; in the region, base and projected mass have
+  zero relative density. The inner bounds on the full positive-height tube are thus enough to
+  implement the manuscript's concentration argument. No general typical-point conclusion is
+  superimposed on the centre exclusion theorem.
+
+  The typical-point theorem is conditional on `aer_glued_construction` and the signed-centre
+  estimates. That is not a missing assertion: at an actual typical point the earlier fitting and
+  separation results construct precisely these inputs. Its regularity conclusion includes the
+  positive integer multiplicity on one neighbourhood and smooth minimality, corresponding to the
+  manuscript's subsequent use of~\cite[Corollary~7.5]{OpenAI2026}. Reduction from $m<n$ to
+  $n=m+l$ with $l>0$ mirrors the codimension convention used in the main theorem.
+\end{miniremark}
+
+\begin{miniremark}
+  Centre exclusion uses extended-real measures and real-valued radial integrals simultaneously.
+  Assertions `aer_tube_values` and `aer_unweighted_energy` package chosen integral values.
+  `aer_inner_bounds` instead bounds any presented higher-moment integral; it does not assert that
+  such an integral exists. The required second and higher moments are supplied separately by
+  `aer_selected_inner`. The higher moment uses a real power~$\beta$, while $r^m$ is a natural power.
+  Inner influence
+  mass is projected by nearest-point projection and separates base volume from signed-mass error.
+
+  The threshold variables are inward logarithmic scales, so an inequality $r(w)\leq d$ means that
+  $w$ is sufficiently large. The modulus `aer_relative_height` is a real supremum-based quantity.
+  The collar and inner control predicates are defined before the theorem, which makes the order of
+  constant selection explicit rather than hiding it in a single generic~$C$.
+
+  In `aer_glued_point`, approximate tangent planes and density are partial functions, and equality
+  with the intended value is stated through their graphs. The density-stratum measure comparisons
+  use closed balls and extended-real values. Rectangular adjoints and linear projection maps,
+  rather than matrices, define horizontal and vertical coordinates. The comparison graph and its
+  charts are total maps, with differentiability and regularity restricted to the chosen parameter
+  domain. Finally, `aer_regular_points` tests varifold equality on every subset of the local
+  Grassmann bundle over the regular neighbourhood, not just on measurable subsets.
+\end{miniremark}

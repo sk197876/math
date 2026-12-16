@@ -1,0 +1,53 @@
+%% proof: 6.4
+%% decls: OpenAI2026aer.ChargeEuclidean :: aer_lemma_6_4
+The proof of~\ref{@aer_lemma_6_4@} puts $\lambda=\sqrt2$ and uses $\lambda^2=2$.
+`aer_charge_radius_bound` gives both $J \ge 2$ and
+\begin{displaymath}
+    e^{-J^2/4}\lambda^m\kappa \le \frac12 \,.
+\end{displaymath}
+This follows from the choice $J=2\sqrt{\max\{1,\log(2\lambda^m\kappa)\}}$, without any
+restriction $\kappa \ge 1$. The main estimate is then reduced to `aer_charge_tests` on the whole
+ambient space, whose complement has $\nu$-measure zero.
+
+The first test is supplied by `aer_charge_compare`. With $P=(2\pi)^{-m/2}$ and the open threshold
+ball $U_x=\oball{x}{Js(x)}$, it states
+\begin{displaymath}
+    G_{s(x)}^x \le \frac{P}{s(x)^m}\CF{U_x}
+    +e^{-J^2/4}\lambda^mG_{\sqrt2\,s(x)}^x \,.
+\end{displaymath}
+Inside $U_x$ this uses the Gaussian peak $Ps(x)^{-m}$. Outside it uses $e^{-J^2/4}$ to absorb
+the exponential loss in passing from scale $s(x)$ to scale $\sqrt2\,s(x)$. Integrating and using
+the upper estimate at the enlarged scale leaves at most $\theta/2$ for the tail. Since the first
+integral is at least $\theta$, `aer_charge_lower` gives the threshold payment
+\begin{displaymath}
+    \nu(U_x) \ge \frac{\theta}{2PJ^m}(Js(x))^m \,.
+\end{displaymath}
+The argument treats the cases of finite and infinite $\nu(U_x)$ explicitly and assumes no
+finiteness of $\nu(\R^m)$.
+
+For the derivative scale, `aer_gaussian_positive` gives nonnegativity of the integrand and
+`aer_charge_near` gives
+\begin{displaymath}
+    G_{u(x)}^x(y) \ge Pe^{-9/2}u(x)^{-m}
+    \quad \text{for every $y \in \cball{x}{3u(x)}$} \,.
+\end{displaymath}
+The integral is at most $\eta$. Multiplying the pointwise lower bound by the measure of the
+tripled ball, as in `aer_charge_upper`, therefore gives
+$h(\cball{x}{3u(x)}) \le (\eta/(Pe^{-9/2}))u(x)^m$. The hypotheses $2u(x) \le Js(x)$ and
+$Js(x) \le JL$ provide the nesting and uniform radius bound needed by the subsequent geometric
+selections.
+
+The geometric part is `aer_charge_balls`. Independently of the Gaussian comparisons, it selects
+disjoint threshold balls and then, within each assigned family, disjoint derivative balls.
+Volume comparison controls the sum of the $m$-th powers of the derivative radii. Charging the
+centres by the tripled derivative balls and the disjoint threshold balls yields
+$h(Z) \le (4^m b/a)\nu(E)$, where $a$ is the coefficient in the threshold lower bound and $b$
+is the coefficient in the derivative upper bound. `aer_charge_tests` combines these estimates, and
+`aer_charge_coefficient` simplifies the normalisations to
+\begin{displaymath}
+    h(Z) \le \frac{2e^{9/2}(4J)^m\eta}{\theta}\nu(E) \,.
+\end{displaymath}
+Thus the Rocq proof follows the manuscript's two-selection argument, but records open threshold
+balls and closed tripled derivative balls, and exports the exact constants. The periodised and
+grid versions are then used by `aer_grid_payment` and `aer_grid_contradiction` in the packing
+contradiction that completes~\cite[Theorem~3.1]{OpenAI2026}; no absolute continuity of $h$ is used.

@@ -1,0 +1,381 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\subsection*{The comparison graph and the boundary weights}
+\addcontentsline{toc}{subsection}{The comparison graph and the boundary weights}
+\begin{miniremark}
+The first failed radii determine a Lipschitz function on the initial plane. On each ball of comparable radius, differences of minimal fits have the quadratic bound of~\ref{ce:fit}. Disjoint failed balls carry disjoint portions of the multiplicity defect.
+\end{miniremark}
+
+\begin{proposition}[{\cite[Proposition~7.3]{OpenAI2026}}]
+\label{ce:center}
+Fix the desired output order $J\ge6$, apply \ref{ce:fit} with
+derivative order $J+1$, and then choose its corresponding $h_0$ and
+initial parameters.  There is a $C^J$ graph $S$ on an
+interior neighbourhood of $0$, with $C^J$ norm at most $Cm_0$, through
+$0$ and tangent to $P_0$ there, and a nonnegative Lipschitz function
+$t$ on the fixed base, such that
+\begin{equation}
+ \label{eq:ce:geometry}
+ |H_S|+|\nabla H_S|\le Cm_0^2t^{2h_0-4},
+ \qquad
+ |z|\le Cm_0t^{h_0}\quad\hbox{on }\spt\mu.
+\end{equation}
+In the first inequality $t$ is evaluated at the horizontal coordinate
+of the point of $S$; in the second it may be evaluated either at
+$\pi_0X$ or at $\pi_0\pi_SX$, with a change of constant.
+Writing $\mathcal I=\{t>0\}$, one has
+\begin{equation}
+ \label{eq:ce:influence}
+ t(0)=0,\qquad
+ \lim_{r\downarrow0}r^{-1}\sup_{B_r}t=0,\qquad
+ \lim_{r\downarrow0}r^{-\vdim}\LM^\vdim(\mathcal I\cap B_r)=0.
+\end{equation}
+In particular the support height is zero off the influence region.
+On $S$ itself its normal-projection version has the same vanishing
+volume density.  If $\rho$ is distance to $0$ on $S$, then
+$|z|\le C\rho^2$ on the support in a sufficiently small tube.
+\end{proposition}
+
+\begin{proof}
+Let $\ell_x$ be the first failed scale at $x\in B_5$, and put
+$\ell_x=0$ if there is no failure.  Define
+\begin{equation}
+ \label{eq:ce:tent}
+ t(y)=\sup_{x\in B_5}(\ell_x-|x-y|)_+,
+ \qquad y\in B_2.
+\end{equation}
+Every function in this supremum is $1$-Lipschitz, so $t$ is
+$1$-Lipschitz and $\mathcal I$ is the union of the failure balls.
+
+We describe the gluing before proving the density properties.  For
+$\epsilon>0$ use $t_\epsilon=\max(t,\epsilon)$.  Choose a covering
+by balls of radius $c t_\epsilon(y_i)$, with $c>0$ a sufficiently
+small fixed constant, by first taking disjoint balls of a smaller
+such radius and then enlarging them.  The Lipschitz bound makes
+radii of intersecting enlarged balls comparable; the covering has
+bounded overlap.  Smooth bumps on these balls, divided by their
+sum, give a partition $\{\chi_i\}$ with
+$|D^j\chi_i|\le C_jt_\epsilon(y_i)^{-j}$.
+At $y_i$ choose a dyadic constructed scale $L_i$ between
+$C_0t_\epsilon(y_i)$ and $2C_0t_\epsilon(y_i)$, capped at the initial
+scale $1$.  The constant $C_0$ is fixed and the covering radii can be
+reduced to leave all required overlap room.  Since
+$\ell_{y_i}\le t(y_i)$, these scales have been constructed.
+For $0<\epsilon\le1$ the cap gives $t_\epsilon(y_i)\le L_i\le2C_0t_\epsilon(y_i)$,
+with a constant depending on $C_0$.  Let
+$f_\epsilon=\sum_i\chi_i f_{y_i,L_i}$.
+
+On an overlapping cell of size $L$, fix one of its fits $f_*$ and
+write $f_\epsilon-f_*=\sum_i\chi_i(f_i-f_*)$.  By
+\ref{ce:fit}\eqref{eq:ce:overlap}, every derivative of order $j\le J+1$ in this
+identity is at most $Cm_0^2L^{2h_0-1-j}$, by the choice of derivative
+order $J+1$ in \ref{ce:fit}.  Each $f_i$ is minimal.
+The mean-curvature operator and its first derivative involve at
+most three derivatives of the graph.  Substitution therefore gives
+\[
+ |H_{\graph f_\epsilon}|+
+ |\nabla H_{\graph f_\epsilon}|
+       \le Cm_0^2t_\epsilon^{2h_0-4}.
+\]
+The support height is at most $Cm_0t_\epsilon^{h_0}$, by the height
+bounds for the fits.  Uniform $C^{J+1}$ bounds give, along a sequence
+$\epsilon\downarrow0$, a local $C^J$ limit $f$.  Passing to the
+limit proves \eqref{eq:ce:geometry}, including at $t=0$.  Uniform small
+slope supplies a normal tube on each smaller chart.  The change in
+horizontal argument under nearest projection is at most
+$Cm_0|z|\le Cm_0^2t^{h_0}$, which is a small fraction of $t$ when
+$t>0$.  The Lipschitz bound on $t$ therefore proves the assertion
+about the projected argument, including the zero set by a limit.
+
+We next use multiplicity defects to control the tents.  Choose the
+comparable subball in \ref{ce:failed} strictly inside the original
+failure ball.  Small slope and the much smaller height displacement
+then imply, in the fixed horizontal projection,
+\begin{equation}
+ \label{eq:ce:charge}
+ \lambda(B_\ell(x))\ge c\ell^\vdim{}
+       \quad\hbox{for every failure }(x,\ell).
+\end{equation}
+This charges inside the original ball, a fact needed in the disjoint
+covering below.  The change from normal to horizontal projection has
+a uniformly bounded Jacobian and displaces the chosen smaller
+subball by much less than its interior margin.
+
+Fix a large finite $K$, greater than every fixed enlargement factor
+that will occur in the following local arguments.  At initialisation
+choose $\eta<c/(K+1)^\vdim{}$ in \ref{ce:new-typical}\eqref{eq:ce:initialdefect}.  If
+$|x|\le K\ell$, then
+\[
+ c\ell^\vdim{}\le\lambda(B_\ell(x))
+       \le\lambda(B_{|x|+\ell}(0))
+       \le\eta(K+1)^\vdim{}\ell^\vdim{},
+\]
+a contradiction.  The enclosing ball is inside the fixed chart;
+one uses its actual radius $|x|+\ell$, not an unnecessarily larger
+ball.  Thus $|x|>K\ell$ for all relevant failures, and $t(0)=0$.
+If $B_{A\ell}(x)$ meets $B_r(0)$, for a fixed $A<K$, then
+\[
+ \ell\le\frac r{K-A},\qquad
+ B_\ell(x)\subset B_{C_A r}(0),\qquad
+ C_A=1+\frac{A+1}{K-A}.
+\]
+Combining \eqref{eq:ce:charge} with the limit in
+\ref{ce:new-typical}\eqref{eq:ce:initialdefect} now gives
+\begin{equation}
+ \label{eq:ce:smallfailure}
+ \lim_{r\downarrow0}r^{-1}\sup\{\ell:B_{A\ell}(x)\cap B_r(0)\ne\varnothing,
+                      \ (x,\ell)\hbox{ a failure}\}=0.
+\end{equation}
+All limits here hold for the one fixed choice of the initial data.
+This first excludes large intrusions using a uniform bound and only
+then uses differentiation to obtain the stated limit.
+
+For small $r$, all original failure balls meeting $B_r$ lie in
+$B_{2r}$ by \eqref{eq:ce:smallfailure}.  Select disjoint original balls
+$B_i$ whose fivefold enlargements cover their union.  The charges in
+\eqref{eq:ce:charge} are disjoint, so
+\[
+ |\mathcal I\cap B_r|
+       \le C\sum_i|B_i|
+       \le C\sum_i\lambda(B_i)
+       \le C\lambda(B_{2r}).
+\]
+The same small-failure estimate gives $\lim_{r\downarrow0}r^{-1}\sup_{B_r}t=0$.
+The support contains $0$, so its zero height at $t(0)=0$ shows that
+$S$ passes through $0$.  The superlinear height bound and
+\ref{ce:new-typical}\eqref{eq:ce:typical} force $\Tan(S,0)=P_0$.  Smooth change of coordinates
+transfers the volume statement to $S$, and the projected height
+bound gives $|z|\le Cm_0\rho^{h_0}\le C\rho^2$.
+\end{proof}
+
+\begin{miniremark}\label{ce:new-weights}
+The following weights use physical lengths.
+Let $\pi=\pi_S$, $z=X-\pi(X)$, and let $\rho$ be geodesic distance
+on $S$ to $0$ inside a normal coordinate ball. In these weighted
+estimates and the final height argument, $B_r$ denotes the geodesic
+ball $S\cap\{y:\rho(y)<r\}$. Local covering balls may be taken
+in fixed smooth charts; their comparison with metric balls changes
+only fixed constants. Choose a fixed integer
+$p\ge4$, increasing it if needed in subsequent compact-kernel tests,
+and put
+\begin{equation}
+ \label{eq:ce:kernel}
+ \phi_r=(1-\rho^2/r^2)_+^p,
+ \qquad \psi_r=2p(1-\rho^2/r^2)_+^{p-1},
+ \qquad \mathbf u=\grad_S\rho,\quad K_z=(I-A_z)^{-1}.
+\end{equation}
+Weighted integrals from this point onward include $r^{-\vdim{}}$; when
+there is any possibility of confusion we write this factor explicitly.
+The heights $z$ are not divided by $r$.  The symbols $B,e,M,D,L,\Lambda$
+now always refer to this centre.  Define
+\begin{equation}
+ \label{eq:ce:radialheight}
+ \begin{aligned}
+ b&=B[K_z\mathbf u,K_z\mathbf u],
+ &h_r&=1-\frac b{|K_z\mathbf u|^2},\\
+ H(r)&=r^{-\vdim{}}\int\psi_r|z|^2h_r\,\ud\mu,
+ &\delta(r)&=r^{-1}\sup\{|z|:X\in\spt\mu,\ \rho(\pi X)<r\}.
+ \end{aligned}
+\end{equation}
+In particular $H$ already contains the radial projection factor.
+One has $0\le h_r\le1$, since $0\le B\le I$.  At a fixed support
+point this factor has no dependence on the radius $r$; the subscript
+only distinguishes it from other height variables.  On the central
+fibre it may be assigned any value, because $z=0$ there.
+\end{miniremark}
+
+\begin{miniremark}
+For a point near the boundary of the metric ball, move a smaller ball towards the origin along the radial geodesic. The polynomial weights on this ball dominate those on the original cell, and the separated entries there supply a lower bound for height.
+\end{miniremark}
+
+\begin{proposition}[{\cite[Proposition~7.4]{OpenAI2026}}]
+\label{ce:weights}
+Either the support lies on $S$ in a neighbourhood of $0$, or there
+exist $r_0>0$, $c,C>0$, and a finite $J_0$ such that, for every
+$0<r<r_0$,
+\begin{equation}
+ \label{eq:ce:height}
+ 0<\delta(r)\le Cr,
+ \qquad c\delta(r)^{J_0}\le\frac{H(r)}{r^2}
+                         \le C\delta(r)^2.
+\end{equation}
+In the latter alternative, throughout $\rho<r$ one also has
+\begin{equation}
+ \label{eq:ce:pointwisecurvature}
+ |H_S|+|\nabla H_S|\le C\delta(r)r,
+\end{equation}
+and
+\begin{equation}
+ \label{eq:ce:curvature}
+ r^{-\vdim{}}\int\phi_r\bigl(|H_S|^2+|\nabla H_S|^2\bigr)\,\ud\mu
+       \le C r^{-\vdim{}}\int\phi_r|z|^2\,\ud\mu.
+\end{equation}
+The constants may depend on the fixed centre construction.  One may
+take any fixed $J_0\ge2+(\vdim{}+p-1)/h_0$ after changing $c$.
+\end{proposition}
+
+\begin{proof}
+We give the geometric estimate that pays for points close to the
+boundary $\rho=r$.  If $t(y)>0$, choose a failure $(x,\ell)$ for
+which
+\begin{equation}
+ \label{eq:ce:witness}
+ \ell-|x-y|>t(y)/2.
+\end{equation}
+Then $\ell>t(y)/2$, $|x-y|<\ell$, and the Lipschitz bound gives
+$t(v)\le(2+A)\ell$ when $|v-y|\le A\ell$.  An upper comparison
+of $\ell$ with $t(y)$ is neither asserted nor needed.  On this whole
+neighbourhood the support has height at most $Cm_0\ell^{h_0}$ over
+$S$, and its mass over any ball of radius comparable to $\ell$ is
+at most $C\ell^\vdim{}$ by the ambient upper mass bound.
+
+In each fixed small comparable subball within the permitted distance
+from $x$, \ref{ce:failed} gives mass at least $c\ell^\vdim{}$ with
+distance from $S$ at least $cm_0\ell^{h_0}$ and with tilt relative
+to $S$ less than, say, $1/4$.  To verify this transfer, the normal
+fibre of the failed fit is transverse to the small-slope graph $S$.
+It has only one intersection with that graph in the working tube,
+and distance to $S$ is comparable to distance along the fibre to
+that intersection.  Of two separated entries at least one is a
+fixed fraction of their separation from $S$.  Their tilt relative
+to $S$ is still small, since both reference graphs have small slope.
+Restrict the subball slightly first: all changes of projection
+argument are at most $Cm_0\ell^{h_0}$, less than half its interior margin after decreasing $m_0$.  On
+this mass $h_r\ge3/4$ after reducing the tilt threshold in
+\ref{ce:failed} once.
+
+For $y$ with $\rho(y)<r$, the witnessing scale satisfies $\ell/r\to0$ uniformly as $r\downarrow0$
+by \ref{ce:center}\eqref{eq:ce:smallfailure}.  There is a ball of radius $c_1\ell$
+at distance at most $C\ell$ from $y$, lying inside $\rho<r$, on which
+\begin{equation}
+ \label{eq:ce:payingweights}
+ \inf\phi_r\ge c\sup_C\phi_r,
+ \qquad \inf\psi_r\ge c\sup_C\psi_r,
+ \qquad \inf\psi_r\ge c(\ell/r)^{p-1}.
+\end{equation}
+Here $C$ is a cell of side $c_2\ell$ containing $y$, and the
+suprema concern its intersection with $\rho<r$.  If $y$ is already
+a fixed multiple of $\ell$ inside the boundary, take a nearby
+subball there.  Otherwise move its centre inward along the radial
+geodesic by $C_1\ell$ and take $c_1$ much smaller than $C_1$.
+The boundary distance on the new ball is at least a fixed multiple
+of the largest boundary distance on the cell and at least
+$c\ell$.  Since
+$1-\rho^2/r^2$ is comparable to $(r-\rho)/r$ near the boundary,
+this gives \eqref{eq:ce:payingweights}; in the central half ball all
+weights are bounded below.  The displacement is bounded by a
+fixed small multiple of $\ell$, so the new ball is among those
+allowed in \ref{ce:failed}.  These assertions are unchanged by
+the smooth base-coordinate conversions.  Thus they also apply to
+cells straddling $\rho=r$.
+
+The separated mass on this inward ball gives
+\begin{equation}
+ \label{eq:ce:payingheight}
+ \delta(r)r\ge c m_0\ell^{h_0}.
+\end{equation}
+If the support fails to lie on $S$ in every neighbourhood, then
+$\delta(r)>0$ for every small $r$.  Choose a point with height at
+least half the defining supremum.  Its height is nonzero, so it
+has a witness as in \eqref{eq:ce:witness}; \ref{ce:center}\eqref{eq:ce:geometry} and
+\eqref{eq:ce:payingheight} give
+\[
+ c m_0\ell^{h_0}\le\delta(r)r
+                         \le C m_0\ell^{h_0}.
+\]
+The inward ball has mass at least $c\ell^\vdim{}$, height at least
+$cm_0\ell^{h_0}$, and $h_r\ge3/4$.  Consequently
+\[
+ \frac{H(r)}{r^2}
+ \ge c\delta(r)^2(\ell/r)^{\vdim{}+p-1}
+ \ge c(m_0)\delta(r)^{2+(\vdim{}+p-1)/h_0}.
+\]
+In the last step use
+$\ell/r\ge c(m_0)\delta(r)^{1/h_0}r^{1/h_0-1}$ and $r\le1$.
+The upper bound in \eqref{eq:ce:height} follows from bounded normalised
+mass and $h_r\le1$.  The bound $\delta(r)\le Cr$ follows from
+\ref{ce:center}.  This proves \eqref{eq:ce:height}.
+
+For any point with $t>0$, its witness and
+\eqref{eq:ce:payingheight} give
+\[
+ |H_S|+|\nabla H_S|
+ \le Cm_0^2\ell^{2h_0-4}
+ \le Cm_0\ell^{h_0-4}\delta(r)r
+ \le C\delta(r)r.
+\]
+At $t=0$ the left side is zero.  This proves
+\eqref{eq:ce:pointwisecurvature}.
+
+Finally group points with $t>0$ according to the dyadic scale of
+a witnessing failure.  At scale $\ell=2^{-j}$ cover the group by
+grid cells of side $c_2\ell$, taking each grid cell only once.
+For each occupied cell choose a witness from that group and an
+inward ball as above.  On the cell the curvature-square integrand
+is at most $Cm_0^4\ell^{4h_0-8}$.  Its mass is at most
+$C\ell^\vdim{}$.  On the corresponding inward ball the integral of
+$\phi_r|z|^2$ is at least
+$c m_0^2\ell^{2h_0+\vdim{}}\sup_C\phi_r$ by
+\eqref{eq:ce:payingweights}.  Hence
+\[
+ \int_C\phi_r\bigl(|H_S|^2+|\nabla H_S|^2\bigr)\,\ud\mu
+ \le Cm_0^2\ell^{2h_0-8}
+                  \int_{B_C}\phi_r|z|^2\,\ud\mu.
+\]
+The displacement from a cell to its inward ball is at most $C\ell$,
+so these balls have bounded overlap at each fixed dyadic scale.
+Sum first over the cells and then over $j$.  The geometric series
+$\sum_j2^{-j(2h_0-8)}$ converges because $h_0>4$.  Points with
+$t=0$ contribute nothing, and division by $r^\vdim{}$ gives
+\eqref{eq:ce:curvature}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary~7.5]{OpenAI2026}}]\label{ce:constancy}
+Suppose \ref{ce:center}. If the support of $\|V\|$ lies in $S$ on
+a neighbourhood of the origin, the origin is a regular point of $V$.
+\end{corollary}
+\begin{proof}
+Restrict to a graph chart $F$ of $S$ on a connected ball $U$ about
+the origin. Rectifiability gives $\Tan(S,x)$ as the varifold plane
+for $\|V\|$ almost every $x$ in the chart. Thus $\|V\|$ there is
+$\HM^{\vdim}\restrict S$ with a locally summable integer density
+$\theta$, extended by zero to the rest of the graph.
+Write $a=(\det(\transpose{\uD F}\circ\uD F))^{1/2}$.
+For $Y\in\dspace{U}{\R^{\vdim}}$ the tangent field of
+\ref{lt:new-chart-volume} has divergence $a^{-1}\operatorname{div}Y$.
+An extension to an ambient field is obtained using the nearest point
+projection and a cut-off. Stationarity and the area formula give
+\[
+  \int_U (\theta\circ F)\operatorname{div}Y\,\ud\LM^{\vdim}=0 .
+\]
+Each distributional partial derivative of $\theta\circ F$ vanishes.
+Mollification on concentric interior balls gives constant functions
+there. Passing to the limit gives one constant on $U$, since the
+constants agree on overlaps. This is the constancy argument of
+\cite[4.6(3)]{Allard1972} and \cite[4.1.4]{Federer1969}. The latter distributional statement is
+\rocq{distribution_derivative_support_constant} in
+\file{Federer1969/theories/DistributionConstancy.v}. The tangent
+limit in \ref{ce:new-typical} identifies the constant as $Q$.
+Testing with compactly supported normal fields now gives
+$\mathbf h(S,\cdot)=0$ by \cite[2.5(2), 4.2]{Allard1972}.
+The area integrand on the small-gradient range is smooth and its
+second differential is uniformly positive there, by continuity from
+its value at zero. The graph is of class $J\ge6$, hence its differential
+is locally Hölder continuous with exponent $1/2$. Apply the interior
+regularity conclusion of \cite[5.2.15(7)]{Federer1969} to the stationary
+graph equation on each smaller ball. For the globally elliptic integrand used in
+\rocq{mk2_7_6_smooth_from_holder_solution} in
+\file{Kolasinski2026hor/theories/AreaRegularityBootstrap.v},
+write the area integrand as $G=P_2+R$ with $P_2$ its Taylor
+polynomial of degree two at zero. Choose a smooth cut-off
+$\chi$ equal to one on the unit ball and zero outside the ball of
+radius two. Replace $R(p)$ by $\chi(p/\epsilon)R(p)$. Taylor's
+formula gives $\|\uD^jR(p)\|\le C|p|^{3-j}$ for $0\le j\le2$
+on this ball after dilation by $\epsilon$. The second differential
+of the cut-off remainder therefore has norm at most $C_1\epsilon$.
+Take $\epsilon$ so small that this is at most half the least eigenvalue
+of the Hessian of $P_2$. Reduce the graph chart until its slope is
+less than $\epsilon$. The extension then has the same Euler equation
+on the graph and uniform upper and lower ellipticity bounds everywhere.
+The graph is of every finite class on the open chart and hence smooth.
+\end{proof}

@@ -1,0 +1,30 @@
+%% proof: 3.17
+%% decls: MK2.ReachOfGraph :: mk2_3_17_reach_of_graph
+The curvature bound is `mk2_closed_graph_curvature_bound`. Since $M$ need not be a submanifold at
+the points over the boundary of $\cball cr$, the statement reads $\mathbf b(M,z)$ off graphs of
+extensions of~$f$ to neighbourhoods of the base point; the computation of the first display is
+`mk2_graph_second_fundamental_norm`, applied to such a graph.
+
+The uniqueness of the nearest point is `mk2_nearest_on_closed_graph`, a proof by contradiction as in
+the manuscript. The unit vector~$\nu$, the inclusion $b \in \oball{a+\rho\nu}{\rho}$ and $|x_b - x_a|
+< 2\rho$ come from `mk2_nearest_graph_competitor_geometry`, where $\rho \nu$ lies in the normal cone
+at~$a$ of the graph over the interior of $\cball cr$. The shortest path is `mk2_shortest_graph_path`, a curve on $\{ t : 0 \leq t \leq 1 \}$
+with constant speed~$d < \boldsymbol \pi \rho$, that is, the arclength parametrisation of the
+manuscript composed with $[ t \mapsto dt ]$. Its existence follows the manuscript. By the
+Arzel\`a--Ascoli theorem, the paths in the compact graph piece with Lipschitz constant at most~$C$
+form a compact family (`mk2_lipschitz_path_family_compact`, from `Ascoli` of mathcomp-analysis), on
+which the least Lipschitz constant of a path joining $a$ to~$b$ is attained
+(`mk2_shortest_path_lipschitz_constant`). The arclength parametrisation~\cite[2.5.16]{Federer1969},
+rescaled to $\{ t : 0 \leq t \leq 1 \}$, gives every competitor a Lipschitz constant equal to its
+length (`mk2_lipschitz_path_arclength`); hence the least Lipschitz constant is the least length
+(`mk2_shortest_path_length`). The compact family takes the place of the minimising sequence. The weak equation~(2) and the Lipschitzian representative of~$P$ are
+`mk2_shortest_graph_weak_energy_equation` and `mk2_shortest_graph_momentum`; the bootstrap to
+class~$2$ is `mk2_graph_momentum_classical_velocity`, and the expanded equation is
+`mk2_graph_energy_equation_normal`. The geodesic equation and the bounds $|\beta'| = d$, $|\beta''|
+\leq \Delta d^2$ follow in `mk2_closed_shortest_graph_kinematics`. The identity $\beta'(0) \bullet
+\nu = 0$ is obtained from the normal cone, testing with $\pm \beta'(0)$. The consequence~(1) of~3.12
+is `mk2_3_17_bending_unit_speed`, stated and derived from~3.12 as in the manuscript. It is applied
+with $L = d$ to the arclength parametrisation $\bigl[ \, \{ t : 0 \leq t \leq d \} \ni t \mapsto
+\beta(t/d) - \beta(0) \, \bigr]$, translated to start at~$0$, whose speed is~$1$ and whose
+acceleration is at most $\Delta \leq \rho^{-1}$; this gives the contradiction. The case
+$r = \infty$ is `mk2_whole_graph_reach_lower`.

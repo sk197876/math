@@ -1,0 +1,58 @@
+%% key: MK2.BendingTangentBall :: mk2_3_10_tangent_ball_exclusion
+%% item: Remark 3.10
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_3_10_tangent_ball_exclusion@} and the
+    lemma~\ref{@mk2_3_10_tangent_ball_distances@} read as follows, for every field of real
+    numbers \rc{R} and every natural number~$n$. Suppose $u, v \in \R^n$, $t \in \R$,
+    \begin{displaymath}
+        |u| = 1 \,, \quad u \bullet v = 0 \,, \quad |v| \ge 1 \,, \quad 0 \le t \le
+        \boldsymbol\pi/2 \,,
+    \end{displaymath}
+    $P \in \Hom(\R^n,\R^n)$ is given by $P(x) = x - (x \bullet u) u$ for $x \in \R^n$, and
+    \begin{displaymath}
+        A = \R^n \cap \{ x : |x \bullet u| \ge \sin(t) ,\, |P(x)| \le 1 - \cos(t) \} \,.
+    \end{displaymath}
+    Then the theorem asserts
+    \begin{displaymath}
+        A \subseteq \R^n \without \oball v1 \,, \quad \text{and} \quad A \subseteq \R^n \without
+        \cball v1 \quad \text{if $|v| > 1$} \,;
+    \end{displaymath}
+    the lemma asserts, for every $x \in A$,
+    \begin{displaymath}
+        \cos(t) \le |P(v)| - |P(x)| \le |P(v-x)| \,, \qquad 1 \le |x-v| \,,
+    \end{displaymath}
+    and, if $|v| > 1$, then $\cos(t) < |P(v)| - |P(x)|$ and $1 < |x-v|$. Here $\boldsymbol\pi$ is
+    the number of~\cite[3.3]{Kolasinski2026hor}, and $\oball v1$ and $\cball v1$ are the open and
+    the closed ball of~\cite[2.8.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[3.10]{Kolasinski2026hor} asserts, for $u \in \mathbf{S}^{n-1}$ and $S
+    = \{ y : u \bullet y = 0 \}$, that the set~$A$, defined with $S_\natural$ in place of~$P$, is
+    contained in $\R^n \without \oball v1$ whenever $v \in S$, $|v| \ge 1$ and $0 \le t \le
+    \boldsymbol\pi/2$, and in $\R^n \without \cball v1$ if $|v| > 1$. It justifies this by the
+    inequalities $\cos(t) \le |S_\natural(v)| - |S_\natural(x)| \le |S_\natural(v-x)|$ and the
+    identity $|x-v|^2 = |x \bullet u|^2 + |S_\natural(x-v)|^2 \ge 1$ for $x \in A$, the first and
+    the last inequality being strict if $|v| > 1$. The Rocq statements differ from it in the
+    following respects.
+
+    The theorem~\ref{@mk2_3_10_tangent_ball_exclusion@} formalises the two inclusions, and the
+    lemma~\ref{@mk2_3_10_tangent_ball_distances@} the inequalities. The identity $|x-v|^2 = |x
+    \bullet u|^2 + |S_\natural(x-v)|^2$ is not stated; only its consequence $|x-v| \ge 1$ is,
+    in the equivalent form without squares.
+
+    The projection $S_\natural$ is replaced by $P = [ x \mapsto x - (x \bullet u) u ]$
+    (`mk2_transverse_projection`), which is $S_\natural$ since $|u| = 1$. The hypotheses $u \in
+    \mathbf{S}^{n-1}$ and $v \in S$ are the equations $|u| = 1$ and $u \bullet v = 0$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The set~$A$ is `mk2_bending_position_region u t`, a~predicate on the metric space~$\R^n$ with
+    the Euclidean distance. The open ball is the ball \rc{ball v 1} of that metric space, the set
+    of the points at distance less than~$1$ from~$v$, and the closed ball is
+    `metric_closed_ball`; the complements are those of sets of~$\R^n$. The functions $\sin$
+    and~$\cos$ are those of the Federer library.
+\end{miniremark}

@@ -1,0 +1,20 @@
+%% proof: 8.2-5
+%% decls: MK2.Section8Lemma :: mk2_8_2
+The part~(t) of the theorem~\ref{@mk2_8_2@} is `mk2_8_2_t_of`. As in the manuscript, the integral
+of~$|\uD g|^2$ is split into the parts over $X \cap \cball 0s$ and $\cball 0s \without X$. The part
+over $\cball 0s \without X$, with the constant~$\Delta$, and the inclusion~(5) are proved in
+`mk2_8_2_t_holes_of` from the part~(s) and the hypothesis~(p).
+
+As in the manuscript, the pointwise estimate over $X \cap \cball 0s$ uses the affine
+approximations of~$f$ given by~\cite[Lemma~5.7(5)]{Menne2012a}: by~\cite[3.1.2]{Federer1969},
+$\uD g(x)$ is the average of their linear parts, and the bound of each linear part by the tilt is
+obtained from~\cite[8.9(5)]{Allard1972} (`mk2_graph_plane_gap`). The factor~$1 + L^2$ in the
+operator norm gives the factor~$d(1 + L^2)$ in the Euclidean norm. The coarea formula from the
+proof of~\cite[Lemma~5.7(7)]{Menne2012a} in the Menne2012 subproject
+(`menne_defect_integral_ambient_coarea`), applied to Borel sets and extended to the squared tilt by
+the expansion into simple functions of~\cite[2.3.3, 2.4.8]{Federer1969}
+(`mk2_area_tilt_inequality_of`). The integral in~(4) is taken over $\cball 0{2s} \times
+\grass{n}{d}$, which lies in $\cylinder T0{3s}{3s} \times \grass{n}{d}$. The assembly is
+`mk2_8_2_gradient_good_core`. The formal number~$\Gamma$ is $1 + \Gamma_t$, where $\Gamma_t$ is
+the number~$\Gamma^2$ of the manuscript with a number of families of disjoint balls depending only
+on~$n$ in place of~$\besicovitch{n}$; the inequality $\Gamma_t \leq (1 + \Gamma_t)^2$ concludes.

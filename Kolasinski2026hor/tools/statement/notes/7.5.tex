@@ -1,0 +1,37 @@
+%% key: MK2.ApproximationNorms :: mk2_7_5_differential_norm_comparison
+%% item: Paragraph 7.5
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    lemma~\ref{@mk2_7_5_differential_norm_comparison@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $p$ and~$q$ (the Rocq numbers \rc{m} and~\rc{n}). If
+    $\sigma \in \Hom(\R^p,\R^q)$, then
+    \begin{displaymath}
+        \|\sigma\| \le |\sigma| \le p^{1/2} \|\sigma\| \,.
+    \end{displaymath}
+    Here $\|\sigma\|$ is the operator norm of~\cite[1.10.5]{Federer1969} for the Euclidean norms
+    (`euclidean_operator_norm`), and $|\sigma|$ is the norm of the inner product
+    of~\cite[1.7.9]{Federer1969} on $\Hom(\R^p,\R^q)$.
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[7.5]{Kolasinski2026hor} describes the proof
+    of~\cite[7.6]{Kolasinski2026hor}, states that in~7.6(4) and~7.6(5) the derivatives take values
+    in Euclidean tensor spaces, and asserts the display $\|\sigma\| \le |\sigma| \le d^{1/2}
+    \|\sigma\|$ for $\sigma \in \Hom(\R^d,\R^{n-d})$. The Rocq statement differs from it in the
+    following respects.
+
+    The lemma formalises the display, for linear maps between Euclidean spaces of arbitrary
+    dimensions $p$ and~$q$; the factor $p^{1/2}$ is the square root of the dimension of the
+    domain, as in the manuscript, where $p = d$ and $q = n-d$. The description of the proof and
+    the convention on the norms in~7.6(4),(5) have no formal counterpart in this lemma; the norms
+    used there are part of the statement of~\ref{@mk2_7_6_smooth_area_approximation@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The space $\Hom(\R^p,\R^q)$ is that of the linear maps between the types \rc{R\_n R p} and
+    \rc{R\_n R q}; its Euclidean norm $|\sigma|$ is \rc{inner\_norm} of the inner product
+    `euclidean_hom_inner_productP`, the square root of the sum of the squares of the entries. The
+    square root of~$p$ is that of MathComp, \rc{Num.sqrt}; for $p = 0$ both sides vanish.
+\end{miniremark}

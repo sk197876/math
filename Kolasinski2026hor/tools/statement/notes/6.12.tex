@@ -1,0 +1,52 @@
+%% key: MK2.DirichletLaplacianLone :: mk2_6_12_laplacian_lone_estimate
+%% item: Remark 6.12
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_12_laplacian_lone_estimate@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $d$ and~$n$ with $1 \le d \le n$; the Rocq numbers
+    \rc{n.+1} and~\rc{k} are $d$ and $n-d$. Let $\Upsilon$ be the form
+    of~\ref{@mk2_6_5_laplacian_form@}. There is a~number $\Gamma > 0$ such that, whenever $a \in
+    \R^d$, $0 < r < \infty$, $U = \oball ar$, $u : \R^d \to \R^{n-d}$, $g : \R^d \to
+    \Hom(\R^d,\R^{n-d})$ and $S \in \distr{U}{\R^{n-d}}$ satisfy
+    \begin{displaymath}
+        u \in \VSobz{1,1}(U,\R^{n-d}) \text{ with the weak differential~$g$} \,, \qquad
+        S = T_{A;\R^d}(u) \text{ with $A(x) = \Upsilon$ for $x \in \R^d$ and $g$ in place of
+        $\weakD u$} \,,
+    \end{displaymath}
+    then
+    \begin{displaymath}
+        \norm{u}{1}{U} \le \Gamma r \norm{S}{-1,1}{U} \,.
+    \end{displaymath}
+    Here $u \in \VSobz{1,1}(U,\R^{n-d})$ with the weak differential~$g$ is the
+    definition~\ref{@mk2_6_16_vector_w1p_zero_trace@} with $p = 1$, the relation $S =
+    T_{A;\R^d}(u)$ is that of~\ref{@mk2_6_2_T_action@}, and $\norm{S}{-1,1}{U}$ is the number
+    of~\ref{@mk2_6_6_negative_norm@} with $i = 0$ and $q = \infty$.
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[6.12]{Kolasinski2026hor} observes that the dependence of~$\Gamma$ on $r \Lip
+    A$ in~\cite[6.11]{Kolasinski2026hor} comes from the adjoint problem, that for $A = \Upsilon$
+    one may take $\Lambda = 0$, which gives the case of~\cite[Lemma~7.8]{Menne2012a}
+    and~\cite[Lemma~3.14]{Menne2013} with the constant form~$\Upsilon$ and $\Gamma$ depending only
+    on $n$ and~$d$, and that it is not known whether $\Gamma$ may be chosen independently of $r
+    \Lip A$ for bounded measurable~$A$. The Rocq statement differs from it in the following
+    respects.
+
+    Only the assertion about $A = \Upsilon$ is formalised: the estimate
+    of~\ref{@mk2_6_11_lone_estimate@} for the constant field~$\Upsilon$, with one constant~$\Gamma$
+    for all $a$ and~$r$. The comments on the origin of the dependence on $r \Lip A$ and the open
+    question have no counterpart. The dimension~$d$ is at least~$1$, as
+    in~\ref{@mk2_6_11_lone_estimate@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The theorem is derived from~\ref{@mk2_6_11_lone_estimate@} with $\Lambda = 0$ and Lipschitz
+    constant $L = 0$; the constant field satisfies $\|A(x) - \Upsilon\| = 0 \le \varepsilon$.
+    The constant~$\Gamma$ is existential and precedes the universal quantifiers over $a$, $r$,
+    $u$, $g$ and~$S$, so it depends only on $d$ and $n-d$ (and on the field~\rc{R}). The
+    conclusion is an~inequality of extended real numbers, trivial when $\norm{S}{-1,1}{U} =
+    +\infty$; the number $\norm{u}{1}{U}$ is `finite_total_scalar_lp_norm`. The action is taken
+    with $D = \R^d$, so the integral defining it is over~$U$.
+\end{miniremark}

@@ -1,0 +1,23 @@
+%% proof: 9.17
+%% decls: MK2.DecayGradientErrorsAtScales :: mk2_9_17_gradient_errors_at_comparison_scales
+The Rocq proof follows the manuscript; the final addition is `mk2_9_17_gradient_errors_sum`. The
+comparison~(2) is `mk2_9_17_gradient_carrier_comparison`,
+from~\ref{@mk2_9_15_canonical_comparison_over_base@}, and the identification of the integrals of
+the squared tilt with $(\rho/2)^d \psi(\rho)^2$ is `mk2_9_17_comparison_tilt_cylinder_integral`.
+
+The estimate~(3) on the good base is `mk2_9_17_canonical_good_base_energy`. As in the manuscript,
+it identifies $\uD g$ with the approximate differential of $\boldsymbol{\eta}_Q \circ f$
+by~\cite[2.9.11, 3.1.6]{Federer1969} and uses the affine model and the superlevel estimate
+of~\cite[9.3]{Kolasinski2026hor} together with the average bound of~\cite[9.4]{Kolasinski2026hor}
+(`mk2_9_17_canonical_barycentre_projected_superlevels`). The estimate~(4) over the holes and its
+addition to~(3) are `mk2_9_17_comparison_energy_on_ball`; the bound
+of~\cite[9.16]{Kolasinski2026hor} for the measure of the holes is a hypothesis of the theorem.
+
+The estimate~(6) of the sheet energies is `mk2_9_17_restricted_sheet_energies`. The pointwise
+bound for each sheet is obtained directly from~\cite[8.9(5)]{Allard1972}
+(`mk2_9_3_comparison_sheet_slope`), as in the proof of~9.3(1). As in the manuscript, the
+integration over a sheet uses the area formula~\cite[3.2.5]{Federer1969} for a Lipschitzian
+extension of the chart, in the form for injective charts of the Simon1983 subproject
+(`simon_7_1_chart_area_pullback`), with the lower bound one for the Jacobian
+(`mk2_9_17_sheet_integral_le_tilt`). The sum over the sheets and the
+domination by~$V$ are `mk2_9_17_sheet_energy_series_le_varifold_tilt`.

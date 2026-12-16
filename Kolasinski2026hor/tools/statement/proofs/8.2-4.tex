@@ -1,0 +1,16 @@
+%% proof: 8.2-4
+%% decls: MK2.Section8Lemma :: mk2_8_2
+The part~(s) of the theorem~\ref{@mk2_8_2@} is proved in `mk2_8_2_of`, and the Rocq proof follows
+the manuscript. The first inequality is `mk2_8_2_s_first_core`. The height bound for the points
+of~$\spt \|f(x)\|$, from $\Lip f \leq L$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$ and $L \leq
+\delta/2$, is `mk2_8_2_s_graph_height`. The inclusions of the two sets on the left of~(s) in the sets
+$C_{0,s}$ and~$D_{0,s}$ of~\cite[Lemma~5.7(6)]{Menne2012a} are `mk2_8_2_s_defect_regions`. The
+part~\cite[Lemma~5.7(7)]{Menne2012a} is applied to the restriction~$V'$ of the proof of the
+Lipschitz bound, through `mk2_8_2_menne_conclusion`, with the constant~$\Gamma_{(7)}$ of the
+formalisation of~\cite[Lemma~5.7]{Menne2012a} in the Menne2012 subproject.
+
+The second inequality follows, as in the manuscript, from the part~(r) with $2s$ in place of~$s$,
+since $\cylinder T0s{\delta s} \subseteq \cball 0{2s}$ (`mk2_8_2_s_cylinder_in_ball`). The part~(r)
+is formalised with finite values of the measures; `mk2_8_2_bad_set_fine` shows that its bad set
+contains~$B$. The number $\besicovitch{n}$ is replaced, as in the part~(r), by the number of
+families of pairwise disjoint balls supplied by `mk2_8_2_r_open_domain`.

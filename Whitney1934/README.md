@@ -1,0 +1,14 @@
+# Whitney (1934)
+
+Hassler Whitney, “Analytic extensions of differentiable functions defined in
+closed sets”, *Transactions of the American Mathematical Society* 36 (1934),
+pp. 63–89. The smooth extension assertion of Theorem I is used in MK2 10.10.
+
+| Source | Rocq development |
+| --- | --- |
+| §12, pp. 71–73 | [InfiniteExtensionScales.v](theories/InfiniteExtensionScales.v) constructs Whitney's decreasing sequence of scales, the coefficient bound and the distance bands. The recursive minimum makes his choice of sufficiently small scales explicit. [InfiniteExtensionTruncation.v](theories/InfiniteExtensionTruncation.v) assigns a Taylor order to each distance and proves that these orders tend to infinity at the closed set. |
+| §12, (12.1) and the application of Lemma 1 | [InfiniteExtensionOverlap.v](theories/InfiniteExtensionOverlap.v) controls the truncation of every overlapping term in Federer's ball cover. [InfiniteExtensionFunction.v](theories/InfiniteExtensionFunction.v) constructs the variable-order polynomial sum, its smoothness off the set and its values on the set. [InfiniteExtensionBoundary.v](theories/InfiniteExtensionBoundary.v) proves flatness across the set from derivative remainder bounds of the difference with a finite-order extension. |
+| §12, (12.2)–(12.6) | [InfiniteExtensionDifference.v](theories/InfiniteExtensionDifference.v) differentiates the difference of the two partition sums over the active centres. [InfiniteExtensionCoefficientBounds.v](theories/InfiniteExtensionCoefficientBounds.v) obtains a compact bound for the Taylor coefficients. [InfiniteExtensionTaylorTail.v](theories/InfiniteExtensionTaylorTail.v), [InfiniteExtensionTailEstimate.v](theories/InfiniteExtensionTailEstimate.v) and [InfiniteExtensionSummand.v](theories/InfiniteExtensionSummand.v) bound each differentiated tail by polynomial Taylor expansion, overlap geometry and the product rule. [InfiniteExtensionLocalTail.v](theories/InfiniteExtensionLocalTail.v) chooses the common order function and proves the remainder bounds at every fixed order. |
+| Theorem I, smooth extension | [InfiniteExtensionComparison.v](theories/InfiniteExtensionComparison.v) transfers the derivatives of the finite-order extension across the closed set using the flat difference. [InfiniteExtensionTheorem.v](theories/InfiniteExtensionTheorem.v) applies this at all orders, on the same partition and with the same nearest centres, and obtains a smooth extension realising all the prescribed coefficients. It uses Federer's ball partition and the finite-order Whitney extension already proved there. The statement permits normed vector values and represents the jet by its compatible finite Taylor polynomials. |
+
+From the repository root, run `make Whitney1934` to build this library and its dependencies.

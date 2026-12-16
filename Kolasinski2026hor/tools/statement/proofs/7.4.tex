@@ -1,0 +1,19 @@
+%% proof: 7.4
+%% decls: MK2.AreaIntegrandModification :: mk2_7_4_area_integrand_modification
+The Rocq proof follows the manuscript. The class~$\infty$ of~$\Phi$, used tacitly, is
+`mk2_7_2_area_integrand_smooth`: the integrand is a polynomial in the entries of~$\sigma$, as
+in~\cite[3.2.33]{Federer1969}. The number~$\Gamma$ and the construction of~$G$ come from the
+formalisation of~\cite[Lemma~3.21]{Menne2013} in the Menne2013 subproject
+(`menne_3_21_smooth`), whose statement provides a smooth~$G$ together with the properties obtained
+in the manuscript from its proof. The number~$\eta$ is chosen as $\min \{ 1, \rho/4 \}$, where
+$\rho > 0$ is such that $\| \uD^2 \Phi(\sigma) - \uD^2 \Phi(0) \| < \varepsilon \Gamma^{-1}$ for
+$|\sigma| < \rho$, by the continuity of $\uD^2 \Phi$ at~$0$.
+
+The agreement of the derivatives of orders $0$, $1$ and~$2$ on $\cball 0\eta$, the bound~(1), and
+the identity outside $\cball 0{2\eta}$ are conclusions of `menne_3_21_smooth`. The second-order Taylor
+polynomial of~$\Phi$ at~$0$ is identified with $[ \sigma \mapsto 1 + \tfrac12 |\sigma|^2 ]$ by
+`area_taylor_second_polynomial`, using~\ref{@mk2_7_3_area_origin_differentials@}. The lower bound
+for $\langle \tau \odot \tau, \uD^2 G(\sigma) \rangle$ follows from~(1) and $\langle \tau \odot \tau,
+\uD^2 \Phi(0) \rangle = |\tau|^2$; the bound $\| \uD^2 G(\sigma) \| \leq 1 + \varepsilon$ follows
+from~(1), the triangle inequality and $\| \uD^2 \Phi(0) \| \leq 1$
+(`area_hessian_origin_norm_bound`).

@@ -1,0 +1,83 @@
+%% key: MK2.DecayGradientErrorsAtScales :: mk2_9_17_gradient_errors_at_comparison_scales
+%% item: Lemma 9.17
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_17_gradient_errors_at_comparison_scales@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$
+    and~$Q$; let $d = k+1$, $n = d+l$, $J = \nat \times \nat \times \nat$ and $U = \oball
+    0{2^6s}$. Suppose $T \in \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$,
+    $\im p^* = T$, $\im q^* = T^\perp$, $Q > 0$, $V \in \RVar{d}(\R^n)$, $0 < s$, $0 \le L \le
+    1/2$, $X \subseteq \R^d$ is $\LM^d$~measurable, $0 \in X$, $f : \R^d \to \qspace_Q(\R^l)$,
+    $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$, $\mathscr{G}(f(x),f(y)) \le L |x-y|$ for $x, y
+    \in X$, $g : \R^d \to \R^l$, $\Lip g \le 1$, $g(x) = \boldsymbol{\eta}_Q(f(x))$ for $x \in
+    X$, $U$ is $\LM^d$~measurable with $\LM^d(U) < \infty$, and, for real numbers $C_1$ and
+    $\xi$,
+    \begin{displaymath}
+        \LM^d(U \without X) \le C_1 s^d \xi^2 \,.
+    \end{displaymath}
+    Suppose $B_a, D_a \subseteq \R^d$, $u_a : \R^d \to \R^l$ and $S_a : \R^d \to \grass{n}{d}$
+    correspond to $a \in J$ such that $B_a$ and $D_a$ are $\LM^d$~measurable, $D_a \subseteq
+    B_a$, $\LM^d(B_a \without D_a) = 0$, $D_a$ is bounded, $\Lip u_a \le L$, the selection
+    conditions of the conclusion of 9.15 hold for $B_a$ and~$u_a$, and, with $w_a = p^* + q^*
+    \circ u_a$ and $F_a = w_a \lIm D_a \rIm$, for $x \in D_a$ the Jacobian of~$w_a$ at~$x$ is
+    $\Phi(\uD u_a(x))$, $\Tan^d(\HM^d \restrict F_a, w_a(x)) = S_a(x) = \im (p^* + q^* \circ \uD
+    u_a(x))$, and $\sum_{a \in J} \var{d}(F_a) \le V$. Suppose, for $r \in \{ 2^7s , 2^{10}s
+    \}$, that $v_r : \R^d \to \R^l$ is differentiable relative to $\oball 0{4r}$ at each point of
+    $\oball 0{4r}$ with differential $\uD v_r(x)$, that $\| \uD v_r(x) \| \le 1/2$ and $P_r(x) = \im
+    (p^* + q^* \circ \uD v_r(x))$ for $x \in U$, where $P_r : \R^d \to \grass{n}{d}$, that $\uD
+    v_r$ is $\LM^d \restrict U$~measurable, that $[ (z,S) \mapsto \| \project S -
+    \project{P_r(p(z))} \| ]$ is continuous, and that
+    \begin{displaymath}
+        \bigl( (r/2)^{-d} \textint{\cylinder T0{r/2}{r/2} \times \grass{n}{d}}{*} \| \project S -
+        \project{P_r(p(z))} \|^2 \ud V(z,S) \bigr)^{1/2} \le \xi \,.
+    \end{displaymath}
+    Then
+    \begin{gather}
+        \textint{U}{} | \uD g - \uD v_{2^7s} |^2 \ud \LM^d + \textint{U}{} | \uD g - \uD
+        v_{2^{10}s} |^2 \ud \LM^d
+        \\
+        + \textsum{a \in J}{} \textint{D_a \cap U}{} | \uD u_a - \uD v_{2^{10}s} |^2 \ud \LM^d
+        \le (2^{9d+3} d Q + 8 d C_1) s^d \xi^2 \,,
+    \end{gather}
+    all the integrals and the sum existing as real numbers. Here $\uD g(x)$ and $\uD u_a(x)$ are
+    the differentials where they exist and~$0$ elsewhere, $\Phi$ is the area integrand of 7.2,
+    $|\cdot|$ is the norm of~\cite[1.7.9]{Federer1969} on $\Hom(\R^d,\R^l)$, and $\| \cdot \|$ the
+    operator norm.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.17]{Kolasinski2026hor} asserts, under 9.11, the existence of
+    a~number $C$ depending only on $n$, $d$ and~$Q$ such that 9.17(1) holds whenever $0 <
+    2^{18} s < r_0$. The Rocq statement differs from it in the following respects.
+
+    The constant is explicit, $C = 2^{9d+3} d Q + 8 d C_1$, where $C_1$ is the constant of the
+    hole bound of 9.16, which is a~hypothesis. The number $\xi(2^{10}s)$ is replaced by any
+    number~$\xi$ bounding the two excesses $\psi(2^7s)$ and $\psi(2^{10}s)$; these are formed
+    with the fields~$P_r$ of the tangent planes of the graphs of~$v_r$, as in~\ref{@mk2_9_8_psi@}.
+    The comparison maps $v_{2^7s}$ and $v_{2^{10}s}$ are replaced by maps with the properties
+    used: differentiability on $\oball 0{4r}$, slope at most~$1/2$ on~$U$ and measurability of
+    the differential. The selections $(f_i)_{i \in I}$ of 9.11 and the domains $\dmn \ap \uD
+    f_i$ are replaced by a~family with the properties of the conclusion of 9.15, with domains
+    $D_a$ of full measure in~$B_a$ on which the Jacobian and the tangent planes of the sheets are
+    those of the differentials; the approximate differentials of $f_i - v$ become the
+    differentials of $u_a - v_r$. The hypotheses of 9.2 are replaced by the properties of $V$,
+    $X$, $f$ and~$g$ used, with the bound $\Lip g \le 1$ in place of $\Lip g \le Q^{-1/2}
+    \Lambda$. The hypotheses that $U$ is $\LM^d$~measurable with finite measure are redundant.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The differentials $\uD g$ and $\uD u_a$ are total functions, \ref{@mk2_9_19_total_lipschitz_gradient@},
+    equal to the differential where it exists and to~$0$ elsewhere; since $g$ and~$u_a$ are
+    Lipschitzian, they agree $\LM^d$~almost everywhere with the approximate differentials of the
+    manuscript. The differential $\uD v_r$ is given as a~separate family of functions. The
+    conclusion is existential: there are real numbers $a_7$, $a_{10}$ and $e_a \ge 0$ which are
+    the three integrals (`is_elliptic_gradient_square`), and the countable sum of the~$e_a$ is
+    a~real number.
+
+    The excesses $\psi(r)$ are upper integrals taken as real numbers by \rc{fine}; the continuity
+    of the tilt and its values in $[0,1]$ are hypotheses which make the integrals finite. The
+    varifold~$V$ is a~varifold in~$\R^n$; the inequality $\sum_a \var{d}(F_a) \le V$ holds on
+    every subset of $\R^n \times \grass{n}{d}$. The index set is the countable type $\nat
+    \times \nat \times \nat$ of~\ref{@mk2_9_15_varifold_of_canonical_sheets@}.
+\end{miniremark}

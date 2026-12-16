@@ -1,0 +1,1017 @@
+
+@@ OpenAI2026aer.CollarRatios :: aer_frequency_ratios
+> Theorem aer_frequency_ratios
+An algebraic repackaging of the collar estimates~\cite[(8.5)]{OpenAI2026aer} and the frequency inequalities~\cite[(8.12)--(8.14)]{OpenAI2026aer}: after division by the positive height, and after enlarging the constants, the hypotheses yield `aer_frequency_estimates`.
+
+> (m A E R0 H dA dH r g c C e eta W eps : R) :
+The number~$m$ is the dimension; $A$, $E$, $R_0$ and~$H$ are the signed mass, energy, radial term and height of~\cite[(8.1)]{OpenAI2026aer}; \rc{dA} and \rc{dH} stand for $\dot A$ and $\dot H$, differentiation being with respect to $\log r$. The remaining variables are the radius~$r$, the logarithmic error~$g$, small constants $c,C$, error bounds $e,\eta$, and the intermediate coefficients $W,\varepsilon$.
+
+> 0 < H ->
+The height~$H$ is positive, so all the subsequent quotients by~$H$ are defined.
+
+> 0 <= E ->
+The energy~$E$ is nonnegative.
+
+> 0 <= R0 ->
+The radial term~$R_0$ is nonnegative.
+
+> 0 <= g ->
+The logarithmic coefficient~$g$ is nonnegative; in the application $g=T^{-20}$.
+
+> c <= C ->
+The local collar constant~$c$ is dominated by the common constant~$C$.
+
+> e <= eta ->
+The local radial error~$e$ is dominated by the common error~$\eta$.
+
+> W <= C ->
+The coefficient~$W$ in the preliminary normal-frequency estimate is at most~$C$.
+
+> eps <= eta ->
+The preliminary error coefficient~$\varepsilon$ is at most~$\eta$.
+
+> `|A| <= c*(E+r^+2*H)+e*R0 ->
+This is the absolute collar estimate $|A|\le c(E+r^2H)+eR_0$.
+
+> 2*A <= E+c*g*(E+H)+c*r^+2*H+e*R0 ->
+This is the signed collar estimate, retaining the leading term~$E$ with coefficient one.
+
+> E/H <= Num.sqrt (R0/H)+W*r^+2+eps*(E/H) ->
+The preliminary normal-frequency estimate is $E/H\le (R_0/H)^{1/2}+Wr^2+\varepsilon E/H$; the bounds on~$W$ and~$\varepsilon$ put it in the required common form.
+
+> `|dA/H-(2*(A/H)-E/H+R0/H)| <=
+> C*(r*Num.sqrt (R0/H)+r^+2*(1+E/H))+eta*(E/H+R0/H) ->
+This is the estimate~\cite[(8.13)]{OpenAI2026aer} for $\dot A/H-(2A/H-E/H+R_0/H)$, with the normalised radial square root $(R_0/H)^{1/2}$.
+
+> -m <= dH/H <= 2*(E/H)+C*r+eta*(E/H+R0/H) ->
+The two-sided height estimate $-m\le \dot H/H\le 2E/H+Cr+\eta(E/H+R_0/H)$ is precisely~\cite[(8.14)]{OpenAI2026aer}.
+
+> aer_frequency_estimates m C r g eta (A/H) (E/H) (Num.sqrt (R0/H)) (dA/H) (dH/H).
+The conclusion records $P=A/H$, $N=E/H$, $w=(R_0/H)^{1/2}$, $v=\dot A/H$ and $h=\dot H/H$, together with all the nonnegativity, collar and frequency bounds of `aer_frequency_estimates`.
+
+@@ OpenAI2026aer.CollarSplit :: aer_collar_split
+> Definition aer_collar_split
+The cell decomposition used to prove the bulk and thin-collar estimates~\cite[(8.8), (8.9) and (8.11)]{OpenAI2026aer} in the proof of~\cite[Lemma~8.1]{OpenAI2026aer}. One scalar test splits the unit multiplier into bulk and remainder parts, and the same split is applied to the radial divergence defect.
+
+> (w E0 R0 Z0 : R) :=
+The variable~$w$ determines the radius $r(w)=e^{-w}$; $E_0$ and~$R_0$ are the energy and radial integral, while~$Z_0$ is the weighted reference-curvature integral for which the split is required.
+
+> exists (f : X -> R) (a0 b0 a1 b1 : R),
+> let U0 := C*(E0+Z0) in
+> let V0 := L0*sig2 w*(E0+R0+Z0) in
+> let D0 := Q*(r w)^+2 in
+> [ /\ mass f a0 /\ `|a0| <= U0 /\ cells w E0 Z0 a0,
+> mass (fun y => m0 w y - f y) b0 /\ `|b0| <= V0,
+> mass (fun y => f y*defect y) a1 /\ `|a1| <= D0*U0 &
+> mass (fun y => (m0 w y-f y)*defect y) b1 /\ `|b1| <= D0*V0 ].
+There are a real-valued test~$f$ and four real values $a_0,b_0,a_1,b_1$ such that $a_0$ is the mass excess of~$f$, with $|a_0|\le U_0=C(E_0+Z_0)$ and the cell bounds `aer_bulk_cells`; $b_0$ is the mass excess of $m_0(w)-f$, with $|b_0|\le V_0=L_0d(r(w))^{1/4}(E_0+R_0+Z_0)$. Multiplication by $\operatorname{div}Z_0-m$, denoted \rc{defect}, gives values $a_1,b_1$ bounded by $Qr^2U_0$ and $Qr^2V_0$, respectively. Thus \rc{mass} denotes evaluation of the signed mass excess, not an unsigned measure.
+
+@@ OpenAI2026aer.CollarSplit :: aer_collar_from_split
+> Theorem aer_collar_from_split :
+A reduction of the two collar estimates~\cite[(8.5)]{OpenAI2026aer} to the bulk/thin decomposition `aer_collar_split`: for every sufficiently small relative height, the centre and tube estimates imply `aer_collar_estimates`, with uniform constants.
+
+> exists delta, 0 < delta /\ forall D0 C0 B1 w A H0 E0 R0 M J0,
+> 0 <= C0 ->
+There is a threshold $\delta>0$ such that the assertion holds for all tube values and all constants with $C_0\ge0$.
+
+> 1+C0 <= C ->
+The enlarged constant~$C$ dominates $1+C_0$, allowing it to absorb the centre-estimate constant and the additional unit terms.
+
+> B1 <= B ->
+The bound~$B_1$ supplied by the centre estimates is at most the global bound~$B$.
+
+> r w <= 1 ->
+The scale satisfies $r(w)=e^{-w}\le1$.
+
+> d (r w) <= delta ->
+The relative height $d(r(w))$, the normalised supremum of displacement over the support in the ball, is at most~$\delta$.
+
+> far w ->
+Every point of~$S$ outside the compact set~$K$ has squared base distance at least $r(w)^2$; this keeps the compactly supported constructions away from the bad boundary.
+
+> values w A H0 E0 R0 M J0 ->
+The numbers $A,H_0,E_0,R_0,M,J_0$ are the integrals specified by `aer_tube_values` at the scale~$w$.
+
+> estimates D0 C0 B1 w A H0 ->
+The centre smallness, mass, curvature, displacement and height-power estimates of `aer_centre_estimates` hold with constants $D_0,C_0,B_1$.
+
+> (forall Z0, ref w Z0 -> aer_collar_split w E0 R0 Z0) ->
+For every real value~$Z_0$ of the admissible weighted reference integral \rc{ref}, the bulk/thin split `aer_collar_split` is available.
+
+> collar Q (aer_collar_constant C) (1/4) (2*B) w A H0 E0 R0.
+The conclusion is `aer_collar_estimates` with curvature coefficient~$Q$, common constant `aer_collar_constant C`, exponent~$1/4$ and error coefficient~$2B$; in particular, the error term is bounded by $2B\,d(r(w))^{1/4}$.
+
+@@ OpenAI2026aer.InwardAffineFrame :: aer_inward_affine_frame
+> Theorem aer_inward_affine_frame :
+Transport of an orthonormal normal frame and its connection bounds through an affine change of parameters. This implements the blueprint equations \rc{eq:st:gauge}, \rc{eq:st:chart-bound} and \rc{eq:st:gauge-bound} for the local cells used in~\cite[Lemma~8.1]{OpenAI2026aer}.
+
+> exists D0 : T ->
+There exists a differential field~$D_0$ on~$T$ for the pulled-back frame $G_0=G\circ T_0$, where $T_0(y)=Py+z$.
+
+> Hom T ZV,
+> [ /\ is_norm_class_one_field NT oz A0 G0 D0,
+> (forall y, A0 y -> range (G0 y) = Nor (psi0 y)),
+> (forall y, A0 y -> forall v w, B (G0 y v) (G0 y w) = BZ v w),
+> (forall y, A0 y -> forall u v, N (D0 y u v) <= (6/5)*kc*NT u*NZ v) &
+> (forall y, A0 y -> forall u v,
+> NZ (adj (G0 y) (D0 y u v)) <= (6/5)*kc^+2*NT (T0 y)*NT u*NZ v) ].
+On $A_0=T_0^{-1}[A]$, the field~$G_0$ is class~$1$ with differential~$D_0$, has range $\Nor(S,\psi_0(y))$, and preserves the inner product. The derivative bound gains the factor $6/5$ from~$P$, and the adjoint-connection bound is $\frac65 k_c^2|T_0(y)|\,|u|\,|v|$; its distance factor still refers to the original centre, not to~$y$.
+
+@@ OpenAI2026aer.InwardDistanceBounds :: aer_inward_geodesic_laws
+> Theorem aer_inward_geodesic_laws
+The radial-distance identities in geodesic normal coordinates that underlie Gauss' lemma and the horizontal identity~\cite[(8.16)]{OpenAI2026aer}, together with the radial-field construction in the proof of~\cite[Lemma~8.1]{OpenAI2026aer}. They are stated for the restricted patch~$T=\psi[D]$.
+
+> (U : set Y)
+The set~$U$ is the ambient open normal tube over~$T$.
+
+> (k : R)
+The number~$k$ is the curvature bound carried by the normal-tube hypothesis.
+
+> (tube : @aer_nearest_tube R n m T U k) :
+The term \rc{tube} certifies `aer_nearest_tube`: the nearest-point projection into~$T$ and the required manifold, openness, range and thinness properties hold on~$U$.
+
+> [ /\ @aer_base_distance R n U m T W0 s rho u,
+> @aer_inward_normal R m n D psi rho &
+> forall y, T y -> rho y *: u y = g y ].
+The squared coordinate norm $\rho(y)^2=|\phi(y)|^2$, with radial field $u(y)=\rho(y)^{-1}D\psi(\phi(y))(\phi(y))$, satisfies `aer_base_distance`, and the chart satisfies `aer_inward_normal`; moreover $\rho(y)u(y)=D\psi(\phi(y))(\phi(y))$ for every $y\in T$. The last identity is Gauss' lemma for the radial vector, including the zero-value convention at the centre.
+
+@@ OpenAI2026aer.InwardGraphRegularity :: aer_inward_graph_criterion
+> Definition aer_inward_graph_criterion
+The regularity criterion on a small comparison-graph patch, packaging the geometric hypotheses of~\cite[Propositions~7.3 and~7.4]{OpenAI2026aer} and the positive-height exclusion of~\cite[Proposition~8.4]{OpenAI2026aer}. The varifold and its normal tube may depend on the chosen patch.
+
+> (r : R) :=
+The number~$r$ is the radius in the horizontal parameter space of the graph.
+
+> let S := patch r in
+The reference surface~$S$ is the patch $\graph[\oball{0}{r}]$ about $b=\graph(0)$.
+
+> let p := point S in
+The map~$p$ is nearest-point projection onto $\Clos S$.
+
+> forall (k : R) (U : set X) (tube : @aer_nearest_tube R n m S U k)
+> (Xi : E -> J) (D : E -> H) (V : set (bundle U) -> \bar R) (P : E -> H),
+The quantified data are a tube constant~$k$, an ambient open set~$U$, a proof \rc{tube}, the second-fundamental-form tensor~$\Xi$ and mean-curvature derivative~$D$, the varifold~$V$, and the nearest-point differential~$P$.
+
+> let weight := @local_varifold_weight R n m U V in
+The local name \rc{weight} denotes the weight measure $\|V\|$.
+
+> let dn := @aer_normal_derivative R n m S D in
+The field \rc{dn} is the normal part $(I-\project{\Tan(S,y)})\circ D(y)$ of the derivative of mean curvature.
+
+> let curvature := fun y => N (aer_mean_field Xi y) + `|(dn y : HN)| in
+The local curvature function is $|H_S(y)|+|(I-\project{\Tan(S,y)})\circ D(y)|$, the quantity entering the pointwise and weighted estimates~\cite[(7.26) and~(7.27)]{OpenAI2026aer}.
+
+> aer_selection_tube k S Xi D true V P -> U b ->
+The tuple satisfies `aer_selection_tube` in the curved case, hence supplies the stationary integral varifold, reference-tensor, properness and differentiability hypotheses; in addition $b\in U$.
+
+> partial_function_graph (metric_density m weight) b (q%:R:R)%:E ->
+The $m$~dimensional metric density of $\|V\|$ exists at~$b$ and equals the extended-real value of the integer~$q$.
+
+> (forall y, S y -> NT (horizontal y) <= N (y-b)) ->
+For every $y\in S$, the horizontal coordinate satisfies $|\operatorname{horizontal}(y)|\le|y-b|$.
+
+> forall (failures : set (Y * R)) (K a0 b0 c C : R) (i : nat),
+The remaining data are a set \rc{failures} of pairs $(x,\ell)$ in horizontal parameters, an enlargement bound~$K$, positive geometric constants $a_0,b_0,c,C$, and the height exponent~$i$.
+
+> let tent := fun x => aer_tent failures (horizontal (p x)) in
+The tent at an ambient point~$x$ is the manuscript function~\cite[(7.20)]{OpenAI2026aer} evaluated at the horizontal coordinate of~$p(x)$.
+
+> 0 < a0 -> 0 < b0 -> 0 < c -> 0 < C -> (m+4 <= i)%N ->
+The geometric constants are positive and the exponent satisfies $i\ge m+4$, as required for the centre height and curvature powers.
+
+> aer_failure_limits failures K -> 1 < K ->
+The failure set obeys `aer_failure_limits`: its tent vanishes at the origin, nearby failure scales are small, and its influence region has vanishing relative volume; the enlargement constant satisfies $K>1$.
+
+> (forall x ell, failures (x,ell) -> ell <= 1) ->
+Every recorded failure radius is at most~$1$.
+
+> (forall x, U x -> measure_support weight x -> N (x-p x) <= C*(tent x)^+i) ->
+At every $x\in U\cap\spt\|V\|$, the normal displacement satisfies $|x-p(x)|\le C\,t(x)^i$, corresponding to the height estimate in~\cite[(7.18)]{OpenAI2026aer}.
+
+> (forall x, U x -> curvature (p x) <= C*(tent x)^+(2*i-4)%N) ->
+For every $x\in U$, the reference curvature at~$p(x)$ is at most $C\,t(x)^{2i-4}$, again in the form of~\cite[(7.18)]{OpenAI2026aer}.
+
+> @aer_inward_graph_separation R n m k S U tube V horizontal failures a0 b0 c i ->
+The failed-ball separation assertion `aer_inward_graph_separation` supplies, near sufficiently small tents, sets of varifold mass at least $c\ell^m$ whose points have height at least $b_0\ell^i$ and controlled position and tilt.
+
+> @aer_regular_points R n m U V b.
+The conclusion is that `aer_regular_points` holds at~$b$: in a neighbourhood of~$b$, the varifold is a positive-integer multiple of a smooth embedded minimal submanifold.
+
+@@ OpenAI2026aer.InwardGraphRegularity :: aer_inward_graph_regularity
+> Theorem aer_inward_graph_regularity :
+The graph-coordinate regularity theorem implementing the centre construction and the inward contradiction of~\cite[Propositions~7.4 and~8.4]{OpenAI2026aer}. Under the section's smooth-chart and signed-excess hypotheses, the criterion holds on every sufficiently small graph patch.
+
+> exists b0 : R, 0 < b0 /\ forall r, 0 < r <= b0 ->
+There is a positive radius~$b_0$ such that the following assertion holds for every $0<r\le b_0$.
+
+> aer_inward_graph_criterion r.
+The predicate `aer_inward_graph_criterion` holds at radius~$r$; thus every admissible varifold and failure configuration on that patch has $\graph(0)$ as a regular point.
+
+@@ OpenAI2026aer.InwardIntegral :: aer_inward_integral
+> Theorem aer_inward_integral :
+The logarithmic radial-energy bound in~\cite[Proposition~8.3, (8.19)]{OpenAI2026aer}, for the scalar data `aer_inward_estimates`. Here $w(-\log x)^2$ is the manuscript's normalised radial term~$q_*(x)$, and the upper integral avoids any additional measurability hypothesis.
+
+> exists r0 : R, 0 < r0 /\ forall l : R, 0 < l < 1 ->
+There is a radius $r_0>0$, independent of the ratio~$l$, such that the subsequent statement holds for every $0<l<1$.
+
+> exists U : R, 0 < U /\ forall r, 0 < r <= r0 ->
+For each~$l$ there is a positive constant~$U$, which may depend on~$l$, such that the estimate holds for every $0<r\le r_0$.
+
+> (measure_subset_upper_integral mu `[(l*r)%R,r]
+> (real_total_integrand (fun x => ((w (-L x))^+2 / x)%R)) <= U%:E)%E.
+The subset upper Lebesgue integral satisfies $\int_{\ell r}^{r}w(-\log x)^2\,x^{-1}\ud x\le U$. This is the integral in~\cite[(8.19)]{OpenAI2026aer}, without an assertion that the upper integral is attained by a measurable representative.
+
+@@ OpenAI2026aer.PositiveHeight :: aer_positive_height_excluded
+> Theorem aer_positive_height_excluded :
+An abstract contradiction rule for the positive-height alternative in~\cite[Proposition~8.4]{OpenAI2026aer}. It combines the frequency estimates with the lower height bound, higher moment and influence-region mass estimates corresponding to~\cite[(8.24)--(8.26)]{OpenAI2026aer}.
+
+> (2 <= p)%N ->
+The radial exponent satisfies $p\ge2$; the radial record below uses exponent $p-1$.
+
+> 0 < l < 1 ->
+The inner-ball ratio satisfies $0<l<1$, with $\operatorname{tube}(r)=\{x:t(x)<(\ell r)^2\}$.
+
+> 2 < beta ->
+The higher-moment exponent satisfies $\beta>2$.
+
+> (forall x, h x <= 1) ->
+The radial projection factor is bounded above by~$1$ everywhere.
+
+> (forall x, 0 <= z x) ->
+The normal displacement~$z$ is nonnegative everywhere; in the geometric application it is a norm.
+
+> (forall x, ~ influence x -> z x = 0) ->
+Outside the influence set, $z(x)=0$ for every~$x$.
+
+> aer_radial_integrals mu p.-1 t (fun x => 2 * p%:R * (z x)^+2 * h x) I J ->
+The functions~$I$ and~$J$ are respectively the compactly truncated radial moment and rate moment of the nonnegative weight $2p\,z^2h$, in the sense of `aer_radial_integrals`.
+
+> aer_inward_estimates m%:R C c a A H N w v dH eta ->
+The scalar quantities form `aer_inward_estimates`, with~$H$ given by `aer_normalised_moment` with parameters~$m$ and~$I$, and with \rc{dH} denoting the logarithmic height derivative.
+
+> (forall e, 0 < e -> exists d, 0 < d /\ forall r, 0 < r <= d ->
+> (base r <= (e*r^+m)%R%:E)%E) ->
+The auxiliary base quantity is little-$o(r^m)$ at the origin: for every $\varepsilon>0$ there is $d>0$ such that $\operatorname{base}(r)\le\varepsilon r^m$ whenever $0<r\le d$.
+
+> (forall M : R, exists K d, 0 < K /\ 0 < d /\ forall r, 0 < r <= d ->
+> (w (-L r))^+2 <= M -> N (-L r) <= M ->
+> measure_measurable mu (tube r) /\
+> open [set x | (tube r) x /\ 0 < z x] /\
+> exists B G, inner r (fun x => (z x)^+2) B /\
+> inner r (fun x => pow (z x) beta) G /\
+> G <= K * pow (H (-L r)) (beta/2) * r^+m /\
+> (mu (tube r `&` influence) <= (Q%:R:R)%:E * base r +
+> (K * (H (-L r)/r^+2)*r^+m)%R%:E)%E) ->
+For every energy bound~$M$ there are $K,d>0$ such that, whenever $0<r\le d$, $w(-\log r)^2\le M$ and $N(-\log r)\le M$, the tube is $\mu$~measurable and $\{x:x\in\operatorname{tube}(r),\ z(x)>0\}$ is open. Moreover the second and $\beta$~moments $B,G$ on the tube are defined, $G\le KH(-\log r)^{\beta/2}r^m$, and $\mu(\operatorname{tube}(r)\cap\operatorname{influence})\le Q\operatorname{base}(r)+K(H(-\log r)/r^2)r^m$. The constants may depend on~$M$, as the source comment makes explicit.
+
+> False.
+No such positive-height configuration exists; this contradiction leaves only the alternative that the varifold lies on the reference centre.
+
+@@ OpenAI2026aer.TubeInward :: aer_tube_inward
+> Theorem aer_tube_inward :
+> exists (I J2 A E0 R0 M J0 : R -> R) (C : R),
+> let H0 := size I in
+> [ /\ aer_radial_integrals V p.-1 T0 fixed I J2,
+> (forall w, a0 <= w -> at_scale w (A w) (H0 w) (E0 w) (R0 w) (M w) (J0 w)) &
+> aer_inward_estimates m%:R C (alpha/J1) a0 A H0
+> (fun w => E0 w/H0 w) (fun w => Num.sqrt (R0 w/H0 w))
+> (fun w => ((2-m%:R)*A w+M w)/H0 w)
+> (fun w => (J0 w-m%:R*H0 w)/H0 w) (eta C H0) ].
+Construction of the scalar inward system from the tube geometry and stationary varifold, implementing the variables~\cite[(8.1)]{OpenAI2026aer}, the exponential error~\cite[(8.3)]{OpenAI2026aer}, and the hypotheses for~\cite[Proposition~8.3]{OpenAI2026aer}. There are moment functions $I,J_2$, tube values $A,E_0,R_0,M,J_0$ and a constant~$C$ such that $I,J_2$ form `aer_radial_integrals` for the fixed weight $2p z_0^2h$, and `aer_tube_values` holds at every scale $w\ge a_0$ with $H_0=e^{mw}I(e^{2w})$. Finally `aer_inward_estimates` holds with $N=E_0/H_0$, radial square root $(R_0/H_0)^{1/2}$, inward derivative quotients $v=((2-m)A+M)/H_0$ and $h=(J_0-mH_0)/H_0$, and $\eta(w)=C\exp[-(\alpha/J_1)(-2w-\log H_0(w))]$.
+
+@@ OpenAI2026aer.BaseDistance :: aer_base_distance
+> Record aer_base_distance : Prop := {
+> aer_distance_domain : forall x, U x -> W (P x);
+> aer_distance_square : forall y, S y -> W y -> s y = (rho y)^+2;
+> aer_distance_tangent : forall y, S y -> W y -> tau y (u y) = u y;
+> aer_distance_unit : forall y, S y -> W y ->
+> (rho y = 0 /\ u y = 0) \/ (0 < rho y /\ N (u y) = 1);
+> aer_distance_differential : exists Ds : E -> H, is_norm_class_one_field N abs W s Ds /\
+> forall y w, S y -> W y -> Tan y w -> Ds y w = 2*rho y*B (u y) w
+> }.
+The geometric radial data used in the variables~\cite[(8.1)]{OpenAI2026aer} and in the proof of~\cite[(8.16)]{OpenAI2026aer}: $\rho$ is distance to the centre on~$S$, $s$ is its square extended to~$W$, and~$u$ is the radial tangent direction. Nearest points from~$U$ lie in~$W$; on $S\cap W$, $s=\rho^2$ and $u$ is tangent, either $\rho=u=0$ or $\rho>0$ and $|u|=1$. Finally, $s$ is class~$1$ on~$W$ with a differential~$Ds$ satisfying $Ds(y)(w)=2\rho(y)\,u(y)\bullet w$ for every $w\in\Tan(S,y)$.
+
+@@ OpenAI2026aer.CentreScale :: aer_collar_estimates
+> Definition aer_collar_estimates
+The unit-multiplier collar inequalities~\cite[(8.5)]{OpenAI2026aer}, together with their application to the radial divergence defect $\operatorname{div}Z_0-m$ used after~\cite[(8.16)]{OpenAI2026aer}. The error~$e$ is controlled by a power of the relative height.
+
+> (w A H0 E0 R0 : R) :=
+The variable~$w$ determines $r=e^{-w}$; $A,H_0,E_0,R_0$ are respectively the signed mass, height, energy and radial integral of~\cite[(8.1)]{OpenAI2026aer}.
+
+> exists e B0 : R, [ /\ 0 <= e <= K1*real_power (d (r w)) alpha,
+> `|A| <= c*(E0+(r w)^+2*H0)+e*R0,
+> 2*A <= E0+c*g w H0*(E0+H0)+c*(r w)^+2*H0+e*R0,
+> mass (fun y => m0 w y * defect y) B0 &
+> `|B0| <= Q*(r w)^+2*(c*(E0+(r w)^+2*H0)+e*R0) ].
+There are $e,B_0$ with $0\le e\le K_1d(r)^\alpha$, such that $|A|\le c(E_0+r^2H_0)+eR_0$ and $2A\le E_0+cT^{-20}(E_0+H_0)+cr^2H_0+eR_0$, where $T=-2w-\log H_0$. The value~$B_0$ is the mass excess of $r^{2-m}\phi_r(\operatorname{div}Z_0-m)$ and satisfies $|B_0|\le Qr^2[c(E_0+r^2H_0)+eR_0]$; the factor~$Qr^2$ is the scaled multiplier bound.
+
+@@ OpenAI2026aer.CollarTotal :: aer_collar_constant
+> Definition aer_collar_constant
+The common constant used to combine the absolute and signed parts of the proof of~\cite[(8.5)]{OpenAI2026aer}. It is chosen after the other collar constants and dominates both algebraic candidates.
+
+> (R : realType)
+The parameter~$R$ is the real scalar field, not the radial integral.
+
+> (C : R) :=
+The number~$C$ is the input collar constant.
+
+> Num.max (C*(1+C)+(1+C)) (C*(C+(1+C))+2*(1+C)).
+The value is $\max\{C(1+C)+(1+C),\,C(C+(1+C))+2(1+C)\}$. The two members provide the required bounds in the absolute and signed recombinations, respectively.
+
+@@ OpenAI2026aer.FrequencyBounds :: aer_frequency_estimates
+> Record aer_frequency_estimates
+The scalar record for the collar estimates~\cite[(8.5)]{OpenAI2026aer} with multiplier one and the frequency inequalities~\cite[(8.12)--(8.14)]{OpenAI2026aer}. The common error~$\eta$ also dominates the unit-collar error of~\cite[Lemma~8.1]{OpenAI2026aer}.
+
+> (m C r g eta P N w v h : R) : Prop := {
+The parameters are the dimension~$m$, common constant~$C$, radius~$r$, logarithmic coefficient~$g=T^{-20}$ and error~$\eta$. The quantities $P=A/H$, $N=E/H$ and $w=q_*^{1/2}$ are normalised mass, normal energy and radial energy; $v=\dot A/H$ and $h=\dot H/H$ use differentiation with respect to $\log r$.
+
+> aer_energy_nonnegative : 0 <= N;
+The normalised energy~$N$ is nonnegative.
+
+> aer_radial_nonnegative : 0 <= w;
+The normalised radial square root~$w$ is nonnegative.
+
+> aer_collar_absolute : `|P| <= C*(N+r^+2)+eta*w^+2;
+The absolute collar bound is $|P|\le C(N+r^2)+\eta w^2$.
+
+> aer_collar_signed : 2*P <= N+C*g*(N+1)+C*r^+2+eta*w^+2;
+The signed collar bound is $2P\le N+Cg(N+1)+Cr^2+\eta w^2$, preserving the coefficient of~$N$ on the right-hand side.
+
+> aer_normal_frequency : N <= w+C*r^+2+eta*N;
+The normal-frequency inequality is $N\le w+Cr^2+\eta N$, as in~\cite[(8.12)]{OpenAI2026aer}.
+
+> aer_horizontal_frequency :
+> `|v-(2*P-N+w^+2)| <= C*(r*w+r^+2*(1+N))+eta*(N+w^+2);
+The horizontal-frequency inequality is $|v-(2P-N+w^2)|\le C(rw+r^2(1+N))+\eta(N+w^2)$, as in~\cite[(8.13)]{OpenAI2026aer}.
+
+> aer_height_frequency_lower : -m <= h;
+The lower height-frequency bound is $-m\le h$.
+
+> aer_height_frequency_upper : h <= 2*N+C*r+eta*(N+w^+2)
+> }.
+The upper height-frequency bound is $h\le2N+Cr+\eta(N+w^2)$; together with the preceding field this is~\cite[(8.14)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.InwardAffine :: aer_inward_change
+> Record aer_inward_change := {
+> aer_inward_cancel : cancel P G;
+> aer_inward_inverse_cancel : cancel G P;
+> aer_inward_stretch : forall v, NX (P v) <= (6/5)*NX v;
+> aer_inward_inverse_stretch : forall v, NX (G v) <= (6/5)*NX v
+> }.
+The admissible affine reparametrisations of local cells in the proof of~\cite[Lemma~8.1]{OpenAI2026aer}: $P$ and~$G$ are mutually inverse linear endomorphisms, and both satisfy $|Pv|\le\frac65|v|$ and $|Gv|\le\frac65|v|$ for every~$v$. These are the distortion bounds used with the blueprint centre condition \rc{eq:st:centre} and the local scalar and signed estimates.
+
+@@ OpenAI2026aer.InwardAffine :: aer_inward_affine
+> Definition aer_inward_affine
+The affine map used to move from coordinates at the cell centre~$z$ to the original chart, in the setting of blueprint \rc{eq:st:centre}.
+
+> (x : X) := P x + z.
+For $x$ in the cell-centred coordinates, the map sends~$x$ to $Px+z$; its linear part is~$P$ and its translation is~$z$.
+
+@@ OpenAI2026aer.InwardBootstrap :: aer_inward_log
+> Definition aer_inward_log
+The logarithmic scale $T=\log(r^2/H)$ introduced with the variables~\cite[(8.1)]{OpenAI2026aer}, expressed in inward time $s=-\log r$.
+
+> (H : R -> R)
+The function~$H$ gives the height at each inward time~$s$.
+
+> (s : R) := -2*s - L (H s).
+At inward time~$s$, the value is $T(s)=-2s-\log H(s)$; substitution of $r=e^{-s}$ recovers $\log(r^2/H(-\log r))$.
+
+@@ OpenAI2026aer.InwardBootstrap :: aer_inward_estimates
+> Record aer_inward_estimates : Prop := {
+> aer_inward_dimension : 0 <= m;
+> aer_inward_constant : 1 <= C;
+> aer_inward_power : 0 < c;
+> aer_inward_height : forall s, a <= s -> 0 < H s;
+> aer_inward_mass : forall s, a <= s -> `|A s| <= C * (E (-s))^+2;
+> aer_inward_log_lower : forall s, a <= s -> 2*s-C <= T s;
+> aer_inward_error_size : forall s, a <= s -> 0 <= eta s <= C * E (-(c*T s));
+> aer_inward_height_derivative : forall s, a <= s -> D H s (-(h s)*H s);
+> aer_inward_mass_derivative : forall s, a <= s -> D A s (-(v s)*H s);
+> aer_inward_frequency : forall s, a <= s ->
+> aer_frequency_estimates m C (E (-s)) ((T s)^+20)^-1 (eta s)
+> (P s) (N s) (w s) (v s) (h s)
+> }.
+The complete scalar input for the inward bootstrap of~\cite[Proposition~8.3]{OpenAI2026aer}, collected from~\cite[(8.1), (8.3), (8.5) and (8.12)--(8.14)]{OpenAI2026aer}. On $s\ge a$ one has $H(s)>0$, $|A(s)|\le Ce^{-2s}$, $T(s)=-2s-\log H(s)\ge2s-C$, and $0\le\eta(s)\le Ce^{-cT(s)}$, with $C\ge1$ and $c>0$. The derivative equations are $H_s=-hH$ and $A_s=-vH$ in inward time, while $P=A/H$, $N$, $w$, $v$ and~$h$ satisfy `aer_frequency_estimates` with $r=e^{-s}$ and $g=T^{-20}$. Consequently $h$ and~$v$ correspond to $\dot H/H$ and $\dot A/H$ under differentiation with respect to $\log r$.
+
+@@ OpenAI2026aer.InwardChartRadius :: aer_inward_normal
+> Record aer_inward_normal : Prop := {
+> aer_inward_chart_distance : forall x, A x -> rho (psi x) = N x;
+> aer_inward_chart_speed : forall x (D : H), A x ->
+> has_norm_differential N NV A psi x D -> NV (D x) <= N x
+> }.
+The two radial properties of a geodesic normal chart required in the proof of~\cite[Lemma~8.1]{OpenAI2026aer}: $\rho(\psi(x))=|x|$ for $x\in A$, and every admitted chart differential satisfies $|D\psi(x)(x)|\le|x|$. Geodesic coordinates give radial unit speed; the record retains only the upper bound needed by the later estimates.
+
+@@ OpenAI2026aer.InwardSelection :: aer_inward_scalar_constant
+> Definition aer_inward_scalar_constant := K+A0*(8*L).
+The count-independent part of the local scalar loss in the proof of~\cite[(8.7)]{OpenAI2026aer}. With $K=2^m(1+2^mk^2)$ as in the section, its value is $K+8A_0L$; the local cost $K+A_0(8+4q)L$ is at most $(1+q)(K+8A_0L)$ for a nonnegative selected count~$q$.
+
+@@ OpenAI2026aer.InwardSignedCentre :: aer_inward_normal_gauge
+> Definition aer_inward_normal_gauge
+The orthonormal normal-gauge hypothesis of blueprint \rc{st:scaling}, including differentiability and the frame and connection estimates \rc{eq:st:frame-class}, \rc{eq:st:gauge}, \rc{eq:st:chart-bound} and \rc{eq:st:gauge-bound}. It supplies the normal frame used for the signed estimate of~\cite[Theorem~3.1]{OpenAI2026aer}.
+
+> (S : set X)
+The set~$S$ is the reference $m$~dimensional submanifold in~$\R^n$.
+
+> (A : set Y)
+The set~$A$ is the parameter domain in~$\R^m$ on which the frame is defined.
+
+> (psi : T -> E)
+The map $\psi:\R^m\to\R^n$ is the reference parametrisation.
+
+> (j : nat)
+The integer~$j$ is the chart regularity order; the frame itself is required to have class~$j-2$.
+
+> (k : R) :=
+The number~$k$ is the geometric bound for the normal frame and its connection.
+
+> exists (Z : T -> ZV) (DZ : T -> Hom T ZV),
+> [ /\ norm_class GT gz A Z (j-2)%N,
+> is_norm_class_one_field NT oz A Z DZ,
+> (forall x, A x -> range (Z x) = inner_normal_cone N B S (psi x)),
+> (forall x, A x -> forall v w, B (Z x v) (Z x w) = BZ v w) &
+> forall x, A x -> forall u v,
+> N (DZ x u v) <= k*NT u*NZ v /\
+> NZ (adj (Z x) (DZ x u v)) <= k^+2*NT x*NT u*NZ v ].
+There are a frame $Z(x)\in\Hom(\R^{n-m},\R^n)$ and a derivative field~$DZ$ such that $Z$ has class~$j-2$ and class~$1$ on~$A$, $\im Z(x)=\Nor(S,\psi(x))$, and $Z(x)$ preserves inner products. For every $x\in A$ and all tangent parameters~$u$ and normal coordinates~$v$, $|DZ(x)(u)(v)|\le k|u|\,|v|$ and $|\transpose{Z(x)}(DZ(x)(u)(v))|\le k^2|x|\,|u|\,|v|$.
+
+@@ OpenAI2026aer.InwardSignedCentre :: aer_inward_signed_centre
+> Definition aer_inward_signed_centre
+The centred, equal-radius form of the signed-excess estimate~\cite[Theorem~3.1]{OpenAI2026aer}, formulated with the physical chart and measures. It packages the hypotheses of blueprint \rc{sx:signed}, from \rc{eq:sx:signed:derivatives} to \rc{eq:sx:signed:conclusion}, and is the local input used on bulk cells in~\cite[Lemma~8.1]{OpenAI2026aer}.
+
+> (j Q : nat)
+The integer~$j$ is the chart differentiability order and~$Q$ is the reference multiplicity count.
+
+> (k kappa C t0 : R) :=
+The numbers are the geometry bound~$k$, physical smallness exponent~$\kappa$, signed-estimate constant~$C$ and threshold~$t_0$.
+
+> forall (S U W : set X) (A K : set Y) (phi : E -> T) (psi : T -> E)
+> (tube : @aer_nearest_tube R n m S U k) (Xi : E -> J) (D : E -> H)
+> (V : set (bundle U) -> \bar R) (P : E -> H)
+> (sigma : set Y -> \bar R) (l b : R),
+The universally quantified data comprise $S,U,W\subseteq\R^n$, $A,K\subseteq\R^m$, chart maps $\phi,\psi$, the tube and varifold data, the coordinate variation measure~$\sigma$, the physical radius~$l$ and the height bound~$b$.
+
+> @is_euclidean_submanifold R n m j S ->
+The reference set~$S$ is an $m$~dimensional Euclidean submanifold of class~$j$.
+
+> aer_selection_tube k S Xi D true V P ->
+The tube data satisfy `aer_selection_tube` with \rc{curved = true}; in particular $V$ is a stationary integral varifold with the required properness and reference-tensor fields.
+
+> is_norm_coordinate_system GN GT S W A phi psi 2%N ->
+The maps $\phi,\psi$ form a coordinate system of class~$2$ between~$S$ and the parameter domain, with ambient set~$W$ and parameter set~$A$.
+
+> open W -> open A -> is_inner_convex A -> psi @` A = S ->
+The sets $W,A$ are open, $A$ is inner convex, and $\psi[A]=S$.
+
+> compact K -> K `<=` A ->
+The parameter set~$K$ is compact and contained in~$A$; signed-estimate balls are required to lie in~$K$.
+
+> norm_class GT GN A psi j -> cls A psi j k ->
+The parametrisation~$\psi$ has class~$j$ on~$A$, and `aer_inward_derivatives` bounds its differentials of orders $2,\ldots,j$ by $k^{i-1}$.
+
+> (exists M : Hom T E, has_norm_differential NT N A psi 0 M /\
+> forall v, N (M v) = NT v) ->
+There is a chart differential~$M$ at the origin which is isometric: $|Mv|=|v|$ for every~$v$.
+
+> aer_inward_normal_gauge S A psi j k ->
+The chart admits `aer_inward_normal_gauge` with the same constants~$j,k$.
+
+> aer_chart_variation S V K phi psi Q sigma ->
+The measure~$\sigma$ is the coordinate total variation supplied by `aer_chart_variation` for the mass action with reference count~$Q$.
+
+> 0 <= b ->
+The physical height bound~$b$ is nonnegative.
+
+> (forall x, U x -> measure_support (@local_varifold_weight R n m U V) x ->
+> N (x-point S x) <= b) ->
+For every $x\in U\cap\spt\|V\|$, the distance to the nearest reference point is at most~$b$.
+
+> let F := fun v : bundle U => point S (pt (set_val v)) in
+The map~$F$ sends a point of the varifold bundle to the nearest reference point of its spatial component.
+
+> let proj := fun w : bundle U -> R =>
+> measure_pushforward F (measure_with_density V (real_total_integrand w)) in
+For a bundle weight~$w$, $\operatorname{proj}(w)$ is the pushforward under~$F$ of the measure with density~$w$ with respect to~$V$. Thus it is a measure over the reference surface.
+
+> let nu := measure_pushforward (point S) (@local_varifold_weight R n m U V) in
+The measure~$\nu$ is the pushforward $p_\#\|V\|$ under nearest-point projection.
+
+> @aer_inward_signed_estimate R m n S nu Ha (proj (aer_tube_tilt tube))
+> (proj (@aer_tube_weight R n m S U Xi D true)) sigma phi psi K Q
+> k kappa C t0 0 l (l+b).
+The conclusion `aer_inward_signed_estimate` uses $\nu$ and~$\HM^m$, with~$D$ given by \rc{proj} of `aer_tube_tilt` and~$\Lambda$ by \rc{proj} of `aer_tube_weight`, with centre~$0$, radius~$\ell$ and $\gamma=\ell+b$. For admissible smallness parameters and supported unit weights it gives $a-Cb\le e^{-F_Q(t)}e^{-t}\ell^m$, as in~\cite[(3.4)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.MassLinear :: aer_restricted_real
+> Definition aer_restricted_real
+The zero extension of an integrand from~$S$, used when forming the measures and signed mass of blueprint \rc{st:measures}.
+
+> (f : X -> R) x := if `[<S x>] then f x else 0.
+At a point~$x$, the value is $f(x)$ if $x\in S$ and~$0$ otherwise; the membership test is classical.
+
+@@ OpenAI2026aer.RadialDifferentiation :: aer_radial_integrals
+> Record aer_radial_integrals
+A record of nonnegative compactly supported radial moments and their radial rate moments, abstracting the definitions leading to~\cite[(8.1)]{OpenAI2026aer}. All integrals are with respect to the fixed measure~$\mu$, and the weight~$f$ contains every factor independent of the truncation radius.
+
+> (k : nat)
+The natural number~$k$ is the power of the radial kernel.
+
+> (t f : X -> R)
+The function~$t$ is the radial argument, in applications squared distance, and~$f$ is the spatial weight.
+
+> (I J : R -> R) : Prop := {
+The functions~$I,J$ assign real values to the moment and rate moment at each positive parameter~$u$.
+
+> aer_radial_exponent : (2 <= k)%N;
+The exponent satisfies $k\ge2$, which gives the required differentiability of the truncated power kernel.
+
+> aer_radial_argument : forall x, 0 <= t x;
+The radial argument satisfies $t(x)\ge0$ for every~$x$.
+
+> aer_radial_weight : forall x, 0 <= f x;
+The spatial weight satisfies $f(x)\ge0$ for every~$x$.
+
+> aer_radial_total : exists M, integral f M;
+The unweighted integral of~$f$ with respect to~$\mu$ exists and has some finite real value~$M$.
+
+> aer_radial_moment : forall u, 0 < u ->
+> integral (fun x => aer_radial_kernel k u (t x) * f x) (I u);
+For every $u>0$, the integral of $(1-u\,t(x))_+^k f(x)$ exists and equals~$I(u)$.
+
+> aer_radial_derivative_moment : forall u, 0 < u ->
+> integral (fun x => aer_radial_rate k u (t x) * f x) (J u)
+> }.
+For every $u>0$, the integral of $k\,t(x)(1-u\,t(x))_+^{k-1}f(x)$ exists and equals~$J(u)$; the positive sign is that of $-\partial/\partial u$ applied to the kernel.
+
+@@ OpenAI2026aer.RadialDifferentiation :: aer_normalised_moment
+> Definition aer_normalised_moment
+The scale normalisation of a radial moment used for~$H$ in~\cite[(8.1)]{OpenAI2026aer}.
+
+> (p : R)
+The real exponent~$p$ supplies the factor $r^{-p}$; in the main application $p=m$.
+
+> (F : R -> R)
+The function~$F$ is evaluated at $u=r^{-2}$, the parameter of `aer_radial_integrals`.
+
+> (s : R) :=
+The number~$s$ is inward logarithmic time, with $r=e^{-s}$.
+
+> E (p*s) * F (E (2*s)).
+The value is $e^{ps}F(e^{2s})=r^{-p}F(r^{-2})$, so the moment acquires the normalisation $r^{-p}$.
+
+@@ OpenAI2026aer.RadialProjection :: aer_tilt_form
+> Definition aer_tilt_form
+The ambient bilinear form associated with the complementary orthogonal projection, used in the block calculations for the curved first variation of~\cite[Lemma~2.2]{OpenAI2026aer}; this is blueprint \rc{lt:curvedvariation}.
+
+> (T : G)
+The element~$T$ of the projection Grassmannian represents an $m$~dimensional reference plane, with orthogonal projection~$P_T$.
+
+> (v w : V) :=
+The vectors~$v,w$ belong to the ambient Euclidean space~$\R^n$.
+
+> B (v-P T v) (w-P T w).
+The value is $(v-P_Tv)\bullet(w-P_Tw)$, the inner product of the components orthogonal to the reference plane.
+
+@@ OpenAI2026aer.RadialProjection :: aer_radial_defect
+> Definition aer_radial_defect
+The diagonal of `aer_tilt_form` on a radial vector, used for the radial defect~$b$ of~\cite[(7.24) and~(8.1)]{OpenAI2026aer}.
+
+> (T : G)
+The projection~$P_T$ is the orthogonal projection onto the varifold tangent plane represented by~$T$.
+
+> (v : V) := aer_tilt_form T v v.
+The vector~$v$ is the radial vector in~$\R^n$, and the value is $|v-P_Tv|^2$, the squared component of~$v$ normal to the varifold tangent plane.
+
+@@ OpenAI2026aer.RadialProjection :: aer_radial_factor
+> Definition aer_radial_factor
+The radial projection factor $h_r=1-b/|v|^2$ of~\cite[(7.24) and~(8.1)]{OpenAI2026aer}.
+
+> (T : G)
+The element~$T$ specifies the varifold tangent plane entering the radial defect~$b$.
+
+> (v : V) :=
+The vector~$v$ is the radial argument; in the manuscript $v=K_z\mathbf u$.
+
+> 1-aer_radial_defect T v/(N v)^+2.
+The value is one minus the result of `aer_radial_defect` at~$T,v$ divided by~$|v|^2$. At $v=0$, Rocq's zero denominator gives the factor~$1$; this value on the central fibre is immaterial because the normal displacement vanishes there.
+
+@@ OpenAI2026aer.RadialWeights :: aer_phi
+> Definition aer_phi
+The polynomial radial weight $\phi_r=(1-\rho^2/r^2)_+^p$ of~\cite[(7.23) and~(8.1)]{OpenAI2026aer}.
+
+> (p : nat)
+The natural number~$p$ is the kernel exponent, which is at least~$4$ in the geometric application.
+
+> (r t : R) :=
+The number~$r$ is the radius and~$t$ is the squared radial argument.
+
+> aer_radial_kernel p (r^+2)^-1 t.
+The value is $(1-t/r^2)_+^p$, expressed through `aer_radial_kernel` with parameter $u=r^{-2}$.
+
+@@ OpenAI2026aer.RadialWeights :: aer_psi
+> Definition aer_psi
+The companion radial weight $\psi_r=2p(1-\rho^2/r^2)_+^{p-1}$ of~\cite[(7.23) and~(8.1)]{OpenAI2026aer}.
+
+> (p : nat)
+The natural number~$p$ supplies both the factor~$2p$ and the predecessor exponent~$p-1$.
+
+> (r t : R) :=
+The number~$r$ is the radius and~$t$ is the squared radial argument.
+
+> 2 * p%:R * aer_phi p.-1 r t.
+The value is $2p(1-t/r^2)_+^{p-1}$, the result of `aer_phi` with exponent~$p-1$ multiplied by~$2p$.
+
+@@ OpenAI2026aer.TubeRates :: aer_tube_values
+> Definition aer_tube_values
+The real tube quantities of~\cite[(8.1)]{OpenAI2026aer}, together with the two values entering the mass and height derivatives~\cite[(8.16) and~(8.18)]{OpenAI2026aer}. Integrals over the varifold use $r^{-m}$ through $a(w)=e^{mw}$, and the mass expressions use `aer_mass_excess`.
+
+> (w A H0 E0 R0 M J0 : R) :=
+The variable~$w$ sets $r=e^{-w}$; $A,H_0,E_0,R_0$ are the manuscript's $A,H,E,R$, while~$M$ and~$J_0$ are the radial mass and height-rate integrals.
+
+> [ /\ 0 <= E0, 0 <= R0,
+> mass (fun y => (r w)^+2*(a w*aer_phi p (r w) (s y))) A,
+> mass (fun y => a w*aer_psi p (r w) (s y)*(rho y)^+2) M &
+> [ /\ int (fun z => (r w)^+2*(f w z * tilt z)) E0,
+> int (fun z => g w z * (N (dz z))^+2 * h z) H0,
+> int (fun z => g w z * rr z * b z) R0 &
+> int (fun z => rate w z*T0 z*(N (dz z))^+2*h z) J0 ] ].
+The energies satisfy $E_0,R_0\ge0$. The values are $A=M(r^{2-m}\phi)$, $H_0=\int^{(r)}\psi|z|^2h_r\ud V$, $E_0=r^{2-m}\int\phi\operatorname{tilt}\ud V$, $R_0=\int^{(r)}\rho^2\psi b\ud V$, $M=M(r^{-m}\rho^2\psi)$ and $J_0=\int \operatorname{rate}(w)T_0|z|^2h_r\ud V$; each assertion includes existence and the specified real value of its integral. Here \rc{rate} is the positive radial rate weight, and~$M$ inside the two formulas denotes the signed mass functional, not the real value~$M$ on the left.
+
+@@ OpenAI2026aer.TubeScale :: aer_tube_scale
+> Definition aer_tube_scale
+The geometric data at one inward scale required for the collar and frequency arguments: the positive-height smallness estimates~\cite[(7.25), (7.26) and~(8.2)]{OpenAI2026aer}, weighted curvature comparison~\cite[(7.27)]{OpenAI2026aer}, horizontal-test bounds and collar estimates~\cite[(8.5)]{OpenAI2026aer}. It separates the ordinary error~$e$ from the additional defect-multiplier error~$t_0$.
+
+> (w A H0 E0 R0 : R) :=
+The variable~$w$ fixes $r=e^{-w}$; $A,H_0,E_0,R_0$ are the corresponding signed mass, height, energy and radial integral.
+
+> [ /\ 0 < H0, `|A| <= B1*(r w)^+2,
+> aer_weighted_curvature V S s p (r w) (a w) C0 (aer_mean_field Xi) normd,
+> (forall y, S y -> W y -> s y < (r w)^+2 ->
+> ON (G0 y) <= Q /\ ON (G0 y-tau y) <= Q*(r w)^+2) &
+> exists d e t0 B0 : R,
+> [ /\ 0 <= d <= 1, d <= B1*r w, H0/(r w)^+2 <= B1*d^+2,
+> real_power d J1 <= B1*(H0/(r w)^+2) &
+> e+t0 <= K1*real_power d alpha ] /\
+> (forall x, U x -> measure_support mu x -> t x < (r w)^+2 ->
+> N (disp x) <= d*r w /\ N (disp x) <= D0*bdist x) /\
+> 0 <= e /\ 0 <= t0 /\
+> [ /\ `|A| <= c1*(E0+(r w)^+2*H0)+e*R0,
+> 2*A <= E0+c1*g w H0*(E0+H0)+c1*(r w)^+2*H0+e*R0,
+> mass (fun y => m0 w y * defect y) B0 &
+> `|B0| <= (r w)^+2*(c*(E0+(r w)^+2*H0)+t0*R0) ] ].
+The height is positive and $|A|\le B_1r^2$; `aer_weighted_curvature` holds with constant~$C_0$, and inside the ball the horizontal test has operator norm at most~$Q$ and its difference from the tangent projection at most~$Qr^2$. There are $0\le d\le1$, $e,t_0\ge0$ and~$B_0$ such that $d\le B_1r$, $H_0/r^2\le B_1d^2$, $d^{J_1}\le B_1H_0/r^2$ and $e+t_0\le K_1d^\alpha$; support displacement inside the ball is bounded by $dr$ and by~$D_0\rho$. The remaining three formulas are the two collar inequalities with constants $c_1,e$, and the defect mass-excess value~$B_0$ with $|B_0|\le r^2[c(E_0+r^2H_0)+t_0R_0]$.
+
+@@ OpenAI2026aer.CollarConclusion :: aer_bulk_cells
+> Definition aer_bulk_cells
+A finite numerical summary of the bulk cells in the proof of~\cite[Lemma~8.1]{OpenAI2026aer}, encoding the local scalar estimate~\cite[(8.7)]{OpenAI2026aer} and the cellwise signed inequality~\cite[(8.9)]{OpenAI2026aer}.
+
+> (d r E0 G C A0 : R) :=
+The numbers are a smallness parameter~$d$, outer radius~$r$, separate energy and reference budgets $E_0,G$, a common constant~$C$, and the bulk signed mass~$A_0$.
+
+> exists (n : nat) (A P Z W x gamma : 'I_n -> R),
+> A0 = \sum_(i < n) A i /\
+> (forall i, 0 <= W i) /\
+> (forall i, 0 <= x i <= B*hd d) /\
+> (forall i, gamma i <= B*h d) /\
+> (forall i t, t0 <= t -> x i <= E (-t) -> gamma i <= E (-(kappa*t)) ->
+> 2*A i <= P i + C*Z i + E (-rate Q t)*(W i*E (-t))) /\
+> (\sum_(i < n) P i) <= E0 /\ (\sum_(i < n) Z i) <= G /\
+> (\sum_(i < n) W i*x i) <= C*(E0+G) /\
+> (\sum_(i < n) W i) <= C*r^+2.
+There are finitely many values $A_i,P_i,Z_i,W_i,x_i,\gamma_i$ with $A_0=\sum_iA_i$, $W_i\ge0$, $0\le x_i\le Bd^{3/2}$ and $\gamma_i\le Bd^{1/4}$. Whenever $t\ge t_0$, $x_i\le e^{-t}$ and $\gamma_i\le e^{-\kappa t}$, where $\kappa=1/(8(2J+4))$, the cell inequality is $2A_i\le P_i+C Z_i+e^{-F_Q(t)}W_ie^{-t}$; these are the size, physical smallness and signed-excess conditions. The global sums satisfy $\sum_iP_i\le E_0$, $\sum_iZ_i\le G$, $\sum_iW_ix_i\le C(E_0+G)$ and $\sum_iW_i\le Cr^2$, separating the tilt and reference contributions from the remaining cover mass.
+
+@@ OpenAI2026aer.InwardHigher :: aer_inward_derivatives
+> Definition aer_inward_derivatives
+The higher chart-derivative hypothesis of blueprint \rc{sx:signed}, equation \rc{eq:sx:signed:derivatives}, for the signed-excess theorem~\cite[Theorem~3.1]{OpenAI2026aer}. The norms are the actual multilinear operator norms on the specified domain~$A$.
+
+> (J : nat)
+The natural number~$J$ is the highest derivative order included.
+
+> (k : R) :=
+The number~$k$ is the geometric derivative scale.
+
+> forall i, (2 <= i <= J)%N -> forall x d, HD A f i x d -> ZN i d <= k^+i.-1.
+For every $2\le i\le J$, every point~$x$ and every $i$~th differential~$d$ of~$f$ on~$A$, the multilinear norm satisfies $\|d\|\le k^{i-1}$.
+
+@@ OpenAI2026aer.NormalFrequency :: aer_weighted_curvature
+> Definition aer_weighted_curvature :=
+> exists J G : R,
+> [ /\ int (fun z => f z * (N (dz z))^+2) J,
+> int (fun z => f z * curv z) G & G <= C*J ].
+The weighted comparison~\cite[(7.27)]{OpenAI2026aer}: with $f(z)=a\,\phi_p(r,t(\pi z))$, there are real integral values $J=\int f|z|^2\ud V$ and $G=\int f(|H_S|^2+|\nabla H_S|^2)\ud V$ such that $G\le CJ$. Here \rc{curv} contains the squared norms of the mean curvature and of its normal derivative, and~$C$ is the fixed comparison constant.
+
+@@ OpenAI2026aer.RadialKernel :: aer_radial_kernel
+> Definition aer_radial_kernel
+The truncated power kernel underlying the radial weights of~\cite[(7.23) and~(8.1)]{OpenAI2026aer}. In the applications $u=r^{-2}$ and $t=\rho^2$.
+
+> (k : nat)
+The natural number~$k$ is the exponent; the preceding exponent gives the companion weight~$\psi$ up to the factor~$2k$.
+
+> (u t : R) :=
+The real numbers~$u,t$ are the inverse squared scale and radial argument.
+
+> (Num.max 0 (1-t*u))^+k.
+The value is $(1-tu)_+^k$, where the positive part is implemented by the maximum with~$0$.
+
+@@ OpenAI2026aer.RadialKernel :: aer_radial_rate
+> Definition aer_radial_rate
+The positive radial rate used in the horizontal identity~\cite[(8.16)]{OpenAI2026aer}. For $k\ge2$ it is the negative derivative of `aer_radial_kernel` with respect to its scale parameter~$u$.
+
+> (k : nat)
+The natural number~$k$ is the exponent of the kernel being differentiated; the rate uses its predecessor~$k-1$.
+
+> (u t : R) :=
+The real numbers~$u,t$ are respectively the scale parameter and radial argument.
+
+> k%:R * t * aer_radial_kernel k.-1 u t.
+The value is $k\,t(1-tu)_+^{k-1}$, agreeing with $-\partial_u(1-tu)_+^k$ in the differentiable range used by the radial records.
+
+@@ OpenAI2026aer.InwardSignedWeight :: aer_inward_signed_weight
+> Record aer_inward_signed_weight
+The admissible scalar test functions for the physical-unit signed estimate `aer_inward_signed_estimate`, matching the weight conditions of blueprint \rc{eq:sx:signed:weight} and those immediately after~\cite[(3.4)]{OpenAI2026aer}.
+
+> (z : X)
+The point~$z$ is the centre of the test ball in the metric parameter space~$X$.
+
+> (l : R)
+The number~$l$ is the radius scale; later applications require $l>0$.
+
+> (w : X -> R) : Prop := {
+The function $w:X\to\R$ is the test weight.
+
+> aer_inward_signed_range : forall x, 0 <= w x <= 1;
+The weight satisfies $0\le w(x)\le1$ for every~$x$.
+
+> aer_inward_signed_lipschitz : forall x y, `|w x-w y|* l <= mdist x y;
+The weight satisfies $|w(x)-w(y)|\,\ell\le\operatorname{mdist}(x,y)$ for all $x,y$, which for $\ell>0$ is $\operatorname{Lip}w\le1/\ell$.
+
+> aer_inward_signed_zero : forall x, l <= mdist z x -> w x = 0
+> }.
+The weight vanishes whenever $\operatorname{mdist}(z,x)\ge\ell$. The set of points at which it is nonzero lies in $\oball{z}{\ell}$, and its topological support lies in $\cball{z}{\ell}$.
+
+@@ OpenAI2026aer.InwardProduct :: aer_inward_product_scale
+> Definition aer_inward_product_scale := J*(1+A+B).
+The common normalisation $J(1+A+B)$ for the product rule in the cellwise signed estimate~\cite[(8.9)]{OpenAI2026aer}. Here~$J$ bounds the second factor, while~$A$ and~$B$ control the scaled variations of the cut-off and of that factor; dividing the product by this constant makes it an `aer_inward_signed_weight`.
+
+@@ OpenAI2026aer.CentreExclusion :: aer_collar_control
+> Definition aer_collar_control :=
+> forall d0 D0 C0 B1, [ /\ 0 < d0 <= 1, 0 < D0, 0 < C0 & 0 < B1 ] ->
+> control D0 C0 B1 d0 ->
+> exists d1 Q c alpha K1, [ /\ 0 < d1, 0 <= Q, 0 <= c,
+> 0 < alpha <= 1 & 0 <= K1 ] /\
+> ball d1 `<=` K /\
+> (forall w, r w <= d1 ->
+> forall y, S y -> W y -> s y < (r w)^+2 ->
+> ON (G0 y) <= Q /\ ON (G0 y-tau y) <= Q*(r w)^+2) /\
+> forall w A H0 E0 R0 M J0, r w <= d1 -> far w ->
+> values w A H0 E0 R0 M J0 -> estimates D0 C0 B1 w A H0 ->
+> collar Q c alpha K1 w A H0 E0 R0.
+The predicate transports the centre estimates from an initial threshold $d_0$ and constants $D_0,C_0,B_1$ to a smaller threshold $d_1$ with the additional collar constants $Q,c,\alpha,K_1$. Its hypotheses require $0<d_0\leq1$ and positivity of the other three initial constants. Below $d_1$, the base disk lies in~$K$, the horizontal test and its difference from the tangent projector have the displayed $Q$ and $Qr^2$ bounds, and every admissible set of tube values satisfies the collar estimates for the unit and divergence-defect multipliers. The error coefficient satisfies $0\leq K_1$, the power satisfies $0<\alpha\leq1$, and $Q,c$ are nonnegative. Thus the initial centre budget is fixed before the collar constants, as required for the applications of~\cite[(8.5)]{OpenAI2026} and the second multiplier in~\cite[(8.16)]{OpenAI2026}.
+
+@@ OpenAI2026aer.CentreExclusion :: aer_inner_control
+> Definition aer_inner_control :=
+> forall L0, 0 < L0 -> exists C d0 eps, [ /\ 0 < C, 0 < d0, 0 < eps &
+> forall r0 H0, 0 < r0 <= d0 -> 0 < H0 -> H0/r0^+2 <= eps ->
+> energy r0 H0 L0 -> inner r0 H0 C ].
+For every prescribed energy bound $L_0>0$, the predicate supplies positive $C,d_0,\epsilon$. Whenever $0<r_0\leq d_0$, $H_0>0$ and $H_0/r_0^2\leq\epsilon$, an unweighted energy bound with coefficient $L_0$ implies the higher-moment and influence-mass estimates `aer_inner_bounds` with coefficient~$C$. Thus the inner-ball constants may depend on the energy bound, exactly as required after selecting bounded-frequency radii in~\cite[Proposition~8.3]{OpenAI2026}. The formal energy and inner bounds correspond to~\cite[(8.23), (8.25) and~(8.26)]{OpenAI2026}.
+
+@@ OpenAI2026aer.CentreExclusion :: aer_centre_exclusion
+> Theorem aer_centre_exclusion :
+The theorem is the fixed-centre form of the positive-height exclusion in the proof of~\cite[Proposition~8.4]{OpenAI2026}. It combines the centre estimates, the two collar applications and the selected inner-moment comparison on one interval of radii.
+
+> 0 < l < 1 ->
+The inner-ball ratio satisfies $0<l<1$. The manuscript uses $l=1/4$ in the proof of~\cite[Proposition~8.4]{OpenAI2026}; the formal statement allows any such ratio.
+
+> 2 < beta ->
+The higher-moment exponent satisfies $\beta>2$, playing the role of $p_*$ in the source. The additional dimensional inequality imposed when constructing that moment is supplied through `aer_inner_control`, not by this scalar hypothesis.
+
+> centre ->
+The predicate `aer_centre_control` supplies vanishing displacement off the influence region, relative base-volume decay in that region, and an initial family of positive-height, mass, curvature and displacement estimates. It is the fixed-centre input from~\cite[Propositions~7.3 and~7.4]{OpenAI2026}; in particular, positivity of the height is already contained in its estimates.
+
+> aer_collar_control ->
+The collar-control hypothesis transports the initial centre estimates to an interval with uniform horizontal-test bounds and both collar inequalities. It supplies the inputs of~\cite[(8.5)]{OpenAI2026}, including the divergence-defect multiplier.
+
+> aer_inner_control ->
+The inner-control hypothesis supplies the second and higher-moment comparison and the influence-mass estimate after an energy bound has been fixed. It is needed to obtain bounded-frequency versions of~\cite[(8.23)--(8.26)]{OpenAI2026} on selected radii.
+
+> False.
+The complete centre, collar and inner-control hypotheses are inconsistent. In the geometric alternative `centre` includes $H>0$, so this conclusion excludes the positive-height alternative; regularity is a separate subsequent step, not the literal conclusion of the theorem.
+
+@@ OpenAI2026aer.CollarConclusion :: aer_collar_conclusion
+> Theorem aer_collar_conclusion :
+The theorem is the numerical conclusion of the bulk and thin-collar analysis in~\cite[Lemma~8.1]{OpenAI2026}. It recombines a finite signed-cell estimate with a thin-part estimate into the two collar inequalities with common constants, preserving the coefficient one of the tilt term in the signed inequality.
+
+> exists delta, 0 < delta /\ forall d r H E0 R0 G,
+> 0 < d <= delta ->
+The theorem supplies a positive threshold $\delta$, and the following estimates hold for every positive relative-height parameter $d\leq\delta$. Here $d$ corresponds to the manuscript's $\delta(r)$, not to the threshold itself. The remaining real quantities $r,H,E_0,R_0,G$ are quantified over all values satisfying the subsequent hypotheses.
+
+> d <= 1 ->
+The relative height is at most one. Together with positivity, this ensures $0<d\leq1$, which is needed when comparing its powers in the error estimates.
+
+> 0 < r <= 1 ->
+The physical radius is positive and at most one. This permits the estimates $r^2\leq r\leq1$ used in the scalar absorptions.
+
+> 0 < H ->
+The height is positive. In the application it is the normalised height integral of~\cite[(8.1)]{OpenAI2026}, and positivity allows its comparison with $r^2$ to be used logarithmically.
+
+> 0 <= E0 ->
+The tilt energy $E_0$ is nonnegative. It is the real value of the weighted tilt integral, and nonnegativity justifies the later additive bounds.
+
+> 0 <= R0 ->
+The radial term $R_0$ is nonnegative. It corresponds to the integral $R$ of~\cite[(8.1)]{OpenAI2026}, weighted by the squared base radius and radial defect.
+
+> pow d J <= B*(H/r^+2) ->
+The real-power inequality $d^J\leq B H/r^2$ gives the lower height comparison. In the intended application $J=2+(m+p-1)$ is the finite exponent called $J_0$, and this hypothesis corresponds to the lower bound $c\delta^{J_0}\leq H/r^2$ in~\cite[(8.2)]{OpenAI2026}.
+> H/r^+2 <= B*d^+2 ->
+The normalised height satisfies the upper bound $H/r^2\leq Bd^2$. This is the estimate $H/r^2\leq C\delta^2$ in~\cite[(8.2)]{OpenAI2026}, and it places the height below a quadratic power of relative height.
+
+> G <= C*r^+2*(H+d^+2*E0) ->
+The reference-curvature budget satisfies $G\leq Cr^2(H+d^2E_0)$. This is the bound used to absorb weighted curvature into height and a small multiple of tilt energy, as in~\cite[(7.27) and~(8.4)]{OpenAI2026}. Here `aer_collar_constant` applied to~$C$ is abbreviated by~$K$ in the conclusion.
+
+> let g := ((-L (H/r^+2))^+20)^-1 in
+> let e := 2*(B*h d) in
+> (forall a b M : R, 0 <= M -> `|a| <= M*(C*(E0+G)) ->
+> `|b| <= M*(L0*h d*(E0+R0+G)) ->
+> `|a+b| <= M*(K*(E0+r^+2*H)+e*R0)) /\
+> (forall a b : R, aer_bulk_cells d r E0 G C a ->
+> `|b| <= L0*h d*(E0+R0+G) ->
+> 2*(a+b) <= E0+K*g*(E0+H)+K*r^+2*H+e*R0).
+The logarithmic coefficient is $g=[-\log(H/r^2)]^{-20}=T^{-20}$, where $T=\log(r^2/H)$, and the radial error is $e=2Bd^{1/4}$ because `h d` denotes $d^{1/4}$. For every $M\geq0$, if $|a|\leq MC(E_0+G)$ and $|b|\leq ML_0d^{1/4}(E_0+R_0+G)$, then $|a+b|\leq M[K(E_0+r^2H)+eR_0]$; this is the multiplier-homogeneous first estimate of~\cite[(8.5)]{OpenAI2026}. If instead $a$ satisfies the finite-cell predicate `aer_bulk_cells` and $b$ satisfies the same thin bound with $M=1$, then $2(a+b)\leq E_0+Kg(E_0+H)+Kr^2H+eR_0$. The parameters $a,b$ are bulk and thin mass values, not the manuscript's multiplier.
+
+@@ OpenAI2026aer.FrequencyBounds :: aer_energy_constant
+> Definition aer_energy_constant
+The definition supplies the additive constant used after a uniform bound $|P|\leq B$ has been obtained in the inward bootstrap. It is an explicit choice for the constant in~\cite[(8.22)]{OpenAI2026}, obtained by absorbing the radius and error terms while retaining $-w^2/2$.
+
+> (k B : R) := (4*B+6)^+2+B*(k+5)+4.
+For real $k$ and~$B$, its value is $(4B+6)^2+B(k+5)+4$. In the application $k=m$ is the dimension and $B$ bounds $|P|$. The inward quotient derivative then satisfies $P_s\leq F-w^2/2$ with $F$ equal to this value, once the radius and remaining error are sufficiently small.
+
+@@ OpenAI2026aer.FrequencyTube :: aer_frequency_tube
+> Theorem aer_frequency_tube
+The theorem proves the geometric collar and frequency record for a nearest-point tube, implementing~\cite[(8.12)--(8.14)]{OpenAI2026}. Its normal, horizontal and height inputs are established by the three stationarity calculations, and its conclusions use one common constant and one common error.
+
+> (A B0 M J0 dA dH E0 H0 R0 : R) :
+The real parameters are the signed mass~$A$, its value~$B_0$ after insertion of the divergence defect, the radial signed mass~$M$, height-rate value~$J_0$, derivative numerators $d_A,d_H$, tilt energy~$E_0$, height~$H_0$ and radial energy~$R_0$. The letter~$M$ here is a real value, not the signed mass functional.
+
+> 0 <= E0 ->
+The tilt energy is nonnegative, as follows from its integral representation.
+
+> 0 < H0 ->
+The height is strictly positive. This permits all subsequent division by~$H_0$ and is the positive-height alternative addressed later.
+
+> 0 <= R0 ->
+The radial energy is nonnegative. Consequently $R_0/H_0\geq0$, so its real square root has the intended meaning and its square is again $R_0/H_0$.
+
+> mass (fun y => m0 y) A ->
+The value~$A$ is the signed mass excess of $m_0(y)=r^2a\phi_p(r,s(y))$ on the base. When $a=r^{-m}$, this is $A=r^2\int^{(r)}\phi\,\ud M$ in~\cite[(8.1)]{OpenAI2026}. The signed mass is not replaced by its total variation.
+> mass (fun y => m1 y) M ->
+The value~$M$ is the signed mass of $m_1(y)=a\psi_p(r,s(y))\rho(y)^2$. It is therefore the radial mass $\int^{(r)}\rho^2\psi\,\ud M$ entering the derivative $\dot A=(2-m)A+M$, where $M$ here denotes the real value, not the functional.
+
+> mass (fun y => m0 y * defect y) B0 ->
+The value~$B_0$ is the signed mass of $m_0(y)$ multiplied by `defect y`, namely $\operatorname{div}(DZ(y),\tau(y))-m$. This is the signed integral associated with the multiplier $\operatorname{div}_SZ_0-m$ in the horizontal identity~\cite[(8.16)]{OpenAI2026}.
+
+> int (fun z => r^+2*(f z * tilt z)) E0 ->
+The tilt integral has real value $E_0=r^2\int a\phi\,\ud D$ when $a=r^{-m}$. Here $f$ contains $a\phi$, and `tilt` is the scalar excess~$e$. The predicate also asserts that the integral exists with this value.
+
+> int (fun z => a*aer_psi p r (t (pos z)) * (N (dz z))^+2 * factor z) H0 ->
+The real value~$H_0$ is $\int a\psi|z|^2h_r\,\ud V$, which is exactly $H$ in~\cite[(8.1)]{OpenAI2026}. The function `factor` is $h_r=1-b/|v|^2$, and the displacement squared is pulled back to the varifold through nearest-point projection.
+
+> int (fun z => rad z * b z) R0 ->
+The radial integral has real value $R_0=\int a\psi\rho^2b\,\ud V$. Here `rad z` carries $a\psi\rho^2$, while `b z` is the squared radial component normal to the varifold tangent plane.
+
+> int (fun z => rate z) J0 ->
+The value~$J_0$ is the height-rate integral. The integrand contains $a(2p)r^{-2}\psi_{p-1}t(x)|z|^2h_r$ in the geometric application, so radial differentiation gives $d_H=J_0-mH_0$ in the next hypothesis.
+
+> dA = (2-m%:R)*A + M ->
+The numerator satisfies $d_A=(2-m)A+M$. Combined with radial differentiation of the normalised mass, this identifies $d_A$ with $\dot A$; the equation by itself is algebraic and introduces no derivative premise.
+
+> dH = J0-m%:R*H0 ->
+The numerator satisfies $d_H=J_0-mH_0$. In the intended application this is $\dot H$, since the outward derivative of $r^{-m}\psi_r$ produces $-mH_0$ together with the rate integral $J_0$.
+
+> `|A| <= c1*(E0+r^+2*H0)+e1*R0 ->
+The absolute collar estimate reads $|A|\leq c_1(E_0+r^2H_0)+e_1R_0$. It is the unit-multiplier form of the first inequality in~\cite[(8.5)]{OpenAI2026}, with local constant~$c_1$ and radial error~$e_1$.
+
+> 2*A <= E0+c1*g*(E0+H0)+c1*r^+2*H0+e1*R0 ->
+The independent signed collar estimate is $2A\leq E_0+c_1g(E_0+H_0)+c_1r^2H_0+e_1R_0$. Its leading tilt term has coefficient one, exactly as in~\cite[(8.5)]{OpenAI2026}; this coefficient drives the moderate-frequency factorisation.
+
+> `|B0| <= r^+2*(c*(E0+r^+2*H0)+t0*R0) ->
+The divergence-defect value satisfies $|B_0|\leq r^2[c(E_0+r^2H_0)+t_0R_0]$. The outside factor $r^2$ is the scaled norm bound for the multiplier $\operatorname{div}_SZ_0-m$, and $t_0$ is its separately tracked radial-error coefficient.
+
+> c1 <= C ->
+The collar constant~$c_1$ is dominated by the common constant~$C$, allowing both collar inequalities to be enlarged to that constant after division by~$H_0$.
+
+> wc <= C ->
+The weighted trace coefficient `wc`, which is $(1+2mk^2)(1+C_0)$, is dominated by~$C$. This puts the normal-trace terms into the common error budget.
+
+> cost <= C ->
+The radial replacement cost `cost`, equal to $3k\sqrt m$, is at most~$C$. It controls the change from the lifted radial stress to the reference radial term in~\cite[(8.17)]{OpenAI2026}.
+
+> c+(lc*(1+C0)+(lc+Q)) <= C ->
+The horizontal lift and deviation budget is dominated by~$C$. Here `lc` is `aer_horizontal_constant`, and the terms account respectively for the horizontal identity, reference replacement and radial test geometry following~\cite[(8.16)]{OpenAI2026}.
+
+> hl+2*wc*r <= C ->
+The combined height and weighted-trace budget is dominated by~$C$. The coefficient `hl` records the dimension, curvature and horizontal-test terms in the height calculation, while the additional $2\operatorname{wc}r$ term comes from comparison with normal flux.
+
+> e1 <= eta ->
+The unit-collar error~$e_1$ is dominated by the common error~$\eta$. After division by~$H_0$, its radial contribution is $\eta w^2$ with $w^2=R_0/H_0$.
+
+> eps <= eta ->
+The preliminary normal-flux error `eps`, which includes $(1+2mk^2)(1+C_0)r^2d^2+2kdr$, is dominated by~$\eta$. This is the coefficient used in $n_*\leq w+Cr^2+\eta n_*$.
+
+> t0+4*k*Q*d*r+cost*r*d*coef0 <= eta ->
+The defect-multiplier error~$t_0$ and the horizontal displacement, curvature and radial-replacement terms are absorbed into~$\eta$. Here `coef0` is $2p+4$. No multiplier norm unbounded in the radius is hidden in this absorption.
+
+> 2*eps+(m%:R+hl*r)*d^+2*coef0 <= eta ->
+The height-error budget absorbs twice the normal-flux error and the displacement-weighted dimension, curvature and cutoff terms. Together with the preceding hypotheses, this supplies the common error in the upper height-frequency bound.
+
+> aer_frequency_estimates m%:R C r g eta (A/H0) (E0/H0)
+> (Num.sqrt (R0/H0)) (dA/H0) (dH/H0).
+The conclusion sets $P=A/H_0$, $N=E_0/H_0$, $w=(R_0/H_0)^{1/2}$, $v=d_A/H_0$ and $h=d_H/H_0$. It records $N,w\geq0$, the two normalised collar bounds, $N\leq w+Cr^2+\eta N$, $|v-(2P-N+w^2)|\leq C(rw+r^2(1+N))+\eta(N+w^2)$, and $-m\leq h\leq2N+Cr+\eta(N+w^2)$. These are exactly the estimates needed for the inward bootstrap, including~\cite[(8.12)--(8.14)]{OpenAI2026}.
+
+@@ OpenAI2026aer.InwardBootstrap :: aer_bounded_inward_frequency
+> Theorem aer_bounded_inward_frequency :
+The theorem proves the first assertion of~\cite[Proposition~8.3]{OpenAI2026} for the scalar record `aer_inward_estimates`: on a final interval of inward time, the frequency quotient~$P$ is bounded both above and below. It combines exclusion of negative excursions, a finite-time blow-up barrier for large positive frequencies, and integration on moderate components.
+
+> exists b B, a <= b /\ 1 <= B /\ forall s, b <= s ->
+The theorem supplies an inward time $b\geq a$ and a frequency bound $B\geq1$. The subsequent assertion therefore holds at every time $s\geq b$, beyond both the initial time where the inward data start and the additional tails chosen to make the errors small.
+
+> `|P s| <= B.
+The frequency quotient $P(s)=A(s)/H(s)$ satisfies $|P(s)|\leq B$ for every $s\geq b$. Thus one constant controls both signs of the frequency on the whole final radius interval.
+
+@@ OpenAI2026aer.InwardDoubling :: aer_inward_energy_bound
+> Theorem aer_inward_energy_bound :
+The theorem packages the strengthened frequency estimates obtained after $|P|$ has been bounded and the radius has been reduced again. It supplies exactly the estimates used for height doubling, selection of radii and logarithmic integration in the proof of~\cite[Proposition~8.3]{OpenAI2026}.
+
+> exists b B, a <= b /\ 1 <= B /\ forall s, b <= s ->
+The theorem supplies a possibly later initial time $b\geq a$ and another uniform bound $B\geq1$. All four estimates in the next conjunction hold for every $s\geq b$ after the error tail has been reduced using this~$B$.
+
+> [ /\ `|P s| <= B, dP s <= aer_energy_constant m B - (w s)^+2/2,
+> h s <= 12 + (w s)^+2 & N s <= 2*w s+1 ].
+With $P=A/H$, $P_s=Ph-v$ and $F=(4B+6)^2+B(m+5)+4$, the conclusion gives $|P(s)|\leq B$, $P_s(s)\leq F-w(s)^2/2$, $h(s)\leq12+w(s)^2$ and $N(s)\leq2w(s)+1$. Here $w^2=q_*$ and $N=n_*$, so these are the integrated energy, height derivative and normal-frequency controls behind~\cite[(8.19) and~(8.22)]{OpenAI2026}.
+
+@@ OpenAI2026aer.InwardRadii :: aer_inward_doubling
+> Theorem aer_inward_doubling :
+The theorem returns the bounded-frequency and height-comparison conclusions to the radius variable, proving~\cite[(8.19)]{OpenAI2026} from the inward-time energy bound.
+
+> exists r0 B, 0 < r0 /\ 1 <= B /\
+> (forall r, 0 < r <= r0 -> `|P (-L r)| <= B) /\
+> forall l, 0 < l < 1 ->
+The theorem gives an initial radius $r_0>0$ and a bound $B\geq1$ such that $|P(-\log r)|\leq B$ whenever $0<r\leq r_0$. It then fixes an arbitrary radius ratio $0<l<1$; the initial radius does not depend on that ratio.
+
+> exists u U, 0 < u /\ 0 < U /\
+> forall r, 0 < r <= r0 ->
+For each~$l$ there are positive lower and upper comparison constants $u,U$, which may depend on~$l$, valid for every $0<r\leq r_0$. In the proof they are $u=\exp[-(12+2F)(-\log l)-4B]$ and $U=\exp[m(-\log l)]$.
+
+> u*H (-L r) <= H (-L (l*r)) <= U*H (-L r).
+The height satisfies $uH(-\log r)\leq H(-\log(lr))\leq UH(-\log r)$. Thus passing from~$r$ to the smaller radius $lr$ changes the height by at most a fixed factor in either direction.
+
+@@ OpenAI2026aer.InwardRadii :: aer_selected_radii
+> Theorem aer_selected_radii :
+> exists (r : nat -> R) M,
+> (forall j, 0 < r j.+1 < r j) /\
+> (forall e, 0 < e -> exists k, forall j, (k <= j)%N -> r j < e) /\
+> (forall j, 0 < r j <= E (-a) /\
+> (w (-L (r j)))^+2 <= M /\ N (-L (r j)) <= M).
+The theorem supplies the sequence of radii in the last assertion of~\cite[Proposition~8.3]{OpenAI2026}. There are a sequence of radii $r_j$ and a real constant~$M$ such that $0<r_{j+1}<r_j$ for every~$j$, and for every $\epsilon>0$ there is $k$ with $r_j<\epsilon$ whenever $j\geq k$. Each radius satisfies $0<r_j\leq e^{-a}$ and $w(-\log r_j)^2\leq M$, and also $N(-\log r_j)\leq M$. Thus $q_*=w^2$ and $n_*=N$ are simultaneously bounded on a strictly decreasing sequence tending to zero. The proof chooses these radii in disjoint inward-time intervals using the integrated energy inequality; they need not be the particular dyadic radii used in the source.
+
+@@ OpenAI2026aer.HorizontalError :: aer_horizontal_constant
+> Definition aer_horizontal_constant :=
+> 1/2+2 * m%:R*k^+3+3*Num.sqrt (m%:R : R)*k^+2.
+For dimension~$m$ and curvature bound~$k$, this constant is $1/2+2mk^3+3\sqrt m\,k^2$. It collects the horizontal lift and gradient-norm contributions used to bound the error after~\cite[(8.16)]{OpenAI2026}, and is one of the coefficients enlarged to the common~$C$ in `aer_frequency_tube`.
+
+@@ OpenAI2026aer.NormalError :: aer_trace_coefficient
+> Definition aer_trace_coefficient
+The definition gives the scalar coefficient in the normal-displacement trace formula~\cite[(7.9)]{OpenAI2026}. It is subsequently used to control the normal flux in~\cite[(8.15)]{OpenAI2026}.
+
+> (m k : R) := 1 + 2 * m*k^+2.
+For real~$m$ and curvature bound~$k$, its value is $1+2mk^2$. Multiplication by $1+C_0$ gives the `wc` coefficient used in the normal and height frequency error budgets of~\cite[Lemma~8.2]{OpenAI2026}.
+
+@@ OpenAI2026aer.InfluenceMass :: aer_inner_bounds
+> Definition aer_inner_bounds
+The definition packages the two inner-ball estimates needed after the frequency bound in~\cite[Proposition~8.4]{OpenAI2026}: the higher-height moment of~\cite[(8.25)]{OpenAI2026} and the projected influence-mass bound of~\cite[(8.26)]{OpenAI2026}. The same radius, normalised height and constant apply to both.
+
+> (r H0 C : R) :=
+The parameters are the radius~$r$, the normalised height~$H_0$ and the constant~$C$. The inherited values $l,\beta,Q$ give the inner ratio, higher exponent and reference integer. The physical displacement `len` is $|z-P(z)|$.
+
+> (forall G, inner (l*r) (fun z => real_power (len z) beta) G ->
+> G <= C*real_power H0 (beta/2)*r^+m) /\
+For every real value~$G$ of the restricted integral of $|z|^\beta$ over the inner tube, the first assertion imposes $G\leq CH_0^{\beta/2}r^m$. This is the higher-moment bound at radius~$r$, with the same normalisation as the source.
+
+> (proj (base_disk (l*r) `&` I) <=
+> (Q%:R:R)%:E*volume r + (delta C H0 r)%:E)%E.
+The projected mass in `base_disk` of the inner tube, intersected with the influence set~$I$, is at most $Q$ times its base volume plus $\delta(C,H_0,r)=C(H_0/r^2)r^m$. Here `volume r` is $\HM^m$ of that inner influence disk; the base-volume term and the height-defect term are both extended real values.
+
+@@ OpenAI2026aer.TubeSelectedEnergy :: aer_unweighted_energy
+> Definition aer_unweighted_energy
+The definition records the interior second-moment, tilt and reference-energy bound~\cite[(8.23)]{OpenAI2026}. It is used on radii where $n_*$ and $q_*$ are bounded, before passing to the higher-moment estimate.
+
+> (r0 H0 C : R) :=
+The parameters are the selected radius~$r_0$, its normalised height~$H_0$ and the comparison constant~$C$, which may depend on the prescribed energy bound.
+
+> let u0 := 3*r0/4 in
+The inner comparison is made over the tube above $\rho<3r_0/4$. On this fixed inner ball the weights $\phi$ and~$\psi$ have uniform positive lower bounds depending only on~$p$.
+
+> exists B T1 G : R,
+> [ /\ inner u0 square B, proj tilt (ball u0) = T1%:E,
+> proj weight (ball u0) = G%:E &
+> B+r0^+2*(T1+G) <= C*H0*r0^+m ].
+There are real values $B,T_1,G$ such that $B$ is the integral of $|z|^2$ over the inner tube, $T_1$ is the projected tilt mass and~$G$ is the projected reference mass on the indicated base ball. The inequality asserts $B+r_0^2(T_1+G)\leq CH_0r_0^m$, exactly combining the second-moment and $D+\Lambda$ contributions of~\cite[(8.23)]{OpenAI2026}. The two mass equalities use extended-real embeddings of the real values.
+

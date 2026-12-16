@@ -1,0 +1,57 @@
+%% proof: 8.2
+%% decls: OpenAI2026aer.FrequencyTube :: aer_frequency_tube
+The displayed theorem `aer_frequency_tube` assembles three geometric frequency calculations on a
+nearest-point tube. It uses the actual signed mass, tilt, height and radial integrals, together
+with the two collar estimates and the estimate for the divergence-defect multiplier. Its final
+conclusion is the complete record `aer_frequency_estimates`; the scalar division performed by
+`aer_frequency_ratios` is only the last recombination.
+
+The normal part follows the proof of~\cite[(8.12)]{OpenAI2026}. The declaration
+`aer_mean_field_value` converts the reference tensor into Allard's finite mean-curvature vector,
+which permits normal stationarity to be tested with $z\phi$. The normal-displacement trace and
+weighted comparison produce a real flux value~$F_0$. Its difference from the tilt energy has the
+bound required by the normal error estimate. On the algebra side, projection idempotence gives
+$|P_{vh}v|^2\leq bh_r$, so Cauchy--Schwarz gives $F_0^2\leq R_0H$. The declaration
+`aer_normal_frequency` returns both this flux control and the quotient bound
+$E/H\leq(R_0/H)^{1/2}+Wr^2+\epsilon E/H$. Here $\epsilon$ includes the trace and displacement
+errors, and weighted curvature-square comparison controls the mean-curvature term rather than
+adding a height-independent error.
+
+For the horizontal frequency, the proof follows the unweighted lift of $Z_0=\rho u$ used in
+\cite[(8.16)]{OpenAI2026}. Differentiating $(\phi\circ\pi)\overline Z_0$ produces the exact
+horizontal identity, with $2A-E$ and a modified radial stress. Differentiating the radial mass
+also identifies $d_A=(2-m)A+M$. The divergence defect $\operatorname{div}_SZ_0-m$ is handled
+by the third collar hypothesis: its scaled multiplier norm supplies the factor $Qr^2$ and the
+independent error~$t_0$. The remaining variation and lift errors are charged to the weighted
+height, energy and reference comparisons. Finally, comparison of the modified radial stress with
+$R_0$ supplies the error $r\sqrt{R_0H}$ and the small multiples of $E+R_0$. Division by~$H$ is
+implemented by `aer_horizontal_frequency_tube`, and its hypotheses explicitly include every
+operator-norm and geometric constant used in these absorptions.
+
+The height argument uses the same normal flux~$F_0$, avoiding a second normal-stationarity proof.
+The main theorem first invokes `aer_half_gradient_field` to choose the class-one field used in the
+height test. Its radial projection property cancels the derivative of the weight~$\psi$ exactly.
+On the support, the theorem converts the displacement and horizontal-test hypotheses into the
+required operator-norm bound: the constructed field differs from the tangent projector by at most
+$(26k+4Q)r$. This explicit coefficient comes from the height, curvature and gradient estimates.
+The proof also checks nonnegativity of the normal error~$\epsilon$ using nonnegativity of the tube
+curvature constant and $0\leq d,r$.
+
+With these inputs, `aer_height_frequency_tube` applies the height integral identity. The upper
+bound discards the favourable negative excess term, estimates $DY-P_h$ by the field comparison,
+and replaces the remaining normal flux by~$E$ using the error already obtained. This yields
+$d_H/H\leq2E/H+Cr+\eta(E/H+R_0/H)$. The lower bound $-m\leq d_H/H$ follows independently from
+radial differentiation: the normalisation $r^{-m}$ supplies the term $-m$, and the differentiated
+truncated kernel and the nonnegative height factor contribute with the correct sign. The singular
+central fibre is treated by the geometric height-test construction rather than by differentiating
+a measurable tangent projector.
+
+The final invocation of `aer_frequency_ratios` now has all its hypotheses. It applies
+`aer_collar_ratios` to divide the absolute and signed collar estimates by $H>0$, enlarging $c_1$
+to~$C$ and $e_1$ to~$\eta$. It uses $E,R_0\geq0$ to identify the square of
+$(R_0/H)^{1/2}$ with $R_0/H$, enlarges the normal-estimate coefficients to their common values,
+and adds the horizontal and two height inequalities. The resulting record contains both
+normalised collar bounds and all three frequency inequalities of
+\cite[Lemma~8.2]{OpenAI2026}. This is the interface supplied at every inward time by
+`aer_tube_inward`; it preserves the coefficient one in the signed estimate for the subsequent
+bootstrap.

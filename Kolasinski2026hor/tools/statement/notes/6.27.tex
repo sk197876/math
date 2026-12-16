@@ -1,0 +1,119 @@
+%% key: MK2.LinearTowerFullData :: mk2_6_27_linear_quantitative_full_data
+%% item: Lemma 6.27
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_27_linear_quantitative_full_data@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $d$ and~$n$ with $1 \le d \le n$; the Rocq numbers
+    \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$, and suppose $0 < c < M$ and
+    $0 < \delta < 1$. There is $\varepsilon > 0$ such that for every positive integer~$q$ there is
+    $\Gamma > 0$ with the following property. Suppose $U$ is an~open subset of~$\R^d$, $A : \R^d
+    \to \bigodot^2 H$, $f : \R^d \to \R^{n-d}$, $\Omega : \R^d \to H$, $b \in \R^d$, $K \subseteq
+    \R^d$, and $r$, $\varrho$, $h$, $G$ are real numbers and $a_0$, $a_1$, $O$ are functions of $\{
+    0, \ldots, q-1 \}$ into~$\R$ such that
+    \begin{gather}
+        0 < r < \varrho \,, \qquad \oball b\varrho \subseteq K \subseteq U \,, \qquad A(x) \in
+        W(c,M) \quad \text{for $x \in K$} \,, \\
+        0 \le h \,, \qquad \|A(x) - A(y)\| \le h |x-y|^\delta \quad \text{for $x, y \in K$} \,,
+        \qquad \varrho^\delta h \le \varepsilon \,,
+    \end{gather}
+    $A(x)$ is strongly elliptic for $x \in U$, $f$ is of class~$1$ on~$U$ and $\Omega$ and the
+    functions $A_{u,v} = [ z \mapsto A(z)(u,v) ]$ for $u, v \in H$ are of class~$q-1$ on~$U$, with
+    $\hoelder{\delta}{\uD f|C}$, $\hoelder{\delta}{\uD^{q-1}\Omega|C}$ and
+    $\hoelder{\delta}{\uD^{q-1}A_{u,v}|C}$ finite for every compact $C \subseteq U$; $f$ solves
+    on~$U$ the equation with flux~$\Omega$ (`regularity_weak_equation`); $a_0$, $a_1$, $O$ and~$G$
+    are nonnegative; and, whenever $i < q$, $x, y \in K$ and $u, v \in H$ with $|u| \le 1$ and $|v|
+    \le 1$,
+    \begin{gather}
+        \|\uD^i A_{u,v}(x)\| \le a_0(i) \,, \qquad
+        \|\uD^i A_{u,v}(x) - \uD^i A_{u,v}(y)\| \le a_1(i) |x-y|^\delta \,, \\
+        \sup \{ \|\uD^i\Omega(z)\| : z \in K \} + \varrho^\delta \hoelder{\delta}{\uD^i\Omega|K}
+        \le O(i) \,, \qquad
+        \sup \{ |\uD f(z)| : z \in K \} + \varrho^\delta \hoelder{\delta}{\uD f|K} \le G \,.
+    \end{gather}
+    Then, with $\mathcal{A} = \sum_{i=1}^{q-1} \varrho^i ( a_0(i) + \varrho^\delta a_1(i) )$ and
+    $\mathcal{O} = \sum_{i=0}^{q-1} \varrho^i O(i)$,
+    \begin{displaymath}
+        \textsum{p=1}{q} \varrho^{p-1} \hnorm{\delta}{\uD^p f}{b,r}{\varrho}
+        \le \Gamma \bigl( \frac{\varrho}{\varrho - r} \bigr)^q (1 + \mathcal{A})^q (G + \mathcal{O})
+        \,.
+    \end{displaymath}
+    The theorem~\ref{@mk2_6_27_linear_quantitative_norms@} states the same with $a_0(i)$,
+    $a_1(i)$, $O(i)$ and~$G$ replaced by the least such bounds, defined as suprema
+    (\ref{@mk2_6_27_coefficient_jet_sup@} and~\ref{@mk2_6_27_coefficient_jet_holder@} for $a_0$
+    and~$a_1$), under the hypothesis that these suprema are finite.
+
+    The corollary~\ref{@mk2_6_27_linear_qualitative@} reads as follows, the Rocq number~\rc{q}
+    being $q-1$. Suppose $1 \le d$, $0 < \delta < 1$, $q$ is a~positive integer, $U$ is an~open
+    subset of~$\R^d$, $A(x)$ is strongly elliptic for $x \in U$, the functions $A_{u,v}$ for $u,
+    v \in H$ and the map~$\Omega$ are of class~$q-1$ on~$U$ with $\hoelder{\delta}{\uD^{q-1}
+    A_{u,v}|C}$ and $\hoelder{\delta}{\uD^{q-1}\Omega|C}$ finite for every compact $C \subseteq
+    U$, $f$ is of class~$1$ on~$U$ with $\hoelder{\delta}{\uD f|C}$ finite for every compact $C
+    \subseteq U$, and $f$ solves on~$U$ the equation with flux~$\Omega$. Then $f$ is of class~$q$
+    on~$U$ with $\hoelder{\delta}{\uD^q f|C} < \infty$ for every compact $C \subseteq U$, and, for
+    every finite sequence~$s$ of members of $\{ 1, \ldots, d \}$ of length $p \le q-1$, the
+    map~$\Omega_s$ of~\ref{@mk2_6_20_flux@} is of class $q-1-p$ on~$U$ with
+    $\hoelder{\delta}{\uD^{q-1-p}\Omega_s|C} < \infty$ for every compact $C \subseteq U$, and $\uD_s
+    f$ solves on~$U$ the equation with flux~$\Omega_s$. Here $W(c,M)$ and
+    $\hnorm{\delta}{\cdot}{b,r}{\varrho}$ are as in~\ref{@mk2_6_24_interior_estimates@}; the
+    derivatives are taken relative to~$U$; $\|A(x) - A(y)\|$ is the norm
+    of~\cite[1.10.5]{Federer1969} relative to the Euclidean norm of~$H$
+    of~\cite[1.7.9]{Federer1969}; $\|\uD^i A_{u,v}(x)\|$, $\|\uD^i\Omega(z)\|$ and the norms of
+    $\uD^p f$ in the conclusion are the norms of~\cite[3.1.11]{Federer1969} of $i$~linear and
+    $p$~linear maps, with the Euclidean norms of $H$ and~$\R^{n-d}$; $|\uD f(z)|$ is the Euclidean
+    norm of~$H$; and the Hölder constants of the hypotheses on compact sets are taken with the norm
+    of~\cite[1.10.6]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.27]{Kolasinski2026hor} asserts the existence of
+    $\varepsilon(d,n,\delta,c,M) > 0$ and, for every $q \in \natp$, the existence of
+    $\Gamma(d,n,\delta,c,M,q)$ such that, for $A : \cball b\varrho \to W(c,M)$ and $\Omega$ of
+    class~$\cnt{q-1,\delta}$ and $f$ of class~$\cnt{1}$ with $\hoelder{\delta}{\uD f|\cball
+    b\varrho} < \infty$ solving the equation on $\oball b\varrho$: (e)~$f$ is of class~$q$ with
+    locally Hölder $\uD^q f$; (f)~the maps $\Omega_s$ have the corresponding regularity and the
+    differentiated equations hold; (g)~the displayed estimate holds with $\mathcal{A} =
+    \sum_{i=1}^{q-1} \varrho^i \hnorm{\delta}{\uD^i A}{b,\varrho}{\varrho}$ and $\mathcal{O} =
+    \sum_{i=0}^{q-1} \varrho^i \hnorm{\delta}{\uD^i\Omega}{b,\varrho}{\varrho}$ and
+    $\hnorm{\delta}{\uD f}{b,\varrho}{\varrho}$ in place of~$G$. The Rocq statement differs from it
+    in the following respects.
+
+    The regularity conclusions (e) and~(f) are the corollary~\ref{@mk2_6_27_linear_qualitative@},
+    and the estimate~(g) is~\ref{@mk2_6_27_linear_quantitative_full_data@}
+    and~\ref{@mk2_6_27_linear_quantitative_norms@}. The corollary concerns an~arbitrary open
+    set~$U$ in place of $\oball b\varrho$. Its hypotheses are the strong ellipticity of~$A(x)$ for
+    $x \in U$ and Hölder conditions on the compact subsets of~$U$; neither the condition $A(x) \in
+    W(c,M)$ nor the smallness condition $\varrho^\delta \hoelder{\delta}{A|\cball b\varrho} \le
+    \varepsilon$ is assumed. For the estimate~(g), the hypotheses assume that $f$, $A$
+    and~$\Omega$ have the regularity of class~$q-1$ (for $f$, class~$1$) with locally Hölder top
+    derivatives on an~open set~$U$, and the higher derivatives of~$f$ in the conclusion are those
+    relative to~$U$.
+
+    Both statements posit an~existential $\varepsilon$ before~$q$ and identify it with a
+    suitable threshold of~\cite[6.24]{Kolasinski2026hor} only in the proof. The constant~$\Gamma$ depends
+    on $d$, $n-d$, $\delta$, $c$, $M$, $q$ (and on the field~\rc{R}). The closed ball $\cball
+    b\varrho$ is replaced by a~set~$K$ with $\oball b\varrho \subseteq K \subseteq U$; with $K = U =
+    \oball b\varrho$ the hypotheses concern only the open ball. The added hypothesis that $A(x)$ is
+    strongly elliptic for $x \in U$ follows from $A(x) \in W(c,M)$ when $U = K$, by the
+    Legendre--Hadamard argument of~\cite[6.22]{Kolasinski2026hor}.
+
+    The quantities of the estimate are replaced by upper bounds $a_0$, $a_1$, $O$, $G$; the
+    theorem~\ref{@mk2_6_27_linear_quantitative_norms@} takes the quantities themselves. The size of
+    $\uD^i A(x)$ is measured through the derivatives of the evaluations $A_{u,v}$ with $|u|, |v| \le
+    1$; the supremum of $\|\uD^i A_{u,v}(x)\|$ over these $u$ and~$v$ is the norm of $\uD^i A(x)$ as
+    an~$i$~linear map with values in $\bigodot^2 H$ normed by $\|\cdot\|$, which is the induced
+    norm of~\cite[6.22]{Kolasinski2026hor}. The definition~\ref{@mk2_6_27_coefficient_jet_holder@}
+    is the Hölder quotient used in~\ref{@mk2_6_27_linear_quantitative_norms@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The estimate is an~inequality of extended real numbers whose right hand side is a~real
+    number; it implies that the left hand side is finite. The maps $A$, $f$ and~$\Omega$ are
+    total functions on~$\R^d$; the differentials $\uD^p f$, $\uD^i\Omega$ and $\uD^i A_{u,v}$ are
+    those relative to~$U$ (`regularity_jet`), extended by~$0$ outside~$U$, and only their values
+    on~$K$ and on $\cball br$ enter the bounds. The sums run over \rc{p < q} with the
+    derivative of order $p+1$, and over \rc{0 < i < q} and \rc{i < q}; they are the sums of the
+    manuscript. The openness of~$U$ is assumed twice, as the argument \rc{hU} of the test space
+    and as openness in the metric topology; the two say the same.
+\end{miniremark}

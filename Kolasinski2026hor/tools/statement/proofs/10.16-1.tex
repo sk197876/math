@@ -1,0 +1,20 @@
+%% proof: 10.16-1
+%% decls: MK2.ComparisonDyadicAtPoint :: mk2_10_13_comparison_dyadic_at_point, MK2.ComparisonDyadicIntegralAtPoint :: mk2_10_16_a_of_integral_bounds
+The Rocq proof follows the manuscript; some names follow an earlier numbering. The
+theorem~\ref{@mk2_10_13_comparison_dyadic_at_point@} proves~(a) under~(1) and~(2), with local
+hypotheses on~$A$. It translates the cuts of $\HM^d \restrict A$ to the origin
+(`mk2_10_13_comparison_cut_translation`) and bounds their mass by the upper density
+(`mk2_10_13_comparison_ball_mass_bound`). The limits~$P_j$ with~(5) and the polynomial~$P$ are
+`mk2_10_13_comparison_polynomial_from_dyadic_derivatives`. The bound~(6) is
+`mk2_10_13_comparison_dyadic_height`, and~(3) follows by `mk2_10_13_comparison_graph_distance_limsup`.
+The lower mass of the small cylinders, from~\cite[Definition~3.8(1)]{Santilli2019d}, is
+`mk2_10_13_comparison_order_one_cylinder_mass`. With it, $P(0) = 0$ and $\uD P(0) = 0$ follow in
+`mk2_10_13_comparison_dyadic_centre_vanishes`. The final estimate by Chebyshev's inequality and the
+approximate differentiability of order $(k,\alpha)$ in the sense of~\cite[Definition~3.8]{Santilli2019d}
+are `mk2_10_13_comparison_approximate_set_model`.
+
+The theorem~\ref{@mk2_10_16_a_of_integral_bounds@} reduces the variant with~(4) to the first. The
+bound of a differential by the norm in~$\Lp{1}$ and the top differential, through the Taylor
+polynomial on the unit ball, is `mk2_10_16_taylor_integral_derivative_bound`. The choice of the
+scale~$h$ is `mk2_10_16_taylor_integral_decay`, and the rescaling to~(2) is
+`mk2_10_16_dyadic_differential_rescale`. The class~$m$ of~$w_i$ is needed only on~$\oball 0{1/2}$.

@@ -11,6 +11,9 @@ python3 items.py convert           rewrite every explanation of a numbered decla
 python3 items.py convert-ctx       give every context box an explanation by lines, one item for
                                    each line (with its indented continuation); standard lines get
                                    a fixed text (ctx_text), the others TODO
+python3 items.py realign-ctx      rebuild the explanations of the context boxes of every file whose boxes
+                                   changed (lines added or removed, boxes renumbered), keeping each old
+                                   item where its quoted lines occur again; new lines get TODO
 python3 items.py check [FILE...]   check the explanations by lines of the given expl files (all by
                                    default), of declarations and of context boxes: quotes, texts,
                                    references; report the TODO items
@@ -251,6 +254,101 @@ def convert_ctx():
         open(fn, 'w', encoding='utf-8').write(txt)
     print('context boxes converted %d, items with a fixed text %d, TODO items %d' % (new, auto, todo))
 
+def realign_ctx():
+    """rebuild the explanations of the context boxes of every file whose boxes no longer match them (lines
+    added or removed, boxes renumbered): an old item is kept where its quoted lines occur again, in order;
+    a new line gets the fixed text of ctx_text or TODO"""
+    D = decls(); kept = auto = todo = nmod = 0
+    fns = sorted(globmod.glob(os.path.join(PROJ, 'expl', '*.txt')))
+    fbl = {fn: blocks(fn) for fn in fns}
+    norm = lambda l: ' '.join(l.split())
+    bymod = collections.defaultdict(list)
+    for k in D:
+        if k.startswith('ctx '): bymod[k.split()[1]].append(k)
+    oldmods = collections.defaultdict(list)
+    for fn, bl in fbl.items():
+        for b in bl:
+            if b[0] and b[0].startswith('ctx '): oldmods[b[0].split()[1]].append((fn, b))
+    for mod in sorted(set(bymod) | set(oldmods)):
+        keys = sorted(bymod.get(mod, []), key=lambda k: int(k.split()[-1]))
+        olds = sorted(oldmods.get(mod, []), key=lambda x: int(x[1][0].split()[-1]))
+        # the old items: (quoted lines, text lines)
+        items_ = []
+        for _fn, b in olds:
+            q, t = [], []
+            for line in b[2] + ['> ']:
+                if line.startswith('> '):
+                    if t and any(x.strip() for x in t): items_.append([[norm(x) for x in q], t, False]); q, t = [], []
+                    q.append(line[2:])
+                elif q: t.append(line)
+        def matches(key):
+            units, plain = ctx_units(D[key][2])
+            want = [norm(plain[i]) for a, z in units for i in range(a, z)]
+            got = [norm(l[2:]) for l in expl.get(key, '').split('\n') if l.startswith('> ')]
+            return want == got
+        if keys and len(olds) == len(keys) and all(matches(k) for k in keys):
+            continue
+        nmod += 1; newbodies = []
+        for key in keys:
+            units, plain = ctx_units(D[key][2])
+            lines = [(i, a, z) for a, z in units for i in [a]]
+            out = []; j = 0
+            while j < len(units):
+                a, z = units[j]
+                # the longest unused old item quoting the lines of units j, j+1, ...
+                best = None
+                for it in items_:
+                    if it[2]: continue
+                    n = len(it[0]); acc = []; jj = j
+                    while jj < len(units) and len(acc) < n:
+                        acc += [norm(plain[i]) for i in range(*units[jj])]; jj += 1
+                    if acc == it[0] and (best is None or n > len(best[0][0])): best = (it, jj)
+                if best:
+                    it, jj = best; it[2] = True; kept += 1
+                    out += ['> ' + plain[i].strip() for u in units[j:jj] for i in range(*u)]
+                    out += [l for l in it[1]]
+                    if out[-1].strip(): out.append('')
+                    j = jj; continue
+                out += ['> ' + plain[i].strip() for i in range(a, z)]
+                t = ctx_text(plain[a]) if z == a + 1 else None
+                if t: auto += 1
+                else: todo += 1
+                out += [t or 'TODO', '']
+                j += 1
+            newbodies.append((key, out + ['']))
+        # replace the old entries of the module by the new ones, at the place of the first old entry
+        place = None
+        for fn, bl in fbl.items():
+            for i, b in enumerate(bl):
+                if b[0] and b[0].startswith('ctx ') and b[0].split()[1] == mod:
+                    if place is None: place = (fn, i)
+        if place is None:
+            for fn, bl in fbl.items():
+                idx = [i for i, b in enumerate(bl) if b[0] and b[0].split(' :: ')[0] == mod]
+                if idx: place = (fn, idx[0]); break
+        if place is None and newbodies:
+            # a module new to the account: its boxes go to the end of the file of its library (a new
+            # file expl/900_<library>.txt if the library has none)
+            lib = mod.split('.')[0]
+            fn = next((f for f in fns if os.path.basename(f).split('_', 1)[-1] == lib + '.txt'), None)
+            if fn is None:
+                fn = os.path.join(PROJ, 'expl', '900_%s.txt' % lib); fns.append(fn); fbl[fn] = []
+            fbl[fn] = fbl[fn] + [[k, '@@ ' + k, body] for k, body in newbodies]
+            continue
+        for fn, bl in fbl.items():
+            fbl[fn] = [b for b in bl if not (b[0] and b[0].startswith('ctx ') and b[0].split()[1] == mod)] \
+                if fn != (place or (None,))[0] else bl
+        if place:
+            fn, i = place; bl = fbl[fn]
+            first = bl[i] if i < len(bl) else None
+            rest = [b for b in bl if not (b[0] and b[0].startswith('ctx ') and b[0].split()[1] == mod)]
+            at = rest.index(first) if first in rest else len([b for b in bl[:i] if b in rest])
+            fbl[fn] = rest[:at] + [[k, '@@ ' + k, body] for k, body in newbodies] + rest[at:]
+    for fn, bl in fbl.items():
+        txt = '\n'.join((b[1] + '\n' if b[1] is not None else '') + '\n'.join(b[2]) for b in bl)
+        open(fn, 'w', encoding='utf-8').write(txt)
+    print('files realigned %d; old items kept %d, items with a fixed text %d, TODO items %d' % (nmod, kept, auto, todo))
+
 def check(fns):
     D = decls(); bad = 0; todo = 0; nq = 0; unq = []
     for fn in fns:
@@ -276,6 +374,7 @@ def check(fns):
 if args[:1] == ['skeleton']: skeleton()
 elif args[:1] == ['convert']: convert()
 elif args[:1] == ['convert-ctx']: convert_ctx()
+elif args[:1] == ['realign-ctx']: realign_ctx()
 elif args[:1] == ['check']:
     fns = args[1:] or sorted(globmod.glob(os.path.join(PROJ, 'expl', '*.txt')))
     check([os.path.join(PROJ, 'expl', os.path.basename(x)) for x in fns])

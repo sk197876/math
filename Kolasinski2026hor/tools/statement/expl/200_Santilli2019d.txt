@@ -1,0 +1,370 @@
+
+@@ ctx Santilli2019d.ApproximateFunctionDifferentiability :: 1
+> Section ApproximateFunctionDifferentiability.
+The section~\rc{ApproximateFunctionDifferentiability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m l : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $m$
+and~$l$ are natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R m)).
+The abbreviation `X` stands for~$\R^m$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation E := (R_n R m).
+The abbreviation `E` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R l).
+The abbreviation `Y` stands for the vector space~$\R^l$, given by `R_n`.
+
+> Local Notation N d := (inner_norm (@euclidean_inner_productP R d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation L := (@euclidean_lebesgue_measure R m).
+The abbreviation `L` stands for the Lebesgue measure~$\LM^m$ over~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+
+@@ Santilli2019d.ApproximateFunctionDifferentiability :: santilli_2_3_density_zero
+> Definition santilli_2_3_density_zero
+The condition $\density^m(\LM^m \restrict A, a) = 0$ of~\cite[Definition~2.3]{Santilli2019d}.
+
+> (A : set X)
+The set~$A$ is a~subset of~$\R^m$,
+
+> (a : X) : Prop :=
+and $a$ is a~point of~$\R^m$; the value is a~proposition.
+
+> partial_function_graph (metric_density m (measure_restrict L A)) a 0%E.
+The partial function `metric_density m`, the density $\density^m(\LM^m \restrict A, \cdot)$ of
+the restriction `measure_restrict L A`, is defined at~$a$ with value~$0$. By
+`partial_function_graph`, a~partial function relates a~point to its value; the density is
+defined where the upper and the lower density agree.
+
+@@ Santilli2019d.ApproximateFunctionDifferentiability :: santilli_2_3_polynomial_candidate
+> Definition santilli_2_3_polynomial_candidate
+The conditions on the polynomial~$P$ in the definition of approximate differentiability of
+order~$(k,\alpha)$ of a~function~$f$ at~$a$, \cite[Definition~2.3]{Santilli2019d}.
+
+> (A : set X)
+The set~$A$ is a~subset of~$\R^m$, the domain of~$f$ in~\cite[Definition~2.3]{Santilli2019d}.
+
+> (f : E -> Y)
+The function $f : \R^m \to \R^l$ is defined everywhere; only its values on~$A$ matter.
+
+> (a : X)
+The point~$a$ belongs to~$\R^m$.
+
+> (k : nat)
+The order~$k$ is a~natural number,
+
+> (alpha : R)
+and $\alpha$ is a~real number.
+
+> (P : PolynomialFunction E Y) : Prop :=
+The map~$P$ is a~polynomial function of~$\R^m$ into~$\R^l$, a~member of `PolynomialFunction`.
+
+> (polynomial_degree P <= k)%N /\ (A a -> P a = f a) /\
+The degree of~$P$, given by `polynomial_degree`, is at most~$k$, and $P(a) = f(a)$ if $a \in A$.
+
+> (alpha = 0 -> forall eps, 0 < eps -> santilli_2_3_density_zero
+> ((A `\` [set a]) `&` [set x : X | eps < N l (f x-P x)/(N m (x-a))^+k]) a) /\
+If $\alpha = 0$, then for every $\varepsilon > 0$ the set
+\begin{displaymath}
+    (A \without \{a\}) \cap \{ x : |f(x) - P(x)| > \varepsilon |x - a|^k \}
+\end{displaymath}
+has density~$0$ at~$a$, by `santilli_2_3_density_zero`; this is the condition $\ap \lim_{x \to
+a} |f(x) - P(x)| / |x - a|^k = 0$.
+
+> (0 < alpha -> exists c : R, santilli_2_3_density_zero
+> ((A `\` [set a]) `&` [set x : X | c < N l (f x-P x)/real_power (N m (x-a)) (k%:R+alpha)]) a).
+If $\alpha > 0$, then there is a~number~$c$ such that the set $(A \without \{a\}) \cap \{ x :
+|f(x) - P(x)| > c |x - a|^{k + \alpha} \}$ has density~$0$ at~$a$; this is the condition $\ap
+\limsup_{x \to a} |f(x) - P(x)| / |x - a|^{k + \alpha} < \infty$. The power is `real_power`, and
+\rc{k\%:R} is~$k$ as a~real number.
+
+@@ Santilli2019d.ApproximateFunctionDifferentiability :: santilli_2_3_approximately_differentiable
+> Definition santilli_2_3_approximately_differentiable
+Approximate differentiability of order~$(k,\alpha)$ of a~function~$f$ on~$A$ at~$a$,
+\cite[Definition~2.3]{Santilli2019d}, with $l = \adim - \vdim$ the codimension.
+
+> (A : set X)
+The set~$A$ is a~subset of~$\R^m$,
+
+> (f : E -> Y)
+the function $f : \R^m \to \R^l$ is defined everywhere,
+
+> (a : X)
+the point~$a$ belongs to~$\R^m$,
+
+> (k : nat)
+the order~$k$ is a~natural number,
+
+> (alpha : R) : Prop :=
+and $\alpha$ is a~real number; the value is a~proposition.
+
+> (0 < m)%N /\ (0 < l)%N /\ 0 <= alpha <= 1 /\
+The dimensions satisfy $m > 0$ and $l > 0$, and $0 \le \alpha \le 1$, as
+in~\cite[Definition~2.3]{Santilli2019d}.
+
+> santilli_2_3_density_zero (~` A) a /\
+The complement of~$A$ has density zero at~$a$: $\density^m(\LM^m \restrict \R^m \without A, a) =
+0$.
+
+> exists P, santilli_2_3_polynomial_candidate A f a k alpha P.
+There exists a~polynomial~$P$ satisfying the conditions `santilli_2_3_polynomial_candidate`.
+
+@@ ctx Santilli2019d.ApproximateSetDifferentiability :: 1
+> Section ApproximateSetDifferentiability.
+The section~\rc{ApproximateSetDifferentiability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $n$
+and~$m$ are natural numbers.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation IP := (@euclidean_inner_productP R n).
+The abbreviation `IP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm IP).
+The abbreviation `N` stands for the Euclidean norm $|\cdot|$ of~$\R^n$, the norm `inner_norm` of
+the inner product certified by~`IP`.
+
+> Local Notation X := (inner_metric_space IP).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation H := (@hausdorff_measure R X m).
+The abbreviation `H` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$, given by
+`hausdorff_measure`.
+
+> Local Notation G := (projection_grassmann R n m).
+The abbreviation `G` stands for $\pgrass{n}{m}$, the space of orthogonal projections of~$\R^n$
+of rank~$m$, given by `projection_grassmann`.
+
+> Variable T : G.
+The variable~$T$ is a~member of $\pgrass{n}{m}$; in~\cite[Definition~3.8]{Santilli2019d} it is
+a~member of $\grass{n}{m}$, identified with the orthogonal projection onto it.
+
+> Hypothesis m_n : (m <= n)%N.
+The hypothesis `m_n` states that $m \le n$.
+
+> Local Notation S := (set_val T : Hom E E).
+The abbreviation `S` stands for~$T$ as a~member of $\Hom(\R^n,\R^n)$, the orthogonal projection
+$T_\natural$; here `set_val` forgets the proof of membership in $\pgrass{n}{m}$.
+
+> Local Notation Q := (orthogonal_projector_perp S).
+The abbreviation `Q` stands for the complementary orthogonal projection $\id{\R^n} - S$, given
+by `orthogonal_projector_perp`; this is $T^\perp_\natural$.
+
+> Local Notation hS := (projection_grassmannP T).
+The abbreviation `hS` stands for the proof `projection_grassmannP` that $S$ is an~orthogonal
+projection of rank~$m$.
+
+> Local Notation hQ := (orthogonal_projector_perp_is_orthogonal_projector m_n hS).
+The abbreviation `hQ` stands for the proof that $Q$ is an~orthogonal projection of rank $n - m$,
+given by `orthogonal_projector_perp_is_orthogonal_projector` from $m \le n$ and~`hS`.
+
+> Local Notation U := (grassmann_val (orthogonal_projector_image hS)).
+The abbreviation `U` stands for the image of~$S$, the subspace~$T$ of~$\R^n$; `grassmann_val`
+gives the subspace underlying the member `orthogonal_projector_image hS` of $\grass{n}{m}$.
+
+> Local Notation W := (grassmann_val (orthogonal_projector_image hQ)).
+The abbreviation `W` stands for the image of~$Q$, the subspace $T^\perp$ of~$\R^n$.
+
+> Local Notation V := (subspace_space U).
+The abbreviation `V` stands for the subspace~$T$ as a~vector space of its own, given by
+`subspace_space`.
+
+> Local Notation Z := (subspace_space W).
+The abbreviation `Z` stands for the subspace $T^\perp$ as a~vector space of its own.
+
+> Local Notation NV := (inner_norm (restricted_inner_productP IP U)).
+The abbreviation `NV` stands for the norm on~$T$ of the restriction of the Euclidean inner
+product, `restricted_inner_productP`.
+
+> Local Notation NZ := (inner_norm (restricted_inner_productP IP W)).
+The abbreviation `NZ` stands for the norm on $T^\perp$ of the restriction of the Euclidean inner
+product.
+
+
+@@ ctx Santilli2019d.ApproximateSetDifferentiability :: 2
+> End ApproximateSetDifferentiability.
+The section~\rc{ApproximateSetDifferentiability} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_cylinder
+> Definition santilli_3_8_cylinder
+The cylinder $C(T,z,r,s) = \R^n \cap \{ x : |T_\natural(x - z)| < r, \, |T^\perp_\natural(x - z)|
+< s \}$ of~\cite[p.~1018]{Santilli2019d}.
+
+> (z : X)
+The point~$z$ belongs to~$\R^n$,
+
+> (r s : R) : set X :=
+and $r$ and~$s$ are real numbers; the value is a~subset of~$\R^n$.
+
+> [set x : X | N (S (x-z)) < r /\ N (Q (x-z)) < s].
+The set of the points~$x$ with $|S(x - z)| < r$ and $|Q(x - z)| < s$.
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_polynomial_graph
+> Definition santilli_3_8_polynomial_graph
+The graph $\{ x + P(x) : x \in T \}$ of a~polynomial function $P : T \to T^\perp$, a~subset
+of~$\R^n$.
+
+> (P : PolynomialFunction V Z) : set X :=
+The map~$P$ is a~polynomial function of the space~$T$ into the space $T^\perp$.
+
+> (fun x : V => subspace_val x+subspace_val (P x)) @` setT.
+The value is the image of~$T$ under $[ x \mapsto x + P(x) ]$, where `subspace_val` regards
+members of $T$ and~$T^\perp$ as vectors of~$\R^n$. The notation \rc{f \char64\`{} setT} is the
+image of the whole type under~$f$.
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_graph_distance
+> Definition santilli_3_8_graph_distance
+The distance $\dist(x, N)$ of a~point~$x$ to the graph~$N$ of~$P$, as an~extended real number.
+
+> (P : PolynomialFunction V Z)
+The map~$P$ is a~polynomial function of~$T$ into $T^\perp$,
+
+> (x : X) : \bar R :=
+and $x$ is a~point of~$\R^n$; the value is an~extended real number.
+
+> ereal_inf [set (N (x-y))%:E | y in santilli_3_8_polynomial_graph P].
+It is the infimum `ereal_inf` of the numbers $|x - y|$ for $y$ in the graph
+`santilli_3_8_polynomial_graph P`.
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_cylinder_mass
+> Definition santilli_3_8_cylinder_mass
+Condition~(1) of~\cite[Definition~3.8]{Santilli2019d} for a~set~$A$ translated so that the point
+of differentiation is~$0$.
+
+> (A : set X) : Prop :=
+The set~$A$ is a~subset of~$\R^n$; the value is a~proposition.
+
+> forall e : R, 0 < e -> exists rho eta : R, 0 < rho /\ 0 < eta /\
+> forall r z, 0 <= r <= rho -> U z -> metric_closed_ball (0:X) r z ->
+> ((eta*r^+m)%:E <= H (santilli_3_8_cylinder z (e*r) (e*r) `&` A))%E.
+For every $\varepsilon > 0$ there exist $\rho > 0$ and $\eta > 0$ such that
+\begin{displaymath}
+    \HM^m \bigl( C(T,z,\varepsilon r,\varepsilon r) \cap A \bigr) \ge \eta r^m
+    \quad \text{whenever $0 \le r \le \rho$ and $z \in T \cap \cball{0}{r}$} \,.
+\end{displaymath}
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_bad_ratio
+> Definition santilli_3_8_bad_ratio
+The ratio $\HM^m ( A \cap \cball{0}{r} \cap \{ x : \dist(x,N) > \theta(r) \} ) / (\unitmeasure{m}
+r^m)$ of~\cite[Definition~3.8(2)]{Santilli2019d}, for the graph~$N$ of~$P$ and a~threshold
+function~$\theta$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$\R^n$,
+
+> (P : PolynomialFunction V Z)
+the map~$P$ is a~polynomial function of~$T$ into $T^\perp$,
+
+> (threshold : R -> R)
+the function $\theta : \R \to \R$ gives the threshold at each radius,
+
+> (r : R) : \bar R :=
+and $r$ is a~real number; the value is an~extended real number.
+
+> (H (A `&` metric_closed_ball (0%R:X) r `&`
+> [set x : X | ((threshold r)%:E < santilli_3_8_graph_distance P x)%E]) /
+> (euclidean_unit_ball_volume R m*r^+m)%:E)%E.
+The value is the quotient, in the extended real numbers, of $\HM^m$ of the points of $A \cap
+\cball{0}{r}$ whose distance to the graph exceeds $\theta(r)$ by $\unitmeasure{m} r^m$, where
+`euclidean_unit_ball_volume` gives~$\unitmeasure{m}$.
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_zero_bad_ratio
+> Definition santilli_3_8_zero_bad_ratio
+The ratio `santilli_3_8_bad_ratio` tends to~$0$ as $r \to 0+$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$\R^n$,
+
+> (P : PolynomialFunction V Z)
+the map~$P$ is a~polynomial function of~$T$ into $T^\perp$,
+
+> (threshold : R -> R) : Prop :=
+and $\theta$ is the threshold function; the value is a~proposition.
+
+> positive_radius_upper_limit (santilli_3_8_bad_ratio A P threshold) = 0%E /\
+The upper limit, `positive_radius_upper_limit`, of the ratio as $r \to 0+$ is~$0$,
+
+> positive_radius_lower_limit (santilli_3_8_bad_ratio A P threshold) = 0%E.
+and so is its lower limit, `positive_radius_lower_limit`.
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_candidate
+> Definition santilli_3_8_candidate
+The conditions on the polynomial~$P$ in~\cite[Definition~3.8]{Santilli2019d}, for the
+plane~$T$ fixed in the section: $A$ is approximately differentiable of order~$(k,\alpha)$ at~$a$
+with this~$T$ and this~$P$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$\R^n$,
+
+> (a : X)
+the point~$a$ belongs to~$\R^n$,
+
+> (k : nat)
+the order~$k$ is a~natural number,
+
+> (alpha : R)
+and $\alpha$ is a~real number.
+
+> (P : PolynomialFunction V Z) : Prop :=
+The map~$P$ is a~polynomial function of~$T$ into $T^\perp$; the value is a~proposition.
+
+> let A1 := (fun x : X => x-a) @` A in
+The set $A_1 = \{ x - a : x \in A \}$ is the translate of~$A$.
+
+> [ /\ (polynomial_degree P <= k)%N, P 0 = 0,
+> has_norm_differential NV NZ setT P 0 0,
+> santilli_3_8_cylinder_mass A1 &
+> (forall e, 0 < e -> santilli_3_8_zero_bad_ratio A1 P (fun r => e*r^+k)) /\
+> (0 < alpha -> exists lambda, 0 <= lambda /\
+> santilli_3_8_zero_bad_ratio A1 P (fun r => lambda*real_power r (k%:R+alpha))) ].
+The conditions are: $P$ has degree at most~$k$, $P(0) = 0$ and $\uD P(0) = 0$, the last by
+`has_norm_differential` with the norms of~$T$ and~$T^\perp$; condition~(1) holds for~$A_1$, by
+`santilli_3_8_cylinder_mass`; for every $\varepsilon > 0$ the ratio with threshold $\varepsilon
+r^k$ tends to~$0$; and, if $\alpha > 0$, there is $\lambda \ge 0$ such that the ratio with
+threshold $\lambda r^{k + \alpha}$ tends to~$0$. The last two conditions form condition~(2)
+of~\cite[Definition~3.8]{Santilli2019d}.
+
+@@ Santilli2019d.ApproximateSetDifferentiability :: santilli_3_8_at_dimension
+> Definition santilli_3_8_at_dimension
+Approximate differentiability of order~$(k,\alpha)$ of a~set~$A$ at~$a$ with a~tangent plane of
+dimension~$m$, \cite[Definition~3.8]{Santilli2019d}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp,
+
+> (n m k : nat)
+and $n$, $m$ and~$k$ are natural numbers: the dimension of the space, the dimension of the plane
+and the order.
+
+> (alpha : R)
+The number~$\alpha$ is real.
+
+> (A : set (R_n R n))
+The set~$A$ is a~subset of~$\R^n$,
+
+> (a : R_n R n) : Prop :=
+and $a$ is a~point of~$\R^n$; the value is a~proposition.
+
+> (0 < m)%N /\ (0 < k)%N /\ 0 <= alpha <= 1 /\
+The conditions are $m > 0$, $k > 0$ and $0 \le \alpha \le 1$, as
+in~\cite[Definition~3.8]{Santilli2019d},
+
+> exists (T : projection_grassmann R n m) (m_n : (m <= n)%N) P,
+> @santilli_3_8_candidate R n m T m_n A a k alpha P.
+and the existence of $T \in \pgrass{n}{m}$, of a~proof of $m \le n$ and of a~polynomial
+function~$P$ satisfying `santilli_3_8_candidate`. The dimension~$m$ is a~parameter here, while
+in~\cite[Definition~3.8]{Santilli2019d} it is quantified existentially.
+

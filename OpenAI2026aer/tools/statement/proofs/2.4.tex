@@ -1,0 +1,43 @@
+%% proof: 2.4
+%% decls: OpenAI2026aer.LocalPotential :: aer_lemma_2_4
+The proof of `aer_lemma_2_4` consists of two reductions, with the analytical work contained
+in the auxiliary kernel and estimate theorems. First `aer_radial_kernel_exists` applies the
+imported Calder\'on--Zygmund result `cz_newtonian_weak`. It selects the Newtonian potential,
+its second-derivative kernels, a smoothing function $\eta$ and the normalisation data used in
+`aer_potential_kernel`. The required bounded weak estimate is precisely the analytic input
+provided by `cz_newtonian_weak`. Radiality is proved separately by unfolding the formula for
+$\eta$, whose denominator depends only on the Euclidean norm.
+
+The declaration `aer_estimate_from_kernel` then supplies one constant before the measures
+are introduced. It chooses a fixed compactly supported smooth test and a common bound $C$
+for that test and its first derivatives by `aer_bounded_test_exists`. The two constants
+arising from the weak estimate and the distribution estimate are called $U$ and $H$,
+respectively, and the proof takes
+\begin{displaymath}
+    D=\max\{1,\max\{U,H\}\}.
+\end{displaymath}
+Here $U$ includes the smoothing constant from the kernel construction, while $H$ incorporates
+both the potential term and the term obtained by pairing with the chosen test. Taking a
+maximum with $1$ proves positivity without a further sign analysis.
+
+For arbitrary $v$, $F$, $g$ and $\varepsilon$ satisfying the gradient equation and the cost
+bound, nonnegativity of every prescribed signed mass gives $\varepsilon\ge0$. The centre is
+chosen directly as the normalised convolution
+\begin{displaymath}
+    c=\frac{\langle v,[y\mapsto\eta(0-y)]\rangle}{a},
+\end{displaymath}
+where $a$ is the nonzero normalisation associated with the kernel. Thus the final proof does
+not choose $c$ as the value at the origin of a separately constructed harmonic remainder.
+Instead, `aer_density_weak` already combines the potential weak-$L^1$ estimate with the
+harmonic-remainder argument and the radial mean-value calculation. The theorem
+`aer_weak_increase` replaces its coefficient $U\varepsilon$ by $D\varepsilon$, using
+$U\le D$ and $\varepsilon\ge0$.
+
+The distribution estimate is obtained in the same way from `aer_distribution_control`. That
+auxiliary result pairs the potentials and the harmonic remainder with the admissible test,
+moves derivatives onto the test and uses the fixed test selected at the beginning to control
+the remainder modulo a constant. Increasing $H$ to $D$ is justified by both
+$\varepsilon\ge0$ and the test bound $M\ge0$. The mollification, maximal-cube decomposition,
+cancellation and limiting arguments described in the proof of~\cite[Lemma~2.4]{OpenAI2026} therefore reside in the
+kernel and auxiliary-estimate developments; this final wrapper verifies their common
+constant and compatibility with one choice of $c$, rather than repeating those arguments.

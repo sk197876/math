@@ -1,0 +1,52 @@
+%% key: MK2.HeightCurvatureBound :: mk2_4_1_height_setup
+%% item: Paragraph 4.1
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_4_1_height_setup@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$d$
+    (the Rocq numbers \rc{n} and~\rc{m}). For $M \subseteq \R^n$ the proposition holds if and
+    only if $M$ is a~$d$~dimensional submanifold of~$\R^n$ of class~$2$ in the sense
+    of~\cite[3.1.19]{Federer1969} and $\kappa_M < \infty$, where $\kappa_M$ is the extended real
+    number of the definition~\ref{@mk2_height_curvature_bound@},
+    \begin{displaymath}
+        \kappa_M = \sup \bigl( \{ 0 \} \cup \bigl\{ |\langle v, \uD \tau(y) u \rangle| : y \in M ,
+        \, u \in \Tan(M,y) ,\, v \in \R^n ,\, |u| = |v| = 1 \bigr\} \bigr) \,.
+    \end{displaymath}
+    Here $\tau : \R^n \to \Hom(\R^n,\R^n)$ is `allard_finite_tangent_projector`, with $\tau(y) =
+    \project{\Tan(M,y)}$ where the orthogonal projection onto the tangent plane exists and $\tau(y)
+    = 0$ elsewhere; $\Tan(M,y)$ is the tangent cone of~\cite[3.1.21]{Federer1969}; $\uD \tau(y)$
+    is the differential of~$\tau$ at~$y$ relative to~$M$ in the sense
+    of~\cite[3.1.22]{Federer1969} (`mk2_height_tangent_projector_differential`), a~partial
+    function defined on $\Tan(M,y)$ with values in $\Hom(\R^n,\R^n)$; and $\langle v, L \rangle =
+    L(v)$ for $L \in \Hom(\R^n,\R^n)$.
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[4.1]{Kolasinski2026hor} fixes, for section~4, a~$d$~dimensional
+    submanifold~$M$ of~$\R^n$ of class~$2$, defines the maps $\tau, \nu : M \to
+    \Hom(\R^n,\R^n)$ by $\tau(x) = \project{\Tan(M,x)}$ and $\nu(x) = \perpproject{\Tan(M,x)}$,
+    defines~$\kappa_M$, and assumes $\kappa_M < \infty$. The Rocq definitions differ from it in
+    the following respects.
+
+    The standing hypotheses are packaged in the definition~\ref{@mk2_4_1_height_setup@}, which the
+    statements of section~4 take as a~hypothesis on~$M$. The maps $\tau$ and~$\nu$ are
+    `allard_finite_tangent_projector` and `allard_finite_normal_projector` of Allard's library,
+    with the value~$0$ off~$M$; $\nu$ does not enter the definitions of the item. The
+    differential $\uD \tau(y)$ of the manuscript, for a~map defined on~$M$ and $u \in
+    \Tan(M,y)$, is the relative differential of~\cite[3.1.22]{Federer1969}, which depends only on
+    the values of~$\tau$ on~$M$. The supremum is taken together with~$0$, so that $\kappa_M = 0$
+    when no triple $(y,u,v)$ exists, as for $M = \varnothing$ or $d = 0$. The first sentence of
+    the paragraph has no formal counterpart.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The set~$M$ is a~predicate on~$\R^n$, and the submanifolds are those of
+    `is_euclidean_submanifold`, defined by the charts of~\cite[3.1.19(1)]{Federer1969}. The
+    number~$\kappa_M$ is the supremum \rc{ereal\_sup} of a~set of extended real numbers, so that
+    the hypothesis $\kappa_M < \infty$ is a~genuine restriction; the absolute value
+    $|\langle v, \uD \tau(y) u \rangle|$ is the Euclidean norm of the vector $(\uD \tau(y)
+    u)(v)$. The relative differential exists at every point of a~submanifold of class~$2$
+    (`mk2_height_tangent_projector_differential_exists`), so that the set in the supremum is not
+    restricted by the existence of $\uD \tau(y)$.
+\end{miniremark}

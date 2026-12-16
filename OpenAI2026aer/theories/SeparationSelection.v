@@ -1,0 +1,235 @@
+(** OpenAI (2026), Proposition 4.3. The local selection on a
+    ball of the comparison chain. *)
+From mathcomp Require Import all_boot all_order all_algebra
+  boolp classical_sets functions reals constructive_ereal ereal topology normedtype lra ring.
+From Federer Require Import GrassmannAbbreviations EuclideanInnerProduct InnerMetric InnerNorm
+  Hom HilbertFormCompactness NormDifferentialUP NormClassOneUP FiniteCoordinates
+  MetricSubsetBackground RealMetricBackground EuclideanSubmanifoldUP
+  HomInner InnerNormedTopology NormRegularity.
+From Allard Require Import AllardHomInnerProduct AllardGrassmann AllardVarifolds
+  AllardImageVarifoldMaps AllardFiniteSecondFundamentalForm.
+From MK2 Require Import HeightProjectorPairings.
+From Federer1959 Require Import NearestPointContinuity.
+From OpenAI2026aer Require Import TangentTensor MeanField RelativeDerivative TubeTilt
+  NearestTube TubeJacobian TubeArea ProjectionMass CountIntegral.
+
+From Federer Require Import MeasureUP MeasureIntegralUP MeasurePushforward
+  MeasureDensity CharacteristicFunctionUP CharacteristicFunctionSealed
+  HausdorffMeasure BorelFunctionUP TopologicalBorel ExtendedRealOrderTopology
+  SummableRealFunctionUP PartialFunctionBasic.
+From Allard Require Import AllardLocalVarifolds AllardCompactnessStatement.
+From OpenAI2026aer Require Import LocalArea FibreCount ImageComparison.
+From OpenAI2026aer Require Import ReferenceWeight TubeComparison.
+From Federer Require Import MeasureIntegralAlmostEquality RealSubsetIntegralGraph MeasureSubsetIntegral
+  PartialZeroExtension MeasureIntegralGraphEquivalence MeasureAlmostUP MeasureAlmostBasic
+  MeasureBasic CompactMaximum SubmanifoldBorel StieltjesDaniellIntegral
+  PartialFunctionUP MeasureRestriction BorelFamilyBasic BorelFunctionBasic.
+From OpenAI2026aer Require Import DensityCount CountAgreement TubeDensityArea.
+
+From Federer Require Import PushforwardMeasurableSets.
+From OpenAI2026aer Require Import WeightedImage DensityComparison.
+From OpenAI2026aer Require Import ScalarError.
+From Federer Require Import RealNormUP NormMetric EuclideanHomOperator
+  EuclideanLinearJacobian NormCoordinateSystemUP InnerNormInequalities
+  BorelRegularMeasureUP RadonMeasureUP EuclideanDistributionMeasureContext.
+From OpenAI2026aer Require Import CoordinateGradient CoordinateTest CompactCoordinates
+  ReferenceArea ChartPullback ChartCount ScalarArea ScalarTests ProjectedRadon ProjectedComparison.
+From OpenAI2026aer Require Import ProjectedArea FibreEntries DensityEntries WeightedFormula.
+
+From Federer Require Import EuclideanLebesgueDimensions BorelFiniteRealProduct
+  SummableRealFunctionUP.
+From OpenAI2026aer Require Import WeightedChart ScalarReciprocal ScaledPatch.
+
+From Federer Require Import MetricClosedBalls EuclideanClosedBallCompact MeasureIntegralUniqueness.
+From Allard Require Import AllardLocalFirstVariation.
+From OpenAI2026aer Require Import LiftCurvature RealIntegrals CountGradient BundleCut
+  PotentialProfile ScalarFrame ScalarField ScalarTrace ScalarCurvature ScalarMetric
+  ScalarFactors WeightedDivision MultiplierBounds MultiplierLength MultiplierVariation
+  GradientRow GradientData CountAction CountPotential CountUniform PotentialWeakSum
+  MultiplierScale MultiplierGradient MultiplierOscillation.
+From Federer Require Import MeasureScaleIntegral.
+From Allard Require Import AllardSliceProfile.
+From OpenAI2026aer Require Import HeightFrame HeightComposition SmoothHalfline
+  FibrePositions FibreOscillation TransitionWidth ScalarVolume RankConcentration FibreMatching FibreSelection ScalarOrder.
+
+From Federer Require Import EuclideanBallVolume RegularMeasureUP MeasureFiniteUnionBound.
+From OpenAI2026aer Require Import FibreTests MajoritySelection MajorityVolume
+  ScalarSelection ListMatching ConfigurationConstants ConfigurationChart HeightCoordinates
+  ScalarMass ConfigurationVolume ConfigurationFrame ConfigurationFibre.
+
+From Federer Require Import MeasureSupport MeasureBinaryAddition CoveringFamilyUP.
+From OpenAI2026aer Require Import ConfigurationMajority ConfigurationSupport PhysicalOrder
+  ScalarPropagation NormalList DescentPatch DescentGeometry SelectionChart SelectionLaws SelectionBounds SelectionInterior CountThreshold SelectionThreshold.
+
+From Federer Require Import FiniteNormEquivalence NormClassZeroTopology BorelContinuousRegion.
+From Allard Require Import AllardLocalWeightRegularity.
+From OpenAI2026aer Require Import SelectionStep BorelJacobian
+  SelectionMeasure SelectionRoot SelectionRefined ConfigurationPowers
+  SelectionInteger ConfigurationEstimates LocalConfiguration
+  BaseDilation DilationBall DilationJacobian DilationMetric DilationChart DilationRoom DilationFamily
+  DescentEstimates DescentTail DescentScale DescentBranch
+  DescentExponent DescentRoot ConfigurationRefinement.
+From Federer Require Import RealPower.
+
+From Federer Require Import RadonBorelRegularity MetricClosedBalls
+  MeasureScaleBorelRegular RealExponentialUP RealExponentialSealed.
+From OpenAI2026aer Require Import MassVariation TotalVariation DilationVariation
+  DilationMeasure CoordinateBorel GaussianRadius GaussianKernel GaussianCover.
+
+From OpenAI2026aer Require Import PatchVariation ChartVariation.
+From mathcomp Require Import finmap cardinality.
+
+From OpenAI2026aer Require Import InwardScalarCells InwardSelection ChartVariation
+  CompactCoordinates SeparationInteger ContactMassOrder TotalVariation.
+
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+Import Order.TTheory GRing.Theory Num.Theory numFieldTopology.Exports numFieldNormedType.Exports.
+Local Open Scope classical_set_scope.
+Local Open Scope ring_scope.
+
+Section SeparationSelection.
+Variables (R : realType) (n m : nat).
+Local Notation E := (R_n R n).
+Local Notation H := (Hom E E).
+Local Notation J := (Hom E H).
+Local Notation hB := (@euclidean_inner_productP R n).
+Local Notation B := (@euclidean_inner_product R n).
+Local Notation N := (inner_norm hB).
+Local Notation GN := (inner_norm_real_norm hB).
+Local Notation X := (inner_metric_space hB).
+Local Notation HN := (inner_metric_space
+  (hom_inner_productP hB hB (@coordinate_basisP R n))).
+Local Notation line := (real_line_metric R).
+Local Notation GB := (grassmann_bundle R n m).
+Local Notation pt := (@grassmann_bundle_point R n m).
+Local Notation hA := (@euclidean_inner_productP R m).
+Local Notation Y := (inner_metric_space hA).
+Local Notation T := (R_n R m).
+Local Notation NT := (inner_norm hA).
+Local Notation GT := (inner_norm_real_norm hA).
+Local Notation GO := (@euclidean_operator_norm_is_norm R m n).
+Local Notation Jac := (@euclidean_linear_jacobian R m n m).
+Variables (k A0 L0 : R).
+Local Notation M := ((2:R)^+m).
+Local Notation K := (M*(1+M*k^+2)).
+Local Notation cc := (@aer_scalar_curvature R m k).
+Local Notation factor := (aer_scalar_column_factor A0 L0).
+Local Notation coef := ((3+cc)*((m%:R+1)*factor)).
+Local Notation outer := [set x : Y | NT x < 4].
+Local Notation Ha := (@hausdorff_measure R X m).
+Local Notation R0 s := ((s^+m)^-1).
+Local Notation bundle U := (@metric_subset R GB (pt @^-1` U)).
+Local Notation point S := (@federer1959_nearest_point R n (closure S)).
+Local Notation ball := [set x : Y | NT x < 1].
+Local Notation shape := (@aer_chart_maps R n m).
+Variables (S U : set X) (tube : @aer_nearest_tube R n m S U k)
+  (Xi : E -> J) (D : E -> H) (curved : bool)
+  (V : set (bundle U) -> \bar R) (P : E -> H).
+Local Notation p := (point S).
+Local Notation weight := (@local_varifold_weight R n m U V).
+Local Notation nu := (measure_pushforward p weight).
+Local Notation count := (@aer_density_count R n m U V p P).
+Local Notation F := (fun z : bundle U => p (pt (set_val z))).
+Local Notation proj f := (measure_pushforward F (measure_with_density V (real_total_integrand f))).
+Local Notation tilt := (aer_tube_tilt tube).
+Local Notation ref := (@aer_tube_weight R n m S U Xi D curved).
+Local Notation tau := (fun Z => (proj tilt Z + proj ref Z)%E).
+Variables (W : set X) (A Q : set Y) (phi : E -> T) (psi : T -> E)
+  (M0 : T -> Hom T E) (C0 : E -> Hom E T).
+Local Notation coord r :=
+  (measure_pushforward (phi : X -> Y) (measure_restrict r (psi @` Q))).
+Local Notation ob := (@metric_open_ball R Y).
+Local Notation cb := (@metric_closed_ball R Y).
+Local Notation patch y r := (psi @` (ob y r)).
+Local Notation ch y r := (aer_dilation_chart y r A M0 W phi psi C0).
+Hypotheses (geo : aer_selection_tube k S Xi D curved V P)
+  (chart : is_norm_coordinate_system GN GT S W A phi psi 2%N)
+  (cq : compact Q) (qa : Q `<=` A)
+  (cm : norm_class GT GO A M0 1%N)
+  (dc : forall y, W y -> has_norm_differential N NT W phi y (C0 y))
+  (dm : forall z, A z -> has_norm_differential NT N A psi z (M0 z)).
+Variables (L t0 r l : R).
+Hypotheses (ow : open W) (large : 5* l <= r) (rl : r <= L0)
+  (bounds : aer_base_metric_bounds A M0 Q r A0 L0)
+  (law : aer_patch_count_law n m k A0 L0 L t0)
+  (ap : 0 < A0) (lp : 0 < l).
+Local Notation s := (5* l).
+Local Notation low := (A0^-1*euclidean_unit_ball_volume R m).
+Local Notation wide y := (patch y (4*s)).
+Local Notation level := (fun (y : Y) (a : R) =>
+  aer_selection_chart A0 L0 S (patch y a) (patch y (4*a)) a (ch y a)).
+Local Notation picked y e q := (aer_selected_patch k A0 S V P (ch y s) s e L q).
+Local Notation wrong q := [set x | count x <> ((q%:R)%:E)].
+Local Notation bad y q := (patch y (4* l) `&` wrong q).
+Local Notation bound e := ((5:R)^+m*(A0*(2*(L*e)))).
+Local Notation cost q := (K+A0*((8+4*q%:R)*L)).
+
+
+Local Notation loss := (K+A0*(8*L)).
+Local Notation tv q rho := (aer_chart_variation S V Q phi psi q rho).
+Local Notation select := (@aer_inward_cell_selection R n m k A0 L0 S U tube Xi D
+  curved V P W A Q phi psi M0 C0 geo chart qa cm dc dm L t0 r l ow large rl bounds law ap lp).
+Local Notation vary := (@aer_inward_cell_variation R n m k A0 L0 S U tube Xi D
+  curved V P W A Q phi psi M0 C0 geo chart qa cm dc dm L t0 r l ow large rl bounds law lp).
+
+(** Source for [aer_separation_integer_on_ball]: blueprint
+    eq:ct:cell-density. The integer in Lemma 2.5 equals the
+    reference integer when its defect has small variation.
+    The second application of that lemma uses the actual
+    enlarged energy. *)
+Theorem aer_separation_integer_on_ball (q : nat) (rho : set Y -> \bar R) y e :
+  tv q rho -> cb y (4*s) `<=` Q -> 0 <= L -> 0 <= e <= t0 ->
+  e/low <= 1/4 -> loss*e/low*(1+q%:R) <= 1/4 ->
+  (rho (ob y l) <= (e* l^+m)%:E)%E ->
+  (tau (wide y) <= (e* l^+m)%:E)%E ->
+  [ /\ picked y e q,
+    (Ha (bad y q) <= (bound e* l^+m)%:E)%E &
+    (rho (cb y (4* l)) <= (cost q)%:E * tau (wide y))%E ].
+Proof.
+move=> var room ln small tiny gap mass energy.
+have [base [p [pick count0]]] := @select y e room small energy.
+have [sig fresh] := aer_chart_variation_exists p geo chart cq qa cm dc dm.
+have charge := @vary y e p sig room small energy pick fresh.
+have [mn [rn [mh [rh tvp]]]] := fresh.
+have [mn' [rn' [mh' [rh' tvq]]]] := var.
+have ls : l < s by rewrite -[l in l < _]mul1r ltr_pM2r ?ltr1n.
+have ls4 : 4* l < s by rewrite ltr_pM2r // ltr_nat.
+have sp := lt_trans lp ls.
+have inside : ob y l `<=` Q.
+  move=> z hz; apply: room; apply: (le_trans (ltW (lt_trans hz ls))).
+  by apply: ler_peMl (ltW sp) _; rewrite ler1n.
+have same : Q `&` ob y l = ob y l.
+  by apply/seteqP; split; [exact: subIsetr|move=> z hz; split=> //; exact (inside z hz)].
+have value : coord Ha (ob y l) = Ha (patch y l).
+  by rewrite (aer_compact_coordinate_mass chart qa) same.
+have fin (mu : set Y -> \bar R) (mm : is_measure mu) (rm : is_radon_measure mu) :
+    mu (ob y l) \is a fin_num.
+  rewrite (ge0_fin_numE (measure_nonnegative mm _)).
+  exact (le_lt_trans (measure_mono mm inside) (radon_compact_finite rm cq)).
+have [pos /andP[nonneg linear]] := @aer_inward_scalar_cost R m k A0 L ap ln p.
+have bv := ltW (exprn_gt0 m lp).
+have strict := mulr_gt0 (ltac:(by rewrite invr_gt0) : 0 < A0^-1)
+  (@euclidean_unit_ball_volumeE R m).2.
+have bound0 : (sig (ob y l) <= (loss*(1+p%:R)*(e* l^+m))%:E)%E.
+  have sub : ob y l `<=` ob y s.
+    by move=> z hz; exact (lt_trans hz ls).
+  apply: (le_trans (le_trans (measure_mono (aer_total_measure tvp) sub) charge)).
+  have cp : (0 <= (cost p)%:E)%E by rewrite lee_fin.
+  apply: (le_trans (lee_wpmul2l cp energy)); rewrite -EFinM lee_fin.
+  exact (ler_wpM2r (mulr_ge0 (andP small).1 bv) linear).
+have given := @aer_contact_mass_variation_order R [the metricType R of Y]
+  _ _ _ _ mn' rn' mh' rh' (ler0n R q) tvq (ob y l).
+have chosen := @aer_contact_mass_variation_order R [the metricType R of Y]
+  _ _ _ _ mn rn mh rh (ler0n R p) tvp (ob y l).
+rewrite -value in base.
+have eqn := @aer_separation_integer_direct R _ _ low (l^+m) (fin _ mn rn) (fin _ mh rh)
+  strict (exprn_gt0 m lp) base q p _ _ loss e pos (andP small).1 tiny gap given mass chosen bound0.
+subst p; split=> //.
+have sub : cb y (4* l) `<=` ob y s.
+  by move=> z hz; exact (le_lt_trans hz ls4).
+exact (le_trans (measure_mono (aer_total_measure tvq) sub)
+  (@vary y e q rho room small energy pick var)).
+Qed.
+End SeparationSelection.

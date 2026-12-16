@@ -1,0 +1,45 @@
+%% key: MK2.BendingFullScale :: mk2_3_12_bending_curves
+%% item: Theorem 3.12
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_3_12_bending_curves@} reads
+    as follows, for every field of real numbers \rc{R} and every natural number~$n$. Suppose $a <
+    b$, $I = \{ t : a \le t \le b \}$, $0 \in I$, $f : \R \to \R^n$, $\gamma = f|I$ is of class~$2$
+    relative to~$I$ in the sense of~\cite[3.1.22]{Federer1969}, $\gamma'$ is the derivative
+    of~$\gamma$ and $\gamma''$ the derivative of~$\gamma'$, both in the sense
+    of~\cite[3.4]{Kolasinski2026hor}, and
+    \begin{displaymath}
+        \gamma(0) = 0 \,, \qquad |\gamma'(t)| = 1 \quad \text{and} \quad |\gamma''(t)| \le 1
+        \quad \text{for $t \in I$} \,.
+    \end{displaymath}
+    Then, whenever $r \in I$, $0 \le r \le \boldsymbol\pi$, $v \in \R^n$, $|v| = 1$ and
+    $\gamma'(0) \bullet v = 0$,
+    \begin{displaymath}
+        \gamma(r) \notin \oball v1 \,.
+    \end{displaymath}
+    Here $\boldsymbol\pi$ is the number of~\cite[3.3]{Kolasinski2026hor} and $\oball v1$ is the
+    open ball of~\cite[2.8.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[3.12]{Kolasinski2026hor} asserts, for a~nondegenerate compact interval
+    $I \ni 0$ and $\gamma : I \to \R^n$ of class~$2$ relative to~$I$ with $\gamma(0) = 0$,
+    $|\gamma'| = 1$ and $|\gamma''| \le 1$ on~$I$, that $\gamma(t) \notin \oball v1$ for $t \in
+    I$ with $0 \le t \le \boldsymbol\pi$ whenever $v \in \mathbf{S}^{n-1}$ and $\gamma'(0)
+    \bullet v = 0$. The Rocq statement differs from it only in form: the interval is $\{ t : a
+    \le t \le b \}$ with $a < b$, the parameter is named~$r$, and $v \in \mathbf{S}^{n-1}$ is the
+    equation $|v| = 1$. The optimality of the constant~$\boldsymbol\pi$, shown
+    in~\cite[3.13]{Kolasinski2026hor}, is not formalised.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The curve is a~total function~$f$ on~$\R$ of which only the values on~$I$ matter, and the derivatives are total functions
+    (`mk2_interval_curve_derivative`) agreeing with $\gamma'$ and~$\gamma''$ on~$I$, where these
+    exist at every point by the class~$2$ hypothesis. The hypotheses on $|\gamma'|$ and
+    $|\gamma''|$ are imposed on the whole of~$I$, also for negative parameters, as in the
+    manuscript; they are used on both sides of a~point of maximal distance.
+
+    The conclusion is the negation of $\gamma(r) \in \oball v1$, the ball \rc{ball v 1} of the
+    metric space~$\R^n$ with the Euclidean distance.
+\end{miniremark}

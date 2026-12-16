@@ -1,0 +1,1922 @@
+\subsection*{Monotonicity and mean value}
+\addcontentsline{toc}{subsection}{Monotonicity and mean value}
+
+\begin{miniremark}
+    The first variation of a varifold is defined on vector fields of class~$\infty$. The test
+    fields of this section are of class~$1$ only, because they are built from the nearest
+    point projection onto a manifold of finite class and from functions of class~$2$. Lemma
+    \ref{lt:new-class-one} extends stationarity to such fields by regularisation. Lemma
+    \ref{lt:monotonicity} is~\cite[Lemma~2.1]{OpenAI2026}. Its first two items are deduced
+    from~\cite[5.1(2), 3.5(1)]{Allard1972}. For the mean value inequality the radial field of
+    the monotonicity identity is multiplied by the function~$u$; the additional term is
+    nonnegative by the weak subharmonicity of~$u$ tested with a radial function. The manuscript
+    asserts the mean value inequality also ``for continuous functions satisfying the
+    corresponding weak subharmonicity inequality''; the precise version proved here concerns
+    functions of class~$1$, see~\ref{lt:new-monotonicity-comments}.
+\end{miniremark}
+
+\begin{lemma}
+    \label{lt:new-class-one}
+    Suppose $U \subseteq \R^{\adim}$ is open, $V \in \Var{\vdim}(U)$, $\delta V = 0$, and
+    $g : U \to \R^{\adim}$ is a map of class~$1$ with compact support.
+
+    Then
+    \begin{displaymath}
+        \textint{}{} \uD g(x) \bullet \project{T} \ud V(x,T) = 0 \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    \sloppy
+    Set $K = \spt g$ and extend~$g$ by zero to a map $\R^{\adim} \to \R^{\adim}$ of class~$1$.
+    Choose $0 < \varepsilon_0 < \infty$ such that the compact set
+    \begin{displaymath}
+        C = \R^{\adim} \cap \{ x : \dist(x,K) \le \varepsilon_0 \}
+    \end{displaymath}
+    is contained in~$U$. Let $\Phi_\varepsilon$ for $0 < \varepsilon < \infty$ be the
+    regularising functions of~\cite[4.1.2]{Federer1969} and set
+    $g_\varepsilon = \Phi_\varepsilon * g$ for $0 < \varepsilon \le \varepsilon_0$.
+    By~\cite[4.1.2]{Federer1969}, the map~$g_\varepsilon$ is of class~$\infty$,
+    $\spt g_\varepsilon \subseteq C$, and
+    $\uD g_\varepsilon = \Phi_\varepsilon * \uD g$. Since $\uD g$ is uniformly continuous,
+    \begin{equation}
+        \label{eq:lt:co:uniform}
+        \lim_{\varepsilon \to 0+}
+        \sup \{ \| \uD g_\varepsilon(x) - \uD g(x) \| : x \in \R^{\adim} \} = 0 \,.
+    \end{equation}
+    Since $\delta V = 0$ and $g_\varepsilon | U$ is of class~$\infty$ with compact support,
+    \begin{equation}
+        \label{eq:lt:co:smooth}
+        \textint{}{} \uD g_\varepsilon(x) \bullet \project{T} \ud V(x,T) = 0
+        \quad \text{for $0 < \varepsilon \le \varepsilon_0$} \,.
+    \end{equation}
+    For $x \in U$, $T \in \grass{\adim}{\vdim}$, and $0 < \varepsilon \le \varepsilon_0$ we
+    have $|\project{T}| = \vdim^{1/2}$ and, by~\ref{st:notation},
+    \begin{displaymath}
+        | \uD g_\varepsilon(x) \bullet \project{T} - \uD g(x) \bullet \project{T} |
+        \le \vdim^{1/2} \, | \uD g_\varepsilon(x) - \uD g(x) |
+        \le ( \vdim \adim )^{1/2} \, \| \uD g_\varepsilon(x) - \uD g(x) \| \,.
+    \end{displaymath}
+    Both $\uD g_\varepsilon$ and $\uD g$ vanish outside~$C$ and $\|V\|(C) < \infty$. Hence
+    \eqref{eq:lt:co:smooth} and \eqref{eq:lt:co:uniform} yield the conclusion.
+
+    The library contains this statement as \rocq{mk2_height_class_one_stationarity} in
+    \file{Kolasinski2026hor/theories/HeightClassOneStationarity.v}.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~2.1]{OpenAI2026}}]
+    \label{lt:monotonicity}
+    Suppose $U \subseteq \R^{\adim}$ is open, $V \in \IVar{\vdim}(U)$, $\delta V = 0$,
+    $p \in \spt \|V\|$, $0 < r < \infty$, and $\cball{p}{r} \subseteq U$.
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:lt:mon:ratio}
+        The function $[ s \mapsto s^{-\vdim} \measureball{\|V\|}{\cball{p}{s}} ]$ is
+        nondecreasing on $\{ s : 0 < s \le r \}$, the density
+        $\density^{\vdim}(\|V\|,p)$ exists, and
+        \begin{displaymath}
+            \unitmeasure{\vdim} \, \density^{\vdim}(\|V\|,p) \, s^{\vdim}
+            \le \measureball{\|V\|}{\cball{p}{s}}
+            \quad \text{for $0 < s \le r$} \,.
+        \end{displaymath}
+    \item
+        \label{item:lt:mon:mass}
+        There holds $\density^{\vdim}(\|V\|,p) \ge 1$ and
+        $\unitmeasure{\vdim} r^{\vdim} \le \measureball{\|V\|}{\oball{p}{r}}$.
+    \item
+        \label{item:lt:mon:weak}
+        If $u : \oball{p}{r} \to \R$ is of class~$1$, $u \ge 0$, and
+        \begin{displaymath}
+            \textint{\oball{p}{r} \times \grass{\adim}{\vdim}}{}
+            \project{T} ( \grad u(x) ) \bullet \grad \phi(x) \ud V(x,T) \le 0
+        \end{displaymath}
+        whenever $\phi \in \dspace{\oball{p}{r}}{\R}$ and $\phi \ge 0$, then
+        \begin{displaymath}
+            \unitmeasure{\vdim} r^{\vdim} u(p) \le \textint{\oball{p}{r}}{} u \ud \|V\| \,.
+        \end{displaymath}
+    \item
+        \label{item:lt:mon:mean}
+        If $u : \oball{p}{r} \to \R$ is of class~$2$, $u \ge 0$, and
+        \begin{displaymath}
+            \uD ( \grad u )(x) \bullet \project{T} \ge 0
+            \quad
+            \text{for $V$~almost all $(x,T) \in \oball{p}{r} \times \grass{\adim}{\vdim}$} \,,
+        \end{displaymath}
+        then
+        $\unitmeasure{\vdim} r^{\vdim} u(p) \le \textint{\oball{p}{r}}{} u \ud \|V\|$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:lt:mon:ratio}]
+    \sloppy
+    Since $\cball{p}{r}$ is compact and contained in the open set~$U$, we have
+    $r < \dist(p, \R^{\adim} \without U)$, where the distance equals~$\infty$ in case
+    $U = \R^{\adim}$. By~\cite[5.1(2)]{Allard1972}, the density $\density^{\vdim}(\|V\|,p)$
+    exists and
+    \begin{displaymath}
+        s^{-\vdim} \measureball{\|V\|}{\cball{p}{s}}
+        - \unitmeasure{\vdim} \density^{\vdim}(\|V\|,p)
+        = \textint{\cball{p}{s} \times \grass{\adim}{\vdim}}{}
+        |x-p|^{-\vdim-2} | \perpproject{T}(x-p) |^2 \ud V(x,T)
+    \end{displaymath}
+    for $0 < s \le r$. The right hand side is nonnegative and nondecreasing in~$s$. The
+    library contains the three assertions as \rocq{allard_5_1_2} in
+    \file{Allard1972/theories/AllardMonotonicityDensity.v}.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:mon:mass}]
+    \sloppy
+    Set $d = \dist(p, \R^{\adim} \without U)$, so that $r < d \le \infty$. By
+    \cite[3.5(1)(a)(c)]{Allard1972}, the density $\density^{\vdim}(\|V\|,x)$ is a positive
+    integer for $\|V\|$~almost all~$x$; in the library this is
+    \rocq{allard_local_density_at_least_one} in
+    \file{Allard1972/theories/AllardLocalIntegralDensity.v}. Since $p \in \spt \|V\|$, there
+    exists a sequence $a_1, a_2, \ldots$ in~$U$ such that
+    \begin{displaymath}
+        \lim_{i \to \infty} a_i = p \,,
+        \quad
+        \density^{\vdim}(\|V\|,a_i) \ge 1
+        \quad \text{for $i \in \natp$} \,.
+    \end{displaymath}
+    Suppose $0 < s < d$ and $i \in \natp$ satisfies $|a_i - p| < s$. Then
+    $0 < s - |a_i - p| < \dist(a_i, \R^{\adim} \without U)$ and
+    $\cball{a_i}{s - |a_i - p|} \subseteq \cball{p}{s}$. Applying~\cite[5.1(2)]{Allard1972}
+    at~$a_i$ as in the proof of~\ref{item:lt:mon:ratio}, we obtain
+    \begin{displaymath}
+        \unitmeasure{\vdim} ( s - |a_i - p| )^{\vdim}
+        \le \measureball{\|V\|}{\cball{a_i}{s - |a_i - p|}}
+        \le \measureball{\|V\|}{\cball{p}{s}} \,.
+    \end{displaymath}
+    Letting $i \to \infty$ we infer
+    \begin{equation}
+        \label{eq:lt:mon:closed}
+        \unitmeasure{\vdim} s^{\vdim} \le \measureball{\|V\|}{\cball{p}{s}}
+        \quad \text{for $0 < s < d$} \,.
+    \end{equation}
+    Hence $\density^{\vdim}(\|V\|,p) \ge 1$. Since
+    $\measureball{\|V\|}{\oball{p}{r}} = \lim_{s \to r-} \measureball{\|V\|}{\cball{p}{s}}$,
+    the second assertion follows from~\eqref{eq:lt:mon:closed}.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:mon:weak}]
+    Suppose $0 < \eta < 1$. Choose a function $f : \R \to \R$ of class~$\infty$ such that
+    \begin{equation}
+        \label{eq:lt:mon:cutoff}
+        f'(t) \le 0 \quad \text{for $t \in \R$} \,,
+        \quad
+        f(t) = 1 \quad \text{for $t \le 1 - \eta$} \,,
+        \quad
+        f(t) = 0 \quad \text{for $t \ge 1 - \eta/2$} \,.
+    \end{equation}
+    Then $0 \le f \le 1$. Define
+    \begin{displaymath}
+        I(\rho) = \textint{\oball{p}{r}}{} u(x) f( |x-p| / \rho ) \ud \|V\| x
+        \quad \text{for $0 < \rho \le r$} \,.
+    \end{displaymath}
+    For $0 < \rho \le r$ the integrand is continuous and vanishes outside the compact subset
+    $\cball{p}{(1-\eta/2)\rho}$ of~$\oball{p}{r}$. Since $f'$ is bounded, differentiation
+    under the integral sign and the dominated convergence theorem show that $I$~is continuous
+    on $\{ \rho : 0 < \rho \le r \}$, differentiable on $\{ \rho : 0 < \rho < r \}$, and
+    \begin{equation}
+        \label{eq:lt:mon:derivative}
+        \rho I'(\rho)
+        = - \textint{\oball{p}{r}}{} u(x) f'( |x-p| / \rho ) \rho^{-1} |x-p| \ud \|V\| x
+        \quad \text{for $0 < \rho < r$} \,.
+    \end{equation}
+
+    Fix $0 < \rho < r$. Define $c : \oball{p}{r} \to \R$ and $g : U \to \R^{\adim}$ by
+    \begin{gather*}
+        c(x) = f'( |x-p| / \rho ) \rho^{-1} |x-p|^{-1}
+        \quad \text{if $x \ne p$} \,,
+        \quad
+        c(p) = 0 \,,
+        \\
+        g(x) = f( |x-p| / \rho ) u(x) (x-p)
+        \quad \text{if $x \in \oball{p}{r}$} \,,
+        \\
+        g(x) = 0
+        \quad \text{if $x \in U \without \oball{p}{r}$} \,.
+    \end{gather*}
+    By~\eqref{eq:lt:mon:cutoff}, the function $[ x \mapsto f( |x-p| / \rho ) ]$ is of
+    class~$\infty$ on~$\R^{\adim}$, it equals~$1$ on $\oball{p}{(1-\eta)\rho}$, and it
+    vanishes outside $\cball{p}{(1-\eta/2)\rho}$. Hence $c$~is continuous, $c \le 0$, the
+    map~$g$ is of class~$1$ with compact support, and
+    \begin{multline*}
+        \uD g(x)
+        = u(x) c(x) \, [ w \mapsto (x-p) \bullet w ] \cdot (x-p)
+        \\
+        + f( |x-p| / \rho ) \, \uD u(x) \cdot (x-p)
+        + f( |x-p| / \rho ) u(x) \, \id{\R^{\adim}}
+        \quad \text{for $x \in \oball{p}{r}$} \,.
+    \end{multline*}
+    Using the identity $(\omega \cdot b) \bullet \project{T} = \omega( \project{T}(b) )$
+    of~\ref{st:notation}, the definition of the gradient, and
+    $\trace \project{T} = \vdim$, we compute
+    \begin{displaymath}
+        \uD g(x) \bullet \project{T}
+        = u(x) c(x) | \project{T}(x-p) |^2
+        + f( |x-p| / \rho ) \, \project{T}( \grad u(x) ) \bullet (x-p)
+        + \vdim f( |x-p| / \rho ) u(x)
+    \end{displaymath}
+    for $x \in \oball{p}{r}$ and $T \in \grass{\adim}{\vdim}$. Since
+    $| \project{T}(x-p) |^2 = |x-p|^2 - | \perpproject{T}(x-p) |^2$, we deduce from
+    \ref{lt:new-class-one} and~\eqref{eq:lt:mon:derivative} that
+    \begin{equation}
+        \label{eq:lt:mon:identity}
+        \begin{aligned}
+            \rho I'(\rho) - \vdim I(\rho)
+            &= - \textint{\oball{p}{r} \times \grass{\adim}{\vdim}}{}
+            u(x) c(x) | \perpproject{T}(x-p) |^2 \ud V(x,T)
+            \\
+            &\phantom{=}\ + \textint{\oball{p}{r} \times \grass{\adim}{\vdim}}{}
+            f( |x-p| / \rho ) \, \project{T}( \grad u(x) ) \bullet (x-p) \ud V(x,T) \,.
+        \end{aligned}
+    \end{equation}
+    The first term on the right, with its minus sign, is nonnegative because $u \ge 0$ and
+    $c \le 0$. Define
+    \begin{gather*}
+        \phi(x) = \textint{|x-p|}{\rho} s f(s/\rho) \ud \LM^1 s
+        \quad \text{for $x \in \oball{p}{r}$ with $|x-p| \le \rho$} \,,
+        \\
+        \phi(x) = 0
+        \quad \text{for $x \in \oball{p}{r}$ with $|x-p| > \rho$} \,.
+    \end{gather*}
+    By~\eqref{eq:lt:mon:cutoff}, we have $\phi \ge 0$, $\phi(x) = 0$ whenever
+    $|x-p| \ge (1-\eta/2)\rho$, and $\phi(x) = \phi(p) - |x-p|^2/2$ whenever
+    $|x-p| \le (1-\eta)\rho$. Hence $\phi \in \dspace{\oball{p}{r}}{\R}$ and
+    \begin{displaymath}
+        \grad \phi(x) = - f( |x-p| / \rho ) (x-p)
+        \quad \text{for $x \in \oball{p}{r}$} \,.
+    \end{displaymath}
+    The hypothesis on~$u$ applied with this~$\phi$ shows that the second integral
+    in~\eqref{eq:lt:mon:identity} is nonnegative. Therefore
+    $\rho I'(\rho) - \vdim I(\rho) \ge 0$ for $0 < \rho < r$, the function
+    $[ \rho \mapsto \rho^{-\vdim} I(\rho) ]$ is nondecreasing on $\{ \rho : 0 < \rho \le r \}$,
+    and, since $0 \le f \le 1$ and $u \ge 0$,
+    \begin{equation}
+        \label{eq:lt:mon:upper}
+        \rho^{-\vdim} I(\rho) \le r^{-\vdim} I(r)
+        \le r^{-\vdim} \textint{\oball{p}{r}}{} u \ud \|V\|
+        \quad \text{for $0 < \rho \le r$} \,.
+    \end{equation}
+    On the other hand, \eqref{eq:lt:mon:cutoff} and~\ref{item:lt:mon:mass} applied with
+    $(1-\eta)\rho$ in place of~$r$ yield
+    \begin{equation}
+        \label{eq:lt:mon:lower}
+        I(\rho)
+        \ge \textint{\cball{p}{(1-\eta)\rho}}{} u \ud \|V\|
+        \ge \unitmeasure{\vdim} (1-\eta)^{\vdim} \rho^{\vdim}
+        \inf \{ u(x) : x \in \cball{p}{\rho} \}
+        \quad \text{for $0 < \rho < r$} \,.
+    \end{equation}
+    Combining \eqref{eq:lt:mon:upper} and~\eqref{eq:lt:mon:lower}, letting $\rho \to 0+$,
+    and using the continuity of~$u$ at~$p$, we obtain
+    \begin{displaymath}
+        \unitmeasure{\vdim} (1-\eta)^{\vdim} u(p)
+        \le r^{-\vdim} \textint{\oball{p}{r}}{} u \ud \|V\| \,.
+    \end{displaymath}
+    Since $0 < \eta < 1$ is arbitrary, the conclusion follows.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:mon:mean}]
+    Suppose $\phi \in \dspace{\oball{p}{r}}{\R}$ and $\phi \ge 0$. Define
+    $g : U \to \R^{\adim}$ by $g(x) = \phi(x) \grad u(x)$ for $x \in \oball{p}{r}$ and
+    $g(x) = 0$ for $x \in U \without \oball{p}{r}$. Then $g$~is of class~$1$ with compact
+    support and
+    \begin{displaymath}
+        \uD g(x) = \uD \phi(x) \cdot \grad u(x) + \phi(x) \, \uD ( \grad u )(x)
+        \quad \text{for $x \in \oball{p}{r}$} \,.
+    \end{displaymath}
+    Since $( \uD \phi(x) \cdot \grad u(x) ) \bullet \project{T}
+    = \uD \phi(x) ( \project{T}( \grad u(x) ) )
+    = \project{T}( \grad u(x) ) \bullet \grad \phi(x)$, we infer
+    from~\ref{lt:new-class-one} and the hypothesis that
+    \begin{multline*}
+        \textint{\oball{p}{r} \times \grass{\adim}{\vdim}}{}
+        \project{T}( \grad u(x) ) \bullet \grad \phi(x) \ud V(x,T)
+        \\
+        = - \textint{\oball{p}{r} \times \grass{\adim}{\vdim}}{}
+        \phi(x) \, \uD ( \grad u )(x) \bullet \project{T} \ud V(x,T)
+        \le 0 \,.
+    \end{multline*}
+    Hence \ref{item:lt:mon:weak} applies.
+\end{proof}
+
+\begin{remark}
+    \label{lt:new-monotonicity-comments}
+    Items \ref{item:lt:mon:mass} and~\ref{item:lt:mon:mean}
+    of~\ref{lt:monotonicity} are \cite[(2.1), (2.2)]{OpenAI2026}; the quantity
+    $\trace( P_T D^2 u )$ of the manuscript is $\uD ( \grad u )(x) \bullet \project{T}$.
+    The manuscript proves the monotonicity of the mass ratio directly and refers for
+    comparison to Theorem~9 of W.~K.~Allard's \emph{Notes on the theory of varifolds}
+    (Ast\'erisque 154--155, 1987), which was not available for checking; the blueprint
+    uses~\cite[5.1(2)]{Allard1972}, which is formalised.
+
+    The last sentence of~\cite[Lemma~2.1]{OpenAI2026} asserts the mean value inequality ``for
+    continuous functions satisfying the corresponding weak subharmonicity inequality''. The
+    weak inequality involves $\project{T}( \grad u(x) )$, which is not defined for a function
+    that is merely continuous, and the manuscript does not state the inequality.
+    Item~\ref{item:lt:mon:weak} of~\ref{lt:monotonicity} is the version which its argument
+    proves. The only later application found in the manuscript is the one in the proof
+    of~\cite[Lemma~7.2]{OpenAI2026}; there $u$~is a function of class~$2$, and
+    \ref{item:lt:mon:mean} suffices.
+\end{remark}
+
+\subsection*{Geometry of the reference manifold}
+\addcontentsline{toc}{subsection}{Geometry of the reference manifold}
+
+\begin{miniremark}
+    The proofs of \ref{lt:curvedvariation} and~\ref{lt:jacobian} are computations with the
+    tangent projection field~$\Pi$ of the reference manifold, its relative differential, and
+    the differential of the nearest point projection. The manuscript performs them ``at a
+    point in tangent and normal frames whose respective connections vanish there''. The
+    blueprint avoids frames: the second fundamental form is expressed through
+    $\uD \Pi$ in~\ref{lt:new-projection-field}, the Codazzi equation is the symmetry
+    \ref{lt:new-codazzi} of the relative differential of~$\Xi$, and the differential of the
+    nearest point projection is computed in~\ref{lt:new-nearest} by differentiating the
+    relation $\Pi(\pi(q))(q - \pi(q)) = 0$. Lemma~\ref{lt:new-divergence} is the divergence
+    theorem on a submanifold of class~$2$, which the manuscript uses without proof.
+\end{miniremark}
+
+\begin{lemma}
+    \label{lt:new-projection-field}
+    Suppose $j \ge 2$ is an integer, $S$~is a $\vdim$~dimensional submanifold of class~$j$
+    of~$\R^{\adim}$, and $\Pi$, $\Xi$, $A$ are as in~\ref{st:manifold}.
+
+    Then the following five statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:lt:pf:class}
+        The map~$\Pi$ is of class~$j-1$. The maps $\Xi$, $\mathbf{h}(S,\cdot)$, and
+        $[ y \mapsto A(y,v) ]$ for $v \in \R^{\adim}$ are of class~$j-2$.
+    \item
+        \label{item:lt:pf:symmetric}
+        If $y \in S$ and $u \in \Tan(S,y)$, then $\uD \Pi(y) u$ is a symmetric endomorphism
+        of~$\R^{\adim}$ and
+        \begin{displaymath}
+            \Pi(y) \circ ( \uD \Pi(y) u ) \circ \Pi(y) = 0 \,,
+            \quad
+            ( \id{\R^{\adim}} - \Pi(y) ) \circ ( \uD \Pi(y) u ) \circ
+            ( \id{\R^{\adim}} - \Pi(y) ) = 0 \,.
+        \end{displaymath}
+    \item
+        \label{item:lt:pf:b}
+        If $y \in S$, $u \in \Tan(S,y)$, and $w \in \R^{\adim}$, then
+        \begin{displaymath}
+            ( \uD \Pi(y) u )(w) = \Xi(y)(u)(w) + A(y,w) u \,;
+        \end{displaymath}
+        in particular $\mathbf{b}(S,y)(u,v) = ( \uD \Pi(y) u )(v)$ for $v \in \Tan(S,y)$ and
+        $( \uD \Pi(y) u )(z) = A(y,z) u$ for $z \in \Nor(S,y)$.
+    \item
+        \label{item:lt:pf:A}
+        If $y \in S$ and $v \in \R^{\adim}$, then $A(y,v)$ is symmetric,
+        \begin{gather*}
+            A(y,v) = \Pi(y) \circ A(y,v) \circ \Pi(y) \,,
+            \quad
+            A(y,v) = A( y, v - \Pi(y) v ) \,,
+            \\
+            \| A(y,v) \| \le \| \Xi(y) \| \, | v - \Pi(y) v | \,,
+            \quad
+            \trace A(y,v) = \mathbf{h}(S,y) \bullet v \,,
+            \quad
+            | \mathbf{h}(S,y) | \le \vdim \| \Xi(y) \| \,.
+        \end{gather*}
+    \item
+        \label{item:lt:pf:h}
+        If $j \ge 3$, $y \in S$, $u \in \Tan(S,y)$, $v, w \in \R^{\adim}$, and
+        $e_1, \ldots, e_{\vdim}$ is an orthonormal basis of $\Tan(S,y)$, then
+        \begin{gather*}
+            ( \uD \Xi(y) u )(v)(w) = ( \uD \Xi(y) u )(w)(v) \,,
+            \\
+            ( \uD \Xi(y) u )(v)(w) = \Xi(y)(v) \bigl( ( \uD \Pi(y) u )(w) \bigr)
+            \quad \text{in case $w \in \Nor(S,y)$} \,,
+            \\
+            \uD \mathbf{h}(S,\cdot)(y) u
+            = \textsum{i=1}{\vdim} ( \uD \Xi(y) u )(e_i)(e_i) \,.
+        \end{gather*}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \sloppy
+    Suppose $(\varphi,\psi)$ is a chart of~$S$ with $\dmn \psi = G$; see~\ref{st:notation}.
+    Since $\varphi \circ \psi = \id{G}$, the map $\uD \psi(x)$ is univalent for $x \in G$.
+    Hence $\rho(x) = \transpose{\uD \psi(x)} \circ \uD \psi(x)$ is an automorphism
+    of~$\R^{\vdim}$, and $\uD \psi(x) \circ \rho(x)^{-1} \circ \transpose{\uD \psi(x)}$ is a
+    symmetric idempotent endomorphism of~$\R^{\adim}$ with image
+    $\im \uD \psi(x) = \Tan(S,\psi(x))$. Therefore
+    \begin{equation}
+        \label{eq:lt:pf:chart}
+        \Pi(\psi(x)) = \uD \psi(x) \circ \rho(x)^{-1} \circ \transpose{\uD \psi(x)}
+        \quad \text{for $x \in G$} \,.
+    \end{equation}
+    The right hand side is of class~$j-1$ in~$x$. Hence $\Pi$~is of class~$j-1$. The library
+    contains the corresponding statement as \rocq{allard_finite_tangent_projector} in
+    \file{Allard1972/theories/AllardFiniteTangentProjector.v}.
+
+    To prove~\ref{item:lt:pf:symmetric}, suppose $y \in S$ and $u \in \Tan(S,y)$. Since
+    $\Pi(x)$ is symmetric for $x \in S$, so is $\uD \Pi(y) u$. Differentiating the equation
+    $\Pi(x) \circ \Pi(x) = \Pi(x)$ for $x \in S$ at~$y$ in the direction~$u$ we get
+    \begin{equation}
+        \label{eq:lt:pf:idempotent}
+        ( \uD \Pi(y) u ) \circ \Pi(y) + \Pi(y) \circ ( \uD \Pi(y) u ) = \uD \Pi(y) u \,.
+    \end{equation}
+    Composing~\eqref{eq:lt:pf:idempotent} on both sides with~$\Pi(y)$ gives
+    $2 \, \Pi(y) \circ ( \uD \Pi(y) u ) \circ \Pi(y) = \Pi(y) \circ ( \uD \Pi(y) u ) \circ
+    \Pi(y)$. Composing it on both sides with $\id{\R^{\adim}} - \Pi(y)$ gives the second
+    equation of~\ref{item:lt:pf:symmetric}.
+
+    Next, suppose $y \in S$ and $u, v \in \Tan(S,y)$ and $c \in \R^{\adim}$. The map
+    $g : S \to \R^{\adim}$ given by $g(x) = c - \Pi(x) c$ is of class~$1$, satisfies
+    $g(x) \in \Nor(S,x)$ for $x \in S$, and $\uD g(y)(u) = - ( \uD \Pi(y) u )(c)$. Since
+    $\uD \Pi(y) u$ is symmetric and $\mathbf{b}(S,y)(v,u) \in \Nor(S,y)$, we infer from
+    \ref{st:manifold}\eqref{eq:st:allard-b} that
+    \begin{displaymath}
+        ( \uD \Pi(y) u )(v) \bullet c
+        = - v \bullet \uD g(y)(u)
+        = \mathbf{b}(S,y)(v,u) \bullet ( c - \Pi(y) c )
+        = \mathbf{b}(S,y)(v,u) \bullet c \,.
+    \end{displaymath}
+    Since $c$~is arbitrary and $\mathbf{b}(S,y)$ is symmetric,
+    \begin{equation}
+        \label{eq:lt:pf:tangent}
+        ( \uD \Pi(y) u )(v) = \mathbf{b}(S,y)(u,v)
+        \quad \text{for $y \in S$ and $u, v \in \Tan(S,y)$} \,.
+    \end{equation}
+
+    To prove~\ref{item:lt:pf:A}, suppose $y \in S$ and $u, v, w \in \R^{\adim}$. By the
+    definitions \ref{st:manifold}\eqref{eq:st:Xi} and \ref{st:manifold}\eqref{eq:st:A} and the
+    symmetry of~$\mathbf{b}(S,y)$,
+    \begin{gather*}
+        A(y,v) u \bullet w = \Xi(y)(u)(w) \bullet v = \Xi(y)(w)(u) \bullet v
+        = A(y,v) w \bullet u \,,
+        \\
+        A(y,v) u \bullet w = A(y,v) ( \Pi(y) u ) \bullet \Pi(y) w \,.
+    \end{gather*}
+    Hence $A(y,v)$ is symmetric and $A(y,v) = \Pi(y) \circ A(y,v) \circ \Pi(y)$. Since
+    $\Xi(y)(u)(w) \in \Nor(S,y)$, we have
+    $\Xi(y)(u)(w) \bullet v = \Xi(y)(u)(w) \bullet ( v - \Pi(y) v )$; this yields
+    $A(y,v) = A(y, v - \Pi(y) v)$ and the estimate of $\| A(y,v) \|$. Let
+    $e_1, \ldots, e_{\vdim}$ be an orthonormal basis of~$\Tan(S,y)$. If
+    $g : S \to \R^{\adim}$ is of class~$1$ and $g(x) \in \Nor(S,x)$ for $x \in S$, then
+    \cite[2.5(2)]{Allard1972} and \ref{st:manifold}\eqref{eq:st:allard-b} give
+    \begin{displaymath}
+        - g(y) \bullet \mathbf{h}(S,y)
+        = ( \uD g(y) \circ \Pi(y) ) \bullet \Pi(y)
+        = \textsum{i=1}{\vdim} e_i \bullet \uD g(y)(e_i)
+        = - \textsum{i=1}{\vdim} \mathbf{b}(S,y)(e_i,e_i) \bullet g(y) \,.
+    \end{displaymath}
+    Applying this with $g(x) = c - \Pi(x) c$ for $c \in \R^{\adim}$ and recalling
+    $\mathbf{h}(S,y) \in \Nor(S,y)$, we obtain
+    \begin{equation}
+        \label{eq:lt:pf:mean}
+        \mathbf{h}(S,y) = \textsum{i=1}{\vdim} \mathbf{b}(S,y)(e_i,e_i)
+        = \textsum{i=1}{\vdim} \Xi(y)(e_i)(e_i) \,.
+    \end{equation}
+    Since $A(y,v) = \Pi(y) \circ A(y,v) \circ \Pi(y)$, we conclude
+    $\trace A(y,v) = \textsum{i=1}{\vdim} A(y,v) e_i \bullet e_i
+    = \mathbf{h}(S,y) \bullet v$ and $| \mathbf{h}(S,y) | \le \vdim \| \Xi(y) \|$.
+
+    To prove~\ref{item:lt:pf:b}, suppose $y \in S$, $u \in \Tan(S,y)$, and
+    $w \in \R^{\adim}$. Set $w_1 = \Pi(y) w$ and $w_2 = w - w_1$. Then
+    $( \uD \Pi(y) u )(w_1) = \mathbf{b}(S,y)(u,w_1) = \Xi(y)(u)(w)$
+    by~\eqref{eq:lt:pf:tangent}. By~\ref{item:lt:pf:symmetric}, the vector
+    $( \uD \Pi(y) u )(w_2)$ belongs to~$\Tan(S,y)$, and for $a \in \Tan(S,y)$ we compute,
+    using the symmetry of $\uD \Pi(y) u$, \eqref{eq:lt:pf:tangent}, and~\ref{item:lt:pf:A},
+    \begin{displaymath}
+        ( \uD \Pi(y) u )(w_2) \bullet a
+        = w_2 \bullet \mathbf{b}(S,y)(u,a)
+        = \Xi(y)(u)(a) \bullet w
+        = A(y,w) u \bullet a \,.
+    \end{displaymath}
+    Since $A(y,w) u \in \Tan(S,y)$, we get $( \uD \Pi(y) u )(w_2) = A(y,w) u$,
+    and~\ref{item:lt:pf:b} follows. The library contains the definition of the second
+    fundamental form of a submanifold of class~$2$ and its existence as
+    \rocq{is_local_second_fundamental_form} and
+    \rocq{allard_2_5_1_local_second_fundamental_form} in
+    \file{Allard1972/theories/AllardFiniteSecondFundamentalForm.v}, and the relation between
+    the mean curvature vector and the tangent projector as
+    \rocq{allard_2_5_2_mean_curvature_from_projector} in
+    \file{Allard1972/theories/AllardFiniteMeanCurvatureProjector.v}.
+
+    To complete the proof of~\ref{item:lt:pf:class}, let $(\varphi,\psi)$ and~$\rho$ be as
+    in the first paragraph. For $x \in G$ and $u, v \in \R^{\adim}$ we have
+    $\Pi(\psi(x)) u = \uD \psi(x) ( \rho(x)^{-1} ( \transpose{\uD \psi(x)}(u) ) )$
+    by~\eqref{eq:lt:pf:chart}; hence \eqref{eq:lt:pf:tangent} and the chain rule
+    of~\ref{st:notation} yield
+    \begin{displaymath}
+        \Xi(\psi(x))(u)(v)
+        = \bigl( \uD ( \Pi \circ \psi )(x) \bigl( \rho(x)^{-1} ( \transpose{\uD \psi(x)}(u) )
+        \bigr) \bigr) \bigl( \Pi(\psi(x)) v \bigr) \,.
+    \end{displaymath}
+    The right hand side is of class~$j-2$ in~$x$. Hence $\Xi$~is of class~$j-2$. By
+    \ref{st:manifold}\eqref{eq:st:A} and~\eqref{eq:lt:pf:mean}, the values $A(y,v)$ and
+    $\mathbf{h}(S,y)$ are images of~$\Xi(y)$ under linear maps which do not depend on~$y$;
+    for $\mathbf{h}(S,y)$ this map is
+    $[ \xi \mapsto \textsum{i=1}{\adim} \xi(\varepsilon_i)(\varepsilon_i) ]$, where
+    $\varepsilon_1, \ldots, \varepsilon_{\adim}$ is any orthonormal basis of~$\R^{\adim}$,
+    because $\textsum{i=1}{\adim} \Xi(y)(\varepsilon_i)(\varepsilon_i) \bullet v
+    = \trace A(y,v)$ for $v \in \R^{\adim}$. Consequently these maps are of class~$j-2$.
+
+    To prove~\ref{item:lt:pf:h}, suppose $j \ge 3$, and $y$, $u$, $v$, $w$,
+    $e_1, \ldots, e_{\vdim}$ are as in~\ref{item:lt:pf:h}. The first equation follows by
+    differentiating $\Xi(x)(v)(w) = \Xi(x)(w)(v)$ for $x \in S$. Since
+    $\Xi(x)(v)( w - \Pi(x) w ) = 0$ for $x \in S$, differentiation at~$y$ in the
+    direction~$u$ gives
+    \begin{displaymath}
+        ( \uD \Xi(y) u )(v)( w - \Pi(y) w ) - \Xi(y)(v) \bigl( ( \uD \Pi(y) u )(w) \bigr) = 0 \,,
+    \end{displaymath}
+    which is the second equation in case $w \in \Nor(S,y)$. Choose
+    $\varepsilon_1, \ldots, \varepsilon_{\adim}$ to be an orthonormal basis of~$\R^{\adim}$
+    with $\varepsilon_i = e_i$ for $i = 1, \ldots, \vdim$. Then
+    $\varepsilon_i \in \Nor(S,y)$ and $\Xi(y)(\varepsilon_i) = 0$ for
+    $i = \vdim + 1, \ldots, \adim$. Differentiating
+    $\mathbf{h}(S,x) = \textsum{i=1}{\adim} \Xi(x)(\varepsilon_i)(\varepsilon_i)$ for
+    $x \in S$ and applying the second equation to the summands with $i > \vdim$, we obtain
+    \begin{displaymath}
+        \uD \mathbf{h}(S,\cdot)(y) u
+        = \textsum{i=1}{\vdim} ( \uD \Xi(y) u )(e_i)(e_i)
+        + \textsum{i=\vdim+1}{\adim}
+        \Xi(y)(\varepsilon_i) \bigl( ( \uD \Pi(y) u )(\varepsilon_i) \bigr) \,,
+    \end{displaymath}
+    and the second sum vanishes.
+\end{proof}
+
+\begin{lemma}
+    \label{lt:new-codazzi}
+    Suppose $S$~is a $\vdim$~dimensional submanifold of class~$3$ of~$\R^{\adim}$, $\Xi$~is as
+    in~\ref{st:manifold}, $y \in S$, $u, v, w \in \Tan(S,y)$, and $z \in \Nor(S,y)$.
+
+    Then
+    \begin{displaymath}
+        ( \uD \Xi(y) u )(v)(w) \bullet z = ( \uD \Xi(y) v )(u)(w) \bullet z \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Let $(\varphi,\psi)$ be a chart of~$S$ at~$y$ with $\dmn \psi = G$ and set
+    $x = \varphi(y)$. Since $\Pi(\psi(t)) ( \uD \psi(t) b ) = \uD \psi(t) b$ for
+    $t \in G$ and $b \in \R^{\vdim}$, differentiation with respect to~$t$ in the
+    direction $a \in \R^{\vdim}$ and \ref{lt:new-projection-field}\ref{item:lt:pf:b} yield
+    \begin{equation}
+        \label{eq:lt:cod:second}
+        \Xi(\psi(t)) ( \uD \psi(t) a )( \uD \psi(t) b )
+        = \uD^2 \psi(t)(a,b) - \Pi(\psi(t)) \bigl( \uD^2 \psi(t)(a,b) \bigr)
+    \end{equation}
+    for $t \in G$ and $a, b \in \R^{\vdim}$.
+    Both sides of~\eqref{eq:lt:cod:second} are of class~$1$ in~$t$. We differentiate
+    at~$x$ in the direction $c \in \R^{\vdim}$ and take the inner product with~$z$. Since
+    $\Pi(y) z = 0$ and $\Pi(y)$ is symmetric, we obtain
+    \begin{multline}
+        \label{eq:lt:cod:third}
+        \bigl( \uD \Xi(y) ( \uD \psi(x) c ) \bigr)( \uD \psi(x) a )( \uD \psi(x) b ) \bullet z
+        + \Xi(y) \bigl( \uD^2 \psi(x)(c,a) \bigr)( \uD \psi(x) b ) \bullet z
+        \\
+        + \Xi(y)( \uD \psi(x) a ) \bigl( \uD^2 \psi(x)(c,b) \bigr) \bullet z
+        = \uD^3 \psi(x)(c,a,b) \bullet z
+        - \bigl( \uD \Pi(y) ( \uD \psi(x) c ) \bigr) \bigl( \uD^2 \psi(x)(a,b) \bigr) \bullet z
+    \end{multline}
+    for $a, b, c \in \R^{\vdim}$. By the symmetry of $\uD \Pi(y) ( \uD \psi(x) c )$,
+    by~\ref{lt:new-projection-field}\ref{item:lt:pf:b}, and
+    by~\ref{st:manifold}\eqref{eq:st:A},
+    \begin{multline*}
+        \bigl( \uD \Pi(y) ( \uD \psi(x) c ) \bigr) \bigl( \uD^2 \psi(x)(a,b) \bigr) \bullet z
+        = \uD^2 \psi(x)(a,b) \bullet A(y,z) ( \uD \psi(x) c )
+        \\
+        = \Xi(y)( \uD \psi(x) c ) \bigl( \uD^2 \psi(x)(a,b) \bigr) \bullet z \,.
+    \end{multline*}
+    Using also the symmetry of~$\Xi(y)$, we rewrite~\eqref{eq:lt:cod:third} as
+    \begin{multline*}
+        \bigl( \uD \Xi(y) ( \uD \psi(x) c ) \bigr)( \uD \psi(x) a )( \uD \psi(x) b ) \bullet z
+        = \uD^3 \psi(x)(c,a,b) \bullet z
+        \\
+        - \Xi(y)( \uD \psi(x) c ) \bigl( \uD^2 \psi(x)(a,b) \bigr) \bullet z
+        - \Xi(y)( \uD \psi(x) b ) \bigl( \uD^2 \psi(x)(c,a) \bigr) \bullet z
+        \\
+        - \Xi(y)( \uD \psi(x) a ) \bigl( \uD^2 \psi(x)(c,b) \bigr) \bullet z \,.
+    \end{multline*}
+    Since $\uD^2 \psi(x)$ and $\uD^3 \psi(x)$ are symmetric
+    by~\cite[3.1.11]{Federer1969}, the right hand side is invariant under all permutations
+    of $(a,b,c)$. Since $\uD \psi(x)$ maps~$\R^{\vdim}$ onto $\Tan(S,y)$, the conclusion
+    follows.
+\end{proof}
+
+\begin{lemma}
+    \label{lt:new-shape}
+    Suppose $P \in \grass{\adim}{\vdim}$, $A \in \Hom(\R^{\adim},\R^{\adim})$ is symmetric,
+    $A = \project{P} \circ A \circ \project{P}$, and $\| A \| \le 1/2$.
+
+    Then $\id{\R^{\adim}} - A$ is an automorphism of~$\R^{\adim}$, and its inverse
+    $R = ( \id{\R^{\adim}} - A )^{-1}$ satisfies:
+    \begin{gather}
+        \text{$R$ is symmetric} \,,
+        \quad
+        R \circ \project{P} = \project{P} \circ R \,,
+        \quad
+        R(v) = v \quad \text{for $v \in \R^{\adim}$ with $\project{P}(v) = 0$} \,,
+        \label{eq:lt:sh:structure}
+        \\
+        \| \id{\R^{\adim}} - A \| \le 3/2 \,,
+        \quad
+        \| R \| \le 2 \,,
+        \quad
+        \| R - \id{\R^{\adim}} \| \le 2 \| A \| \,,
+        \label{eq:lt:sh:norms}
+        \\
+        2^{-\vdim} \le \det ( \id{\R^{\adim}} - A ) \le 2^{\vdim} \,,
+        \quad
+        | \det ( \id{\R^{\adim}} - A ) - 1 + \trace A | \le 2^{\vdim} \| A \|^2 \,.
+        \label{eq:lt:sh:det}
+    \end{gather}
+\end{lemma}
+
+\begin{proof}
+    Since $| w - A w | \ge |w| - \| A \| \, |w| \ge |w|/2$ for $w \in \R^{\adim}$, the
+    endomorphism $\id{\R^{\adim}} - A$ is univalent, hence an automorphism, and
+    $\| R \| \le 2$. Clearly $\| \id{\R^{\adim}} - A \| \le 3/2$. Since
+    $R - \id{\R^{\adim}} = R \circ A$, we get $\| R - \id{\R^{\adim}} \| \le 2 \| A \|$. The
+    inverse of a symmetric automorphism is symmetric. Since
+    $A \circ \project{P} = A = \project{P} \circ A$, the map $\id{\R^{\adim}} - A$ commutes
+    with~$\project{P}$, and so does~$R$. If $\project{P}(v) = 0$, then $A v = 0$, hence
+    $( \id{\R^{\adim}} - A ) v = v$ and $R(v) = v$.
+
+    Applying~\cite[1.7.3]{Federer1969} to the symmetric bilinear function
+    $[ (u,w) \mapsto A u \bullet w ]$ on $P \times P$ we obtain an orthonormal basis
+    $e_1, \ldots, e_{\vdim}$ of~$P$ such that $A e_i \bullet e_j = 0$ whenever $i \ne j$.
+    Since $\im A \subseteq P$, there are numbers $a_1, \ldots, a_{\vdim}$ with
+    $A e_i = a_i e_i$ and $| a_i | \le \| A \|$ for $i = 1, \ldots, \vdim$. We complete
+    $e_1, \ldots, e_{\vdim}$ to an orthonormal basis $e_1, \ldots, e_{\adim}$
+    of~$\R^{\adim}$; then $A e_i = 0$ for $i > \vdim$. Evaluating
+    $\extpower{\adim} ( \id{\R^{\adim}} - A )$ on $e_1 \wedge \cdots \wedge e_{\adim}$ we get,
+    by~\cite[1.3.4, 1.4.5]{Federer1969},
+    \begin{displaymath}
+        \det ( \id{\R^{\adim}} - A ) = \textstyle\prod_{i=1}^{\vdim} ( 1 - a_i ) \,,
+        \quad
+        \trace A = \textsum{i=1}{\vdim} a_i \,.
+    \end{displaymath}
+    Set $t = \| A \| \le 1/2$. Then
+    $2^{-\vdim} \le (1-t)^{\vdim} \le \prod_{i=1}^{\vdim} ( 1 - a_i ) \le (1+t)^{\vdim}
+    \le 2^{\vdim}$. Expanding the product we find
+    \begin{displaymath}
+        \textstyle\prod_{i=1}^{\vdim} ( 1 - a_i ) - 1 + \textsum{i=1}{\vdim} a_i
+        = \textstyle\sum_{I} \prod_{i \in I} ( - a_i ) \,,
+    \end{displaymath}
+    where the sum extends over all subsets~$I$ of $\{ 1, \ldots, \vdim \}$ with at least
+    two elements. There are at most $2^{\vdim}$ such subsets and each product has absolute
+    value at most~$t^2$, because $t \le 1$. This proves~\eqref{eq:lt:sh:det}.
+\end{proof}
+
+\begin{lemma}
+    \label{lt:new-nearest}
+    Suppose~\ref{st:setting}.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:lt:np:normal}
+        If $q \in \Omega$, then $q - \pi(q) \in \Nor(S,\pi(q))$.
+    \item
+        \label{item:lt:np:class}
+        The map~$\pi$ is of class~$J-1$.
+    \item
+        \label{item:lt:np:differential}
+        If $q \in \Omega$, then
+        \begin{displaymath}
+            \uD \pi(q) = \bigl( \id{\R^{\adim}} - A( \pi(q), q - \pi(q) ) \bigr)^{-1} \circ
+            \Pi(\pi(q)) \,,
+            \quad
+            \| \uD \pi(q) \| \le 2 \,.
+        \end{displaymath}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:lt:np:normal}]
+    \sloppy
+    Suppose $q \in \Omega$ and set $y = \pi(q)$. Since
+    $\npp{\Clos{S}}( y + ( q - y ) ) = y$, we have $q - y \in \Nor(\Clos{S},y)$
+    by~\cite[4.8(2)]{Federer1959}. Since $S \subseteq \Clos{S}$, we have
+    $\Tan(S,y) \subseteq \Tan(\Clos{S},y)$ and $\Nor(\Clos{S},y) \subseteq \Nor(S,y)$. The
+    library contains~\cite[4.8(2)]{Federer1959} as
+    \rocq{federer1959_4_8_2_nearest_displacements} in
+    \file{Federer1959/theories/NearestPointNormal.v}.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:np:class}]
+    \sloppy
+    Suppose $q_0 \in \Omega$ and set $y_0 = \pi(q_0)$ and $z_0 = q_0 - y_0$. Let
+    $(\varphi,\psi)$ be a chart of~$S$ at~$y_0$ with $\dmn \psi = G$ and
+    $\dmn \varphi = W$, and set $x_0 = \varphi(y_0)$. Choose
+    $\nu_0 \in \orthinj{\adim}{\adim-\vdim}$ with $\im \nu_0 = \Nor(S,y_0)$ and define
+    \begin{displaymath}
+        N(x) = ( \id{\R^{\adim}} - \Pi(\psi(x)) ) \circ \nu_0
+        \in \Hom( \R^{\adim-\vdim}, \R^{\adim} )
+        \quad \text{for $x \in G$} \,.
+    \end{displaymath}
+    By~\ref{lt:new-projection-field}\ref{item:lt:pf:class}, the map~$N$ is of
+    class~$J-1$. Since $N(x_0) = \nu_0$ is univalent, the set
+    \begin{displaymath}
+        H = G \cap \{ x : \text{$N(x)$ is univalent} \}
+    \end{displaymath}
+    is an open neighbourhood of~$x_0$, and $\im N(x) = \Nor(S,\psi(x))$ for $x \in H$,
+    because $\im N(x) \subseteq \Nor(S,\psi(x))$ and both spaces have dimension
+    $\adim - \vdim$. Define
+    \begin{displaymath}
+        \Phi : H \times \R^{\adim-\vdim} \to \R^{\adim} \,,
+        \quad
+        \Phi(x,w) = \psi(x) + N(x) w \,.
+    \end{displaymath}
+    Then $\Phi$~is of class~$J-1$ and
+    \begin{equation}
+        \label{eq:lt:np:DPhi}
+        \uD \Phi(x,w)(a,c) = \uD \psi(x) a + ( \uD N(x) a ) w + N(x) c
+    \end{equation}
+    for $(x,w) \in H \times \R^{\adim-\vdim}$ and
+    $(a,c) \in \R^{\vdim} \times \R^{\adim-\vdim}$.
+
+    We claim that $\uD \Phi(x,w)$ is univalent whenever $(x,w) \in H \times \R^{\adim-\vdim}$
+    and $\varkappa | N(x) w | < 1$. Suppose $\uD \Phi(x,w)(a,c) = 0$ and set $y = \psi(x)$,
+    $u = \uD \psi(x) a \in \Tan(S,y)$, and $z = N(x) w \in \Nor(S,y)$. Differentiating the
+    equation $\Pi(\psi(t)) \circ N(t) = 0$ for $t \in H$ at~$x$ in the direction~$a$
+    and using~\ref{lt:new-projection-field}\ref{item:lt:pf:b} we get
+    \begin{displaymath}
+        \Pi(y) \bigl( ( \uD N(x) a ) w \bigr) = - ( \uD \Pi(y) u )(z) = - A(y,z) u \,.
+    \end{displaymath}
+    Applying~$\Pi(y)$ to~\eqref{eq:lt:np:DPhi} and noting $\Pi(y) \circ N(x) = 0$ we infer
+    $u - A(y,z) u = 0$. Since
+    $| A(y,z) u | \le \varkappa |z| \, |u|$
+    by~\ref{lt:new-projection-field}\ref{item:lt:pf:A}
+    and~\ref{st:setting}\eqref{eq:st:curvature}, this implies $u = 0$. Hence $a = 0$, because
+    $\uD \psi(x)$ is univalent, then $N(x) c = 0$ by~\eqref{eq:lt:np:DPhi}, and $c = 0$.
+
+    Set $w_0 = \transpose{\nu_0}(z_0)$. Since $z_0 \in \Nor(S,y_0) = \im \nu_0$
+    by~\ref{item:lt:np:normal}, we have $N(x_0) w_0 = z_0$ and $\Phi(x_0,w_0) = q_0$.
+    Since $\varkappa |z_0| \le 1/2$ by~\ref{st:setting}\eqref{eq:st:thin}, the linear map
+    $\uD \Phi(x_0,w_0)$ is univalent, hence an isomorphism. By~\cite[3.1.1]{Federer1969}
+    there exists an open neighbourhood~$O$ of $(x_0,w_0)$ in $H \times \R^{\adim-\vdim}$
+    such that $\Phi | O$ is univalent, $\Phi \lIm O \rIm$ is open, $\uD \Phi(x,w)$ is an
+    isomorphism for $(x,w) \in O$, and $( \Phi | O )^{-1}$ is of class~$1$ with
+    \begin{displaymath}
+        \uD ( \Phi | O )^{-1}(q)
+        = \bigl( \uD \Phi( ( \Phi | O )^{-1}(q) ) \bigr)^{-1}
+        \quad \text{for $q \in \Phi \lIm O \rIm$} \,.
+    \end{displaymath}
+    Since $\uD \Phi$ is of class~$J-2$ and inversion of automorphisms of~$\R^{\adim}$ is of
+    class~$\infty$, this formula shows inductively that $( \Phi | O )^{-1}$ is of
+    class~$i$ for $i = 1, \ldots, J-1$.
+
+    The map~$\pi$ is continuous by~\cite[4.8(4)]{Federer1959} applied to the closed
+    set~$\Clos{S}$; in the library this is
+    \rocq{federer1959_4_8_4_nearest_point_continuous} in
+    \file{Federer1959/theories/NearestPointContinuity.v}. The set
+    $\psi \lIm H \rIm = S \cap W \cap \varphi^{-1} \lIm H \rIm$ is relatively open in~$S$.
+    Hence $\Omega \cap \pi^{-1} \lIm \psi \lIm H \rIm \rIm$ is an open neighbourhood
+    of~$q_0$, on which we define the continuous map~$\theta$ with values in
+    $H \times \R^{\adim-\vdim}$ by
+    \begin{displaymath}
+        \theta(q) = \bigl( x ,\
+        ( \transpose{N(x)} \circ N(x) )^{-1} ( \transpose{N(x)} ( q - \pi(q) ) ) \bigr) \,,
+        \quad \text{where $x = \varphi(\pi(q))$} \,.
+    \end{displaymath}
+    Since $N(x) \circ ( \transpose{N(x)} \circ N(x) )^{-1} \circ \transpose{N(x)}$ is the
+    orthogonal projection onto $\im N(x) = \Nor(S,\pi(q))$, we infer
+    from~\ref{item:lt:np:normal} that
+    \begin{displaymath}
+        \Phi(\theta(q)) = \pi(q) + ( q - \pi(q) ) = q
+        \quad \text{for $q \in \dmn \theta$} \,.
+    \end{displaymath}
+    Since $\theta(q_0) = (x_0,w_0)$, the set $\theta^{-1} \lIm O \rIm$ is an open
+    neighbourhood of~$q_0$, and $\theta(q) = ( \Phi | O )^{-1}(q)$ for
+    $q \in \theta^{-1} \lIm O \rIm$. Hence $\theta | \theta^{-1} \lIm O \rIm$ is of
+    class~$J-1$. Denoting by~$\theta_1$ the first component of~$\theta$, we have
+    \begin{equation}
+        \label{eq:lt:np:local}
+        \pi(q) = \psi( \theta_1(q) )
+        \quad \text{for $q \in \theta^{-1} \lIm O \rIm$} \,,
+    \end{equation}
+    and $\pi$~is of class~$J-1$ in a neighbourhood of~$q_0$.
+
+    For a submanifold~$M$ of class~$2$ with bounded curvature the library contains the
+    statement that $\npp{M}$ is of class~$1$ on the set of points whose distance from~$M$
+    is less than the reach of~$M$ and less than the reciprocal of the bound of the
+    curvature, as \rocq{mk2_height_nearest_class_one} in
+    \file{Kolasinski2026hor/theories/HeightNearestClass.v}; this set may be smaller
+    than~$\Omega$ in case the reach of~$S$ is small. The local statement
+    \rocq{mk2_height_normal_graph_class_one} in
+    \file{Kolasinski2026hor/theories/HeightNormalGraphClass.v} concerns a continuous
+    section of the normal bundle of a submanifold of class~$2$ which inverts the addition
+    map, in the region where the curvature times the length of the normal vector is less
+    than~$1$; it is the form of the argument needed here, for class~$1$ only.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:np:differential}]
+    \sloppy
+    Suppose $q \in \Omega$ and $c \in \R^{\adim}$. Set $y = \pi(q)$, $z = q - y$, and
+    $h = \uD \pi(q) c$. By~\eqref{eq:lt:np:local} and~\ref{st:notation}, we have
+    $h \in \Tan(S,y)$ and $\uD ( \Pi \circ \pi )(q) c = \uD \Pi(y) h$.
+    By~\ref{item:lt:np:normal}, the map
+    $[ p \mapsto \Pi(\pi(p)) ( p - \pi(p) ) ]$ vanishes on~$\Omega$.
+    Differentiating it at~$q$ in the direction~$c$ and using
+    \ref{lt:new-projection-field}\ref{item:lt:pf:b} and $\Pi(y) h = h$ we obtain
+    \begin{displaymath}
+        0 = ( \uD \Pi(y) h )(z) + \Pi(y) ( c - h ) = A(y,z) h + \Pi(y) c - h \,.
+    \end{displaymath}
+    By~\ref{lt:new-projection-field}\ref{item:lt:pf:A},
+    \ref{st:setting}\eqref{eq:st:curvature}, and~\ref{st:setting}\eqref{eq:st:thin}, the
+    endomorphism $A(y,z)$ satisfies the hypotheses of~\ref{lt:new-shape} with
+    $P = \Tan(S,y)$. Hence
+    $h = ( \id{\R^{\adim}} - A(y,z) )^{-1} ( \Pi(y) c )$ and $|h| \le 2 |c|$
+    by~\ref{lt:new-shape}\eqref{eq:lt:sh:norms}.
+
+    For closed submanifolds of positive reach this formula
+    is~\cite[4.3]{Kolasinski2026a}. The library contains the corresponding statement on the
+    differential of the normal displacement, under the hypotheses of
+    \rocq{mk2_height_nearest_class_one}, as
+    \rocq{mk2_4_4_normal_displacement_differential} in
+    \file{Kolasinski2026hor/theories/HeightDisplacementDifferential.v}.
+\end{proof}
+
+\begin{lemma}
+    \label{lt:new-divergence}
+    Suppose $S$~is a $\vdim$~dimensional submanifold of class~$2$ of~$\R^{\adim}$, $\Pi$~is
+    as in~\ref{st:manifold}, $X : \R^{\adim} \to \R^{\adim}$ is of class~$1$,
+    $X(y) \in \Tan(S,y)$ for $y \in S$, and the set
+    $K = \Clos{( S \cap \{ y : X(y) \ne 0 \} )}$ is a compact subset of~$S$.
+
+    Then
+    \begin{displaymath}
+        \textint{S}{} \uD X(y) \bullet \Pi(y) \ud \HM^{\vdim} y = 0 \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    First, we treat the special case in which there is a chart $(\varphi,\psi)$ of~$S$ with
+    $\dmn \psi = G$ and $K \subseteq \im \psi$. Set
+    $\rho(x) = \transpose{\uD \psi(x)} \circ \uD \psi(x)$ and
+    \begin{displaymath}
+        \varpi(x) = ( \det \rho(x) )^{1/2} \,,
+        \quad
+        \xi(x) = \rho(x)^{-1} \bigl( \transpose{\uD \psi(x)} ( X(\psi(x)) ) \bigr)
+        \quad \text{for $x \in G$} \,.
+    \end{displaymath}
+    Then $\varpi : G \to \R$ and $\xi : G \to \R^{\vdim}$ are of class~$1$, $\varpi > 0$, and
+    $\spt \xi \subseteq \varphi \lIm K \rIm$ is a compact subset of~$G$. Since
+    $X(\psi(x)) \in \Tan(S,\psi(x))$, we deduce
+    from~\ref{lt:new-projection-field}\eqref{eq:lt:pf:chart} that
+    \begin{equation}
+        \label{eq:lt:div:xi}
+        X(\psi(x)) = \uD \psi(x) ( \xi(x) )
+        \quad \text{for $x \in G$} \,.
+    \end{equation}
+    Fix $x \in G$, set $y = \psi(x)$ and
+    $\sigma = \rho(x)^{-1} \circ \transpose{\uD \psi(x)} \in \Hom(\R^{\adim},\R^{\vdim})$,
+    so that $\sigma \circ \uD \psi(x) = \id{\R^{\vdim}}$ and
+    $\uD \psi(x) \circ \sigma = \Pi(y)$. Differentiating~\eqref{eq:lt:div:xi} we get
+    \begin{displaymath}
+        \uD X(y) ( \uD \psi(x) a )
+        = \uD^2 \psi(x)( a, \xi(x) ) + \uD \psi(x) ( \uD \xi(x) a )
+        \quad \text{for $a \in \R^{\vdim}$} \,.
+    \end{displaymath}
+    Since $\trace ( f \circ g ) = \trace ( g \circ f )$ whenever
+    $f \in \Hom(\R^{\vdim},\R^{\adim})$ and $g \in \Hom(\R^{\adim},\R^{\vdim})$,
+    see~\cite[1.4.5]{Federer1969}, and since $\uD^2 \psi(x)$ is symmetric, we infer
+    \begin{equation}
+        \label{eq:lt:div:trace}
+        \uD X(y) \bullet \Pi(y)
+        = \trace ( \sigma \circ \uD X(y) \circ \uD \psi(x) )
+        = \trace \uD \xi(x)
+        + \trace \bigl( \sigma \circ \uD^2 \psi(x)( \xi(x), \cdot ) \bigr) \,,
+    \end{equation}
+    where $\uD^2 \psi(x)(b,\cdot) \in \Hom(\R^{\vdim},\R^{\adim})$ denotes the map
+    $[ a \mapsto \uD^2 \psi(x)(b,a) ]$ for $b \in \R^{\vdim}$. For $b \in \R^{\vdim}$ we have
+    \begin{displaymath}
+        \uD \rho(x) b
+        = \transpose{ \uD^2 \psi(x)(b,\cdot) } \circ \uD \psi(x)
+        + \transpose{\uD \psi(x)} \circ \uD^2 \psi(x)(b,\cdot) \,.
+    \end{displaymath}
+    The two summands are adjoint to each other and $\rho(x)^{-1}$ is symmetric; hence
+    \begin{displaymath}
+        \trace \bigl( \rho(x)^{-1} \circ \uD \rho(x) b \bigr)
+        = 2 \trace \bigl( \sigma \circ \uD^2 \psi(x)(b,\cdot) \bigr) \,.
+    \end{displaymath}
+    Since $\det ( \rho(x) + t \eta ) = \det \rho(x) \cdot \det ( \id{\R^{\vdim}}
+    + t \rho(x)^{-1} \circ \eta )$ for $t \in \R$ and symmetric
+    $\eta \in \Hom(\R^{\vdim},\R^{\vdim})$, the formula for $\det ( \id{\R^{\vdim}} + t f )$
+    of~\cite[1.4.5]{Federer1969} gives
+    \begin{displaymath}
+        \uD \varpi(x) b
+        = \tfrac12 \varpi(x) \trace \bigl( \rho(x)^{-1} \circ \uD \rho(x) b \bigr)
+        = \varpi(x) \trace \bigl( \sigma \circ \uD^2 \psi(x)(b,\cdot) \bigr)
+        \quad \text{for $b \in \R^{\vdim}$} \,.
+    \end{displaymath}
+    Combining this with~\eqref{eq:lt:div:trace} we arrive at
+    \begin{equation}
+        \label{eq:lt:div:euclid}
+        \varpi(x) \, \uD X(\psi(x)) \bullet \Pi(\psi(x))
+        = \varpi(x) \trace \uD \xi(x) + \uD \varpi(x) ( \xi(x) )
+        = \trace \uD ( \varpi \xi )(x)
+        \quad \text{for $x \in G$} \,.
+    \end{equation}
+    Set $C = \varphi \lIm K \rIm$. The map $\psi | C$ is univalent and Lipschitzian, and
+    $\| \extpower{\vdim} \uD \psi(x) \| = \varpi(x)$ for $x \in G$
+    by~\cite[1.7.6]{Federer1969}. If $y \in S \without K$, then $X$~vanishes on a
+    neighbourhood of~$y$ in~$S$ and $\uD X(y) \circ \Pi(y) = 0$
+    by~\cite[3.1.22]{Federer1969}. Therefore \cite[3.2.20]{Federer1969}, applied with $W$,
+    $f$, $m$ replaced by $C$, $\psi | C$, $\vdim$ and combined
+    with~\cite[3.2.16, 2.10.35]{Federer1969}, and~\eqref{eq:lt:div:euclid} yield
+    \begin{displaymath}
+        \textint{S}{} \uD X(y) \bullet \Pi(y) \ud \HM^{\vdim} y
+        = \textint{C}{} \varpi(x) \, \uD X(\psi(x)) \bullet \Pi(\psi(x)) \ud \LM^{\vdim} x
+        = \textint{G}{} \trace \uD ( \varpi \xi ) \ud \LM^{\vdim} \,.
+    \end{displaymath}
+    The last integral vanishes, because $\varpi \xi$ is of class~$1$ with compact support
+    in~$G$; this follows from Fubini's theorem~\cite[2.6.2]{Federer1969} and the fundamental
+    theorem of calculus applied to each summand of
+    $\trace \uD ( \varpi \xi ) = \textsum{i=1}{\vdim} \uD_i ( \varpi \xi )_i$, the function
+    $\varpi \xi$ being extended by zero to~$\R^{\vdim}$.
+
+    In the general case, we choose for each $y \in K$ a chart $(\varphi,\psi)$ of~$S$
+    at~$y$. Since $K$~is compact, there exist $\mu \in \natp$ and charts
+    $(\varphi_1,\psi_1), \ldots, (\varphi_\mu,\psi_\mu)$ of~$S$ such that
+    $K \subseteq \bigcup_{i=1}^{\mu} \dmn \varphi_i$. By~\cite[3.1.13]{Federer1969} there
+    exist functions $\chi_i \in \dspace{\dmn \varphi_i}{\R}$ for $i = 1, \ldots, \mu$ such
+    that $\textsum{i=1}{\mu} \chi_i(y) = 1$ for $y \in K$; we extend them by zero
+    to~$\R^{\adim}$. For $i = 1, \ldots, \mu$ the map $\chi_i X$ is of class~$1$, tangent
+    to~$S$ along~$S$, and
+    $\Clos{( S \cap \{ y : \chi_i(y) X(y) \ne 0 \} )} \subseteq K \cap \spt \chi_i$ is a
+    compact subset of $S \cap \dmn \varphi_i = \im \psi_i$. Since
+    $X | S = \textsum{i=1}{\mu} ( \chi_i X ) | S$, the differentials relative to~$S$ satisfy
+    $\uD X(y) \circ \Pi(y) = \textsum{i=1}{\mu} \uD ( \chi_i X )(y) \circ \Pi(y)$ for
+    $y \in S$, and the general case follows from the special case applied to
+    $\chi_1 X, \ldots, \chi_\mu X$.
+\end{proof}
+
+\subsection*{First variation in normal coordinates}
+\addcontentsline{toc}{subsection}{First variation in normal coordinates}
+
+\begin{miniremark}
+    Lemma~\ref{lt:new-tilt} collects the algebraic facts on the tensors $B$ and~$e$ stated
+    in~\cite[(2.4)]{OpenAI2026} and before it. Lemma~\ref{lt:curvedvariation}
+    is~\cite[Lemma~2.2]{OpenAI2026}. Its proof tests the stationarity of~$V$ with the lift
+    $\bar{X}(q) = ( \id{\R^{\adim}} - A(\pi(q),q-\pi(q)) ) X(\pi(q))$ of a tangent vector
+    field~$X$ of~$S$; this is the unique vector field on~$\Omega$ with values tangent to~$S$
+    at~$\pi(q)$ which $\uD \pi(q)$ maps onto $X(\pi(q))$. The pointwise computation of
+    $\uD \bar{X}(q) \bullet \project{T}$ is separated as~\ref{lt:new-lift}. With
+    $P = \Tan(S,\pi(q))$, the differential $\uD \bar{X}(q)$ is decomposed into four blocks
+    relative to $\R^{\adim} = P \oplus \Nor(S,\pi(q))$. The block from normal to normal
+    vectors vanishes. The trace of the tangential block is the divergence of~$X$ along~$S$
+    up to a term which the Codazzi equation~\ref{lt:new-codazzi} identifies with the
+    derivative of the mean curvature vector, and up to terms of second order in the height.
+    The two mixed blocks enter only through the sum of one of them and the adjoint of the
+    other, which is of first order in the height, and they are paired with
+    $\perpproject{P} \circ \project{T} \circ \project{P}$, whose norm is at most
+    $e(q,T)^{1/2}$. The integration uses \ref{lt:new-class-one},
+    \ref{st:setting}\eqref{eq:st:proper}, and the divergence
+    theorem~\ref{lt:new-divergence}.
+\end{miniremark}
+
+\begin{lemma}
+    \label{lt:new-tilt}
+    Suppose $P, T \in \grass{\adim}{\vdim}$ and
+    \begin{displaymath}
+        B = \project{P} \circ \perpproject{T} \circ \project{P} \,,
+        \quad
+        e = \project{P} \bullet \perpproject{T} \,,
+        \quad
+        M = \perpproject{P} \circ \project{T} \circ \project{P} \,.
+    \end{displaymath}
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:lt:tilt:B}
+        The endomorphism~$B$ is symmetric,
+        $B = \project{P} \circ B = B \circ \project{P}$,
+        $\project{P} \circ \project{T} \circ \project{P} = \project{P} - B$, and
+        $0 \le B u \bullet u = | \perpproject{T} ( \project{P} u ) |^2 \le | \project{P} u |^2$
+        for $u \in \R^{\adim}$.
+    \item
+        \label{item:lt:tilt:basis}
+        There exist an orthonormal basis $e_1, \ldots, e_{\adim}$ of~$\R^{\adim}$ and
+        numbers $b_1, \ldots, b_{\vdim}$ such that $e_1, \ldots, e_{\vdim} \in P$,
+        \begin{gather*}
+            0 \le b_i \le 1 \,,
+            \quad
+            B e_i = b_i e_i
+            \quad \text{for $i = 1, \ldots, \vdim$} \,,
+            \quad
+            B e_i = 0
+            \quad \text{for $i = \vdim+1, \ldots, \adim$} \,,
+            \\
+            \det ( \id{\R^{\adim}} - B ) = \textstyle\prod_{i=1}^{\vdim} ( 1 - b_i ) \,,
+            \quad
+            \trace B = \textsum{i=1}{\vdim} b_i \,,
+            \quad
+            \trace ( B \circ B ) = \textsum{i=1}{\vdim} b_i^2 \,.
+        \end{gather*}
+    \item
+        \label{item:lt:tilt:e}
+        There holds
+        \begin{displaymath}
+            e = \trace B = \perpproject{P} \bullet \project{T}
+            = \tfrac12 | \project{P} - \project{T} |^2 \,,
+            \quad
+            0 \le e \le \inf \{ \vdim, \adim - \vdim \} \,,
+            \quad
+            \trace ( B \circ B ) \le \inf \{ e, e^2 \} \,,
+        \end{displaymath}
+        and $| \trace ( Y \circ B ) | \le \| Y \| \, e$ for
+        $Y \in \Hom(\R^{\adim},\R^{\adim})$.
+    \item
+        \label{item:lt:tilt:mixed}
+        There holds $\transpose{M} \circ M = B - B \circ B$,
+        $| M a |^2 \le B a \bullet a$ for $a \in \R^{\adim}$, and
+        $| M |^2 = \trace ( B - B \circ B ) \le e$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Since $\project{P}$ and $\perpproject{T}$ are symmetric and idempotent, $B$~is symmetric,
+    $B = \project{P} \circ B = B \circ \project{P}$, and
+    $B u \bullet u = \perpproject{T} ( \project{P} u ) \bullet \project{P} u
+    = | \perpproject{T} ( \project{P} u ) |^2 \le | \project{P} u |^2$ for
+    $u \in \R^{\adim}$. Moreover,
+    $\project{P} \circ \project{T} \circ \project{P}
+    = \project{P} \circ ( \id{\R^{\adim}} - \perpproject{T} ) \circ \project{P}
+    = \project{P} - B$. This proves~\ref{item:lt:tilt:B}.
+
+    Applying~\cite[1.7.3]{Federer1969} to the symmetric bilinear function
+    $[ (u,w) \mapsto B u \bullet w ]$ on $P \times P$ we obtain an orthonormal basis
+    $e_1, \ldots, e_{\vdim}$ of~$P$ with $B e_i \bullet e_j = 0$ whenever $i \ne j$. Since
+    $\im B \subseteq P$, we get $B e_i = b_i e_i$ with $b_i = B e_i \bullet e_i$, and
+    $0 \le b_i \le 1$ by~\ref{item:lt:tilt:B}. We complete $e_1, \ldots, e_{\vdim}$ to an
+    orthonormal basis $e_1, \ldots, e_{\adim}$ of~$\R^{\adim}$; then
+    $\project{P} e_i = 0$ and $B e_i = 0$ for $i > \vdim$. The formulae for the determinant
+    and the traces follow from~\cite[1.3.4, 1.4.5]{Federer1969} as in the proof
+    of~\ref{lt:new-shape}. This proves~\ref{item:lt:tilt:basis}.
+
+    Since $\trace ( f \circ g ) = \trace ( g \circ f )$ for
+    $f, g \in \Hom(\R^{\adim},\R^{\adim})$,
+    \begin{gather*}
+        e = \trace ( \project{P} \circ \perpproject{T} )
+        = \trace ( \project{P} \circ \perpproject{T} \circ \project{P} ) = \trace B \,,
+        \\
+        \perpproject{P} \bullet \project{T}
+        = \trace \project{T} - \trace ( \project{P} \circ \project{T} )
+        = \vdim - \trace \project{P} + \trace ( \project{P} \circ \perpproject{T} ) = e \,,
+    \end{gather*}
+    and $| \project{P} - \project{T} |^2 = 2 \, \project{P} \bullet \perpproject{T}$
+    by~\cite[8.9(1)]{Allard1972}. With the basis of~\ref{item:lt:tilt:basis} we have
+    $e = \textsum{i=1}{\vdim} b_i$, hence $0 \le e \le \vdim$ and
+    $\trace ( B \circ B ) = \textsum{i=1}{\vdim} b_i^2
+    \le \sup \{ b_1, \ldots, b_{\vdim} \} \, e \le \inf \{ e, e^2 \}$. Furthermore,
+    \begin{displaymath}
+        e = \perpproject{P} \bullet \project{T}
+        = \trace ( \perpproject{P} \circ \project{T} \circ \perpproject{P} )
+        = \textsum{i=\vdim+1}{\adim} | \project{T} e_i |^2 \le \adim - \vdim \,,
+        \quad
+        \trace ( Y \circ B ) = \textsum{i=1}{\vdim} b_i \, Y e_i \bullet e_i
+    \end{displaymath}
+    for $Y \in \Hom(\R^{\adim},\R^{\adim})$. This proves~\ref{item:lt:tilt:e}.
+
+    Since $\transpose{M} = \project{P} \circ \project{T} \circ \perpproject{P}$, we compute
+    with the help of~\ref{item:lt:tilt:B}
+    \begin{displaymath}
+        \transpose{M} \circ M
+        = \project{P} \circ \project{T} \circ ( \id{\R^{\adim}} - \project{P} ) \circ
+        \project{T} \circ \project{P}
+        = ( \project{P} - B ) - ( \project{P} - B ) \circ ( \project{P} - B )
+        = B - B \circ B \,.
+    \end{displaymath}
+    Hence $| M a |^2 = B a \bullet a - | B a |^2 \le B a \bullet a$ for
+    $a \in \R^{\adim}$ and $| M |^2 = \trace ( \transpose{M} \circ M )
+    = \trace ( B - B \circ B ) \le e$.
+\end{proof}
+
+\begin{lemma}
+    \label{lt:new-lift}
+    Suppose~\ref{st:setting}, $X : \R^{\adim} \to \R^{\adim}$ is of class~$1$,
+    $X(y) \in \Tan(S,y)$ for $y \in S$, and $\bar{X} : \Omega \to \R^{\adim}$ is defined by
+    \begin{displaymath}
+        \bar{X}(q) = X(\pi(q)) - A( \pi(q), q - \pi(q) ) \bigl( X(\pi(q)) \bigr)
+        \quad \text{for $q \in \Omega$} \,.
+    \end{displaymath}
+
+    Then $\bar{X}$~is of class~$1$. Moreover, if $q \in \Omega$,
+    $T \in \grass{\adim}{\vdim}$, $y = \pi(q)$, $z = q - \pi(q)$, and
+    $G = \Pi(y) \circ \uD X(y) \circ \Pi(y)$, then
+    \begin{multline}
+        \label{eq:lt:lift:main}
+        \bigl| \uD \bar{X}(q) \bullet \project{T} - \uD X(y) \bullet \Pi(y)
+        + B(q,T) \bullet G + z \bullet \uD \mathbf{h}(S,\cdot)(y)( X(y) ) \bigr|
+        \\
+        \le 4 \varkappa |z| \, e(q,T) \, \| G \|
+        + \bigl( 2 \vdim \varkappa^3 |z|^2
+        + 6 \vdim^{1/2} \varkappa^2 e(q,T)^{1/2} |z| \bigr) | X(y) | \,,
+    \end{multline}
+    and the left hand side of~\eqref{eq:lt:lift:main} equals zero in case $S$~is flat.
+\end{lemma}
+
+\begin{proof}
+    By \ref{st:manifold}\eqref{eq:st:A},
+    \begin{equation}
+        \label{eq:lt:lift:scalar}
+        \bar{X}(p) \bullet w
+        = X(\pi(p)) \bullet w - \Xi(\pi(p)) \bigl( X(\pi(p)) \bigr)(w) \bullet ( p - \pi(p) )
+        \quad \text{for $p \in \Omega$ and $w \in \R^{\adim}$} \,.
+    \end{equation}
+    Since $\pi$~is of class~$1$ by~\ref{lt:new-nearest}\ref{item:lt:np:class} and $\Xi$~is
+    of class~$1$ by~\ref{lt:new-projection-field}\ref{item:lt:pf:class}, the map~$\bar{X}$
+    is of class~$1$.
+
+    Fix $q$, $T$, $y$, $z$, $G$ as in the statement and set
+    \begin{displaymath}
+        P = \Tan(S,y) \,,
+        \quad
+        R = ( \id{\R^{\adim}} - A(y,z) )^{-1} \,,
+        \quad
+        Y = \uD \bar{X}(q) \,,
+        \quad
+        M = \perpproject{P} \circ \project{T} \circ \project{P} \,,
+    \end{displaymath}
+    so that $\Pi(y) = \project{P}$ and $B(q,T)$, $e(q,T)$, $M$ are related to $P$ and~$T$
+    as in~\ref{lt:new-tilt}. By~\ref{lt:new-nearest}\ref{item:lt:np:normal} we have
+    $z \in \Nor(S,y)$. By~\ref{lt:new-projection-field}\ref{item:lt:pf:A},
+    \ref{st:setting}\eqref{eq:st:curvature}, and~\ref{st:setting}\eqref{eq:st:thin}, the
+    endomorphism $A(y,z)$ satisfies the hypotheses of~\ref{lt:new-shape}; hence
+    \begin{equation}
+        \label{eq:lt:lift:R}
+        \| A(y,z) \| \le \| \Xi(y) \| \, |z| \,,
+        \quad
+        \| \id{\R^{\adim}} - A(y,z) \| \le 3/2 \,,
+        \quad
+        \| R \| \le 2 \,,
+        \quad
+        \| R - \id{\R^{\adim}} \| \le 2 \| \Xi(y) \| \, |z| \,,
+    \end{equation}
+    the automorphism~$R$ commutes with~$\project{P}$, and
+    $\uD \pi(q) = R \circ \project{P}$
+    by~\ref{lt:new-nearest}\ref{item:lt:np:differential}. Define
+    $K \in \Hom(\R^{\adim},\R^{\adim})$ by
+    \begin{equation}
+        \label{eq:lt:lift:K}
+        K(c) \bullet w = \bigl( \uD \Xi(y) ( \project{P} c ) \bigr) ( X(y) )(w) \bullet z
+        \quad \text{for $c, w \in \R^{\adim}$} \,;
+    \end{equation}
+    then $K = K \circ \project{P}$ and
+    $\| K \| \le \| \uD \Xi(y) \| \, |z| \, | X(y) |$.
+
+    Suppose $c, w \in \R^{\adim}$ and set $h = \uD \pi(q) c = R ( \project{P} c ) \in P$.
+    Differentiating~\eqref{eq:lt:lift:scalar} at~$q$ in the direction~$c$ and using the chain
+    rule of~\ref{st:notation} we obtain
+    \begin{displaymath}
+        Y c \bullet w
+        = \uD X(y) h \bullet w
+        - ( \uD \Xi(y) h )( X(y) )(w) \bullet z
+        - \Xi(y) ( \uD X(y) h )(w) \bullet z
+        - \Xi(y) ( X(y) )(w) \bullet ( c - h ) \,.
+    \end{displaymath}
+    By \ref{st:manifold}\eqref{eq:st:A},
+    \ref{lt:new-projection-field}\ref{item:lt:pf:A}, and~\eqref{eq:lt:lift:K}, the last
+    three terms equal $- K(h) \bullet w$, $- A(y,z) ( \uD X(y) h ) \bullet w$, and
+    $- A( y, \perpproject{P} c ) ( X(y) ) \bullet w$. Hence
+    \begin{equation}
+        \label{eq:lt:lift:DX}
+        Y c = \uD X(y) h - K(h) - A(y,z) ( \uD X(y) h ) - A( y, \perpproject{P} c )( X(y) )
+        \quad \text{for $c \in \R^{\adim}$, where $h = R ( \project{P} c )$} \,.
+    \end{equation}
+    In particular, since $\im A(y,v) \subseteq P$ for $v \in \R^{\adim}$,
+    \begin{gather}
+        Y v = - A(y,v) ( X(y) ) \in P
+        \quad \text{for $v \in \Nor(S,y)$} \,,
+        \label{eq:lt:lift:normal}
+        \\
+        Y a = \uD X(y) ( R a ) - K( R a ) - A(y,z) ( \uD X(y) ( R a ) )
+        \quad \text{for $a \in P$} \,.
+        \label{eq:lt:lift:tangent}
+    \end{gather}
+
+    Next, we decompose $Y \bullet \project{T} = \trace ( Y \circ \project{T} )$. Since
+    $\project{P} \circ \project{T} \circ \project{P} = \project{P} - B(q,T)$
+    by~\ref{lt:new-tilt}\ref{item:lt:tilt:B} and
+    $\transpose{M} = \project{P} \circ \project{T} \circ \perpproject{P}$,
+    \begin{displaymath}
+        \project{T} = \project{P} - B(q,T) + M + \transpose{M}
+        + \perpproject{P} \circ \project{T} \circ \perpproject{P} \,.
+    \end{displaymath}
+    By~\eqref{eq:lt:lift:normal}, we have $\perpproject{P} \circ Y \circ \perpproject{P} = 0$,
+    hence $\trace ( Y \circ \perpproject{P} \circ \project{T} \circ \perpproject{P} ) = 0$.
+    Since $M = \perpproject{P} \circ M \circ \project{P}$, we have
+    \begin{multline*}
+        \trace ( Y \circ M ) + \trace ( Y \circ \transpose{M} )
+        = \trace ( \project{P} \circ Y \circ \perpproject{P} \circ M )
+        + \trace ( \project{P} \circ \transpose{Y} \circ \perpproject{P} \circ M )
+        \\
+        = \bigl( \perpproject{P} \circ ( Y + \transpose{Y} ) \circ \project{P} \bigr)
+        \bullet M \,.
+    \end{multline*}
+    Therefore
+    \begin{equation}
+        \label{eq:lt:lift:split}
+        Y \bullet \project{T}
+        = \trace ( \project{P} \circ Y \circ \project{P} )
+        - \trace ( \project{P} \circ Y \circ \project{P} \circ B(q,T) )
+        + \bigl( \perpproject{P} \circ ( Y + \transpose{Y} ) \circ \project{P} \bigr)
+        \bullet M \,.
+    \end{equation}
+
+    To compute the tangential block, we note that
+    $A(y,z) = A(y,z) \circ \project{P}$ and $\project{P} \circ K = \project{P} \circ K \circ
+    \project{P}$, and infer from~\eqref{eq:lt:lift:tangent} that
+    \begin{equation}
+        \label{eq:lt:lift:hh}
+        \project{P} \circ Y \circ \project{P}
+        = ( \id{\R^{\adim}} - A(y,z) ) \circ G \circ R - \project{P} \circ K \circ R \,.
+    \end{equation}
+    Here we used that $G = \project{P} \circ G \circ \project{P}$ and that $R$ commutes
+    with~$\project{P}$. Since $R \circ ( \id{\R^{\adim}} - A(y,z) ) = \id{\R^{\adim}}$,
+    \begin{equation}
+        \label{eq:lt:lift:divergence}
+        \trace \bigl( ( \id{\R^{\adim}} - A(y,z) ) \circ G \circ R \bigr)
+        = \trace G = \uD X(y) \bullet \Pi(y) \,.
+    \end{equation}
+    Let $e_1, \ldots, e_{\vdim}$ be an orthonormal basis of~$P$.
+    By~\eqref{eq:lt:lift:K}, \ref{lt:new-codazzi} applied with $u$, $v$, $w$ replaced by
+    $e_i$, $X(y)$, $e_i$, and~\ref{lt:new-projection-field}\ref{item:lt:pf:h},
+    \begin{equation}
+        \label{eq:lt:lift:codazzi}
+        \begin{aligned}
+            \trace ( \project{P} \circ K )
+            &= \textsum{i=1}{\vdim} ( \uD \Xi(y) e_i )( X(y) )(e_i) \bullet z
+            \\
+            &= \textsum{i=1}{\vdim} ( \uD \Xi(y) X(y) )(e_i)(e_i) \bullet z
+            = z \bullet \uD \mathbf{h}(S,\cdot)(y)( X(y) ) \,.
+        \end{aligned}
+    \end{equation}
+    Since $\project{P} \circ K \circ ( R - \id{\R^{\adim}} )$ vanishes on $\Nor(S,y)$ and
+    maps into~$P$, its trace has absolute value at most $\vdim$~times its norm; hence
+    \eqref{eq:lt:lift:R} yields
+    \begin{equation}
+        \label{eq:lt:lift:K-error}
+        | \trace ( \project{P} \circ K \circ R ) - \trace ( \project{P} \circ K ) |
+        \le 2 \vdim \, \| \Xi(y) \| \, \| \uD \Xi(y) \| \, |z|^2 | X(y) | \,.
+    \end{equation}
+    Moreover, $( \id{\R^{\adim}} - A(y,z) ) \circ G \circ R - G
+    = - A(y,z) \circ G \circ R + G \circ ( R - \id{\R^{\adim}} )$ has norm at most
+    $4 \| \Xi(y) \| \, |z| \, \| G \|$ by~\eqref{eq:lt:lift:R}. Since
+    $\trace ( G \circ B(q,T) ) = B(q,T) \bullet G$, we deduce
+    from~\eqref{eq:lt:lift:hh} and~\ref{lt:new-tilt}\ref{item:lt:tilt:e} that
+    \begin{multline}
+        \label{eq:lt:lift:B-error}
+        | \trace ( \project{P} \circ Y \circ \project{P} \circ B(q,T) ) - B(q,T) \bullet G |
+        \\
+        \le 4 \| \Xi(y) \| \, |z| \, e(q,T) \, \| G \|
+        + 2 \| \uD \Xi(y) \| \, |z| \, | X(y) | \, e(q,T) \,.
+    \end{multline}
+
+    To estimate the mixed blocks, suppose $a \in P$ and $v \in \Nor(S,y)$. Differentiating
+    the equation $X(x) = \Pi(x) X(x)$ for $x \in S$ at~$y$ in the direction $h \in P$ and
+    using~\ref{lt:new-projection-field}\ref{item:lt:pf:b} we find
+    \begin{displaymath}
+        \perpproject{P} ( \uD X(y) h ) = ( \uD \Pi(y) h )( X(y) ) = \Xi(y)(h)( X(y) ) \,.
+    \end{displaymath}
+    By~\eqref{eq:lt:lift:K}, the second equation
+    of~\ref{lt:new-projection-field}\ref{item:lt:pf:h},
+    \ref{lt:new-projection-field}\ref{item:lt:pf:b}, and two applications
+    of~\ref{st:manifold}\eqref{eq:st:A},
+    \begin{multline*}
+        K(h) \bullet v
+        = \Xi(y)( X(y) ) \bigl( A(y,v) h \bigr) \bullet z
+        = A(y,z) ( X(y) ) \bullet A(y,v) h
+        \\
+        = \Xi(y)(h) \bigl( A(y,z) ( X(y) ) \bigr) \bullet v
+        \quad \text{for $h \in P$} \,.
+    \end{multline*}
+    Hence \eqref{eq:lt:lift:tangent} and~\eqref{eq:lt:lift:normal} give
+    \begin{gather*}
+        Y a \bullet v = \Xi(y)( R a ) \bigl( X(y) - A(y,z) ( X(y) ) \bigr) \bullet v \,,
+        \quad
+        a \bullet Y v = - \Xi(y)(a)( X(y) ) \bullet v \,,
+        \\
+        ( Y + \transpose{Y} ) a \bullet v
+        = \Xi(y)( R a - a ) \bigl( X(y) - A(y,z) ( X(y) ) \bigr) \bullet v
+        - \Xi(y)(a) \bigl( A(y,z) ( X(y) ) \bigr) \bullet v \,.
+    \end{gather*}
+    By~\eqref{eq:lt:lift:R}, the norm of
+    $\perpproject{P} \circ ( Y + \transpose{Y} ) \circ \project{P}$ is at most
+    $4 \| \Xi(y) \|^2 |z| \, | X(y) |$. Since this map vanishes on $\Nor(S,y)$, we infer
+    from~\ref{st:notation} and~\ref{lt:new-tilt}\ref{item:lt:tilt:mixed} that
+    \begin{equation}
+        \label{eq:lt:lift:mixed}
+        \bigl| \bigl( \perpproject{P} \circ ( Y + \transpose{Y} ) \circ \project{P} \bigr)
+        \bullet M \bigr|
+        \le 4 \vdim^{1/2} \| \Xi(y) \|^2 |z| \, | X(y) | \, e(q,T)^{1/2} \,.
+    \end{equation}
+
+    Combining \eqref{eq:lt:lift:split}--\eqref{eq:lt:lift:mixed} we conclude that the left
+    hand side of~\eqref{eq:lt:lift:main} does not exceed
+    \begin{multline*}
+        4 \| \Xi(y) \| \, |z| \, e(q,T) \, \| G \|
+        + \bigl( 2 \vdim \| \Xi(y) \| \, \| \uD \Xi(y) \| \, |z|^2
+        \\
+        + 2 \| \uD \Xi(y) \| \, |z| \, e(q,T)
+        + 4 \vdim^{1/2} \| \Xi(y) \|^2 |z| \, e(q,T)^{1/2} \bigr) | X(y) | \,.
+    \end{multline*}
+    If $S$~is flat, then $\Xi(x) = 0$ for $x \in S$, hence $\uD \Xi(y) = 0$ and this bound
+    equals zero. In general, \ref{st:setting}\eqref{eq:st:curvature} and the inequality
+    $e(q,T) \le \vdim^{1/2} e(q,T)^{1/2}$, which holds
+    by~\ref{lt:new-tilt}\ref{item:lt:tilt:e}, yield~\eqref{eq:lt:lift:main}.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~2.2]{OpenAI2026}}]
+    \label{lt:curvedvariation}
+    Suppose~\ref{st:setting}, $\lambda$~is as in~\ref{st:curved}, $M$~is as
+    in~\ref{st:measures}, $X : \R^{\adim} \to \R^{\adim}$ is of class~$1$,
+    $X(y) \in \Tan(S,y)$ for $y \in S$, the set
+    $K = \Clos{( S \cap \{ y : X(y) \ne 0 \} )}$ is a compact subset of~$S$, and
+    \begin{gather*}
+        d(y) = \uD X(y) \bullet \Pi(y) \,,
+        \quad
+        G(y) = \Pi(y) \circ \uD X(y) \circ \Pi(y) \,,
+        \\
+        \eta(y) = \bigl\| ( \id{\R^{\adim}} - \Pi(y) ) \circ \uD \mathbf{h}(S,\cdot)(y) \circ
+        \Pi(y) \bigr\|
+    \end{gather*}
+    for $y \in S$.
+
+    Then $d \in \ccspace{S}$ and the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:lt:cv:main}
+        There holds
+        \begin{multline*}
+            \bigl| M(d) - \textint{}{} B(q,T) \bullet G(\pi(q)) \ud V(q,T) \bigr|
+            \le \textint{}{} \bigl( 4 \varkappa | q - \pi(q) | \, e(q,T) \, \| G(\pi(q)) \|
+            \\
+            + \bigl( \eta(\pi(q)) | q - \pi(q) | + 2 \vdim \varkappa^3 | q - \pi(q) |^2
+            + 6 \vdim^{1/2} \varkappa^2 e(q,T)^{1/2} | q - \pi(q) | \bigr)
+            | X(\pi(q)) | \bigr) \ud V(q,T) \,.
+        \end{multline*}
+    \item
+        \label{item:lt:cv:flat}
+        If $S$~is flat, then
+        $M(d) = \textint{}{} B(q,T) \bullet G(\pi(q)) \ud V(q,T)$.
+    \item
+        \label{item:lt:cv:scaled}
+        If $0 < l < \infty$, $0 \le t < \infty$, and $| q - \pi(q) | \le t$ whenever
+        $q \in \spt \|V\|$ and $\pi(q) \in K$, then
+        \begin{multline*}
+            \bigl| M(d) - \textint{}{} B(q,T) \bullet G(\pi(q)) \ud V(q,T) \bigr|
+            \\
+            \le c \, ( l + t ) \textint{}{} ( e(q,T) + \lambda(q) )
+            \bigl( \| G(\pi(q)) \| + l^{-1} | X(\pi(q)) | \bigr) \ud V(q,T) \,,
+        \end{multline*}
+        where $c = \sup \bigl\{ 4 \varkappa ,
+        \tfrac12 + 2 \vdim \varkappa^3 + 3 \vdim^{1/2} \varkappa^2 \bigr\}$ depends only on
+        $\vdim$ and~$\varkappa$.
+    \end{enumerate}
+    All integrals are extended over $\Omega \times \grass{\adim}{\vdim}$. Their integrands
+    are continuous and vanish at all $(q,T)$ with $\pi(q) \notin K$; since
+    $\spt \|V\| \cap \pi^{-1} \lIm K \rIm$ is compact, the integrals are finite.
+\end{lemma}
+
+\begin{proof}
+    The functions $d$, $G$, and~$\eta$ are continuous
+    by~\ref{lt:new-projection-field}\ref{item:lt:pf:class}. If $y \in S \without K$, then
+    $X$~vanishes on a neighbourhood of~$y$ in~$S$, hence $\uD X(y) \circ \Pi(y) = 0$
+    by~\cite[3.1.22]{Federer1969}, and $d(y) = 0$, $G(y) = 0$. Therefore
+    $\spt d \subseteq K$ and $d \in \ccspace{S}$. By~\ref{st:setting}\eqref{eq:st:proper},
+    the set
+    \begin{displaymath}
+        C = \spt \|V\| \cap \pi^{-1} \lIm K \rIm
+    \end{displaymath}
+    is a compact subset of~$\Omega$. Since $\spt V \subseteq \spt \|V\| \times
+    \grass{\adim}{\vdim}$ and $X(\pi(q)) = 0$, $G(\pi(q)) = 0$ for
+    $q \in \Omega \without \pi^{-1} \lIm K \rIm$, the integrands
+    in~\ref{item:lt:cv:main}--\ref{item:lt:cv:scaled} are continuous, vanish at all $(q,T)$
+    with $\pi(q) \notin K$, and are bounded on $C \times \grass{\adim}{\vdim}$; hence the
+    integrals are finite.
+
+    Let $\bar{X}$ be as in~\ref{lt:new-lift}. Choose $\chi \in \dspace{\Omega}{\R}$ such that
+    $\chi(q) = 1$ for $q$ in a neighbourhood of~$C$; such a function exists
+    by~\cite[3.1.13]{Federer1969}. Then $\chi \bar{X}$, extended by zero, is a map of
+    class~$1$ with compact support in~$\Omega$, and \ref{lt:new-class-one}
+    and~\ref{st:setting}\eqref{eq:st:varifold} yield
+    \begin{equation}
+        \label{eq:lt:cv:stationary}
+        \textint{}{} \uD ( \chi \bar{X} )(q) \bullet \project{T} \ud V(q,T) = 0 \,.
+    \end{equation}
+    We claim that
+    \begin{equation}
+        \label{eq:lt:cv:cutoff}
+        \uD ( \chi \bar{X} )(q) = \uD \bar{X}(q)
+        \quad \text{for $q \in \spt \|V\|$} \,,
+        \quad
+        \uD \bar{X}(q) = 0
+        \quad \text{for $q \in \spt \|V\| \without C$} \,.
+    \end{equation}
+    If $q \in C$, then $\chi$ equals~$1$ on a neighbourhood of~$q$. If
+    $q \in \spt \|V\| \without C$, then $\pi(q) \in S \without K$; since $S \without K$ is
+    relatively open in~$S$ and $\pi$~is continuous, $q$~has a neighbourhood~$O$ in~$\Omega$
+    with $\pi \lIm O \rIm \subseteq S \without K$, and $\bar{X}$ vanishes on~$O$. This proves
+    \eqref{eq:lt:cv:cutoff}.
+
+    For $(q,T) \in \Omega \times \grass{\adim}{\vdim}$ define
+    \begin{displaymath}
+        \epsilon(q,T) = \uD \bar{X}(q) \bullet \project{T} - d(\pi(q))
+        + B(q,T) \bullet G(\pi(q))
+        + ( q - \pi(q) ) \bullet \uD \mathbf{h}(S,\cdot)(\pi(q))( X(\pi(q)) ) \,.
+    \end{displaymath}
+    By \eqref{eq:lt:cv:stationary}, \eqref{eq:lt:cv:cutoff}, and the definition
+    of~$\epsilon$,
+    \begin{multline}
+        \label{eq:lt:cv:integrated}
+        \textint{}{} d(\pi(q)) \ud V(q,T)
+        - \textint{}{} B(q,T) \bullet G(\pi(q)) \ud V(q,T)
+        \\
+        = \textint{}{} \bigl( ( q - \pi(q) ) \bullet
+        \uD \mathbf{h}(S,\cdot)(\pi(q))( X(\pi(q)) ) - \epsilon(q,T) \bigr) \ud V(q,T) \,.
+    \end{multline}
+    By~\cite[2.4.18(1)]{Federer1969}, the definition of~$\nu$
+    in~\ref{st:measures}\eqref{eq:st:measures}, the definition of~$M$
+    in~\ref{st:measures}\eqref{eq:st:ML}, and~\ref{lt:new-divergence},
+    \begin{equation}
+        \label{eq:lt:cv:M}
+        \textint{}{} d(\pi(q)) \ud V(q,T)
+        = \textint{}{} d \circ \pi \ud \|V\|
+        = \textint{}{} d \ud \nu
+        = M(d) + Q \textint{S}{} \uD X(y) \bullet \Pi(y) \ud \HM^{\vdim} y
+        = M(d) \,.
+    \end{equation}
+    Since $q - \pi(q) \in \Nor(S,\pi(q))$
+    by~\ref{lt:new-nearest}\ref{item:lt:np:normal} and $X(\pi(q)) \in \Tan(S,\pi(q))$,
+    \begin{equation}
+        \label{eq:lt:cv:h}
+        \bigl| ( q - \pi(q) ) \bullet \uD \mathbf{h}(S,\cdot)(\pi(q))( X(\pi(q)) ) \bigr|
+        \le \eta(\pi(q)) \, | q - \pi(q) | \, | X(\pi(q)) |
+        \quad \text{for $q \in \Omega$} \,.
+    \end{equation}
+    Combining \eqref{eq:lt:cv:integrated}, \eqref{eq:lt:cv:M}, \eqref{eq:lt:cv:h}, and the
+    estimate of~$| \epsilon(q,T) |$
+    in~\ref{lt:new-lift}\eqref{eq:lt:lift:main} we obtain~\ref{item:lt:cv:main}.
+
+    If $S$~is flat, then $\epsilon = 0$ by~\ref{lt:new-lift} and
+    $\mathbf{h}(S,x) = 0$ for $x \in S$
+    by~\ref{lt:new-projection-field}\ref{item:lt:pf:A}, hence
+    $\uD \mathbf{h}(S,\cdot) = 0$. Thus \ref{item:lt:cv:flat} follows
+    from~\eqref{eq:lt:cv:integrated} and~\eqref{eq:lt:cv:M}.
+
+    To prove~\ref{item:lt:cv:scaled}, we may assume that $S$~is curved,
+    by~\ref{item:lt:cv:flat}. Suppose $q \in C$ and $T \in \grass{\adim}{\vdim}$, and
+    abbreviate $z = q - \pi(q)$, $y = \pi(q)$, $e = e(q,T)$. Then $|z| \le t$, and
+    \ref{st:curved}\eqref{eq:st:lambda} and~\ref{st:notation} give
+    $|z|^2 + \eta(y)^2 \le \lambda(q)$. Hence
+    \begin{gather*}
+        4 \varkappa |z| e \le 4 \varkappa \, t \, ( e + \lambda(q) ) \,,
+        \quad
+        l \, \eta(y) |z| \le \tfrac12 l ( \eta(y)^2 + |z|^2 ) \le \tfrac12 l \lambda(q) \,,
+        \\
+        2 \vdim \varkappa^3 l |z|^2 \le 2 \vdim \varkappa^3 l \lambda(q) \,,
+        \quad
+        6 \vdim^{1/2} \varkappa^2 l e^{1/2} |z|
+        \le 3 \vdim^{1/2} \varkappa^2 l ( e + |z|^2 )
+        \le 3 \vdim^{1/2} \varkappa^2 l ( e + \lambda(q) ) \,.
+    \end{gather*}
+    Consequently the integrand on the right hand side of~\ref{item:lt:cv:main} does not
+    exceed $c \, ( l + t ) ( e + \lambda(q) ) ( \| G(y) \| + l^{-1} | X(y) | )$ at
+    $(q,T)$. Since both integrands vanish at the points $(q,T) \in \spt V$ with
+    $q \notin C$, the conclusion follows from~\ref{item:lt:cv:main}.
+\end{proof}
+
+\begin{remark}
+    \label{lt:new-curvedvariation-comments}
+    Item~\ref{item:lt:cv:main} of~\ref{lt:curvedvariation} is
+    \cite[(2.7)]{OpenAI2026} with the constant made explicit; in the manuscript $d$, $G$,
+    and~$\eta$ are $\operatorname{div}_S X$, $\nabla^S X$, and $|\nabla^\perp H_S|$. The formulae of the
+    manuscript for the four blocks of $\uD \bar{X}$, for the trace of the tangential block,
+    and for the symmetric sum of the mixed blocks agree with
+    \ref{lt:new-lift}\eqref{eq:lt:lift:normal}--\eqref{eq:lt:lift:codazzi}. The manuscript
+    writes $K_z(a) = ( \nabla_a A )_{z_{\mathrm{phys}}} X$ in this proof and uses the same
+    symbol~$K_z$ for $( I - A_z )^{-1}$ in its section~8; the blueprint writes $K$ for the
+    former only inside the proof of~\ref{lt:new-lift}. The manuscript does not prove the
+    Codazzi equation in the form used, the equation
+    $\textint{S}{} \operatorname{div}_S X \ud \mathrm{vol}_S = 0$, the admissibility of test fields of class~$1$,
+    and the removal of the ``vertical cutoff''; these are \ref{lt:new-codazzi},
+    \ref{lt:new-divergence}, \ref{lt:new-class-one}, and
+    \ref{lt:curvedvariation}\eqref{eq:lt:cv:cutoff}.
+
+    Item~\ref{item:lt:cv:scaled} is the coordinate free form
+    of~\cite[(2.8)]{OpenAI2026}. Suppose~\ref{st:scaling} and $\gamma < \infty$. Then
+    \ref{item:lt:cv:scaled} applies with $t = \gamma - l$ and yields the factor
+    $c \, \gamma$. Multiplication of both sides by $l^{1-\vdim}$ expresses the inequality
+    through the scaled measures of~\ref{st:scaling}: if $\phi \in \ccspace{\im \iota}$
+    and $d = l^{-1} \phi \circ \iota$, then $l^{1-\vdim} M(d) = M_l(\phi)$. The
+    quantities $l \, \| G(y) \|$ and $| X(y) |$ are the norms of the derivative and of the
+    value of the ``dimensionless scaled test field'' of the manuscript, computed with the
+    Euclidean metric of~$\R^{\adim}$. The manuscript adds that ``bounded coordinate
+    changes preserve this estimate''. The passage from $\| G \|$ and $| X |$ to the
+    derivatives and the values of the components of~$X$ with respect to the chart~$F$
+    involves $\mathsf{C}$, $\uD \mathsf{C}$, and $\uD E$, and therefore
+    \ref{st:scaling}\eqref{eq:st:chart-consequence}. It is not needed here and is left to
+    the statements which use components.
+\end{remark}
+
+\subsection*{Projection and integer counts}
+\addcontentsline{toc}{subsection}{Projection and integer counts}
+
+\begin{miniremark}
+    Lemma~\ref{lt:jacobian} is~\cite[Lemma~2.3]{OpenAI2026}. The Jacobian of~$\pi$ along a
+    plane $T \in \grass{\adim}{\vdim}$ is the product of the Jacobian of the orthogonal
+    projection of~$T$ onto $P = \Tan(S,\pi(q))$ and of the determinant of
+    $( \id{\R^{\adim}} - A(\pi(q),q-\pi(q)) )^{-1}$. The first factor is computed from the
+    eigenvalues of $B(q,T)$ and the second factor is expanded
+    by~\ref{lt:new-shape}\eqref{eq:lt:sh:det}. The one sided
+    estimate~\ref{lt:jacobian}\ref{item:lt:jac:signed} rests on the elementary inequality
+    $(1-b)^{1/2} \ge 1 - b/2 - b^2/2$ for $0 \le b \le 1$; contrary to the manuscript, no
+    smallness of~$e$ is needed. The integer valued function~$N$ is obtained from the area
+    formula~\cite[3.2.20]{Federer1969} applied to the sets on which the density of~$\|V\|$
+    is at least a given integer; the manuscript refers to L.~Simon's lecture notes instead.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~2.3]{OpenAI2026}}]
+    \label{lt:jacobian}
+    Suppose~\ref{st:setting}, $\lambda$~is as in~\ref{st:curved}, $\nu$, $D$, $\Lambda$ are
+    as in~\ref{st:measures},
+    \begin{displaymath}
+        \J(q,T) = \| \extpower{\vdim} ( \uD \pi(q) \circ \project{T} ) \|
+        \quad \text{for $q \in \Omega$ and $T \in \grass{\adim}{\vdim}$} \,,
+    \end{displaymath}
+    the set~$W$ consists of all $q \in \Omega$ such that
+    \begin{displaymath}
+        \density^{\vdim}(\|V\|,q) \in \natp \,,
+        \quad
+        \Tan^{\vdim}(\|V\|,q) \in \grass{\adim}{\vdim} \,,
+        \quad
+        \J( q, \Tan^{\vdim}(\|V\|,q) ) > 0 \,,
+    \end{displaymath}
+    and $N : S \to \{ t : 0 \le t \le \infty \}$ is defined by
+    \begin{displaymath}
+        N(y) = \textstyle\sum_{q \in W \cap \pi^{-1} \lIm \{ y \} \rIm}
+        \density^{\vdim}(\|V\|,q)
+        \quad \text{for $y \in S$} \,,
+    \end{displaymath}
+    the sum of a family of positive integers being the supremum of the sums of its finite
+    subfamilies.
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:lt:jac:formula}
+        If $q \in \Omega$, $T \in \grass{\adim}{\vdim}$, $y = \pi(q)$, and $z = q - \pi(q)$,
+        then
+        \begin{gather*}
+            \J(q,T) = \frac{ \det ( \id{\R^{\adim}} - B(q,T) )^{1/2} }
+            { \det ( \id{\R^{\adim}} - A(y,z) ) } \,,
+            \quad
+            0 \le \J(q,T) \le 2^{\vdim} \,,
+            \\
+            | \J(q,T) - 1 |
+            \le 2^{\vdim} \bigl( e(q,T) + | \mathbf{h}(S,y) | \, |z|
+            + 2^{\vdim} \| \Xi(y) \|^2 |z|^2 \bigr) \,,
+            \\
+            | \J(q,T) - 1 |
+            \le 2^{\vdim} ( 1 + 2^{\vdim} \varkappa^2 ) ( e(q,T) + \lambda(q) ) \,.
+        \end{gather*}
+    \item
+        \label{item:lt:jac:signed}
+        If $q$, $T$, $y$, $z$ are as in~\ref{item:lt:jac:formula}, then
+        \begin{align*}
+            2 ( 1 - \J(q,T) ) - e(q,T)
+            &\le \trace ( B(q,T) \circ B(q,T) )
+            + 2^{\vdim+1} \bigl( | \mathbf{h}(S,y) | \, |z|
+            + 2^{\vdim} \| \Xi(y) \|^2 |z|^2 \bigr)
+            \\
+            &\le e(q,T)^2 + ( 2^{\vdim} + 2^{2\vdim+1} \varkappa^2 )
+            ( |z|^2 + | \mathbf{h}(S,y) |^2 ) \,.
+        \end{align*}
+    \item
+        \label{item:lt:jac:count}
+        The values of~$N$ belong to $\natp \cup \{ 0, \infty \}$, the function~$N$ is
+        $\HM^{\vdim} \restrict S$ measurable, $N(y) < \infty$ for $\HM^{\vdim}$~almost all
+        $y \in S$, and
+        \begin{displaymath}
+            \textint{}{} g(\pi(q)) \, \J(q,T) \ud V(q,T) = \textint{S}{} g N \ud \HM^{\vdim}
+        \end{displaymath}
+        whenever $g : S \to \{ t : 0 \le t \le \infty \}$ is a Borel function.
+    \item
+        \label{item:lt:jac:compare}
+        If $A$~is a Borel subset of~$S$ and $\Clos{A}$ is a compact subset of~$S$, then
+        $\nu(A) < \infty$, $\textint{A}{} N \ud \HM^{\vdim} < \infty$, and
+        \begin{displaymath}
+            \bigl| \nu(A) - \textint{A}{} N \ud \HM^{\vdim} \bigr|
+            \le 2^{\vdim} ( 1 + 2^{\vdim} \varkappa^2 ) ( D(A) + \Lambda(A) ) \,;
+        \end{displaymath}
+        moreover,
+        \begin{displaymath}
+            \bigl| \textint{}{} \phi \ud \nu - \textint{S}{} \phi N \ud \HM^{\vdim} \bigr|
+            \le 2^{\vdim} ( 1 + 2^{\vdim} \varkappa^2 )
+            \textint{}{} | \phi | \ud ( D + \Lambda )
+            \quad \text{for $\phi \in \ccspace{S}$} \,.
+        \end{displaymath}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of~\ref{item:lt:jac:formula}]
+    Set $P = \Tan(S,y)$ and $R = ( \id{\R^{\adim}} - A(y,z) )^{-1}$. As in the proof
+    of~\ref{lt:new-lift}, we see that~\ref{lt:new-shape} applies to $A(y,z)$, the
+    automorphism~$R$ maps $P$ into~$P$, $R(v) = v$ for $v \in \Nor(S,y)$, and
+    $\uD \pi(q) = R \circ \project{P}$. Let $e_1, \ldots, e_{\adim}$ and
+    $b_1, \ldots, b_{\vdim}$ be related to $B(q,T)$ as
+    in~\ref{lt:new-tilt}\ref{item:lt:tilt:basis}, let $\tau_1, \ldots, \tau_{\vdim}$ be an
+    orthonormal basis of~$T$, and set
+    \begin{displaymath}
+        \xi = \tau_1 \wedge \cdots \wedge \tau_{\vdim} \,,
+        \quad
+        \zeta = e_1 \wedge \cdots \wedge e_{\vdim} \,,
+        \quad
+        f = \project{P} | T \in \Hom(T,P) \,.
+    \end{displaymath}
+    Then $|\xi| = 1 = |\zeta|$, the spaces $\extpower{\vdim} T$ and $\extpower{\vdim} P$ are
+    spanned by $\xi$ and~$\zeta$, and there exists $s \in \R$ with
+    $( \extpower{\vdim} f ) \xi = s \zeta$. Since $\transpose{f} = \project{T} | P$ and
+    $\extpower{\vdim} \transpose{f} = \transpose{( \extpower{\vdim} f )}$
+    by~\cite[1.7.6]{Federer1969}, we have $( \extpower{\vdim} \transpose{f} ) \zeta = s \xi$
+    and
+    \begin{displaymath}
+        s^2 \zeta = \extpower{\vdim} ( f \circ \transpose{f} ) \zeta
+        = \extpower{\vdim} \bigl( ( \project{P} - B(q,T) ) | P \bigr) \zeta
+        = \textstyle\prod_{i=1}^{\vdim} ( 1 - b_i ) \, \zeta \,,
+    \end{displaymath}
+    because $f \circ \transpose{f} = ( \project{P} \circ \project{T} ) | P
+    = ( \project{P} - B(q,T) ) | P$
+    by~\ref{lt:new-tilt}\ref{item:lt:tilt:B} and $( \project{P} - B(q,T) ) e_i
+    = ( 1 - b_i ) e_i$ for $i = 1, \ldots, \vdim$. Hence
+    $s^2 = \det ( \id{\R^{\adim}} - B(q,T) )$
+    by~\ref{lt:new-tilt}\ref{item:lt:tilt:basis}. Since $R$ maps $P$ into~$P$ and
+    $R e_i = e_i$ for $i > \vdim$,
+    \begin{displaymath}
+        ( \extpower{\vdim} R ) \zeta = ( \det R ) \, \zeta \,,
+        \quad
+        \det R = \det ( \id{\R^{\adim}} - A(y,z) )^{-1} > 0
+    \end{displaymath}
+    by~\cite[1.3.4]{Federer1969} and~\ref{lt:new-shape}\eqref{eq:lt:sh:det}. Since
+    $\extpower{\vdim} \project{T}$ is the orthogonal projection of
+    $\extpower{\vdim} \R^{\adim}$ onto the line spanned by~$\xi$,
+    see~\cite[1.7.6]{Federer1969}, we conclude
+    \begin{displaymath}
+        \J(q,T)
+        = | \extpower{\vdim} ( R \circ \project{P} \circ \project{T} ) \xi |
+        = | ( \extpower{\vdim} R ) ( s \zeta ) |
+        = | s | \det R
+        = \frac{ \det ( \id{\R^{\adim}} - B(q,T) )^{1/2} }
+        { \det ( \id{\R^{\adim}} - A(y,z) ) } \,.
+    \end{displaymath}
+
+    Abbreviate $\beta = \det ( \id{\R^{\adim}} - B(q,T) )
+    = \prod_{i=1}^{\vdim} ( 1 - b_i )$ and $\delta = \det ( \id{\R^{\adim}} - A(y,z) )$.
+    Since $0 \le b_i \le 1$ and $\textsum{i=1}{\vdim} b_i = e(q,T)$, induction on the number
+    of factors gives
+    \begin{equation}
+        \label{eq:lt:jac:product}
+        0 \le 1 - \beta^{1/2} \le 1 - \beta \le e(q,T) \,.
+    \end{equation}
+    By~\ref{lt:new-shape}\eqref{eq:lt:sh:det} and
+    \ref{lt:new-projection-field}\ref{item:lt:pf:A},
+    \begin{equation}
+        \label{eq:lt:jac:delta}
+        2^{-\vdim} \le \delta \le 2^{\vdim} \,,
+        \quad
+        | \delta - 1 | \le | \mathbf{h}(S,y) | \, |z| + 2^{\vdim} \| \Xi(y) \|^2 |z|^2 \,.
+    \end{equation}
+    Hence $0 \le \J(q,T) = \beta^{1/2} / \delta \le 2^{\vdim}$ and, since
+    $\J(q,T) - 1 = ( \beta^{1/2} - 1 ) / \delta + ( 1 - \delta ) / \delta$, the first
+    estimate of $| \J(q,T) - 1 |$ follows from \eqref{eq:lt:jac:product}
+    and~\eqref{eq:lt:jac:delta}. If $S$~is flat, then $\mathbf{h}(S,y) = 0$ and
+    $\Xi(y) = 0$, and the second estimate is evident. If $S$~is curved, then
+    $| \mathbf{h}(S,y) | \, |z| \le \tfrac12 \lambda(q)$ and $|z|^2 \le \lambda(q)$
+    by~\ref{st:curved}\eqref{eq:st:lambda}, and
+    $\| \Xi(y) \| \le \varkappa$ by~\ref{st:setting}\eqref{eq:st:curvature}; the second
+    estimate follows.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:jac:signed}]
+    Let $b_1, \ldots, b_{\vdim}$, $\beta$, and~$\delta$ be as in the proof
+    of~\ref{item:lt:jac:formula}. If $0 \le b \le 1$ and $s = (1-b)^{1/2}$, then
+    $0 \le s \le 1$ and
+    \begin{displaymath}
+        (1-b)^{1/2} - \bigl( 1 - \tfrac12 b - \tfrac12 b^2 \bigr)
+        = s - \tfrac12 ( 3 s^2 - s^4 )
+        = \tfrac12 s ( 1 - s )^2 ( s + 2 ) \ge 0 \,,
+        \quad
+        0 \le 1 - \tfrac12 b - \tfrac12 b^2 \le 1 \,.
+    \end{displaymath}
+    Therefore, by induction on the number of factors,
+    \begin{displaymath}
+        \beta^{1/2}
+        \ge \textstyle\prod_{i=1}^{\vdim} \bigl( 1 - \tfrac12 b_i - \tfrac12 b_i^2 \bigr)
+        \ge 1 - \tfrac12 \textsum{i=1}{\vdim} b_i - \tfrac12 \textsum{i=1}{\vdim} b_i^2
+        = 1 - \tfrac12 e(q,T) - \tfrac12 \trace ( B(q,T) \circ B(q,T) ) \,.
+    \end{displaymath}
+    Since $1 - \J(q,T) = ( 1 - \beta^{1/2} ) + \beta^{1/2} ( \delta - 1 ) / \delta$ and
+    $0 \le \beta \le 1$, we infer from~\eqref{eq:lt:jac:delta} that
+    \begin{displaymath}
+        2 ( 1 - \J(q,T) ) - e(q,T)
+        \le \trace ( B(q,T) \circ B(q,T) ) + 2^{\vdim+1} | \delta - 1 | \,,
+    \end{displaymath}
+    which is the first inequality. The second inequality follows from
+    $\trace ( B(q,T) \circ B(q,T) ) \le e(q,T)^2$,
+    see~\ref{lt:new-tilt}\ref{item:lt:tilt:e}, from
+    $2 | \mathbf{h}(S,y) | \, |z| \le | \mathbf{h}(S,y) |^2 + |z|^2$, and from
+    $\| \Xi(y) \| \le \varkappa$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:jac:count}]
+    \sloppy
+    Let $W_0$ be the set of all $q \in \Omega$ such that
+    $\density^{\vdim}(\|V\|,q) \in \natp$ and
+    $\Tan^{\vdim}(\|V\|,q) \in \grass{\adim}{\vdim}$, and define
+    \begin{displaymath}
+        \theta(q) = \density^{\vdim}(\|V\|,q) \,,
+        \quad
+        \tau(q) = \Tan^{\vdim}(\|V\|,q)
+        \quad \text{for $q \in W_0$} \,.
+    \end{displaymath}
+    Since $V \in \IVar{\vdim}(\Omega)$, we infer from~\cite[3.5(1)]{Allard1972} that
+    $\|V\|( \Omega \without W_0 ) = 0$, that $\tau$~is $\|V\|$~measurable, and that
+    \begin{gather}
+        \|V\|(E) = \textint{E \cap W_0}{\ast} \theta \ud \HM^{\vdim}
+        \quad \text{for $E \subseteq \Omega$} \,,
+        \label{eq:lt:jac:weight}
+        \\
+        \textint{}{} \alpha \ud V
+        = \textint{W_0}{} \alpha( q, \tau(q) ) \, \theta(q) \ud \HM^{\vdim} q
+        \label{eq:lt:jac:representation}
+    \end{gather}
+    whenever $\alpha : \Omega \times \grass{\adim}{\vdim} \to \{ t : 0 \le t \le \infty \}$
+    is a Borel function; here \cite[3.5(1)(b)]{Allard1972} is stated for $\alpha \in
+    \ccspace{\Omega \times \grass{\adim}{\vdim}}$ and extends to nonnegative Borel functions
+    because both sides are Radon measures applied to~$\alpha$. In the library,
+    \cite[3.5(1)(c)]{Allard1972} for varifolds in an open set is
+    \rocq{allard_local_3_5_1_c} in
+    \file{Allard1972/theories/AllardLocalIntegralDensity.v}, whereas
+    \cite[3.5(1)(b)]{Allard1972} is available as \rocq{allard_3_5_1_b} in
+    \file{Allard1972/theories/AllardRectifiableStructure.v} for varifolds in~$\R^{\adim}$
+    only.
+
+    Since $\theta \ge 1$ on~$W_0$, \eqref{eq:lt:jac:weight} implies
+    \begin{equation}
+        \label{eq:lt:jac:null}
+        \HM^{\vdim}(E) \le \|V\|(E)
+        \quad \text{for $E \subseteq W_0$} \,.
+    \end{equation}
+    If $E \subseteq W_0$ is $\|V\|$~measurable, then there exist Borel sets $E_1$ and~$E_2$
+    with $E_1 \subseteq E \subseteq E_2$ and $\|V\|( E_2 \without E_1 ) = 0$, because
+    $\|V\|$~is a Radon measure and $\Omega$~is a countable union of compact sets; then
+    $\HM^{\vdim}( E \without E_1 ) = 0$ by~\eqref{eq:lt:jac:null}, and $E$~is
+    $\HM^{\vdim}$~measurable. Moreover, if $C \subseteq \Omega$ is compact, then
+    $\HM^{\vdim}( W_0 \cap C ) \le \|V\|(C) < \infty$ and $W_0 \cap C$ is
+    $(\HM^{\vdim},\vdim)$ rectifiable: by the definition of $\IVar{\vdim}(\Omega)$
+    in~\cite[3.5]{Allard1972}, there are countably many subsets of~$\Omega$ which
+    meet~$C$ in $(\HM^{\vdim},\vdim)$ rectifiable sets and whose union covers
+    $\|V\|$~almost all of~$\Omega$, hence $\HM^{\vdim}$~almost all of~$W_0$
+    by~\eqref{eq:lt:jac:null}. Consequently every $\|V\|$~measurable subset of
+    $W_0 \cap C$ is $\HM^{\vdim}$~measurable and $(\HM^{\vdim},\vdim)$ rectifiable.
+
+    The function~$\theta$ is the restriction to~$W_0$ of a Borel function. In fact, whenever
+    $0 < r < \infty$, the function $[ q \mapsto \measureball{\|V\|}{\cball{q}{r}} ]$ is upper
+    semicontinuous on the open set $\Omega \cap \{ q : \cball{q}{r} \subseteq \Omega \}$,
+    and the function $[ r \mapsto \measureball{\|V\|}{\cball{q}{r}} ]$ is continuous from the
+    right whenever $q \in \Omega$ and $\cball{q}{r} \subseteq \Omega$. Hence the suprema and
+    the infima over $0 < r < \delta$ in the definitions of the upper and the lower
+    $\vdim$~dimensional densities of~$\|V\|$ may be taken over rational~$r$, and both
+    densities are Borel functions on~$\Omega$. The function~$\J$ is continuous on
+    $\Omega \times \grass{\adim}{\vdim}$, because $\uD \pi$ is continuous. Hence the function
+    $[ q \mapsto \J( q, \tau(q) ) ]$ is $\|V\|$~measurable on~$W_0$ and
+    $W = W_0 \cap \{ q : \J( q, \tau(q) ) > 0 \}$ is $\|V\|$~measurable. Choose compact sets $C_1 \subseteq C_2 \subseteq \cdots$ with
+    $\bigcup_{m=1}^{\infty} C_m = \Omega$, set $C_0 = \varnothing$, and define
+    \begin{displaymath}
+        W_{i,m} = W \cap ( C_m \without C_{m-1} ) \cap \{ q : \theta(q) \ge i \} \,,
+        \quad
+        Z_{i,m} = ( W_0 \without W ) \cap ( C_m \without C_{m-1} ) \cap
+        \{ q : \theta(q) \ge i \}
+    \end{displaymath}
+    for $i, m \in \natp$. These sets are $\HM^{\vdim}$~measurable and
+    $(\HM^{\vdim},\vdim)$ rectifiable by the preceding paragraph, and $\pi | C_m$ is
+    Lipschitzian, because $\pi$~is of class~$1$ and $C_m$~is compact.
+
+    Suppose $i, m \in \natp$ and $E$ is one of the sets $W_{i,m}$, $Z_{i,m}$.
+    By~\cite[3.2.19]{Federer1969}, the cone $\Tan^{\vdim}( \HM^{\vdim} \restrict E, q )$ is a
+    $\vdim$~dimensional vector subspace of~$\R^{\adim}$ for $\HM^{\vdim}$~almost all
+    $q \in E$. Since $\HM^{\vdim} \restrict E \le \|V\|$ by~\eqref{eq:lt:jac:null}, the
+    definition of approximate tangent cones in~\cite[3.2.16]{Federer1969} yields
+    $\Tan^{\vdim}( \HM^{\vdim} \restrict E, q ) \subseteq \tau(q)$ for $q \in E$; hence the
+    two spaces coincide for $\HM^{\vdim}$~almost all $q \in E$. Since $\pi$~is differentiable
+    at each point of~$E$, we infer from~\cite[3.2.16]{Federer1969} and from the equation
+    $\| \extpower{\vdim} ( \uD \pi(q) \circ \project{T} ) \|
+    = \| \extpower{\vdim} ( \uD \pi(q) | T ) \|$ for $T \in \grass{\adim}{\vdim}$,
+    see~\cite[1.7.6]{Federer1969}, that the $( \HM^{\vdim} \restrict E, \vdim )$
+    approximate Jacobian of $\pi | E$ equals $\J( q, \tau(q) )$ at $\HM^{\vdim}$~almost all
+    $q \in E$. Let $g$ be as in~\ref{item:lt:jac:count}. Applying
+    \cite[3.2.20]{Federer1969} to the set~$E$, to the Lipschitzian map
+    $\pi | E : E \to \R^{\adim}$, to the dimension~$\vdim$, and to the function which
+    equals~$g$ on~$S$ and~$0$ on $\R^{\adim} \without S$, we obtain
+    \begin{equation}
+        \label{eq:lt:jac:area}
+        \textint{E}{} g(\pi(q)) \, \J( q, \tau(q) ) \ud \HM^{\vdim} q
+        = \textint{S}{} g(y) \, \card ( E \cap \pi^{-1} \lIm \{ y \} \rIm )
+        \ud \HM^{\vdim} y \,,
+    \end{equation}
+    where the cardinality is understood as~$\infty$ for infinite sets and is an
+    $\HM^{\vdim}$~measurable function of~$y$, as is part of the assertion
+    of~\cite[3.2.20]{Federer1969}. In the library, \cite[3.2.19, 3.2.20]{Federer1969} are
+    \rocq{federer_3_2_19} in \file{Federer1969/theories/RectifiableDensityTangent.v} and
+    \rocq{federer_3_2_20} in \file{Federer1969/theories/RectifiableAreaFormula.v}.
+
+    Each $q \in W$ belongs to $C_m \without C_{m-1}$ for exactly one $m \in \natp$ and
+    satisfies $\theta(q) \ge i$ for exactly $\theta(q)$ numbers $i \in \natp$. Hence
+    \begin{displaymath}
+        \textstyle\sum_{i=1}^{\infty} \sum_{m=1}^{\infty}
+        \card ( W_{i,m} \cap \pi^{-1} \lIm \{ y \} \rIm ) = N(y)
+        \quad \text{for $y \in S$} \,,
+    \end{displaymath}
+    the values of~$N$ belong to $\natp \cup \{ 0, \infty \}$, and $N$~is
+    $\HM^{\vdim} \restrict S$ measurable. Summing~\eqref{eq:lt:jac:area} with $E = W_{i,m}$
+    over $i$ and~$m$, and using $\J( q, \tau(q) ) = 0$ for $q \in W_0 \without W$
+    and~\eqref{eq:lt:jac:representation} with
+    $\alpha(q,T) = g(\pi(q)) \, \J(q,T)$, we obtain
+    \begin{displaymath}
+        \textint{S}{} g N \ud \HM^{\vdim}
+        = \textint{W}{} g(\pi(q)) \, \J( q, \tau(q) ) \, \theta(q) \ud \HM^{\vdim} q
+        = \textint{}{} g(\pi(q)) \, \J(q,T) \ud V(q,T) \,.
+    \end{displaymath}
+
+    Finally, $S$~is the union of countably many compact sets $K_1, K_2, \ldots$, and the
+    equation just proved with $g$ the characteristic function of~$K_j$,
+    \ref{item:lt:jac:formula}, and~\ref{st:measures} give
+    \begin{displaymath}
+        \textint{K_j}{} N \ud \HM^{\vdim}
+        \le 2^{\vdim} \|V\| ( \pi^{-1} \lIm K_j \rIm ) = 2^{\vdim} \nu(K_j) < \infty
+        \quad \text{for $j \in \natp$} \,.
+    \end{displaymath}
+    Hence $N(y) < \infty$ for $\HM^{\vdim}$~almost all $y \in S$.
+\end{proof}
+
+\begin{proof}[Proof of~\ref{item:lt:jac:compare}]
+    Since $\nu$~is a Radon measure over~$S$, we have $\nu(A) \le \nu( \Clos{A} ) < \infty$.
+    Set $E = ( \Omega \times \grass{\adim}{\vdim} ) \cap \{ (q,T) : \pi(q) \in A \}$. Then
+    $\nu(A) = V(E)$, and \ref{item:lt:jac:count} applied with $g$ the characteristic
+    function of~$A$ and~\ref{item:lt:jac:formula} yield
+    \begin{displaymath}
+        \textint{A}{} N \ud \HM^{\vdim} = \textint{E}{} \J \ud V \le 2^{\vdim} \nu(A) < \infty \,,
+        \quad
+        \nu(A) - \textint{A}{} N \ud \HM^{\vdim} = \textint{E}{} ( 1 - \J ) \ud V \,.
+    \end{displaymath}
+    By~\ref{item:lt:jac:formula} and the definitions of $D$ and~$\Lambda$
+    in~\ref{st:measures},
+    \begin{displaymath}
+        \textint{E}{} | 1 - \J | \ud V
+        \le 2^{\vdim} ( 1 + 2^{\vdim} \varkappa^2 )
+        \textint{E}{} ( e(q,T) + \lambda(q) ) \ud V(q,T)
+        = 2^{\vdim} ( 1 + 2^{\vdim} \varkappa^2 ) ( D(A) + \Lambda(A) ) \,.
+    \end{displaymath}
+    This proves the first estimate. If $\phi \in \ccspace{S}$, then
+    \ref{item:lt:jac:count} applied to the positive and the negative part of~$\phi$,
+    whose integrals are finite by the first part, and~\cite[2.4.18(1)]{Federer1969} give
+    \begin{displaymath}
+        \textint{}{} \phi \ud \nu - \textint{S}{} \phi N \ud \HM^{\vdim}
+        = \textint{}{} \phi(\pi(q)) ( 1 - \J(q,T) ) \ud V(q,T) \,,
+    \end{displaymath}
+    and the second estimate follows in the same way.
+\end{proof}
+
+\begin{remark}
+    \label{lt:new-jacobian-comments}
+    Items \ref{item:lt:jac:formula}, \ref{item:lt:jac:count}
+    and~\ref{item:lt:jac:compare}, and~\ref{item:lt:jac:signed} of~\ref{lt:jacobian}
+    correspond to \cite[(2.9), (2.10), (2.11)]{OpenAI2026}. The manuscript writes
+    $J_\pi = \sqrt{\det P_{hh}} / \det J_z$; here $\det P_{hh}$ is the determinant of the
+    endomorphism $( \project{P} - B(q,T) ) | P$ of $P = \Tan(S,\pi(q))$, which equals
+    $\det ( \id{\R^{\adim}} - B(q,T) )$.
+
+    The manuscript asserts~\cite[(2.11)]{OpenAI2026} ``for sufficiently small~$e$'' with
+    $C e^2$ on the right. Item~\ref{item:lt:jac:signed} holds for all values of~$e$ and
+    with $\trace ( B \circ B ) \le e^2$ in place of~$C e^2$.
+
+    The manuscript states the second part of~\cite[(2.10)]{OpenAI2026} as a ``measure
+    inequality on every relatively compact base set''.
+    Item~\ref{item:lt:jac:compare} is the precise form: the difference of the Radon
+    measures $\nu$ and $( \HM^{\vdim} \restrict S ) \restrict N$ is estimated on every Borel
+    set with compact closure in~$S$ and on every function in~$\ccspace{S}$. The function~$N$
+    need not be locally bounded.
+
+    The manuscript defines~$N$ by counting ``points of nonzero projection Jacobian with
+    their multiplicities''. The definition of~$N$ in~\ref{lt:jacobian} counts the points
+    of~$W$ only, that is, points at which the density is a positive integer, the
+    approximate tangent cone is a $\vdim$~dimensional plane, and the Jacobian is positive.
+    The proof of~\ref{lt:jacobian}\ref{item:lt:jac:count} shows in addition,
+    by~\ref{lt:jacobian}\eqref{eq:lt:jac:area} applied with $E = Z_{i,m}$, that for
+    $\HM^{\vdim}$~almost all $y \in S$ the fibre $\pi^{-1} \lIm \{ y \} \rIm$ contains no
+    point of $W_0 \without W$; hence counting all points of~$W_0$ gives the same function
+    up to an $\HM^{\vdim}$~null set.
+\end{remark}

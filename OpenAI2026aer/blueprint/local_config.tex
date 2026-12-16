@@ -1,0 +1,543 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\subsection*{Configurations of heights}
+\addcontentsline{toc}{subsection}{Configurations of heights}
+\begin{miniremark}\label{lt:new-working-chart}
+In the local estimates let $B_s(x)=\oball{x}{s}$ in the scaled
+base coordinates of~\ref{st:scaling} and $B_s=B_s(0)$. Write
+$\mu$ for the scaled spatial mass and retain the tangent plane
+of $V$ in integrals whose integrand depends on that plane.
+A list of $Q$ normal heights is an element of
+$(\R^{\adim-\vdim})^Q$ up to permutation. Sums over its entries
+count repetitions. Distance to the list means distance to its finite
+set of values. The symbols $D,M,L,\Lambda,\tau$ on the scaled base denote
+$D_l,M_l,L_l,\Lambda_l,\tau_l$ of~\ref{st:scaling}. Reference
+volume in these coordinates is $a_l\LM^\vdim$. In physical coordinates
+$\operatorname{vol}_S=\HM^\vdim\restrict S$. Write $P_h$ for the
+projection onto $\Tan(S,\pi(X))$ and $P_v$ for its orthogonal
+complement. For $i,j\in\{h,v\}$ let $P_{ij}$ be the restriction of
+$P_i\circ\project{T}$ to $\im P_j$. In chart coordinates use the
+isometries $E,Z$ of~\ref{st:scaling} to transport these maps. For
+horizontal vectors $u,v$ write $B[u,v]=B(u)\bullet v$.
+\end{miniremark}
+
+\begin{miniremark}
+A weak estimate for weighted counts first selects a single list of heights. A finite collection of products of cut-offs distinguishes the joint multiplicities. On a descending chain of cubes the increments of the list are summable in each of the asserted norms.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~2.7]{OpenAI2026}}]
+\label{lt:config}
+Fix $Q\ge1$, and choose a sufficiently large fixed enlargement $c>1$
+depending only on the dimensions, $Q$, and the fixed coordinate and
+cylinder-room data.  For every prescribed exceptional proportion
+$\delta_0>0$ there is a threshold $d_0=d_0(\delta_0)>0$, depending otherwise
+only on these fixed data, such that the following holds.  Suppose $Q$ is
+selected on the enlarged ball $B_{cs}(x)$ and
+\[
+ s^{-\vdim{}}\tau(B_{cs}(x))\le d\le d_0,
+\]
+with the cylinder and interior-room conventions above.  There is a
+configuration $\mathcal A=\{a_1,\ldots,a_Q\}$ of
+scaled heights such that, outside a subset of $B_s(x)$ of relative volume
+at most $\delta_0$, the fibre consists of exactly $Q$ projection entries and
+can be matched to $\mathcal A$ within $C_{\delta_0}s\sqrt d$.
+Configurations on comparable overlapping balls can be chosen, and any such
+majority configurations can be matched, within the sum of these bounds,
+provided the exceptional proportions are smaller than a fixed fraction of
+the overlap.
+
+For every fixed finite $p>2$ satisfying
+\begin{equation}\label{eq:lt:p-range}
+ \vdim{}(1/2-1/p)<1,
+\end{equation}
+and every fixed $0<\beta<\min\{1/2,1/\vdim{}\}$, this same configuration satisfies
+\begin{align}
+ \left(s^{-\vdim{}}\int_{\pi^{-1}(B_s(x))}
+       \dist(\zeta,\mathcal A)^p\,\ud\mu\right)^{1/p}
+       &\le C_p s\sqrt d,\label{eq:lt:config-moment}\\
+ \sup_{\spt\mu\cap\pi^{-1}(B_s(x))}
+       \dist(\zeta,\mathcal A)&\le C_\beta s d^\beta.
+       \label{eq:lt:config-sup}
+\end{align}
+The enlargement $c$, threshold $d_0$, and configuration do not depend on
+$p$ or $\beta$.  The constants $C_p,C_\beta$ depend only on their indicated
+exponents and the fixed data; the majority constant
+$C_{\delta_0}$ may depend on it.  The support estimate holds for all support
+points, including points with zero projection Jacobian.
+\end{lemma}
+
+\begin{proof}
+It is enough to prove the estimates for $d>0$.  If the actual energy is
+zero, fix $0<\delta'<\min\{\delta_0,1/2\}$ and positive upper bounds
+$d_j\downarrow0$ below $d_0(\delta')$.  Let $G_j$ be the measurable good
+sets from the positive case.  Fatou's lemma applied to their complements
+gives
+\[
+ \operatorname{vol}_S(\limsup_jG_j)\ge(1-\delta')\operatorname{vol}_S(B_s(x)).
+\]
+Choose a defined fibre $\mathcal F_0$ in this limsup and retain the indices
+$j_p$ for which it is good.  Its $Q$ entries match the corresponding
+configurations within $C_{\delta'}s\sqrt{d_{j_p}}\to0$, so those configurations
+converge to $\mathcal F_0$ up to permutations.  The limsup of the selected
+$G_{j_p}$ has the same volume bound.  On each fibre in that limsup, the
+matching triangle inequality along its good subsubsequence gives exact
+matching to $\mathcal F_0$.  For one admissible $\beta_0>0$, the support
+estimate and the matching convergence put every support height in
+$\mathcal F_0$.  All support distances and hence all finite moments are
+zero, proving the assertion for $d=0$.
+We give the finite selection argument before the iteration that controls
+exceptional fibres.  First take a smooth bounded function $f$ of the height with
+$|f|\le1$, use $f(\zeta)\overline X$ in the horizontal first variation.
+In flat coordinates the additional term is
+$\uD f(P_{vh}X)$.  In normal coordinates its additional frame term is
+bounded by $C\Lip(f)l|z_{\rm phys}||X|$.  In the curved case, as in
+\ref{lt:scalar}, write $\ud\operatorname{vol}_S=a\,\ud y$ and take the coordinate
+components $X=a^{-1}Y$.  Then $\operatorname{div}_SX=a^{-1}\operatorname{div} Y$ exactly; derivatives
+of $a^{-1}$ remain in the tensor and geometric terms.  Cauchy--Schwarz,
+the normalised mass bound, and \ref{lt:potential}, \ref{lt:jacobian} show that the
+fibre function
+\[
+ N_f(y)=\sum_{q\in\pi^{-1}(y),\ J_\pi(q)>0}\theta(q)f(\zeta(q))
+\]
+differs from its fixed smooth average $\overline N_f$ by a weak-$L^1$
+quantity whose normalised size is at most
+\begin{equation}\label{eq:lt:multiplier-oscillation}
+ C\{d+s\Lip(f)\sqrt d\}.
+\end{equation}
+For a bounded Lipschitz $f$ convolve on the normal space with nonnegative
+smooth kernels of integral one. The uniform error tends to zero and
+the Lipschitz constants do not increase. The mass bound and the area
+formula pass the distributional estimates to the limit. The strict
+superlevel estimates follow by decreasing the threshold from above.
+The same bound controls distributional pairings.  Changing between
+Jacobian-weighted and ordinary mass in this statement costs $Cd$.
+
+For this finite selection prescribe $0<\delta\le1/4$; a larger requested
+exceptional proportion is covered by using $\delta=1/4$.
+Integrate the fibre counting measures against a nonnegative smooth base
+weight of reference integral one. Its image in the normal space has
+mass $m$ with $|m-Q|\le Cd$ by
+\ref{lt:scalar}. Divide this measure by $m$ to obtain a probability $\mathcal P$. Choose $0<\eta_0<1/(24Q)$.
+For each of the $(\adim-\vdim)$ coordinates choose its quantiles at levels
+$j\eta_0$, and test smoothed half-lines immediately to both sides of these
+quantiles, with transition width
+$w=K s\sqrt d$.  Repeated quantiles cause no problem: retain both one-sided
+tests.  There are at most $C(\adim-\vdim)/\eta_0$ tests.  For each, the right side of
+\eqref{eq:lt:multiplier-oscillation} is $C(d+K^{-1})$.
+First choose $\eta_0$, then choose $K$ large enough for these tests and the
+joint-count tests below, and finally choose a positive energy threshold small.
+The union of the exceptional sets where any test differs from its average
+by more than $\eta_0$ then has relative volume at most $\delta/3$.
+
+Also discard the set where $N\ne Q$.  By \ref{lt:scalar}\eqref{eq:lt:count-exception}
+its relative volume is at most $Cd$, so it is at most $\delta/3$ after decreasing
+the same threshold.  Every remaining fibre therefore has exactly $Q$
+projection entries, counted with multiplicity.
+
+Let $\mathsf{D}_y$ be the empirical coordinate distribution on a remaining fibre
+(normalised by $Q$), and let $\mathsf{D}$ be that of $\mathcal P$.  Bracketing an
+arbitrary real number by adjacent quantiles gives
+\[
+ \mathsf{D}(t-2w)-3\eta_0\le \mathsf{D}_y(t)\le \mathsf{D}(t+2w)+3\eta_0.
+\]
+If $t$ is in a quantile jump, the left and right tests at that quantile give
+the same inequalities; thus atoms require no continuity assumption.
+Comparison of two good fibres gives this estimate with $4w$ and
+$6\eta_0$.  For $6\eta_0<1/(2Q)$, comparison at the levels
+$(j-1/2)/Q$ shows that their ordered coordinate lists differ by at most
+$Cw$.  Choose one such fibre as a temporary reference.  In each coordinate
+group its at most $Q$ levels by joining consecutive levels whose gap is at
+most a sufficiently large fixed multiple of $w$.  Each resulting interval
+has length at most $CQw$, and distinct intervals have an empty gap in which
+a cut-off can change from zero to one.
+
+Coordinate lists alone do not determine vector configurations.  To determine
+the joint counts, test products of the interval cut-offs just constructed.
+There are at most $Q^{\adim-\vdim}$ such tests and their Lipschitz constants are at most
+$C/w$.  On the good coordinate fibres every product equals an exact
+indicator.  After decreasing the threshold if necessary and discarding a
+further relative volume at most $\delta/3$, each
+joint count is within less than $1/4$ of its smooth average.  It is an
+integer, so it is the same on all remaining fibres.  Taking this many
+copies of one point in each occupied coordinate box gives $\mathcal A$.
+The boxes have diameter $Cw$, proving the majority assertion.  Intersecting
+the good sets of two overlapping balls proves the matching assertion.
+Write $d_{\rm sel}(\delta)>0$ for a threshold sufficient for this finite
+selection, and use $d_{\rm sel}(1/4)$ when $\delta>1/4$.
+
+There is also an exact finite selection when the energy on this ball is
+zero.  Fix $0<\delta'<\min\{\delta,1/2\}$, apply only the finite selection
+just proved with positive upper bounds $d_j\downarrow0$ below
+$d_{\rm sel}(\delta')$, and use the limsup construction and matching through
+one common fibre from the start of this proof.  That part uses only the good sets and their
+matching errors, not the moment or support estimates.  It yields an exact
+majority configuration with exceptional proportion at most $\delta'<\delta$.
+
+The dyadic covering geometry below, including its enlargement and overlap
+ratios, is fixed from the data at the outset and determines $c$ in the
+statement.  Choose an internal proportion $0<\delta_{\rm int}<1/4$ so that
+two exceptional sets cannot fill any comparison overlap, and small enough
+for the support argument.  Then choose a fixed threshold
+$d_{\rm int}\le d_{\rm sel}(\delta_{\rm int})$ small enough for that argument
+and the iteration, and set
+\[
+ d_0(\delta_0)=\min\{d_{\rm int},d_{\rm sel}(\delta_0)\}.
+\]
+For every selection ball in the descent, including the root, use the actual
+normalised mass of $\tau$ on the associated fixed enlargement as the selection
+upper bound, using the exact finite selection when that mass is zero.
+Use the root configuration $\mathcal A$ selected with
+$\delta_{\rm int}$ throughout the descent.  If $\delta_0<\delta_{\rm int}$,
+apply the finite selection once more at the root with exceptional proportion
+$\delta_0$ and the same actual energy.  A common good fibre matches the two
+root configurations within
+$C_{\delta_0}s\sqrt d$, after enlarging that constant.  On the good fibres
+of the second selection, the triangle inequality then gives the prescribed
+majority bound for $\mathcal A$.  If $\delta_0\ge\delta_{\rm int}$, the
+original good set suffices.  Thus the descent and its root configuration
+use only the fixed internal choices; the finer selection affects only the
+majority constant and input threshold.
+
+We next record how to include every support point.  On a continuing ball
+of radius $r$ with normalised $\tau$ at most $d_{\rm int}$, the majority
+assertion and \ref{lt:scalar}, \ref{lt:jacobian} bound the mass outside the
+configuration's height neighbourhoods by
+\[
+ C(\delta_{\rm int}+d_{\rm int})r^\vdim{}.
+\]
+Indeed the mass above bad fibres is at most their $Q$-fold base volume plus
+$\|M\|$, and the projection error also has mass at most $C(D+\Lambda)$.
+Because the restricted support is separated from the artificial vertical
+boundary, its extension by zero across that boundary remains stationary
+for fields supported away from the lateral boundary; multiply such a field
+by a vertical cut-off equal to one near the restricted support to verify
+this assertion.  The monotonicity ball is taken in this extension and
+remains in the lateral working region; it need not lie inside the original
+vertical cut-off.  If a support point over an inner base ball were at
+distance at least $c_1r$ from these height neighbourhoods, its ambient ball
+of radius $c_2r$ would lie outside them.  For fixed small
+$c_2>0$, this contradicts \ref{lt:monotonicity}\ref{item:lt:mon:mass} when
+$\delta_{\rm int},d_{\rm int}$ are
+sufficiently small.  The same reasoning works in the curved tube since its
+coordinate map and inverse are uniformly Lipschitz.  This proves a bound
+$Cr$ for every support point on an interior ball.  In particular
+it applies to a first stopped child, using its continuing parent.
+
+For the quantitative iteration, subdivide the inner base region into
+dyadic cubes, using around each cube a ball of a fixed large multiple of
+its side.  Start with sufficiently generous interior room.  Continue down
+a branch while the normalised $\tau$ on these balls is at most the fixed
+threshold $d_{\rm int}$.  Otherwise stop at the first such cube.  On continuing
+balls the normalised mass is bounded by $Q+Cd_{\rm int}$, the integer is $Q$, and
+the majority configurations at a child and its parent match with increment
+\[
+ Cr\sqrt{r^{-\vdim{}}\tau(\text{fixed enlargement of the parent})}.
+\]
+The fixed parent enlargement here contains both selection enlargements.
+If its $\tau$-mass is zero, both actual selection energies vanish, their
+exact majority configurations match on the overlap, and the child cannot stop.
+At a first stopped cube the all-support argument gives instead $Cr$ for
+the distance from each support height to the parent's configuration.  Its
+stopping condition charges $r^\vdim{}$ to a fixed multiple of $\tau$ on that
+enlargement.  Configurations are regarded with their optimal matching, so
+their nearest-point distances obey the triangle inequality even at
+coincident entries.
+
+Write $r_j=2^{-j}s$, and let $b_j(q)$ be the corresponding increment for a
+point above a continuing cube, or its final error at its first stopped
+cube; put $b_j=0$ after a stop.  Fixed enlargements of cubes have bounded
+overlap at each generation.  The preceding charge, the bounded mass of a
+continuing parent, and $\tau(B_{cs})\le d s^\vdim{}$ give
+\begin{align}
+ s^{-\vdim{}}\int b_j^2\,\ud\mu&\le C r_j^2d,
+                         \label{eq:lt:increment-two}\\
+ \|b_j\|_\infty&\le C r_j
+          \min\{1,2^{j\vdim{}/2}\sqrt d\}.
+                         \label{eq:lt:increment-sup}
+\end{align}
+For the second bound on stopped cubes, stopping itself implies
+$2^{j\vdim{}}d\ge c>0$, so its $Cr_j$ error has the required form.
+For a branch which never stops, the all-support $Cr_j$ bound tends to zero;
+thus its configurations approach the actual support height in distance.
+It follows in both cases that
+$\dist(\zeta(q),\mathcal A)\le\sum_jb_j(q)$.
+
+The covering, stopping decisions, and configuration were fixed before
+either exponent was chosen.  The following summations therefore apply to
+this same $\mathcal A$ for every exponent in the stated ranges.
+Interpolate \eqref{eq:lt:increment-two} with the second part of
+\eqref{eq:lt:increment-sup}, without the minimum, to obtain
+\[
+ \left(s^{-\vdim{}}\int b_j^p\,\ud\mu\right)^{1/p}
+ \le Cs\sqrt d\,2^{-j[1-\vdim{}(1/2-1/p)]}.
+\]
+Minkowski's inequality and \eqref{eq:lt:p-range} prove
+\eqref{eq:lt:config-moment}.  Summing
+\eqref{eq:lt:increment-sup} separately for $2^{-j}\ge d^{1/\vdim}$ and $2^{-j}<d^{1/\vdim}$ gives
+$Cs\sqrt d$ when $\vdim{}=1$, $Cs\sqrt d(1+|\log d|)$ when $\vdim{}=2$, and
+$Cs d^{1/\vdim{}}$ when $\vdim{}>2$.  Each is bounded by $C_\beta s d^\beta$ for the
+stated range of $\beta$, proving \eqref{eq:lt:config-sup}.
+\end{proof}
+
+\begin{proof}[Second proof of the finite selection in~\ref{lt:config}]
+There exist linear forms
+$P_1,\ldots,P_D\colon\R^{\adim-\vdim}\to\R$ and $L,K\ge1$
+depending only on $\adim-\vdim$ and $Q$ with the following property. One has $\|P_i\|\le L$ for
+$i=1,\ldots,D$ and for any $v_1,\ldots,v_{Q^2}\in\R^{\adim-\vdim}$ there exists
+$i\in\{1,\ldots,D\}$ such that
+\begin{equation}\label{eq:lt:directions}
+ |v_j|\le K|P_i(v_j)|\qquad\text{for $j=1,\ldots,Q^2$}.
+\end{equation}
+Indeed, start with the zero form. On adjoining the $u$th coordinate
+replace each form $P$ by the $Q^2+1$ forms $[v\mapsto P(v)+tv_u]$ with
+$t\in\{0,\ldots,Q^2\}$. For $a,b\in\R$ at most one such $t$ satisfies
+$2|a+tb|<|b|$. Otherwise subtraction would give
+$|t-t'|\,|b|<|b|$ for distinct integers $t,t'$. Thus, for any $P$
+and the given $Q^2$ vectors, one $t$ satisfies
+\[
+ |(v_j)_u|\le2|P(v_j)+t(v_j)_u|,\qquad
+ |P(v_j)|\le(1+2Q^2)|P(v_j)+t(v_j)_u|
+\]
+for all $j$. Induction gives a bound for every coordinate by a fixed
+multiple of the absolute value of one form. This proves
+\eqref{eq:lt:directions}. The family is finite, so its norms are bounded.
+
+Write $\nu$ for the reference volume divided by the volume of $B_s(x)$
+and $U$ for the subset of $B_s(x)$ on which the fibre has $Q$ entries.
+By~\ref{lt:scalar}\eqref{eq:lt:count-exception} one has
+$\nu(B_s(x)\setminus U)\le C d$. Fix $0<\delta\le1/4$ and set
+$b=\delta/(4DQ)$. For $A\ge1$ set $w=As\sqrt d$.
+Given $t\in\R$ and $h>0$, choose a smooth function $f\colon\R\to[0,1]$
+equal to one on $(-\infty,t]$, zero on $[t+w+h,\infty)$ and with
+$|f'|\le C/(w+h)$. For $i=1,\ldots,D$ set
+\[
+ T(y)=\sum_{z\in\mathcal F_y} f(P_i(z))\qquad\text{for $y\in U$},
+\]
+where $\mathcal F_y$ denotes the list of heights over $y$. By
+\eqref{eq:lt:multiplier-oscillation} there exists $c\in\R$ with
+\begin{equation}\label{eq:lt:rank-test}
+ \nu\{y\in U:|T(y)-c|>1/4\}
+ \le C\bigl(d+Ls\sqrt d/(w+h)\bigr)\le b,
+\end{equation}
+provided we first choose $A$ sufficiently large and then $d_0$ sufficiently
+small. Require also $C d_0\le\delta/2$ in the estimate of the complement
+of $U$. These choices are independent of $i,t,h$. In particular,
+\eqref{eq:lt:rank-test} holds when $d=w=0$.
+
+Fix $i$ and $j\in\{1,\ldots,Q\}$. For $y\in U$ let $r(y)$ be the $j$th
+entry of $P_i(\mathcal F_y)$ in increasing order. If
+$r(y)\le t$ and $r(y')\ge t+w+h$, the first $j$ terms of the ordered
+sum for $y$ equal one, whereas all terms from the $j$th onwards for
+$y'$ vanish. Thus $T(y)\ge T(y')+1$. By \eqref{eq:lt:rank-test},
+\begin{equation}\label{eq:lt:rank-tail}
+ \nu\{y\in U:r(y)\le t\}\le b
+ \quad\text{or}\quad
+ \nu\{y\in U:r(y)\ge t+w+h\}\le b.
+\end{equation}
+
+Since $\nu(U)>b$, by \cite[2.1.5(1)]{Federer1969} there exists
+$M>0$ with $\nu\{y\in U:|r(y)|\le M\}>b$. By
+\eqref{eq:lt:rank-tail} with $t=-M-w-1$ and $h=1$ the set of $t$
+satisfying the first inequality is nonempty. It is bounded above by
+$M$. Denote its supremum by $a$. The first inequality holds at $a-h$
+and the second holds at $a+h$ for every $h>0$. Letting $h$ decrease to
+zero through the reciprocals of the positive integers and applying
+\cite[2.1.5(1)]{Federer1969} again gives
+\[
+ \nu\{y\in U:r(y)\notin[a,a+w]\}\le2b.
+\]
+Regularity of the measure suffices for both applications to arbitrary sets.
+
+Discarding the exceptional sets for the $DQ$ ranks and the complement
+of $U$ costs at most $2DQb+\delta/2=\delta$. Choose one remaining
+fibre for $\mathcal A$. For any other remaining fibre apply
+\eqref{eq:lt:directions} to all $Q^2$ differences of its entries and
+those of $\mathcal A$. In the resulting direction match the entries
+of equal rank. Their projections differ by at most $w$, so the vectors
+differ by at most $Kw$. This gives exact matching also for $d=0$.
+On overlapping balls compose the two permutations through any fibre
+outside both exceptional sets in the overlap.
+\end{proof}
+
+\begin{proof}[Second proof of the descent in~\ref{lt:config}]
+Put $b=64$, $r=2s$, $c=32$, $\nu(E)=\mu(\pi^{-1}(E))$ and
+$\lambda=a_l\LM^\vdim$. Choose $v,V_0>0$ such that
+\[
+ v\rho^\vdim\le\lambda(B_\rho(z))\le V_0\rho^\vdim
+\]
+on the chart. Fix $h>0$ with $h(b^\vdim+1)<v$. Let $B_\rho(z)$
+be a ball with $B_{4\rho}(z)\subseteq B_{4r}(x)$. Suppose
+$0\le e\le t\le1$ and
+\begin{equation}\label{eq:lt:ball-input}
+ \tau(B_{4\rho}(z))\le e\rho^\vdim,\qquad
+ \nu(B_{4\rho}(z))\le C_0(b\rho)^\vdim,\qquad
+ \lambda(B_{4\rho}(z)\cap\{y:N(y)\ne Q\})\le h(b\rho)^\vdim.
+\end{equation}
+By~\ref{lt:scalar} the volume on $B_\rho(z)$ where $N$ differs
+from the selected integer is at most $C e\rho^\vdim$.
+Here $C$ is independent of the mass bound, by the proof
+of~\ref{lt:scalar}. Require $Ct\le h$. Since
+$h(b^\vdim+1)<v$, the integer is $Q$. By
+\ref{lt:scalar}\eqref{eq:lt:scalar-mass} one may fix $C_0$,
+independently of $t$, such that $\nu(B_\rho(z))\le C_0\rho^\vdim$.
+The same estimates on $B_{4r}(x)$ with enlargement $B_{16r}(x)$
+give~\eqref{eq:lt:ball-input} for $(z,\rho,e)=(x,r,d)$.
+Indeed $Q$ is selected there by hypothesis and
+$\tau(B_{16r}(x))\le ds^\vdim\le dr^\vdim$.
+
+Fix $0<\delta\le1/4$ with $\delta V_0\le h$.
+By the finite selection there exists a list on $B_\rho(z)$ with
+matching error at most $K\rho\sqrt e$ outside a set of volume
+at most $\delta\lambda(B_\rho(z))$. Choose $\delta$ and then
+$t$ sufficiently small for the preceding argument concerning
+all support points. Thus there exists $L$ such that every support
+height over $B_{\rho/2}(z)$ has distance at most $L\rho$ from
+this list. All these choices depend only on the fixed data.
+Let $\mathcal A$ denote the list so obtained on $B_r(x)$.
+For the prescribed $\delta_0$ take $0<\delta'\le1/4$ with
+$2^\vdim\delta'V_0\le\delta_0 v$. Decrease the upper bound on
+$d$ to permit a second selection with proportion $\delta'$ on
+$B_r(x)$. Since $\delta+\delta'<1$, a common fibre matches the
+two lists. This gives the asserted majority bound for $\mathcal A$
+on $B_s(x)$ with error at most $(K+2K')r\sqrt d$, where $K'$ is
+the second matching constant.
+
+For $u>0$ let $E_u$ be the set of all $y$ for which there exists
+$0<\rho\le r$ with
+\[
+ B_{4\rho}(y)\subseteq B_{4r}(x),\qquad
+ \tau(B_{4\rho}(y))\ge u\rho^\vdim,\qquad
+ \nu(\cball{y}{20\rho})\le C_0(b\rho)^\vdim.
+\]
+By~\cite[2.8.4--2.8.5]{Federer1969}, applied with diameter
+and parameter two, there exist disjoint balls $\cball{y_i}{4\rho_i}$
+of this family whose fivefold enlargements cover $E_u$.
+There are at most countably many such balls, by separability.
+The open balls $B_{4\rho_i}(y_i)$ are disjoint Borel sets. Hence
+\begin{equation}\label{eq:lt:ball-level}
+ \nu(E_u)\le\sum_i C_0(b\rho_i)^\vdim
+ \le C_0 b^\vdim u^{-1}\sum_i\tau(B_{4\rho_i}(y_i))
+ \le C_0 b^\vdim r^\vdim d/u .
+\end{equation}
+
+Fix $0<\beta<1/2$ with $\vdim\beta<1$ and $u\ge d$ with $u>0$.
+Let $X\in\spt\mu$, $y=\pi(X)\in B_s(x)$ and suppose
+$u\ge t$ or $y\notin E_u$. Put $z_0=x$, $z_i=y$ for $i\ge1$ and
+\[
+ r_i=b^{-i}r,\qquad d_i=b^{i\vdim}d,\qquad
+ e_i=\min\{d_i,u\},\qquad w_i=r_i d_i^\beta u^{1/2-\beta}.
+\]
+Thus $r_i\sqrt{e_i}\le w_i$ and $w_{i+1}=\gamma w_i$
+with $\gamma=b^{\vdim\beta-1}<1$. We have
+\begin{equation}\label{eq:lt:ball-nesting}
+ y\in B_{r_i/2}(z_i),\qquad
+ \cball{y}{20r_{i+1}}\subseteq B_{r_i}(z_i).
+\end{equation}
+
+Suppose the selection has been made on $B_{r_i}(z_i)$ with
+energy bound $e_i$. Write $D_i$ for the distance of $\zeta(X)$
+from this list. Thus $D_i\le Lr_i$. If $e_{i+1}\ge t$, then
+\begin{equation}\label{eq:lt:ball-stop}
+ D_i\le Lb\,w_{i+1}/\sqrt t .
+\end{equation}
+Otherwise $\tau(B_{4r_{i+1}}(y))\le e_{i+1}r_{i+1}^\vdim$.
+Indeed the total mass gives this inequality with $d_{i+1}$ in
+place of $e_{i+1}$. If $u<d_{i+1}$, then $u<t$ and $y\notin E_u$.
+The bound for $\nu$ on $B_{r_i}(z_i)$ and~\eqref{eq:lt:ball-nesting}
+give the required inequality with $u$.
+The bounds on the mass and the exceptional volume on $B_{r_i}(z_i)$
+give the other two inequalities of~\eqref{eq:lt:ball-input} on the
+next ball. The exceptional sets for the two lists have total volume
+at most $h(b^\vdim+1)r_{i+1}^\vdim<vr_{i+1}^\vdim$.
+Matching the lists through one common fibre gives
+\begin{equation}\label{eq:lt:ball-step}
+ D_i\le D_{i+1}+K(w_i+w_{i+1}).
+\end{equation}
+
+Set $H=Lb/\sqrt t+2K/(1-\gamma)$. For every $j\ge0$,
+\[
+ D_i\le H w_i+Lr_{i+j}.
+\]
+For $j=0$ this follows from $D_i\le Lr_i$. For the induction use
+\eqref{eq:lt:ball-stop} or apply the estimate at $i+1$ in
+\eqref{eq:lt:ball-step} and use $H\gamma+K(1+\gamma)\le H$.
+At $i=0$ take the list $\mathcal A$ and let $j$ tend to infinity.
+Thus
+\begin{equation}\label{eq:lt:ball-tail}
+ \dist(\zeta(X),\mathcal A)\le H r d^\beta u^{1/2-\beta}.
+\end{equation}
+Taking $u=t$ proves~\eqref{eq:lt:config-sup} and also
+\eqref{eq:lt:config-moment} if $d=0$.
+
+Suppose $d>0$ and choose $\beta$ with
+$1/2-1/p<\beta<\min\{1/2,1/\vdim\}$ by~\eqref{eq:lt:p-range}.
+Set $A=2^{p(1/2-\beta)}<2$, $W=(Hr\sqrt d)^p$ and
+$f(X)=\dist(\zeta(X),\mathcal A)^p$. Choose $j$ with $2^jd\ge t$.
+On $\spt\mu\cap\pi^{-1}(B_s(x))$ we have $f\le WA^j$ by
+\eqref{eq:lt:ball-tail}. On this set, for $0\le i<j$, $f>WA^i$
+implies $\pi(X)\in E_{2^id}$. Hence, by~\eqref{eq:lt:ball-level},
+\[
+ \int_{\pi^{-1}(B_s(x))}f\,\ud\mu
+ \le WC_0r^\vdim+
+ \sum_{i=0}^{j-1}WA^{i+1}C_0b^\vdim r^\vdim 2^{-i}
+ \le WC_0r^\vdim\left(1+\frac{Ab^\vdim}{1-A/2}\right).
+\]
+Here $f$ is continuous on the tube. Only outer measure bounds
+are required for the sets $E_u$. Since $r=2s$, the last inequality
+gives~\eqref{eq:lt:config-moment}.
+\end{proof}
+
+\subsection*{Gaussian weights}
+\addcontentsline{toc}{subsection}{Gaussian weights}
+\begin{miniremark}
+On a ball of radius $s/(1+|y-x|/s)$ the oscillation of the logarithm of the Gaussian is bounded independently of $x,y,s$. This permits the use of the local mass estimate with a constant independent of the number of balls.
+\end{miniremark}
+
+\begin{corollary}[{\cite[Corollary~2.8]{OpenAI2026}}]
+\label{lt:weightedballs}
+Define
+\[
+ G_s(y)=(2\pi s^2)^{-\vdim{}/2}\exp(-|y|^2/(2s^2))
+\]
+and fix a centre $x$.
+On the region $|y-x|\le Rs$, cover the base by balls of radii comparable to
+$s/(1+|y-x|/s)$, with fixed enlarged balls having bounded overlap.
+Suppose each enlarged ball meets the hypotheses of \ref{lt:scalar} with
+the same propagated integer $Q$.  Then
+\begin{equation}\label{eq:lt:weighted-scalar}
+ \int_{|y-x|\le Rs}G_s(y-x)\,\ud\|M\|(y)
+ \le C\int_{|y-x|\le (R+C)s}G_s(y-x)\,\ud(D+\Lambda)(y).
+\end{equation}
+The constant is independent of $R$.  The part outside the indicated region
+is retained as a tail error.
+
+For the configuration conclusion, fix one exceptional proportion
+$\delta_{\rm cmp}>0$ smaller than the fixed comparison-overlap proportions.
+If, in addition, on all admissible dilations $1\le t\le R_*$ one has
+\begin{equation}\label{eq:lt:polynomial-dilation}
+ (ts)^{-\vdim{}}\tau(B_{cts}(x))\le C t^Jd,
+\end{equation}
+with $Ct^Jd\le d_0(\delta_{\rm cmp})$ throughout this range and the same
+integer propagated, then configurations
+matched from the scale $s$ have moment and support estimates on a dilation
+$t$ equal to those in \ref{lt:config}, with an additional fixed power of
+$t$.  Gaussian integrals of these estimates have constants depending on
+$J$ and the fixed moment order, once the tail beyond $R_*$ is accounted for.
+\end{corollary}
+
+\begin{proof}
+The logarithmic derivative of $G_s$ is $-(y-x)/s^2$.  Its values on each
+fixed enlargement of a ball of the stated radius differ by bounded factors.
+Such a cover can be obtained by a maximal disjoint family of sufficiently
+small balls for this radius function; nearby radii are comparable.  Apply
+\ref{lt:scalar}\eqref{eq:lt:scalar-mass} on each ball and sum.  This proves
+\eqref{eq:lt:weighted-scalar} without a factor depending on the number of
+balls.  Apply \ref{lt:config} with the fixed proportion $\delta_{\rm cmp}$
+successively to concentric dyadic dilations
+and to overlapping comparable balls.  Every increment is bounded by a
+fixed power of $t$ times $s\sqrt d$, and each local moment estimate has the
+same property by \eqref{eq:lt:polynomial-dilation}.  Summation of the
+geometric increments gives the claimed polynomial bounds.  Finally
+$\sum_{j\ge0}2^{jC}\exp(-c4^j)<\infty$ absorbs any fixed polynomial loss
+in the Gaussian integral.
+\end{proof}

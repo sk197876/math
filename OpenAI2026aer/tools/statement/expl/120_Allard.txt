@@ -1,0 +1,1222 @@
+
+@@ ctx Allard.AllardGrassmann :: 1
+> Section Euclidean.
+The section~\rc{Euclidean} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation hH := (hom_inner_productP hBn hBn hbn).
+The abbreviation `hH` stands for the proof that the inner product $A \bullet B$ of $\Hom(\R^{\adim},\R^{\adim})$ is an~inner product.
+
+> Local Notation HE := (inner_metric_space hH).
+The abbreviation `HE` stands for $\Hom(\R^{\adim},\R^{\adim})$ as a~metric space, with the distance
+$|S - T|$ given by the inner product $S \bullet T$.
+
+@@ Allard.AllardGrassmann :: orthogonal_projectors
+> Definition orthogonal_projectors : set HE := [set S | is_orthogonal_projector hBn hbn k S].
+The set $\pgrass{\adim}{\vdim}$ of~\cite[2.3]{Allard1972}, as a~subset of
+$\Hom(\R^{\adim},\R^{\adim})$: the set of all~$S$ satisfying `is_orthogonal_projector`. The type
+`HE` is $\Hom(\R^{\adim},\R^{\adim})$ with the metric induced by the inner product $A \bullet B$.
+
+@@ Allard.AllardGrassmann :: projection_grassmann
+> Definition projection_grassmann : metricType R :=
+> [the metricType R of @metric_subset R HE orthogonal_projectors].
+The set `orthogonal_projectors` as a~metric space of its own: the type `metric_subset` of the
+members of the set, with the distance $|S - T|$ of the ambient space. The notation
+\rc{[the metricType R of T]} selects the canonical metric structure of the type~`T`.
+
+@@ Allard.AllardGrassmann :: projection_grassmann_of
+> Definition projection_grassmann_of
+The member of the type `projection_grassmann` given by a~linear map~$S$ and a~proof `hS` that
+$S$ is an~orthogonal projector of trace~$\vdim$.
+
+> (S : Hom Rn Rn)
+The map~$S$ is an~endomorphism of~$\R^{\adim}$.
+
+> (hS : is_orthogonal_projector hBn hbn k S) :
+The proof `hS` certifies that $S$ is an~orthogonal projector of trace~$\vdim$.
+
+> projection_grassmann := @exist HE (fun x => x \in orthogonal_projectors) S (mem_set hS).
+The value is the pair formed by~$S$ and the proof `mem_set hS` of $S \in {}$`orthogonal_projectors`,
+built by the constructor `exist` of the type of the members of~`HE` that belong to
+`orthogonal_projectors`.
+
+@@ Allard.AllardGrassmann :: grassmann_bundle
+> Definition grassmann_bundle : metricType R :=
+> [the metricType R of metric_product (inner_metric_space hBn) projection_grassmann].
+The space $\R^{\adim} \times \pgrass{\adim}{\vdim}$ of~\cite[3.1]{Allard1972}, over which
+$\vdim$~dimensional varifolds in~$\R^{\adim}$ are measures. It is the Cartesian product
+`metric_product` of the metric spaces $\R^{\adim}$ and `projection_grassmann`.
+
+@@ ctx Allard.AllardRectifiableVarifolds :: 1
+> Section RectifiableVarifolds.
+The section~\rc{RectifiableVarifolds} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation NX := (inner_norm_real_norm hBn).
+The abbreviation `NX` stands for the proof that the Euclidean norm of~$\R^{\adim}$ is a~norm; other
+files call this proof `hNn`.
+
+> Local Notation GA := (projection_grassmann R n k).
+The abbreviation `GA` stands for $\pgrass{\adim}{\vdim}$ as a~metric space of its own, the type
+`projection_grassmann` with the distance $|S - T|$ of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation HK := (@hausdorff_measure R RnM k).
+The abbreviation `HK` stands for the Hausdorff measure~$\HM^{\vdim}$ over the metric space `RnM`.
+
+@@ Allard.AllardRectifiableVarifolds :: approximate_tangent_plane_graph
+> Definition approximate_tangent_plane_graph
+The relation ``$S = \Tan^{\vdim}(\mu,x)$'' between a~point~$x$ and $S \in
+\pgrass{\adim}{\vdim}$.
+
+> (mu : set Rn -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^{\adim}$.
+
+> (x : RnM)
+The point~$x$ belongs to~$\R^{\adim}$, regarded as the metric space `RnM`.
+
+> (S : GA) : Prop :=
+The member~$S$ belongs to the type `GA`, which is $\pgrass{\adim}{\vdim}$.
+
+> measure_approximate_tangent_cone NX mu k x = [set v | exists w, (set_val S : Hom Rn Rn) w = v].
+The relation holds if the approximate tangent cone `measure_approximate_tangent_cone`
+of~\cite[3.2.16]{Federer1969} of~$\mu$ at~$x$ in dimension~$\vdim$ equals the image $\im S = \{
+S(w) : w \in \R^{\adim} \}$ of~$S$. The argument `NX` is the proof that the Euclidean norm is
+a~norm.
+
+@@ Allard.AllardRectifiableVarifolds :: approximate_tangent_plane_functional
+> Lemma approximate_tangent_plane_functional
+At most one~$S$ is related to~$x$ by `approximate_tangent_plane_graph`.
+
+> (mu : set Rn -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^{\adim}$.
+
+> (x : RnM)
+The point~$x$ belongs to~$\R^{\adim}$.
+
+> (S T : GA) :
+The members $S$ and~$T$ belong to $\pgrass{\adim}{\vdim}$.
+
+> approximate_tangent_plane_graph mu x S ->
+The first hypothesis states $S = \Tan^{\vdim}(\mu,x)$.
+
+> approximate_tangent_plane_graph mu x T ->
+The second hypothesis states $T = \Tan^{\vdim}(\mu,x)$.
+
+> S = T.
+The conclusion is the equality of $S$ and~$T$ as members of $\pgrass{\adim}{\vdim}$.
+
+@@ Allard.AllardRectifiableVarifolds :: approximate_tangent_plane
+> Definition approximate_tangent_plane
+The partial function $[ x \mapsto \Tan^{\vdim}(\mu,x) ]$ with values in
+$\pgrass{\adim}{\vdim}$, whose graph is `approximate_tangent_plane_graph`.
+
+> (mu : set Rn -> \bar R) : partial_function RnM GA.
+For a~function~$\mu$ on the subsets of~$\R^{\adim}$ with values in the extended real numbers, the
+value is a~partial function of~$\R^{\adim}$ into $\pgrass{\adim}{\vdim}$ in the sense of
+`partial_function`.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~6, so that the
+constructed term is the content of the definition.
+
+> refine (@Build_partial_function RnM GA (approximate_tangent_plane_graph mu) _).
+The term after \rc{refine} is the content: the partial function built by
+`Build_partial_function` from the graph `approximate_tangent_plane_graph mu`. The hole \rc{\_}
+stands for the proof that the graph is single valued.
+
+> move=> x S T hS hT; exact: approximate_tangent_plane_functional hS hT.
+> Defined.
+The remaining line proves that the graph is single valued, by
+`approximate_tangent_plane_functional`.
+
+@@ Allard.AllardRectifiableVarifolds :: set_varifold_preimage
+> Definition set_varifold_preimage
+For $E \subseteq \R^{\adim}$ and $B \subseteq \R^{\adim} \times \pgrass{\adim}{\vdim}$ this is the
+set of the points $x \in E$ at which $\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)$ exists and $(x,
+\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)) \in B$.
+
+> (E : set RnM)
+The set~$E$ is a~subset of~$\R^{\adim}$.
+
+> (B : set GB) : set RnM :=
+The set~$B$ is a~subset of $\R^{\adim} \times \pgrass{\adim}{\vdim}$; the value is a~subset
+of~$\R^{\adim}$.
+
+> [set x | E x /\ exists S, partial_function_graph (approximate_tangent_plane (measure_restrict HK E)) x S /\
+> B (x, S)].
+The point~$x$ belongs to the set if $x \in E$ and some~$S$ satisfies $S =
+\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)$ and $(x,S) \in B$. Here `measure_restrict HK E` is
+$\HM^{\vdim} \restrict E$, and `partial_function_graph` is the graph of the partial function
+`approximate_tangent_plane`. Hence the set is
+\begin{displaymath}
+    E \cap \{ x : \text{$\Tan^{\vdim}(\HM^{\vdim} \restrict E,x)$ exists and $(x,
+    \Tan^{\vdim}(\HM^{\vdim} \restrict E,x)) \in B$} \} \,.
+\end{displaymath}
+
+@@ ctx Allard.AllardVarifolds :: 1
+> Section Varifolds.
+The section~\rc{Varifolds} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+@@ Allard.AllardVarifolds :: grassmann_bundle_point
+> Definition grassmann_bundle_point
+The projection $[ (x,S) \mapsto x ]$ of $\R^{\adim} \times \pgrass{\adim}{\vdim}$ onto~$\R^{\adim}$.
+
+> (z : GB) : RnM := z.1.
+The value at $z \in \R^{\adim} \times \pgrass{\adim}{\vdim}$ is its first component \rc{z.1},
+a~point of the metric space `RnM`.
+
+@@ Allard.AllardVarifolds :: varifold_weight
+> Definition varifold_weight
+The weight $\|V\|$ of~\cite[3.1]{Allard1972}.
+
+> (V : set GB -> \bar R) : set RnM -> \bar R :=
+The function~$V$ assigns an~extended real number to every subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$; the weight assigns one to every subset of~$\R^{\adim}$.
+
+> measure_pushforward grassmann_bundle_point V.
+The weight is the image `measure_pushforward` of~$V$ under the projection
+`grassmann_bundle_point`, so that $\|V\|(A) = V ( \{ (x,S) : x \in A \} )$ for $A \subseteq
+\R^{\adim}$.
+
+@@ ctx Allard.AllardOrthogonalProjectors :: 1
+> Section Projectors.
+The section~\rc{Projectors} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Local Notation adj f := (hom_of_linear (inner_adjoint hB hB hb (hom_as_linear f))).
+The abbreviation `adj f` stands for the adjoint $\transpose{f}$ of $f \in \Hom(V,V)$ with respect to
+the inner product~`B`, given by `inner_adjoint`; the maps `hom_as_linear` and `hom_of_linear`
+convert between members of `Hom` and linear maps of MathComp.
+
+> Local Notation tr := (@trace_Hom R (real_two_nonzero R) V (Finite.clone 'I_n _) b hb).
+The abbreviation `tr` stands for the trace on $\Hom(V,V)$ of~\cite[1.4.5]{Federer1969}, given by
+`trace_Hom` for the basis~`b`. Its other arguments are the proof `real_two_nonzero R` of
+$1 + 1 \ne 0$ and the index set `'I_n` with its structure of a~finite type, selected by
+\rc{Finite.clone}.
+
+@@ Allard.AllardOrthogonalProjectors :: is_orthogonal_projector
+> Definition is_orthogonal_projector k
+The proposition `is_orthogonal_projector hB hb k S` states that
+\begin{displaymath}
+    S \circ S = S \,, \quad \transpose{S} = S \,, \quad \trace S = k \,.
+\end{displaymath}
+A~symmetric idempotent endomorphism is the orthogonal projection onto its image, and its trace is
+the dimension of the image; this replaces the description of~\cite[2.3]{Allard1972} by subspaces.
+The natural number~$k$ is the prescribed trace. The space~$V$, the inner product~$B$ with its
+proof~`hB`, and the basis~`b` with its proof~`hb` are fixed in the section.
+
+> (S : Hom V V) : Prop :=
+The map~$S$ is an~endomorphism of~$V$.
+
+> [/\ hom_comp S S = S, adj S = S & tr S = k%:R].
+The three conditions are $S \circ S = S$, $\transpose{S} = S$ and $\trace S = k$. The
+abbreviation `adj` is the adjoint `inner_adjoint` with respect to the inner product~$B$, and `tr`
+is the trace `trace_Hom` of~\cite[1.4.5]{Federer1969} for the basis~`b`. The term \rc{k\%:R} is
+the natural number~$k$ as a~member of~`R`.
+
+@@ Allard.AllardHomInnerProduct :: real_two_nonzero
+> Lemma real_two_nonzero
+In a~field of real numbers $1 + 1 \ne 0$. This proof is an~argument of the trace.
+
+> (R : realType) :
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (1 + 1 : R) != 0.
+The conclusion is $1 + 1 \ne 0$ in~`R`, stated as a~truth value.
+
+@@ ctx Allard.AllardProjectionFormula :: 1
+> Section Algebra.
+The section~\rc{Algebra} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n p : nat.
+The numbers $n$ and~$p$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation Rp := (R_n R p).
+The abbreviation `Rp` stands for the vector space~$\R^{p}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation adjL L := (euclidean_rectangular_adjoint L).
+The abbreviation `adjL L` stands for the adjoint $\transpose{L}$ of a~linear map~$L$ between
+Euclidean spaces, with respect to the Euclidean inner products, given by
+`euclidean_rectangular_adjoint`; for $L \in \Hom(\R^{\adim},\R^{p})$ it is a~member of
+$\Hom(\R^{p},\R^{\adim})$.
+
+> Local Notation idn := (hom_of_linear (linear_id Rn)).
+The abbreviation `idn` stands for the identity map $\id{\R^{\adim}}$ of~$\R^{\adim}$ as a~member of
+`Hom Rn Rn`, obtained from `linear_id` by `hom_of_linear`.
+
+@@ ctx Allard.AllardProjectionFormula :: 2
+> Section Inverse.
+The section~\rc{Inverse} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable L : Hom Rn Rp.
+The map~`L` is a~linear map of~$\R^{\adim}$ into~$\R^{p}$.
+
+> Variable S : Hom Rn Rn.
+The map~`S` is an~endomorphism of~$\R^{\adim}$.
+
+> Hypothesis hA : injective (projection_formula_operator L S).
+The proof~`hA` certifies that the endomorphism
+$S \circ \transpose{L} \circ L \circ S + \id{\R^{\adim}} - S$ of~$\R^{\adim}$, given by
+`projection_formula_operator`, is injective.
+
+> Local Notation A := (projection_formula_operator L S).
+The abbreviation `A` stands for this endomorphism
+$A = S \circ \transpose{L} \circ L \circ S + \id{\R^{\adim}} - S$.
+
+@@ ctx Allard.AllardProjectionFormula :: 3
+> End Inverse.
+The section~\rc{Inverse} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> End Algebra.
+The section~\rc{Algebra} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section Rank.
+The section~\rc{Rank} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n p k : nat.
+The numbers $n$, $p$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation Rp := (R_n R p).
+The abbreviation `Rp` stands for the vector space~$\R^{p}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hBp := (@euclidean_inner_productP R p).
+The abbreviation `hBp` stands for the proof that the Euclidean inner product of~$\R^{p}$ is an~inner
+product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation hbp := (@coordinate_basisP R p).
+The abbreviation `hbp` stands for the proof that the standard basis of~$\R^{p}$ is a~basis.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_operator
+> Definition projection_formula_operator
+The endomorphism $A = S \circ \transpose{L} \circ L \circ S + \id{\R^{\adim}} - S$ for $L \in
+\Hom(\R^{\adim},\R^{p})$ and $S \in \Hom(\R^{\adim},\R^{\adim})$.
+
+> (L : Hom Rn Rp)
+The map~$L$ is a~linear map of~$\R^{\adim}$ into~$\R^{p}$.
+
+> (S : Hom Rn Rn) : Hom Rn Rn :=
+The map~$S$ and the value are endomorphisms of~$\R^{\adim}$.
+
+> hom_comp S (hom_comp (adjL L) (hom_comp L S)) + idn - S.
+The formula for~$A$: here `hom_comp` is the composition, the abbreviation `adjL L` is the adjoint
+$\transpose{L}$ of `euclidean_rectangular_adjoint`, and `idn` is $\id{\R^{\adim}}$.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_operator_group
+> Definition projection_formula_operator_group : set_type (linear_group hBn hbn) :=
+> @exist (inner_metric_space (hom_inner_productP hBn hBn hbn))
+> (fun f => f \in linear_group hBn hbn) A (mem_set hA).
+The operator~$A$ as a~member of the set `linear_group` of injective endomorphisms
+of~$\R^{\adim}$, under the hypothesis `hA` that $A$ is injective.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_inverse
+> Definition projection_formula_inverse : Hom Rn Rn :=
+> set_val (linear_group_inv hBn hbn projection_formula_operator_group).
+The inverse $A^{-1}$, obtained from the sealed inverse `linear_group_inv` of the linear group.
+
+@@ Allard.AllardProjectionFormula :: projection_formula_map
+> Definition projection_formula_map : Hom Rp Rp :=
+> hom_comp L (hom_comp S (hom_comp projection_formula_inverse (adjL L))).
+The endomorphism $P = L \circ S \circ A^{-1} \circ \transpose{L}$ of~$\R^{p}$.
+
+@@ ctx Allard.AllardCompactnessStatement :: 1
+> Section AllardCompactnessStatement.
+The section~\rc{AllardCompactnessStatement} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation pi := (@grassmann_bundle_point R n k).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$ onto~$\R^{\adim}$, given by `grassmann_bundle_point`.
+
+> Local Notation HK := (@hausdorff_measure R X k).
+The abbreviation `HK` stands for the Hausdorff measure~$\HM^{\vdim}$ over~$\R^{\adim}$.
+
+> Local Notation L U := (@metric_subset R GB (pi @^-1` U)).
+The abbreviation `L U` stands for the preimage of~$U$ under `pi`, the set $U \times
+\pgrass{\adim}{\vdim}$, regarded as a~type by `metric_subset`.
+
+@@ Allard.AllardCompactnessStatement :: is_local_integral_varifold
+> Definition is_local_integral_varifold
+The class $\IVar{\vdim}(U)$ of integral varifolds of~\cite[3.5]{Allard1972} with $M = U$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^{\adim}$,
+
+> (V : set (L U) -> \bar R) : Prop :=
+and $V$ assigns an~extended real number to every subset of $U \times \pgrass{\adim}{\vdim}$; the
+value is a~proposition.
+
+> @allard_local_varifold R n k U V /\
+The function $V$ is a~varifold in~$U$, by `allard_local_varifold`,
+
+> exists (c : nat -> nat) (E : nat -> set X),
+> [/\ forall i, (0 < c i)%N, forall i, E i `<=` U,
+> forall i, measure_measurable HK (E i),
+> forall i (K : set X), compact K -> K `<=` U -> is_measure_m_rectifiable HK k (E i `&` K) &
+> forall A : set (L U), V A = nonnegative_sum [set: nat]
+> (fun i => (((c i)%:R : R)%:E * @set_varifold R n k (E i) (set_val @` A))%E)].
+and there are positive integers $c_1, c_2, \ldots$ and $\HM^{\vdim}$~measurable sets $E_1, E_2,
+\ldots \subseteq U$ such that $E_i \cap K$ is $(\HM^{\vdim},\vdim)$~rectifiable for every compact
+$K \subseteq U$, and
+\begin{displaymath}
+    V(A) = \textsum{i=0}{\infty} c_i \, \mathbf{v}(E_i)(A) \quad \text{for $A \subseteq U \times
+    \pgrass{\adim}{\vdim}$} \,,
+\end{displaymath}
+where `set_varifold` gives $\mathbf{v}(E_i)$, the sum is `nonnegative_sum`, and \rc{set\_val
+\char64\`{} A} is~$A$ regarded as a~subset of $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+@@ Allard.AllardCompactnessStatement :: local_varifold_weight
+> Definition local_varifold_weight
+The weight $\|V\|$ of a~varifold~$V$ in~$U$, \cite[3.1]{Allard1972} with $M = U$, as a~measure
+over~$\R^{\adim}$ vanishing outside~$U$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^{\adim}$,
+
+> (V : set (L U) -> \bar R) : set X -> \bar R :=
+and $V$ assigns an~extended real number to every subset of $U \times \pgrass{\adim}{\vdim}$; the
+value is a~function on the subsets of~$\R^{\adim}$.
+
+> varifold_weight (@allard_local_to_ambient R n k U V).
+It is the weight `varifold_weight` of the measure `allard_local_to_ambient V` over $\R^{\adim}
+\times \pgrass{\adim}{\vdim}$: $\|V\|(A) = V ( \{ (x,S) : x \in A \cap U \} )$.
+
+@@ ctx Allard.AllardFiniteSecondFundamentalForm :: 1
+> Section FiniteSecondFundamentalForm.
+The section~\rc{FiniteSecondFundamentalForm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation Tan B a := (norm_tangent_cone N B a).
+The abbreviation `Tan B a` stands for the tangent cone $\Tan(B,a)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone`.
+
+@@ Allard.AllardFiniteSecondFundamentalForm :: is_local_second_fundamental_form
+> Definition is_local_second_fundamental_form
+The map~$b$ is the second fundamental form $\mathbf{b}(M,a)$ of~\cite[2.5(1)]{Allard1972} at~$a$,
+for a~submanifold~$M$ of class~$2$.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^{\adim}$,
+
+> (a : X)
+$a$ is a~point of~$\R^{\adim}$,
+
+> (b : X -> X -> X) : Prop :=
+and $b$ maps pairs of vectors of~$\R^{\adim}$ into~$\R^{\adim}$; the value is a~proposition.
+
+> [/\ forall v w, Tan M a v -> Tan M a w -> b v w = b w v,
+> forall c v v' w, Tan M a v -> Tan M a v' -> Tan M a w ->
+> b (c *: v + v') w = c *: b v w + b v' w,
+> forall v w u, Tan M a v -> Tan M a w -> Tan M a u -> P u (b v w)=0 &
+> forall (W : set X) G L v w,
+> (forall x u,M x -> W x -> Tan M x u -> P u (G x)=0) ->
+> has_norm_differential N N W G a L -> Tan M a v -> Tan M a w ->
+> P v (L w) = -P (b v w) (G a)].
+The conditions concern vectors $u, v, v', w \in \Tan(M,a)$: $b(v,w) = b(w,v)$; $b(c v + v', w) = c
+\, b(v,w) + b(v',w)$; $u \bullet b(v,w) = 0$, so that the values are normal; and whenever $W
+\subseteq \R^{\adim}$, $G$ is a~map with $u \bullet G(x) = 0$ for $x \in M \cap W$ and $u \in
+\Tan(M,x)$, and $L = \uD G(a)$ on~$W$, there holds $v \bullet L(w) = - b(v,w) \bullet G(a)$.
+
+@@ ctx Allard.AllardFiniteTangentProjector :: 1
+> Section HeightTangentProjector.
+The section~\rc{HeightTangentProjector} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation Tan M x := (norm_tangent_cone N M x).
+The abbreviation `Tan M x` stands for the tangent cone $\Tan(M,x)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+> Local Notation GP := (@is_grassmann_projection R X P m).
+The abbreviation `GP` stands for the relation `is_grassmann_projection` between a~member~$W$ of
+$\grass{\adim}{m}$ and the orthogonal projection of~$\R^{\adim}$ onto~$W$.
+
+@@ Allard.AllardFiniteTangentProjector :: allard_is_finite_tangent_projector
+> Definition allard_is_finite_tangent_projector
+The map~$T$ is the orthogonal projection onto the tangent plane of~$M$ at~$x$, as
+in~\cite[2.3, 2.5(1)]{Allard1972}.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^{\adim}$,
+
+> (x : X)
+$x$ is a~point of~$\R^{\adim}$,
+
+> (T : H) :=
+and $T \in \Hom(\R^{\adim},\R^{\adim})$.
+
+> M x /\ exists W : G X m, Tan M x = (grassmann_val W : set X) /\ GP W T.
+The point~$x$ belongs to~$M$, and the tangent cone $\Tan(M,x)$ is an~$m$~dimensional subspace~$W$,
+a~member of $\grass{\adim}{m}$, of which $T$ is the orthogonal projection.
+
+@@ Allard.AllardFiniteTangentProjector :: allard_finite_tangent_projector_unique
+> Lemma allard_finite_tangent_projector_unique M x
+The orthogonal projection onto the tangent plane is unique.
+
+> (T U : H) :
+The maps $T$ and~$U$ are members of $\Hom(\R^{\adim},\R^{\adim})$.
+
+> allard_is_finite_tangent_projector M x T ->
+If $T$ is the projection onto the tangent plane of~$M$ at~$x$
+
+> allard_is_finite_tangent_projector M x U ->
+and so is~$U$,
+
+> T=U.
+then $T = U$.
+
+@@ Allard.AllardFiniteTangentProjector :: allard_finite_tangent_projector_graph
+> Definition allard_finite_tangent_projector_graph
+The partial function which assigns to a~point of~$M$ the orthogonal projection onto the tangent
+plane, where it exists.
+
+> (M : set X) : partial_function X H :=
+The set~$M$ is a~subset of~$\R^{\adim}$; the value is a~partial function of~$\R^{\adim}$ into
+$\Hom(\R^{\adim},\R^{\adim})$.
+
+> @Build_partial_function X H (allard_is_finite_tangent_projector M)
+> (fun x T U=>@allard_finite_tangent_projector_unique M x T U).
+Its graph is the relation `allard_is_finite_tangent_projector M`; `Build_partial_function`
+combines it with the proof of uniqueness `allard_finite_tangent_projector_unique`.
+
+@@ Allard.AllardFiniteTangentProjector :: allard_finite_tangent_projector
+> Definition allard_finite_tangent_projector
+The orthogonal projection $\tau(M,x)$ onto the tangent plane of~$M$ at~$x$, extended by~$0$.
+
+> (M : set X) : X->H :=
+The set~$M$ is a~subset of~$\R^{\adim}$; the value is a~function of~$\R^{\adim}$ into
+$\Hom(\R^{\adim},\R^{\adim})$.
+
+> @PartialFunctionExtension.value X H (allard_finite_tangent_projector_graph M) 0.
+It is the extension `PartialFunctionExtension.value` of the partial function
+`allard_finite_tangent_projector_graph M` by the value~$0$ where it is undefined.
+
+@@ ctx Allard.AllardFirstVariation :: 1
+> Section FirstVariation.
+The section~\rc{FirstVariation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation hbn := (@coordinate_basisP R n).
+The abbreviation `hbn` stands for the proof that the standard basis of~$\R^{\adim}$ is a~basis.
+
+> Local Notation NX := (inner_norm hBn).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^{\adim}$.
+
+> Local Notation hNX := (inner_norm_real_norm hBn).
+The abbreviation `hNX` stands for the proof `inner_norm_real_norm` that `NX` is a~norm.
+
+> Local Notation RM := (real_norm_metric_space hNX).
+The abbreviation `RM` stands for~$\R^{\adim}$ as a~metric space with the distance of `NX`, given
+by `real_norm_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+@@ Allard.AllardFirstVariation :: first_variation_support
+> Definition first_variation_support
+The support of a~vector field~$g$ in an~open set~$W$, \cite[2.5]{Allard1972}.
+
+> (W : set Rn)
+The set~$W$ is a~subset of~$\R^{\adim}$,
+
+> (g : Rn -> Rn) : set Rn :=
+and $g$ maps~$\R^{\adim}$ into~$\R^{\adim}$; the value is a~subset of~$\R^{\adim}$.
+
+> [set x | W x /\ closure [set y : RM | g y <> (0 : Rn)%R] x].
+It is the set $W \cap \Clos \{ y : g(y) \ne 0 \}$.
+
+@@ Allard.AllardFirstVariation :: is_first_variation_test_field
+> Record is_first_variation_test_field
+The map~$g$ is a~test vector field on~$W$ with differential $\mathrm{Dg}$, as
+in~\cite[2.5, 4.2]{Allard1972}: a~smooth field with compact support in~$W$.
+
+> (W : set Rn)
+The set~$W$ is a~subset of~$\R^{\adim}$,
+
+> (g : Rn -> Rn)
+$g$ maps~$\R^{\adim}$ into~$\R^{\adim}$,
+
+> (Dg : Rn -> Hom Rn Rn) : Prop := {
+and $\mathrm{Dg}$ assigns a~member of $\Hom(\R^{\adim},\R^{\adim})$ to every point; the record is
+a~proposition.
+
+> first_variation_test_open : @open RM W;
+The set~$W$ is open,
+
+> first_variation_test_smooth : norm_class_all_orders hNX hNX W g;
+$g$ is of class~$\infty$ on~$W$,
+
+> first_variation_test_differential : is_norm_class_one_field NX NX W g Dg;
+$g$ is of class~$1$ on~$W$ with $\uD g = \mathrm{Dg}$, by `is_norm_class_one_field`,
+
+> first_variation_test_compact : compact [set x : RM | first_variation_support W g x]
+> }.
+and the support $W \cap \Clos \{ y : g(y) \ne 0 \}$ is compact.
+
+@@ Allard.AllardFirstVariation :: simplified_first_variation_integrand
+> Definition simplified_first_variation_integrand
+The integrand $\uD g(x) \bullet S$ of the first variation of~\cite[4.2]{Allard1972} for varifolds
+in an~open subset of~$\R^{\adim}$.
+
+> (Dg : Rn -> Hom Rn Rn)
+The map $\mathrm{Dg}$ assigns a~member of $\Hom(\R^{\adim},\R^{\adim})$ to every point,
+
+> (z : GB) : R :=
+and $z = (x,S)$ is a~point of $\R^{\adim} \times \pgrass{\adim}{\vdim}$; the value is a~real
+number.
+
+> hom_inner hBn hBn hbn (Dg z.1) (set_val z.2).
+The value is $\mathrm{Dg}(x) \bullet S$, the inner product `hom_inner` of
+$\Hom(\R^{\adim},\R^{\adim})$ of~\cite[1.7.9]{Federer1969}; \rc{z.1} is~$x$ and \rc{set\_val z.2}
+is~$S$ as a~linear map.
+
+@@ ctx Allard.AllardFirstVariationFunctional :: 1
+> Section Functional.
+The section~\rc{Functional} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation Rn := (R_n R n).
+The abbreviation `Rn` stands for the vector space~$\R^{\adim}$.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation NX := (inner_norm hBn).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^{\adim}$.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation dvi := (@simplified_first_variation_integrand R n k).
+The abbreviation `dvi` stands for the integrand $[ (x,S) \mapsto \uD g(x) \bullet S ]$,
+`simplified_first_variation_integrand`.
+
+> Local Notation spt g := (closure [set y : RnM | g y <> (0 : Rn)]).
+The abbreviation `spt g` stands for the support $\Clos \{ y : g(y) \ne 0 \}$ of a~vector field~$g$.
+
+@@ Allard.AllardFirstVariationFunctional :: first_variation
+> Definition first_variation
+The first variation $\delta V(g) = \textint{}{} \uD g(x) \bullet S \ud V(x,S)$
+of~\cite[4.2]{Allard1972}.
+
+> (V : set GB -> \bar R)
+The function~$V$ is a~measure over $\R^{\adim} \times \pgrass{\adim}{\vdim}$,
+
+> (Dg : Rn -> Hom Rn Rn) : R :=
+and $\mathrm{Dg}$ gives the differential of the field; the value is a~real number.
+
+> radon_value V (dvi Dg).
+It is $V(\mathrm{dvi}\,\mathrm{Dg})$ in the sense of `radon_value`: the integral when it is a~real
+number, and~$0$ otherwise.
+
+@@ Allard.AllardFirstVariationFunctional :: first_variation_admissible
+> Definition first_variation_admissible
+The field~$g$ is admissible for the total variation over~$G$, \cite[4.2]{Allard1972}: a~test field
+with $\spt g \subseteq G$ and $|g| \le 1$.
+
+> (G : set RnM)
+The set~$G$ is a~subset of~$\R^{\adim}$,
+
+> (g : Rn -> Rn)
+$g$ maps~$\R^{\adim}$ into~$\R^{\adim}$,
+
+> (Dg : Rn -> Hom Rn Rn) : Prop :=
+and $\mathrm{Dg}$ gives its differential; the value is a~proposition.
+
+> [/\ is_first_variation_test_field setT g Dg, spt g `<=` G &
+> forall x, NX (g x) <= 1].
+The field~$g$ is a~test field on~$\R^{\adim}$ with differential $\mathrm{Dg}$, $\spt g \subseteq G$,
+and $|g(x)| \le 1$ for every~$x$.
+
+@@ Allard.AllardFirstVariationFunctional :: first_variation_open_mass
+> Definition first_variation_open_mass
+The value $\|\delta V\|(G)$ on an~open set~$G$, \cite[4.2]{Allard1972}.
+
+> (V : set GB -> \bar R)
+The function~$V$ is a~measure over $\R^{\adim} \times \pgrass{\adim}{\vdim}$,
+
+> (G : set RnM) :
+and $G$ is a~subset of~$\R^{\adim}$;
+
+> \bar R :=
+the value is an~extended real number:
+
+> ereal_sup [set a | exists g Dg, first_variation_admissible G g Dg /\
+> a = (first_variation V Dg)%:E].
+the supremum `ereal_sup` of $\delta V(g)$ over the admissible fields~$g$.
+
+@@ Allard.AllardFirstVariationFunctional :: total_first_variation
+> Definition total_first_variation
+The total variation $\|\delta V\|$ of~\cite[4.2]{Allard1972}.
+
+> (V : set GB -> \bar R)
+The function~$V$ is a~measure over $\R^{\adim} \times \pgrass{\adim}{\vdim}$,
+
+> (A : set RnM) :
+and $A$ is a~subset of~$\R^{\adim}$;
+
+> \bar R :=
+the value is an~extended real number:
+
+> ereal_inf [set a | exists G : set RnM,
+> [/\ open G, A `<=` G & a = first_variation_open_mass V G]].
+$\|\delta V\|(A) = \inf \{ \|\delta V\|(G) : \text{$G$ is open, $A \subseteq G$} \}$, the infimum
+`ereal_inf` of the values `first_variation_open_mass`.
+
+@@ ctx Allard.AllardLocalFirstVariation :: 1
+> Section AllardLocalFirstVariation.
+The section~\rc{AllardLocalFirstVariation} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation pi := (@grassmann_bundle_point R n k).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$ onto~$\R^{\adim}$, given by `grassmann_bundle_point`.
+
+> Variable U : set X.
+The set~`U` is a~subset of~`X`.
+
+> Local Notation L := (@metric_subset R GB (pi @^-1` U)).
+The abbreviation `L` stands for the preimage of~$U$ under `pi`, the set of the points of `GB`
+whose first component belongs to~$U$, regarded as a~type by `metric_subset`. Varifolds in~$U$ are
+measures over this set.
+
+> Variable V : set L -> \bar R.
+The function~$V$ assigns an~extended real number to every subset of~`L`.
+
+> Local Notation cut C := (@allard_local_base_cut R n k U V C).
+The abbreviation `cut C` stands for the part of~$V$ over $C \subseteq U$, the measure $V \restrict
+(C \times \pgrass{\adim}{\vdim})$ regarded as a~measure over $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$, by `allard_local_base_cut`.
+
+> Local Notation cores := [set C : set X | compact C /\ C `<=` U].
+The abbreviation `cores` stands for the family of the compact sets $C \subseteq U$.
+
+> Local Notation variation C := (measure_restrict (total_first_variation (cut C)) (interior C)).
+The abbreviation `variation C` stands for the measure $\|\delta (V \restrict (C \times
+\pgrass{\adim}{\vdim}))\| \restrict \Int C$, by `total_first_variation` and `measure_restrict`.
+
+@@ Allard.AllardLocalFirstVariation :: allard_local_total_first_variation
+> Definition allard_local_total_first_variation : set X -> \bar R :=
+> measure_family_supremum cores (fun C => variation C).
+The total variation $\|\delta V\|$ of a~varifold~$V$ in~$U$, \cite[4.2]{Allard1972} with $M = U$,
+as a~measure over~$\R^{\adim}$: by `measure_family_supremum`,
+\begin{displaymath}
+    \|\delta V\|(A) = \sup \bigl\{ \|\delta (V \restrict (C \times \pgrass{\adim}{\vdim}))\|(A \cap
+    \Int C) : \text{$C$ is compact, $C \subseteq U$} \bigr\} \,.
+\end{displaymath}
+
+@@ ctx Allard.AllardLocalVarifoldOpenRestriction :: 1
+> Section AllardLocalVarifoldOpenRestriction.
+The section~\rc{AllardLocalVarifoldOpenRestriction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation pi := (@grassmann_bundle_point R n k).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$ onto~$\R^{\adim}$, given by `grassmann_bundle_point`.
+
+> Variables W W' : set X.
+The sets $W$ and~$W'$ are subsets of~$\R^{\adim}$.
+
+> Local Notation L := (@metric_subset R GB (pi @^-1` W)).
+The abbreviation `L` stands for $W \times \pgrass{\adim}{\vdim}$, the preimage of~$W$ under `pi`,
+regarded as a~type.
+
+> Local Notation L' := (@metric_subset R GB (pi @^-1` W')).
+The abbreviation `L'` stands for $W' \times \pgrass{\adim}{\vdim}$, regarded as a~type.
+
+> Local Notation inc' := (set_val : L' -> GB).
+The abbreviation `inc'` stands for the inclusion of $W' \times \pgrass{\adim}{\vdim}$ into $\R^{\adim}
+\times \pgrass{\adim}{\vdim}$.
+
+@@ Allard.AllardLocalVarifoldOpenRestriction :: allard_local_open_restrict
+> Definition allard_local_open_restrict
+The restriction $V \restrict (W' \times \pgrass{\adim}{\vdim})$ of a~varifold in~$W$, regarded as
+a~measure over $W' \times \pgrass{\adim}{\vdim}$, \cite[3.1]{Allard1972}.
+
+> (V : set L -> \bar R) : set L' -> \bar R :=
+The function~$V$ is defined on the subsets of $W \times \pgrass{\adim}{\vdim}$, and the value on
+the subsets of $W' \times \pgrass{\adim}{\vdim}$:
+
+> fun A => allard_local_to_ambient V (inc' @` A).
+the value at~$A$ is the image measure of~$V$ in $\R^{\adim} \times \pgrass{\adim}{\vdim}$,
+`allard_local_to_ambient V`, at the set~$A$ regarded as a~subset of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+@@ ctx Allard.AllardLocalVarifolds :: 1
+> Section AllardLocalVarifolds.
+The section~\rc{AllardLocalVarifolds} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation pi := (@grassmann_bundle_point R n k).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$ onto~$\R^{\adim}$, given by `grassmann_bundle_point`.
+
+> Variable U : set X.
+The set~`U` is a~subset of~`X`.
+
+> Local Notation L := (@metric_subset R GB (pi @^-1` U)).
+The abbreviation `L` stands for the preimage of~$U$ under `pi`, the set of the points of `GB`
+whose first component belongs to~$U$, regarded as a~type by `metric_subset`. Varifolds in~$U$ are
+measures over this set.
+
+> Local Notation inc := (set_val : L -> GB).
+The abbreviation `inc` stands for the inclusion of $U \times \pgrass{\adim}{\vdim}$ into
+$\R^{\adim} \times \pgrass{\adim}{\vdim}$, given by `set_val`.
+
+@@ Allard.AllardLocalVarifolds :: allard_local_varifold
+> Definition allard_local_varifold
+The class $\Var{\vdim}(U)$ of varifolds of~\cite[3.1]{Allard1972} with $M = U$.
+
+> (V : set L -> \bar R) : Prop :=
+The function~$V$ assigns an~extended real number to every subset of $U \times
+\pgrass{\adim}{\vdim}$; the value is a~proposition.
+
+> is_measure V /\ is_radon_measure V.
+It states that $V$ is a~measure and a~Radon measure \cite[2.2.5]{Federer1969} over $U \times
+\pgrass{\adim}{\vdim}$ with its relative topology.
+
+@@ Allard.AllardLocalVarifolds :: allard_local_to_ambient
+> Definition allard_local_to_ambient
+A~varifold in~$U$ regarded as a~measure over $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> (V : set L -> \bar R) : set GB -> \bar R :=
+The function~$V$ is defined on the subsets of $U \times \pgrass{\adim}{\vdim}$, and the value on
+the subsets of $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> measure_pushforward inc V.
+It is the image $\mathrm{inc}_\# V$ of~$V$ under the inclusion, by `measure_pushforward`.
+
+@@ Allard.AllardLocalVarifolds :: allard_local_compact_cut
+> Definition allard_local_compact_cut
+The restriction of~$V$ to a~set~$K$, regarded as a~measure over $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$; for compact~$K$ it is a~varifold in~$\R^{\adim}$.
+
+> (V : set L -> \bar R)
+The function~$V$ is defined on the subsets of $U \times \pgrass{\adim}{\vdim}$,
+
+> (K : set L) : set GB -> \bar R :=
+and $K$ is a~subset of $U \times \pgrass{\adim}{\vdim}$; the value is a~function on the subsets of
+$\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> measure_pushforward inc (measure_restrict V K).
+It is $\mathrm{inc}_\# (V \restrict K)$.
+
+@@ Allard.AllardLocalVarifolds :: allard_local_base_cut
+> Definition allard_local_base_cut
+The part of~$V$ over a~set $C \subseteq \R^{\adim}$, regarded as a~measure over $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> (V : set L -> \bar R)
+The function~$V$ is defined on the subsets of $U \times \pgrass{\adim}{\vdim}$,
+
+> (C : set X) : set GB -> \bar R :=
+and $C$ is a~subset of~$\R^{\adim}$; the value is a~function on the subsets of $\R^{\adim} \times
+\pgrass{\adim}{\vdim}$.
+
+> allard_local_compact_cut V (inc @^-1` (pi @^-1` C)).
+It is `allard_local_compact_cut` at the set of the points $(x,S)$ of $U \times
+\pgrass{\adim}{\vdim}$ with $x \in C$: $\mathrm{inc}_\# (V \restrict ((C \cap U) \times
+\pgrass{\adim}{\vdim}))$.
+
+@@ ctx Allard.AllardSetVarifold :: 1
+> Section SetVarifold.
+The section~\rc{SetVarifold} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n k : nat.
+The numbers $n$ and~$k$ are natural numbers.
+
+> Local Notation hBn := (@euclidean_inner_productP R n).
+The abbreviation `hBn` stands for the proof that the Euclidean inner product of~$\R^{\adim}$ is an~inner product.
+
+> Local Notation RnM := (inner_metric_space hBn).
+The abbreviation `RnM` stands for~$\R^{\adim}$ as a~metric space, with the Euclidean distance.
+
+> Local Notation GB := (grassmann_bundle R n k).
+The abbreviation `GB` stands for $\R^{\adim} \times \pgrass{\adim}{\vdim}$.
+
+> Local Notation HK := (@hausdorff_measure R RnM k).
+The abbreviation `HK` stands for the Hausdorff measure~$\HM^{\vdim}$ over the metric space `RnM`.
+
+> Local Notation pre E A := (@set_varifold_preimage R n k E A).
+The abbreviation `pre E A` stands for the set `set_varifold_preimage E A` of the points $x \in E$
+with $(x, \Tan^{\vdim}(\HM^{\vdim} \restrict E, x)) \in A$.
+
+@@ Allard.AllardSetVarifold :: set_varifold
+> Definition set_varifold
+The varifold $\mathbf{v}(E)$ of~\cite[3.5]{Allard1972}.
+
+> (E : set RnM) : set GB -> \bar R := fun A => HK (pre E A).
+For $E \subseteq \R^{\adim}$ and $A \subseteq \R^{\adim} \times \pgrass{\adim}{\vdim}$ the value is
+$\HM^{\vdim} ( E \cap \{ x : (x, \Tan^{\vdim}(\HM^{\vdim} \restrict E, x)) \in A \} )$.
+
+@@ ctx Allard.AllardWeakTopology :: 1
+> Section RadonValue.
+The section~\rc{RadonValue} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable X : topologicalType.
+The type~$X$ is a~topological space, a~structure `topologicalType` of MathComp.
+
+@@ Allard.AllardWeakTopology :: radon_value
+> Definition radon_value
+The value $\mu(f) = \textint{}{} f \ud \mu$ of~\cite[2.6(2)]{Allard1972}.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$,
+
+> (f : X -> R) : R :=
+and $f$ maps~$X$ into~`R`; the value is a~real number.
+
+> match pselect (exists a : R, is_measure_integral mu (real_total_integrand f) a%:E) with
+The definition decides, by `pselect`, whether $\textint{}{} f \ud \mu$ is a~real number~$a$, by
+`is_measure_integral`.
+
+> | left h => projT1 (cid h)
+If so, the value is that number, chosen by `cid` and extracted by `projT1`;
+
+> | right _ => 0
+> end.
+otherwise the value is~$0$.
+
+@@ Allard.AllardWeakTopology :: allard_weak_map
+> Definition allard_weak_map
+The map which sends a~measure~$\mu$ over~$X$ to the family $(\mu(f))_{f \in \ccspace{X}}$ of its
+values on the continuous functions with compact support, a~point of the product
+$\R^{\ccspace{X}}$. The weak topology of~\cite[2.6(2)]{Allard1972} is the topology induced by
+this map. The field~`R` and the topological space~$X$ are fixed in the section, and the
+abbreviation~`K` is $\ccspace{X}$.
+
+> (mu : set X -> \bar R) : prod_topology (fun _ : K => R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the value is a~member
+of the product `prod_topology` of copies of~`R` indexed by the members of~$\ccspace{X}$, with
+the product topology.
+
+> @daniell_restriction R X K (radon_value mu).
+The value is the restriction, by `daniell_restriction`, of the functional `radon_value mu`,
+$[ f \mapsto \mu(f) ]$, to the members of~$\ccspace{X}$: its coordinate at $f \in \ccspace{X}$ is
+$\mu(f) = \textint{}{} f \ud \mu$.
+
+@@ Allard.AllardWeakTopology :: allard_weak_space
+> Definition allard_weak_space := initial_topology allard_weak_map.
+The weak topology of~\cite[2.6(2)]{Allard1972}: the initial topology `initial_topology` of
+`allard_weak_map`, the coarsest topology for which $[ \mu \mapsto \mu(f) ]$ is continuous for
+every $f \in \ccspace{X}$. It is generated by the sets $\{ \mu : a < \mu(f) < b \}$ with $a, b \in
+\R$ and $f \in \ccspace{X}$, as in Allard's definition. The topology is defined on all functions
+on the subsets of~$X$ with values in the extended real numbers; Allard considers it on the Radon
+measures over~$X$.
+
+@@ Allard.AllardZeroSetTangency :: coordinate_gradient
+> Definition coordinate_gradient
+The gradient computed from a~field of differentials in the standard orthonormal basis
+$e_1, \ldots, e_n$ of~$\R^n$:
+\begin{displaymath}
+    \grad f(x) = \textsum{i=1}{n} \langle e_i, \uD f(x) \rangle \, e_i \,,
+\end{displaymath}
+so that $\langle v, \uD f(x) \rangle = v \bullet \grad f(x)$ for $v \in \R^n$, the condition which
+characterises the gradient in~\cite[3.1.1]{Federer1969}; Allard uses the gradient
+in~\cite[4.6(1)]{Allard1972}. The field~`R` and the dimension~$n$ are fixed in the section, and
+the abbreviation~`e` is the standard basis `coordinate_basis`.
+
+> (Df : E -> Hom E R^o)
+The field `Df` assigns to every point of~$\R^n$ a~linear form, a~member of $\Hom(\R^n,\R)$; in
+the applications it is the differential $\uD f$ of a~function $f : \R^n \to \R$.
+
+> (x : E) : E :=
+The point~$x$ belongs to~$\R^n$, and the value is a~vector of~$\R^n$.
+
+> \sum_i Df x (e i) *: e i.
+The value is $\textsum{i}{} \langle e_i, \uD f(x) \rangle \, e_i$, the sum over the coordinate
+indices~$i$ of the vectors~$e_i$ multiplied by the values of the form $\uD f(x)$ at~$e_i$.
+
+@@ Allard.AllardFiniteMeanCurvature :: allard_finite_tangent_projector_rank
+> Lemma allard_finite_tangent_projector_rank
+At every point~$a$ of an~$m$~dimensional submanifold~$M$ of~$\R^n$ of class $k \ge 1$, the
+value $\tau(M,a)$ of `allard_finite_tangent_projector` is an~orthogonal projection of trace~$m$,
+that is, a~member of $\pgrass{n}{m}$: the orthogonal projection onto the $m$~dimensional vector
+subspace $\Tan(M,a)$ of~\cite[3.1.21]{Federer1969}. It serves the mean curvature
+of~\cite[2.5(2)]{Allard1972}, a~trace computed with this projection. The field~`R` and the
+dimensions $n$ and~$m$ are fixed in the section.
+
+> (M : set X) k
+The set~$M$ is a~subset of~$\R^n$, and $k$ is a~natural number, the class.
+
+> (a : X) :
+The point~$a$ belongs to~$\R^n$.
+
+> (1<=k)%N ->
+The class satisfies $k \ge 1$, read in the natural numbers by \rc{\%N}.
+
+> @is_euclidean_submanifold R n m k M ->
+The set~$M$ is an~$m$~dimensional submanifold of~$\R^n$ of class~$k$, by `is_euclidean_submanifold`.
+
+> M a ->
+The point~$a$ belongs to~$M$.
+
+> is_orthogonal_projector hP bP m (tau M a).
+The conclusion: $\tau(M,a) \circ \tau(M,a) = \tau(M,a)$, $\transpose{\tau(M,a)} = \tau(M,a)$
+and $\trace \tau(M,a) = m$, by `is_orthogonal_projector`, for the Euclidean inner product and the
+standard basis of~$\R^n$.
+
+@@ Allard.AllardOrthogonalProjectors :: frame_projector
+> Definition frame_projector k
+The endomorphism $[ x \mapsto \textsum{i=0}{k-1} (x \bullet u_i) \, u_i ]$ of~$V$ given by
+a~family $u_0, \ldots, u_{k-1}$ of~$V$. If the family is orthonormal~\cite[1.7.1]{Federer1969},
+it is the orthogonal projection of~$V$ onto the subspace spanned by the family, the endomorphism
+by which~\cite[2.3]{Allard1972} represents a~subspace. The inner product~$B$ on~$V$ and the
+proof `hB` that it is an~inner product are fixed in the section.
+
+> (u : 'I_k -> V) : Hom V V :=
+The family~$u$ consists of $k$ vectors $u_0, \ldots, u_{k-1}$ of~$V$; the value is
+an~endomorphism of~$V$.
+
+> hom_of_linear (GRing.Linear.clone _ _ _ _
+> (@orthonormal_projection R V B hB (Finite.clone 'I_k _) u) _).
+The value is the function `orthonormal_projection` for the family~$u$, $[ x \mapsto
+\textsum{i}{} (x \bullet u_i) \, u_i ]$, with its proof of linearity retrieved by
+\rc{GRing.Linear.clone}, as a~member of `Hom` by `hom_of_linear`; \rc{Finite.clone 'I\_k \_}
+supplies the finite index type.
+
+@@ Allard.AllardProjectionSmooth :: allard_projection_formula_map
+> Definition allard_projection_formula_map : X -> Hom Rp Rp :=
+> fun x => @projection_formula_map R n p (L x) (S x) (@hA x).
+The map $[ x \mapsto P(x) ]$ of~$X$ into $\Hom(\R^p,\R^p)$, where
+\begin{displaymath}
+    P(x) = L(x) \circ S(x) \circ A(x)^{-1} \circ \transpose{L(x)} \,, \quad
+    A(x) = S(x) \circ \transpose{L(x)} \circ L(x) \circ S(x) + \id{\R^n} - S(x) \,,
+\end{displaymath}
+is the endomorphism `projection_formula_map` for the pair $(L(x),S(x))$. The families $L : X \to
+\Hom(\R^n,\R^p)$ and $S : X \to \Hom(\R^n,\R^n)$ are fixed in the section, together with the
+hypothesis `hA` that $A(x)$ is injective for every~$x$. If $S(x)$ is an~orthogonal projection and
+$L(x)|\im S(x)$ is injective, then $P(x)$ is the orthogonal projection of~$\R^p$ onto
+$L(x)[\im S(x)]$. The projection formula is an~auxiliary result of the formalisation, not stated
+in Allard's paper; with $L(x) = \uD \psi(\varphi(x))$ along a~chart it yields the smoothness of
+$[ x \mapsto \project{\Tan(M,x)} ]$ on a~submanifold~$M$.
+
+@@ Allard.AllardFiniteMeanCurvature :: allard_is_finite_mean_curvature
+> Definition allard_is_finite_mean_curvature
+The predicate characterising the mean-curvature vector $\mathbf h(M,a)$ of~\cite[2.5(2)]{Allard1972} by the normal test fields of~\cite[2.5(1)]{Allard1972} and the trace formula of~\cite[2.5(3)]{Allard1972}. The vector must be normal to $M$ at $a$, and its normal derivative identity must hold for every admissible field. In the application to a submanifold of class~$2$, `allard_2_5_2_finite_mean_curvature` identifies this vector with $\textsum{i=1}{m}\mathbf b(M,a)(e_i,e_i)$ for every orthonormal tangent frame. The predicate itself assumes no regularity of $M$. The field~`R`, the dimensions $n$ and $m$, the Euclidean inner product and norm, the inner product on endomorphisms, and the total finite tangent projector $\tau$ are fixed in the section.
+
+> (M : set X)
+The set~$M$ is any subset of $\R^n$, since `X` abbreviates the Euclidean coordinate type `R_n R n`. No submanifold or differentiability hypothesis occurs in the predicate.
+
+> (a h : X) : Prop :=
+The point~$a$ and the candidate mean-curvature vector~$h$ are vectors of $\R^n$. The value is a proposition, namely the conjunction of normality and the normal-field trace identity.
+
+> (forall u, Tan M a u -> P u h=0) /\
+The first condition is $u \bullet h=0$ for every $u \in \Tan(M,a)$: the vector~$h$ lies in the normal cone $\Nor(M,a)$, as required by~\cite[2.5(2)]{Allard1972}. Here `Tan` is the tangent cone given by `norm_tangent_cone`, and `P` is the Euclidean inner product.
+
+> forall (W : set X) G L,
+> (forall x u, M x -> W x -> Tan M x u -> P u (G x)=0) ->
+> has_norm_differential N N W G a L ->
+> IP (hom_comp L (tau M a)) (tau M a) = -P (G a) h.
+The second condition quantifies over every subset $W$, field $G:\R^n \to \R^n$ and derivative $L$ of $G$ relative to $W$ at $a$. It assumes $u \bullet G(x)=0$ whenever $x \in M \cap W$ and $u \in \Tan(M,x)$, so $G$ is normal to $M$ in the sense of~\cite[2.5(1)]{Allard1972}. The conclusion is
+\begin{displaymath}
+    (L \circ \tau(M,a)) \bullet \tau(M,a) = -G(a) \bullet h \,,
+\end{displaymath}
+where the left side is the inner product `IP` on endomorphisms, `hom_comp` is composition, and $\tau(M,a)$ is `allard_finite_tangent_projector`. This is the normal trace formula of~\cite[2.5(3)]{Allard1972}; the differential `L` is supplied by `has_norm_differential`, rather than assumed to exist on all of $\R^n$.
+
+@@ Allard.AllardImageVarifoldMaps :: image_bundle_jacobian
+> Definition image_bundle_jacobian
+The Jacobian factor $J(x,S)=\|\extpower{k}(\uD F(x) \circ S)\|$ multiplying the varifold integrand in Allard's image formula~\cite[3.2(1)]{Allard1972}. At a bundle point $z=(x,S)$, with $S$ represented by its orthogonal projection, it is the $k$~dimensional Jacobian of the differential $\uD F(x)$ restricted along the $k$~plane $\im S$. The norm is the exterior-power norm used for the Jacobian in~\cite[2.4]{Allard1972}. The definition makes no injectivity assumption on $\uD F(x)$; a degenerate restriction has Jacobian zero. The field~`R` and the dimensions $n$ and $k$ are fixed in the section.
+
+> (DF : Rn -> Hom Rn Rn)
+The field `DF` assigns a linear endomorphism of $\R^n$ to every point $x$; in the application it is the differential $\uD F(x)$ of a map $F:\R^n \to \R^n$. The function $F$ itself is not an argument of the Jacobian declaration.
+
+> (z : GB) : R :=
+The point~$z$ belongs to the Grassmann bundle $G_k(\R^n)=\R^n \times \pgrass{n}{k}$, the type `grassmann_bundle R n k`. Its two projections are the base point $x=z.1$ and the $k$~dimensional plane represented by $z.2$. The Jacobian value is a real number.
+
+> euclidean_linear_jacobian k (hom_comp (DF z.1) (set_val z.2 : Hom Rn Rn)).
+The value is $\|\extpower{k}(DF(z.1) \circ S)\|$, where $S$ is the underlying endomorphism `(set_val z.2 : Hom Rn Rn)` of the plane. The expression `hom_comp` is the composition $DF(z.1) \circ S$, and `euclidean_linear_jacobian k` computes the operator norm of its induced map on the $k$~th exterior power. This is exactly the factor appearing in~\cite[3.2(1)]{Allard1972}.
+

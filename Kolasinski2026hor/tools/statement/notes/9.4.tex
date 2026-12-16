@@ -1,0 +1,88 @@
+%% key: MK2.ComparisonDerivativeSuperlevels :: mk2_9_4_comparison_derivative_superlevels
+%% item: Corollary 9.4
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_4_comparison_derivative_superlevels@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$Q$. Suppose $d > 0$, $Q > 0$, $A \subseteq \R^d$, $f : \R^d \to \qspace_Q(\R^l)$,
+    \begin{displaymath}
+        g = \boldsymbol{\eta}_Q \circ f \,, \qquad
+        h(x) = \mathscr{G} \bigl( f(x) , Q \boldsymbol{[} 0 \boldsymbol{]} \bigr)
+        \quad \text{for $x \in \R^d$} \,,
+    \end{displaymath}
+    and $\uD g : \R^d \to \Hom(\R^d,\R^l)$ and $\uD h : \R^d \to \Hom(\R^d,\R)$ are
+    functions. Suppose that for $\LM^d$~almost all $a \in A$ the function~$f$ has an~approximate
+    affine approximation $\ap \operatorname{A} f(a) = [ x \mapsto \textsum{i=1}{Q}
+    \boldsymbol{[} b_i + F_i(x) \boldsymbol{]} ]$ relative to~$A$ with $f(a) = \ap
+    \operatorname{A} f(a)(0)$, and $\uD g(a)$ and $\uD h(a)$ are the approximate differentials
+    of $g|A$ and $h|A$ at~$a$ in the sense of~\cite[3.1.2]{Federer1969}. Suppose $r \in \R$,
+    $P \subseteq \R^d$, and
+    \begin{displaymath}
+        \LM^d \bigl( A \cap \{ a : \sigma(a) > r \} \without P \bigr) = 0 \,,
+    \end{displaymath}
+    where $\sigma(a)$ is the metric slope $\inf_{\rho > 0} \sup \{ \mathscr{G}(\ap
+    \operatorname{A} f(a)(x), \ap \operatorname{A} f(a)(0)) / |x| : 0 < |x| < \rho \}$ at~$0$,
+    and the set $\{ a : \sigma(a) > r \}$ consists of the points~$a$ at which some
+    approximate affine approximation of~$f$ relative to~$A$ has slope greater than~$r$. Then
+    \begin{displaymath}
+        \LM^d \bigl( A \cap \{ a : \max \{ \| \uD g(a) \| , \| \uD h(a) \| \} > r \}
+        \without P \bigr) = 0 \,.
+    \end{displaymath}
+    Here $\qspace_Q(\R^l)$, $\boldsymbol{\eta}_Q$ and $\mathscr{G}$ are as
+    in~\cite[section~2]{Kolasinski2026hor}, the approximate affine approximation is that
+    of~\cite[2.2]{Menne2010}, and $\| \cdot \|$ is the operator norm.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.4]{Kolasinski2026hor} asserts, under the hypotheses of 9.3, the
+    superlevel estimate for $\max \{ \| \ap \uD h \| , \| \ap \uD g \| \}$ with $g =
+    \boldsymbol{\eta}_Q \circ f - v$ and $h = \mathscr{G}(f(\cdot), Q \boldsymbol{[} v(\cdot)
+    \boldsymbol{]})$, and the integral inequality for $V = \var{d}(N)$ and $1 \le r < \infty$.
+    The Rocq statement differs from it in the following respects.
+
+    The theorem is the deduction of the superlevel estimate from that of 9.3, stated for
+    a~general $Q$~valued map~$f$; applied to the translated map $k = [ x \mapsto
+    (\trans{-v(x)})_{\#} f(x) ]$ of 9.3, its functions $g$ and~$h$ are those of the
+    manuscript, by the identities $\boldsymbol{\eta}_Q((\trans{u})_{\#} S) =
+    \boldsymbol{\eta}_Q(S) + u$ and $\mathscr{G}(S, Q \boldsymbol{[} u \boldsymbol{]}) =
+    \mathscr{G}((\trans{-u})_{\#} S, Q \boldsymbol{[} 0 \boldsymbol{]})$, proved in the source
+    as `mk2_9_4_average_of_translated_multiple_point`
+    and `mk2_9_4_distance_to_comparison_height`. The
+    superlevel estimate of 9.3 is a~hypothesis, with an~arbitrary set~$P$ in place of $p \lIm N
+    \cap p^{-1} \lIm A \rIm \cap \{ z : \psi(z) > s \} \rIm$; the composition with
+    \ref{@mk2_9_3_projected_high_tilt@} is left to the applications. The approximate affine
+    approximability of~$f$ and the approximate differentiability of $g$ and~$h$ at almost all
+    points of~$A$, which the manuscript derives from~\cite[3.1.7]{Federer1969} and 9.3, are
+    hypotheses as well. The level~$r$ is an~arbitrary real number. The seminorm $\| \ap
+    \operatorname{A} f(a) \|$ of~\cite[2.2]{Menne2010} is written as the metric slope~$\sigma(a)$;
+    both equal the Lipschitz constant of $\ap \operatorname{A} f(a)$ by~\cite[2.2]{Menne2010}.
+
+    The second assertion is \ref{@mk2_9_4_comparison_varifold_moment@}: it is stated
+    for a~locally rectifiable set~$C$ (in the application $C = N \cap p^{-1} \lIm A \rIm$),
+    a~map $p : \R^n \to \R^d$ with $\Lip p \le 1$, a~function $t : \R^n \to \grass{n}{d}$ equal
+    to $\Tan^d(\HM^d \restrict C,\cdot)$ at $\HM^d$~almost all points of~$C$, and a~nonnegative
+    function $\mathrm{tilt}$ in place of $[ (z,S) \mapsto \| \project{\Tan(M,w \circ p(z))} -
+    \project S \| ]$. It assumes the superlevel estimate, the measurability of the superlevel
+    sets, the existence of both integrals, $d \le n$ and $0 < r$ (in place of $1 \le r$), and
+    concludes $\textint{A}{} f^r \ud \LM^d \le (2Q)^{r/2} \textint{}{} \mathrm{tilt}^r \ud
+    \var{d}(C)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $f$, $\uD g$ and~$\uD h$ are total functions on~$\R^d$, and $g$ and~$h$ are
+    defined on~$\R^d$ from~$f$. Only their values at points of~$A$ matter: the approximate
+    differentials and the approximate affine approximation are taken relative to~$A$, and
+    $\uD g(a)$ and $\uD h(a)$ enter the conclusion only for $a \in A$. The set~$A$ need not be
+    $\LM^d$~measurable; the measure $\LM^d$ is Federer's outer measure on all subsets
+    of~$\R^d$.
+
+    The approximate affine approximation is given by values $b_1, \ldots, b_Q$ and linear
+    parts $F_1, \ldots, F_Q$ applied to the increment $x - a$ (`menne_affine_multiple_point`).
+    The value $h(x)$ is measured with the absolute value and $g(x)$ with the Euclidean norm
+    of~$\R^l$; the norm of $\uD h(a) \in \Hom(\R^d,\R)$ is the operator norm with respect to
+    the absolute value, `hom_operator_norm`. The superlevel sets in the hypothesis contain the
+    points at which some representation of the approximation has slope greater than~$r$;
+    by the uniqueness of the approximation (\rc{menne\_approximate\_affine\_model\_unique}) this is the
+    set of points at which the approximation has slope greater than~$r$.
+\end{miniremark}

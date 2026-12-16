@@ -1,0 +1,58 @@
+%% key: MK2.LegendrePlancherel :: mk2_6_22_legendre_hadamard_plancherel
+%% item: Paragraph 6.22
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_22_legendre_hadamard_plancherel@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d \le n$; the Rocq numbers
+    \rc{m} and~\rc{k} are $d$ and $n-d$. Let $H = \Hom(\R^d,\R^{n-d})$, and, for $\xi \in \R^d$
+    and $y \in \R^{n-d}$, let $\xi y \in H$ be the map $[ w \mapsto (\xi \bullet w) y ]$
+    (`euclidean_rank_one_hom`). If $\Upsilon \in \bigodot^2 H$, $0 < c$ and
+    \begin{displaymath}
+        c \, |\xi|^2 |y|^2 \le \Upsilon(\xi y, \xi y)
+        \quad \text{for $\xi \in \R^d$ and $y \in \R^{n-d}$} \,,
+    \end{displaymath}
+    then $c$ is an~ellipticity bound for~$\Upsilon$ in the sense of~\cite[5.2.3,
+    p.~534]{Federer1969} (`is_strong_ellipticity_bound`): for every $\theta \in
+    \dspace{\R^d}{\R^{n-d}}$ the integrals below exist and
+    \begin{displaymath}
+        c \textint{}{} |\uD\theta|^2 \ud \LM^d \le \textint{}{} \langle \uD\theta \odot
+        \uD\theta, \Upsilon \rangle \ud \LM^d \,.
+    \end{displaymath}
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[6.22]{Kolasinski2026hor} fixes the standing hypotheses of its subsection ($0
+    < d < n$, $0 < \delta < 1$, $0 < c < M < \infty$), introduces the norms
+    $\norm{f}{2}{b,r}$, the Hölder coefficient $\hoelder{\delta}{f}$ and the scaled norm
+    $\hnorm{\delta}{f}{b,r}{t}$, asserts that the scaled norm is non-decreasing in $t$ and~$r$
+    and satisfies the product estimate~6.22(1), lists the results~(a)--(d)
+    of~\cite{Federer1969} used later, and asserts, with a~proof by Plancherel's theorem, that the
+    Legendre--Hadamard condition of~\cite[6.19]{Kolasinski2026hor} implies strong ellipticity with
+    the same bound. The Rocq statement differs from it in the following respects.
+
+    The theorem formalises the last assertion. Its hypothesis is equivalent to $\ellipticity{\Upsilon}
+    \ge c$ for the infimum $\ellipticity{\Upsilon}$ of~\ref{@mk2_6_19_ellipticity@}, since both
+    sides are homogeneous of degree~$2$ in~$\xi$ and in~$y$; the theorem is stated for all $d$
+    and~$n$ and needs no other standing hypothesis than $0 < c$.
+
+    The other assertions of the paragraph are formalised in the library of~\cite{Federer1969}
+    rather than by declarations of the manuscript. The scaled norm is~\ref{@ho_scaled_norm@}; its
+    monotonicity is `ho_scaled_norm_le` and the product estimate is `ho_scaled_norm_product`,
+    stated for a~bilinear pairing~$\beta$ with $|\beta(a,b)| \le C |a| |b|$, with the factor~$C$
+    on the right side, and for scaled norms which are finite. The cited results are those of
+    the library of~\cite{Federer1969}; Gårding's inequality~(b) is
+    `elliptic_global_freeze_bound`, with the frozen form $A(b)$ in the place of~$\Upsilon$. These
+    declarations are outside the account.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The covector~$\xi$ of~\cite[5.2.3, p.~534]{Federer1969} is represented by a~vector
+    of~$\R^d$ through the inner product, and $\xi y$ is the rank one map built from it; the
+    value $\Upsilon(\xi y, \xi y)$ is `elliptic_form_value`. The test maps are those of
+    `is_elliptic_system_test` on the whole of~$\R^d$, and the two integrals are asserted to exist
+    as real numbers in the definition of an~ellipticity bound, which contains also $0 < c$. The
+    hypothesis is required for all $\xi$ and~$y$, not only for unit vectors, which avoids the
+    infimum of extended real numbers in~\ref{@mk2_6_19_ellipticity@}.
+\end{miniremark}

@@ -1,0 +1,942 @@
+@@ ctx MK2.BendingHalfScale :: 1
+> Section BendingHalfScale.
+The section~\rc{BendingHalfScale} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation B := (@euclidean_inner_product R n).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation NX := (fun x : X => `|x|).
+The abbreviation `NX` stands for the absolute value $[ x \mapsto |x| ]$, the norm of the real line.
+
+> Local Notation hNX := (scalar_absolute_value_norm R).
+The abbreviation `hNX` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation pi := (@mk2_pi R).
+The abbreviation `pi` stands for the number~$\boldsymbol\pi$ of~\cite[3.3]{Kolasinski2026hor},
+given by `mk2_pi`.
+
+> Local Notation D := (@mk2_interval_curve_derivative R n).
+The abbreviation `D` stands for `mk2_interval_curve_derivative`: `D a b f` is the derivative
+of~$f$ relative to the interval $\{ t : a \le t \le b \}$ in the sense
+of~\cite[3.4]{Kolasinski2026hor}, extended to a~function on~$\R$.
+
+> Local Notation relative := (@norm_class_relative R X E NX N hNX hN).
+The abbreviation `relative` stands for `norm_class_relative` for maps of~$\R$ into~$\R^n$ with the
+absolute value and the Euclidean norm: `relative A S f k` states that $f$, with domain~$A$, is of
+class~$k$ relative to~$S$~\cite[3.1.22]{Federer1969}.
+
+
+@@ ctx MK2.ComparisonSmoothGraph :: 1
+> Section ComparisonSmoothGraph.
+The section~\rc{ComparisonSmoothGraph} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m l : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $m$
+and~$l$ are natural numbers.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation hN d := (inner_norm_real_norm (IP d)).
+The abbreviation `hN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation X d := (inner_metric_space (IP d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation E d := (R_n R d).
+The abbreviation `E d` stands for the vector space~$\R^d$, given by `R_n`.
+
+> Variables (S : projection_grassmann R n m) (p : Hom (E n) (E m)) (q : Hom (E n) (E l)).
+The variables: a~plane $S \in \pgrass{n}{m}$, given by `projection_grassmann`, and linear maps $p \in
+\Hom(\R^n,\R^m)$ and $q \in \Hom(\R^n,\R^l)$.
+
+> Local Notation j := (euclidean_rectangular_adjoint p).
+The abbreviation `j` stands for the adjoint $p^* \in \Hom(\R^m,\R^n)$ of~$p$, given by
+`euclidean_rectangular_adjoint`.
+
+> Local Notation i := (euclidean_rectangular_adjoint q).
+The abbreviation `i` stands for the adjoint $q^* \in \Hom(\R^l,\R^n)$ of~$q$.
+
+> Local Notation chart g := (fun x : X m => (j x+i (g x):X n)).
+The abbreviation `chart g` stands for the map $[ x \mapsto p^*(x) + q^*(g(x)) ]$ of~$\R^m$
+into~$\R^n$, for a~map $g$ of~$\R^m$ into~$\R^l$.
+
+> Local Notation graph g := (chart g @` setT).
+The abbreviation `graph g` stands for the image of `chart g`, the set $\{ p^*(x) + q^*(g(x)) : x
+\in \R^m \}$.
+
+
+@@ ctx MK2.DecayApproximateContraction :: 1
+> Section DecayApproximateContraction.
+The section~\rc{DecayApproximateContraction} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+
+@@ ctx MK2.DecayApproximateDifferentiability :: 1
+> Section DecayApproximateDifferentiability.
+The section~\rc{DecayApproximateDifferentiability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (d l : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $d$ and~$l$ are
+natural numbers. Here $d$ is a~section variable; the dimension~$d$ of the manuscript corresponds to
+$m = d + 1$ below.
+
+> Local Notation m := d.+1.
+The abbreviation `m` stands for $d + 1$, a~positive dimension.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation IP t := (@euclidean_inner_productP R t).
+The abbreviation `IP t` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^t$ is an~inner product.
+
+> Local Notation X t := (inner_metric_space (IP t)).
+The abbreviation `X t` stands for~$\R^t$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GN t := (inner_norm_real_norm (IP t)).
+The abbreviation `GN t` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^t$ is a~norm.
+
+> Local Notation GA := (projection_grassmann R n m).
+The abbreviation `GA` stands for $\pgrass{n}{m}$, the orthogonal projections of~$\R^n$ of
+rank~$m$, given by `projection_grassmann`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation Loc U := (@metric_subset R GB (pi @^-1` U)).
+The abbreviation `Loc U` stands for the preimage of~$U$ under `pi`, the points of `GB` whose
+first component belongs to~$U$, regarded as a~type by `metric_subset`.
+
+> Local Notation H := (@hausdorff_measure R (X n) m).
+The abbreviation `H` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$, given by
+`hausdorff_measure`.
+
+> Variables (U : set (X n)) (V : set (Loc U) -> \bar R).
+The variables: a~set $U \subseteq \R^n$ and a~varifold~$V$ in~$U$, a~measure on the part of the Grassmann bundle above~$U$.
+
+> Local Notation mu := (local_varifold_weight V).
+The abbreviation `mu` stands for the weight~$\|V\|$, given by `local_varifold_weight`, a~measure
+over~$\R^n$ vanishing outside~$U$.
+
+> Local Notation A := (@mk2_support_density_carrier R n m U V).
+The abbreviation `A` stands for the set $A = \spt \|V\| \cap U \cap \{ z : \density^m(\|V\|,z) \in
+\natp \}$ of~\cite[10.7]{Kolasinski2026hor}, given by `mk2_support_density_carrier`.
+
+> Local Notation plane T := ([set w : X n | grassmann_val (orthogonal_projector_image (projection_grassmannP T)) w]).
+The abbreviation `plane T` stands for the image of the orthogonal projection $T \in \pgrass{n}{m}$,
+the $m$~dimensional subspace $\im T$ of~$\R^n$.
+
+
+@@ ctx MK2.DecayApproximationSheets :: 1
+> Section DecayApproximationSheets.
+The section~\rc{DecayApproximationSheets} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (k l Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$, $l$ and~$Q$ are natural numbers.
+
+> Local Notation X d := (inner_metric_space (@euclidean_inner_productP R d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean inner product.
+
+> Local Notation L := (@euclidean_lebesgue_measure R k).
+The abbreviation `L` stands for the Lebesgue measure~$\LM^k$ over~$\R^k$.
+
+> Local Notation MP := (menne_multiple_point_space (X l) Q).
+The abbreviation `MP` stands for the space $\qspace_Q(\R^l)$ of $Q$~valued points of~$\R^l$, given by `menne_multiple_point_space`.
+
+> Local Notation I := (nat * nat * nat)%type.
+The abbreviation `I` stands for the type $\nat \times \nat \times \nat$, a~countable index set.
+
+> Variable A : set (X k).
+The variable: a~set $A \subseteq \R^k$.
+
+> Variable f : X k -> MP.
+The variable: a~map~$f$ of~$\R^k$ into $\qspace_Q(\R^l)$; only its values on~$A$ matter.
+
+
+@@ ctx MK2.DecayBarycentreExtension :: 1
+> Section DecayBarycentreExtension.
+The section~\rc{DecayBarycentreExtension} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (k l Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$, $l$ and~$Q$ are natural numbers.
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation X d := (inner_metric_space (IP d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation N d := (inner_norm (IP d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation MP := (menne_multiple_point_space (X l) Q).
+The abbreviation `MP` stands for the space $\qspace_Q(\R^l)$ of $Q$~valued points of~$\R^l$, given by `menne_multiple_point_space`.
+
+> Variables (A : set (X k)) (f : X k -> MP) (Lambda : R).
+The variables: a~set $A \subseteq \R^k$, a~map~$f$ of~$\R^k$ into $\qspace_Q(\R^l)$, and a~real
+number~$\Lambda$.
+
+
+@@ ctx MK2.DecayMeanComparisonAtScale :: 1
+> Section DecayMeanComparisonAtScale.
+The section~\rc{DecayMeanComparisonAtScale} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$k$ are
+natural numbers.
+
+> Local Notation m := n.+1.
+The abbreviation `m` stands for $n + 1$, a~positive dimension.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation IP := (@euclidean_inner_productP R m).
+The abbreviation `IP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation JP := (@euclidean_inner_productP R k).
+The abbreviation `JP` stands for the proof that the Euclidean inner product of~$\R^k$ is an~inner product.
+
+> Local Notation HP := (@euclidean_hom_inner_productP R m k).
+The abbreviation `HP` stands for the proof `euclidean_hom_inner_productP` that the inner product
+of~\cite[1.7.9]{Federer1969} on $\Hom(\R^m,\R^k)$ is an~inner product.
+
+> Local Notation T := (inner_metric_space IP).
+The abbreviation~`T` stands for the underlying space of the inner product `IP` as a~metric space.
+
+> Local Notation NX := (inner_norm IP).
+The abbreviation `NX` stands for the Euclidean norm $|\cdot|$ of~$\R^m$, the norm `inner_norm` of
+`IP`.
+
+> Local Notation NY := (inner_norm JP).
+The abbreviation `NY` stands for the Euclidean norm $|\cdot|$ of~$\R^k$.
+
+> Local Notation NH := (inner_norm HP).
+The abbreviation `NH` stands for the norm of the inner product `HP` on a~space of linear maps, the norm $|\cdot|$ of~\cite[1.7.9]{Federer1969}.
+
+> Local Notation GX := (inner_norm_real_norm IP).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that `NX` is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm JP).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that `NY` is a~norm.
+
+> Local Notation GH := (inner_norm_real_norm HP).
+The abbreviation `GH` stands for the proof that the norm of the inner product `HP` is a~norm.
+
+> Local Notation U r := [set x : T | NX (x-0) < r].
+The abbreviation `U r` stands for the open ball $\oball 0r$ of the space~`T`, with the norm `NX`.
+
+> Local Notation B r := (@metric_closed_ball R [the metricType R of T] (0%R:T) r).
+The abbreviation `B r` stands for the closed ball $\cball 0r$ of the metric space~`T`.
+
+> Local Notation hU r := (@gt_ball_norm_domain_interior R m 0 r).
+The abbreviation `hU r` stands for the proof that every point of $\oball 0r$ is interior to it.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R m).
+The abbreviation `Leb` stands for the Lebesgue measure $\mathscr{L}^m$ on~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation mu r := (measure_restrict Leb (U r)).
+The abbreviation `mu r` stands for the measure $\LM^m \restrict \oball 0r$, given by
+`measure_restrict`.
+
+> Local Notation N r p f := (finite_total_scalar_lp_norm (mu r) p%:E f).
+The abbreviation `N r p f` stands for the number $(\LM^m \restrict \oball 0r)_{(p)}(f) =
+\norm{f}{p}{0,r}$ of~\cite[2.5.7]{Federer1969}, as a~real number, given by
+`finite_total_scalar_lp_norm`.
+
+> Local Notation W r := (@mk2_6_2_vector_w1p R m k (U r) (hU r) 2).
+The abbreviation `W r` stands for the relation $(u,\operatorname{Du}) \in \VSob{1,2}(\oball
+0r,\R^k)$ of~\ref{@mk2_6_2_vector_w1p@}.
+
+> Local Notation Act r := (@mk2_6_2_L_action R m k (U r) (hU r) (U r)).
+The abbreviation `Act r` stands for the proposition $S = L_F(u)$ on $\oball 0r$
+of~\ref{@mk2_6_2_L_action@}, with the domain of integration $\oball 0r$.
+
+> Local Notation Trace r := (@mk2_6_16_vector_w1p_zero_trace R m k (U r) (hU r) 2).
+The abbreviation `Trace r` stands for the zero trace condition in $\VSob{1,2}(\oball 0r,\R^k)$
+of~\ref{@mk2_6_16_vector_w1p_zero_trace@}.
+
+> Local Notation DD r := (@distribution_space R X Y NX NY GX GY (U r) (hU r)).
+The abbreviation `DD r` stands for the space of distributions on $\oball 0r$ with values in~$Y$, given by `distribution_space`.
+
+> Local Notation Neg r := (@mk2_6_6_negative_norm R m k (U r) (hU r) 0 +oo).
+The abbreviation `Neg r` stands for the negative norm of~6.6 of order~$-1$ with exponent $\infty$ on $\oball 0r$, given by `mk2_6_6_negative_norm`.
+
+> Local Notation grad_error D E := (fun x : T => NH (D x-E x)).
+The abbreviation `grad_error D E` stands for the function $[ x \mapsto |D(x) - E(x)| ]$, with the norm
+of~\cite[1.7.9]{Federer1969} on $\Hom(\R^m,\R^k)$.
+
+> Local Notation diff g u := (fun x : T => NY (g x-u x)).
+The abbreviation `diff g u` stands for the function $[ x \mapsto |g(x) - u(x)| ]$.
+
+> Local Notation op := (symmetric_operator_norm GH.1 (fun z : R^o => `|z|)).
+The abbreviation `op` stands for the norm of~\cite[1.10.5]{Federer1969} on symmetric bilinear forms
+on $\Hom(\R^m,\R^k)$, possibly~$\infty$, given by `symmetric_operator_norm`.
+
+> Local Notation Lap := (@mk2_6_5_laplacian_form R m k).
+The abbreviation `Lap` stands for the form~$\Upsilon$ of~6.5, given by `mk2_6_5_laplacian_form`.
+
+> Local Notation eps := (sval (cid (@mk2_6_14_lone_nonlinear_comparison R n k))).
+The abbreviation `eps` stands for the number~$\varepsilon$ chosen by `mk2_6_14_lone_nonlinear_comparison`, the constant of~6.14.
+
+> Local Notation D r w := (@current_map_differential R m k (U r) w).
+The abbreviation `D r w` stands for the differential $\uD w$ relative to $\oball 0r$, extended by~$0$
+outside its domain, given by `current_map_differential`.
+
+> Local Notation jet r w := (@regularity_jet R m Y _ JP (U r) w 2%N).
+The abbreviation `jet r w` stands for the second differential $\uD^2 w$ relative to $\oball 0r$,
+extended by~$0$ outside its domain, given by `regularity_jet`.
+
+> Local Notation jet_norm := (@ContinuousMultilinear.norm R 2%N X Y NX NY GX GY).
+The abbreviation `jet_norm` stands for the norm of bilinear maps of $X \times X$ into~$Y$, given by `ContinuousMultilinear.norm`.
+
+
+@@ ctx MK2.DecayRadialCutoff :: 1
+> Section DecayRadialCutoff.
+The section~\rc{DecayRadialCutoff} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (d : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $d$ is a~natural
+number, the dimension of the base.
+
+> Local Notation E := (R_n R d).
+The abbreviation `E` stands for the vector space~$\R^d$, given by `R_n`.
+
+> Local Notation IP := (@euclidean_inner_productP R d).
+The abbreviation `IP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation N := (inner_norm IP).
+The abbreviation `N` stands for the Euclidean norm $|x| = (x \bullet x)^{1/2}$ of~$\R^d$, given by
+`inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm IP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that `N` is a~norm.
+
+> Local Notation X := (real_norm_metric_space hN).
+The abbreviation `X` stands for~$\R^d$ regarded as a~metric space with the distance $|x - y|$ of the
+norm `N`, given by `real_norm_metric_space`.
+
+> Local Notation abs := (fun t : R^o => `|t|).
+The abbreviation `abs` stands for the absolute value $[ t \mapsto |t| ]$ on~$\R$, regarded as
+a~norm on the normed space `R^o` of MathComp, the real line as a~vector space over itself.
+
+> Local Notation hAbs := (@scalar_absolute_value_norm R).
+The abbreviation `hAbs` stands for the proof that the absolute value is a~norm on~$\R$.
+
+> Local Notation Z j := (@ContinuousMultilinear.space R j E R^o N abs hN hAbs).
+The abbreviation `Z j` stands for the space of continuous $j$~linear maps of $(\R^d)^j$ into~$\R$
+of~\cite[3.1.11]{Federer1969}, given by `ContinuousMultilinear.space` for the norms `N` and `abs`.
+
+> Local Notation ev j := (@ContinuousMultilinear.evaluation R j E R^o N abs hN hAbs).
+The abbreviation `ev j` stands for the evaluation of a~member of `Z j` at a~$j$~tuple of vectors,
+given by `ContinuousMultilinear.evaluation`.
+
+> Local Notation ZN j := (@ContinuousMultilinear.norm R j E R^o N abs hN hAbs).
+The abbreviation `ZN j` stands for the norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} on `Z j`,
+given by `ContinuousMultilinear.norm`.
+
+> Local Notation Dlaw chi j D := (forall x, has_norm_higher_differential N
+> (fun i => ev i) (fun i => ZN i) setT chi j x (D x)).
+The abbreviation `Dlaw chi j D` states that $D(x) = \uD^j \chi(x)$ for every $x \in \R^d$, in the
+sense of `has_norm_higher_differential` relative to~$\R^d$ (`setT`).
+
+> Local Notation values j D := [set s : \bar R | exists x : E, s = (ZN j (D x))%:E].
+The abbreviation `values j D` stands for the set of the extended real numbers $\|D(x)\|$ for $x
+\in \R^d$.
+
+> Local Notation maximum j D := (extended_real_sup (values j D)).
+The abbreviation `maximum j D` stands for the supremum $\sup \{ \|D(x)\| : x \in \R^d \}$ of that
+set, given by `extended_real_sup`.
+
+
+@@ ctx MK2.DecaySetupTolerances :: 1
+> Section DecaySetupTolerances.
+The section~\rc{DecaySetupTolerances} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m Q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$Q$ are
+natural numbers: the base dimension, written~$d$ in the manuscript, and the density~$Q$ of~9.2.
+
+> Local Notation omega := (@euclidean_unit_ball_volume R m).
+The abbreviation `omega` stands for $\unitmeasure{m} = \LM^m(\oball 01)$, given by `euclidean_unit_ball_volume`.
+
+> Local Notation Delta1 G0 G2 G8 := (@mk2_9_2_comparison_derivative_constant R m G0 G2 G8).
+The abbreviation `Delta1 G0 G2 G8` stands for the constant~$\Delta_1$ of~9.2 with the parameters
+$\Gamma_0$, $\Gamma_2$ and~$\Gamma_8$, given by `mk2_9_2_comparison_derivative_constant`.
+
+> Local Notation Delta2 Nb := (@mk2_9_2_bad_set_measure_constant R m (menne2012_gamma7 R m Q) Nb%:R).
+The abbreviation `Delta2 Nb` stands for the constant $\Delta_2 = 4 \Gamma_M m N_b$ of~9.2, given by
+`mk2_9_2_bad_set_measure_constant`, where $\Gamma_M$ is the constant $\Gamma_{(7)}$
+of~\cite[Lemma~5.7(7)]{Menne2012a} (`menne2012_gamma7`) and the natural number~$N_b$ stands for the
+Besicovitch number.
+
+> Local Notation Delta3 := (@mk2_9_2_small_scale_tilt_constant R m).
+The abbreviation `Delta3` stands for the constant $\Delta_3 = \max \{ (2m/\unitmeasure{m})^{1/2},
+2^{m/2} \}$ of~9.2, given by `mk2_9_2_small_scale_tilt_constant`.
+
+
+@@ ctx MK2.DecaySheetCount :: 1
+> Section DecaySheetCount.
+The section~\rc{DecaySheetCount} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (k l Q : nat) (I : countType).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, $k$, $l$ and~$Q$ are
+natural numbers, and `I` is a~countable type, the index set of the selections.
+
+> Local Notation X d := (inner_metric_space (@euclidean_inner_productP R d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean inner product.
+
+> Local Notation L := (@euclidean_lebesgue_measure R k).
+The abbreviation `L` stands for the Lebesgue measure~$\LM^k$ over~$\R^k$.
+
+> Local Notation MP := (menne_multiple_point_space (X l) Q).
+The abbreviation `MP` stands for the space $\qspace_Q(\R^l)$ of $Q$~valued points of~$\R^l$, given by `menne_multiple_point_space`.
+
+> Local Notation count := (@counting_measure R I).
+The abbreviation `count` stands for the counting measure $\HM^0$ on~`I`, given by
+`counting_measure`.
+
+> Variables (A : set (X k)) (f : X k -> MP).
+The variables: a~set $A \subseteq \R^k$ and a~map~$f$ of~$\R^k$ into $\qspace_Q(\R^l)$.
+
+> Variables (B D : I -> set (X k)) (u : I -> X k -> X l).
+The variables: families $B_i$ and~$D_i$ of subsets of~$\R^k$ and $u_i$ of maps of~$\R^k$
+into~$\R^l$, indexed by $i \in I$; $B_i$ is the domain of the selection~$u_i$.
+
+> Local Notation active x := ([set i | B i x]).
+The abbreviation `active x` stands for the set $\{ i : x \in B_i \}$.
+
+> Local Notation differentiable x := ([set i | D i x]).
+The abbreviation `differentiable x` stands for the set $\{ i : x \in D_i \}$, the set $I(x)$
+of~9.11 when $D_i = \dmn \ap \uD f_i$.
+
+
+@@ ctx MK2.DerivativeOnSubsetsRelative :: 1
+> Section DerivativeOnSubsetsRelative.
+The section~\rc{DerivativeOnSubsetsRelative} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (Y : lmodType R) (NY : Y -> R).
+The type~`R` is a~field of real numbers, $Y$ is a~vector space over~`R`, and the function `NY`
+maps~$Y$ into~`R`. A~section hypothesis `hNY`, not shown in this box, states that `NY` is
+a~norm; it becomes a~parameter of the declarations whose proofs use it.
+
+> Hypothesis hNY : is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation N := (fun t : X=>`|t|).
+The abbreviation `N` stands for the absolute value $[ t \mapsto |t| ]$, the norm of the real line.
+
+> Local Notation hN := (scalar_absolute_value_norm R).
+The abbreviation `hN` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+
+@@ ctx MK2.IntervalDerivative :: 1
+> Section IntervalDerivative.
+The section~\rc{IntervalDerivative} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (Y : lmodType R) (NY : Y -> R).
+The type~`R` is a~field of real numbers, $Y$ is a~vector space over~`R`, and the function `NY`
+maps~$Y$ into~`R`. A~section hypothesis `hNY`, not shown in this box, states that `NY` is
+a~norm; it becomes a~parameter of the declarations whose proofs use it.
+
+> Hypothesis hNY : is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+
+@@ ctx MK2.IntrinsicDistanceClassOne :: 1
+> Section IntrinsicDistanceClassOne.
+The section~\rc{IntrinsicDistanceClassOne} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation RM := (real_line_metric R).
+The abbreviation `RM` stands for the real line regarded as a~metric space with the distance $|s -
+t|$, given by `real_line_metric`.
+
+> Local Notation abs := (fun t : R^o => (`|t|)%R).
+The abbreviation `abs` stands for the absolute value $[ t \mapsto |t| ]$ on~$\R$, regarded as
+a~norm on the normed space `R^o` of MathComp, the real line as a~vector space over itself;
+\rc{\%R} selects the ring scope.
+
+
+@@ ctx MK2.IntrinsicDistanceLocalComparison :: 1
+> Section IntrinsicDistanceLocalComparison.
+The section~\rc{IntrinsicDistanceLocalComparison} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+
+@@ ctx MK2.LegendrePlancherel :: 1
+> Section LegendrePlancherel.
+The section~\rc{LegendrePlancherel} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product
+certified by~`hX`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hY).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hY`, given by `inner_norm`.
+
+> Local Notation r1 := (@euclidean_rank_one_hom R m k).
+The abbreviation `r1` stands for the rank one maps $\omega \cdot y$, `r1 v y` being $[ x \mapsto (x
+\bullet v) y ]$.
+
+
+@@ ctx MK2.NonlinearEnergyVariation :: 1
+> Section NonlinearEulerLagrange.
+The section~\rc{NonlinearEulerLagrange} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product
+certified by~`hX`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hY).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hY`, given by `inner_norm`.
+
+> Local Notation NH := (inner_norm hH).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of the inner product
+certified by~`hH`, given by `inner_norm`.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hX` is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for the vector space of the inner product certified by~`hX`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation NT := (real_norm_metric_space GX).
+The abbreviation `NT` stands for the vector space of the norm certified by~`GX`, regarded as
+a~metric space with the distance of that norm, given by `real_norm_metric_space`.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R m).
+The abbreviation `Leb` stands for the Lebesgue measure $\mathscr{L}^m$ on~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Variable U : set X.
+The set~`U` is a~subset of~`X`.
+
+> Hypothesis hU : forall x, U x -> norm_domain_interior NX U x.
+The proof `hU` certifies that every point of~$U$ is an~interior point of~$U$ for the Euclidean
+norm, in the sense of `norm_domain_interior`; thus $U$ is open.
+
+> Local Notation DT := (@distribution_test_space R X Y NX NY GX GY U hU).
+The abbreviation `DT` stands for the space $\dspace{U}{Y}$ of test maps.
+
+> Local Notation DD := (@distribution_space R X Y NX NY GX GY U hU).
+The abbreviation `DD` stands for the space $\distr{U}{Y}$ of $Y$~valued distributions on~$U$.
+
+> Local Notation tv := (@distribution_test_value R X Y NX NY GX GY U hU).
+The abbreviation `tv` stands for the underlying function of a~test of $\dspace{U}{Y}$.
+
+> Local Notation val := (@distribution_value R X Y NX NY GX GY U hU).
+The abbreviation `val` stands for `distribution_value`: `val S theta` is the value $S(\theta)$ of
+a~distribution $S \in \distr{U}{Y}$ at a~test map $\theta \in \dspace{U}{Y}$.
+
+> Local Notation grad theta := (@current_map_differential R m k U (tv theta)).
+The abbreviation `grad theta` stands for the differential $\uD\theta$ of a~test map on~$U$.
+
+> Local Notation mu := (measure_restrict Leb (U : set T)).
+The abbreviation `mu` stands for the measure $\LM^n \restrict U$, given by `measure_restrict`;
+the annotation `(U : set T)` reads~$U$ as a~subset of~`T`.
+
+
+@@ ctx MK2.NormalBundleTangent :: 1
+> Section NormalBundleTangent.
+The section~\rc{NormalBundleTangent} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R (n+n)).
+The abbreviation `Y` stands for the vector space $\R^{n+n}$, which represents $\R^n \times \R^n$.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation N d := (inner_norm (@euclidean_inner_productP R d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation p := (@euclidean_first_block_map R n n).
+The abbreviation `p` stands for the linear map of $\R^{n+n}$ onto~$\R^n$ selecting the first
+$n$~coordinates, given by `euclidean_first_block_map`; on $\R^n \times \R^n$ it is $[ (a,v)
+\mapsto a ]$.
+
+> Local Notation q := (@euclidean_last_block_map R n n).
+The abbreviation `q` stands for the linear map of $\R^{n+n}$ onto~$\R^n$ selecting the last
+$n$~coordinates, given by `euclidean_last_block_map`; on $\R^n \times \R^n$ it is $[ (a,v)
+\mapsto v ]$.
+
+> Local Notation Tan M a := (norm_tangent_cone (N n) M a).
+The abbreviation `Tan M a` stands for the tangent cone $\Tan(M,a)$ of~\cite[3.1.21]{Federer1969}
+in~$\R^n$, given by `norm_tangent_cone`.
+
+> Local Notation Nor M a := (inner_normal_cone (N n) P M a).
+The abbreviation `Nor M a` stands for the normal cone $\Nor(M,a)$ of~\cite[3.1.21]{Federer1969}
+in~$\R^n$, the set of the vectors~$u$ with $u \bullet v \le 0$ for $v \in \Tan(M,a)$, given by
+`inner_normal_cone`.
+
+> Local Notation Bundle M := (@euclidean_normal_bundle R n M).
+The abbreviation `Bundle M` stands for the normal bundle $\Nor(M)$, the set of the pairs $(a,v)$
+with $a \in M$ and $v \in \Nor(M,a)$, as a~subset of $\R^{n+n}$; it is given by
+`euclidean_normal_bundle`.
+
+
+@@ ctx MK2.NormalBundleTangentImage :: 1
+> Section NormalBundleTangentImage.
+The section~\rc{NormalBundleTangentImage} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R (n+n)).
+The abbreviation `Y` stands for the vector space $\R^{n+n}$, which represents $\R^n \times \R^n$.
+
+> Local Notation p := (@euclidean_first_block_map R n n).
+The abbreviation `p` stands for the linear map of $\R^{n+n}$ onto~$\R^n$ selecting the first
+$n$~coordinates, given by `euclidean_first_block_map`; on $\R^n \times \R^n$ it is $[ (a,v)
+\mapsto a ]$.
+
+> Local Notation q := (@euclidean_last_block_map R n n).
+The abbreviation `q` stands for the linear map of $\R^{n+n}$ onto~$\R^n$ selecting the last
+$n$~coordinates, given by `euclidean_last_block_map`; on $\R^n \times \R^n$ it is $[ (a,v)
+\mapsto v ]$.
+
+> Local Notation i := (@euclidean_first_injection_map R n n).
+The abbreviation `i` stands for the linear map of~$\R^n$ into $\R^{n+n}$ given by
+`euclidean_first_injection_map`; on $\R^n \times \R^n$ it is $[ t \mapsto (t,0) ]$.
+
+> Local Notation j := (@euclidean_last_injection_map R n n).
+The abbreviation `j` stands for the linear map of~$\R^n$ into $\R^{n+n}$ given by
+`euclidean_last_injection_map`; on $\R^n \times \R^n$ it is $[ w \mapsto (0,w) ]$.
+
+
+@@ ctx MK2.RegraphCoordinates :: 1
+> Section RegraphCoordinates.
+The section~\rc{RegraphCoordinates} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation NX := (inner_norm_real_norm hP).
+The abbreviation `NX` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation hNY := (inner_norm_real_norm hB).
+The abbreviation `hNY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hB` is a~norm.
+
+> Local Notation Base r := ([set x : Y | NY (x-0)<r]).
+The abbreviation `Base r` stands for the open ball $\oball 0r = \{ x : |x - 0| < r \}$ of~$\R^m$.
+
+
+@@ ctx MK2.RegraphWholeGraph :: 1
+> Section RegraphWholeGraph.
+The section~\rc{RegraphWholeGraph} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation Z := (R_n R k).
+The abbreviation `Z` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation J := (Hom Y Z).
+The abbreviation `J` stands for the space $\Hom(\R^m,\R^k)$ of linear maps of~`Y` into~`Z`.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hC := (@euclidean_inner_productP R k).
+The abbreviation `hC` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation NZ := (inner_norm hC).
+The abbreviation `NZ` stands for the norm $|z| = (z \bullet z)^{1/2}$ of the inner product
+certified by~`hC`, given by `inner_norm`.
+
+> Local Notation hNY := (inner_norm_real_norm hB).
+The abbreviation `hNY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hB` is a~norm.
+
+> Local Notation hNZ := (inner_norm_real_norm hC).
+The abbreviation `hNZ` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hC` is a~norm.
+
+> Local Notation OJ := (@euclidean_operator_norm R m k).
+The abbreviation `OJ` stands for the operator norm $\|L\| = \sup \{ |L(y)| : |y| \le 1 \}$ on
+$\Hom(\R^m,\R^k)$, given by `euclidean_operator_norm`.
+
+
+@@ ctx MK2.TowerFullDerivative :: 1
+> Section FullDerivative.
+The section~\rc{FullDerivative} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product
+certified by~`hX`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hY).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hY`, given by `inner_norm`.
+
+> Local Notation NH := (inner_norm hH).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of the inner product
+certified by~`hH`, given by `inner_norm`.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hX` is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for the vector space of the inner product certified by~`hX`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation TH := (inner_metric_space hH).
+The abbreviation `TH` stands for the vector space of the inner product certified by~`hH`, regarded
+as a~metric space with the distance $|A - B|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation D := (@current_map_differential R m k).
+The abbreviation `D V u` stands for the differential of~$u$ on the open set~$V$, extended to
+a~total function on~$\R^m$.
+
+> Local Notation ZN j := (@ContinuousMultilinear.norm R j X Y NX NY GX GY).
+The abbreviation `ZN j` stands for the norm of~\cite[3.1.11]{Federer1969} on the space of
+continuous $j$~linear maps of $X^j$ into~$Y$.
+
+> Local Notation hZ j := (@ContinuousMultilinear.laws R j X Y NX NY GX GY).
+The abbreviation `hZ j` stands for the proof `ContinuousMultilinear.laws` that the space of
+continuous $j$~linear maps of $X^j$ into~$Y$, with its evaluation and the norm `ZN j`, satisfies the
+specification of~\cite[3.1.11]{Federer1969}.
+
+> Local Notation JM j := (real_norm_metric_space (continuous_multilinear_norm_is_norm GY (hZ j))).
+The abbreviation `JM j` stands for the space of continuous $j$~linear maps into~$Y$ as a~metric
+space.
+
+> Local Notation partial U f s := (regularity_partial hY U f s).
+The abbreviation `partial U f s` stands for the iterated partial derivative $\uD_s f$ on~$U$ along
+the word~$s$, given by `regularity_partial`.
+

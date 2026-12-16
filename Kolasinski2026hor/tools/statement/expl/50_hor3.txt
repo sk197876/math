@@ -1,0 +1,1447 @@
+
+@@ ctx MK2.BendingCurves :: 1
+> Section BendingCurves.
+The section~\rc{BendingCurves} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation NX := (fun x : X => `|x|).
+The abbreviation `NX` stands for the absolute value $[ x \mapsto |x| ]$, the norm of the real line.
+
+> Local Notation hNX := (scalar_absolute_value_norm R).
+The abbreviation `hNX` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation pi := (@mk2_pi R).
+The abbreviation `pi` stands for the number~$\boldsymbol\pi$ of~\cite[3.3]{Kolasinski2026hor},
+given by `mk2_pi`.
+
+> Local Notation s := (@CircularTrigonometry.sine R).
+The abbreviation `s` stands for the sine function on~$\R$ of the Federer library,
+`CircularTrigonometry.sine`.
+
+> Local Notation c := (@CircularTrigonometry.cosine R).
+The abbreviation `c` stands for the cosine function on~$\R$ of the Federer library,
+`CircularTrigonometry.cosine`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation B := (@euclidean_inner_product R n).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation deriv := (@mk2_derivative_on_subset R E N hN).
+The abbreviation `deriv` stands for `mk2_derivative_on_subset` for maps into~$\R^n$ with the
+Euclidean norm: `deriv S g` is the partial function~$\gamma'$ of~\cite[3.4]{Kolasinski2026hor}
+for $\gamma = g | S$.
+
+
+@@ MK2.BendingCurves :: mk2_interval_curve_derivative
+> Definition mk2_interval_curve_derivative
+A~function on~$\R$ that agrees with the derivative~$\gamma'$ of~\cite[3.4]{Kolasinski2026hor} of
+the restriction $\gamma = f | \{ t : a \le t \le b \}$ on $\dmn \gamma'$. It renders the
+derivatives $\gamma'$ and~$\gamma''$ of curves on compact intervals.
+
+> (a b : R)
+The numbers $a$ and~$b$ are the endpoints of the closed interval $\{ t : a \le t \le b \}$.
+
+> (f : X -> E) : X -> E :=
+The function~$f$ maps the real line `X` into~$\R^n$; only its values on the interval matter. The
+value is again a~function of~$\R$ into~$\R^n$.
+
+> @PartialFunctionExtension.value X E (deriv `[a,b] f) 0.
+The value is the total extension `PartialFunctionExtension.value` of the partial function
+$\gamma'$, which is `mk2_derivative_on_subset` (the abbreviation `deriv`) for the interval and~$f$.
+The extension agrees with~$\gamma'$ on $\dmn \gamma'$; its values elsewhere are not specified, and
+the argument~$0$ serves only the construction.
+
+@@ MK2.BendingCurves :: mk2_3_9_bending_curves
+> Theorem mk2_3_9_bending_curves
+Lemma~3.9 of the manuscript, \cite[3.9]{Kolasinski2026hor}, all four inequalities, for the compact
+interval $I = \{ t : a \le t \le b \}$ and $\gamma = f | I$. Let $S = \{ y : u \bullet y = 0 \}$.
+The statement reads: if $a < b$, $0 \in I$, $\gamma$ is of class~$2$ relative to~$I$, $\gamma(0) =
+0$, $\gamma'(0) = u$, and $|\gamma'(z)| = 1$ and $|\gamma''(z)| \le 1$ for $z \in I$ with $0 \le z
+\le \boldsymbol\pi/2$, then
+\begin{displaymath}
+    \cos(t) \le \gamma'(t) \bullet u , \quad \sin(t) \le \gamma(t) \bullet u , \quad
+    |S_\natural(\gamma'(t))| \le \sin(t) , \quad |S_\natural(\gamma(t))| \le 1 - \cos(t)
+\end{displaymath}
+for $t \in I$ with $0 \le t \le \boldsymbol\pi/2$. The derivatives are those of~\cite[3.4]{Kolasinski2026hor}.
+
+> (a b : R)
+The numbers $a$ and~$b$ are the endpoints of~$I$.
+
+> (f : X -> E)
+The function~$f$ maps~$\R$ into~$\R^n$; the curve~$\gamma$ is its restriction to~$I$.
+
+> (u : E) :
+The vector~$u$ of~$\R^n$ is the initial velocity $\gamma'(0)$.
+
+> a < b ->
+The interval~$I$ is nondegenerate.
+
+> (`[a,b] : set X) 0 ->
+The point~$0$ belongs to~$I$; the interval is regarded as a~subset of the real line `X`.
+
+> @norm_class_relative R X E NX N hNX hN `[a,b] `[a,b] f 2%N ->
+The function~$f$ is of class~$2$ relative to~$I$, with domain~$I$, in the sense of
+`norm_class_relative`~\cite[3.1.22]{Federer1969}, for the absolute value on~$\R$ and the
+Euclidean norm on~$\R^n$.
+
+> let v := mk2_interval_curve_derivative a b f in
+The local name~$v$ denotes~$\gamma'$, the derivative of~$f$ relative to~$I$, extended to~$\R$ by
+`mk2_interval_curve_derivative`.
+
+> let w := mk2_interval_curve_derivative a b v in
+The local name~$w$ denotes~$\gamma''$, the derivative of~$v$ relative to~$I$ in the same sense.
+
+> f 0=0 ->
+The hypothesis $\gamma(0) = 0$.
+
+> v 0=u ->
+The hypothesis $\gamma'(0) = u$. With line~12 for $z = 0$ it gives $|u| = 1$, so that
+`mk2_transverse_projection u` in line~16 is~$S_\natural$.
+
+> (forall z, (`[a,b] : set X) z -> 0 <= z -> z <= pi/2 -> N (v z)= 1 /\ N (w z)<= 1) ->
+For $z \in I$ with $0 \le z \le \boldsymbol\pi/2$, $|\gamma'(z)| = 1$ and $|\gamma''(z)| \le 1$;
+here `N` is the Euclidean norm and `pi` is~$\boldsymbol\pi$.
+
+> forall t, (`[a,b] : set X) t ->
+The conclusion holds for every $t \in I$
+
+> 0 <= t ->
+with $0 \le t$
+
+> t <= pi/2 ->
+and $t \le \boldsymbol\pi/2$.
+
+> c t <= B (v t) u /\ s t <= B (f t) u /\
+> N (mk2_transverse_projection u (v t)) <= s t /\
+> N (mk2_transverse_projection u (f t)) <= 1-c t.
+The four inequalities of the conclusion: $\cos(t) \le \gamma'(t) \bullet u$, $\sin(t) \le \gamma(t)
+\bullet u$, $|S_\natural(\gamma'(t))| \le \sin(t)$ and $|S_\natural(\gamma(t))| \le 1 - \cos(t)$.
+The map `mk2_transverse_projection u` is $\mathbf{1}_{\R^n} - [ x \mapsto (x \bullet u) u ]$, which is
+$S_\natural$ because $|u| = 1$; `c` and~`s` are cosine and sine, and `B` is the inner product.
+
+@@ ctx MK2.BendingFullScale :: 1
+> Section BendingFullScale.
+The section~\rc{BendingFullScale} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation B := (@euclidean_inner_product R n).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation NX := (fun x : X => `|x|).
+The abbreviation `NX` stands for the absolute value $[ x \mapsto |x| ]$, the norm of the real line.
+
+> Local Notation hNX := (scalar_absolute_value_norm R).
+The abbreviation `hNX` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation D := (@mk2_interval_curve_derivative R n).
+The abbreviation `D` stands for `mk2_interval_curve_derivative`: `D a b f` is the derivative
+of~$f$ relative to the interval $\{ t : a \le t \le b \}$ in the sense
+of~\cite[3.4]{Kolasinski2026hor}, extended to a~function on~$\R$.
+
+> Local Notation pi := (@mk2_pi R).
+The abbreviation `pi` stands for the number~$\boldsymbol\pi$ of~\cite[3.3]{Kolasinski2026hor},
+given by `mk2_pi`.
+
+
+@@ MK2.BendingFullScale :: mk2_3_12_bending_curves
+> Theorem mk2_3_12_bending_curves
+Theorem~3.12 of the manuscript, \cite[3.12]{Kolasinski2026hor}, for the compact interval $I = \{ t :
+a \le t \le b \}$ and $\gamma = f | I$. The statement reads: if $a < b$, $0 \in I$, $\gamma$ is of
+class~$2$ relative to~$I$, $\gamma(0) = 0$, and $|\gamma'(z)| = 1$ and $|\gamma''(z)| \le 1$ for $z
+\in I$, then
+\begin{displaymath}
+    \gamma(r) \notin \oball{v}{1} \quad \text{whenever $r \in I$, $0 \le r \le \boldsymbol\pi$,
+    $v \in \mathbf{S}^{n-1}$ and $\gamma'(0) \bullet v = 0$} \,.
+\end{displaymath}
+
+> (a b : R)
+The numbers $a$ and~$b$ are the endpoints of~$I$.
+
+> (f : X -> E) :
+The function~$f$ maps~$\R$ into~$\R^n$; the curve~$\gamma$ is its restriction to~$I$.
+
+> a < b ->
+The interval~$I$ is nondegenerate.
+
+> (`[a,b] : set X) 0 ->
+The point~$0$ belongs to~$I$.
+
+> @norm_class_relative R X E NX N hNX hN `[a,b] `[a,b] f 2%N ->
+The function~$f$ is of class~$2$ relative to~$I$, with domain~$I$, in the sense of
+`norm_class_relative`~\cite[3.1.22]{Federer1969}.
+
+> f 0=0 ->
+The hypothesis $\gamma(0) = 0$.
+
+> (forall z, (`[a,b] : set X) z -> N (D a b f z)= 1 /\ N (D a b (D a b f) z)<= 1) ->
+For every $z \in I$, $|\gamma'(z)| = 1$ and $|\gamma''(z)| \le 1$. Here `D a b f` is~$\gamma'$ and
+`D a b (D a b f)` is~$\gamma''$, by `mk2_interval_curve_derivative`.
+
+> forall r, (`[a,b] : set X) r ->
+The conclusion holds for every $r \in I$
+
+> 0 <= r ->
+with $0 \le r$
+
+> r <= pi ->
+and $r \le \boldsymbol\pi$,
+
+> forall v : EM, N v= 1 ->
+and for every $v \in \R^n$, regarded as a~point of the metric space `EM`, with $|v| = 1$
+
+> B (D a b f 0) v=0 ->
+and $\gamma'(0) \bullet v = 0$:
+
+> ~ ball v 1 (f r).
+the point $\gamma(r)$ does not belong to the open ball $\oball{v}{1}$ of the metric space `EM`,
+that is, of~$\R^n$ with the Euclidean distance.
+
+@@ ctx MK2.BendingTangentBall :: 1
+> Section BendingTangentBall.
+The section~\rc{BendingTangentBall} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation B := (@euclidean_inner_product R n).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation P := (@mk2_transverse_projection R n).
+The abbreviation `P` stands for `mk2_transverse_projection`: for $u \in \R^n$, `P u` is the linear
+map $\mathbf{1}_{\R^n} - [ x \mapsto (x \bullet u) u ]$, which is the orthogonal projection
+$S_\natural$ onto $S = \{ y : u \bullet y = 0 \}$ when $|u| = 1$.
+
+> Local Notation pi := (@mk2_pi R).
+The abbreviation `pi` stands for the number~$\boldsymbol\pi$ of~\cite[3.3]{Kolasinski2026hor},
+given by `mk2_pi`.
+
+> Local Notation s := (@CircularTrigonometry.sine R).
+The abbreviation `s` stands for the sine function on~$\R$ of the Federer library,
+`CircularTrigonometry.sine`.
+
+> Local Notation c := (@CircularTrigonometry.cosine R).
+The abbreviation `c` stands for the cosine function on~$\R$ of the Federer library,
+`CircularTrigonometry.cosine`.
+
+
+@@ MK2.BendingTangentBall :: mk2_bending_position_region
+> Definition mk2_bending_position_region
+The set $A = \{ x : |x \bullet u| \ge \sin(t), |S_\natural(x)| \le 1 - \cos(t) \}$
+of~\cite[3.10]{Kolasinski2026hor}, where $S_\natural$ is `mk2_transverse_projection u`.
+
+> (u : E)
+The vector~$u$ belongs to~$\R^n$; in~\cite[3.10]{Kolasinski2026hor} it is a~unit vector.
+
+> (t : R) : set EM :=
+The parameter~$t$ is a~real number, and the value is a~subset of the metric space `EM`, that is,
+of~$\R^n$.
+
+> [set x | s t <= `|B x u| /\ N (P u x) <= 1-c t].
+The set of the points~$x$ with $\sin(t) \le |x \bullet u|$ and $|S_\natural(x)| \le 1 - \cos(t)$;
+`s`, `c`, `B`, `N` and `P` are sine, cosine, the inner product, the norm and
+`mk2_transverse_projection`.
+
+@@ MK2.BendingTangentBall :: mk2_3_10_tangent_ball_distances
+> Lemma mk2_3_10_tangent_ball_distances
+The displayed estimates of Remark~3.10 of the manuscript, \cite[3.10]{Kolasinski2026hor}. With $S
+= \{ y : u \bullet y = 0 \}$ and $A$ as in~\ref{@mk2_bending_position_region@}, the statement
+reads: if $|u| = 1$, $v \in S$, $|v| \ge 1$, $0 \le t \le \boldsymbol\pi/2$ and $x \in A$, then
+\begin{displaymath}
+    \cos(t) \le |S_\natural(v)| - |S_\natural(x)| \le |S_\natural(v - x)| \quad \text{and} \quad
+    1 \le |x - v| \,,
+\end{displaymath}
+and the first and the last inequality are strict if $|v| > 1$. The identity $|x - v|^2 = |x
+\bullet u|^2 + |S_\natural(x - v)|^2$ of the manuscript is not stated; only its consequence $|x -
+v| \ge 1$ is.
+
+> (u v x : E)
+The vectors $u$, $v$ and~$x$ belong to~$\R^n$.
+
+> (t : R) :
+The parameter~$t$ is a~real number.
+
+> N u= 1 ->
+The hypothesis $|u| = 1$.
+
+> B u v=0 ->
+The hypothesis $u \bullet v = 0$, that is, $v \in S$.
+
+> 1 <= N v ->
+The hypothesis $|v| \ge 1$.
+
+> 0 <= t ->
+The hypothesis $0 \le t$
+
+> t <= pi/2 ->
+and $t \le \boldsymbol\pi/2$.
+
+> mk2_bending_position_region u t x ->
+The point~$x$ belongs to the set~$A$ of~\ref{@mk2_bending_position_region@}.
+
+> c t <= N (P u v)-N (P u x) /\ N (P u v)-N (P u x) <= N (P u (v-x)) /\
+The first two conclusions: $\cos(t) \le |S_\natural(v)| - |S_\natural(x)| \le |S_\natural(v -
+x)|$, where `P u` is~$S_\natural$.
+
+> 1 <= N (x-v) /\ (1 < N v -> c t < N (P u v)-N (P u x) /\ 1 < N (x-v)).
+Further $1 \le |x - v|$; and if $|v| > 1$, then $\cos(t) < |S_\natural(v)| - |S_\natural(x)|$ and
+$1 < |x - v|$.
+
+@@ MK2.BendingTangentBall :: mk2_3_10_tangent_ball_exclusion
+> Theorem mk2_3_10_tangent_ball_exclusion
+The inclusions of Remark~3.10 of the manuscript, \cite[3.10]{Kolasinski2026hor}: if $|u| = 1$, $u
+\bullet v = 0$, $|v| \ge 1$ and $0 \le t \le \boldsymbol\pi/2$, then $A \subseteq \R^n \without
+\oball{v}{1}$, and $A \subseteq \R^n \without \cball{v}{1}$ if $|v| > 1$, where $A$ is the set
+of~\ref{@mk2_bending_position_region@}.
+
+> (u v : EM)
+The vectors $u$ and~$v$ are points of the metric space `EM`, that is, of~$\R^n$.
+
+> (t : R) :
+The parameter~$t$ is a~real number.
+
+> N u= 1 ->
+The hypothesis $|u| = 1$.
+
+> B u v=0 ->
+The hypothesis $u \bullet v = 0$.
+
+> 1 <= N v ->
+The hypothesis $|v| \ge 1$.
+
+> 0 <= t ->
+The hypothesis $0 \le t$
+
+> t <= pi/2 ->
+and $t \le \boldsymbol\pi/2$.
+
+> mk2_bending_position_region u t `<=` ~` (ball v 1) /\
+The set~$A$ is contained in the complement of the open ball $\oball{v}{1}$ of the metric space
+`EM`.
+
+> (1 < N v -> mk2_bending_position_region u t `<=` ~` (metric_closed_ball v 1)).
+If $|v| > 1$, then $A$ is contained in the complement of the closed ball $\cball{v}{1} = \{ y :
+|v - y| \le 1 \}$, given by `metric_closed_ball`.
+
+@@ ctx MK2.DerivativeOnSubsets :: 1
+> Section DerivativeOnSubsets.
+The section~\rc{DerivativeOnSubsets} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (Y : lmodType R) (NY : Y -> R).
+The type~`R` is a~field of real numbers, $Y$ is a~vector space over~`R`, and the function `NY`
+maps~$Y$ into~`R`. A~section hypothesis `hNY`, not shown in this box, states that `NY` is
+a~norm; it becomes a~parameter of the declarations whose proofs use it.
+
+> Hypothesis hNY : is_real_norm NY.
+The proof~`hNY` certifies that~`NY` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation N := (fun t : X=>`|t|).
+The abbreviation `N` stands for the absolute value $[ t \mapsto |t| ]$, the norm of the real line.
+
+> Local Notation hN := (scalar_absolute_value_norm R).
+The abbreviation `hN` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation RX := (real_norm_metric_space hN).
+The abbreviation `RX` stands for the real line regarded as a~metric space with the distance $|s -
+t|$, given by `real_norm_metric_space`.
+
+
+
+@@ MK2.DerivativeOnSubsets :: mk2_scalar_tangent_spans
+> Definition mk2_scalar_tangent_spans
+The condition of~\cite[3.4]{Kolasinski2026hor} that the linear span of $\Tan(S,a)$ equals~$\R$.
+
+> (S : set X)
+The set~$S$ is a~subset of the real line.
+
+> (a : X) : Prop :=
+The point~$a$ is a~real number; the value is a~proposition.
+
+> forall T : subspace X,
+> (forall t,norm_tangent_cone N S a t -> T t) -> forall t,T t.
+Every linear subspace~$T$ of~$\R$ (a~member of `subspace`) that contains $\Tan(S,a)$ contains
+every real number. The tangent cone $\Tan(S,a)$ of~\cite[3.1.21]{Federer1969} is
+`norm_tangent_cone` for the absolute value~`N`.
+
+@@ MK2.DerivativeOnSubsets :: mk2_derivative_on_subset_graph
+> Definition mk2_derivative_on_subset_graph
+The graph of the function~$\gamma'$ of~\cite[3.4]{Kolasinski2026hor}, for $\gamma = g | S$: the
+proposition that $a \in \dmn \gamma'$ and $\gamma'(a) = v$.
+
+> (S : set X)
+The set~$S$ is a~subset of the real line.
+
+> (g : X -> Y)
+The function~$g$ maps~$\R$ into~$Y$; only its values on~$S$ matter, so that it represents $\gamma
+: S \to Y$.
+
+> (a : X)
+The point~$a$ is a~real number.
+
+> (v : Y) : Prop :=
+The vector~$v$ belongs to~$Y$; the value is a~proposition.
+
+> @closure RX S a /\ mk2_scalar_tangent_spans S a /\
+The point~$a$ belongs to $\Clos S$, the closure of~$S$ in the metric space `RX`, and the linear
+span of $\Tan(S,a)$ is~$\R$, by `mk2_scalar_tangent_spans`.
+
+> exists (U : set X) (b : X -> Y) (D : Hom X Y),
+> @open RX U /\ has_norm_differential N NY U b a D /\
+> (forall x,S x -> U x -> b x=g x) /\ D 1=v.
+There are an~open set~$U$ of~$\R$, a~function~$\beta$ (named~`b`) and a~linear map $D \in
+\Hom(\R,Y)$ such that $D = \uD \beta(a)$ for $\beta$ considered on~$U$, which includes that $a$ is
+an~interior point of~$U$, $\beta(x) = g(x)$ for $x \in S \cap U$, and $D(1) = v$. Since $\beta'(a)
+= \uD \beta(a)(1)$, the last equation says $v = \beta'(a)$.
+
+@@ MK2.DerivativeOnSubsets :: mk2_derivative_on_subset_unique
+> Lemma mk2_derivative_on_subset_unique
+The value of~$\gamma'$ does not depend on the extension~$\beta$, as noted
+in~\cite[3.5]{Kolasinski2026hor}: the relation of~\ref{@mk2_derivative_on_subset_graph@} relates
+each point to at most one value. The section hypothesis `hNY`, that `NY` is a~norm, is a~parameter
+of this lemma.
+
+> (S : set X)
+The set~$S$ is a~subset of the real line.
+
+> (g : X -> Y) :
+The function~$g$ maps~$\R$ into~$Y$.
+
+> forall a v w, mk2_derivative_on_subset_graph S g a v ->
+For all $a \in \R$ and $v, w \in Y$: if $\gamma'(a) = v$
+
+> mk2_derivative_on_subset_graph S g a w ->
+and $\gamma'(a) = w$,
+
+> v=w.
+then $v = w$.
+
+@@ MK2.DerivativeOnSubsets :: mk2_derivative_on_subset
+> Definition mk2_derivative_on_subset
+The function~$\gamma'$ of~\cite[3.4]{Kolasinski2026hor}, for $\gamma = g | S$, as a~partial
+function of~$\R$ into~$Y$.
+
+> (S : set X)
+The set~$S$ is a~subset of the real line.
+
+> (g : X -> Y) : partial_function X Y :=
+The function~$g$ maps~$\R$ into~$Y$, and the value is a~partial function of~$\R$ into~$Y$.
+
+> @Build_partial_function X Y (mk2_derivative_on_subset_graph S g)
+> (@mk2_derivative_on_subset_unique S g).
+The constructor `Build_partial_function` takes the graph of~\ref{@mk2_derivative_on_subset_graph@}
+and the proof~\ref{@mk2_derivative_on_subset_unique@} that it is single valued. Through that proof
+the definition depends on the section hypothesis `hNY` that `NY` is a~norm.
+
+@@ ctx MK2.GeodesicCurves :: 1
+> Section GeodesicCurves.
+The section~\rc{GeodesicCurves} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $n$
+and~$m$ are natural numbers.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation NX := (fun x : X => `|x|).
+The abbreviation `NX` stands for the absolute value $[ x \mapsto |x| ]$, the norm of the real line.
+
+> Local Notation hNX := (scalar_absolute_value_norm R).
+The abbreviation `hNX` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation D := (@mk2_real_interval_derivative R E N hN).
+The abbreviation `D` stands for `mk2_real_interval_derivative` for maps into~$\R^n$ with the
+Euclidean norm: `D I f` is the derivative of~$f$ relative to~$I$ in the sense
+of~\cite[3.4]{Kolasinski2026hor}, extended to a~function on~$\R$.
+
+> Local Notation rel := (@norm_class_relative R X E NX N hNX hN).
+The abbreviation `rel` stands for `norm_class_relative` for maps of~$\R$ into~$\R^n$ with the
+absolute value and the Euclidean norm: `rel A S f k` states that $f$, with domain~$A$, is of
+class~$k$ relative to~$S$~\cite[3.1.22]{Federer1969}.
+
+> Local Notation form := (@is_local_second_fundamental_form R n).
+The abbreviation `form` stands for `is_local_second_fundamental_form` on~$\R^n$: `form M a b`
+states that the bilinear map~$b$ is the second fundamental form $\mathbf{b}(M,a)$ of~$M$ at~$a$,
+characterised on $\Tan(M,a)$ as in~\cite[2.5(1)]{Allard1972}.
+
+
+@@ MK2.GeodesicCurves :: mk2_3_14_geodesic_curve
+> Definition mk2_3_14_geodesic_curve
+Definition~3.14 of the manuscript, \cite[3.14]{Kolasinski2026hor}: the proposition that $\gamma =
+f | I$ is a~geodesic curve in~$M$. It states that $M$ is an~$m$~dimensional submanifold of
+class~$2$ of~$\R^n$, $I$ is a~nondegenerate interval, $\gamma(I) \subseteq M$, $\gamma$ is of
+class~$2$ relative to~$I$, and
+\begin{displaymath}
+    \gamma''(t) = \langle \gamma'(t) \odot \gamma'(t), \mathbf{b}(M,\gamma(t)) \rangle \quad
+    \text{for $t \in I$} \,.
+\end{displaymath}
+The dimension~$m$ is a~parameter (the section variable~$m$), and the domain of the curve is the
+given set~$I$ rather than $\dmn \gamma$.
+
+> (M : set E)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (I : set X)
+The set~$I$ is a~subset of the real line.
+
+> (f : X -> E) :=
+The function~$f$ maps~$\R$ into~$\R^n$; the curve is its restriction to~$I$.
+
+> @is_euclidean_submanifold R n m 2 M /\ mk2_nondegenerate_real_interval I /\
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, by
+`is_euclidean_submanifold`, and $I$ is a~nondegenerate interval: by
+`mk2_nondegenerate_real_interval` it contains two points $a < b$, and it contains $\{ t : a \le t
+\le b \}$ whenever it contains $a$ and~$b$.
+
+> (forall z, I z -> M (f z)) /\ rel I I f 2%N /\
+The curve maps~$I$ into~$M$, and $f$ is of class~$2$ relative to~$I$, with domain~$I$.
+
+> forall t, I t -> exists b, form M (f t) b /\ D I (D I f) t=b (D I f t) (D I f t).
+For every $t \in I$ there is a~bilinear map~$b$, the second fundamental form $\mathbf{b}(M,\gamma(t))$
+in the sense of `form`, with $\gamma''(t) = b(\gamma'(t),\gamma'(t))$; here `D I f` is~$\gamma'$
+and `D I (D I f)` is~$\gamma''$. Since $b$ is symmetric on $\Tan(M,\gamma(t))$, $b(\gamma'(t),\gamma'(t))
+= \langle \gamma'(t) \odot \gamma'(t), \mathbf{b}(M,\gamma(t)) \rangle$.
+
+@@ ctx MK2.GeodesicTangentBall :: 1
+> Section GeodesicTangentBall.
+The section~\rc{GeodesicTangentBall} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $n$
+and~$m$ are natural numbers.
+
+> Local Notation X := R^o.
+The abbreviation `X` stands for `R^o`, the field~`R` regarded as a~vector space over itself, that
+is, the real line~$\R$.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation hN := (inner_norm_real_norm hP).
+The abbreviation `hN` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hP` is a~norm.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation DI := (@mk2_real_interval_derivative R E N hN).
+The abbreviation `DI` stands for `mk2_real_interval_derivative` for maps into~$\R^n$ with the
+Euclidean norm: `DI I f` is the derivative of~$f$ relative to~$I$ in the sense
+of~\cite[3.4]{Kolasinski2026hor}, extended to a~function on~$\R$.
+
+> Local Notation form := (@is_local_second_fundamental_form R n).
+The abbreviation `form` stands for `is_local_second_fundamental_form` on~$\R^n$: `form M a b`
+states that the bilinear map~$b$ is the second fundamental form $\mathbf{b}(M,a)$ of~$M$ at~$a$,
+characterised on $\Tan(M,a)$ as in~\cite[2.5(1)]{Allard1972}.
+
+> Local Notation Tan M x := (norm_tangent_cone N M x).
+The abbreviation `Tan M x` stands for the tangent cone $\Tan(M,x)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`N`.
+
+> Local Notation Nor M x := (inner_normal_cone N P M x).
+The abbreviation `Nor M x` stands for the normal cone $\Nor(M,x) = \{ u : u \bullet v \le 0
+\text{ for } v \in \Tan(M,x) \}$ of~\cite[3.1.21]{Federer1969}, given by `inner_normal_cone` for
+the norm~`N` and the inner product~`P`.
+
+> Local Notation pi := (@mk2_pi R).
+The abbreviation `pi` stands for the number~$\boldsymbol\pi$ of~\cite[3.3]{Kolasinski2026hor},
+given by `mk2_pi`.
+
+
+@@ MK2.GeodesicTangentBall :: mk2_3_15_geodesic_leaves_ball
+> Theorem mk2_3_15_geodesic_leaves_ball
+Corollary~3.15 of the manuscript, \cite[3.15]{Kolasinski2026hor}. With $\gamma = f | I$ it reads:
+if $\gamma$ is a~geodesic curve in the $m$~dimensional submanifold~$M$ of class~$2$ of~$\R^n$, $0
+\in I$, $\gamma(0) = a$, $v \in \Nor(M,a)$, $|v| \ne 0$, $\|\mathbf{b}(M,x)\| \le |v|^{-1}$ for $x
+\in M$, and $|\gamma'(t)| = 1$ for $t \in I$, then
+\begin{displaymath}
+    \gamma(t) \notin \oball{a+v}{|v|} \quad \text{for $t \in I$ with $0 \le t \le
+    \boldsymbol\pi |v|$} \,.
+\end{displaymath}
+The second fundamental forms are given by a~family~$b$ with $b(x) = \mathbf{b}(M,x)$ on
+$\Tan(M,x)$, and their norm is `mk2_second_fundamental_form_norm`. The condition $(a,v) \in \Nor(M)$
+is expressed by $v \in \Nor(M,a)$ together with $a = \gamma(0) \in M$.
+
+> (M : set E)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (I : set X)
+The set~$I$ is a~subset of the real line.
+
+> (f : X -> E)
+The function~$f$ maps~$\R$ into~$\R^n$; the curve is its restriction to~$I$.
+
+> (b : E -> E -> E -> E)
+The map~$b$ assigns to each point~$x$ of~$\R^n$ a~bilinear map $b(x)$ of $\R^n \times \R^n$
+into~$\R^n$, in curried form.
+
+> (a v : EM) :
+The points $a$ and~$v$ belong to the metric space `EM`, that is, to~$\R^n$.
+
+> @mk2_3_14_geodesic_curve R n m M I f ->
+The curve~$\gamma$ is a~geodesic curve in the $m$~dimensional submanifold~$M$ of class~$2$, in the
+sense of~\ref{@mk2_3_14_geodesic_curve@}.
+
+> I 0 ->
+The point~$0$ belongs to~$I$.
+
+> f 0=a ->
+The hypothesis $\gamma(0) = a$.
+
+> Nor M a v ->
+The vector~$v$ belongs to the normal cone $\Nor(M,a)$.
+
+> N v != 0 ->
+The hypothesis $|v| \ne 0$.
+
+> (forall x, M x -> form M x (b x) /\
+> (@mk2_second_fundamental_form_norm R n (Tan M x) (b x) <= ((N v)^-1)%:E)%E) ->
+For every $x \in M$, $b(x)$ is the second fundamental form $\mathbf{b}(M,x)$ in the sense of
+`form`, and its norm $\|\mathbf{b}(M,x)\|$, given by `mk2_second_fundamental_form_norm` on
+$\Tan(M,x)$, is at most $|v|^{-1}$ in the extended real numbers; \rc{\%:E} regards a~real number
+as an~extended real number.
+
+> (forall t, I t -> N (DI I f t)= 1) ->
+The curve has unit speed: $|\gamma'(t)| = 1$ for $t \in I$, where `DI I f` is~$\gamma'$.
+
+> forall t, I t ->
+The conclusion holds for every $t \in I$
+
+> 0 <= t ->
+with $0 \le t$
+
+> t <= pi*N v ->
+and $t \le \boldsymbol\pi |v|$:
+
+> ~ ball (a+v : EM) (N v) (f t).
+the point $\gamma(t)$ does not belong to the open ball $\oball{a+v}{|v|}$ of the metric space
+`EM`.
+
+@@ ctx MK2.IntrinsicDistance :: 1
+> Section IntrinsicDistance.
+The section~\rc{IntrinsicDistance} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation RM := (real_line_metric R).
+The abbreviation `RM` stands for the real line regarded as a~metric space with the distance $|s -
+t|$, given by `real_line_metric`.
+
+
+@@ MK2.IntrinsicDistance :: mk2_intrinsic_distance
+> Definition mk2_intrinsic_distance
+The intrinsic metric of~\cite[3.6]{Kolasinski2026hor}: its value at $(x,y)$ is the infimum of the
+numbers $\int_a^b |\gamma'(t)| \ud \mathscr{L}^1 \, t$ corresponding to $-\infty < a < b < \infty$
+and $\gamma : \{ t : a \le t \le b \} \to M$ with $\gamma(a) = x$, $\gamma(b) = y$ and $\Lip
+\gamma < \infty$. The definition applies to every subset~$M$ of~$\R^n$; the manuscript assumes $M$
+to be a~connected submanifold of class~$1$.
+
+> (M : set EM)
+The set~$M$ is a~subset of~$\R^n$, regarded as the metric space `EM`.
+
+> (x y : EM) : \bar R :=
+The points $x$ and~$y$ belong to~$\R^n$, and the value is an~extended real number.
+
+> extended_real_inf [set z | exists (C : RM -> EM) (a b : R),
+> (a < b)%R /\ is_riemannian_admissible_curve M x y C a b /\
+> z = mk2_intrinsic_curve_length C a b].
+The value is the infimum, by `extended_real_inf`, of the numbers~$z$ for which there are a~curve
+$C : \R \to \R^n$ and $a < b$ such that $C$ is admissible from~$x$ to~$y$ in~$M$ on $\{ t : a \le
+t \le b \}$ and $z$ is its length. By `is_riemannian_admissible_curve`, admissible means that $C$
+is Lipschitzian on the interval, maps it into~$M$, and satisfies $C(a) = x$ and $C(b) = y$. The
+length `mk2_intrinsic_curve_length C a b` is the upper integral of $|C'|$ over the interval with
+respect to~$\mathscr{L}^1$. The infimum of the empty set is~$\infty$.
+
+@@ ctx MK2.NormalBundleAddition :: 1
+> Section NormalBundleAddition.
+The section~\rc{NormalBundleAddition} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $n$
+and~$m$ are natural numbers.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R (n+n)).
+The abbreviation `Y` stands for the vector space $\R^{n+n}$, which represents $\R^n \times \R^n$.
+
+> Local Notation P := (@euclidean_inner_product R n).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation N d := (inner_norm (@euclidean_inner_productP R d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation hN d := (inner_norm_real_norm (@euclidean_inner_productP R d)).
+The abbreviation `hN d` stands, for each natural number~$d$, for the proof that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation p := (@euclidean_first_block_map R n n).
+The abbreviation `p` stands for the linear map of $\R^{n+n}$ onto~$\R^n$ selecting the first
+$n$~coordinates, given by `euclidean_first_block_map`; on $\R^n \times \R^n$ it is $[ (a,v)
+\mapsto a ]$.
+
+> Local Notation q := (@euclidean_last_block_map R n n).
+The abbreviation `q` stands for the linear map of $\R^{n+n}$ onto~$\R^n$ selecting the last
+$n$~coordinates, given by `euclidean_last_block_map`; on $\R^n \times \R^n$ it is $[ (a,v)
+\mapsto v ]$.
+
+> Local Notation Tan M a := (norm_tangent_cone (N n) M a).
+The abbreviation `Tan M a` stands for the tangent cone $\Tan(M,a)$ of~\cite[3.1.21]{Federer1969}
+in~$\R^n$, given by `norm_tangent_cone`.
+
+> Local Notation Bundle M := (@euclidean_normal_bundle R n M).
+The abbreviation `Bundle M` stands for the normal bundle $\Nor(M)$, the set of the pairs $(a,v)$
+with $a \in M$ and $v \in \Nor(M,a)$, as a~subset of $\R^{n+n}$; it is given by
+`euclidean_normal_bundle`.
+
+
+@@ MK2.NormalBundleAddition :: mk2_3_2_normal_bundle_addition_differential
+> Theorem mk2_3_2_normal_bundle_addition_differential
+Part~(2) of Lemma~3.2 of the manuscript, \cite[3.2(2)]{Kolasinski2026hor}, together with the
+existence of the differential of~$\psi$ relative to $\Nor(M)$. Write $a = p(a_0)$ and $v =
+q(a_0)$, so that $a_0$ represents $(a,v)$. The statement reads: if $M$ is an~$m$~dimensional
+submanifold of class~$2$ of~$\R^n$, $(a,v) \in \Nor(M)$, $b = \mathbf{b}(M,a)$, $\psi(z) = p(z) +
+q(z)$ for $z \in \Nor(M)$, and $Q$ agrees with $Q_a(v)$ on $\Tan(M,a)$, then $\psi$ has
+a~differential~$L$ at $(a,v)$ relative to $\Nor(M)$, and $L$ is univalent if
+$\|\mathbf{b}(M,a)\| \cdot |v| < 1$. Part~(1), $\Tan(\Nor(M),(a,v)) = \im L_a(v)$, is not stated;
+the map $L_a(v)$ does not occur. The shape operator $Q_a(v)$ is given as a~member~$Q$ of
+$\Hom(\R^n,\R^n)$ that maps $\Tan(M,a)$ into itself.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (a0 : Y)
+The point $a_0$ of $\R^{n+n}$ represents the pair $(a,v)$.
+
+> (b : X -> X -> X)
+The map~$b$ is a~bilinear map of $\R^n \times \R^n$ into~$\R^n$, in curried form.
+
+> (Q : Hom X X)
+The map~$Q$ is a~linear map of~$\R^n$ into itself.
+
+> (psi : Y -> X) :
+The map~$\psi$ maps $\R^{n+n}$ into~$\R^n$; only its values on $\Nor(M)$ matter.
+
+> @is_euclidean_submanifold R n m 2 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, by
+`is_euclidean_submanifold`.
+
+> Bundle M a0 ->
+The point $(a,v)$ belongs to $\Nor(M)$.
+
+> @is_local_second_fundamental_form R n M (p a0) b ->
+The map~$b$ is the second fundamental form $\mathbf{b}(M,a)$, in the sense of
+`is_local_second_fundamental_form`.
+
+> (forall z,Bundle M z -> psi z = p z+q z) ->
+The map~$\psi$ satisfies $\psi(z) = p(z) + q(z)$ for $z \in \Nor(M)$, that is, $\psi(a,v) = a +
+v$.
+
+> (forall t,Tan M (p a0) t -> Tan M (p a0) (Q t)) ->
+The map~$Q$ maps $\Tan(M,a)$ into itself.
+
+> (forall t u,Tan M (p a0) t -> Tan M (p a0) u -> P (Q t) u = P (b t u) (q a0)) ->
+The defining identity of~$Q_a(v)$: $Q(t) \bullet u = b(t,u) \bullet v$ for $t, u \in \Tan(M,a)$,
+that is, $\langle t, Q_a(v) \rangle \bullet u = \langle t \odot u, \mathbf{b}(M,a) \rangle \bullet v$.
+
+> exists L : partial_function Y X,
+> @has_relative_norm_differential R Y X (N (n+n)) (N n) (hN (n+n))
+> (Bundle M) (Bundle M) psi a0 L /\
+> ((mk2_second_fundamental_form_norm (Tan M (p a0)) b * (N n (q a0))%:E < 1)%E ->
+> forall s t y, partial_function_graph L s y -> partial_function_graph L t y -> s = t).
+There is a~partial function~$L$ of $\R^{n+n}$ into~$\R^n$ which is the differential of~$\psi$ at
+$(a,v)$ relative to $\Nor(M)$, in the sense of `has_relative_norm_differential` with domain and
+reference set $\Nor(M)$. If $\|\mathbf{b}(M,a)\| \cdot |v| < 1$ in the extended real numbers, with
+the norm `mk2_second_fundamental_form_norm` on $\Tan(M,a)$, then $L$ is univalent: $L(s) = y$ and
+$L(t) = y$ imply $s = t$, where `partial_function_graph L s y` reads $L(s) = y$.
+
+@@ ctx MK2.PositiveCosineZero :: 1
+> Section PositiveCosineZero.
+The section~\rc{PositiveCosineZero} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation cos := (@CircularTrigonometry.cosine R).
+The abbreviation `cos` stands for the cosine function on~$\R$ of the Federer library,
+`CircularTrigonometry.cosine`.
+
+
+@@ MK2.PositiveCosineZero :: mk2_positive_cosine_zeroes
+> Definition mk2_positive_cosine_zeroes : set (\bar R) :=
+> [set x | exists t : R, 0 < t /\ cos t = 0 /\ x = t%:E].
+The set $\{ t : t > 0, \cos(t) = 0 \}$ of~\cite[3.3]{Kolasinski2026hor}, as a~set of extended real
+numbers: the numbers \rc{t\%:E}, that is, $t$ regarded as an~extended real number, for $0 < t$ and
+$\cos(t) = 0$. The infimum is then taken in the order of the extended real numbers.
+
+@@ MK2.PositiveCosineZero :: mk2_pi
+> Definition mk2_pi : R := 2 * fine (extended_real_inf mk2_positive_cosine_zeroes).
+The number $\boldsymbol\pi = 2 \inf \{ t : t > 0, \cos(t) = 0 \}$
+of~\cite[3.3]{Kolasinski2026hor}. The infimum `extended_real_inf` of the set
+of~\ref{@mk2_positive_cosine_zeroes@} is an~extended real number; `fine` sends a~finite extended
+real number to the real number and $\pm\infty$ to~$0$.
+
+@@ ctx MK2.ReachOfGraph :: 1
+> Section ReachOfGraph.
+The section~\rc{ReachOfGraph} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m q : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$q$ are
+natural numbers.
+
+> Local Notation V := (R_n R m).
+The abbreviation `V` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation W := (R_n R q).
+The abbreviation `W` stands for the vector space~$\R^q$, given by `R_n`.
+
+> Local Notation hV := (@euclidean_inner_productP R m).
+The abbreviation `hV` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hW := (@euclidean_inner_productP R q).
+The abbreviation `hW` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^q$ is an~inner product.
+
+> Local Notation hX := (@euclidean_inner_productP R (m+q)).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^{m+q}$ is an~inner product.
+
+> Local Notation NV := (inner_norm hV).
+The abbreviation `NV` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product
+certified by~`hV`, given by `inner_norm`.
+
+> Local Notation NW := (inner_norm hW).
+The abbreviation `NW` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hW`, given by `inner_norm`.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^{m+q}$.
+
+> Local Notation GV := (inner_norm_real_norm hV).
+The abbreviation `GV` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hV` is a~norm.
+
+> Local Notation GW := (inner_norm_real_norm hW).
+The abbreviation `GW` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hW` is a~norm.
+
+> Local Notation E := (inner_metric_space hX).
+The abbreviation `E` stands for the vector space of the inner product certified by~`hX`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation Iota := (@mk2_graph_inclusion R m q).
+The abbreviation `Iota` stands for `mk2_graph_inclusion`: `Iota f x` is the point $(x,f(x))$
+of~$\R^{m+q}$, which represents $\R^m \times \R^q$.
+
+> Local Notation Tan M z := (norm_tangent_cone NX M z).
+The abbreviation `Tan M z` stands for the tangent cone $\Tan(M,z)$ of~\cite[3.1.21]{Federer1969},
+given by `norm_tangent_cone` for the norm~`NX`.
+
+> Local Notation form := (@is_local_second_fundamental_form R (m+q)).
+The abbreviation `form` stands for `is_local_second_fundamental_form` on~$\R^{m+q}$: `form M a b`
+states that the bilinear map~$b$ is the second fundamental form $\mathbf{b}(M,a)$ of~$M$ at~$a$,
+characterised on $\Tan(M,a)$ as in~\cite[2.5(1)]{Allard1972}.
+
+> Local Notation pi := (@mk2_pi R).
+The abbreviation `pi` stands for the number~$\boldsymbol\pi$ of~\cite[3.3]{Kolasinski2026hor},
+given by `mk2_pi`.
+
+
+@@ MK2.ReachOfGraph :: mk2_closed_graph_curvature_values
+> Definition mk2_closed_graph_curvature_values
+The set of the norms $\|\mathbf{b}(M,z)\|$ for $z \in M = \{ (x,f(x)) : x \in A \}$. They are read
+off local extensions: $M$ may have boundary points, and the second fundamental form at a~point
+of~$M$ is that of the graph of a~class~$2$ extension of~$f$ over an~open set.
+
+> (A : set V)
+The set~$A$ is a~subset of~$\R^m$.
+
+> (f : V->W) : set (\bar R) :=
+The function~$f$ maps~$\R^m$ into~$\R^q$; the value is a~set of extended real numbers.
+
+> [set k | exists x (B:set V) F D K b,
+> A x /\ B x /\ mk2_closed_graph_extension A B f F D K /\
+> form (Iota F @` B) (Iota F x) b /\
+> k=mk2_second_fundamental_form_norm (Tan (Iota F @` B) (Iota F x)) b].
+The set of the numbers~$k$ for which there are $x \in A$, a~set~$B$ containing~$x$, functions
+$F$, $D$, $K$ and a~bilinear map~$b$ such that: $(F,D,K)$ is a~class~$2$ extension of~$f$ on~$B$
+in the sense of `mk2_closed_graph_extension` ($F = f$ on $A \cap B$, $D = \uD F$ and $K = \uD^2
+F$ on the open set~$B$); $b$ is the second fundamental form of the graph $\{ (y,F(y)) : y \in B
+\}$, the image of~$B$ under `Iota F`, at $(x,F(x))$; and $k = \|b\|$, by
+`mk2_second_fundamental_form_norm` on the tangent cone of that graph at $(x,F(x))$.
+
+@@ MK2.ReachOfGraph :: mk2_3_17_reach_of_graph
+> Theorem mk2_3_17_reach_of_graph
+Corollary~3.17 of the manuscript, \cite[3.17]{Kolasinski2026hor}, with $d = m$ and $\adim = m
++ q$. Let $A = \cball{c}{r}$, with $A = \R^m$ for $r = \infty$, and $M = \{ (x,f(x)) : x \in A
+\}$. The statement reads: if $0 < r \le \infty$, $f$ is of class~$2$ relative to~$A$, $0 < \gamma
+< 1$, $0 < \Delta < \infty$, and $\|\uD f(x)\| \le \gamma$ and $\|\uD^2 f(x)\| \le \Delta$ for $x
+\in A$, then $\sup \{ \|\mathbf{b}(M,z)\| : z \in M \} \le \Delta$; for $0 < \rho \le \Delta^{-1}$
+with $\boldsymbol\pi\rho \le r$, every $y$ with $\dist(y,M) < \rho$ that has a~nearest point
+$(x,f(x))$ in~$M$ with $|x - c| + \boldsymbol\pi\rho \le r$ has this point as its unique nearest
+point in~$M$; and if $r = \infty$, then $\reach(M) \ge \Delta^{-1}$. The derivatives of~$f$ at
+points of~$A$, boundary points included, are those of local class~$2$ extensions
+(`mk2_closed_graph_jet`), and $\|\mathbf{b}(M,z)\|$ is read off these extensions as
+in~\ref{@mk2_closed_graph_curvature_values@}. The class~$\cnt{2}$ of the manuscript is rendered as
+class~$2$ relative to~$A$.
+
+> (c : V)
+The centre~$c$ belongs to~$\R^m$.
+
+> (r : \bar R)
+The radius~$r$ is an~extended real number.
+
+> (f : V->W)
+The function~$f$ maps~$\R^m$ into~$\R^q$.
+
+> (gamma Delta : R) :
+The numbers $\gamma$ and~$\Delta$ (named `gamma` and `Delta`) are real.
+
+> let A := mk2_graph_closed_base c r in
+The local name~$A$ denotes the closed ball $\{ x : |x - c| \le r \}$ of~$\R^m$, given by
+`mk2_graph_closed_base`; for $r = \infty$ it is~$\R^m$.
+
+> let M : set E := Iota f @` A in
+The local name~$M$ denotes the graph $\{ (x,f(x)) : x \in A \}$, the image of~$A$ under `Iota f`,
+a~subset of the metric space `E`, that is, of~$\R^{m+q}$.
+
+> (0<r)%E ->
+The hypothesis $0 < r$.
+
+> @norm_class_relative R V W NV NW GV GW A A f 2%N ->
+The function~$f$ is of class~$2$ relative to~$A$, with domain~$A$, in the sense of
+`norm_class_relative`.
+
+> 0<gamma<1 ->
+The hypothesis $0 < \gamma < 1$.
+
+> 0<Delta ->
+The hypothesis $0 < \Delta$.
+
+> (forall z D K, A z -> mk2_closed_graph_jet A f z D K ->
+> (forall v, NW (D v)<=gamma*NV v) /\
+> (forall v w, NW (K v w)<=Delta*(NV v*NV w))) ->
+For $z \in A$ and every pair $(D,K)$ of first and second differentials of~$f$ at~$z$
+(`mk2_closed_graph_jet A f z D K`: $D = \uD F(z)$ and $K = \uD^2 F(z)$ for a~local class~$2$
+extension~$F$ of~$f$), $|D(v)| \le \gamma |v|$ and $|K(v,w)| \le \Delta |v| |w|$ for all $v$
+and~$w$; that is, $\|\uD f(z)\| \le \gamma$ and $\|\uD^2 f(z)\| \le \Delta$.
+
+> (ereal_sup (mk2_closed_graph_curvature_values A f)<=Delta%:E)%E /\
+The first conclusion: the supremum `ereal_sup` of the set of~\ref{@mk2_closed_graph_curvature_values@}
+is at most~$\Delta$, that is, $\sup \{ \|\mathbf{b}(M,z)\| : z \in M \} \le \Delta$.
+
+> (forall rho (y:E) a, 0<rho<=Delta^-1 -> ((pi*rho)%:E<=r)%E ->
+> (federer1959_distance M y<rho%:E)%E ->
+> is_inner_nearest hX y M (Iota f a) -> (((NV (a-c)+pi*rho)%R)%:E<=r)%E ->
+> federer1959_unique_nearest M y (Iota f a)) /\
+The second conclusion: for $0 < \rho \le \Delta^{-1}$ with $\boldsymbol\pi\rho \le r$, for $y \in
+\R^{m+q}$ with $\dist(y,M) < \rho$ (`federer1959_distance`), and for $a \in \R^m$ such that
+$(a,f(a))$ is a~point of~$M$ nearest to~$y$ (`is_inner_nearest`) and $|a - c| +
+\boldsymbol\pi\rho \le r$, the point $(a,f(a))$ is the unique nearest point of~$y$ in~$M$
+(`federer1959_unique_nearest`).
+
+> (r=+oo%E -> ((Delta^-1)%:E<=federer1959_reach M)%E).
+The third conclusion: if $r = \infty$, then $\Delta^{-1} \le \reach(M)$, where `federer1959_reach`
+is the reach of~\cite[4.1]{Federer1959}.
+
+@@ MK2.SphericalIntrinsicDistance :: mk2_3_8_spherical_intrinsic_distance
+> Theorem mk2_3_8_spherical_intrinsic_distance
+Example~3.8 of the manuscript, \cite[3.8]{Kolasinski2026hor}: if $n \ge 2$, $\rho$ is the intrinsic
+metric on $\mathbf{S}^{n-1}$ and $x, y \in \mathbf{S}^{n-1}$, then $\rho(x,y)$ is finite, $0 \le
+\rho(x,y) \le \boldsymbol\pi$ and $\cos(\rho(x,y)) = x \bullet y$. Finiteness and nonnegativity
+are stated in addition to the manuscript.
+
+> (R : realType) n
+The type~`R` is a~field of real numbers, and $n$ is a~natural number.
+
+> (x y : inner_metric_space (@euclidean_inner_productP R n)) :
+The points $x$ and~$y$ belong to~$\R^n$, regarded as a~metric space with the Euclidean distance.
+
+> (2 <= n)%N ->
+The hypothesis $n \ge 2$.
+
+> @euclidean_unit_sphere_set R n x ->
+The point~$x$ belongs to the unit sphere $\mathbf{S}^{n-1} = \{ u : |u| = 1 \}$, given by
+`euclidean_unit_sphere_set`.
+
+> @euclidean_unit_sphere_set R n y ->
+The point~$y$ belongs to $\mathbf{S}^{n-1}$.
+
+> let rho := mk2_intrinsic_distance (@euclidean_unit_sphere_set R n) x y in
+The local name~$\rho$ denotes $\rho(x,y)$, the value of the intrinsic metric
+of~\ref{@mk2_intrinsic_distance@} on $\mathbf{S}^{n-1}$, an~extended real number.
+
+> rho = (fine rho)%:E /\ (0 <= fine rho)%R /\ (fine rho <= @mk2_pi R)%R /\
+The number $\rho(x,y)$ is finite (it equals the extended real number of the real number `fine
+rho`), and $0 \le \rho(x,y) \le \boldsymbol\pi$.
+
+> @CircularTrigonometry.cosine R (fine rho) = @euclidean_inner_product R n x y.
+The identity $\cos(\rho(x,y)) = x \bullet y$, with the cosine `CircularTrigonometry.cosine` and the
+Euclidean inner product.
+
+@@ MK2.BendingHalfScale :: mk2_3_11_bending_half_scale
+> Theorem mk2_3_11_bending_half_scale a b
+The assertion of the miniremark~\cite[3.11]{Kolasinski2026hor} that the estimates of~3.9 and~3.10
+exclude a~tangent ball for the first half of the curvature scale, for the compact interval $I = \{ t :
+a \le t \le b \}$ and $\gamma = f | I$. The statement reads: if $a < b$, $0 \in I$, $\gamma$ is of
+class~$2$ relative to~$I$, $\gamma(0) = 0$, and $|\gamma'(z)| = 1$ and $|\gamma''(z)| \le 1$ for $z
+\in I$ with $0 \le z \le \boldsymbol\pi/2$, then
+\begin{displaymath}
+    1 \le |\gamma(t) - v| \quad \text{and} \quad \gamma(t) \notin \oball{v}{1} \quad
+    \text{whenever $t \in I$ and $0 \le t \le \boldsymbol\pi/2$} \,,
+\end{displaymath}
+for every $v \in \mathbf{S}^{n-1}$ with $\gamma'(0) \bullet v = 0$. The bounds on the derivatives
+are required only for $0 \le z \le \boldsymbol\pi/2$, unlike~\ref{@mk2_3_12_bending_curves@}.
+
+> (f : X -> E)
+The function~$f$ maps~$\R$ into~$\R^n$; the curve~$\gamma$ is its restriction to~$I$.
+
+> (v : EM) :
+The point~$v$ belongs to~$\R^n$, regarded as a~point of the metric space `EM`.
+
+> a < b ->
+The interval~$I$ is nondegenerate.
+
+> (`[a,b] : set X) 0 ->
+The point~$0$ belongs to~$I$.
+
+> relative `[a,b] `[a,b] f 2%N ->
+The function~$f$ is of class~$2$ relative to~$I$, with domain~$I$, in the sense of
+`norm_class_relative`~\cite[3.1.22]{Federer1969}.
+
+> f 0=0 ->
+The hypothesis $\gamma(0) = 0$.
+
+> let V := D a b f in let W := D a b V in
+The abbreviations $V = \gamma'$ and $W = \gamma''$, the derivatives relative to~$I$ given by
+`mk2_interval_curve_derivative`.
+
+> (forall z, (`[a,b] : set X) z -> 0 <= z -> z <= pi/2 -> N (V z)= 1 /\ N (W z)<= 1) ->
+For every $z \in I$ with $0 \le z \le \boldsymbol\pi/2$, $|\gamma'(z)| = 1$ and $|\gamma''(z)| \le 1$.
+
+> N v= 1 ->
+The hypothesis $|v| = 1$.
+
+> B (V 0) v=0 ->
+The hypothesis $\gamma'(0) \bullet v = 0$.
+
+> forall t, (`[a,b] : set X) t ->
+The conclusion holds for every $t \in I$
+
+> 0 <= t ->
+with $0 \le t$
+
+> t <= pi/2 ->
+and $t \le \boldsymbol\pi/2$:
+
+> 1 <= N (f t-v) /\ ~ ball v 1 (f t).
+$1 \le |\gamma(t) - v|$, and $\gamma(t)$ does not belong to the open ball $\oball{v}{1}$ of the
+metric space `EM`, that is, of~$\R^n$ with the Euclidean distance.
+
+@@ MK2.DerivativeOnSubsetsRelative :: mk2_derivative_on_subset_relative
+> Theorem mk2_derivative_on_subset_relative
+The observation of~\cite[3.5]{Kolasinski2026hor} that the definition~3.4 of~$\gamma'$ extends that
+of~\cite[2.9.19, 2.9.22]{Federer1969} as in~\cite[3.1.22]{Federer1969}: $\gamma'(a) = v$ if and only
+if the linear span of $\Tan(S,a)$ is~$\R$ and the differential of~$\gamma$ at~$a$ relative to~$S$
+is the map $[ \Tan(S,a) \ni t \mapsto t v ]$. Here $\gamma = g | S$, and the section hypothesis
+`hNY`, that `NY` is a~norm, is a~parameter.
+
+> (S : set X)
+The set~$S$ is a~subset of the real line.
+
+> (g : X -> Y) a v :
+The function~$g$ maps~$\R$ into~$Y$, the point~$a$ is a~real number, and $v \in Y$.
+
+> partial_function_graph (@mk2_derivative_on_subset R Y NY hNY S g) a v <->
+> @mk2_scalar_tangent_spans R S a /\
+> exists D : partial_function X Y,
+> @has_relative_norm_differential R X Y N NY hN S S g a D /\
+> forall t, norm_tangent_cone N S a t ->
+The equivalence: $\gamma'(a) = v$, in the sense of the partial function `mk2_derivative_on_subset`
+of~\ref{@mk2_derivative_on_subset@}, if and only if the linear span of $\Tan(S,a)$ is~$\R$
+(`mk2_scalar_tangent_spans`) and there is a~partial function~$D$ of~$\R$ into~$Y$ which is the
+differential of~$g$ at~$a$ relative to~$S$, with domain~$S$, in the sense of
+`has_relative_norm_differential`~\cite[3.1.22]{Federer1969}, and which satisfies, for every $t \in
+\Tan(S,a)$,
+
+> partial_function_graph D t (t*:v).
+$D(t) = t v$.
+
+@@ MK2.GeodesicCurves :: mk2_geodesic_with_second_fundamental_field
+> Lemma mk2_geodesic_with_second_fundamental_field
+The equation of the definition~\cite[3.14]{Kolasinski2026hor} written with a~field of second
+fundamental forms: if $b(z) = \mathbf{b}(M,z)$ for $z \in M$, then $\gamma = f | I$ is a~geodesic
+curve in~$M$ if and only if $\gamma''(t) = b(\gamma(t))(\gamma'(t),\gamma'(t))$ for $t \in I$.
+
+> (M : set E)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (I : set X)
+The set~$I$ is a~subset of the real line.
+
+> (f : X -> E)
+The function~$f$ maps~$\R$ into~$\R^n$; the curve is its restriction to~$I$.
+
+> (b : E -> E -> E -> E) :
+The field~$b$ assigns to each $z \in \R^n$ a~map $b(z)$ of $\R^n \times \R^n$ into~$\R^n$.
+
+> @is_euclidean_submanifold R n m 2 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, by
+`is_euclidean_submanifold`.
+
+> mk2_nondegenerate_real_interval I ->
+The set~$I$ is a~nondegenerate interval, by `mk2_nondegenerate_real_interval`.
+
+> (forall z, I z -> M (f z)) ->
+The curve maps~$I$ into~$M$.
+
+> rel I I f 2%N ->
+The function~$f$ is of class~$2$ relative to~$I$, with domain~$I$.
+
+> (forall z, M z -> form M z (b z)) ->
+For every $z \in M$, $b(z)$ is the second fundamental form $\mathbf{b}(M,z)$ in the sense of
+`form`.
+
+> (mk2_3_14_geodesic_curve M I f <->
+> forall t, I t -> D I (D I f) t=b (f t) (D I f t) (D I f t)).
+The conclusion: $\gamma$ is a~geodesic curve in~$M$ in the sense
+of~\ref{@mk2_3_14_geodesic_curve@} if and only if $\gamma''(t) = b(\gamma(t))(\gamma'(t),\gamma'(t))$
+for every $t \in I$; here `D I f` is~$\gamma'$ and `D I (D I f)` is~$\gamma''$.
+
+@@ MK2.IntervalDerivative :: mk2_interval_derivative
+> Theorem mk2_interval_derivative
+The observation of~\cite[3.5]{Kolasinski2026hor} for an~interval: at an~interior point~$t$ of $S
+= \{ s : a \le s \le b \}$, the derivative $\gamma'(t)$ of~3.4, for $\gamma = g | S$, is the ordinary
+derivative $g'(t)$ of~\cite[2.9.22]{Federer1969}. The section hypothesis `hNY`, that `NY` is
+a~norm, is a~parameter.
+
+> (g : X -> Y)
+The function~$g$ maps~$\R$ into~$Y$.
+
+> (a b t : R)
+The numbers $a$, $b$ and~$t$ are real numbers.
+
+> (v : Y) :
+The vector~$v$ belongs to~$Y$.
+
+> a < t < b ->
+The hypothesis $a < t < b$.
+
+> partial_function_graph (@mk2_derivative_on_subset R Y NY hNY `[a,b] g) t v <->
+> has_normed_curve_derivative NY g t v.
+The conclusion: $\gamma'(t) = v$ for $S = \{ s : a \le s \le b \}$, in the sense of
+`mk2_derivative_on_subset`, if and only if $g'(t) = v$ in the norm~`NY`, in the sense of
+`has_normed_curve_derivative`.
+
+@@ MK2.IntrinsicDistanceCarmo :: mk2_intrinsic_distance_carmo
+> Theorem mk2_intrinsic_distance_carmo
+The last assertion of~\cite[3.7]{Kolasinski2026hor}: the intrinsic metric of~3.6 agrees with the
+distance of~\cite[Chap.~7, 2.4]{Carmo1992} for the Riemannian metric induced on~$M$, the infimum of
+the lengths of the piecewise class~$1$ curves in~$M$. Connectedness of~$M$ is not assumed; without
+it both sides may equal~$\infty$.
+
+> (R : realType) n m
+The type~`R` is a~field of real numbers, and $n$ and~$m$ are natural numbers.
+
+> (M : set (inner_metric_space (@euclidean_inner_productP R n)))
+The set~$M$ is a~subset of~$\R^n$, regarded as a~metric space with the Euclidean distance.
+
+> (hM : @is_euclidean_submanifold R n m 1 M) x y :
+The proof~`hM` certifies that $M$ is an~$m$~dimensional submanifold of class~$1$ of~$\R^n$, by
+`is_euclidean_submanifold`; $x$ and~$y$ are points of~$\R^n$.
+
+> mk2_intrinsic_distance M x y =
+The intrinsic distance of $x$ and~$y$ in~$M$, given by `mk2_intrinsic_distance`
+of~\ref{@mk2_intrinsic_distance@},
+
+> @carmo_piecewise_distance R n (@carmo_class_one_piece R n) M x y.
+equals the distance of~\cite[Chap.~7, 2.4]{Carmo1992}, `carmo_piecewise_distance`, with pieces of
+class~$1$ on neighbourhoods of their parameter intervals (`carmo_class_one_piece`).
+
+@@ MK2.IntrinsicDistanceClassOne :: mk2_curve_class_one_on_interval
+> Definition mk2_curve_class_one_on_interval
+The curve~$C$ is of class~$1$ on a~neighbourhood of $\{ t : a \le t \le b \}$: the competitors of
+class~$1$ in~\cite[3.7]{Kolasinski2026hor}.
+
+> (C : RM -> EM) a b :=
+The curve~$C$ maps~$\R$ into~$\R^n$; $a$ and~$b$ are real numbers.
+
+> exists U : set R^o, (forall t, (a <= t <= b)%R -> U t) /\ norm_class_one abs N U C.
+There is a~set $U \subseteq \R$ containing $\{ t : a \le t \le b \}$ such that $C$ is of class~$1$
+on~$U$ in the sense of `norm_class_one`, for the absolute value on~$\R$ and the Euclidean norm
+on~$\R^n$.
+
+@@ MK2.IntrinsicDistanceClassOne :: mk2_intrinsic_distance_class_one
+> Definition mk2_intrinsic_distance_class_one
+The infimum of~\cite[3.6]{Kolasinski2026hor} restricted to curves of class~$1$, as
+in~\cite[3.7]{Kolasinski2026hor}.
+
+> (M : set EM)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (x y : EM) : \bar R :=
+The points $x$ and~$y$ belong to~$\R^n$; the value is an~extended real number.
+
+> extended_real_inf [set z | exists (C : RM -> EM) (a b : R),
+> (a < b)%R /\ is_riemannian_admissible_curve M x y C a b /\
+> mk2_curve_class_one_on_interval C a b /\ z = mk2_intrinsic_curve_length C a b].
+The value is the infimum, by `extended_real_inf`, of the lengths `mk2_intrinsic_curve_length C a
+b`, that is $\int_a^b |C'(t)| \ud \LM^1 t$, over all $a < b$ and curves~$C$ admissible from~$x$
+to~$y$ in~$M$ on $\{ t : a \le t \le b \}$ (`is_riemannian_admissible_curve`, as
+in~\ref{@mk2_intrinsic_distance@}) which are of class~$1$ on a~neighbourhood of that interval
+(`mk2_curve_class_one_on_interval`).
+
+@@ MK2.IntrinsicDistanceClassOne :: mk2_intrinsic_distance_class_oneE
+> Theorem mk2_intrinsic_distance_class_oneE
+The assertion of~\cite[3.7]{Kolasinski2026hor} that the infimum of~3.6 is the same when the
+curves are required to be of class~$1$.
+
+> (M : set EM) m
+The set~$M$ is a~subset of~$\R^n$, and $m$ is a~natural number.
+
+> (hM : @is_euclidean_submanifold R n m 1 M)
+The proof~`hM` certifies that $M$ is an~$m$~dimensional submanifold of class~$1$ of~$\R^n$.
+Connectedness is not assumed.
+
+> (x y : EM) :
+The points $x$ and~$y$ belong to~$\R^n$.
+
+> mk2_intrinsic_distance_class_one M x y = mk2_intrinsic_distance M x y.
+The conclusion: the infimum over curves of class~$1$
+of~\ref{@mk2_intrinsic_distance_class_one@} equals the intrinsic distance
+of~\ref{@mk2_intrinsic_distance@}.
+
+@@ MK2.IntrinsicDistanceFiniteness :: mk2_intrinsic_distance_finite
+> Theorem mk2_intrinsic_distance_finite
+The intrinsic metric of~\cite[3.6]{Kolasinski2026hor} on a~connected submanifold of class~$1$ is
+finite, as the word ``metric'' presupposes; the finiteness rests on the local comparison
+of~\cite[3.7]{Kolasinski2026hor}.
+
+> (R : realType) n m
+The type~`R` is a~field of real numbers, and $n$ and~$m$ are natural numbers.
+
+> (M : set (inner_metric_space (@euclidean_inner_productP R n))) :
+The set~$M$ is a~subset of~$\R^n$, regarded as a~metric space with the Euclidean distance.
+
+> @is_euclidean_submanifold R n m 1 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$1$ of~$\R^n$, by
+`is_euclidean_submanifold`.
+
+> connected M ->
+The set~$M$ is connected in~$\R^n$, by `connected` of MathComp.
+
+> forall x y, M x ->
+For all points $x$ and~$y$ with $x \in M$
+
+> M y ->
+and $y \in M$,
+
+> mk2_intrinsic_distance M x y < +oo.
+the intrinsic distance of $x$ and~$y$ is less than~$\infty$.
+
+@@ MK2.IntrinsicDistanceLocalComparison :: mk2_intrinsic_distance_neighbourhoods
+> Theorem mk2_intrinsic_distance_neighbourhoods
+The assertion of~\cite[3.7]{Kolasinski2026hor} that the intrinsic metric induces on~$M$ the
+topology inherited from~$\R^n$: at each point of~$M$ the balls of the two metrics determine the
+same neighbourhoods.
+
+> (M : set EM) m
+The set~$M$ is a~subset of~$\R^n$, and $m$ is a~natural number.
+
+> (hM : @is_euclidean_submanifold R n m 1 M)
+The proof~`hM` certifies that $M$ is an~$m$~dimensional submanifold of class~$1$ of~$\R^n$.
+
+> (x : EM)
+The point~$x$ belongs to~$\R^n$.
+
+> (P : set EM) :
+The set~$P$ is a~subset of~$\R^n$.
+
+> M x ->
+The hypothesis $x \in M$.
+
+> (exists r : R, (0 < r)%R /\ forall y : EM,
+> M y -> mk2_intrinsic_distance M x y < r%:E -> P y) <->
+The conclusion is an~equivalence. Its first side: there is $r > 0$ such that $y \in P$ whenever $y
+\in M$ and the intrinsic distance of $x$ and~$y$ is less than~$r$;
+
+> (exists r : R, (0 < r)%R /\ forall y : EM,
+> M y -> (N (y-x) < r)%R -> P y).
+its second side: there is $r > 0$ such that $y \in P$ whenever $y \in M$ and $|y - x| < r$.
+Hence $M \cap P$ is a~neighbourhood of~$x$ in~$M$ for the intrinsic metric if and only if it is one
+for the Euclidean distance.
+
+@@ MK2.NormalBundleTangent :: mk2_3_2_normal_bundle_tangent
+> Theorem mk2_3_2_normal_bundle_tangent
+The statement~\cite[3.2(a)]{Kolasinski2026hor}: $\Tan(\Nor(M),(a,v)) = \im L_a(v)$ for $(a,v) \in
+\Nor(M)$, where $\langle (t,w), L_a(v) \rangle = (t, w - \langle t, Q_a(v) \rangle)$ for $t \in
+\Tan(M,a)$ and $w \in \Nor(M,a)$. The pair $(a,v)$ is the point $a_0$ of $\R^{n+n}$, with $a =
+p(a_0)$ and $v = q(a_0)$. The map $Q_a(v)$ is given as a~linear map $Q$ of~$\R^n$ into itself which
+maps $\Tan(M,a)$ into itself, and $L_a(v)$ is `mk2_normal_bundle_linear_model Q`
+of~\ref{@mk2_normal_bundle_linear_model@}, restricted to $\Tan(M,a) \times \Nor(M,a)$.
+
+> (M : set X)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (a0 : Y)
+The point $a_0$ of $\R^{n+n}$ represents $(a,v)$.
+
+> (b : X -> X -> X)
+The map~$b$ of $\R^n \times \R^n$ into~$\R^n$ is to be $\mathbf{b}(M,a)$.
+
+> (Q : Hom X X) :
+The map~$Q$ is a~linear map of~$\R^n$ into itself, to represent $Q_a(v)$.
+
+> @is_euclidean_submanifold R n m 2 M ->
+The set~$M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, by
+`is_euclidean_submanifold`.
+
+> Bundle M a0 ->
+The hypothesis $(a,v) \in \Nor(M)$.
+
+> @is_local_second_fundamental_form R n M (p a0) b ->
+The map~$b$ is the second fundamental form $\mathbf{b}(M,a)$, in the sense of
+`is_local_second_fundamental_form`.
+
+> (forall t,Tan M (p a0) t -> Tan M (p a0) (Q t)) ->
+The map~$Q$ maps $\Tan(M,a)$ into $\Tan(M,a)$.
+
+> (forall t u,Tan M (p a0) t -> Tan M (p a0) u -> P (Q t) u = P (b t u) (q a0)) ->
+The identity $Q(t) \bullet u = b(t,u) \bullet v$ for $t, u \in \Tan(M,a)$, which defines $Q_a(v)$
+in~3.2.
+
+> forall w, norm_tangent_cone (N (n+n)) (Bundle M) a0 w <->
+> exists z, Tan M (p a0) (p z) /\ Nor M (p a0) (q z) /\ mk2_normal_bundle_linear_model Q z = w.
+The conclusion: a~vector~$w$ of $\R^{n+n}$ belongs to $\Tan(\Nor(M),(a,v))$ if and only if $w =
+L(z)$ for some $z \in \R^{n+n}$ with $p(z) \in \Tan(M,a)$ and $q(z) \in \Nor(M,a)$, where $L$ is
+`mk2_normal_bundle_linear_model Q`. Thus $\Tan(\Nor(M),(a,v)) = L[\Tan(M,a) \times \Nor(M,a)] = \im
+L_a(v)$.
+

@@ -1,0 +1,20 @@
+%% proof: 10.12
+%% decls: MK2.SetToFunctionTangent :: mk2_10_11_approximate_differentiability_from_set
+The Rocq proof follows the manuscript; the names of its declarations follow an earlier numbering. The
+theorem~\ref{@mk2_10_11_approximate_differentiability_from_set@} identifies the plane of the model
+of~\cite[Definition~3.8]{Santilli2019d} with the approximate tangent plane
+by~\cite[Theorem~3.14]{Santilli2019d}, formalised in the Santilli2019d subproject, and then applies
+`mk2_10_11_from_sets_to_functions`. The model~$N$ is parametrised by orthonormal coordinates on~$T$
+(`mk2_10_11_polynomial_model_coordinates`). The map~$h$ of~(3) comes from the inverse function
+theorem applied to the projection of this parametrisation, and~$Q$ is its Taylor polynomial of
+degree~$k$; the estimate~(4) is taken from the formalisation of~\cite[Remark~2.10]{Santilli2019d}
+rather than from~\cite[3.1.11]{Federer1969}
+(`mk2_10_11_regraph_and_taylor`).
+
+The bound~(5), with a nearest point of~$N$, and the comparison~(6), from the Lipschitz bound for
+$p|E$, are `mk2_10_11_vertical_error_bound` and `mk2_10_11_graph_measure_comparison`. The limit~(2) is
+moved to the original point by `mk2_10_11_centred_model_bad_ratio`. The estimates (7) and~(8) on small
+balls are `mk2_10_11_radius_error_estimate`. The summation over the dyadic annuli and the conclusion
+in the form of~\cite[Definition~2.3]{Santilli2019d} are
+`mk2_10_11_approximate_polynomial_from_radius_estimate`. The density condition~(b) is part of that
+definition, since the domain of~$f$ is~$X$.

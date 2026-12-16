@@ -1,0 +1,25 @@
+%% proof: 9.3
+%% decls: MK2.ComparisonMultiplePointCarrier :: mk2_9_3_multiple_point_carrier_geometry, MK2.ComparisonSheetAffine :: mk2_9_3_active_sheet_affine_model, MK2.ComparisonFibreTiltAlmostEverywhere :: mk2_9_3_projected_high_tilt, MK2.ComparisonFibreTiltAlmostEverywhere :: mk2_9_3_actual_fibre_tilt
+The four theorems take the countable family of sheets $f_i$ as data, with the counting property~(2);
+the existence of such a family by~\cite[2.3]{Menne2012a} is not part of them. The identification
+of~$N$ with the union of the graphs of the sheets is `mk2_9_15_sheet_carrier_is_union`. The
+measurability of~$N$ and the mass bound of the manuscript are `mk2_9_3_carrier_measurable_and_rectifiable`
+and `mk2_9_3_sheet_carrier_mass_bound`. The rectifiability of $N \cap K$ and~(3), the latter
+by~\cite[3.2.19]{Federer1969} on the open sets $p^{-1} \lIm \oball 0j \rIm$, are
+`mk2_9_3_local_carrier_rectifiable` and `mk2_9_3_local_carrier_tangent_planes`; they give the
+theorem~\ref{@mk2_9_3_multiple_point_carrier_geometry@}.
+
+The affine approximability of~$k$ follows the manuscript. The
+theorem~\ref{@mk2_9_3_active_sheet_affine_model@} applies the formalisation
+of~\cite[Theorem~2.5(2)]{Menne2010} in the Menne2010 subproject (`menne_2_5_2_of_sheets`) to~$f$
+and translates the resulting model by the affine approximation of~$v$ at~$a$
+(`mk2_9_3_translated_affine_model`).
+
+In~\ref{@mk2_9_3_actual_fibre_tilt@}, the tangent planes~(6) of the sheets at almost all points
+come from `mk2_9_3_local_carrier_tangent_of_sheet`, and the identity of the approximate
+differential with the differential of the extension, part of~(5), is
+`mk2_9_3_sheet_extension_differential_agrees`. The bound~(7) is obtained
+from~\cite[8.9(5)]{Allard1972} sheet by sheet (`mk2_9_3_comparison_sheet_slope`) and summed in
+`mk2_9_3_sheet_sum_and_fibre_tilt`; `mk2_9_3_affine_tilt_threshold` selects a sheet whose tilt
+exceeds the threshold. The superlevel estimate~\ref{@mk2_9_3_projected_high_tilt@} follows by the
+uniqueness of approximate affine models.

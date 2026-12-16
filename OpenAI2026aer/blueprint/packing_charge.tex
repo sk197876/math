@@ -1,0 +1,1026 @@
+\subsection*{Packing and contact charging}
+\addcontentsline{toc}{subsection}{Packing and contact charging}
+
+\begin{miniremark}
+    \label{pk:new-charge-summary}
+    This part contains~\cite[Lemmas~6.3 and~6.4]{OpenAI2026}. Both concern measures
+    over~$\R^{\vdim}$ in the sense of~\cite[2.1.2]{Federer1969}; such a measure is defined on
+    all subsets of~$\R^{\vdim}$. Throughout this part $\vdim$~is a positive integer. Neither
+    the varifold nor any other standing hypothesis of the blueprint occurs.
+
+    Lemma~\ref{pk:packing} is the inequality~\cite[(6.22)]{OpenAI2026}. It is stated for a
+    dyadic forest in the sense of~\ref{pk:new-forest}, a measure~$\nu$ which is finite on the
+    union of the roots, and a family~$M$ of marked cubes whose densities lie between two
+    positive numbers $\lambda_-$ and~$\lambda_+$. Each marked cube~$P$ is supposed to carry
+    the fraction~$\zeta$ of its measure at points where no cube of the forest inside~$P$ has
+    density larger than $L$~times the density of~$P$. The lemma bounds the measure of the
+    union of the last members of all chains of $N$~nested marked cubes whose densities
+    increase by a factor at least~$S$ from each member to the next. It is deduced
+    from~\ref{pk:new-retrace} and~\ref{pk:new-paying}. The last sentence
+    of~\cite[Lemma~6.3]{OpenAI2026}, which is the estimate~\cite[(6.23)]{OpenAI2026} for the
+    witness cubes of~\cite[Lemmas~6.1 and~6.2]{OpenAI2026}, is not treated here. It is an
+    application of~\ref{pk:packing} and belongs to the completion of the proof
+    of~\cite[Theorem~3.1]{OpenAI2026}.
+
+    Lemma~\ref{pk:contact-charge} is~\cite[Lemma~6.4]{OpenAI2026}. For two measures $h$
+    and~$\nu$ and a set~$Z$ of centres it bounds $h(Z)$ by a multiple of the $\nu$~measure
+    of any set containing certain balls with centres in~$Z$, under three conditions on
+    Gaussian averages of $\nu$ and~$h$ at the points of~$Z$. The set~$Z$ need not be
+    measurable. The lemma is deduced from~\ref{pk:new-charge-balls}, a covering statement on
+    balls which rests on~\cite[2.8.4]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    \label{pk:new-dyadic}
+    The dyadic cubes of this part are those of the note
+    \file{HytonenKairema2012/blueprint/hk_blueprint.tex}. It is called \emph{the note} below,
+    and its items are cited by their numbers there. The note writes $n$ for the dimension of
+    the space and $k$, $j$ for the generation and the position of a cube. Here the dimension
+    is~$\vdim$, and the generation and the position are denoted by $i$ and~$p$. For
+    $x \in \R^{\vdim}$ and $l \in \{ 1, \ldots, \vdim \}$ we write $x_l$ for the $l$-th
+    coordinate of~$x$ with respect to the standard base of~$\R^{\vdim}$. As in 2.1 and 2.3
+    of the note, $\Z$~is the set of integers, $\Theta = \{ 0, 1/3, 2/3 \}$,
+    \begin{gather*}
+        \Z^{\vdim} = \R^{\vdim} \cap \{ x : \text{$x_l \in \Z$ for $l = 1, \ldots, \vdim$} \} \,,
+        \quad
+        \Theta^{\vdim} = \R^{\vdim} \cap \{ x : \text{$x_l \in \Theta$ for
+            $l = 1, \ldots, \vdim$} \} \,,
+        \\
+        Q(t,i,p) = \R^{\vdim} \cap \bigl\{ x : \text{$2^{-i} \bigl( p_l + (-1)^i t_l \bigr)
+                \le x_l < 2^{-i} \bigl( p_l + 1 + (-1)^i t_l \bigr)$ for
+                $l = 1, \ldots, \vdim$} \bigr\} \,,
+        \\
+        \cubes(t,i) = \{ Q(t,i,p) : p \in \Z^{\vdim} \} \,,
+        \quad
+        \cubes(t) = \tbcup \{ \cubes(t,i) : i \in \Z \}
+    \end{gather*}
+    whenever $t \in \Theta^{\vdim}$, $i \in \Z$, and $p \in \Z^{\vdim}$. The members of
+    $\cubes(t,i)$ are the cubes of generation~$i$ of the system $\cubes(t)$. Suppose
+    $t \in \Theta^{\vdim}$. The following statements of the note are used.
+    \begin{enumerate}
+    \item
+        \label{item:pk:dy:measure}
+        If $i \in \Z$ and $Q \in \cubes(t,i)$, then $Q$~is a non-empty Borel subset
+        of~$\R^{\vdim}$ and $\LM^{\vdim}(Q) = 2^{-i \vdim}$. This is contained in 2.2(a),
+        2.2(e), and 2.4(a) of the note.
+    \item
+        \label{item:pk:dy:countable}
+        The family $\cubes(t)$ is countable, because it is the image of the countable set
+        $\Z \times \Z^{\vdim}$ under the map
+        $[ \Z \times \Z^{\vdim} \ni (i,p) \mapsto Q(t,i,p) ]$.
+    \item
+        \label{item:pk:dy:nested}
+        If $Q, W \in \cubes(t)$ and $Q \cap W \ne \varnothing$, then $Q \subseteq W$ or
+        $W \subseteq Q$. If $i, j \in \Z$, $Q \in \cubes(t,i)$, $W \in \cubes(t,j)$, and
+        $W \subseteq Q$, then $i \le j$. Both assertions are contained in 3.5 of the note.
+    \item
+        \label{item:pk:dy:maximal}
+        Suppose $G \subseteq \cubes(t)$, $i \in \Z$, and $G \cap \cubes(t,j) = \varnothing$
+        whenever $j \in \Z$ and $j < i$. Then each member of~$G$ is contained in some
+        $W \in G$ such that $V = W$ whenever $V \in G$ and $W \subseteq V$. This is
+        contained in 3.6(a) of the note.
+    \end{enumerate}
+\end{miniremark}
+
+\begin{definition}[Dyadic forests]
+    \label{pk:new-forest}
+    Suppose $t \in \Theta^{\vdim}$ and $A$~is a disjointed subfamily of $\cubes(t)$. The
+    family
+    \begin{displaymath}
+        D = \cubes(t) \cap \{ Q : \text{$Q \subseteq P$ for some $P \in A$} \}
+    \end{displaymath}
+    is called the \emph{dyadic forest with roots~$A$}. For $P \in D$, the members~$Q$ of~$D$
+    with $Q \subseteq P$ are called the \emph{descendants} of~$P$; a descendant~$Q$ of~$P$ is
+    called \emph{strict} if and only if $Q \ne P$. For $G \subseteq D$, a \emph{maximal
+        member} of~$G$ is a member~$Q$ of~$G$ such that $W = Q$ whenever $W \in G$ and
+    $Q \subseteq W$.
+
+    Suppose additionally $\nu$~measures~$\R^{\vdim}$ and $\nu ( \tbcup A ) < \infty$. Then the
+    \emph{density} of the members of~$D$ with respect to~$\nu$ is the function
+    $d : D \to \R$ defined by
+    \begin{displaymath}
+        d(Q) = \nu(Q) / \LM^{\vdim}(Q) \quad \text{for $Q \in D$} \,.
+    \end{displaymath}
+\end{definition}
+
+\begin{remark}
+    \label{pk:new-forest-comments}
+    Suppose $t$, $A$, and~$D$ are as in~\ref{pk:new-forest}. Then $A \subseteq D$, the family
+    $D$~is countable by~\ref{pk:new-dyadic}\ref{item:pk:dy:countable}, and
+    $\tbcup D = \tbcup A$. Each member of~$D$ is non-empty
+    by~\ref{pk:new-dyadic}\ref{item:pk:dy:measure}; hence it is contained in exactly one
+    member of~$A$. A~member of $\cubes(t)$ which is contained in a member of~$D$ belongs
+    to~$D$; thus the descendants of $P \in D$ are the members of $\cubes(t)$ contained
+    in~$P$, and $P$~is a descendant of itself.
+
+    If $\nu$~is as in~\ref{pk:new-forest} and $Q \in D$, then
+    $0 < \LM^{\vdim}(Q) < \infty$ by~\ref{pk:new-dyadic}\ref{item:pk:dy:measure} and
+    $\nu(Q) \le \nu ( \tbcup A ) < \infty$. Hence
+    \begin{displaymath}
+        0 \le d(Q) < \infty \,, \quad \nu(Q) = d(Q) \LM^{\vdim}(Q) \quad
+        \text{for $Q \in D$} \,,
+    \end{displaymath}
+    and $d(Q) = 0$ if and only if $\nu(Q) = 0$. No member of~$D$ has $\LM^{\vdim}$
+    measure zero.
+
+    The forest which occurs in the proof of~\cite[Lemma~6.3]{OpenAI2026} is the following
+    instance. Suppose $t \in \Theta^{\vdim}$, $Y$~is a bounded subset of~$\R^{\vdim}$,
+    \begin{displaymath}
+        G = \cubes(t) \cap \{ Q : Q \subseteq Y \} \,,
+    \end{displaymath}
+    and $A$~is the family of all $Q \in G$ such that $W = Q$ whenever $W \in G$ and
+    $Q \subseteq W$. By 3.7 of the note, distinct members of~$A$ are disjoint, and each
+    member of~$G$ is contained in a member of~$A$. Conversely, a member of $\cubes(t)$
+    contained in a member of~$A$ is contained in~$Y$. Hence $A$~is disjointed and $G$~is the
+    dyadic forest with roots~$A$.
+
+    The manuscript does not define the terms ``dyadic forest'', ``root'', and
+    ``descendant''. Its phrase ``the first cubes'' with a given property, ``descending from
+    the roots'' or ``below'' a given cube, is rendered here by the maximal members of the
+    family of cubes with that property; \ref{pk:new-maximal} shows that they exist.
+\end{remark}
+
+\begin{lemma}[Maximal members]
+    \label{pk:new-maximal}
+    Suppose $t \in \Theta^{\vdim}$, $A$~is a disjointed subfamily of $\cubes(t)$, $D$~is the
+    dyadic forest with roots~$A$, $G \subseteq D$, and $H$~is the family of maximal members
+    of~$G$.
+
+    Then the following three statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:pk:max:exists}
+        Each member of~$G$ is contained in exactly one member of~$H$.
+    \item
+        \label{item:pk:max:disjoint}
+        The family~$H$ is disjointed.
+    \item
+        \label{item:pk:max:union}
+        The sets $\tbcup G$ and $\tbcup H$ are equal.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Suppose $V, W \in H$ and $V \cap W \ne \varnothing$. Then $V \subseteq W$ or
+    $W \subseteq V$ by~\ref{pk:new-dyadic}\ref{item:pk:dy:nested}. Since $V$ and~$W$ are
+    maximal members of~$G$, we infer $V = W$. This proves~\ref{item:pk:max:disjoint}.
+
+    Suppose $Q \in G$. Choose $P \in A$ with $Q \subseteq P$ and $i \in \Z$ with
+    $P \in \cubes(t,i)$. The family $G \cap \{ W : W \subseteq P \}$ contains~$Q$. If
+    $j \in \Z$ and $W$~is a member of this family with $W \in \cubes(t,j)$, then $i \le j$
+    by~\ref{pk:new-dyadic}\ref{item:pk:dy:nested}. Hence
+    \ref{pk:new-dyadic}\ref{item:pk:dy:maximal}, applied to this family, yields $W \in G$
+    such that $Q \subseteq W \subseteq P$ and
+    \begin{equation}
+        \label{eq:pk:max:local}
+        V = W \quad \text{whenever $V \in G$, $V \subseteq P$, and $W \subseteq V$} \,.
+    \end{equation}
+    Suppose $V \in G$ and $W \subseteq V$. Choose $P' \in A$ with $V \subseteq P'$. Since
+    $W \ne \varnothing$ by~\ref{pk:new-dyadic}\ref{item:pk:dy:measure} and
+    $W \subseteq P \cap P'$, we have $P \cap P' \ne \varnothing$. Hence $P' = P$, because
+    $A$~is disjointed. Thus $V \subseteq P$, and $V = W$ by~\eqref{eq:pk:max:local}.
+    Therefore $W \in H$. If $V$ and~$W$ are members of~$H$ containing~$Q$, then
+    $V \cap W \ne \varnothing$, because $Q \ne \varnothing$, and $V = W$
+    by~\ref{item:pk:max:disjoint}. This proves~\ref{item:pk:max:exists}.
+
+    Since $H \subseteq G$, \ref{item:pk:max:union} follows from~\ref{item:pk:max:exists}.
+\end{proof}
+
+\begin{miniremark}
+    \label{pk:new-packing-strategy}
+    The proof of~\ref{pk:packing} combines two estimates. In the sequel $\log$ is the natural
+    logarithm, $\exp$~is its inverse, and $\lfloor y \rfloor$ is the integer with
+    $\lfloor y \rfloor \le y < \lfloor y \rfloor + 1$ for $y \in \R$.
+
+    The first estimate is~\ref{pk:new-paying}. The family~$\Pi_1$ consists of the maximal
+    marked cubes. If $P$~is a marked cube, the cubes inside~$P$ whose density exceeds
+    $L d(P)$ cover at most the fraction $1 - \zeta$ of the measure of~$P$, by the hypothesis
+    on~$P$. The family~$\Pi_{j+1}$ consists of the maximal marked cubes contained in such
+    cubes, for $P \in \Pi_j$. Hence the measure of $\tbcup \Pi_j$ decreases geometrically
+    with~$j$. A~marked cube~$W$ which lies in a member~$P$ of~$\Pi_j$ and satisfies
+    $d(W) > L d(P)$ lies in a member of~$\Pi_{j+1}$.
+
+    The second estimate is~\ref{pk:new-retrace}. It concerns the cubes~$Q$ of the forest
+    which lie in a cube $P \ne Q$ with $\lambda_- \le d(P) \le \lambda_+$ and satisfy
+    $R_* d(Q) \le d(P)$. The interval from $\lambda_-$ to~$\lambda_+$ is covered by
+    $J_*$~intervals whose end points have the ratio $\exp(1)$. For each of them, the maximal
+    cubes~$P$ with density at least the lower end point are disjoint, and the cubes inside
+    such~$P$ whose density is at most $R_*^{-1}$ times the upper end point cover at most the
+    fraction $\exp(1) R_*^{-1}$ of the measure of~$P$.
+
+    Suppose $W_1, \ldots, W_N$ is a chain as in~\ref{pk:packing} and $W_j$~lies in a
+    member~$P$ of~$\Pi_j$. Either $W_j$~is one of the cubes of the second estimate, or
+    $R_* d(W_j) \ge d(P)$. In the second case $d(W_{j+1}) \ge S d(W_j) > L d(P)$ because
+    $S > L R_*$, and $W_{j+1}$~lies in a member of~$\Pi_{j+1}$. Thus $W_N$~lies in the set of
+    the second estimate or in $\tbcup \Pi_N$.
+\end{miniremark}
+
+\begin{lemma}[Retracing of the density]
+    \label{pk:new-retrace}
+    Suppose $t \in \Theta^{\vdim}$, $A$~is a disjointed subfamily of $\cubes(t)$, $D$~is the
+    dyadic forest with roots~$A$, $X = \tbcup A$, $\nu$~measures~$\R^{\vdim}$, every member
+    of~$D$ is $\nu$~measurable, $\nu(X) < \infty$, $d$~is the density of the members of~$D$
+    with respect to~$\nu$, $0 < \lambda_- \le \lambda_+ < \infty$, $0 < R_* < \infty$,
+    \begin{gather*}
+        J_* = 1 + \lfloor \log ( \lambda_+ / \lambda_- ) \rfloor \,,
+        \\
+        \Lambda = D \cap \{ Q : \text{$Q \subseteq P$, $Q \ne P$,
+            $\lambda_- \le d(P) \le \lambda_+$, and $R_* d(Q) \le d(P)$
+            for some $P \in D$} \} \,.
+    \end{gather*}
+
+    Then $J_*$~is a positive integer, $\tbcup \Lambda$~is a Borel subset of~$\R^{\vdim}$, and
+    \begin{displaymath}
+        \nu ( \tbcup \Lambda ) \le \exp(1) J_* R_*^{-1} \nu(X) \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Since $\lambda_+ / \lambda_- \ge 1$, we have $\log ( \lambda_+ / \lambda_- ) \ge 0$ and
+    $J_* \ge 1$. The family~$D$ is countable
+    by~\ref{pk:new-dyadic}\ref{item:pk:dy:countable}, and its members are Borel sets
+    by~\ref{pk:new-dyadic}\ref{item:pk:dy:measure}. Hence the union of every subfamily of~$D$
+    is a Borel set, and it is $\nu$~measurable by~\cite[2.1.3(2)]{Federer1969}. For
+    $j \in \Z$ with $0 \le j \le J_* - 1$ let
+    \begin{multline*}
+        \Lambda_j = D \cap \{ Q : \text{$Q \subseteq P$, $Q \ne P$,
+            $\lambda_- \exp(j) \le d(P) < \lambda_- \exp(j+1)$,} \\
+        \text{and $R_* d(Q) \le d(P)$ for some $P \in D$} \} \,.
+    \end{multline*}
+    Suppose $Q \in \Lambda$ and $P$~is as in the definition of~$\Lambda$. Set
+    $j = \lfloor \log ( d(P) / \lambda_- ) \rfloor$. Since
+    $1 \le d(P) / \lambda_- \le \lambda_+ / \lambda_-$, we have
+    \begin{displaymath}
+        0 \le j \le \lfloor \log ( \lambda_+ / \lambda_- ) \rfloor = J_* - 1 \,, \quad
+        j \le \log ( d(P) / \lambda_- ) < j + 1 \,,
+    \end{displaymath}
+    hence $\lambda_- \exp(j) \le d(P) < \lambda_- \exp(j+1)$ and $Q \in \Lambda_j$. Therefore
+    \begin{equation}
+        \label{eq:pk:ret:union}
+        \Lambda \subseteq \tbcup \{ \Lambda_j : j \in \Z, 0 \le j \le J_* - 1 \} \,.
+    \end{equation}
+
+    Suppose $j \in \Z$ and $0 \le j \le J_* - 1$. Let $H$~be the family of maximal members
+    of $D \cap \{ P : d(P) \ge \lambda_- \exp(j) \}$ and, for $P \in H$, let $G(P)$ be the
+    family of maximal members of
+    \begin{displaymath}
+        D \cap \{ Q : \text{$Q \subseteq P$, $Q \ne P$, and
+            $R_* d(Q) \le \lambda_- \exp(j+1)$} \} \,.
+    \end{displaymath}
+    The families $H$ and $G(P)$ are subfamilies of~$D$; hence they are countable. They are
+    disjointed by~\ref{pk:new-maximal}\ref{item:pk:max:disjoint}. Their members are Borel
+    sets, hence $\LM^{\vdim}$~measurable, and they are $\nu$~measurable by hypothesis.
+    Suppose $P \in H$. Then
+    $\tbcup G(P) \subseteq P$,
+    \begin{gather*}
+        \nu(Q) = d(Q) \LM^{\vdim}(Q) \le R_*^{-1} \lambda_- \exp(j+1) \LM^{\vdim}(Q)
+        \quad \text{for $Q \in G(P)$} \,, \\
+        \lambda_- \exp(j) \LM^{\vdim}(P) \le d(P) \LM^{\vdim}(P) = \nu(P) \,;
+    \end{gather*}
+    see~\ref{pk:new-forest-comments}. Hence \cite[2.1.3(3)]{Federer1969}, applied to~$\nu$
+    and to~$\LM^{\vdim}$, yields
+    \begin{equation}
+        \label{eq:pk:ret:low}
+        \begin{aligned}
+            \nu ( \tbcup G(P) )
+            & = \textsum{Q \in G(P)}{} \nu(Q)
+            \le R_*^{-1} \lambda_- \exp(j+1) \textsum{Q \in G(P)}{} \LM^{\vdim}(Q) \\
+            & = R_*^{-1} \lambda_- \exp(j+1) \LM^{\vdim} ( \tbcup G(P) )
+            \le R_*^{-1} \lambda_- \exp(j+1) \LM^{\vdim}(P) \\
+            & \le \exp(1) R_*^{-1} \nu(P)
+            \quad \text{for $P \in H$} \,.
+        \end{aligned}
+    \end{equation}
+    Since $\tbcup H \subseteq \tbcup D = X$, \cite[2.1.3(3)]{Federer1969} also yields
+    \begin{equation}
+        \label{eq:pk:ret:high}
+        \textsum{P \in H}{} \nu(P) = \nu ( \tbcup H ) \le \nu(X) \,.
+    \end{equation}
+    Suppose $Q \in \Lambda_j$ and $P$~is as in the definition of~$\Lambda_j$. Since
+    $d(P) \ge \lambda_- \exp(j)$, \ref{pk:new-maximal}\ref{item:pk:max:exists} yields
+    $V \in H$ with $P \subseteq V$. Then $Q \subseteq V$. Moreover $Q \ne V$, because
+    $Q = V$ would imply $P \subseteq Q \subseteq P$ and $Q = P$. Finally
+    $R_* d(Q) \le d(P) < \lambda_- \exp(j+1)$. Hence
+    \ref{pk:new-maximal}\ref{item:pk:max:exists} shows that $Q$~is contained in a member of
+    $G(V)$. Therefore
+    \begin{equation}
+        \label{eq:pk:ret:cover}
+        \tbcup \Lambda_j \subseteq \tbcup \{ \tbcup G(V) : V \in H \} \,.
+    \end{equation}
+    Since $\nu$~measures~$\R^{\vdim}$ and $H$~is countable, we obtain
+    from~\eqref{eq:pk:ret:cover}, \eqref{eq:pk:ret:low}, and~\eqref{eq:pk:ret:high} that
+    \begin{equation}
+        \label{eq:pk:ret:level}
+        \nu ( \tbcup \Lambda_j )
+        \le \textsum{V \in H}{} \nu ( \tbcup G(V) )
+        \le \exp(1) R_*^{-1} \textsum{V \in H}{} \nu(V)
+        \le \exp(1) R_*^{-1} \nu(X) \,.
+    \end{equation}
+
+    Since \eqref{eq:pk:ret:level} holds for each of the $J_*$~integers~$j$ with
+    $0 \le j \le J_* - 1$, the conclusion follows from~\eqref{eq:pk:ret:union}.
+\end{proof}
+
+\begin{lemma}[Paying families]
+    \label{pk:new-paying}
+    Suppose $t \in \Theta^{\vdim}$, $A$~is a disjointed subfamily of $\cubes(t)$, $D$~is the
+    dyadic forest with roots~$A$, $X = \tbcup A$, $\nu$~measures~$\R^{\vdim}$, every member
+    of~$D$ is $\nu$~measurable, $\nu(X) < \infty$, $d$~is the density of the members of~$D$
+    with respect to~$\nu$, $M \subseteq D$, $1 \le L < \infty$, $0 < \zeta < 1$,
+    \begin{equation}
+        \label{eq:pk:pay:hypothesis}
+        \nu ( P \cap \{ x : \text{$d(Q) \le L d(P)$ whenever $Q \in D$ and
+            $x \in Q \subseteq P$} \} ) \ge \zeta \nu(P)
+        \quad \text{for $P \in M$} \,,
+    \end{equation}
+    and
+    \begin{displaymath}
+        C(P) = D \cap \{ Q : \text{$Q \subseteq P$ and $d(Q) > L d(P)$} \}
+        \quad \text{for $P \in D$} \,.
+    \end{displaymath}
+    Let the families $\Pi_1, \Pi_2, \Pi_3, \ldots$ be defined inductively as follows. The
+    family~$\Pi_1$ consists of the maximal members of~$M$. For $j \in \natp$ the
+    family~$\Pi_{j+1}$ consists of the maximal members of
+    \begin{displaymath}
+        M \cap \{ W : \text{$W \subseteq Q$ for some $P \in \Pi_j$ and some $Q \in C(P)$} \}
+        \,.
+    \end{displaymath}
+
+    Then the following four statements hold.
+    \begin{enumerate}
+    \item
+        \label{item:pk:pay:disjoint}
+        If $j \in \natp$, then $\Pi_j$~is a disjointed subfamily of~$M$.
+    \item
+        \label{item:pk:pay:mass}
+        If $j \in \natp$, then $\nu ( \tbcup \Pi_j ) \le (1 - \zeta)^{j-1} \nu(X)$.
+    \item
+        \label{item:pk:pay:first}
+        Each member of~$M$ is contained in a member of~$\Pi_1$.
+    \item
+        \label{item:pk:pay:next}
+        If $j \in \natp$, $P \in \Pi_j$, $W \in M$, $W \subseteq P$, and $d(W) > L d(P)$,
+        then $W$~is contained in a member of~$\Pi_{j+1}$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    A~maximal member of a family belongs to that family. Hence
+    \ref{item:pk:pay:disjoint} follows
+    from~\ref{pk:new-maximal}\ref{item:pk:max:disjoint}, and \ref{item:pk:pay:first} follows
+    from~\ref{pk:new-maximal}\ref{item:pk:max:exists}. If $j$, $P$, and~$W$ are as
+    in~\ref{item:pk:pay:next}, then $W \in C(P)$ and $W \subseteq W$; hence $W$~belongs to the
+    family whose maximal members form~$\Pi_{j+1}$, and
+    \ref{pk:new-maximal}\ref{item:pk:max:exists} yields~\ref{item:pk:pay:next}.
+
+    Suppose $P \in M$. The family $C(P)$ is a subfamily of~$D$. Hence it is countable
+    by~\ref{pk:new-dyadic}\ref{item:pk:dy:countable}, its members are $\nu$~measurable, and
+    $\tbcup C(P)$ is $\nu$~measurable by~\cite[2.1.3(2)]{Federer1969}. A~point $x \in P$ belongs to
+    $\tbcup C(P)$ if and only if $d(Q) > L d(P)$ for some $Q \in D$ with
+    $x \in Q \subseteq P$. Hence
+    \begin{displaymath}
+        P \cap \{ x : \text{$d(Q) \le L d(P)$ whenever $Q \in D$ and
+            $x \in Q \subseteq P$} \} = P \without \tbcup C(P) \,.
+    \end{displaymath}
+    Since $\tbcup C(P) \subseteq P$ and $\tbcup C(P)$ is $\nu$~measurable,
+    $\nu(P) = \nu ( \tbcup C(P) ) + \nu ( P \without \tbcup C(P) )$ by the definition of
+    measurability in~\cite[2.1.2]{Federer1969}. Since $\nu(P) \le \nu(X) < \infty$, we infer
+    from~\eqref{eq:pk:pay:hypothesis} that
+    \begin{equation}
+        \label{eq:pk:pay:cross}
+        \nu ( \tbcup C(P) ) \le (1 - \zeta) \nu(P) \quad \text{for $P \in M$} \,.
+    \end{equation}
+
+    Since $\tbcup \Pi_1 \subseteq \tbcup D = X$, we have $\nu ( \tbcup \Pi_1 ) \le \nu(X)$.
+    Suppose $j \in \natp$. Each member of~$\Pi_{j+1}$ is contained in a member of $C(P)$ for
+    some $P \in \Pi_j$. Hence
+    \begin{displaymath}
+        \tbcup \Pi_{j+1} \subseteq \tbcup \{ \tbcup C(P) : P \in \Pi_j \} \,.
+    \end{displaymath}
+    By~\ref{item:pk:pay:disjoint}, the family~$\Pi_j$ is a disjointed subfamily of~$M$;
+    it is countable, because $M \subseteq D$, and its members are $\nu$~measurable. Hence
+    \eqref{eq:pk:pay:cross} and~\cite[2.1.3(3)]{Federer1969} yield
+    \begin{displaymath}
+        \nu ( \tbcup \Pi_{j+1} )
+        \le \textsum{P \in \Pi_j}{} \nu ( \tbcup C(P) )
+        \le (1 - \zeta) \textsum{P \in \Pi_j}{} \nu(P)
+        = (1 - \zeta) \nu ( \tbcup \Pi_j ) \,.
+    \end{displaymath}
+    Now \ref{item:pk:pay:mass} follows by induction with respect to~$j$.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~6.3]{OpenAI2026}}]
+    \label{pk:packing}
+    Suppose $t \in \Theta^{\vdim}$, $A$~is a disjointed subfamily of $\cubes(t)$, $D$~is the
+    dyadic forest with roots~$A$, $X = \tbcup A$, $\nu$~measures~$\R^{\vdim}$, every member
+    of~$D$ is $\nu$~measurable, $\nu(X) < \infty$, $d$~is the density of the members of~$D$
+    with respect to~$\nu$, $M \subseteq D$,
+    \begin{gather*}
+        0 < \lambda_- \le \lambda_+ < \infty \,, \quad
+        1 \le L < \infty \,, \quad
+        0 < \zeta < 1 \,, \quad
+        1 \le R_* < \infty \,, \quad
+        L R_* < S < \infty \,, \quad
+        N \in \natp \,,
+        \\
+        J_* = 1 + \lfloor \log ( \lambda_+ / \lambda_- ) \rfloor \,,
+    \end{gather*}
+    and the following two conditions hold for $P \in M$:
+    \begin{gather}
+        \label{eq:pk:pack:band}
+        \lambda_- \le d(P) \le \lambda_+ \,,
+        \\
+        \label{eq:pk:pack:payment}
+        \nu ( P \cap \{ x : \text{$d(Q) \le L d(P)$ whenever $Q \in D$ and
+            $x \in Q \subseteq P$} \} ) \ge \zeta \nu(P) \,.
+    \end{gather}
+    Let
+    \begin{displaymath}
+        E = \tbcup \{ W_N : \text{$W_1, \ldots, W_N \in M$, $W_{j+1} \subseteq W_j$ and
+            $d(W_{j+1}) \ge S d(W_j)$ for $j = 1, \ldots, N-1$} \} \,.
+    \end{displaymath}
+
+    Then $E$~is a Borel subset of~$\R^{\vdim}$ and
+    \begin{equation}
+        \label{eq:pk:pack:conclusion}
+        \nu(E) \le \bigl( (1 - \zeta)^{N-1} + \exp(1) J_* R_*^{-1} \bigr) \nu(X) \,.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    The set~$E$ is the union of a subfamily of~$M$. Since $M \subseteq D$, the family~$D$ is
+    countable by~\ref{pk:new-dyadic}\ref{item:pk:dy:countable}, and its members are Borel sets
+    by~\ref{pk:new-dyadic}\ref{item:pk:dy:measure}, the set~$E$ is a Borel set. Let
+    $\Lambda$~be the family of~\ref{pk:new-retrace}, and let $\Pi_1, \Pi_2, \Pi_3, \ldots$ be the families
+    of~\ref{pk:new-paying}; the hypothesis
+    \ref{pk:new-paying}\eqref{eq:pk:pay:hypothesis} is~\eqref{eq:pk:pack:payment}.
+
+    Suppose $W_1, \ldots, W_N \in M$, $W_{j+1} \subseteq W_j$ and
+    $d(W_{j+1}) \ge S d(W_j)$ for $j = 1, \ldots, N-1$, and
+    \begin{equation}
+        \label{eq:pk:pack:outside}
+        W_N \not\subseteq \tbcup \Lambda \,.
+    \end{equation}
+    We prove by induction with respect to~$j$ that
+    \begin{equation}
+        \label{eq:pk:pack:induction}
+        \text{$W_j$~is contained in a member of~$\Pi_j$}
+        \quad \text{for $j = 1, \ldots, N$} \,.
+    \end{equation}
+    For $j = 1$ this holds by~\ref{pk:new-paying}\ref{item:pk:pay:first}. Suppose
+    $j \in \{ 1, \ldots, N-1 \}$, $P \in \Pi_j$, and $W_j \subseteq P$. Then $P \in M$
+    by~\ref{pk:new-paying}\ref{item:pk:pay:disjoint}, and
+    $0 < \lambda_- \le d(P) \le \lambda_+$ by~\eqref{eq:pk:pack:band}. If $W_j \ne P$ and
+    $R_* d(W_j) \le d(P)$, then $W_j \in \Lambda$, hence
+    $W_N \subseteq W_j \subseteq \tbcup \Lambda$, contrary to~\eqref{eq:pk:pack:outside}. Thus
+    $W_j = P$ or $R_* d(W_j) > d(P)$. In both cases $R_* d(W_j) \ge d(P)$, because
+    $R_* \ge 1$. Since $S > L R_*$ and $d(P) > 0$, we infer
+    \begin{displaymath}
+        d(W_{j+1}) \ge S d(W_j) \ge S R_*^{-1} d(P) > L d(P) \,.
+    \end{displaymath}
+    Moreover $W_{j+1} \in M$ and $W_{j+1} \subseteq W_j \subseteq P$. Hence
+    \ref{pk:new-paying}\ref{item:pk:pay:next} shows that $W_{j+1}$~is contained in a member
+    of~$\Pi_{j+1}$. This completes the induction.
+
+    By~\eqref{eq:pk:pack:induction} with $j = N$, each of the sets~$W_N$ whose union is~$E$
+    is contained in $\tbcup \Lambda$ or in $\tbcup \Pi_N$. Hence
+    \begin{displaymath}
+        E \subseteq ( \tbcup \Lambda ) \cup ( \tbcup \Pi_N ) \,, \quad
+        \nu(E) \le \nu ( \tbcup \Lambda ) + \nu ( \tbcup \Pi_N ) \,,
+    \end{displaymath}
+    and \eqref{eq:pk:pack:conclusion} follows from~\ref{pk:new-retrace}
+    and~\ref{pk:new-paying}\ref{item:pk:pay:mass}.
+\end{proof}
+
+\begin{remark}
+    \label{pk:new-packing-comments}
+    Conditions \ref{pk:packing}\eqref{eq:pk:pack:payment}
+    and~\ref{pk:packing}\eqref{eq:pk:pack:conclusion} are \cite[(6.21),
+    (6.22)]{OpenAI2026}. The measure, the density, and the numbers $\lambda_-$, $\lambda_+$,
+    $L$, $\zeta$, $R_*$, $S$, $N$, $J_*$ carry the letters of the manuscript, and $E$~is the
+    set~$E_N$ there. The families~$\Pi_j$ of~\ref{pk:new-paying} are the paying generations
+    of the manuscript, and \ref{pk:new-paying}\ref{item:pk:pay:mass}
+    is~\cite[(6.25)]{OpenAI2026}. The set $\tbcup \Lambda$ of~\ref{pk:new-retrace} takes the place
+    of the set~$E_{\mathrm{ret}}$ of the manuscript, and the estimate
+    of~\ref{pk:new-retrace} is~\cite[(6.24)]{OpenAI2026}. The statement of the manuscript
+    was made precise as follows.
+    \begin{enumerate}
+    \item
+        The manuscript defines $E_N$ as the union of all ``full cubes'' admitting a marked
+        chain and does not define that term. Its proof and its remark that the estimate
+        ``concerns the union of full innermost cubes, not just the contact points'' show
+        that the whole last cube of each chain is meant. This is the set~$E$
+        of~\ref{pk:packing}.
+    \item
+        The manuscript requires $W_{j+1} \subseteq W_j$ and $W_{j+1} \ne W_j$.
+        In~\ref{pk:packing} the inclusion suffices. The inequality is a consequence of the
+        other hypotheses: $S > L R_* \ge 1$ and $d(W_j) \ge \lambda_- > 0$ imply
+        $d(W_{j+1}) > d(W_j)$.
+    \item
+        The descendants in~\ref{pk:packing}\eqref{eq:pk:pack:payment} include~$P$ itself.
+        Since $L \ge 1$, the condition $d(Q) \le L d(P)$ holds for $Q = P$; thus it makes no
+        difference whether descendants or strict descendants are meant
+        in~\cite[(6.21)]{OpenAI2026}. The proofs of~\ref{pk:new-paying}
+        and~\ref{pk:packing} do not use $L \ge 1$. If $0 < L < 1$, $P \in D$, and
+        $\nu(P) > 0$, then $P \in C(P)$ and the inequality
+        of~\ref{pk:packing}\eqref{eq:pk:pack:payment} fails for~$P$.
+    \item
+        The manuscript supposes $R_* > \exp(1)$. The proof uses $R_* \ge 1$ only. If
+        $R_* \le \exp(1) J_*$, then the right hand side
+        of~\ref{pk:packing}\eqref{eq:pk:pack:conclusion} is at least $\nu(X)$, and the
+        inequality follows from $E \subseteq X$.
+    \item
+        In the manuscript a retrace is a pair of cubes $P' \subseteq P$ with $P' \ne P$ and
+        $d(P') \le d(P) / R_*$, both of whose densities lie between $\lambda_-$
+        and~$\lambda_+$. In~\ref{pk:new-retrace} only the density of the larger cube is
+        restricted.
+    \item
+        The manuscript mentions truncation at finite depth followed by monotone convergence
+        as an alternative justification of the stopping constructions. No truncation is
+        needed: all maximal members exist by~\ref{pk:new-maximal}, and all families are
+        countable.
+    \item
+        Cubes of $\LM^{\vdim}$ measure zero do not exist, and $d$~is defined on all of~$D$;
+        see~\ref{pk:new-forest-comments}. A~cube~$Q$ with $\nu(Q) = 0$ is not marked,
+        by~\ref{pk:packing}\eqref{eq:pk:pack:band}, and it belongs to no family $C(P)$.
+    \end{enumerate}
+\end{remark}
+
+\begin{remark}
+    \label{pk:new-packing-use}
+    The second part of the proof of~\cite[Lemma~6.3]{OpenAI2026}, which
+    derives~\cite[(6.23)]{OpenAI2026}, is not part of~\ref{pk:packing}. It
+    applies~\cite[(6.22)]{OpenAI2026} for one system of cubes and one band of levels at a
+    time, and it relies on the following features of~\ref{pk:packing}.
+    \begin{enumerate}
+    \item
+        The forest may consist of all cubes of one system $\cubes(t)$ contained in a bounded
+        set, with the maximal ones among them as roots; see~\ref{pk:new-forest-comments}.
+    \item
+        The family~$M$ is an arbitrary subfamily of~$D$ subject
+        to~\ref{pk:packing}\eqref{eq:pk:pack:band}
+        and~\ref{pk:packing}\eqref{eq:pk:pack:payment}. The set~$E$ is the union over all
+        chains in~$M$. Hence no chain has to be selected for a point, and no measurable
+        selection occurs.
+    \item
+        The set in~\ref{pk:packing}\eqref{eq:pk:pack:payment} increases when $L d(P)$ is
+        replaced by a larger number. Hence
+        \ref{pk:packing}\eqref{eq:pk:pack:payment} holds for~$P$ whenever
+        \begin{displaymath}
+            \nu ( P \cap \{ x : \text{$d(Q) \le \gamma$ whenever $Q \in D$ and
+                $x \in Q \subseteq P$} \} ) \ge \zeta \nu(P)
+        \end{displaymath}
+        for some number~$\gamma$ with $\gamma \le L d(P)$. This is the form
+        of~\cite[(6.14)]{OpenAI2026}.
+    \item
+        The numbers $\lambda_-$, $\lambda_+$, $L$, $\zeta$, $R_*$, $S$, and~$N$ are subject
+        only to the inequalities stated in~\ref{pk:packing}. The right hand side
+        of~\ref{pk:packing}\eqref{eq:pk:pack:conclusion} depends on them through
+        $(1 - \zeta)^{N-1}$, the integer~$J_*$, and~$R_*$.
+    \item
+        For a chain it suffices to verify the inclusions $W_{j+1} \subseteq W_j$ and the
+        inequalities $d(W_{j+1}) \ge S d(W_j)$. If two members of $\cubes(t)$ have a common
+        point, then the one whose generation is not smaller is contained in the other, by
+        3.5(a) of the note.
+    \end{enumerate}
+\end{remark}
+
+\begin{miniremark}
+    \label{pk:new-charge-strategy}
+    For $0 < \sigma < \infty$ the function $G_\sigma : \R^{\vdim} \to \R$ is defined by
+    \begin{displaymath}
+        G_\sigma(y) = ( 2 \pi \sigma^2 )^{- \vdim / 2} \exp \bigl( - |y|^2 / ( 2 \sigma^2 )
+        \bigr) \quad \text{for $y \in \R^{\vdim}$} \,.
+    \end{displaymath}
+    This is the Gaussian of~\cite[Corollary~2.8]{OpenAI2026}. Suppose $\phi$
+    measures~$\R^{\vdim}$, all open subsets of~$\R^{\vdim}$ are $\phi$~measurable, and
+    $x \in \R^{\vdim}$. The function $[ \R^{\vdim} \ni y \mapsto G_\sigma(y-x) ]$ is
+    continuous and nonnegative. Since open sets are $\phi$~measurable, it is a
+    $\phi$~measurable function in the sense of~\cite[2.3.2]{Federer1969}. Therefore
+    \begin{displaymath}
+        0 \le \textint{}{} G_\sigma(y-x) \ud \phi y \le \infty
+    \end{displaymath}
+    by~\cite[2.4.4(2)]{Federer1969}. The manuscript denotes this integral
+    by~$\phi_\sigma(x)$.
+
+    Lemma~\ref{pk:contact-charge} is proved in two parts.
+    Lemma~\ref{pk:new-charge-balls} contains no Gaussian. Its hypotheses are a lower bound
+    for the $\nu$~measure of the open ball with centre $x \in Z$ and radius $r(x)$, and an
+    upper bound for the $h$~measure of the closed ball with centre~$x$ and radius $3 u(x)$,
+    where $2 u(x) \le r(x)$. The selection theorem~\cite[2.8.4]{Federer1969} is applied twice
+    with $\tau = 2$. Applied to the balls $\cball{x}{r(x)}$, it yields disjoint balls~$W$
+    such that every $x \in Z$ belongs to the set $Z(W)$ of those centres whose ball
+    meets~$W$ and has at most twice the radius of~$W$, for some selected~$W$. Applied to the
+    balls $\cball{x}{u(x)}$ with $x \in Z(W)$, it yields disjoint balls which lie in the
+    ball concentric with~$W$ of four times its radius, and whose concentric enlargements by
+    the factor~$3$ cover $Z(W)$. Comparison of Lebesgue measures bounds the sum of the
+    $\vdim$-th powers of their radii. The manuscript refers to Simon's lecture notes for the
+    selection; the replacement by~\cite[2.8.4]{Federer1969} is recorded in section~4 of
+    \file{PLAN.md}.
+
+    Lemma~\ref{pk:contact-charge} derives the two hypotheses on balls from the conditions on
+    the Gaussian averages. The average of~$\nu$ at scale $s(x)$ is at least~$\theta$, and the
+    part of it outside the ball of radius $L_0 s(x)$ is at most $\theta / 2$, by comparison
+    with the average at scale $2^{1/2} s(x)$; this determines~$L_0$. The bound for the
+    $h$~measure of the ball of radius $3 u(x)$ follows from the lower bound of the Gaussian
+    on that ball.
+\end{miniremark}
+
+\begin{lemma}[Charging through balls]
+    \label{pk:new-charge-balls}
+    Suppose $h$ and~$\nu$ measure~$\R^{\vdim}$, every open subset of~$\R^{\vdim}$ is
+    $\nu$~measurable, $Z \subseteq \R^{\vdim}$, $u : Z \to \R$, $r : Z \to \R$,
+    $0 < a < \infty$, $0 < b < \infty$,
+    \begin{gather}
+        \label{eq:pk:cb:radii}
+        0 < 2 u(x) \le r(x) \quad \text{for $x \in Z$} \,, \quad
+        \sup \im r < \infty \,,
+        \\
+        \label{eq:pk:cb:measures}
+        \nu ( \oball{x}{r(x)} ) \ge a \, r(x)^{\vdim} \,, \quad
+        h ( \cball{x}{3 u(x)} ) \le b \, u(x)^{\vdim} \quad \text{for $x \in Z$} \,.
+    \end{gather}
+
+    Then
+    \begin{displaymath}
+        h(Z) \le 4^{\vdim} a^{-1} b \,
+        \nu ( \tbcup \{ \oball{x}{r(x)} : x \in Z \} ) \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    If $x \in \R^{\vdim}$ and $0 < \sigma < \infty$, then
+    $|y - w| \le |y - x| + |x - w| \le 2 \sigma$ for $y, w \in \cball{x}{\sigma}$, and the
+    points $x + \sigma v$ and $x - \sigma v$ belong to $\cball{x}{\sigma}$ whenever
+    $v \in \R^{\vdim}$ and $|v| = 1$. Hence
+    \begin{equation}
+        \label{eq:pk:cb:diam}
+        \diam \cball{x}{\sigma} = 2 \sigma
+        \quad \text{for $x \in \R^{\vdim}$ and $0 < \sigma < \infty$} \,.
+    \end{equation}
+    The set of all points of~$\R^{\vdim}$ with rational coordinates is countable and dense
+    in~$\R^{\vdim}$. Suppose $\Phi$~is a disjointed family of subsets of~$\R^{\vdim}$ each of
+    which contains a non-empty open set. Choosing in each member of~$\Phi$ a point with
+    rational coordinates, we obtain a univalent map of~$\Phi$ into a countable set. Hence
+    \begin{equation}
+        \label{eq:pk:cb:countable}
+        \text{every such family~$\Phi$ is countable.}
+    \end{equation}
+
+    Let
+    \begin{displaymath}
+        H = \{ \cball{x}{r(x)} : x \in Z \} \,.
+    \end{displaymath}
+    The members of~$H$ are non-empty closed subsets of~$\R^{\vdim}$, and their diameters do
+    not exceed $2 \sup \im r < \infty$, by~\eqref{eq:pk:cb:diam}
+    and~\eqref{eq:pk:cb:radii}. We apply~\cite[2.8.4]{Federer1969} with $X$, $F$, $\phi$,
+    $\delta$, $\tau$ replaced by $\R^{\vdim}$, $H$, $\LM^{\vdim}$,
+    $[ H \ni V \mapsto \diam V ]$, $2$; the standing hypotheses
+    of~\cite[2.8.1]{Federer1969} hold for the Euclidean metric and~$\LM^{\vdim}$. We obtain a
+    disjointed subfamily~$G$ of~$H$ such that
+    \begin{equation}
+        \label{eq:pk:cb:first}
+        \begin{gathered}
+            \text{for each $x \in Z$ there exists $W \in G$ with} \\
+            \cball{x}{r(x)} \cap W \ne \varnothing \quad \text{and} \quad
+            \diam \cball{x}{r(x)} \le 2 \diam W \,.
+        \end{gathered}
+    \end{equation}
+    For each $W \in G$ we choose $c(W) \in Z$ with $W = \cball{c(W)}{r(c(W))}$, and we set
+    \begin{gather*}
+        \rho(W) = r(c(W)) \,, \\
+        Z(W) = Z \cap \{ x : \text{$\cball{x}{r(x)} \cap W \ne \varnothing$ and
+            $r(x) \le 2 \rho(W)$} \} \,.
+    \end{gather*}
+    Then $\diam W = 2 \rho(W)$ by~\eqref{eq:pk:cb:diam}. Hence \eqref{eq:pk:cb:first}
+    and~\eqref{eq:pk:cb:diam} yield
+    \begin{equation}
+        \label{eq:pk:cb:cover}
+        Z = \tbcup \{ Z(W) : W \in G \} \,.
+    \end{equation}
+    If $W \in G$, $x \in Z(W)$, and $y \in \cball{x}{r(x)} \cap W$, then
+    $|x - c(W)| \le |x - y| + |y - c(W)| \le r(x) + \rho(W)$. In view of the definition of
+    $Z(W)$ and of~\eqref{eq:pk:cb:radii} we infer
+    \begin{equation}
+        \label{eq:pk:cb:near}
+        |x - c(W)| \le 3 \rho(W) \,, \quad u(x) \le \rho(W)
+        \quad \text{whenever $W \in G$ and $x \in Z(W)$} \,.
+    \end{equation}
+    Each $W \in G$ contains the non-empty open set $\oball{c(W)}{\rho(W)}$. Hence $G$~is
+    countable by~\eqref{eq:pk:cb:countable}, and the sets $\oball{c(W)}{\rho(W)}$
+    corresponding to distinct $W \in G$ are disjoint.
+
+    Suppose $W \in G$. Let
+    \begin{displaymath}
+        H' = \{ \cball{x}{u(x)} : x \in Z(W) \} \,.
+    \end{displaymath}
+    The members of~$H'$ are non-empty closed subsets of~$\R^{\vdim}$ with diameter at most
+    $2 \rho(W)$, by~\eqref{eq:pk:cb:diam} and~\eqref{eq:pk:cb:near}.
+    Applying~\cite[2.8.4]{Federer1969} as before, with $H$ replaced by~$H'$, we obtain a
+    disjointed subfamily~$G'$ of~$H'$ such that
+    \begin{equation}
+        \label{eq:pk:cb:second}
+        \begin{gathered}
+            \text{for each $x \in Z(W)$ there exists $V \in G'$ with} \\
+            \cball{x}{u(x)} \cap V \ne \varnothing \quad \text{and} \quad
+            \diam \cball{x}{u(x)} \le 2 \diam V \,.
+        \end{gathered}
+    \end{equation}
+    For each $V \in G'$ we choose $z(V) \in Z(W)$ with $V = \cball{z(V)}{u(z(V))}$. Suppose
+    $x \in Z(W)$. By~\eqref{eq:pk:cb:second} and~\eqref{eq:pk:cb:diam} there exist
+    $V \in G'$ and $y \in \cball{x}{u(x)} \cap V$ with $u(x) \le 2 u(z(V))$; then
+    \begin{displaymath}
+        |x - z(V)| \le |x - y| + |y - z(V)| \le u(x) + u(z(V)) \le 3 u(z(V)) \,.
+    \end{displaymath}
+    Therefore
+    \begin{equation}
+        \label{eq:pk:cb:three}
+        Z(W) \subseteq \tbcup \{ \cball{z(V)}{3 u(z(V))} : V \in G' \} \,.
+    \end{equation}
+    If $V \in G'$ and $y \in \oball{z(V)}{u(z(V))}$, then
+    $|y - c(W)| < u(z(V)) + |z(V) - c(W)| \le 4 \rho(W)$ by~\eqref{eq:pk:cb:near}. Hence
+    \begin{equation}
+        \label{eq:pk:cb:inside}
+        \oball{z(V)}{u(z(V))} \subseteq V \cap \oball{c(W)}{4 \rho(W)}
+        \quad \text{for $V \in G'$} \,.
+    \end{equation}
+    Consequently $G'$~is countable by~\eqref{eq:pk:cb:countable}, and the open balls
+    $\oball{z(V)}{u(z(V))}$ corresponding to distinct $V \in G'$ are disjoint.
+    By~\cite[2.7.16(1)]{Federer1969}, we have
+    $\LM^{\vdim} ( \oball{x}{\sigma} ) = \unitmeasure{\vdim} \sigma^{\vdim}$ for
+    $x \in \R^{\vdim}$ and $0 < \sigma < \infty$. Moreover
+    $0 < \unitmeasure{\vdim} < \infty$: by the formula for the measure of a rectangular box
+    in~\cite[2.7.16(1)]{Federer1969}, the set $\oball{0}{1}$ contains a box of
+    $\LM^{\vdim}$~measure $\vdim^{- \vdim / 2}$, and it is contained in a box of
+    $\LM^{\vdim}$~measure $2^{\vdim}$. Hence \cite[2.1.3(3)]{Federer1969}
+    and~\eqref{eq:pk:cb:inside} yield
+    \begin{displaymath}
+        \unitmeasure{\vdim} \textsum{V \in G'}{} u(z(V))^{\vdim}
+        = \LM^{\vdim} ( \tbcup \{ \oball{z(V)}{u(z(V))} : V \in G' \} )
+        \le \unitmeasure{\vdim} ( 4 \rho(W) )^{\vdim} \,,
+    \end{displaymath}
+    that is,
+    \begin{equation}
+        \label{eq:pk:cb:volume}
+        \textsum{V \in G'}{} u(z(V))^{\vdim} \le 4^{\vdim} \rho(W)^{\vdim} \,.
+    \end{equation}
+    Since $h$~measures~$\R^{\vdim}$ and $G'$~is countable, we infer
+    from~\eqref{eq:pk:cb:three}, the second inequality of~\eqref{eq:pk:cb:measures} applied
+    to the points $z(V)$, \eqref{eq:pk:cb:volume}, and the first inequality
+    of~\eqref{eq:pk:cb:measures} applied to the point $c(W)$ that
+    \begin{equation}
+        \label{eq:pk:cb:one}
+        \begin{aligned}
+            h(Z(W))
+            & \le \textsum{V \in G'}{} h ( \cball{z(V)}{3 u(z(V))} )
+            \le b \textsum{V \in G'}{} u(z(V))^{\vdim} \\
+            & \le 4^{\vdim} b \, \rho(W)^{\vdim}
+            \le 4^{\vdim} a^{-1} b \, \nu ( \oball{c(W)}{\rho(W)} )
+            \quad \text{for $W \in G$} \,.
+        \end{aligned}
+    \end{equation}
+
+    The sets $\oball{c(W)}{\rho(W)}$ corresponding to $W \in G$ are open, hence
+    $\nu$~measurable, they are disjoint, and they are contained in
+    $\tbcup \{ \oball{x}{r(x)} : x \in Z \}$. Since $G$~is countable,
+    \eqref{eq:pk:cb:cover}, \eqref{eq:pk:cb:one}, and~\cite[2.1.3(3)]{Federer1969} yield
+    \begin{align*}
+        h(Z)
+        & \le \textsum{W \in G}{} h(Z(W))
+        \le 4^{\vdim} a^{-1} b \textsum{W \in G}{} \nu ( \oball{c(W)}{\rho(W)} ) \\
+        & = 4^{\vdim} a^{-1} b \, \nu ( \tbcup \{ \oball{c(W)}{\rho(W)} : W \in G \} )
+        \le 4^{\vdim} a^{-1} b \, \nu ( \tbcup \{ \oball{x}{r(x)} : x \in Z \} ) \,.
+    \end{align*}
+
+    The file \file{Federer1969/theories/WeightedCoverSelection.v} of the library
+    contains~\cite[2.8.4]{Federer1969} as \rocq{federer_2_8_4}. That declaration supposes
+    that the members of the family are non-empty, that the weight is nonnegative and
+    bounded, and that $1 < \tau$. The formula for the Lebesgue measure of an open ball is
+    \rocq{euclidean_ball_measure}, and the inequalities
+    $0 < \unitmeasure{\vdim} < \infty$ are contained in
+    \rocq{euclidean_unit_ball_volumeE}; both are in the file
+    \file{Federer1969/theories/EuclideanBallVolume.v}.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~6.4]{OpenAI2026}}]
+    \label{pk:contact-charge}
+    Suppose $h$ and~$\nu$ measure~$\R^{\vdim}$, every open subset of~$\R^{\vdim}$ is
+    $h$~measurable and $\nu$~measurable, $Z \subseteq \R^{\vdim}$, $u : Z \to \R$,
+    $s : Z \to \R$, $0 < \theta < \infty$, $1 \le \kappa < \infty$, $0 < \eta < \infty$,
+    \begin{gather}
+        \label{eq:pk:cc:constants}
+        L_0 = 2 \bigl( \log ( 2^{1 + \vdim / 2} \kappa ) \bigr)^{1/2} \,, \quad
+        \Gamma = 2 \exp(9/2) ( 4 L_0 )^{\vdim} \,,
+        \\
+        \label{eq:pk:cc:radii}
+        0 < u(x) \le s(x) \quad \text{for $x \in Z$} \,, \quad
+        \sup \im s < \infty \,,
+        \\
+        \label{eq:pk:cc:nu}
+        \textint{}{} G_{s(x)}(y-x) \ud \nu y \ge \theta \,, \quad
+        \textint{}{} G_{2^{1/2} s(x)}(y-x) \ud \nu y \le \kappa \theta
+        \quad \text{for $x \in Z$} \,,
+        \\
+        \label{eq:pk:cc:h}
+        \textint{}{} G_{u(x)}(y-x) \ud h y \le \eta \quad \text{for $x \in Z$} \,,
+    \end{gather}
+    $E \subseteq \R^{\vdim}$, and $\oball{x}{L_0 s(x)} \subseteq E$ for $x \in Z$.
+
+    Then $2 \le L_0 < \infty$ and
+    \begin{equation}
+        \label{eq:pk:cc:conclusion}
+        h(Z) \le \Gamma \theta^{-1} \eta \, \nu(E) \,.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Since $\kappa \ge 1$ and $\vdim \ge 1$, we have $2^{1 + \vdim / 2} \kappa \ge 2^{3/2}$.
+    Since $\exp(1) < 2.72$ and $2.72^2 < 8$, we have $\exp(1) < 2^{3/2}$. Hence
+    $\log ( 2^{1 + \vdim / 2} \kappa ) \ge 1$, and \eqref{eq:pk:cc:constants} yields
+    \begin{equation}
+        \label{eq:pk:cc:L}
+        2 \le L_0 < \infty \,, \quad
+        2^{\vdim / 2} \exp ( - L_0^2 / 4 ) \kappa = 1/2 \,.
+    \end{equation}
+    The definition in~\ref{pk:new-charge-strategy} yields, for $0 < \sigma < \infty$ and
+    $y \in \R^{\vdim}$,
+    \begin{gather}
+        \label{eq:pk:cc:compare}
+        G_\sigma(y) = 2^{\vdim / 2} \exp \bigl( - |y|^2 / ( 4 \sigma^2 ) \bigr)
+        G_{2^{1/2} \sigma}(y) \,,
+        \\
+        \label{eq:pk:cc:upper}
+        0 < G_\sigma(y) \le ( 2 \pi \sigma^2 )^{- \vdim / 2} \,,
+        \\
+        \label{eq:pk:cc:lower}
+        G_\sigma(y) \ge ( 2 \pi \sigma^2 )^{- \vdim / 2} \exp(-9/2)
+        \quad \text{if $|y| \le 3 \sigma$} \,.
+    \end{gather}
+
+    Suppose $x \in Z$, and set $\sigma = s(x)$ and $V = \oball{x}{L_0 \sigma}$.
+    If $y \in V$, then $G_\sigma(y-x) \le ( 2 \pi \sigma^2 )^{- \vdim / 2}$
+    by~\eqref{eq:pk:cc:upper}. If $y \in \R^{\vdim} \without V$, then
+    $|y - x|^2 / ( 4 \sigma^2 ) \ge L_0^2 / 4$, hence
+    $G_\sigma(y-x) \le 2^{\vdim / 2} \exp ( - L_0^2 / 4 ) G_{2^{1/2} \sigma}(y-x)$
+    by~\eqref{eq:pk:cc:compare}. Since both terms on the right of the following inequality
+    are nonnegative, we infer
+    \begin{displaymath}
+        G_\sigma(y-x) \le ( 2 \pi \sigma^2 )^{- \vdim / 2} \CF{V}(y)
+        + 2^{\vdim / 2} \exp ( - L_0^2 / 4 ) G_{2^{1/2} \sigma}(y-x)
+        \quad \text{for $y \in \R^{\vdim}$} \,,
+    \end{displaymath}
+    where $\CF{V}$ is the characteristic function of~$V$. The set~$V$ is open, hence
+    $\nu$~measurable. The functions occurring here are nonnegative and $\nu$~measurable;
+    see~\ref{pk:new-charge-strategy}. Integrating with
+    respect to~$\nu$, we obtain from~\cite[2.4.4(3), (4), (5), 2.4.5]{Federer1969},
+    \eqref{eq:pk:cc:nu}, and~\eqref{eq:pk:cc:L} that
+    \begin{displaymath}
+        \theta \le ( 2 \pi \sigma^2 )^{- \vdim / 2} \nu(V)
+        + 2^{\vdim / 2} \exp ( - L_0^2 / 4 ) \kappa \theta
+        = ( 2 \pi \sigma^2 )^{- \vdim / 2} \nu(V) + \theta / 2 \,.
+    \end{displaymath}
+    Since $\theta < \infty$, this shows
+    $\nu(V) \ge ( \theta / 2 ) ( 2 \pi \sigma^2 )^{\vdim / 2}$. Defining $r : Z \to \R$ by
+    $r(x) = L_0 s(x)$ for $x \in Z$, we have proved
+    \begin{equation}
+        \label{eq:pk:cc:threshold}
+        \nu ( \oball{x}{r(x)} )
+        \ge ( \theta / 2 ) ( 2 \pi )^{\vdim / 2} L_0^{- \vdim} \, r(x)^{\vdim}
+        \quad \text{for $x \in Z$} \,.
+    \end{equation}
+
+    Suppose $x \in Z$, and set $\sigma = u(x)$ and $K = \cball{x}{3 \sigma}$. The
+    set~$K$ is closed, hence $h$~measurable by~\cite[2.1.3(1)]{Federer1969}.
+    By~\eqref{eq:pk:cc:lower} and~\eqref{eq:pk:cc:upper},
+    \begin{displaymath}
+        ( 2 \pi \sigma^2 )^{- \vdim / 2} \exp(-9/2) \CF{K}(y) \le G_\sigma(y-x)
+        \quad \text{for $y \in \R^{\vdim}$} \,.
+    \end{displaymath}
+    Integrating with respect to~$h$, we obtain
+    from~\cite[2.4.4(3), (5), 2.4.5]{Federer1969} and~\eqref{eq:pk:cc:h} that
+    $( 2 \pi \sigma^2 )^{- \vdim / 2} \exp(-9/2) h(K) \le \eta$. Thus
+    \begin{equation}
+        \label{eq:pk:cc:derivative}
+        h ( \cball{x}{3 u(x)} ) \le ( 2 \pi )^{\vdim / 2} \exp(9/2) \eta \, u(x)^{\vdim}
+        \quad \text{for $x \in Z$} \,.
+    \end{equation}
+
+    By~\eqref{eq:pk:cc:radii} and~\eqref{eq:pk:cc:L}, we have
+    $0 < 2 u(x) \le 2 s(x) \le r(x)$ and $r(x) \le L_0 \sup \im s$ for $x \in Z$, hence
+    $\sup \im r < \infty$. In view of~\eqref{eq:pk:cc:threshold}
+    and~\eqref{eq:pk:cc:derivative}, the hypotheses of~\ref{pk:new-charge-balls} hold with
+    \begin{displaymath}
+        a = ( \theta / 2 ) ( 2 \pi )^{\vdim / 2} L_0^{- \vdim} \,, \quad
+        b = ( 2 \pi )^{\vdim / 2} \exp(9/2) \eta \,.
+    \end{displaymath}
+    Since $4^{\vdim} a^{-1} b = \Gamma \theta^{-1} \eta$ by~\eqref{eq:pk:cc:constants} and
+    $\tbcup \{ \oball{x}{r(x)} : x \in Z \} \subseteq E$,
+    \ref{pk:new-charge-balls} yields~\eqref{eq:pk:cc:conclusion}.
+\end{proof}
+
+\begin{remark}
+    \label{pk:new-charge-comments}
+    Lemma~\ref{pk:contact-charge} is related to~\cite[Lemma~6.4]{OpenAI2026} as follows.
+    \begin{enumerate}
+    \item
+        \label{item:pk:ccc:dictionary}
+        The set~$Z$ is the set~$\mathcal{C}$ of contact centres of the manuscript, and
+        $u(x)$, $s(x)$ are its radii $u_x$, $s_x$. The integrals
+        in~\ref{pk:contact-charge}\eqref{eq:pk:cc:nu}
+        and~\ref{pk:contact-charge}\eqref{eq:pk:cc:h} are the quantities $\nu_{s_x}(x)$,
+        $\nu_{\sqrt{2} s_x}(x)$, and $h_{u_x}(x)$ of~\cite[(6.26)]{OpenAI2026}. The
+        manuscript supposes that they are at least $c \theta$, at most $C \theta$, and at
+        most $C \theta$, respectively, with constants which it calls fixed. It asserts the
+        existence of a fixed~$L_0$ and the estimate~\cite[(6.27)]{OpenAI2026} with an
+        unspecified constant. Suppose $0 < c < \infty$, $0 < C < \infty$,
+        $0 < \theta < \infty$, and these three inequalities hold for $x \in Z$. Then
+        \ref{pk:contact-charge}\eqref{eq:pk:cc:nu}
+        and~\ref{pk:contact-charge}\eqref{eq:pk:cc:h} hold with $\theta$, $\kappa$, $\eta$
+        replaced by $c \theta$, $\sup \{ 1, C/c \}$, $C \theta$, and the conclusion reads
+        \begin{displaymath}
+            h(Z) \le 2 \exp(9/2) ( 4 L_0 )^{\vdim} ( C / c ) \, \nu(E) \,, \quad
+            L_0 = 2 \bigl( \log ( 2^{1 + \vdim / 2} \sup \{ 1, C/c \} ) \bigr)^{1/2} \,.
+        \end{displaymath}
+        Thus $L_0$ and the constant of~\cite[(6.27)]{OpenAI2026} depend only on $\vdim$ and
+        $C/c$. In~\ref{pk:contact-charge} the order of choice is: first $\vdim$
+        and~$\kappa$, then~$L_0$, then~$\Gamma$. The numbers $\theta$ and~$\eta$ are
+        arbitrary.
+    \item
+        \label{item:pk:ccc:finite}
+        The manuscript supposes that $h$ and~$\nu$ are finite. Finiteness of~$h$ is not
+        used. Finiteness of~$\nu$ enters the proof of the manuscript only through the
+        boundedness of the radii, which is the second condition
+        of~\ref{pk:contact-charge}\eqref{eq:pk:cc:radii}. In case
+        $\nu(\R^{\vdim}) < \infty$ that condition follows from the first inequality
+        of~\ref{pk:contact-charge}\eqref{eq:pk:cc:nu}:
+        by~\ref{pk:contact-charge}\eqref{eq:pk:cc:upper}
+        and~\cite[2.4.4(3), (5), 2.4.5]{Federer1969},
+        \begin{displaymath}
+            \theta \le \textint{}{} G_{s(x)}(y-x) \ud \nu y
+            \le ( 2 \pi s(x)^2 )^{- \vdim / 2} \nu(\R^{\vdim}) \,, \quad
+            s(x) \le ( 2 \pi )^{-1/2} \bigl( \theta^{-1} \nu(\R^{\vdim}) \bigr)^{1 / \vdim}
+        \end{displaymath}
+        for $x \in Z$. Hence the statement of the manuscript follows
+        from~\ref{pk:contact-charge}. Neither~\ref{pk:new-charge-balls}
+        nor~\ref{pk:contact-charge} supposes that $h$ or~$\nu$ is finite, or finite on
+        bounded sets. In particular both lemmas apply to measures which are invariant under
+        a lattice of translations, provided the radii are bounded.
+    \item
+        \label{item:pk:ccc:outer}
+        The manuscript states its conclusion for the outer measure~$h^*$ of~$h$ and for a
+        Borel set~$E$. Here $h$~is defined on all subsets of~$\R^{\vdim}$, the sets $Z$
+        and~$E$ are arbitrary, and no measurability of the functions $u$ and~$s$ is
+        supposed. Suppose the hypotheses of~\ref{pk:contact-charge} hold,
+        $\psi$~measures~$\R^{\vdim}$, and
+        \begin{displaymath}
+            \psi ( \cball{x}{3 u(x)} ) \le h ( \cball{x}{3 u(x)} ) \quad \text{for $x \in Z$}
+            \,.
+        \end{displaymath}
+        Then also $\psi(Z) \le \Gamma \theta^{-1} \eta \, \nu(E)$. In fact, the proof
+        of~\ref{pk:contact-charge} applies~\ref{pk:new-charge-balls}, which supposes of~$h$
+        only the second inequality of~\ref{pk:new-charge-balls}\eqref{eq:pk:cb:measures};
+        by~\ref{pk:contact-charge}\eqref{eq:pk:cc:derivative} this inequality holds with $h$
+        replaced by~$\psi$. Two cases are relevant. Firstly, let
+        \begin{displaymath}
+            \psi(A) = \inf \{ h(B) : \text{$A \subseteq B$ and $B$~is a Borel subset
+                of~$\R^{\vdim}$} \} \quad \text{for $A \subseteq \R^{\vdim}$} \,.
+        \end{displaymath}
+        The $h$~measurable sets form a Borel family which contains the open sets,
+        by~\cite[2.1.3(1), (2)]{Federer1969}; hence all Borel subsets of~$\R^{\vdim}$ are
+        $h$~measurable. By~\cite[2.2.3]{Federer1969}, $\psi$~is a Borel regular measure
+        over~$\R^{\vdim}$ and $\psi(A) = h(A)$ whenever $A$~is a Borel subset
+        of~$\R^{\vdim}$; in particular $\psi$ and~$h$ agree on closed balls. The number
+        $\psi(Z)$ is $h^*(\mathcal{C})$ in the notation of the manuscript, and
+        $h(Z) \le \psi(Z)$. Secondly, the last sentence of~\cite[Lemma~6.4]{OpenAI2026}
+        concerns a measure on a space of contacts whose image under the projection
+        to~$\R^{\vdim}$ is dominated by~$h$. If $\psi$~is that image and
+        $\psi(A) \le h(A)$ whenever $A$~is a Borel subset of~$\R^{\vdim}$, then the
+        displayed condition holds.
+        The passage from the measure on the space of contacts to its image belongs to the
+        application.
+    \item
+        \label{item:pk:ccc:balls}
+        The manuscript does not say whether its balls are open or closed. The hypothesis
+        $\oball{x}{L_0 s(x)} \subseteq E$ of~\ref{pk:contact-charge} is the weaker one of the
+        two possible readings.
+    \item
+        \label{item:pk:ccc:proof}
+        The proof of the manuscript covers the centres by the fivefold enlargements of the
+        selected balls of radii~$u_x$. Here the threefold enlargements are used: if
+        $\cball{x}{u(x)}$ meets $\cball{w}{u(w)}$ and $u(x) \le 2 u(w)$, then
+        $|x - w| \le 3 u(w)$. Therefore the enlargements of~\cite[2.8.5]{Federer1969} are
+        not needed, and only~\cite[2.8.4]{Federer1969} is used. The manuscript assigns each
+        centre to one selected ball. Here each selected ball~$W$ receives the set $Z(W)$ of
+        all centres whose balls it blocks. These sets may overlap; this is immaterial,
+        because only the countable subadditivity of~$h$ is used.
+    \end{enumerate}
+
+    The completion of the proof of~\cite[Theorem~3.1]{OpenAI2026}
+    applies~\cite[Lemma~6.4]{OpenAI2026} on a flat torus, with the Gaussians replaced by their
+    sums over a lattice of periods; the manuscript indicates the justification in one
+    paragraph. That application is not part of the present lemmas. It may
+    use~\ref{pk:new-charge-balls} or~\ref{pk:contact-charge} for the measures
+    over~$\R^{\vdim}$ obtained by lifting, which are invariant under the lattice and not
+    finite. Then the bound for the radii has to be supplied, and the set whose $\nu$~measure
+    occurs in the conclusion is a union of balls in~$\R^{\vdim}$.
+\end{remark}

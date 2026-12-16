@@ -1,0 +1,58 @@
+%% key: MK2.GeodesicTangentBall :: mk2_3_15_geodesic_leaves_ball
+%% item: Corollary 3.15
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_3_15_geodesic_leaves_ball@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$m$.
+    Suppose $M \subseteq \R^n$, $I \subseteq \R$, $f : \R \to \R^n$, $\gamma = f|I$ is a~geodesic
+    curve in~$M$ in the sense of~\cite[3.14]{Kolasinski2026hor}, with $M$ of dimension~$m$, $0 \in
+    I$, $a, v \in \R^n$, $\gamma(0) = a$, $v \in \Nor(M,a)$ and $|v| \ne 0$. Suppose $b$ is
+    a~function assigning to each $x \in \R^n$ a~function $b_x : \R^n \times \R^n \to \R^n$ such
+    that, for every $x \in M$, $b_x$ satisfies the conditions of~\cite[2.5(1)]{Allard1972} for
+    $\mathbf{b}(M,x)$ (`is_local_second_fundamental_form`) and
+    \begin{displaymath}
+        \sup \bigl( \{0\} \cup \bigl\{ |b_x(\sigma,\tau)| : \sigma,\tau \in \Tan(M,x) ,\, |\sigma| =
+        |\tau| = 1 \bigr\} \bigr) \le |v|^{-1} \,,
+    \end{displaymath}
+    and suppose $|\gamma'(t)| = 1$ for $t \in I$. Then
+    \begin{displaymath}
+        \gamma(t) \notin \oball{a+v}{|v|} \quad \text{whenever $t \in I$ and $0 \le t \le
+        \boldsymbol\pi |v|$} \,.
+    \end{displaymath}
+    Here $\gamma'$ is the derivative of~\cite[3.4]{Kolasinski2026hor}, $\Tan(M,x)$ and
+    $\Nor(M,a)$ are the cones of~\cite[3.1.21]{Federer1969}, $\boldsymbol\pi$ is the number
+    of~\cite[3.3]{Kolasinski2026hor}, and $\oball{a+v}{|v|}$ is the open ball
+    of~\cite[2.8.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[3.15]{Kolasinski2026hor} asserts, for a~submanifold~$M$ of class~$2$
+    of~$\R^n$, $(a,v) \in \Nor(M)$ with $|v| \ne 0$ and $\|\mathbf{b}(M,x)\| \le |v|^{-1}$ for $x
+    \in M$, and a~geodesic curve $\gamma : I \to M$ with $0 \in I$, $\gamma(0) = a$ and $|\gamma'|
+    = 1$ on~$I$, that $\gamma(t) \notin \oball{a+v}{|v|}$ for $t \in I$ with $0 \le t \le
+    \boldsymbol\pi |v|$. The Rocq statement differs from it in the following respects.
+
+    The hypothesis $(a,v) \in \Nor(M)$ is split into $v \in \Nor(M,a)$ and $a = \gamma(0)$, which
+    belongs to~$M$ since $\gamma$ maps~$I$ into~$M$. The dimension~$m$ of~$M$ is a~parameter.
+
+    The second fundamental form is given by a~field~$b$ of functions satisfying the conditions
+    of~\cite[2.5(1)]{Allard1972} at every point of~$M$, and the curvature bound is imposed on~$b_x$.
+    These conditions determine $b_x$ on $\Tan(M,x) \times \Tan(M,x)$, so that the supremum
+    is~$\|\mathbf{b}(M,x)\|$ (with the number~$0$ added to the set, which changes nothing when $m
+    \ge 1$); and such a~field exists for every submanifold of class~$2$, by the existence part
+    of~\cite[2.5(1)]{Allard1972} and the axiom of choice. Hence the hypothesis is equivalent to
+    the curvature bound of the manuscript.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The curve is the pair of~$I$ and the total function~$f$, as in the
+    definition~\ref{@mk2_3_14_geodesic_curve@}; the unit speed hypothesis is stated for the total
+    function `mk2_real_interval_derivative I f`, which agrees with~$\gamma'$ on~$I$. The field~$b$
+    is a~function of three variables, curried; only its values at points $x \in M$ and on
+    $\Tan(M,x) \times \Tan(M,x)$ matter. The norm is `mk2_second_fundamental_form_norm`, an~extended
+    real number, compared with the extended real number $|v|^{-1}$.
+
+    The conclusion is the negation of $\gamma(t) \in \oball{a+v}{|v|}$, the ball \rc{ball (a+v) (N
+    v)} of the metric space~$\R^n$ with the Euclidean distance.
+\end{miniremark}

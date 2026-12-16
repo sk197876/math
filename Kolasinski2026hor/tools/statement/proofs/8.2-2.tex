@@ -1,0 +1,11 @@
+%% proof: 8.2-2
+%% decls: MK2.Section8Lemma :: mk2_8_2
+The part~(q) of the theorem~\ref{@mk2_8_2@} is proved in `mk2_8_2_q_of`, and the Rocq proof follows
+the manuscript. The first assertion is `mk2_8_2_q_large_scale`. It uses the inclusions of the balls
+$\cball 0{\rho/2}$, $\cball z\rho$ and $\cball 0{2\rho}$ and the bounds~(l), (m) and~(n) at the
+radii $\rho/2$ and~$2\rho$, as in the manuscript. The measures $\|V\|$, $\|\delta V\|$
+and the tilt measure are finite on the closed balls contained in~$U$; this fact is used tacitly in
+the manuscript and is established in `mk2_8_2_centred_fine`, which converts~(l), (m) and~(n) to
+inequalities between real numbers. The second assertion is derived from the first in `mk2_8_2_q_of`
+by contradiction: a bad radius $\rho$ at $z \in B \cap \cball 0s$ with $\rho \geq 2 \min \{ s, r \}$
+satisfies $\rho \geq 2|z|$, so the first assertion excludes both defining inequalities of~$B$.

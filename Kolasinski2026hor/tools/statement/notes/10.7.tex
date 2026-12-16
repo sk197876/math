@@ -1,0 +1,65 @@
+%% key: MK2.DecayApproximateDifferentiability :: mk2_10_7_decay_yields_approximate_differentiability
+%% item: Lemma 10.7
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_10_7_decay_yields_approximate_differentiability@} reads as follows, for every
+    field of real numbers \rc{R} and all natural numbers $d_0$, $l$ and~$k$ (the variables
+    \rc{d}, \rc{l} and \rc{k} of the source); let $d = d_0+1$ and $n = d+l$. Suppose $2 \le d$, $0
+    < l$, $0 < k$, $0 < \alpha < 1$, $U \subseteq \R^n$ is open, $V \in \IVar{d}(U)$, $\|\delta
+    V\|(U) = 0$, and let
+    \begin{displaymath}
+        A = \spt \|V\| \cap U \cap \{ z : \density^d(\|V\|,z) \in \natp \} \,.
+    \end{displaymath}
+    Then, for $\|V\|$~almost all $a \in \R^n$, the point~$a$ belongs to~$A$ and there is $T \in
+    \grass{n}{d}$ with
+    \begin{displaymath}
+        \Tan^d(\|V\|,a) = T \,, \qquad \Tan^d(\HM^d \restrict A,a) = T \,,
+    \end{displaymath}
+    and a~polynomial function $P : T \to T^\perp$ of degree at most~$k$ with $P(0) = 0$ and $\uD
+    P(0) = 0$ which satisfies conditions~(1) and~(2) of~\cite[Definition~3.8]{Santilli2019d} for
+    the translate $\{ z - a : z \in A \}$; that is, $A$ is approximately differentiable of
+    order~$(k,\alpha)$ at~$a$ with the plane~$T$. Here $\Tan^d$ is the cone of~\cite[3.2.16]{Federer1969}.
+
+    The theorem~\ref{@mk2_10_7_decay_contraction_exponent@} states, for every natural number~$k$:
+    the number $\kappa = 2^{-20(k+2)}$ satisfies $0 < \kappa < 1$ and $\alpha_\kappa = k+2$, where
+    $\alpha_\kappa = \log(\kappa^{-1}) / (20 \log 2)$ is the exponent
+    of~\cite[10.3]{Kolasinski2026hor} (\ref{@mk2_10_3_decay_exponent@}).
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[10.7]{Kolasinski2026hor} asserts, for $U$, $V$ as in 9.25, $k \in
+    \natp$ and $0 < \alpha < 1$, with $\kappa = 2^{-20(k+2)}$, so that $\alpha_\kappa = k+2$, that
+    $A = \spt \|V\| \cap \{ z : \density^d(\|V\|,z) \in \natp \}$ is approximately differentiable
+    of order~$(k,\alpha)$ at $\|V\|$~almost every $a \in A$, with $\ap \Tan(A,a) =
+    \Tan^d(\|V\|,a)$. The Rocq statement differs from it in the following respects.
+
+    The choice of~$\kappa$ and the value of~$\alpha_\kappa$ are the
+    theorem~\ref{@mk2_10_7_decay_contraction_exponent@}; the principal theorem does not mention
+    $\kappa$, which enters only its proof. The conclusion holds for $\|V\|$~almost all points
+    of~$\R^n$ and includes $a \in A$; so it asserts also $\|V\|(\R^n \without A) = 0$. The plane
+    of~\cite[Definition~3.8]{Santilli2019d}, quantified existentially there, is fixed to have
+    dimension~$d$, and it is asserted to be both $\Tan^d(\|V\|,a)$ and $\ap \Tan(A,a)$, the latter
+    read as $\Tan^d(\HM^d \restrict A,a)$. The hypotheses $2 \le d < n$ are those of 9.2(1),
+    which 9.25 assumes; the case $d = 1$ is treated separately in the formalisation of 10.8. The
+    set~$A$ is intersected with~$U$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$,
+    and its weight $\|V\|$ is a~measure over~$\R^n$ vanishing outside~$U$. The set~$A$ is
+    `mk2_support_density_carrier`; the density is a~partial function, and $\density^d(\|V\|,z) \in
+    \natp$ means that it exists and is a~positive integer. The conclusion uses
+    `measure_almost_everywhere` for $\|V\|$, defined on all subsets of~$\R^n$: the set of the
+    points at which the assertion fails has $\|V\|$~measure~$0$.
+
+    The identity $\Tan^d(\|V\|,a) = T$ is `approximate_tangent_plane` of Allard's library, the
+    cone of~\cite[3.2.16]{Federer1969} being equal to the plane, and the identity for~$A$ uses
+    the same cone for the measure $\HM^d \restrict A$. The theorem takes a~proof of $d \le n$ as
+    an~argument; it serves only to form the space $T^\perp$ of the values of~$P$. The conditions
+    on~$P$ are `santilli_3_8_candidate`. Its condition~(2) consists of two limits, one for the
+    thresholds $\varepsilon r^k$ for every $\varepsilon > 0$, and, since $\alpha > 0$, one for
+    a~threshold $\lambda r^{k + \alpha}$. The conditions $0 < k$ and $0 \le \alpha \le 1$
+    of~\cite[Definition~3.8]{Santilli2019d} are among the hypotheses.
+\end{miniremark}

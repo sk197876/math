@@ -1,0 +1,54 @@
+%% key: MK2.DerivativeOnSubsetsRelative :: mk2_derivative_on_subset_relative
+%% item: Remark 3.5
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_derivative_on_subset_relative@} reads as follows, for every field of real
+    numbers \rc{R} and every vector space~$Y$ over~$\R$ with a~norm $|\cdot|$. Suppose $S
+    \subseteq \R$, $g : \R \to Y$, $a \in \R$ and $v \in Y$, and let $\gamma = g|S$. Then
+    $\gamma'(a) = v$ in the sense of~\ref{@mk2_derivative_on_subset@} if and only if the linear
+    span of $\Tan(S,a)$ is~$\R$ and there is a~partial function~$L$ of~$\R$ into~$Y$ which is the
+    differential of~$g$ at~$a$ relative to~$S$ in the sense of~\cite[3.1.22]{Federer1969} and
+    satisfies
+    \begin{displaymath}
+        L(t) = t v \quad \text{for $t \in \Tan(S,a)$} \,.
+    \end{displaymath}
+    The relative differential is `has_relative_norm_differential`: $a \in \Clos S$, and there are
+    $U \subseteq \R$ with $a$ in the interior of~$U$, $\beta : \R \to Y$ and $D \in \Hom(\R,Y)$
+    with $D = \uD (\beta|U)(a)$, $\beta(x) = g(x)$ for $x \in S \cap U$, and $L = D | \Tan(S,a)$.
+    Here $\Tan(S,a)$ is the tangent cone of~\cite[3.1.21]{Federer1969}.
+
+    The theorem~\ref{@mk2_interval_derivative@} states: if $g : \R \to Y$, $a, b, t \in \R$, $a <
+    t < b$ and $v \in Y$, then $\gamma'(t) = v$ for $\gamma = g | \{ s : a \le s \le b \}$ if and
+    only if $g'(t) = v$ in the sense of~\cite[2.9.22]{Federer1969}, that is,
+    \begin{displaymath}
+        \lim_{h \to 0, \, h \ne 0} h^{-1} \bigl( g(t+h) - g(t) \bigr) = v \,.
+    \end{displaymath}
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[3.5]{Kolasinski2026hor} asserts that the definition of~$\gamma'$
+    in~\cite[3.4]{Kolasinski2026hor} extends~\cite[2.9.19, 2.9.22]{Federer1969} as
+    in~\cite[3.1.22]{Federer1969}, and that it is used for intervals~$S$. The Rocq statements
+    differ from it in the following respects.
+
+    The relation with~\cite[3.1.22]{Federer1969} is the
+    equivalence~\ref{@mk2_derivative_on_subset_relative@}: $\gamma'(a)$ is the vector~$v$ which
+    represents the relative differential on $\Tan(S,a)$, and the span condition makes it unique.
+    The relation with the ordinary derivative is~\ref{@mk2_interval_derivative@}, stated only at
+    the interior points of a~compact interval; at the end points, and for other sets~$S$, only the
+    general equivalence is available. The assertion that the definition is used for intervals
+    describes the manuscript and has no formal counterpart.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The map~$\gamma$ is given as a~total function $g : \R \to Y$ with the set~$S$; only the values
+    of~$g$ on $S \cap U$ matter, and in~\ref{@mk2_interval_derivative@} only those near~$t$, which
+    lie in the interval. The derivative $\gamma'$ and the relative differential~$L$ are partial
+    functions (`partial_function`), and $\gamma'(a) = v$ is the membership of $(a,v)$ in the graph
+    of~$\gamma'$; the partial function~$L$ is defined exactly on $\Tan(S,a)$. The span condition
+    is `mk2_scalar_tangent_spans`: every linear subspace of~$\R$ containing $\Tan(S,a)$ is~$\R$.
+    The two-sided derivative is `has_normed_curve_derivative`, a~limit of difference quotients in
+    the norm of~$Y$.
+\end{miniremark}

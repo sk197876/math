@@ -1,0 +1,67 @@
+%% key: OpenAI2026aer.ExcessEntrance :: aer_lemma_5_1
+%% item: Lemma 5.1
+\begin{miniremark}
+    In the notation of~\cite[Lemma~5.1]{OpenAI2026}, the
+    theorem~\ref{@aer_lemma_5_1@} reads as follows. There is a constant $L>0$, depending only on
+    the dimension~$n$, such that the following assertions hold. Let $\mu$ be a finite Radon
+    measure over $\R^n$, carried by the closed period cube $C_l$ of side $l>0$, and let
+    $D\subseteq\R^n$ be Borel. Suppose $a,d,e,c,u>0$, $2d\le B a\unitmeasure{n}$, where $B$ is
+    the Gaussian lower-bound constant, and
+    \begin{displaymath}
+        a\LM^n(Z)\le\mu(Z) \quad \text{for every $Z\subseteq D$}, \qquad
+        F_l\mu(x,c)<d \quad \text{for every $x\in\R^n$}.
+    \end{displaymath}
+    Here $F_l\mu(x,v)$ is the periodised Gaussian average $\mu_v(x)$. Then there is $r>0$ such
+    that, whenever $0<s\le r$, there are sets $O,H\subseteq\R^n\times\R$ with the following
+    properties. The set $O$ is an $l$-periodic continuation domain with bottom $s$ and top $c$.
+    The entrance boundary $K_{s,c}$ consists of its boundary points whose spatial coordinate lies
+    in $C_l$, and $K_{s,c}\cap H$ is compact. For every $(x,t)\in K_{s,c}$, one has $s\le t\le c$
+    and $F_l\mu(x,v)\le d$ whenever $t\le v\le c$. If $(x,t)\in H$, there is $v\in[t,c)$ with
+    $F_l\mu(x,v)=d$; if $(x,t)\notin H$, then $t=s$.
+
+    Moreover, let $\sigma$ be a Radon probability measure on $\R^n\times\R$ supported in
+    $K_{s,c}$, let $m>0$, and suppose $h=m\,(\pi_X)_\#\sigma$ is finite. Assume that, at every
+    $(x,t)\in\spt\sigma$, the closed unit ball about $x$ lies in the interior of $C_l$ and
+    \begin{displaymath}
+        F_l h(x,t)\le e\,F_l\mu(x,t)+2F_l(\mu\restrict D)(x,t).
+    \end{displaymath}
+    Then $m\,\sigma(K_{s,c}\without H)\le Le\,\mu(\R^n)+u$. The quantities $\mu$, $d$, $c$, $s$,
+    $m\sigma$ and $H$ correspond respectively to $\tau$, $d_*$, $\rho$, $\sigma$, the contact
+    measure $\widehat h_\sigma$ and the threshold event $\mathcal G_\sigma$ of the manuscript;
+    the number $u$ is an arbitrary tolerance.
+\end{miniremark}
+
+\begin{miniremark}
+    The mass bound of~\cite[Lemma~5.1]{OpenAI2026} is represented in a uniform
+    $\varepsilon$--$r$ form. Since $u>0$ is arbitrary and $r$ is chosen before the probability
+    $\sigma$, the conclusion gives an upper limit $Le\mu(\R^n)$, with $e$ in the role of $Cd_*d$
+    after normalisation. The source density $f_{\mathrm{ac}}$ is not singled out. Instead, the
+    good part is bounded by $e\mu$ and the exceptional part by $2\mu\restrict D$; the hypothesis
+    $\mu\ge a\LM^n$ on $D$ is the abstract charging condition used for the deficient sheets. The
+    pointwise domination is required only on the support of the contact probability.
+
+    The strict inequality at the top, the continuation domain and the threshold scale in $H$
+    encode the discussion preceding~\cite[Lemma~5.1]{OpenAI2026} and its assertion concerning
+    a scale $s_0$. Future threshold control is included at every entrance point. The theorem does
+    not repeat the geometric contact inequality of~\cite[(5.3)]{OpenAI2026} as a separate
+    conclusion; its required
+    analytical input is the assumed domination of $h$. Nor does this declaration by itself derive
+    that domination from the area formula and the integer count. Those arguments are behind the
+    exceptional-set interface used by the supporting bottom estimate.
+\end{miniremark}
+
+\begin{miniremark}
+    Measures in the statement are functions on all subsets with values in the extended real
+    numbers. The final inequality is also extended-real valued, whereas the supporting estimate
+    internally uses finite real values through \rc{fine}. The word \rc{probability} means a Radon
+    measure of total mass one; the separate positive scalar $m$ therefore permits an arbitrary
+    finite contact mass. A support condition, rather than measurability of a contact set, defines
+    the centres to which the bottom estimate is applied.
+
+    The set $H$ is arbitrary in the conclusion, and the threshold alternative is expressed with
+    classical \rc{pselect}. The set $O$ is closed and upward closed in scale, with every scale
+    above $c$ included. Periodicity and the restriction to representatives in $C_l$ are separate
+    conditions. The Gaussian average is a total function for positive scales, using the periodised
+    kernel. The compactness conclusion concerns $K_{s,c}\cap H$; compactness of the whole entrance
+    boundary follows separately from compactness of $C_l$ and the continuation-domain axioms.
+\end{miniremark}

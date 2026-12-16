@@ -1,0 +1,2132 @@
+From MK2 Require Import Ellipticity EllipticOperators EllipticRestriction
+  EllipticActionContinuity EllipticActionExistence EllipticActionGrowth EllipticCoordinates EllipticDivergenceIntegral EllipticDivergenceAction NegativeNorms DirichletContinuity
+  HessianRemainder HessianRemainderEstimate EnergyComparison EnergyHessianAverage EnergyL2Passage EnergyWeakComparison NonlinearEnergyVariation
+  LegendreSet LegendrePlancherel DifferentiatedLoad
+  VectorSobolevTrace EnergyWeakIdentity EnergyZeroTraceComparison
+  CoordinateLeibniz FluxRecursion CoefficientPartials FluxMultiplicity FluxProductBound
+  HigherOrderEstimates HomogeneousEstimate
+  LinearTowerSum LinearTowerInterior TowerRadii TowerWordMax LinearTowerBalls
+  TowerFullDerivative TowerSumFull LinearTowerEstimate HomogeneousIntegrand.
+
+From MK2 Require Import EnergyHessianIntegrable EnergyHessianSegment
+  EnergyHessianSlotIntegral EnergyHessianBounded.
+
+From MK2 Require Import EnergyHessianQuotientBound EnergyHessianLineIntegralContinuity
+  EnergyHessianAverageBorelSlot EnergyHessianAverageFamily EnergyHessianMeasuredFields
+  EnergyTestGradient EnergyBoundedHessianComparison.
+
+From MK2 Require Import EllipticActionMeasurability EllipticVariableAction.
+From MK2 Require Import EllipticCoordinateTest EllipticDensityUniqueness EllipticDivergenceDensity.
+From MK2 Require Import LipschitzEnergyIntegral LipschitzEnergyEulerLagrange.
+From MK2 Require Import WeakProductTest WeakCoefficientProduct WeakFiniteSum WeakVectorTestCoordinates
+  WeakFluxDivergence WeakEllipticFlux WeakEllipticDensity SmoothDirichletDensity LipschitzDirichletDensity
+  CoefficientPath CoefficientPerturbationPointwise CoefficientPerturbationLp DirichletPerturbationEstimate.
+
+From MK2 Require Import TowerSharpBounds.
+
+Print Assumptions mk2_6_2_L_unique.
+Print Assumptions mk2_6_2_T_unique.
+Print Assumptions mk2_6_3_L_common_domain.
+Print Assumptions mk2_6_3_T_common_domain.
+Print Assumptions mk2_6_3_L_restrict.
+Print Assumptions mk2_6_3_T_restrict.
+Print Assumptions mk2_6_5_laplacian_form_value.
+Print Assumptions mk2_6_5_quadratic_differential.
+Print Assumptions mk2_6_5_quadratic_laplacian.
+Print Assumptions mk2_6_6_negative_norm_le.
+Print Assumptions mk2_6_6_negative_norm_nonnegative.
+Print Assumptions mk2_6_6_unit_test_gradient.
+Print Assumptions mk2_6_6_test_gradient_norm_scale.
+Print Assumptions mk2_6_9_linear_energy_variation.
+Print Assumptions mk2_6_9_linear_near_laplacian.
+Print Assumptions mk2_6_9_nonlinear_energy_variation.
+Print Assumptions mk2_6_9_nonlinear_euler_lagrange.
+Print Assumptions mk2_6_9_nonlinear_near_laplacian.
+Print Assumptions mk2_6_11_second_derivative_absorption.
+Print Assumptions mk2_6_11_invertibility_open.
+Print Assumptions mk2_6_11_invertibility_limit.
+Print Assumptions mk2_6_11_continuation.
+Print Assumptions mk2_6_14_average_hessian_form.
+Print Assumptions mk2_6_14_average_hessian_bound.
+Print Assumptions mk2_6_14_distribution_linearisation.
+Print Assumptions mk2_6_14_remainder_negative_norm.
+Print Assumptions mk2_6_14_comparison_from_adjoint.
+Print Assumptions mk2_6_16_segment_linearisation.
+Print Assumptions mk2_6_16_integrable_average_hessian_form.
+Print Assumptions mk2_6_16_bounded_hessian_segment.
+Print Assumptions mk2_6_16_hessian_slot_on_line.
+Print Assumptions mk2_6_16_bounded_hessian_average.
+Print Assumptions mk2_6_16_coercive_energy_bound.
+Print Assumptions mk2_6_16_comparison_from_test_limits.
+Print Assumptions mk2_6_16_mixed_energy_l2_bound.
+Print Assumptions mk2_6_16_mixed_energy_limit.
+Print Assumptions mk2_6_16_gradient_norm_limit.
+Print Assumptions mk2_6_16_coercive_energy_integral.
+Print Assumptions mk2_6_16_distribution_test_bound.
+Print Assumptions mk2_6_16_test_l2_norm.
+Print Assumptions mk2_6_16_comparison_by_approximation.
+Print Assumptions mk2_6_16_zero_trace_test_sequence.
+Print Assumptions mk2_6_16_weak_identity.
+Print Assumptions mk2_6_16_zero_trace_comparison.
+Print Assumptions mk2_6_18_partial_word.
+Print Assumptions mk2_6_18_partial_nil.
+Print Assumptions mk2_6_19_ho_legendre_set.
+Print Assumptions mk2_6_22_plancherel_energy.
+Print Assumptions mk2_6_22_legendre_hadamard_plancherel.
+Print Assumptions mk2_6_20_flux_rcons.
+Print Assumptions mk2_6_20_flux_class.
+Print Assumptions mk2_6_21_homogeneous_equations.
+Print Assumptions mk2_6_21_homogeneous_equations_finite.
+Print Assumptions mk2_6_21_loaded_equation_step.
+Print Assumptions mk2_6_21_loaded_equations.
+Print Assumptions mk2_6_21_coordinate_leibniz_shuffles.
+Print Assumptions mk2_6_21_flux_shuffles.
+Print Assumptions mk2_6_24_interior_estimates.
+Print Assumptions mk2_6_25_weighted_interior.
+Print Assumptions mk2_6_25_full_derivative_sup_bound.
+Print Assumptions mk2_6_27_linear_qualitative.
+Print Assumptions mk2_6_27_coefficient_partials.
+Print Assumptions mk2_6_27_flux_shuffle_multiplicities.
+Print Assumptions mk2_6_27_flux_scaled_sum.
+Print Assumptions mk2_6_27_tower_sum.
+Print Assumptions mk2_6_27_tower_weighted_bound.
+Print Assumptions mk2_6_27_coordinate_interior_step.
+Print Assumptions mk2_6_27_tower_gap_laws.
+Print Assumptions mk2_6_27_tower_change_weight.
+Print Assumptions mk2_6_27_scaled_ball_finite.
+Print Assumptions mk2_6_27_coordinate_word_max.
+Print Assumptions mk2_6_27_tower_on_balls.
+Print Assumptions mk2_6_27_jet_scaled_bound.
+Print Assumptions mk2_6_27_tower_sum_full.
+Print Assumptions mk2_6_27_linear_quantitative.
+Print Assumptions mk2_6_29_quantitative_regularity.
+Print Assumptions mk2_6_31_hessian_bounds.
+Print Assumptions mk2_6_31_quarter_sum_bound.
+Print Assumptions mk2_6_31_quarter_estimate_prepared.
+Print Assumptions mk2_6_31_integrand_bounds.
+Print Assumptions mk2_6_31.
+Print Assumptions mk2_6_16_average_hessian_bounds.
+Print Assumptions mk2_6_16_average_hessian.
+Print Assumptions mk2_6_2_distribution_from_gradient_pairing.
+Print Assumptions mk2_6_2_L_exists_of_growth.
+Print Assumptions mk2_6_2_T_exists.
+Print Assumptions mk2_6_4_covector_components.
+Print Assumptions mk2_6_4_linear_pairing_components.
+Print Assumptions mk2_6_4_covector_divergence_integral.
+Print Assumptions mk2_6_4_L_divergence_action.
+Print Assumptions mk2_6_4_T_divergence_action.
+Print Assumptions mk2_6_16_bounded_hessian_average_integrals.
+Print Assumptions mk2_6_16_first_variation_evaluation_lipschitz.
+Print Assumptions mk2_6_16_first_variation_quotient_bound.
+Print Assumptions mk2_6_16_first_variation_quotient_lipschitz.
+Print Assumptions mk2_6_16_continuous_segment_integral.
+Print Assumptions mk2_6_16_hessian_average_slot_borel.
+Print Assumptions mk2_6_16_borel_averaged_hessian_family.
+Print Assumptions mk2_6_16_measurable_hom_pair.
+Print Assumptions mk2_6_16_measurable_hom_subtract.
+Print Assumptions mk2_6_16_measurable_averaged_hessian_pairing.
+Print Assumptions mk2_6_16_hom_difference_l2.
+Print Assumptions mk2_6_16_smooth_test_gradient_l2.
+Print Assumptions mk2_6_16_bounded_hessian_weak_comparison.
+Print Assumptions mk2_6_2_test_gradient_measurable_restriction.
+Print Assumptions mk2_6_2_hom_entry_measurable.
+Print Assumptions mk2_6_2_scalar_product_measurable.
+Print Assumptions mk2_6_2_finite_sum_measurable.
+Print Assumptions mk2_6_2_negated_integrand_measurable.
+Print Assumptions mk2_6_2_measurable_covector_pairing.
+Print Assumptions mk2_6_2_measurable_L_exists_of_growth.
+Print Assumptions mk2_6_2_differential_entries_continuous.
+Print Assumptions mk2_6_2_L_exists_of_class_one_growth.
+Print Assumptions mk2_6_2_T_exists_of_locally_bounded_coefficients.
+
+Print Assumptions mk2_6_4_coordinate_test.
+Print Assumptions mk2_6_4_distribution_density_unique.
+Print Assumptions mk2_6_4_T_coordinate_divergence_density.
+Print Assumptions mk2_6_4_L_coordinate_divergence_density.
+
+Print Assumptions mk2_6_9_lipschitz_energy_integral.
+Print Assumptions mk2_6_9_lipschitz_energy_euler_lagrange.
+
+Print Assumptions mk2_6_11_smooth_coefficient_test_product.
+Print Assumptions mk2_6_11_weak_smooth_coefficient_product.
+Print Assumptions mk2_6_11_finite_weak_sum.
+Print Assumptions mk2_6_11_weak_vector_test_coordinates.
+Print Assumptions mk2_6_11_weak_flux_divergence.
+Print Assumptions mk2_6_11_smooth_weak_flux_partial.
+Print Assumptions mk2_6_11_T_density_of_weak_flux.
+Print Assumptions mk2_6_11_smooth_dirichlet_density.
+Print Assumptions mk2_6_11_path_entry.
+Print Assumptions mk2_6_11_path_entry_perturbation_bound.
+Print Assumptions mk2_6_11_path_entry_lipschitz_bound.
+Print Assumptions mk2_6_11_path_entry_differential_bound.
+Print Assumptions mk2_6_11_coordinate_perturbation_bound.
+Print Assumptions mk2_6_11_perturbation_lp_of_pointwise.
+Print Assumptions mk2_6_11_path_perturbation_estimate.
+Print Assumptions mk2_6_11_weak_flux_partial_of_products.
+Print Assumptions mk2_6_11_flux_density_coordinate_lp.
+Print Assumptions mk2_6_11_dirichlet_density_of_weak_flux.
+Print Assumptions mk2_6_11_lipschitz_dirichlet_density.
+
+From MK2 Require Import LipschitzPathPerturbation.
+Print Assumptions mk2_6_11_lipschitz_path_perturbation.
+
+From MK2 Require Import DirichletSobolevSpace.
+Print Assumptions mk2_6_11_sobolev_coordinates_zero.
+Print Assumptions mk2_6_11_sobolev_coordinates_affine.
+Print Assumptions mk2_6_11_sobolev_representative_norm_laws.
+Print Assumptions mk2_6_11_sobolev_space_norm_laws.
+
+From MK2 Require Import DirichletLoadSpace.
+Print Assumptions mk2_6_11_load_coordinates_zero.
+Print Assumptions mk2_6_11_load_coordinates_add.
+Print Assumptions mk2_6_11_load_coordinates_scale.
+Print Assumptions mk2_6_11_load_seminorm.
+Print Assumptions mk2_6_11_load_norm_laws.
+Print Assumptions mk2_6_11_load_normE.
+Print Assumptions mk2_6_11_load_class_eq.
+Print Assumptions mk2_6_11_load_value_coordinates.
+Print Assumptions mk2_6_11_load_classK.
+Print Assumptions mk2_6_11_load_class_affine.
+
+From MK2 Require Import DirichletSobolevCompleteness.
+Print Assumptions mk2_6_11_dirichlet_sobolev_space_complete.
+
+From MK2 Require Import DirichletSobolevJets.
+Print Assumptions mk2_6_11_sobolev_gradient_entry.
+Print Assumptions mk2_6_11_sobolev_gradient_affine.
+Print Assumptions mk2_6_11_sobolev_jet_properties.
+
+From MK2 Require Import DirichletGradientLength.
+Print Assumptions mk2_6_11_absolute_coordinate_sum_lp.
+Print Assumptions mk2_6_11_hilbert_gradient_norm_from_coordinates.
+
+From MK2 Require Import DirichletQuadraticApproximation.
+Print Assumptions mk2_6_11_quadratic_moment_bound.
+Print Assumptions mk2_6_11_quadratic_moments_tend_to_zero.
+
+From MK2 Require Import DirichletCoefficientData.
+Print Assumptions mk2_6_11_fixed_coefficient_products.
+
+From MK2 Require Import DirichletCoordinatePoincare.
+Print Assumptions mk2_6_11_coordinate_poincare.
+
+From MK2 Require Import DirichletScalarTraceTests.
+Print Assumptions mk2_6_11_scalar_compact_tests_of_trace.
+
+From MK2 Require Import DirichletLaplaceRepresentatives.
+Print Assumptions mk2_6_11_unit_ball_laplace_representative.
+
+From MK2 Require Import DirichletBanachPath.
+Print Assumptions mk2_6_11_bounded_linear_dirichlet_path.
+
+From MK2 Require Import AdjointVariableTestLimit.
+Print Assumptions mk2_6_11_variable_adjoint_test_limit.
+Print Assumptions mk2_6_11_variable_reverse_adjoint_test_limit.
+
+From MK2 Require Import DirichletDensityPath.
+Print Assumptions mk2_6_11_signed_density_path_affine.
+Print Assumptions mk2_6_11_signed_density_linear_jets.
+
+From MK2 Require Import DirichletPathWeakFlux.
+Print Assumptions mk2_6_11_fixed_path_weak_flux.
+
+From MK2 Require Import DirichletSignedWeakEquation.
+Print Assumptions mk2_6_11_realize_elliptic_system_test.
+Print Assumptions mk2_6_11_signed_weak_flux_equation.
+
+From MK2 Require Import DirichletDensityOperator.
+Print Assumptions mk2_6_11_sobolev_density_linear.
+Print Assumptions mk2_6_11_sobolev_density_local.
+
+From MK2 Require Import DirichletPathRepresentatives.
+Print Assumptions mk2_6_11_path_load_representative.
+Print Assumptions mk2_6_11_perturbed_load_representative.
+Print Assumptions mk2_6_11_laplace_load_representative.
+
+From MK2 Require Import DirichletLoadOperator.
+Print Assumptions mk2_6_11_load_on_representativesE.
+Print Assumptions mk2_6_11_null_jet_components.
+Print Assumptions mk2_6_11_representative_load_kills_null.
+Print Assumptions mk2_6_11_dirichlet_load_operatorE.
+
+From MK2 Require Import DirichletLaplaceTransfer.
+Print Assumptions mk2_6_11_elliptic_system_test_of_distribution_test.
+Print Assumptions mk2_6_11_laplace_density_eq.
+
+From MK2 Require Import DirichletAffineOperators.
+Print Assumptions mk2_6_11_laplace_operatorE.
+Print Assumptions mk2_6_11_path_operatorE.
+Print Assumptions mk2_6_11_path_operator_affine.
+
+From MK2 Require Import DirichletVectorTraceTests.
+Print Assumptions mk2_6_11_quadratic_compact_tests_of_trace.
+
+From MK2 Require Import DirichletLaplaceKernel.
+Print Assumptions mk2_6_11_laplace_zero_load_gradient.
+
+From MK2 Require Import DirichletVanishingJets.
+Print Assumptions mk2_6_11_weak_derivative_of_null_representative.
+Print Assumptions mk2_6_11_zero_gradient_sobolev_norm.
+
+From MK2 Require Import DirichletJetNorms.
+Print Assumptions mk2_6_11_sobolev_coordinate_norm_split.
+Print Assumptions mk2_6_11_sobolev_coordinate_majorants.
+
+From MK2 Require Import DirichletPerturbationOnClasses.
+Print Assumptions mk2_6_11_perturbation_of_sobolev_load_classes.
+
+From MK2 Require Import DirichletVolumePairing.
+Print Assumptions mk2_6_11_volume_test_holder.
+
+From MK2 Require Import DirichletCompactTestPoincare.
+Print Assumptions mk2_6_11_compact_vector_test_poincare.
+
+From MK2 Require Import DirichletTestGradientEmbedding.
+Print Assumptions mk2_6_11_test_gradient_global.
+Print Assumptions mk2_6_11_test_gradient_mapE.
+
+From MK2 Require Import DirichletMenneGradient.
+Print Assumptions mk2_6_11_gradient_estimate_from_signed_test_functional.
+
+From MK2 Require Import DirichletGradientLpNorm.
+Print Assumptions mk2_6_11_measurable_gradient_normE.
+Print Assumptions mk2_6_11_measurable_gradient_dual_coordinate_lp.
+
+From MK2 Require Import DirichletContinuationBounds.
+Print Assumptions mk2_6_11_dirichlet_continuation_from_estimates.
+
+From MK2 Require Import DirichletLaplaceForwardBound.
+Print Assumptions mk2_6_11_laplace_load_forward_bound.
+
+From MK2 Require Import DirichletLaplaceIsomorphism.
+Print Assumptions mk2_6_11_initial_laplace_isomorphism.
+
+From MK2 Require Import DirichletGradientFromDensity.
+Print Assumptions mk2_6_11_unit_ball_gradient_bound_from_volume_density.
+
+From MK2 Require Import DirichletAdjointMorrey.
+Print Assumptions mk2_6_11_adjoint_value_and_gradient_bounded.
+
+From MK2 Require Import DirichletAdjointExtension.
+Print Assumptions mk2_6_11_adjoint_zero_extension.
+
+From MK2 Require Import DirichletAdjointTests.
+Print Assumptions mk2_6_11_bounded_adjoint_test_sequence.
+Print Assumptions mk2_6_11_adjoint_paired_gradient_limit.
+
+From MK2 Require Import DirichletLoneTests.
+Print Assumptions mk2_6_11_nonnegative_lone_integral.
+Print Assumptions mk2_6_11_lone_compact_test_approximation.
+Print Assumptions mk2_6_11_adjoint_uniform_test_bound.
+
+From MK2 Require Import DirichletAdjointPairing.
+Print Assumptions mk2_6_11_lone_adjoint_pairing.
+
+From MK2 Require Import DirichletAdjointRegularity.
+Print Assumptions mk2_6_11_adjoint_regularized_tests.
+
+From MK2 Require Import AdjointBoundedDuality.
+Print Assumptions mk2_6_11_lone_bound_from_bounded_adjoint_tests.
+
+From MK2 Require Import AdjointPolarTests.
+Print Assumptions mk2_6_11_bounded_polar_test.
+
+From MK2 Require Import DirichletAffineTestTransport.
+Print Assumptions mk2_6_11_affine_compact_test.
+
+From MK2 Require Import DirichletAffineVolumeTransport.
+Print Assumptions mk2_6_11_ball_coordinate_cancel.
+Print Assumptions mk2_6_11_ball_coordinate_inverse_cancel.
+Print Assumptions mk2_6_11_ball_coordinate_membership.
+Print Assumptions mk2_6_11_ball_coordinate_image_measure.
+Print Assumptions mk2_6_11_ball_coordinate_pushforward.
+Print Assumptions mk2_6_11_ball_coordinate_integral.
+Print Assumptions mk2_6_11_restricted_ball_coordinate_pushforward.
+Print Assumptions mk2_6_11_ball_coordinate_measurable.
+Print Assumptions mk2_6_11_ball_coordinate_almost_everywhere.
+
+From MK2 Require Import DirichletCoefficientRepresentative.
+Print Assumptions mk2_6_11_pointwise_coefficient_smallness.
+Print Assumptions mk2_6_11_borel_coefficient_path.
+
+From MK2 Require Import DirichletActualContinuation.
+Print Assumptions mk2_6_11_unit_ball_signed_dirichlet_path.
+
+From MK2 Require Import DirichletAffineLone.
+Print Assumptions mk2_6_11_ball_coordinate_restricted_integral.
+Print Assumptions mk2_6_11_lone_ball_coordinate.
+
+From MK2 Require Import DirichletAffineWeakGradient.
+Print Assumptions mk2_6_11_ball_coordinate_weak_gradient.
+
+From MK2 Require Import DirichletAffineTrace.
+Print Assumptions mk2_6_11_ball_coordinate_zero_trace.
+
+From MK2 Require Import DirichletAffineNegativeNorm.
+Print Assumptions mk2_6_11_negative_norm_ball_transport.
+
+From MK2 Require Import DirichletUnitBallLone.
+Print Assumptions mk2_6_11_unit_ball_lone_estimate.
+
+From MK2 Require Import DirichletLoneEstimate.
+Print Assumptions mk2_6_11_lone_estimate_nondecreasing.
+Print Assumptions mk2_6_11_lone_estimate.
+
+From MK2 Require Import DirichletLaplacianLone.
+Print Assumptions mk2_6_12_laplacian_lone_estimate.
+
+From MK2 Require Import EnergyHessianAverageFamily.
+Print Assumptions mk2_6_16_borel_averaged_hessian_family_with_integrals.
+
+From MK2 Require Import ComparisonTraceEmbedding.
+Print Assumptions mk2_6_14_nonnegative_lone_from_ltwo.
+Print Assumptions mk2_6_14_zero_trace_ltwo_to_lone.
+
+From MK2 Require Import ComparisonGradientField.
+Print Assumptions mk2_6_14_lipschitz_gradient_on_ball.
+
+From MK2 Require Import ComparisonCovectorGrowth.
+Print Assumptions mk2_6_14_covector_growth_of_difference_bound.
+
+From MK2 Require Import ComparisonFromDirichlet.
+Print Assumptions mk2_6_14_comparison_with_linearised_coefficients.
+
+From MK2 Require Import ComparisonHessianRemainder.
+Print Assumptions mk2_6_14_borel_hessian_remainder.
+
+From MK2 Require Import ComparisonCoefficientActions.
+Print Assumptions mk2_6_14_averaged_and_frozen_actions.
+
+From MK2 Require Import ComparisonLoneEstimate.
+Print Assumptions mk2_6_14_lone_nonlinear_comparison.
+
+From MK2 Require Import LinearTowerFullData.
+Print Assumptions mk2_6_27_linear_quantitative_full_data.
+Print Assumptions mk2_6_27_linear_quantitative_norms.
+
+From MK2 Require Import AreaIntegrandSmooth AreaIntegrandOrigin AreaIntegrandGraph.
+Print Assumptions mk2_7_2_area_integrand_smooth.
+Print Assumptions mk2_7_3_area_origin_differentials.
+Print Assumptions mk2_7_3_area_nonparametric.
+Print Assumptions mk2_7_3_area_graph_jacobian.
+
+From MK2 Require Import AreaIntegrandTaylorPolynomial AreaIntegrandModification.
+Print Assumptions area_taylor_second_polynomial.
+Print Assumptions mk2_7_4_area_integrand_modification.
+
+From MK2 Require Import AreaIntegrandHessianLipschitz.
+Print Assumptions mk2_7_6_modified_hessian_lipschitz.
+
+From MK2 Require Import ApproximationNorms.
+Print Assumptions mk2_7_5_differential_norm_comparison.
+
+From MK2 Require Import ConvexTaylorEnergy DirichletEnergyEstimates.
+Print Assumptions mk2_7_6_energy_tangent_bounds.
+Print Assumptions mk2_7_6_dirichlet_energy_increment.
+Print Assumptions mk2_7_6_stationary_from_dirichlet_minimum.
+
+From MK2 Require Import AreaDirichletEnergy DirichletEnergyIntegrability.
+Print Assumptions mk2_7_6_normalized_area_energy.
+Print Assumptions mk2_7_6_normalized_area_data.
+Print Assumptions mk2_7_6_autonomous_energy_integrable.
+
+From MK2 Require Import DirichletGradientFields DirichletGradientFlux DirichletQuotientEnergy.
+Print Assumptions mk2_7_6_gradient_field_measurable.
+Print Assumptions mk2_7_6_gradient_field_square.
+Print Assumptions mk2_7_6_gradient_field_almost_equal.
+Print Assumptions mk2_7_6_gradient_flux.
+Print Assumptions mk2_7_6_quotient_energy_integral.
+Print Assumptions mk2_7_6_quotient_energy_coercive.
+Print Assumptions mk2_7_6_quotient_energy_stationary.
+
+From MK2 Require Import DirichletAutonomousMinimum DirichletStationaryDistribution.
+Print Assumptions mk2_7_6_dirichlet_integral_minimizer.
+Print Assumptions mk2_7_6_test_gradient_stationarity_distribution.
+
+From MK2 Require Import LipschitzBoundaryGradient DirichletWeakGradientCoordinates DirichletVectorTestAssembly.
+Print Assumptions mk2_7_6_lipschitz_boundary_gradient.
+Print Assumptions mk2_7_6_vector_weak_gradient_of_coordinates.
+Print Assumptions mk2_7_6_assemble_vector_dirichlet_test.
+
+From MK2 Require Import DirichletVectorTrace AreaWeakDirichletSolution.
+Print Assumptions mk2_7_6_vector_sobolev_of_coordinates.
+Print Assumptions mk2_7_6_vector_zero_trace_of_coordinates.
+Print Assumptions mk2_7_6_weak_area_dirichlet_solution.
+
+From MK2 Require Import AreaHessianFormData DirichletComparisonFactor AreaWeakDirichletComparison.
+Print Assumptions mk2_7_6_actual_area_hessian_forms.
+Print Assumptions mk2_7_6_dirichlet_comparison_factor_three.
+Print Assumptions mk2_7_6_weak_area_dirichlet_comparison.
+
+From MK2 Require Import DirichletSobolevCoordinateData DirichletSystemStationarity.
+Print Assumptions mk2_7_6_vector_sobolev_coordinate_data.
+Print Assumptions mk2_7_6_distribution_stationarity_system_test.
+Print Assumptions mk2_7_6_actual_area_hessian_forms_with_slots.
+
+From MK2 Require Import DirichletBorelHessianData.
+Print Assumptions mk2_7_6_borel_menne_gradient_data.
+From MK2 Require Import ContinuousSobolevPlateau.
+Print Assumptions mk2_7_6_continuous_weak_gradient_on_ball.
+From MK2 Require Import AreaLocalWeakHessian.
+Print Assumptions mk2_7_6_weak_area_local_hessian.
+From MK2 Require Import AreaSobolevContinuousCoordinates.
+Print Assumptions mk2_7_6_continuous_weak_hessian_coordinate.
+From MK2 Require Import AreaSobolevContinuousVector.
+Print Assumptions mk2_7_6_continuous_weak_hessian_vector.
+From MK2 Require Import AreaClassicalLocalSolution.
+Print Assumptions mk2_7_6_classical_local_area_solution.
+From MK2 Require Import AreaRegularityBootstrap.
+Print Assumptions mk2_7_6_smooth_from_holder_solution.
+
+From MK2 Require Import AreaClassicalRepresentativeGluing.
+Print Assumptions mk2_7_6_glue_class_one_representatives.
+From MK2 Require Import AreaRepresentativeStationarity.
+Print Assumptions mk2_7_6_representative_stationarity.
+From MK2 Require Import AreaInteriorHolderLocality.
+Print Assumptions mk2_7_6_locally_holder_classical_gradient.
+From MK2 Require Import AreaMenneDirichletData.
+Print Assumptions mk2_7_6_menne_dirichlet_data.
+From MK2 Require Import AreaDirichletAlmostAgreement.
+Print Assumptions mk2_7_6_trace_representative_agreement.
+From MK2 Require Import AreaSmoothRepresentative.
+Print Assumptions mk2_7_6_smooth_solution_on_original_ball.
+
+From MK2 Require Import AreaRegularityCutoff.
+Print Assumptions mk2_7_6_scaled_area_regularity_cutoff.
+From MK2 Require Import AreaScalarDerivativeFields.
+Print Assumptions mk2_7_6_scalar_derivative_evaluation.
+From MK2 Require Import AreaCutoffDerivatives.
+Print Assumptions mk2_7_6_cutoff_derivatives.
+From MK2 Require Import AreaCutoffSobolevProduct.
+Print Assumptions mk2_7_6_cutoff_weak_hessian.
+From MK2 Require Import AreaCutoffNormLocality.
+Print Assumptions mk2_7_6_cutoff_norm_on_support.
+From MK2 Require Import AreaCutoffMorrey.
+Print Assumptions mk2_7_6_morrey_supported_gradient.
+From MK2 Require Import AreaApproximationNormEstimate.
+Print Assumptions mk2_7_6_quarter_ball_gradient_from_cutoff.
+From MK2 Require Import AreaApproximationThreshold.
+Print Assumptions mk2_7_6_approximation_threshold.
+From MK2 Require Import AreaDirichletGradientBound.
+Print Assumptions mk2_7_6_dirichlet_gradient_factor_four.
+From MK2 Require Import AreaFiniteMassNorms.
+Print Assumptions mk2_7_6_finite_mass_l1_l2.
+Print Assumptions mk2_7_6_finite_mass_essential_l2.
+From MK2 Require Import AreaHessianRadiusScaling.
+Print Assumptions mk2_7_6_menne_radius_scaling.
+Print Assumptions mk2_7_6_morrey_radius_scaling.
+Print Assumptions mk2_7_6_ball_sqrt_scaling.
+Print Assumptions mk2_7_6_inverse_ball_weight.
+
+From MK2 Require Import AreaAffineErrorClassical.
+Print Assumptions mk2_7_6_smooth_affine_error.
+From MK2 Require Import AreaAffineMenneMoments.
+Print Assumptions mk2_7_6_menne_affine_moments.
+From MK2 Require Import AreaOuterAffinePoincare.
+Print Assumptions mk2_7_6_outer_affine_poincare_lone.
+From MK2 Require Import AreaDirichletAffineBound.
+Print Assumptions mk2_7_6_dirichlet_half_ball_hessian_bound.
+From MK2 Require Import AreaHalfBallMeanGradient.
+Print Assumptions mk2_7_6_half_ball_mean_gradient_bound.
+From MK2 Require Import AreaInnerScalarAffinePoincare.
+Print Assumptions mk2_7_6_inner_scalar_affine_poincare.
+From MK2 Require Import AreaAffineCutoffNormBound.
+Print Assumptions mk2_7_6_affine_gradient_poincare_sum.
+Print Assumptions mk2_7_6_affine_cutoff_entry_bound.
+From MK2 Require Import AreaScalarClassicalCoordinates.
+Print Assumptions mk2_7_6_scalar_coordinate_classical_fields.
+From MK2 Require Import AreaSchauderFinalEstimate.
+Print Assumptions mk2_7_6_schauder_final_radius.
+From MK2 Require Import AreaQuarterBallEstimate.
+Print Assumptions mk2_7_6_quarter_ball_estimate.
+
+From MK2 Require Import AreaWeakAffineSolution.
+Print Assumptions mk2_7_6_weak_area_affine_hessian.
+From MK2 Require Import AreaCutoffClassicalField.
+Print Assumptions mk2_7_6_classical_cutoff_field.
+From MK2 Require Import AreaHessianCoordinateNorms.
+Print Assumptions mk2_7_6_hessian_coordinate_norms.
+From MK2 Require Import AreaClassicalHessianAgreement.
+Print Assumptions mk2_7_6_classical_hessian_coordinate_agreement.
+From MK2 Require Import AreaScalarInnerAffineError.
+Print Assumptions mk2_7_6_scalar_inner_affine_error.
+From MK2 Require Import AreaScalarCutoffAgreement.
+Print Assumptions mk2_7_6_scalar_cutoff_hessian_agreement.
+From MK2 Require Import AreaSmoothHessianQuantitative.
+Print Assumptions mk2_7_6_smooth_half_ball_classical_hessian.
+From MK2 Require Import AreaScaledGradientMetric.
+Print Assumptions mk2_7_6_scaled_gradient_hilbert_metric_agreement.
+From MK2 Require Import AreaApproximationFromFirstEstimate.
+Print Assumptions mk2_7_6_approximation_from_first_estimate.
+From MK2 Require Import AreaCutoffAffineComparison.
+Print Assumptions mk2_7_6_cutoff_affine_hessian_bound.
+From MK2 Require Import AreaFirstApproximationEstimate.
+Print Assumptions mk2_7_6_first_approximation_estimate.
+From MK2 Require Import AreaApproximation.
+Print Assumptions mk2_7_6_smooth_area_approximation.
+
+(** MK2 Lemma 3.2, the normal-bundle differential. *)
+From MK2 Require Import NormalFrameBundleDifferential.
+From MK2 Require Import NormalFrameShapeDerivative.
+From MK2 Require Import ShapeOperatorContraction.
+From MK2 Require Import NormalBundleTangentImage.
+From MK2 Require Import NormalBundleTangent.
+From MK2 Require Import NormalBundleAddition.
+Print Assumptions MK2.NormalFrameBundleDifferential.mk2_normal_frame_bundle_differential.
+Print Assumptions MK2.NormalFrameShapeDerivative.mk2_submanifold_normal_pairing.
+Print Assumptions MK2.NormalFrameShapeDerivative.mk2_osculating_normal_shape_derivative.
+Print Assumptions MK2.ShapeOperatorContraction.mk2_second_fundamental_form_norm.
+Print Assumptions MK2.ShapeOperatorContraction.mk2_second_fundamental_form_norm_finite.
+Print Assumptions MK2.ShapeOperatorContraction.mk2_shape_operator_strict_contraction.
+Print Assumptions MK2.NormalBundleTangentImage.mk2_normal_bundle_linear_model.
+Print Assumptions MK2.NormalBundleTangentImage.mk2_normal_bundle_linear_model_blocks.
+Print Assumptions MK2.NormalBundleTangentImage.mk2_normal_bundle_linear_model_injective.
+Print Assumptions MK2.NormalBundleTangentImage.mk2_normal_bundle_dimension_image.
+Print Assumptions MK2.NormalBundleTangent.mk2_3_2_normal_bundle_tangent.
+Print Assumptions MK2.NormalBundleAddition.mk2_normal_bundle_addition.
+Print Assumptions MK2.NormalBundleAddition.mk2_3_2_normal_bundle_addition_differential.
+
+(** MK2 Definition 3.3, the first positive cosine zero. *)
+From MK2 Require Import PositiveCosineZero.
+Print Assumptions mk2_positive_cosine_zeroes.
+Print Assumptions mk2_pi.
+Print Assumptions mk2_positive_cosine_zero_infimum.
+Print Assumptions mk2_piE.
+
+(** MK2 Definition 3.4, the derivative on subsets of the real line. *)
+From MK2 Require Import DerivativeOnSubsets.
+Print Assumptions mk2_scalar_tangent_spans.
+Print Assumptions mk2_derivative_on_subset_graph.
+Print Assumptions mk2_derivative_on_subset_unique.
+Print Assumptions mk2_derivative_on_subset.
+Print Assumptions mk2_derivative_on_subsetP.
+
+(** MK2 Remark 3.5, agreement with Federer's relative differential. *)
+From MK2 Require Import DerivativeOnSubsetsRelative.
+Print Assumptions mk2_scalar_differential_apply.
+Print Assumptions mk2_derivative_on_subset_relative.
+
+(** MK2 Definition 3.6, the actual intrinsic length and distance. *)
+From MK2 Require Import IntervalDerivative.
+Print Assumptions mk2_interval_interior_ball.
+Print Assumptions mk2_interval_derivative.
+From MK2 Require Import IntrinsicCurveLength.
+Print Assumptions mk2_euclidean_tensor.
+Print Assumptions mk2_intrinsic_curve_speed.
+Print Assumptions mk2_intrinsic_curve_length.
+Print Assumptions mk2_intrinsic_speed_almost_agreement.
+Print Assumptions mk2_intrinsic_curve_length_integral.
+From MK2 Require Import IntrinsicDistance.
+Print Assumptions mk2_intrinsic_distance.
+Print Assumptions mk2_intrinsic_distance_federer.
+
+(** MK2 Remark 3.7, the intrinsic metric and class-one competitors. *)
+From MK2 Require Import IntrinsicLengthVariation.
+Print Assumptions mk2_euclidean_identity_factor.
+Print Assumptions mk2_intrinsic_curve_length_variation.
+Print Assumptions mk2_intrinsic_distance_lower.
+From MK2 Require Import IntrinsicDistanceLocalComparison.
+Print Assumptions mk2_intrinsic_curve_length_lipschitz_bound.
+Print Assumptions mk2_intrinsic_distance_local_upper.
+Print Assumptions mk2_intrinsic_distance_neighbourhoods.
+From MK2 Require Import IntrinsicDistanceLaws.
+Print Assumptions mk2_intrinsic_curve_ambient_admissible.
+Print Assumptions mk2_intrinsic_curve_concatenation.
+Print Assumptions mk2_intrinsic_distance_self.
+Print Assumptions mk2_intrinsic_distance_symmetric.
+Print Assumptions mk2_intrinsic_distance_triangle.
+From MK2 Require Import IntrinsicDistanceFiniteness.
+Print Assumptions mk2_intrinsic_distance_finite.
+From MK2 Require Import IntrinsicCurveSmoothing.
+Print Assumptions mk2_lipschitz_curve_smoothings.
+From MK2 Require Import IntrinsicCurveEndpointCorrection.
+Print Assumptions mk2_affine_corrected_curve_class.
+Print Assumptions mk2_smoothing_prescribe_endpoints.
+From MK2 Require Import IntrinsicCurveRetractionDerivative.
+Print Assumptions mk2_intrinsic_curve_chain.
+Print Assumptions mk2_intrinsic_curve_retraction_fixes_velocity.
+Print Assumptions mk2_intrinsic_curve_field_limit_bound.
+From MK2 Require Import IntrinsicCurveRetractionApproximation.
+Print Assumptions mk2_retracted_curve_approximations.
+From MK2 Require Import IntrinsicCurveLengthConvergence.
+Print Assumptions mk2_intrinsic_speed_interior_graph.
+Print Assumptions mk2_interval_derivative_lipschitz_bound.
+Print Assumptions mk2_intrinsic_curve_lengths_converge.
+From MK2 Require Import IntrinsicDistanceClassOne.
+Print Assumptions mk2_curve_class_one_on_interval.
+Print Assumptions mk2_intrinsic_distance_class_one.
+Print Assumptions mk2_intrinsic_distance_class_oneE.
+From MK2 Require Import IntrinsicDistanceCarmo.
+Print Assumptions mk2_intrinsic_distance_carmo.
+
+(** MK2 Example 3.8, the intrinsic metric on the unit sphere. *)
+From MK2 Require Import SphericalIntrinsicDistance.
+Print Assumptions mk2_3_8_spherical_intrinsic_distance.
+
+(** MK2 Lemma 3.9, the longitudinal and transverse bending estimates. *)
+From MK2 Require Import CompactCurveDerivatives.
+Print Assumptions mk2_compact_interval_tangent_spans.
+Print Assumptions mk2_compact_curve_derivative_from_extension.
+Print Assumptions mk2_open_curve_class_derivative.
+From MK2 Require Import CompactCurveExtension.
+Print Assumptions mk2_compact_interval_class_extension.
+Print Assumptions mk2_compact_relative_class_two_fields.
+From MK2 Require Import BendingCurveVelocity.
+Print Assumptions mk2_spherical_intrinsic_cap.
+Print Assumptions mk2_bending_velocity_distance.
+From MK2 Require Import BendingCurveProjection.
+Print Assumptions mk2_longitudinal_map.
+Print Assumptions mk2_transverse_projection.
+Print Assumptions mk2_transverse_projectionE.
+Print Assumptions mk2_transverse_projection_orthogonal.
+Print Assumptions mk2_transverse_projection_pythagoras.
+Print Assumptions mk2_bending_projection_bounds.
+Print Assumptions mk2_bending_quarter_turn.
+Print Assumptions mk2_bending_transverse_velocity.
+From MK2 Require Import BendingCurveIntegrals.
+Print Assumptions mk2_bending_scalar_integral_nonnegative.
+Print Assumptions mk2_bending_scalar_integral_compare.
+Print Assumptions mk2_bending_vector_integral_compare.
+Print Assumptions mk2_bending_trigonometric_integrals.
+Print Assumptions mk2_bending_integrate_velocity.
+From MK2 Require Import BendingCurveDimensionOne.
+Print Assumptions mk2_bending_one_dimensional_velocity.
+From MK2 Require Import BendingCurves.
+Print Assumptions mk2_bending_longitudinal_velocity.
+Print Assumptions mk2_interval_curve_derivative.
+Print Assumptions mk2_3_9_bending_curves.
+
+(** MK2 Remark 3.10, exclusion of tangent unit balls. *)
+From MK2 Require Import BendingTangentBall.
+Print Assumptions mk2_bending_position_region.
+Print Assumptions mk2_3_10_tangent_ball_distances.
+Print Assumptions mk2_3_10_tangent_ball_exclusion.
+
+(** MK2 item 3.11, exclusion along the first half of the curvature scale. *)
+From MK2 Require Import BendingHalfScale.
+Print Assumptions mk2_bending_half_scale_position.
+Print Assumptions mk2_3_11_bending_half_scale.
+
+(** MK2 Theorem 3.12, tangent-ball exclusion for the full curvature scale. *)
+From MK2 Require Import BendingMaximisingParameter.
+Print Assumptions mk2_bending_last_distance_maximum.
+Print Assumptions mk2_bending_interior_maximum_orthogonal.
+From MK2 Require Import BendingParameterChange.
+Print Assumptions mk2_interval_derivative_from_ambient.
+Print Assumptions mk2_bending_affine_parameter_fields.
+From MK2 Require Import BendingRecenteredPositions.
+Print Assumptions mk2_bending_region_unit_multiple.
+Print Assumptions mk2_bending_affine_position.
+Print Assumptions mk2_bending_positions_about_parameter.
+From MK2 Require Import BendingFullScale.
+Print Assumptions mk2_3_12_bending_curves.
+
+(** MK2 Definition 3.14, geodesics on nondegenerate real intervals. *)
+From MK2 Require Import RelativeIntervalCurve.
+Print Assumptions mk2_nondegenerate_real_interval.
+Print Assumptions mk2_real_interval_tangent_spans.
+Print Assumptions mk2_real_interval_derivative.
+Print Assumptions mk2_real_interval_derivative_value.
+Print Assumptions mk2_real_interval_class_two_derivatives.
+From MK2 Require Import GeodesicCurves.
+Print Assumptions mk2_relative_interval_velocity_tangent.
+Print Assumptions mk2_3_14_geodesic_curve.
+Print Assumptions mk2_geodesic_acceleration.
+Print Assumptions mk2_geodesic_with_second_fundamental_field.
+
+(** MK2 Corollary 3.15, exclusion of the normal ball by geodesics. *)
+From MK2 Require Import GeodesicCompactRestriction.
+Print Assumptions mk2_real_interval_compact_restriction.
+From MK2 Require Import GeodesicAffineSubmanifold.
+Print Assumptions mk2_affine_dilation_submanifold.
+From MK2 Require Import GeodesicSimilarity.
+Print Assumptions mk2_affine_dilation_tangent.
+Print Assumptions mk2_affine_dilation_second_fundamental_form.
+From MK2 Require Import GeodesicRescaledCurve.
+Print Assumptions mk2_compact_curve_target_scale.
+From MK2 Require Import GeodesicTangentBall.
+Print Assumptions mk2_3_15_geodesic_leaves_ball.
+
+(** MK2 Corollary 3.17, curvature and reach of a graph. *)
+From MK2 Require Import ReachCompactPaths.
+From MK2 Require Import ReachDerivativeFields.
+From MK2 Require Import ReachGraphCharts.
+From MK2 Require Import ReachGraphNormalPairing.
+From MK2 Require Import ReachGraphCurvature.
+From MK2 Require Import ReachBallGeometry.
+From MK2 Require Import ReachGraphDomain.
+From MK2 Require Import ReachClosedGraphJets.
+From MK2 Require Import ReachGraphSegments.
+From MK2 Require Import ReachCompactGraph.
+From MK2 Require Import ReachShortestPaths.
+From MK2 Require Import ReachPathArclength.
+From MK2 Require Import ReachMinimumLength.
+From MK2 Require Import ReachShortestGraph.
+From MK2 Require Import ReachClampedGraphPath.
+From MK2 Require Import ReachGeodesicContradiction.
+From MK2 Require Import ReachPathVelocity.
+From MK2 Require Import ReachGraphMetric.
+From MK2 Require Import ReachGraphEnergyIdentity.
+From MK2 Require Import ReachGraphMetricClass.
+From MK2 Require Import ReachGraphMetricBounds.
+From MK2 Require Import ReachGraphCompetitorVariation.
+From MK2 Require Import ReachGraphVelocityVariation.
+From MK2 Require Import ReachPathSpeed.
+From MK2 Require Import ReachLengthEnergy.
+From MK2 Require Import ReachPathEnergy.
+From MK2 Require Import ReachGraphPathEnergy.
+From MK2 Require Import ReachGraphEnergyBounds.
+From MK2 Require Import ReachGraphEnergyVariation.
+From MK2 Require Import ReachStationaryIntegral.
+From MK2 Require Import ReachGraphWeakEquation.
+From MK2 Require Import ReachMomentumMeasurable.
+From MK2 Require Import ReachGraphCoordinateTest.
+From MK2 Require Import ReachScalarPrimitive.
+From MK2 Require Import ReachContinuousVelocity.
+From MK2 Require Import ReachMomentumRepresentative.
+From MK2 Require Import ReachVectorVelocity.
+From MK2 Require Import ReachMomentumVector.
+From MK2 Require Import ReachGraphMomentum.
+From MK2 Require Import ReachGraphMetricInverse.
+From MK2 Require Import ReachGraphInverseLipschitz.
+From MK2 Require Import ReachOperatorActions.
+From MK2 Require Import ReachGraphRhsClass.
+From MK2 Require Import ReachDirectionalActionClass.
+From MK2 Require Import ReachGraphInteriorRegularity.
+From MK2 Require Import ReachGraphHessianSymmetry.
+From MK2 Require Import ReachShortestGraphEquation.
+From MK2 Require Import ReachGraphAcceleration.
+From MK2 Require Import ReachClosedIntervalDensity.
+From MK2 Require Import ReachRectangularCurveAction.
+From MK2 Require Import ReachClosedScalarVelocity.
+From MK2 Require Import ReachScalarPatch.
+From MK2 Require Import ReachCurveClassFromVelocity.
+From MK2 Require Import ReachClosedCurveExtension.
+From MK2 Require Import ReachGraphCurveExtension.
+From MK2 Require Import ReachGraphKinematics.
+From MK2 Require Import ReachBendingScale.
+From MK2 Require Import ReachWholeGraph.
+From MK2 Require Import ReachOfGraph.
+From MK2 Require Import ReachClosedBaseDensity.
+From MK2 Require Import ReachClosedGraphJetUniqueness.
+From MK2 Require Import ReachClosedGraphForm.
+
+Print Assumptions ReachCompactPaths.pointed_path_target.
+Print Assumptions ReachCompactPaths.mk2_compact_path_family.
+Print Assumptions ReachCompactPaths.mk2_pointwise_path_evaluation_continuous.
+Print Assumptions ReachCompactPaths.mk2_lipschitz_path_family_compact.
+Print Assumptions ReachDerivativeFields.mk2_class_directional_fields.
+Print Assumptions ReachDerivativeFields.mk2_graph_operator_derivative_field.
+Print Assumptions ReachGraphCharts.mk2_graph_inclusion.
+Print Assumptions ReachGraphCharts.mk2_graph_differential.
+Print Assumptions ReachGraphCharts.mk2_graph_inclusion_base.
+Print Assumptions ReachGraphCharts.mk2_split_graph_join.
+Print Assumptions ReachGraphCharts.mk2_graph_differentialE.
+Print Assumptions ReachGraphCharts.mk2_graph_inclusion_class.
+Print Assumptions ReachGraphCharts.mk2_graph_has_differential.
+Print Assumptions ReachGraphCharts.mk2_graph_tangent.
+Print Assumptions ReachGraphCharts.mk2_graph_submanifold.
+Print Assumptions ReachGraphNormalPairing.mk2_graph_tangent_field_differential.
+Print Assumptions ReachGraphNormalPairing.mk2_graph_second_fundamental_normal_pairing.
+Print Assumptions ReachGraphCurvature.mk2_graph_differential_square.
+Print Assumptions ReachGraphCurvature.mk2_graph_differential_norm_lower.
+Print Assumptions ReachGraphCurvature.mk2_graph_second_fundamental_norm.
+Print Assumptions ReachBallGeometry.mk2_internally_tangent_ball_exclusion.
+Print Assumptions ReachBallGeometry.mk2_two_sqrt_two_lt_pi.
+Print Assumptions ReachGraphDomain.mk2_graph_closed_base.
+Print Assumptions ReachGraphDomain.mk2_graph_open_base.
+Print Assumptions ReachGraphDomain.mk2_graph_open_base_interior.
+Print Assumptions ReachGraphDomain.mk2_graph_base_interior_class.
+Print Assumptions ReachGraphDomain.mk2_graph_nearest_margin.
+Print Assumptions ReachClosedGraphJets.mk2_closed_graph_extension.
+Print Assumptions ReachClosedGraphJets.mk2_closed_graph_jet.
+Print Assumptions ReachClosedGraphJets.mk2_closed_graph_jet_exists.
+Print Assumptions ReachClosedGraphJets.mk2_graph_extension_derivatives_agree.
+Print Assumptions ReachClosedGraphJets.mk2_graph_interior_jet.
+Print Assumptions ReachGraphSegments.mk2_graph_chord_square.
+Print Assumptions ReachGraphSegments.mk2_graph_chord_base_bound.
+Print Assumptions ReachGraphSegments.mk2_graph_chord_upper_bound.
+Print Assumptions ReachGraphSegments.mk2_graph_segment_competitor.
+Print Assumptions ReachCompactGraph.mk2_graph_relative_continuous.
+Print Assumptions ReachCompactGraph.mk2_compact_graph_piece.
+Print Assumptions ReachCompactGraph.mk2_compact_base_ball.
+Print Assumptions ReachShortestPaths.mk2_shortest_path_lipschitz_constant.
+Print Assumptions ReachPathArclength.mk2_lipschitz_path_arclength.
+Print Assumptions ReachMinimumLength.mk2_shortest_path_length.
+Print Assumptions ReachShortestGraph.mk2_shortest_graph_path.
+Print Assumptions ReachClampedGraphPath.mk2_clamped_shortest_graph_path.
+Print Assumptions ReachGeodesicContradiction.mk2_nearest_graph_competitor_geometry.
+Print Assumptions ReachGeodesicContradiction.mk2_no_nearby_geodesic_competitor.
+Print Assumptions ReachPathVelocity.mk2_lipschitz_path_velocity.
+Print Assumptions ReachGraphMetric.mk2_graph_metric.
+Print Assumptions ReachGraphMetric.mk2_graph_metric_pairing.
+Print Assumptions ReachGraphMetric.mk2_graph_metric_coercive.
+Print Assumptions ReachGraphMetric.mk2_graph_metric_norm_lower.
+Print Assumptions ReachGraphMetric.mk2_graph_metric_inverse.
+Print Assumptions ReachGraphEnergyIdentity.mk2_graph_metric_derivative.
+Print Assumptions ReachGraphEnergyIdentity.mk2_graph_metric_derivative_pairing.
+Print Assumptions ReachGraphEnergyIdentity.mk2_graph_energy_equation_normal.
+Print Assumptions ReachGraphMetricClass.mk2_graph_metric_class.
+Print Assumptions ReachGraphMetricClass.mk2_graph_metric_has_differential.
+Print Assumptions ReachGraphMetricBounds.mk2_rectangular_adjoint_bound.
+Print Assumptions ReachGraphMetricBounds.mk2_graph_metric_uniform_bound.
+Print Assumptions ReachGraphMetricBounds.mk2_graph_metric_derivative_uniform_bound.
+Print Assumptions ReachGraphMetricBounds.mk2_graph_metric_lipschitz_bound.
+Print Assumptions ReachGraphCompetitorVariation.mk2_graph_small_variations.
+Print Assumptions ReachGraphVelocityVariation.mk2_curve_velocity_differential.
+Print Assumptions ReachGraphVelocityVariation.mk2_affine_path_velocity_differential.
+Print Assumptions ReachGraphVelocityVariation.mk2_affine_path_velocity.
+Print Assumptions ReachGraphVelocityVariation.mk2_graph_path_variation_derivative.
+Print Assumptions ReachGraphVelocityVariation.mk2_graph_speed_squared.
+Print Assumptions ReachPathSpeed.mk2_path_arc_length_affine.
+Print Assumptions ReachPathSpeed.mk2_path_arc_length_derivative.
+Print Assumptions ReachPathSpeed.mk2_minimising_path_constant_speed.
+Print Assumptions ReachLengthEnergy.mk2_path_schwarz.
+Print Assumptions ReachLengthEnergy.mk2_length_minimum_implies_energy_minimum.
+Print Assumptions ReachPathEnergy.mk2_lipschitz_path_length_integral.
+Print Assumptions ReachPathEnergy.mk2_path_energy_at_least_length_squared.
+Print Assumptions ReachPathEnergy.mk2_lipschitz_path_energy_exists.
+Print Assumptions ReachPathEnergy.mk2_constant_path_energy.
+Print Assumptions ReachGraphPathEnergy.mk2_graph_coordinate_energy.
+Print Assumptions ReachGraphPathEnergy.mk2_graph_energy_competitor.
+Print Assumptions ReachGraphPathEnergy.mk2_graph_energy_minimiser.
+Print Assumptions ReachGraphEnergyBounds.mk2_graph_energy_quotient_bound.
+Print Assumptions ReachGraphEnergyVariation.mk2_graph_energy_integrand_derivative.
+Print Assumptions ReachStationaryIntegral.mk2_stationary_integral.
+Print Assumptions ReachGraphWeakEquation.mk2_shortest_graph_weak_energy_equation.
+Print Assumptions ReachMomentumMeasurable.mk2_measurable_scalar_of_continuous.
+Print Assumptions ReachMomentumMeasurable.mk2_measurable_scalar_add.
+Print Assumptions ReachMomentumMeasurable.mk2_measurable_scalar_mul.
+Print Assumptions ReachMomentumMeasurable.mk2_measurable_scalar_finite_sum.
+Print Assumptions ReachMomentumMeasurable.mk2_measurable_path_coordinate.
+Print Assumptions ReachMomentumMeasurable.mk2_graph_momentum_measurable.
+Print Assumptions ReachMomentumMeasurable.mk2_graph_momentum_derivative_measurable.
+Print Assumptions ReachGraphCoordinateTest.mk2_graph_momentum_coordinate_test.
+Print Assumptions ReachScalarPrimitive.mk2_interval_integral_bound.
+Print Assumptions ReachScalarPrimitive.mk2_bounded_scalar_primitive.
+Print Assumptions ReachContinuousVelocity.mk2_lipschitz_curve_integral_of_velocity.
+Print Assumptions ReachContinuousVelocity.mk2_lipschitz_curve_derivative_continuous_representative.
+Print Assumptions ReachMomentumRepresentative.mk2_momentum_has_lipschitz_representative.
+Print Assumptions ReachVectorVelocity.mk2_coordinate_derivatives_to_vector.
+Print Assumptions ReachVectorVelocity.mk2_coordinate_of_vector_derivative.
+Print Assumptions ReachVectorVelocity.mk2_lipschitz_path_continuous_velocity.
+Print Assumptions ReachMomentumVector.mk2_vector_momentum_lipschitz_representative.
+Print Assumptions ReachGraphMomentum.mk2_graph_momentum_rhs.
+Print Assumptions ReachGraphMomentum.mk2_graph_momentum_rhs_pairing.
+Print Assumptions ReachGraphMomentum.mk2_shortest_graph_momentum.
+Print Assumptions ReachGraphMetricInverse.mk2_graph_metric_inverse_class.
+Print Assumptions ReachGraphInverseLipschitz.mk2_inverse_positive_metric_difference.
+Print Assumptions ReachGraphInverseLipschitz.mk2_graph_velocity_from_lipschitz_momentum.
+Print Assumptions ReachOperatorActions.mk2_operator_action_class.
+Print Assumptions ReachOperatorActions.mk2_operator_action_curve_derivative.
+Print Assumptions ReachOperatorActions.mk2_metric_field_along_curve_derivative.
+Print Assumptions ReachGraphRhsClass.mk2_inner_product_class.
+Print Assumptions ReachGraphRhsClass.mk2_graph_momentum_rhs_class.
+Print Assumptions ReachDirectionalActionClass.mk2_coordinate_of_class_map.
+Print Assumptions ReachDirectionalActionClass.mk2_directional_action_class.
+Print Assumptions ReachGraphInteriorRegularity.mk2_graph_momentum_classical_velocity.
+Print Assumptions ReachGraphHessianSymmetry.mk2_graph_operator_hessian_symmetric.
+Print Assumptions ReachShortestGraphEquation.mk2_shortest_graph_classical_equation.
+Print Assumptions ReachGraphAcceleration.mk2_graph_normal_acceleration_form.
+Print Assumptions ReachGraphAcceleration.mk2_graph_form_diagonal_norm.
+Print Assumptions ReachClosedIntervalDensity.mk2_closed_interval_of_almost_everywhere.
+Print Assumptions ReachClosedIntervalDensity.mk2_closed_interval_of_open_interval.
+Print Assumptions ReachRectangularCurveAction.mk2_rectangular_action_class.
+Print Assumptions ReachRectangularCurveAction.mk2_rectangular_action_curve_derivative.
+Print Assumptions ReachRectangularCurveAction.mk2_rectangular_field_along_curve_derivative.
+Print Assumptions ReachClosedScalarVelocity.mk2_closed_scalar_velocity_error.
+Print Assumptions ReachScalarPatch.mk2_quadratic_endpoint.
+Print Assumptions ReachScalarPatch.mk2_scalar_endpoint_patch.
+Print Assumptions ReachScalarPatch.mk2_scalar_endpoint_patch_velocity.
+Print Assumptions ReachScalarPatch.mk2_scalar_endpoint_patch_derivative.
+Print Assumptions ReachCurveClassFromVelocity.mk2_curve_class_from_velocity.
+Print Assumptions ReachClosedCurveExtension.mk2_closed_interval_conull_interior.
+Print Assumptions ReachClosedCurveExtension.mk2_closed_curve_class_two_extension.
+Print Assumptions ReachGraphCurveExtension.mk2_graph_closed_interval_curve_fields.
+Print Assumptions ReachGraphKinematics.mk2_closed_shortest_graph_kinematics.
+Print Assumptions ReachBendingScale.mk2_3_17_bending_unit_speed.
+Print Assumptions ReachWholeGraph.mk2_closed_whole_graph.
+Print Assumptions ReachWholeGraph.mk2_whole_graph_reach_lower.
+Print Assumptions ReachOfGraph.mk2_closed_graph_curvature_values.
+Print Assumptions ReachOfGraph.mk2_3_17_reach_of_graph.
+Print Assumptions ReachClosedBaseDensity.mk2_closed_base_interior_approach.
+Print Assumptions ReachClosedGraphJetUniqueness.mk2_closed_graph_jet_unique.
+Print Assumptions ReachClosedGraphForm.mk2_closed_graph_form_agrees.
+
+(** MK2 Remark 4.1, the setup for height and tilt. *)
+From MK2 Require Import HeightCurvatureBound.
+Print Assumptions mk2_height_tangent_projector_differential.
+Print Assumptions mk2_height_tangent_projector_differential_exists.
+Print Assumptions mk2_height_curvature_bound.
+Print Assumptions mk2_height_curvature_unit_bound.
+Print Assumptions mk2_height_curvature_nonnegative.
+Print Assumptions mk2_4_1_height_setup.
+
+(** MK2 Remark 4.2, the curvature bound in terms of second fundamental forms. *)
+From MK2 Require Import HeightCurvatureSecondForm.
+Print Assumptions height_projector_fixed.
+Print Assumptions mk2_height_second_form_bound.
+Print Assumptions mk2_4_2_curvature_second_form.
+From MK2 Require Import HeightProjectorPairings HeightTube HeightNearestClass
+  HeightLocalNearest HeightLocalNearestClass HeightNearestIdentity
+  HeightNearestSecondDifferential HeightNearestProjector.
+Print Assumptions mk2_4_2_tangent_projector_self_adjoint.
+Print Assumptions mk2_4_2_projector_differential_pairings.
+Print Assumptions mk2_height_tube_nearest.
+Print Assumptions mk2_height_tube_open.
+Print Assumptions mk2_height_tube_curvature_product.
+Print Assumptions mk2_height_nearest_class_one.
+Print Assumptions mk2_height_local_nearest_point.
+Print Assumptions mk2_height_local_nearest_graph_class.
+Print Assumptions mk2_height_nearest_differential_identity.
+Print Assumptions mk2_height_nearest_second_differential_at_member.
+Print Assumptions mk2_4_2_nearest_projector.
+
+(** MK2 Lemma 4.4, the actual normal-displacement differential. *)
+From MK2 Require Import HeightShapeOperator HeightBetaInverse
+  HeightDisplacementDifferential.
+Print Assumptions mk2_height_normal_shape_operator.
+Print Assumptions mk2_height_beta_inverse.
+Print Assumptions mk2_4_4_normal_displacement_differential.
+
+(** MK2 Remark 4.5, the tangent inverse and the positive-power series. *)
+From MK2 Require Import HeightNeumannSeries HeightDisplacementSeries.
+Print Assumptions mk2_height_beta_inverse_neumann.
+Print Assumptions mk2_4_5_normal_displacement_inverse_series.
+
+(** MK2 Lemma 4.7, the pointwise height-to-tilt estimate. *)
+From MK2 Require Import HeightShapePairing HeightShapeEigenbasis HeightShapePowerBound
+  HeightTraceNormBound HeightShapeSeriesBound HeightTestDerivative HeightPointwiseAlgebra
+  HeightTestVectorEstimate.
+Print Assumptions mk2_height_shape_pairing.
+Print Assumptions mk2_height_shape_tangent_eigenbasis.
+Print Assumptions mk2_height_shape_power_trace.
+Print Assumptions mk2_height_shape_power_trace_bound.
+Print Assumptions mk2_height_trace_operator_bound.
+Print Assumptions mk2_height_shape_trace_series_tail.
+Print Assumptions mk2_height_test_vector_differential.
+Print Assumptions mk2_height_pointwise_algebra.
+Print Assumptions mk2_4_7_height_test_vector_estimate.
+
+(** MK2 Corollary 4.8, the stationary height-to-tilt estimate. *)
+From MK2 Require Import HeightTiltAbsorption HeightTiltIntegrated HeightTestClassOne
+  HeightClassOneTestApproximation HeightFiniteSupportIntegralLimit HeightStationaryIntegralLimit
+  HeightClassOneStationarity HeightMinimalPointwise HeightNearestTangentClass HeightFiniteSquareLp
+  HeightOpenBorelFields HeightTiltFieldMeasurability HeightTiltSquareIntegral
+  HeightDistanceWeightIntegral HeightTiltCorollary.
+Print Assumptions mk2_height_tilt_absorption.
+Print Assumptions mk2_height_tilt_integrate.
+Print Assumptions mk2_height_test_class_one.
+Print Assumptions mk2_height_class_one_test_approximation.
+Print Assumptions mk2_height_uniform_supported_integral_zero.
+Print Assumptions mk2_height_stationary_integral_limit.
+Print Assumptions mk2_height_class_one_stationarity.
+Print Assumptions mk2_height_minimal_pointwise.
+Print Assumptions mk2_height_nearest_tangent_class_one.
+Print Assumptions mk2_height_square_integral_lp.
+Print Assumptions mk2_height_open_zero_extension_measurable.
+Print Assumptions mk2_height_distance_bundle_measurable.
+Print Assumptions mk2_height_tilt_field_measurable.
+Print Assumptions mk2_height_tilt_square_integral.
+Print Assumptions mk2_height_distance_field_value.
+Print Assumptions mk2_height_distance_weight_integral.
+Print Assumptions mk2_4_8_height_to_tilt.
+
+(** MK2 Remark 4.9, reach and the cylindrical tilt–height estimate. *)
+From MK2 Require Import HeightTangentDistance HeightReachSecondDifference HeightUnitNormal HeightOpenThinTube.
+From MK2 Require Import HeightCylinderGeometry HeightCylinderReachBound HeightCylinderRadiusControl HeightReachCurvatureDiagonal.
+From MK2 Require Import HeightReachCurvatureBound HeightHalfReachTube HeightCutoffRamp HeightCylinderRamp.
+From MK2 Require Import HeightCylinderCutoff HeightStationaryRestriction HeightCylinderIntegrals HeightCylinderCoefficient.
+From MK2 Require Import HeightCylindricalTilt.
+Print Assumptions mk2_height_tangent_distance.
+Print Assumptions mk2_height_reach_second_difference_remainder.
+Print Assumptions mk2_height_unit_normal_exists.
+Print Assumptions mk2_height_positive_reach_of_half_tube.
+Print Assumptions mk2_closed_cylinder_compact.
+Print Assumptions mk2_height_cylinder_radius_finite.
+Print Assumptions mk2_height_cylinder_radius_control.
+Print Assumptions mk2_height_reach_diagonal_second_form.
+Print Assumptions mk2_height_reach_le_curvature_radius.
+Print Assumptions mk2_height_half_reach_controls.
+Print Assumptions mk2_height_cylinder_cutoff.
+Print Assumptions mk2_height_stationarity_restrict.
+Print Assumptions mk2_tilt_closed_integral.
+Print Assumptions mk2_height_closed_integral.
+Print Assumptions mk2_height_cylinder_take_limit.
+Print Assumptions mk2_4_9_cylindrical_tilt_height.
+
+(** MK2 Remark 5.2. *)
+From MK2 Require Import
+  RegraphLocalInverse
+  RegraphCoordinates
+  RegraphSlopeConstants
+  RegraphDifferentialBounds
+  RegraphBaseAngle
+  RegraphSlopeEstimates
+  RegraphInverseDifferential
+  RegraphSecondDerivative
+  RegraphCurvatureEstimate
+  RegraphCorrectionNorm
+  RegraphLocalBounds
+  RegraphSecondFundamental
+  RegraphSectionChart
+  RegraphOrigin
+  RegraphActualSecondField
+  RegraphTangentGraph
+  RegraphReachTransport
+  RegraphWholeGraph
+  RegraphOrthogonalReach.
+
+Print Assumptions mk2_regraph_local_inverse.
+Print Assumptions mk2_5_2_regraph_coordinates.
+Print Assumptions mk2_regraph_slope_rational_upper.
+Print Assumptions mk2_regraph_projected_differential_bounds.
+Print Assumptions mk2_5_2_original_graph_derivative_bound.
+Print Assumptions mk2_5_2_original_graph_angle.
+Print Assumptions mk2_5_2_regraph_slope_estimates.
+Print Assumptions mk2_5_2_inversion_differential.
+Print Assumptions mk2_5_2_inverse_second_differential.
+Print Assumptions mk2_5_2_regraph_second_differential.
+Print Assumptions mk2_5_2_regraph_normal_correction.
+Print Assumptions mk2_5_2_regraph_curvature_bound.
+Print Assumptions mk2_5_2_correction_norm.
+Print Assumptions mk2_5_2_tangent_graph_slope.
+Print Assumptions mk2_5_2_tangent_graph_curvature.
+Print Assumptions mk2_5_2_tangent_graph_form_at_origin.
+Print Assumptions mk2_graph_section_tangent.
+Print Assumptions mk2_graph_section_submanifold.
+Print Assumptions mk2_5_2_second_fundamental_form_origin.
+Print Assumptions mk2_5_2_actual_second_field.
+Print Assumptions mk2_5_2_second_field_lipschitz_bound.
+Print Assumptions mk2_5_2_class_two_tangent_graph.
+Print Assumptions mk2_orthogonal_image_reach_lower.
+Print Assumptions mk2_5_2_whole_graph_reach.
+Print Assumptions mk2_5_2_reach.
+
+(** MK2 5.3. *)
+From MK2 Require Import
+  ConvexGraphCoordinates
+  ConvexGraphScalar
+  ConvexGraphHessian
+  ConvexGraphUniqueness
+  ConvexGraphReach
+  ConvexGraphLemma.
+
+Print Assumptions mk2_orthogonal_graph_splitting.
+Print Assumptions mk2_actual_scalar_derivative.
+Print Assumptions mk2_5_3_strict_scalar_chord.
+Print Assumptions mk2_differential_along_line.
+Print Assumptions mk2_squared_residual_curve_jet.
+Print Assumptions mk2_5_3_convex_graph_unique.
+Print Assumptions mk2_5_3_compact_convex_graph_reach.
+Print Assumptions mk2_5_3_convex_reach.
+
+(** MK2 5.4. *)
+From MK2 Require Import
+  GraphHeightScalars
+  GraphHeightComparison.
+
+Print Assumptions mk2_5_4_split_height_scalars.
+Print Assumptions mk2_5_4_height_comparison.
+
+(** MK2 5.5. *)
+From MK2 Require Import
+  GraphTiltProjection
+  GraphTiltComparison.
+
+Print Assumptions mk2_injective_range_projector.
+Print Assumptions mk2_5_5_graph_projection_gap.
+Print Assumptions mk2_5_5_graph_tilt.
+
+(** MK2 5.6. *)
+From MK2 Require Import
+  GraphCylinderNearest.
+
+Print Assumptions mk2_5_6_graph_nearest_in_cylinder.
+
+(** MK2 8.2(q). *)
+From MK2 Require Import BadSetGoodScales.
+Print Assumptions mk2_8_2_q_large_scale.
+Print Assumptions mk2_8_2_q_bad_radius.
+
+(** MK2 8.2(r). *)
+From MK2 Require Import BadSetBesicovitchCover BadSetCoverMass ProjectionHilbertTilt.
+Print Assumptions mk2_8_2_besicovitch_mass_bounds.
+Print Assumptions mk2_8_2_r_shortened_bad_set.
+Print Assumptions mk2_8_2_projector_hilbert_bound.
+
+From MK2 Require Import SquaredTiltHolder.
+Print Assumptions mk2_square_integral_le_mass_mul_square_integral.
+Print Assumptions mk2_integrated_squared_tilt_comparison.
+
+From MK2 Require Import Section8TiltMeasures Section8TiltBallBound Section8BadSetMass.
+Print Assumptions mk2_section8_tilt_radon.
+Print Assumptions mk2_section8_squared_tilt_bound.
+Print Assumptions mk2_8_2_r_euclidean.
+
+From MK2 Require Import Section8LocalBadSetMass.
+Print Assumptions mk2_8_2_r_open_domain.
+
+(** MK2 8.2(s), graph height and the two defect region inclusions. *)
+From MK2 Require Import Section8HoleRegions.
+Print Assumptions mk2_8_2_s_graph_height.
+Print Assumptions mk2_8_2_s_cylinder_in_ball.
+Print Assumptions mk2_8_2_s_defect_regions.
+
+(** MK2 8.2(u), the graph tangent angle, the field tilt measures and the
+    geometric bad-set bounds. *)
+From MK2 Require Import Section8GraphTangentAngle Section8FieldTiltMeasures
+  Section8GraphTangentField Section8WitnessCoverMass Section8GeometricTilt.
+Print Assumptions mk2_8_2_u_a.
+Print Assumptions mk2_field_tilt_radon.
+Print Assumptions mk2_field_squared_tilt_bound.
+Print Assumptions mk2_field_hilbert_tilt_compare.
+Print Assumptions mk2_retracted_tangent_field_continuous.
+Print Assumptions mk2_8_2_witness_cover_mass.
+Print Assumptions mk2_8_2_u_b.
+Print Assumptions mk2_8_2_u_c.
+
+(** MK2 8.2: the Lipschitz bound and (s) from the exact statement of Menne
+    (2012), 5.7; the parts of (t) that do not use Menne (2010), 3.15(7)(d). *)
+From MK2 Require Import Section8LemmaSetting Section8LipschitzBound Section8HoleEstimate
+  Section8GradientBound.
+Print Assumptions mk2_8_2_restricted_hypotheses.
+Print Assumptions mk2_8_2_lipschitz_of.
+Print Assumptions mk2_8_2_s_second.
+Print Assumptions mk2_8_2_s_of.
+Print Assumptions mk2_8_2_gradient_region.
+Print Assumptions mk2_8_2_Xi_mono.
+Print Assumptions mk2_8_2_t_holes_of.
+
+(** MK2 8.2(t): the pointwise estimate on X from Menne (2012), 5.7(5) (via
+    Menne's proof of 3.15(7)(c)(d)) and (t), conditional on 5.7 and on the
+    area-formula step [mk2_area_tilt_inequality]. *)
+From MK2 Require Import Section8GradientPointwise Section8GradientArea Section8GradientL2.
+Print Assumptions mk2_8_2_gradient_pointwise.
+Print Assumptions mk2_8_2_gradient_good_core.
+Print Assumptions mk2_8_2_t_of_area.
+
+(** MK2 8.2(t): the area-formula step for every orthogonal projection, and (t)
+    conditional on Menne (2012), 5.7 only. *)
+From MK2 Require Import Section8GradientAreaFormula.
+Print Assumptions mk2_area_tilt_inequality_of_projection.
+Print Assumptions mk2_area_tilt_inequality_of.
+Print Assumptions mk2_8_2_t_of.
+
+(** MK2 8.2: the assembled lemma, conditional on Menne (2012), 5.7 only. *)
+From MK2 Require Import Section8Lemma.
+Print Assumptions mk2_8_2_q_of.
+Print Assumptions mk2_8_2_r_of.
+Print Assumptions mk2_8_2_u_of.
+Print Assumptions mk2_8_2_of.
+Print Assumptions mk2_8_2.
+
+From MK2 Require Import DecayRadialCutoff DecayComparisonProductRule DecayComparisonNormal DecayComparisonNearest.
+
+Print Assumptions mk2_9_2_radial_cutoff.
+Print Assumptions mk2_9_13_comparison_product_rule.
+Print Assumptions mk2_9_13_comparison_second_product_rule.
+Print Assumptions mk2_9_13_comparison_normal_zero.
+Print Assumptions mk2_9_13_comparison_nearest.
+
+From MK2 Require Import DecaySetupScalars DecayComparisonCutoff DecayComparisonProductBounds
+  DecaySolutionPinning DecayComparisonWeakCurvature DecayComparisonDifferentialBounds
+  SupportRectifiability ZeroDimensionalSupport.
+
+Print Assumptions mk2_9_2_slope_tolerance_bounds.
+Print Assumptions mk2_9_2_maximum_error_bounds.
+Print Assumptions mk2_9_11_comparison_cutoff_properties.
+Print Assumptions mk2_9_13_scaled_cutoff_differential.
+Print Assumptions mk2_9_12_point_below_quadratic_mean.
+Print Assumptions mk2_9_12_pinning_volume_ratio.
+Print Assumptions mk2_9_12_comparison_pinning.
+Print Assumptions mk2_9_13_comparison_product_bounds.
+Print Assumptions mk2_9_13_weak_vertical_curvature_zero.
+Print Assumptions mk2_9_13_comparison_differential_bounds.
+Print Assumptions mk2_smooth_cover_is_holder.
+Print Assumptions mk2_10_8_zero_dimensional_support.
+Print Assumptions mk2_10_8_zero_dimensional_finite_class.
+Print Assumptions mk2_10_8_zero_dimensional_weight_cover.
+Print Assumptions mk2_1_1_zero_dimensional_support.
+
+From MK2 Require Import DecayApproximationSheets DecaySolutionDerivativeBounds DecaySolutionAnchor
+  DecayComparisonChart DecayComparisonReach
+  DecayComparisonCurvatureIsometry DecayComparisonLocalGraph SupportNullRemainder.
+Print Assumptions mk2_9_11_lipschitz_sheet_cover.
+Print Assumptions mk2_9_12_comparison_derivative_bounds.
+Print Assumptions mk2_9_12_comparison_anchor_from_energy.
+Print Assumptions mk2_9_13_comparison_graph_open_chart.
+Print Assumptions mk2_9_13_comparison_graph_smooth_tangent_projector.
+Print Assumptions mk2_9_13_comparison_reach_block.
+Print Assumptions mk2_9_13_comparison_isometric_submanifold.
+Print Assumptions mk2_9_13_comparison_isometric_curvature_bound.
+Print Assumptions mk2_9_13_comparison_graph_agreement.
+Print Assumptions mk2_9_13_comparison_graph_curvature_local.
+Print Assumptions mk2_10_8_support_null_remainder.
+
+From MK2 Require Import DecaySolutionVectorEnergy DecayComparisonCoordinates.
+Print Assumptions mk2_9_12_vector_energy_coordinates.
+Print Assumptions mk2_9_12_hilbert_derivative_square.
+Print Assumptions mk2_9_12_vector_poincare_from_coordinates.
+Print Assumptions mk2_9_13_comparison_coordinate_isometry.
+Print Assumptions mk2_9_13_comparison_coordinate_onto.
+Print Assumptions mk2_9_13_comparison_coordinate_image.
+Print Assumptions mk2_9_13_comparison_reach_curvature.
+
+From MK2 Require Import DecayComparisonJacobian DecaySolutionAreaTests
+  DecayComparisonSplitField DecayComparisonVerticalTests.
+Print Assumptions mk2_9_13_comparison_graph_jacobian.
+Print Assumptions mk2_9_13_comparison_scalar_area_test.
+Print Assumptions mk2_9_13_comparison_split_field.
+Print Assumptions mk2_9_13_comparison_vertical_test_integral.
+Print Assumptions mk2_9_13_comparison_curvature_zero_of_variation.
+
+From MK2 Require Import FullDimensionalVariation FullDimensionalSupport
+  FullDimensionalWeightTests FullDimensionalWeightConstancy.
+Print Assumptions mk2_10_8_full_directional_divergence.
+Print Assumptions mk2_10_8_full_support_open.
+Print Assumptions mk2_10_8_full_dimensional_cover_of_locally_constant_weight.
+Print Assumptions mk2_10_8_full_weight_annihilates_test_derivative.
+Print Assumptions mk2_10_8_full_weight_constant_on_connected_open.
+Print Assumptions mk2_10_8_full_local_weight_constancy.
+Print Assumptions mk2_10_8_full_dimensional_support.
+Print Assumptions mk2_10_14_full_dimensional_weight_cover.
+Print Assumptions mk2_1_1_full_dimensional_support.
+
+From MK2 Require Import DecayComparisonAmbientTest DecayComparisonRectifiability
+  DecayComparisonTangentTrace DecayComparisonTangentIntegration DecayComparisonTestData
+  DecayComparisonGraphCalculus DecayComparisonProjectorData DecayComparisonFirstVariation
+  DecayComparisonSolutionExtension.
+Print Assumptions mk2_9_13_comparison_ambient_test.
+Print Assumptions mk2_9_13_comparison_vertical_ambient_field.
+Print Assumptions mk2_9_13_comparison_graph_rectifiable.
+Print Assumptions mk2_9_13_comparison_tangent_trace.
+Print Assumptions mk2_9_13_comparison_tangent_integral.
+Print Assumptions mk2_9_13_comparison_scalar_test_data.
+Print Assumptions mk2_9_13_comparison_graph_calculus.
+Print Assumptions mk2_9_13_comparison_projector_data.
+Print Assumptions mk2_9_13_comparison_first_variation.
+Print Assumptions mk2_9_13_comparison_solution_extension.
+
+From MK2 Require Import DecayComparisonMeanCurvatureData DecayComparisonMinimalGraph
+  DecaySolutionTraceCoordinates.
+Print Assumptions mk2_9_13_comparison_mean_curvature_data.
+Print Assumptions mk2_9_13_comparison_graph_minimal.
+Print Assumptions mk2_9_12_comparison_scalar_zero_trace.
+
+From MK2 Require Import DecaySolutionPoincare DecaySolutionTiltScaling DecaySolutionSlopes
+  DecayComparisonSolutionMinimal DecayComparisonGraphs DecayComparisonCutoffGraphs.
+Print Assumptions mk2_9_12_lp_squared_integral.
+Print Assumptions mk2_9_12_comparison_vector_poincare.
+Print Assumptions mk2_9_12_comparison_derivative_scale.
+Print Assumptions mk2_9_12_comparison_derivative_tilt_bound.
+Print Assumptions mk2_9_12_comparison_solution_slopes.
+Print Assumptions mk2_9_13_comparison_solution_minimal.
+Print Assumptions mk2_9_13_comparison_graphs_from_solution.
+Print Assumptions mk2_9_13_comparison_cutoff_graphs.
+
+From MK2 Require Import AreaDirichletGradientBound DecaySolutionLipschitzEnergy
+  DecaySolutionPinningFromTrace DecayComparisonSolutionEstimates DecayComparisonBilinearJet
+  DecayComparisonDerivativeFields.
+Print Assumptions mk2_7_6_dirichlet_zero_competitor.
+Print Assumptions mk2_7_6_dirichlet_zero_comparison.
+Print Assumptions mk2_7_6_dirichlet_gradient_factor_four.
+Print Assumptions mk2_9_12_lipschitz_comparison_energy.
+Print Assumptions mk2_9_12_comparison_pinning_from_trace.
+Print Assumptions mk2_9_12_comparison_pinning_from_energy_comparison.
+Print Assumptions mk2_9_12_comparison_solution_estimates.
+Print Assumptions mk2_9_13_comparison_jet_slots.
+Print Assumptions mk2_9_13_comparison_derivative_fields.
+Print Assumptions mk2_9_13_comparison_graph_of_cutoff_solution.
+
+From MK2 Require Import DecayComparisonSolution DecayComparisonGraphFromEstimates.
+Print Assumptions mk2_9_12_comparison_solution_from_7_6.
+Print Assumptions mk2_9_13_comparison_graph_from_decay_estimates.
+
+From MK2 Require Import DecaySupremum.
+Print Assumptions mk2_9_25_decay_supremum_bound.
+From MK2 Require Import DecayContractionParameters.
+Print Assumptions mk2_9_25_contraction_parameters.
+Print Assumptions mk2_9_25_pointwise_height_contraction.
+Print Assumptions mk2_9_25_decay_supremum_of_height.
+
+From MK2 Require Import DecayHeightUniformBound.
+Print Assumptions mk2_9_25_uniform_comparison_height.
+
+From MK2 Require Import DecayStationaryMass DecayBarycentreExtension.
+Print Assumptions mk2_9_6_stationary_mass_lower.
+Print Assumptions mk2_9_6_support_density_lower.
+Print Assumptions mk2_9_6_support_ball_lower.
+Print Assumptions mk2_9_11_barycentre_extension_exact.
+Print Assumptions mk2_9_11_barycentre_extension.
+
+From MK2 Require Import DecayOriginFibre.
+Print Assumptions mk2_9_10_origin_fibre.
+
+From MK2 Require Import DecayCylinderBounds.
+Print Assumptions mk2_9_6_supported_cylinder_radius.
+Print Assumptions mk2_9_7_cylinder_neighbourhood.
+Print Assumptions mk2_9_7_support_cylinder_control.
+Print Assumptions mk2_9_7_cylinder_annulus_null.
+Print Assumptions mk2_9_7_cylinder_mass_upper.
+Print Assumptions mk2_9_7_cylinder_mass_lower.
+Print Assumptions mk2_9_7_cylinder_density_exception.
+
+From MK2 Require Import DecayDensityStratumPoints.
+Print Assumptions mk2_9_6_density_stratum_points.
+Print Assumptions mk2_9_6_density_stratum_small.
+
+From MK2 Require Import DecayTangentLebesguePoints DecayCylinderTilt.
+Print Assumptions mk2_9_6_finite_tangent_lebesgue_points.
+Print Assumptions mk2_9_7_cylinder_squared_tilt_upper.
+Print Assumptions mk2_9_7_relative_first_tilt.
+
+From MK2 Require Import DecayTangentConeHeight DecayTranslation DecayComparisonGradientEnergy.
+Print Assumptions mk2_9_6_height_cone_density_zero.
+Print Assumptions mk2_9_6_stationary_support_height.
+Print Assumptions mk2_9_6_translate_stationary.
+Print Assumptions mk2_9_6_translate_tangent_cone.
+Print Assumptions mk2_9_12_gradient_energy_from_8_2.
+
+From MK2 Require Import DecayLipschitzApproximation DecayApproximationSetting DecayComparisonGradientTilt.
+Print Assumptions mk2_9_10_approximation_from_8_2.
+Print Assumptions mk2_9_10_menne_approximation_on_U0.
+Print Assumptions mk2_9_10_hole_bound_from_tilt.
+Print Assumptions mk2_9_10_thin_mass_hole_hypotheses.
+Print Assumptions mk2_9_10_data_from_stationary.
+Print Assumptions mk2_9_10_thin_cylinder_mass.
+Print Assumptions mk2_9_12_gradient_energy_from_approximation.
+
+From MK2 Require Import SmoothAgreementIntersection SmoothAgreementFiniteDomain SmoothAgreement.
+Print Assumptions mk2_10_10_smooth_agreement_on_intersection.
+Print Assumptions mk2_10_10_smooth_agreement_on_finite_domain.
+Print Assumptions mk2_10_10_countable_smooth_agreement.
+
+From MK2 Require Import DecayOpenRestriction DecayCentredTilt DecayTiltCalibration DecayApproximationAssembly DecayExcess.
+Print Assumptions mk2_9_10_open_restriction.
+Print Assumptions mk2_9_10_local_tilt_holder.
+Print Assumptions mk2_9_10_centred_first_tilt.
+Print Assumptions mk2_9_10_centred_conditions.
+Print Assumptions mk2_9_10_stationary_Xi_le_cylinder_tilt.
+Print Assumptions mk2_9_10_squared_tilt_threshold.
+Print Assumptions mk2_9_10_approximation_with_holes.
+Print Assumptions mk2_9_8_normalised_excess_square.
+Print Assumptions mk2_9_14_beta_le_phi.
+
+From MK2 Require Import DecayComparisonSolution.
+Print Assumptions mk2_9_12_comparison_solution_dirichlet_data.
+Print Assumptions mk2_9_12_comparison_solution_with_trace.
+Print Assumptions mk2_9_12_comparison_solution_from_7_6.
+
+From MK2 Require Import SetToFunctionCentredModel SetToFunctionGraphError SetToFunctionDyadicDensity.
+Print Assumptions mk2_10_11_centred_model_distance.
+Print Assumptions mk2_10_11_centred_model_bad_ratio.
+Print Assumptions mk2_10_11_graph_measure_comparison.
+Print Assumptions mk2_10_11_vertical_error_bound.
+Print Assumptions mk2_10_11_dyadic_error_density.
+
+From MK2 Require Import DecayApproximationSetup DecayComparisonFrame DecayComparisonHeightExcess.
+Print Assumptions mk2_9_10_restricted_approximation_setup.
+Print Assumptions mk2_9_7_closed_cylinder_enclosing_ball.
+Print Assumptions mk2_9_10_restricted_Xi_bound.
+Print Assumptions mk2_9_2_comparison_frame.
+Print Assumptions mk2_9_14_comparison_height_excess.
+
+From MK2 Require Import DecayStationaryApproximation DecayComparisonTiltScale.
+Print Assumptions mk2_9_10_setup_error_bounds.
+Print Assumptions mk2_9_10_stationary_approximation.
+Print Assumptions mk2_9_12_comparison_tilt_scale.
+Print Assumptions mk2_9_12_tau_upper.
+
+From MK2 Require Import DecayComparisonStationaryEnergy DecayComparisonPlaneGap.
+Print Assumptions mk2_9_12_stationary_comparison_gradient_energy.
+Print Assumptions mk2_9_14_tangent_gap_le_slope.
+
+From MK2 Require Import DecayComparisonAtScale.
+Print Assumptions mk2_9_12_9_13_stationary_comparison_at_scale.
+
+From MK2 Require Import DecaySheetCount DecaySheetTangent DecaySheetCarrier.
+Print Assumptions mk2_9_15_sheet_count_almost_everywhere.
+Print Assumptions mk2_9_15_sheet_tangent_inclusion.
+Print Assumptions mk2_9_15_sheet_tangent_agreement.
+Print Assumptions mk2_9_15_sheet_carrier_in_cylinder.
+
+From MK2 Require Import SetToFunctionPolynomialModel SetToFunctionLocalGraph SetToFunctionRadiusError
+  SetToFunctionApproximation SetToFunction.
+Print Assumptions mk2_10_11_polynomial_model_coordinates.
+Print Assumptions mk2_10_11_regraph_and_taylor.
+Print Assumptions mk2_10_11_radius_error_estimate.
+Print Assumptions mk2_10_11_approximate_polynomial_from_radius_estimate.
+Print Assumptions mk2_10_11_from_sets_to_functions.
+
+From MK2 Require Import SetToFunctionTangent.
+Print Assumptions mk2_10_11_approximate_differentiability_from_set.
+
+From MK2 Require Import DecaySheetFibreMultiplicity DecaySheetRectifiability.
+Print Assumptions mk2_9_15_sheet_fibre_multiplicity.
+Print Assumptions mk2_9_15_sheet_rectifiable_over.
+Print Assumptions mk2_9_15_sheet_null_base.
+
+From MK2 Require Import DecaySheetCanonicalCarrier DecaySheetUnion.
+Print Assumptions mk2_9_15_canonical_sheet_carrier.
+Print Assumptions mk2_9_15_sheet_carrier_is_union.
+Print Assumptions mk2_9_15_sheet_carrier_null_deficit.
+Print Assumptions mk2_9_15_sheet_carrier_above_null.
+
+From MK2 Require Import DecayComparisonTiltNorms DecayComparisonCylinderTilt
+  DecayComparisonTiltSmall DecayComparisonHeightTiltScale.
+Print Assumptions mk2_9_14_tilt_compare_on_closed_cylinder.
+Print Assumptions mk2_9_14_local_comparison_tilt_small.
+Print Assumptions mk2_9_14_squared_geometric_tilt_bound.
+Print Assumptions mk2_9_14_geometric_height_tilt_scale.
+
+From MK2 Require Import DecayOmittedMass.
+Print Assumptions mk2_9_16_holes_and_omitted_mass.
+Print Assumptions mk2_9_16_holes_and_omitted_mass_at_scale.
+
+From MK2 Require Import DecayComparisonTiltDistance DecayComparisonHeightTiltIntegral.
+Print Assumptions mk2_9_14_tilt_gap_to_distance.
+Print Assumptions mk2_9_14_height_controls_graph_tilt_integral.
+
+From MK2 Require Import ComparisonChartTransverse ComparisonSmoothChart ComparisonSmoothFiniteChart
+  ComparisonSmoothChartUnion ComparisonDyadicJetLimits.
+Print Assumptions mk2_10_13_chart_tangent_transversality.
+Print Assumptions mk2_10_13_smooth_cover_in_chart.
+Print Assumptions mk2_10_13_finite_smooth_chart_cover.
+Print Assumptions mk2_10_13_join_smooth_chart_covers.
+Print Assumptions mk2_10_13_smooth_cover_carries_measure.
+Print Assumptions mk2_10_13_comparison_dyadic_jet_limit.
+
+From MK2 Require Import DecayComparisonGeometricTilt.
+Print Assumptions mk2_9_14_geometric_tilt_on_half_cylinder.
+
+From MK2 Require Import DecaySheetMultiplicityIntegral DecaySheetVarifoldLift
+  DecaySheetSelection DecaySheetComparison.
+Print Assumptions mk2_9_15_sheet_series_dominated.
+Print Assumptions mk2_9_15_sheet_series_weight_agrees.
+Print Assumptions mk2_9_15_choose_differentiable_sheets.
+Print Assumptions mk2_9_15_sheet_comparison_on_good_fibres.
+
+From MK2 Require Import DecaySheetAtScale DecaySheetRestrictedComparison DecaySheetCanonicalComparison.
+Print Assumptions mk2_9_15_varifold_of_canonical_sheets.
+Print Assumptions mk2_9_15_restricted_carrier_comparison.
+Print Assumptions mk2_9_15_canonical_comparison_over_base.
+
+From MK2 Require Import DecaySheetRemainder DecaySheetRemainderAtScale.
+Print Assumptions mk2_9_15_omitted_weight_on_measurable_sets.
+Print Assumptions mk2_9_15_sheet_omitted_weight.
+
+From MK2 Require Import DecayOmittedMassGeometry.
+Print Assumptions mk2_9_16_holes_and_omitted_mass_from_comparison_graph.
+Print Assumptions mk2_9_16_canonical_omitted_mass.
+Print Assumptions mk2_9_16_canonical_omitted_mass_compact_cut.
+
+From MK2 Require Import ComparisonSheetCarrierMass ComparisonSheetTangent.
+Print Assumptions mk2_9_3_sheet_carrier_mass_bound.
+Print Assumptions mk2_9_3_comparison_tangent_of_sheet.
+
+From MK2 Require Import ComparisonAdaptedProjections ComparisonLocalProjectionInverse ComparisonDyadicRemainder.
+Print Assumptions mk2_adapted_projection_pair_exists.
+Print Assumptions mk2_10_13_local_projection_inverse.
+Print Assumptions mk2_10_13_comparison_dyadic_highest_bound.
+Print Assumptions mk2_10_13_comparison_dyadic_scale_choice.
+
+From MK2 Require Import ComparisonSheetSlope DecayGradientOutsideGood.
+Print Assumptions mk2_9_3_comparison_sheet_slope.
+Print Assumptions mk2_9_3_affine_operator_slope.
+Print Assumptions mk2_9_17_gradient_error_outside_good.
+
+From MK2 Require Import ComparisonSheetCarrier ComparisonSheetTiltThreshold ComparisonDerivativeTilt.
+Print Assumptions mk2_9_3_carrier_measurable_and_rectifiable.
+Print Assumptions mk2_9_3_affine_tilt_threshold.
+Print Assumptions mk2_9_4_comparison_derivative_bounds.
+
+From MK2 Require Import ComparisonMultiplePointTranslation ComparisonDerivativeIdentities ComparisonSheetTiltPointwise.
+Print Assumptions mk2_9_3_translated_affine_model.
+Print Assumptions mk2_9_4_average_of_translated_multiple_point.
+Print Assumptions mk2_9_4_distance_to_comparison_height.
+Print Assumptions mk2_9_3_sheet_sum_and_fibre_tilt.
+
+From MK2 Require Import DecayComparisonHeightTiltCylinder.
+Print Assumptions mk2_9_14_height_controls_cylinder_graph_tilt.
+
+From MK2 Require Import DecayGradientErrorsAssembly.
+Print Assumptions mk2_9_17_gradient_errors_sum.
+
+From MK2 Require Import ComparisonSheetCarrierTangents ComparisonMultiplePointCarrier
+  ComparisonSheetAffine ComparisonSheetDifferentialAgreement.
+Print Assumptions mk2_9_3_local_carrier_tangent_planes.
+Print Assumptions mk2_9_3_local_carrier_rectifiable.
+Print Assumptions mk2_9_3_local_carrier_tangent_of_sheet.
+Print Assumptions mk2_9_3_multiple_point_carrier_geometry.
+Print Assumptions mk2_9_3_active_sheet_affine_model.
+Print Assumptions mk2_9_3_sheet_extension_differential_agrees.
+
+From MK2 Require Import ComparisonDistributionIntegral ComparisonProjectedIntegral.
+Print Assumptions mk2_9_4_integral_of_superlevel_masses.
+Print Assumptions mk2_9_4_integral_comparison_from_superlevels.
+Print Assumptions mk2_9_4_projected_moment_comparison.
+
+From MK2 Require Import ComparisonDerivativeSuperlevels ComparisonVarifoldMoment.
+Print Assumptions mk2_9_4_comparison_derivative_superlevels.
+Print Assumptions mk2_9_4_comparison_varifold_moment.
+
+From MK2 Require Import DecaySheetVerticalSupport DecaySheetVerticalIntegrand DecaySheetFirstVariationIntegral.
+Print Assumptions mk2_9_18_vertical_test_support_cylinder.
+Print Assumptions mk2_9_18_vertical_test_plateau_on_carrier.
+Print Assumptions mk2_9_18_vertical_variation_integrand_bound.
+Print Assumptions mk2_9_18_sheet_first_variation_integral.
+
+From MK2 Require Import DecaySheetVerticalTest DecaySheetNormalCutoff DecaySheetAmbientTest
+  DecaySheetBundleRemainder DecaySheetResidualIntegral.
+Print Assumptions mk2_9_18_normal_cutoff_test.
+Print Assumptions mk2_9_18_normal_cutoff_exists.
+Print Assumptions mk2_9_18_ambient_vertical_test.
+Print Assumptions mk2_9_15_sheet_varifold_is_good_fibre_restriction.
+Print Assumptions mk2_9_18_residual_integral_bound.
+
+From MK2 Require Import DecaySheetSignedIntegralSum DecaySheetCompactIntegral
+  DecaySheetEquationDefect DecaySheetFlux DecaySheetVariationBound.
+Print Assumptions mk2_9_18_sheet_sum_signed_integral.
+Print Assumptions mk2_9_18_sum_compact_integral.
+Print Assumptions mk2_9_18_omitted_mass_bounds_test.
+Print Assumptions mk2_9_18_sheet_flux_eq_variation.
+Print Assumptions mk2_9_18_sum_sheet_variation_bound.
+Print Assumptions mk2_9_18_sum_sheet_variation_bound_of_supported_stationarity.
+Print Assumptions mk2_9_18_sheet_flux_integral.
+From MK2 Require Import DecaySheetLocalStationarity.
+Print Assumptions mk2_9_18_vertical_test_local_stationarity.
+From MK2 Require Import DecaySheetFluxSum.
+Print Assumptions mk2_9_18_integrated_sheet_flux_bound.
+Print Assumptions mk2_9_18_area_differential_of_operator_slope.
+
+From MK2 Require Import DecaySheetVariationNorm.
+Print Assumptions mk2_9_18_vertical_test_thin_support.
+Print Assumptions mk2_9_18_sum_sheet_variation_negative_norm.
+
+From MK2 Require Import ComparisonFibreTiltAlmostEverywhere.
+Print Assumptions mk2_9_3_actual_fibre_tilt.
+Print Assumptions mk2_9_3_projected_high_tilt.
+
+From MK2 Require Import DecaySheetTiltIntegral DecaySheetIntegralSum.
+Print Assumptions mk2_9_17_sheet_jacobian_ge_one.
+Print Assumptions mk2_9_17_sheet_integral_le_tilt.
+Print Assumptions mk2_9_17_sheet_sum_nonnegative_integral.
+
+From MK2 Require Import DecayGoodBaseGradient.
+Print Assumptions mk2_9_17_good_base_integral_bound.
+
+From MK2 Require Import DecayLocalComparisonExcess DecayLocalHeightTilt.
+Print Assumptions mk2_9_14_local_cylinder_tilt_agreement.
+Print Assumptions mk2_9_14_local_cylinder_height_agreement.
+Print Assumptions mk2_9_14_stationary_local_comparison_cut.
+Print Assumptions mk2_9_14_local_height_controls_comparison_tilt.
+
+From MK2 Require Import ComparisonDyadicTaylor ComparisonDyadicHeight ComparisonDyadicWitness.
+Print Assumptions mk2_10_13_comparison_dyadic_taylor.
+Print Assumptions mk2_10_13_comparison_dyadic_height.
+Print Assumptions mk2_10_13_comparison_dyadic_cylinder_point.
+
+From MK2 Require Import ComparisonDyadicPolynomial ComparisonDyadicCentreBridge ComparisonDyadicBadHeight.
+Print Assumptions mk2_10_13_comparison_jet_polynomial.
+Print Assumptions mk2_10_13_limit_comparison_jet_symmetry.
+Print Assumptions mk2_10_13_comparison_dyadic_centre_values.
+Print Assumptions mk2_10_13_comparison_bad_height_decay.
+
+From MK2 Require Import ComparisonDyadicCentre ComparisonDyadicCylinderMass ComparisonDyadicSetModel
+  ComparisonDyadicJetPolynomial ComparisonPolynomialCoordinates ComparisonDyadicGraphCoordinates
+  ComparisonDyadicPolynomialRegularity ComparisonSquaredHeightIntegral ComparisonDyadicPolynomialIntegral.
+Print Assumptions mk2_10_13_comparison_dyadic_centre_vanishes.
+Print Assumptions mk2_10_13_comparison_order_one_cylinder_mass.
+Print Assumptions mk2_10_13_comparison_approximate_set_model.
+Print Assumptions mk2_10_13_comparison_polynomial_from_dyadic_derivatives.
+Print Assumptions mk2_10_13_comparison_polynomial_linear_coordinates.
+Print Assumptions mk2_10_13_comparison_intrinsic_polynomial.
+Print Assumptions mk2_10_13_comparison_polynomial_regularity.
+Print Assumptions mk2_comparison_squared_height_subset_integral.
+Print Assumptions mk2_10_13_comparison_polynomial_height_integral.
+
+From MK2 Require Import ComparisonDyadicPoint ComparisonDyadicMassBound ComparisonDyadicInitialBound
+  ComparisonDyadicTranslation ComparisonDyadicDistance ComparisonDyadicAtPoint.
+From MK2 Require Import ComparisonDyadicInterpolationScale.
+From MK2 Require Import DecayNegativeNormRestriction DecayMeanComparisonAction DecayMeanComparisonEnergy.
+Print Assumptions mk2_9_23_extended_test_jet.
+Print Assumptions mk2_9_23_negative_norm_restriction.
+Print Assumptions mk2_9_23_area_action_restriction.
+Print Assumptions mk2_9_23_mean_comparison_energy.
+From MK2 Require Import ComparisonIntegralNorm ComparisonPolynomialSpace ComparisonPolynomialZero
+  ComparisonPolynomialIntegral ComparisonPolynomialJetBound ComparisonAffineIntegral
+  ComparisonTaylorPolynomialBound ComparisonTaylorRescale.
+Print Assumptions mk2_10_16_integral_norm_comparison.
+Print Assumptions mk2_10_16_polynomial_zero_on_unit_ball.
+Print Assumptions mk2_comparison_polynomial_lift.
+Print Assumptions mk2_comparison_polynomial_finite_basis.
+Print Assumptions mk2_10_16_comparison_polynomial_unit_ball_integrable.
+Print Assumptions mk2_10_16_polynomial_integral_comparison.
+Print Assumptions mk2_10_16_polynomial_differential_lone_bound.
+Print Assumptions mk2_10_16_comparison_affine_lone.
+Print Assumptions mk2_10_16_taylor_polynomial_unit_ball.
+Print Assumptions mk2_10_16_taylor_polynomial_rescale.
+From MK2 Require Import ComparisonTaylorIntegralEstimate ComparisonTaylorIntegralDecay
+  ComparisonDyadicDifferentialRescale ComparisonDyadicIntegralAtPoint.
+Print Assumptions mk2_10_16_taylor_integral_derivative_bound.
+Print Assumptions mk2_10_16_taylor_integral_decay.
+Print Assumptions mk2_10_16_dyadic_differential_rescale.
+Print Assumptions mk2_10_16_a_of_integral_bounds.
+From MK2 Require Import SupportDensityCarrier SupportDensityMeasure SupportDensityRectifiable SmoothSupportFromDecay.
+Print Assumptions mk2_10_7_integral_density_carrier.
+Print Assumptions mk2_10_7_integral_density_measure_comparison.
+Print Assumptions mk2_10_14_integral_density_carrier_rectifiable.
+Print Assumptions mk2_10_14_integral_density_carrier_locally_finite.
+Print Assumptions mk2_10_14_positive_codimension_of_approximate_differentiability.
+Print Assumptions mk2_10_13_comparison_interpolation_scale.
+
+From MK2 Require Import ComparisonChartLocalization ComparisonSmoothLocalCover ComparisonOrthogonalChart
+  ComparisonSmoothChartIntersection ComparisonSmoothManifoldCover ComparisonSmoothCover.
+Print Assumptions mk2_10_13_approximate_set_agrees_on_neighbourhood.
+Print Assumptions mk2_10_13_locally_finite_smooth_cover.
+Print Assumptions mk2_10_13_chart_adjoint_projection_pair.
+Print Assumptions mk2_10_13_lipschitz_graph_chart.
+Print Assumptions mk2_10_13_smooth_cover_chart_intersection.
+Print Assumptions mk2_10_13_smooth_cover_manifold_intersection.
+Print Assumptions mk2_10_13_finite_smooth_cover.
+Print Assumptions mk2_10_13_2.
+Print Assumptions mk2_10_13_2_measure.
+
+From MK2 Require Import ComparisonManuscriptStatements.
+Print Assumptions mk2_10_12_approximate_differentiability_from_set.
+Print Assumptions mk2_10_16_a_of_differentials.
+Print Assumptions mk2_10_16_b.
+Print Assumptions mk2_10_16_b_measure.
+
+From MK2 Require Import DecayMeanComparisonScaling.
+From MK2 Require Import DecayMeanComparison.
+Print Assumptions mk2_9_23_mean_comparison.
+Print Assumptions mk2_9_23_mean_comparison_at_threshold.
+Print Assumptions mk2_9_23_mean_comparison_on_nested_balls.
+Print Assumptions mk2_9_23_mean_comparison_of_dirichlet_pair.
+From MK2 Require Import DecayComparisonSobolevRestriction.
+Print Assumptions mk2_9_23_comparison_sobolev_restriction.
+Print Assumptions mk2_9_23_extended_test_gradient.
+From MK2 Require Import DecayHeightEstimate.
+Print Assumptions mk2_9_24_normalised_missing_base.
+Print Assumptions mk2_9_24_height_from_comparison_estimates.
+
+From MK2 Require Import DecayComparisonHessian DecayComparisonFamilyData DecayComparisonBoundaryData.
+From MK2 Require Import DecayComparisonGradientLipschitz.
+Print Assumptions mk2_9_23_comparison_gradient_lipschitz.
+Print Assumptions mk2_9_23_larger_solution_gradient_at_scale.
+From MK2 Require Import DecayComparisonRestriction.
+Print Assumptions mk2_9_23_restrict_smooth_comparison.
+From MK2 Require Import DecayMeanComparisonAtScale.
+Print Assumptions mk2_9_23_mean_comparison_at_scale.
+From MK2 Require Import DecayCommonComparisonFamily DecayCommonComparisonSlopes.
+Print Assumptions mk2_9_12_slopes_of_common_comparison_solution.
+From MK2 Require Import DecayCommonLargeHessian.
+Print Assumptions mk2_9_23_large_comparison_hessian_from_tilt.
+Print Assumptions mk2_9_23_comparison_solution_data.
+Print Assumptions mk2_9_23_common_area_comparison_data.
+Print Assumptions mk2_9_23_common_area_comparison_family.
+Print Assumptions mk2_9_23_common_area_comparison_family_with_derivatives.
+Print Assumptions mk2_9_23_comparison_hessian.
+Print Assumptions mk2_9_23_comparison_hessian_with_slots.
+Print Assumptions mk2_9_23_area_comparison_family_data.
+Print Assumptions mk2_9_23_area_comparison_family.
+Print Assumptions mk2_9_23_area_comparison_family_with_derivatives.
+Print Assumptions mk2_9_23_common_barycentre_gradient.
+Print Assumptions mk2_9_23_reuse_barycentre_gradient.
+From MK2 Require Import DecayMeanBarycentreAction DecayMeanComparisonStationaryFamily.
+Print Assumptions mk2_9_23_finite_barycentre_action.
+Print Assumptions mk2_9_23_stationary_mean_comparison.
+From MK2 Require Import DecayCommonComparisonAtScale.
+Print Assumptions mk2_9_12_common_comparison_at_scale.
+
+From MK2 Require Import DecayInterpolationExponents.
+Print Assumptions mk2_9_22_interpolation_exponents.
+
+From MK2 Require Import DecayIteration.
+Print Assumptions mk2_10_3_iterated_decay.
+Print Assumptions mk2_10_3_decay_exponent_value.
+Print Assumptions mk2_10_3_iterated_decay_of_contraction.
+Print Assumptions mk2_10_3_iterated_decay_with_supremum.
+
+From MK2 Require Import DecayJetLinearEquation.
+Print Assumptions mk2_10_5_averaged_hessian_equation.
+From MK2 Require Import DecayJetCoefficientBound.
+Print Assumptions mk2_10_5_averaged_hessian_difference.
+Print Assumptions mk2_10_5_scaled_holder_of_lipschitz.
+From MK2 Require Import DecayJetSmallness.
+Print Assumptions mk2_10_5_averaged_hessian_scaled_holder.
+From MK2 Require Import DecayJetRadiusLimits.
+Print Assumptions mk2_10_5_jet_limit_of_adjacent_scales.
+From MK2 Require Import DecayJetUniformBound DecayJetValueEstimate.
+Print Assumptions mk2_10_5_jet_bounded_of_adjacent_scales.
+Print Assumptions mk2_10_5_value_bound_from_square_integral.
+From MK2 Require Import DecayJetPowerRate DecayJetIntegralDifferential.
+Print Assumptions mk2_10_5_jet_power_rate.
+Print Assumptions mk2_10_5_average_differential.
+From MK2 Require Import DecayJetActualLimits.
+Print Assumptions mk2_10_5_actual_jet_limits.
+From MK2 Require Import DecayJetPairEnergy.
+Print Assumptions mk2_10_5_pair_energy_and_poincare.
+From MK2 Require Import DecayJetValueAtScale DecayJetJointRemainder.
+Print Assumptions mk2_10_5_value_at_scale.
+Print Assumptions mk2_10_5_average_of_jointly_smooth_differential.
+From MK2 Require Import DecayJetIntervalAverage.
+Print Assumptions mk2_10_5_unit_interval_average.
+From MK2 Require Import DecayJetOperatorAverage.
+Print Assumptions mk2_10_5_average_of_bounded_operators.
+From MK2 Require Import DecayJetSegmentRemainder.
+Print Assumptions mk2_10_5_hessian_segment_uniform_remainder.
+Print Assumptions mk2_10_5_hessian_segment_average_differential.
+From MK2 Require Import DecayJetDifference.
+Print Assumptions mk2_10_5_jet_difference_of_comparison_solutions.
+
+From MK2 Require Import DecayApproximateHeight DecayHeightMeasureDomination
+  DecayApproximateHeightIntegral DecayApproximateHeightOnCarrier DecayApproximateHeightRate.
+Print Assumptions mk2_10_7_vertical_height_from_graph_distance.
+Print Assumptions mk2_10_7_upper_integral_measure_domination.
+Print Assumptions mk2_10_7_vertical_height_integral.
+Print Assumptions mk2_10_7_vertical_height_on_carrier.
+Print Assumptions mk2_10_7_dyadic_height_rate.
+
+From MK2 Require Import DecayApproximateHeightFromBeta.
+Print Assumptions mk2_10_7_height_from_beta.
+Print Assumptions mk2_9_23_restrict_mean_comparison.
+Print Assumptions mk2_10_13_comparison_dyadic_point_at_origin.
+Print Assumptions mk2_10_13_comparison_ball_mass_bound.
+Print Assumptions mk2_10_13_comparison_initial_differential_bound.
+Print Assumptions mk2_10_13_comparison_cut_translation.
+Print Assumptions mk2_10_13_comparison_graph_distance_limsup.
+Print Assumptions mk2_10_13_comparison_dyadic_at_point.
+
+From MK2 Require Import DecayHessianAverageError DecayHessianRemainderIntegral DecayEquationDefectHoles
+  DecayEquationDefectAlgebra DecayEquationDefectTest DecayEquationDefectScale.
+From MK2 Require Import DecayBarycentreLinearisation DecayBarycentreBaseSplit.
+From MK2 Require Import DecayBarycentreCoefficientBounds DecayBarycentreDefectAtScale.
+Print Assumptions mk2_9_19_barycentre_coefficient_bounds.
+Print Assumptions mk2_9_19_barycentre_defect_of_good_base_identity.
+From MK2 Require Import DecayGoodFibreGradient.
+Print Assumptions mk2_9_19_good_base_gradient.
+From MK2 Require Import DecayGoodFibreMass.
+Print Assumptions mk2_9_19_total_good_base_sheet_mass.
+Print Assumptions mk2_9_19_sheet_integral_totals_are_finite.
+From MK2 Require Import DecayGoodFibrePointwise DecayGoodFibreBalance
+  DecayGoodFibreVariations DecaySheetQuadraticIntegral.
+Print Assumptions mk2_9_19_good_fibre_pointwise_sum.
+Print Assumptions mk2_9_19_integrated_good_fibre_balance.
+Print Assumptions mk2_9_19_good_base_sheet_variations.
+From MK2 Require Import DecayGoodFibreEquation DecaySheetRemainderFromHessian.
+Print Assumptions mk2_9_19_good_base_sheet_equation.
+From MK2 Require Import DecayGoodFibreBoundedEquation.
+Print Assumptions mk2_9_19_good_base_sheet_equation_of_bounded_gradients.
+Print Assumptions mk2_9_19_measurable_sheet_remainder.
+Print Assumptions mk2_9_19_sheet_quadratic_integral.
+Print Assumptions mk2_9_19_sheet_quadratic_sum.
+Print Assumptions mk2_9_19_barycentre_base_split.
+Print Assumptions mk2_9_19_barycentre_linearisation.
+From MK2 Require Import DecayBarycentreGradientLone.
+Print Assumptions mk2_9_19_gradient_lone_of_square.
+Print Assumptions mk2_9_19_averaged_hessian_remainder.
+Print Assumptions mk2_9_19_remainder_test_integral.
+Print Assumptions mk2_9_19_omitted_base_actions.
+Print Assumptions mk2_9_19_good_fibre_flux_identity.
+Print Assumptions mk2_9_19_equation_defect_test_bound.
+Print Assumptions mk2_9_19_scaled_equation_defect.
+
+From MK2 Require Import DecayFibreSignedIntegral.
+Print Assumptions mk2_9_19_integral_of_signed_fibre_actions.
+
+From MK2 Require Import DecaySheetUnitTest.
+Print Assumptions mk2_9_18_unit_test_operator_gradient.
+Print Assumptions mk2_9_18_modified_differential_is_area.
+
+From MK2 Require Import DecayCoincidenceFibre DecayCoincidence.
+Print Assumptions mk2_9_20_noncoincident_fibre.
+Print Assumptions mk2_9_20_coincidence_complement.
+
+From MK2 Require Import DecayRelativeHeightGraph DecayRelativeHeightEstimate.
+Print Assumptions mk2_9_21_relative_height_on_comparison_graph.
+Print Assumptions mk2_9_21_vertical_height_norm_bound.
+
+From MK2 Require Import DecayRelativeHeightCarrier DecayRelativeHeightMenne
+  DecayRelativeHeightScale DecayRelativeHeightFinal.
+Print Assumptions mk2_9_21_relative_height_carrier.
+Print Assumptions mk2_9_21_menne_height_on_approximation_fibres.
+Print Assumptions mk2_9_21_normalised_vertical_ltwo.
+Print Assumptions mk2_9_21_normalised_height_bound.
+
+From MK2 Require Import DecayRelativeHeightRestrictedCarrier DecayRelativeHeightPhi DecayRelativeHeight.
+Print Assumptions mk2_9_21_relative_height_restricted_carrier.
+Print Assumptions mk2_9_21_relative_height_phi.
+Print Assumptions mk2_9_21_relative_height_on_approximation.
+
+From MK2 Require Import DecayMatchingExtension DecayInterpolationCombine.
+From MK2 Require Import DecayCoincidenceMeasurable.
+Print Assumptions mk2_9_22_coincidence_measurable.
+From MK2 Require Import DecayMatchingExtensionDerivative.
+From MK2 Require Import DecayMatchingWeakGradient.
+Print Assumptions mk2_9_22_matching_extension_weak_gradient.
+From MK2 Require Import DecayMatchingGradientIntegral.
+Print Assumptions mk2_9_22_matching_gradient_integral.
+Print Assumptions mk2_9_22_matching_gradient_integral_almost.
+From MK2 Require Import DecayNormCompositionGradient.
+Print Assumptions mk2_9_22_gradient_length_of_norm.
+From MK2 Require Import DecayNormWeakGradient.
+Print Assumptions mk2_9_22_norm_weak_gradient.
+Print Assumptions mk2_9_22_norm_weak_gradient_ltwo.
+From MK2 Require Import DecayInterpolationBoundedRepresentative DecayMatchingNormTriangle
+  DecayInterpolationExponents DecayMatchingGradientScale.
+Print Assumptions mk2_9_22_bounded_lipschitz_representative.
+Print Assumptions mk2_9_22_closed_base_restriction.
+Print Assumptions mk2_9_22_matching_ltwo_triangle.
+Print Assumptions mk2_9_22_normalise_menne_interpolation.
+Print Assumptions mk2_9_22_normalised_matching_gradient.
+From MK2 Require Import DecayInterpolationMenne DecayMatchingExtensionInterpolation
+  DecayComparisonDifferenceInterpolation DecayMatchingGradientTransfer.
+Print Assumptions mk2_9_22_menne_scalar_ball.
+Print Assumptions mk2_9_22_menne_scalar_interpolation.
+Print Assumptions mk2_9_22_matching_extension_interpolation.
+Print Assumptions mk2_9_22_comparison_difference_interpolation.
+Print Assumptions mk2_9_22_matching_gradient_transfer.
+From MK2 Require Import DecayMatchingActualDifferential DecayMatchingDerivativeSlope DecayMatchingProjectedTilt DecayMatchingTiltMoment.
+Print Assumptions mk2_9_22_matching_actual_differential.
+Print Assumptions mk2_9_22_matching_gradient_le_affine_slope.
+Print Assumptions mk2_9_22_matching_projected_superlevels.
+Print Assumptions mk2_9_22_matching_tilt_moment.
+Print Assumptions mk2_9_22_matching_tilt_integral_on_good_base.
+From MK2 Require Import DecayMatchingCanonicalTiltEnergy DecayMatchingCylinderEnergy
+  DecayMatchingHeightLp DecayMatchingBaseBall.
+Print Assumptions mk2_9_22_canonical_matching_tilt_integral.
+Print Assumptions mk2_9_22_matching_gradient_cylinder_energy.
+Print Assumptions mk2_9_22_matching_height_ltwo.
+Print Assumptions mk2_9_22_base_ball_data.
+From MK2 Require Import DecayMatchingHeightData DecayComparisonDifferenceBounds DecayInterpolationHeightAtScale.
+Print Assumptions mk2_9_22_matching_height_data.
+Print Assumptions mk2_9_22_comparison_difference_gradient.
+Print Assumptions mk2_9_22_comparison_difference_mean.
+From MK2 Require Import DecayComparisonDifferenceRepresentative DecayComparisonDifferenceDirichlet.
+Print Assumptions mk2_9_22_comparison_difference_representative.
+Print Assumptions mk2_9_22_comparison_difference_dirichlet_data.
+Print Assumptions mk2_9_22_interpolation_height_at_scale.
+From MK2 Require Import DecayMatchingInterpolationOnGraphs.
+Print Assumptions mk2_9_22_interpolation_on_comparison_graphs.
+From MK2 Require Import DecayMatchingInterpolationDirichlet.
+Print Assumptions mk2_9_22_interpolation_from_dirichlet_solutions.
+From MK2 Require Import DecayDirichletBallData DecayDirichletComparisonAtScale DecayInterpolationComparisonPair.
+Print Assumptions mk2_9_22_dirichlet_ball_data.
+Print Assumptions mk2_9_22_comparison_lipschitz_from_derivative.
+Print Assumptions mk2_9_22_dirichlet_comparison_at_scale.
+Print Assumptions mk2_9_22_stationary_comparison_pair.
+From MK2 Require Import DecayMatchingComparisonProjector DecayMatchingLocalPsi DecayInterpolationLocalComparison
+  DecayInterpolationCanonicalGeometry DecayInterpolation.
+Print Assumptions mk2_9_22_twice_scale_comparison_projector.
+Print Assumptions mk2_9_22_local_psi_twice_scale.
+Print Assumptions mk2_9_22_interpolation_for_local_varifold.
+Print Assumptions mk2_9_22_geometry_of_canonical_approximation.
+Print Assumptions mk2_9_22_interpolation.
+Print Assumptions mk2_9_22_interpolation_of_comparison_pair.
+From MK2 Require Import DecayHeightNormalisation DecayHeightFromComparisonNorms DecayHeightGradientAtScales DecayHeightTiltAgreement.
+Print Assumptions mk2_9_24_normalised_square_root.
+Print Assumptions mk2_9_24_gradient_norm_of_energy.
+Print Assumptions mk2_9_24_height_from_comparison_norms.
+Print Assumptions mk2_9_24_comparison_gradient_and_action.
+Print Assumptions mk2_9_24_psi_of_same_tangent.
+From MK2 Require Import DecayCommonComparisonField DecayHeightLocalComparison DecayHeightCommonFamily.
+Print Assumptions mk2_9_17_comparison_field_of_dirichlet_solution.
+Print Assumptions mk2_9_24_vertical_height_from_comparisons.
+Print Assumptions mk2_9_24_height_of_common_family.
+Print Assumptions mk2_9_22_matching_extension_derivative.
+Print Assumptions mk2_9_22_matching_extension_derivative_bound.
+Print Assumptions mk2_9_22_matching_height_change.
+Print Assumptions mk2_9_22_matching_height_extension.
+Print Assumptions mk2_9_22_combine_interpolation_bounds.
+
+From MK2 Require Import DecayGoodFibreDefect DecaySheetFluxRestriction DecayDefectFromSheets.
+Print Assumptions mk2_9_19_good_base_defect_from_sheet_data.
+Print Assumptions mk2_9_19_restrict_sheet_flux.
+Print Assumptions mk2_9_19_scaled_defect_from_sheet_gradients.
+
+From MK2 Require Import DecayRestrictedSheetFluxSum.
+Print Assumptions mk2_9_19_restricted_unit_sheet_flux_sum.
+
+From MK2 Require Import DecaySheetChartGeometry DecaySheetAtScaleGeometry.
+Print Assumptions mk2_9_18_sheet_chart_geometry.
+Print Assumptions mk2_9_18_geometry_of_canonical_sheets.
+
+From MK2 Require Import DecayActualLipschitzGradient DecayGoodFibreRestriction DecaySheetEnergyFromTilt.
+Print Assumptions mk2_9_19_lipschitz_gradient_data.
+Print Assumptions mk2_9_19_restricted_good_base_gradient.
+Print Assumptions mk2_9_17_actual_sheet_energy_le_varifold_tilt.
+
+From MK2 Require Import DecayCanonicalSheetFluxGeometry DecayOpenSheetCut DecayFiniteGradientEnergy.
+Print Assumptions mk2_9_18_canonical_sheet_flux_point.
+Print Assumptions mk2_9_17_open_sheet_cut_tangent.
+Print Assumptions mk2_9_17_open_sheet_cut_varifold.
+Print Assumptions mk2_9_17_finite_gradient_energy.
+
+From MK2 Require Import DecayDefectCanonicalSheets.
+Print Assumptions mk2_9_19_defect_on_canonical_sheets.
+
+From MK2 Require Import DecaySheetEnergySeries DecayRestrictedSheetEnergies
+  DecayComparisonBarycentreSuperlevels DecayProjectedTiltRepresentative.
+Print Assumptions mk2_9_17_open_sheet_cut_domination.
+Print Assumptions mk2_9_17_sheet_energy_series_le_varifold_tilt.
+Print Assumptions mk2_9_17_restricted_sheet_energies.
+Print Assumptions mk2_9_4_comparison_barycentre_derivative_bound.
+Print Assumptions mk2_9_17_good_base_barycentre_superlevels.
+Print Assumptions mk2_9_17_projected_tilt_in_measurable_tangents.
+
+From MK2 Require Import DecayCanonicalBarycentreSuperlevels DecayFiniteNonnegativeIntegrals
+  DecayComparisonTiltIntegral DecayComparisonEnergyAcrossHoles.
+Print Assumptions mk2_9_17_canonical_barycentre_projected_superlevels.
+Print Assumptions mk2_9_17_finite_nonnegative_integral.
+Print Assumptions mk2_9_17_measurable_real_superlevels.
+Print Assumptions mk2_9_17_comparison_tilt_cylinder_integral.
+Print Assumptions mk2_9_17_comparison_energy_across_holes.
+Print Assumptions mk2_9_17_comparison_energy_on_ball.
+
+From MK2 Require Import DecayGoodBaseEnergies DecayCanonicalGoodBaseEnergy
+  DecayGradientCarrierComparison DecayComparisonTiltField.
+Print Assumptions mk2_9_17_good_base_energy_of_comparison.
+Print Assumptions mk2_9_17_canonical_good_base_energy.
+Print Assumptions mk2_9_17_gradient_carrier_comparison.
+Print Assumptions mk2_9_17_comparison_tilt_field.
+
+From MK2 Require Import DecayGradientErrorsAtScales.
+Print Assumptions mk2_9_17_gradient_errors_at_comparison_scales.
+
+From MK2 Require Import DecayDefectFromComparisonScales.
+Print Assumptions mk2_9_19_defect_from_comparison_scales.
+
+From MK2 Require Import DecayDefectLocalCut.
+Print Assumptions mk2_9_19_local_defect_cut.
+Print Assumptions mk2_9_19_carrier_densities_agree.
+Print Assumptions mk2_9_19_good_base_weight_agreement.
+Print Assumptions mk2_9_19_canonical_fibre_weight_agreement.
+
+From MK2 Require Import DecayDefectTransportInputs.
+Print Assumptions mk2_9_19_transport_omitted_mass.
+
+From MK2 Require Import DecayComparisonDifferentialField.
+Print Assumptions mk2_9_17_comparison_differential_field.
+
+From MK2 Require Import DecayComparisonPlaneIdentification.
+Print Assumptions mk2_9_13_comparison_graph_tangent_range.
+Print Assumptions mk2_9_14_comparison_uses_same_tangent_projector.
+Print Assumptions mk2_9_14_local_comparison_tilt_from_differentials.
+Print Assumptions mk2_9_17_comparison_plane_is_tangent.
+
+From MK2 Require Import DecayComparisonExcessFamily DecayHeightRelativeComparison
+  DecayHeightSheetDefect DecayHeightCutTilt DecayHeightDefectCut.
+Print Assumptions mk2_9_11_tangent_field_of_comparison_family.
+Print Assumptions mk2_9_11_comparison_tilt_supremum_bounds.
+Print Assumptions mk2_9_24_relative_height_of_comparison.
+Print Assumptions mk2_9_24_canonical_energy_and_defect.
+Print Assumptions mk2_9_24_cut_comparison_tilt.
+Print Assumptions mk2_9_24_comparison_field_squared_tilt.
+Print Assumptions mk2_9_24_energy_and_defect_of_local_cut.
+
+From MK2 Require Import DecayHeightOmittedMass DecayComparisonExcessSupremum.
+Print Assumptions mk2_9_24_omitted_mass_from_same_tilt.
+From MK2 Require Import DecayVerticalHeight.
+Print Assumptions mk2_9_24_vertical_height.
+Print Assumptions mk2_9_25_bounds_on_comparison_suprema.
+
+From MK2 Require Import DecayCommonComparisonDerivatives DecayCommonComparisonGraph.
+Print Assumptions mk2_9_12_common_comparison_derivative_bounds.
+Print Assumptions mk2_9_13_cutoff_graph_of_common_solution.
+
+From MK2 Require Import DecayComparisonExcessAtScale.
+Print Assumptions mk2_9_14_excesses_of_cutoff_comparison.
+
+From MK2 Require Import DecayDefectLocalCut.
+Print Assumptions mk2_9_10_open_ball_restriction.
+Print Assumptions mk2_9_19_finite_open_defect_cut.
+
+From MK2 Require Import DecayBetaRestriction.
+Print Assumptions mk2_9_25_beta_open_restriction.
+
+From MK2 Require Import DecayOpenBallTilt.
+Print Assumptions mk2_9_7_uniform_open_ball_tilt.
+
+From MK2 Require Import DecayGoodPointScale DecaySetupTolerances.
+Print Assumptions mk2_9_6_centered_setup_scale.
+Print Assumptions mk2_9_2_cutoff_slope_tolerance.
+Print Assumptions mk2_9_2_positive_tilt_and_height_tolerances.
+
+From MK2 Require Import DecayInComparisonSetup.
+Print Assumptions mk2_9_25_decay_in_comparison_setup.
+
+From MK2 Require Import DecayLocalGoodPoints.
+
+Print Assumptions mk2_9_6_local_good_points.
+
+From MK2 Require Import DecayRestrictedPointBounds.
+
+Print Assumptions mk2_9_7_restricted_point_bounds.
+
+From MK2 Require Import Decay.
+
+Print Assumptions mk2_9_25_decay.
+
+From MK2 Require Import DecayJetFirstForPair.
+Print Assumptions mk2_10_5_first_estimate_for_comparison_pair.
+
+From MK2 Require Import DecayJetDifferentiatedAverage.
+Print Assumptions mk2_10_5_differentiated_scalar_average.
+
+From MK2 Require Import DecayJetComparisonCoefficient.
+Print Assumptions mk2_10_5_coefficients_for_comparison_pair.
+
+From MK2 Require Import DecayJetHigherForPair.
+Print Assumptions mk2_10_5_higher_estimate_for_comparison_pair.
+
+From MK2 Require Import DecayJetValueForPair.
+Print Assumptions mk2_10_5_value_estimate_for_comparison_pair.
+
+From MK2 Require Import DecayJetPolynomial.
+Print Assumptions mk2_10_5_polynomial_of_limiting_jets.
+
+From MK2 Require Import DecayJetCentered.
+Print Assumptions mk2_10_5_at_centered_good_point.
+
+From MK2 Require Import DecayJetCentered.
+Print Assumptions mk2_10_5_with_comparison_geometry.
+
+From MK2 Require Import DecayApproximateContraction.
+Print Assumptions mk2_10_7_decay_contraction_exponent.
+
+From MK2 Require Import DecayApproximateHeightAtScale.
+Print Assumptions mk2_10_7_actual_comparison_height.
+
+From MK2 Require Import DecayApproximateDyadic.
+Print Assumptions mk2_10_7_dyadic_comparisons.
+
+From MK2 Require Import DecayApproximateAtGoodPoint.
+Print Assumptions mk2_10_7_at_good_point.
+
+From MK2 Require Import DecayApproximateCarrierTangent.
+Print Assumptions mk2_10_7_carrier_has_first_model.
+
+From MK2 Require Import DecayApproximateDifferentiability.
+Print Assumptions mk2_10_7_decay_yields_approximate_differentiability.
+
+From MK2 Require Import SetToFunctionHolderTangent.
+Print Assumptions mk2_10_12_holder_approximate_differentiability_from_set.
+From MK2 Require Import ComparisonHolderCover.
+Print Assumptions mk2_10_8_holder_cover.
+From MK2 Require Import DecayCarrierApproximation.
+Print Assumptions mk2_10_7_density_carrier_santilli_models.
+From MK2 Require Import OneDimensionalSupport.
+Print Assumptions mk2_10_8_one_dimensional_straight_arc_cover.
+From MK2 Require Import FiniteSupportRectifiability.
+Print Assumptions mk2_10_8_stationary_integral_finite_rectifiability.
+From MK2 Require Import FiniteSupportRectifiability.
+Print Assumptions mk2_10_8_stationary_integral_countable_finite_class.
+
+From MK2 Require Import SmoothSupportRectifiability.
+Print Assumptions mk2_10_14_stationary_integral_smooth_rectifiability.
+
+From MK2 Require Import MainTheorem.
+Print Assumptions mk2_1_1.

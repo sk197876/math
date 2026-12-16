@@ -1,0 +1,20 @@
+%% proof: 9.23
+%% decls: MK2.DecayMeanComparisonStationaryFamily :: mk2_9_23_stationary_mean_comparison, MK2.DecayMeanComparisonAtScale :: mk2_9_23_mean_comparison_at_scale
+The theorem~\ref{@mk2_9_23_mean_comparison_at_scale@} proves (1) and~(2) for given maps $v_\rho$
+and~$v_{2^7s}$. The map $v_\rho$ enters only through the energy comparison~7.6(3), and $v_{2^7s}$
+through the bound on~$\uD^2 v_{2^7s}$ furnished by~9.12(1), a hypothesis. The Lipschitz bound
+for $\uD v_{2^7s}$ on the small ball is derived from it in
+`mk2_9_23_larger_solution_gradient_at_scale`. The estimate~(3) and the application
+of~\ref{@mk2_6_14_lone_nonlinear_comparison@} with $a = 0$ and $\Theta = 1$ follow the manuscript
+(`mk2_9_23_mean_comparison_energy`, `mk2_9_23_mean_comparison_at_threshold`). The passage to the
+smaller ball, both for the restriction of the comparison maps and for the nonincrease of the negative
+norm, is `mk2_9_23_negative_norm_restriction` with `mk2_9_23_restrict_mean_comparison`. The constant
+is the one of the manuscript.
+
+The theorem~\ref{@mk2_9_23_stationary_mean_comparison@} produces the integrand and, for the
+given~$g$, one family of comparison solutions
+(`mk2_9_23_common_area_comparison_family_with_derivatives`); its members at $2^5\rho$ and~$2^{12}s$
+are $v_\rho$ and~$v_{2^7s}$. The bound on~$\uD^2 v_{2^7s}$ comes from the slopes
+of~\cite[9.12]{Kolasinski2026hor} in `mk2_9_23_large_comparison_hessian_from_tilt`. In addition, the
+existence of~$L_G(g)$ with finite negative norm on $\oball 0{2^6s}$ is proved there
+(`mk2_9_23_finite_barycentre_action`).

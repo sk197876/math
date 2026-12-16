@@ -1,0 +1,19 @@
+%% proof: 10.7
+%% decls: MK2.DecayApproximateContraction :: mk2_10_7_decay_contraction_exponent, MK2.DecayApproximateDifferentiability :: mk2_10_7_decay_yields_approximate_differentiability
+The theorem~\ref{@mk2_10_7_decay_contraction_exponent@} computes $\alpha_\kappa = k + 2$ for
+$\kappa = 2^{-20(k+2)}$. The theorem~\ref{@mk2_10_7_decay_yields_approximate_differentiability@}
+follows the manuscript: it restricts to the good points of~9.6 by~\ref{@mk2_9_6_local_good_points@}
+and translates the varifold to the origin. The set~$A$ is a Borel carrier of~$\|V\|$ by~\cite[3.5(1)(c)]{Allard1972}
+(`mk2_10_7_integral_density_carrier`), and~(1) is `mk2_10_7_integral_density_measure_comparison`.
+
+The agreement $\ap \Tan(A,a) = \Tan^d(\|V\|,a)$ follows the manuscript. By~(1) and the directional
+criterion of~\cite[3.2.16]{Federer1969}, the approximate tangent cone of $\HM^d \restrict A$ is
+contained in that of~$\|V\|$ (`mk2_10_7_tangent_measure_comparison`). At almost all points both are
+$d$~dimensional planes, so they agree. The approximate
+differentiability of order one, by~\cite[Remark~3.16]{Santilli2019d} formalised in the Santilli2019d
+subproject, is `mk2_10_7_carrier_has_first_model`. At the translated point, `mk2_10_7_at_good_point`
+uses the jets of~\cite[10.5]{Kolasinski2026hor} with $J = k + 2$, in the form
+`mk2_10_5_with_comparison_geometry`. The height bound
+from~9.13(4) is `mk2_10_7_actual_comparison_height`. The application of~10.16(a) to the dyadic
+sequence of comparison maps, after translating the integrals back to the original carrier, is
+`mk2_10_7_dyadic_comparisons`.

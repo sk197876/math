@@ -1,0 +1,60 @@
+%% key: MK2.IntrinsicDistanceCarmo :: mk2_intrinsic_distance_carmo
+%% item: Remark 3.7
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_intrinsic_distance_carmo@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$
+    and~$m$. Suppose $M$ is an~$m$~dimensional submanifold of~$\R^n$ of class~$1$ in the sense
+    of~\cite[3.1.19]{Federer1969}, $x, y \in \R^n$, and let $\varrho$ be the intrinsic metric
+    on~$M$ of~\ref{@mk2_intrinsic_distance@}. Then $\varrho(x,y)$ is the infimum, in the extended
+    real numbers, of the numbers $\int_a^b |\gamma'(t)| \ud \LM^1 \, t$ corresponding to real
+    numbers $a < b$ and functions $\gamma : \R \to \R^n$ such that $\gamma(t) \in M$ for $a \le t
+    \le b$, $\gamma(a) = x$, $\gamma(b) = y$, and there are $a = t_0 < t_1 < \cdots < t_j = b$
+    for which $\gamma$ is of class~$1$ on a~neighbourhood of $\{ t : t_{i-1} \le t \le t_i \}$
+    for $i = 1, \ldots, j$; this infimum is the distance of~\cite[Chap.~7, 2.4]{Carmo1992} with
+    the pieces read as curves of class~$1$.
+
+    The other declarations of the item state the following, for $M$ as above. The
+    theorem~\ref{@mk2_intrinsic_distance_finite@}: if $M$ is connected and $x, y \in M$, then
+    $\varrho(x,y) < \infty$. The theorem~\ref{@mk2_intrinsic_distance_neighbourhoods@}: if $x \in
+    M$ and $P \subseteq \R^n$, then there is $r > 0$ with $M \cap \{ y : \varrho(x,y) < r \}
+    \subseteq P$ if and only if there is $r > 0$ with $M \cap \oball xr \subseteq P$. The
+    theorem~\ref{@mk2_intrinsic_distance_class_oneE@}: if $x, y \in \R^n$, then $\varrho(x,y)$
+    equals the infimum of~\ref{@mk2_intrinsic_distance@} restricted to the curves~$\gamma$ which
+    are of class~$1$ on a~neighbourhood of $\{ t : a \le t \le b \}$
+    (`mk2_intrinsic_distance_class_one`).
+\end{miniremark}
+
+\begin{miniremark}
+    The remark~\cite[3.7]{Kolasinski2026hor} asserts that the intrinsic metric induces on~$M$ the
+    topology inherited from~$\R^n$, that the infimum is the same over curves of class~$1$, and
+    that the definition agrees with~\cite[Chap.~7, 2.4]{Carmo1992}. The Rocq statements differ
+    from it in the following respects.
+
+    The topology is compared through neighbourhoods:
+    \ref{@mk2_intrinsic_distance_neighbourhoods@} states that at each point of~$M$ the intrinsic
+    balls and the Euclidean balls, intersected with~$M$, generate the same neighbourhoods, which
+    is equivalent to the equality of the two topologies on~$M$. The infimum over curves of
+    class~$1$ is~\ref{@mk2_intrinsic_distance_class_oneE@} and the agreement with do~Carmo
+    is~\ref{@mk2_intrinsic_distance_carmo@}. The theorem~\ref{@mk2_intrinsic_distance_finite@},
+    the finiteness of~$\varrho$ on a~connected~$M$, is presupposed by the word ``metric''
+    in~\cite[3.6]{Kolasinski2026hor}; the other laws of a~metric are proved as
+    `mk2_intrinsic_distance_self`, `mk2_intrinsic_distance_symmetric` and
+    `mk2_intrinsic_distance_triangle`, outside the account.
+
+    Connectedness of~$M$ is assumed only for the finiteness; the other three statements hold for
+    every submanifold of class~$1$, and the last two for all points of~$\R^n$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The intrinsic metric is a~function on $\R^n \times \R^n$ with values in the extended real
+    numbers; it is $\infty$ at $(x,y)$ when no admissible curve joins $x$ to~$y$ in~$M$, in
+    particular when $x \notin M$ or $y \notin M$. The curves are total functions on~$\R$, of which
+    only the values on the parameter interval, or near it, matter. The lengths in the infimum of
+    do~Carmo are `riemannian_curve_cost` for the constant Euclidean inner product, an~upper
+    integral as in~\ref{@mk2_intrinsic_distance@}; the partition into pieces is
+    `carmo_piecewise_curve` with the regularity `carmo_class_one_piece` of the pieces. The submanifolds are those of
+    `is_euclidean_submanifold`, defined by the charts of~\cite[3.1.19(1)]{Federer1969}, and
+    connectedness is that of MathComp in~$\R^n$.
+\end{miniremark}

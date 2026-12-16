@@ -1,0 +1,21 @@
+%% proof: 4.7
+%% decls: MK2.HeightTestVectorEstimate :: mk2_4_7_height_test_vector_estimate
+The formula of~\cite[4.4]{Kolasinski2026hor} and the series of~\cite[4.5]{Kolasinski2026hor} enter
+through~\ref{@mk2_4_5_normal_displacement_inverse_series@}, which also gives $\| \gamma(x) \| \leq
+\kappa_M |\alpha(x)|$; the product rule for $g$ is `mk2_height_test_vector_differential`. Together
+they give~(3), with the sum of the series written as $\beta(x)^{-1} \circ \gamma(x)$. The
+symmetry~(1) is `mk2_height_shape_pairing`, the eigenbasis is `mk2_height_shape_tangent_eigenbasis`,
+and~(2) is `mk2_height_shape_power_trace_bound`. The geometric series over $j \geq 2$, summed tacitly in the
+manuscript, is handled by `mk2_height_shape_trace_series_tail`, which bounds $| \project S \bullet ( \beta(x)^{-1} \circ \gamma(x) -
+\gamma(x) ) |$ by $d \kappa_M^2 |\alpha(x)|^2 / (1 - \kappa_M |\alpha(x)|)$, using the convergence
+of the series.
+
+The identity $\project S \alpha(x) = ( \project S - \tau(\npp{M}(x)) ) \alpha(x)$ comes from
+$\tau(\npp{M}(x)) \alpha(x) = 0$ (`mk2_submanifold_normal_pairing`). The first inequality of~(4)
+uses~\cite[8.9(2)(3)]{Allard1972} from the Allard library and the comparison of the operator norm
+with the norm associated with~$\bullet$. For $\gamma(x) \bullet \tau(\npp{M}(x))$ the proof uses
+the trace property of the mean curvature of~\cite[2.5(2)]{Allard1972}, which gives $\gamma(x)
+\bullet \tau(\npp{M}(x)) = \mathbf h(M,\npp{M}(x)) \bullet \alpha(x)$; the bound $| \gamma(x)
+\bullet (\project S - \tau(\npp{M}(x))) | \leq n \| \gamma(x) \| \cdot \| \project S -
+\tau(\npp{M}(x)) \|$ is `mk2_height_trace_operator_bound`. The final combination, including
+$\varphi(x)^2 \leq |\varphi(x)| \leq 1$, is the real inequality `mk2_height_pointwise_algebra`.

@@ -1,0 +1,3 @@
+From Simon1997 Require Import BallCover BallAbsorption.
+Print Assumptions simon_4_uniform_ball_cover.
+Print Assumptions simon_4_ball_half_absorption.

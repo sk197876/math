@@ -1,0 +1,873 @@
+
+@@ OpenAI2026aer.ExcessBandChoice :: aer_excess_band_choice
+> Theorem aer_excess_band_choice Q
+The choice of the bands in the proof of~\cite[Lemma~5.5]{OpenAI2026aer}: for all sufficiently
+large~$T$ there are bands with the spacing~\cite[(5.27)]{OpenAI2026aer}, in the form
+`aer_band_spacing`. The threshold depends only on $Q$, $c$, $\varepsilon$ and~$N$; in particular
+the bands are fixed before a~contact is chosen. The number~$Q$ is one less than the count~$Q$ of
+the manuscript, $F_j$ denotes the rate `aer_signed_rate` of~\cite[(3.1)]{OpenAI2026aer}, and
+\rc{pow} is the power with real exponent `real_power`. The section fixes a~nonnegative integer~$N$
+and a~number~$\varepsilon$.
+
+> (c : R) :
+The number~$c$ is an~upper bound for the exponents~$d$ of the losses $\exp(d\,b(y))$ controlled by
+`aer_band_spacing`. It corresponds to the product of the loss exponent~$C_*$
+of~\cite[Lemma~5.5]{OpenAI2026aer} and the constant in $S_1 = \exp(Cb)$.
+
+> 0 < eps ->
+The exponent~$\varepsilon$, which corresponds to~$\varepsilon_0$
+of~\cite[Lemma~5.5]{OpenAI2026aer}, is positive.
+
+> exists T0, 1 < T0 /\ forall T, T0 <= T ->
+There is $T_0 > 1$ such that, for every $T \ge T_0$, the following holds.
+
+> exists B, aer_band_spacing Q T c (eps/2) B /\
+> (Q.+1 = 1%N -> (F Q.+1 T)^+N <= pow (B 0%N) eps).
+There is a~function~$B$ on the nonnegative integers whose values $B_0, \ldots, B_Q$ are the left
+endpoints of $Q + 1$ bands satisfying `aer_band_spacing` with the exponent $\varepsilon/2$. If $Q =
+0$, that is if the count is one, moreover $F_1(T)^N \le B_0^{\varepsilon}$.
+
+@@ OpenAI2026aer.ExcessBands :: aer_excess_bands
+> Theorem aer_excess_bands :
+The traversal assertion of~\cite[Lemma~5.5]{OpenAI2026aer} in an~abstract form: a~contact path
+which starts in an~admissible state traverses one of the bands $[B_i, 2B_i]$, and the estimates of
+`aer_excess_path` hold on the traversal and before it. Time is $t = \log s$. The section fixes the
+number~$Q$, one less than the count of the manuscript, numbers $T$, $H$, $\varepsilon$, $C$, $d$,
+a~nonnegative integer~$N$, and bands $B_0, \ldots, B_Q$ satisfying `aer_band_spacing` with the loss
+bound $4^Q H$ and the exponent $\varepsilon/2$; further $x = F_{Q+1}(T)$, $a_0 = x^2$, \rc{cap} is
+`aer_excess_band_cap`, and $b$ is `aer_separation_scale`~$Q$. On the path $v \le t \le e$ the
+function~$I$ is a~run of the envelope of the signed mass~$A$ (`aer_excess_run` with initial
+time~$v$, top time~$z$, exponent~$10$ and room~$x$), the level is $a(t) = 2t - \log I(t)$, and the
+functions $A$, $Z$, $dA$, $f$, $D$, $Y$, $R_0$, $J$ form a~bank `aer_excess_balance` on $[u,z]$
+with coefficient~$Q_0$ and $u \le v$; here $f$ is the derivative of~$Z$, $D$ the tilt, $Y$ the
+reference charge and~$R_0$ the radial term. The hypotheses require $|f| \le L_1 I$, $J \le \min
+\{ a^{-20} I, I/4 \}$, that $a$ and $f/I$ be Lipschitz with constant~$L_1$, $A \le C_0(D + Y) +
+a^{-20} I$, and numerical conditions such as $3C + 2d \le H$, $2 \le x$ and $64 \le a_0$. Further,
+a~moment $U(V,t) \ge 0$ is given for every list~$V$ of at most $Q + 1$ distinct wells in a~metric
+space~$X$, together with the configuration lists \rc{lists t} $\subseteq X$, which correspond to the
+majority lists~$\mathcal A_s$. The hypotheses \rc{transport}, \rc{overlap} and \rc{covered} are the merger
+inequality $U_{\mathrm{new}} \le C(U + g^2)$, the matching of the lists at nearby times, and the
+representation of the lists by the wells when $U(V,t) \le 2pI(t)$, all from the proof
+of~\cite[Proposition~5.4]{OpenAI2026aer}. The hypothesis \rc{moment} supplies, for wells separated by
+$\exp(d\,b(2B_i))\,p\,I^{1/2}$ with $p \le B_i^{\varepsilon}$, a~transition tilt $0 \le H_0 \le D$
+satisfying~\cite[(5.18)]{OpenAI2026aer} and~\cite[(5.19)]{OpenAI2026aer} with the coefficient $k
+= (p - 1/a)^{-1}$ and, for several wells,~\cite[(5.20)]{OpenAI2026aer} with $c_0 (\log a)^2/a$ in
+place of $c_2 (\log a)^2/a$, all with the error $a^{-20} I$, together with the predicate \rc{ready}
+at the band.
+
+> (exists V p, [ /\ well V, state V p v & p <= cap 0%N ]) ->
+Suppose that at the initial time~$v$ there are a~list~$V$ of at least one and at most $Q + 1$
+wells and a~number $p \le \mathrm{cap}(0)$ such that `aer_excess_state` holds for $V$, $p$
+and~$v$: the wells are distinct and lie near the configuration list, the comparison
+`aer_excess_barrier` with the inverse coefficient $p - 1/a(v)$ holds, and $Z(v) \le a_0^{-20}
+I(v)$ if there are several wells. This is the initialisation of~\cite[Lemma~5.3]{OpenAI2026aer}.
+
+> exists i, (i <= Q)%N /\ a v <= B i/2 /\
+Then there is a~band index $i \le Q$ such that the initial level satisfies $a(v) \le B_i/2$, and
+
+> exists (m : bool) s t J0, [ /\ t <= e,
+> @aer_excess_path R m 20 v s t a0 (B i) 10 L1 C0 c0 Q0
+> a I A Z dA f D Y J0,
+> m = false -> forall y, s <= y <= t -> J0 y = 0 &
+> forall y, s <= y <= t -> ready (B i) y (J0 y) ].
+there are a~flag~$m$, times $s$ and~$t$ with $t \le e$, and a~function~$J_0$ such that $[s,t]$ is
+a~traversal of the band $[B_i, 2B_i]$ in the sense of `aer_excess_path`, with $m$ true when there
+are several wells, the exponent $P = 20$, the initial time~$v$, the exponent $K = 10$, the
+Lipschitz constant~$L_1$, the constants $C_0$, $c_0$, $Q_0$, the derivative $dZ = f$, and the
+transition tilt $H = J_0$. Moreover $J_0 = 0$ on $[s,t]$ if $m$ is false, that is with one well,
+and the predicate \rc{ready} holds for $B_i$, every $y \in [s,t]$ and~$J_0(y)$. The record does not
+mention the wells; it contains the estimates used in~\cite[Lemma~6.1]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ExcessChartCost :: aer_excess_chart_cost
+> Theorem aer_excess_chart_cost :
+An~elementary bound for the coefficients of the geometric errors in the curved height tests in the
+proof of~\cite[Proposition~5.4]{OpenAI2026aer}, which lead to~\cite[(5.18)]{OpenAI2026aer}: each
+coefficient is at most a~fixed multiple of $p + h$, which plays the role of $\gamma = l + \sup
+|z_{\mathrm{phys}}|$ of~\cite[(2.6)]{OpenAI2026aer}, and the multiple does not depend on the
+ratio of the two chart radii $l \le p$. The section fixes $m$, $n$, $k$ and~$C$. Here $c = \max
+\{ 4k, 1/2 + 2mk^3 + 3m^{1/2}k^2 \}$ is `aer_variation_constant` of the curved first variation,
+$\mathrm{frame}(w) = 2\max \{ w, 4w^2 \}$ is `aer_normal_frame_constant`, and $J(a) = \max \{ 1,
+2mak, 2(2n)^{1/2}a \}$ is `aer_normal_constant` of the normal test.
+
+> 0 <= k ->
+The curvature bound~$k$ is nonnegative.
+
+> 1 <= C ->
+The constant~$C$ is at least one.
+
+> exists K : R, 1 <= K /\
+There is $K \ge 1$ such that
+
+> forall l p h r w, 0 < l ->
+for all numbers $l$, $p$, $h$, $r$, $w$ with $0 < l$ the following holds.
+
+> l <= p ->
+The radius~$l$ is at most~$p$.
+
+> 0 <= r <= h ->
+The number~$r$ satisfies $0 \le r \le h$.
+
+> frame w * l <= frame k* p ->
+The frame constants satisfy $\mathrm{frame}(w)\,l \le \mathrm{frame}(k)\,p$.
+
+> let d := C*(k*(4* p)) in
+Set $d = 4Ckp$, a~bound for the deviation of the chart in `aer_gaussian_chart`.
+
+> let B := K*(p+h) in
+Set $B = K(p + h)$.
+
+> [ /\ 0 <= d <= B, c*(l+r) <= B, 8*frame w * l <= B,
+> 4*d+2*k*r <= B & J (frame w) * l <= B ].
+Then $0 \le d \le B$, $c(l + r) \le B$, $8\,\mathrm{frame}(w)\,l \le B$, $4d + 2kr \le B$ and
+$J(\mathrm{frame}(w))\,l \le B$.
+
+@@ OpenAI2026aer.ExcessChartFrame :: aer_excess_chart_projection
+> Theorem aer_excess_chart_projection y
+The normal frame of the chart composed with its adjoint is the orthogonal projection onto the
+normal space. This is used in the normal height test~\cite[(2.29)]{OpenAI2026aer} with the normal
+frame of~\cite[section~2.1]{OpenAI2026aer}. The section fixes a~submanifold~$S$ of~$\R^n$ of
+dimension~$m$ and class~$2$, sets $A$ and~$K$ in~$\R^m$, a~parametrisation $\psi : \R^m \to \R^n$,
+and maps $G(y) \in \Hom(\R^j, \R^n)$ for $y \in \R^m$ with derivative~$DG$. For $y \in A$ the
+map~$G(y)$ preserves inner products and its image is the normal cone $\Nor(S, \psi(y))$. The section
+also contains bounds for $DG$ and for the dilation~$T_0$ in terms of the numbers $l$, $k$, $p$,
+$w$.
+
+> (ay : A y)
+The point~$y$ belongs to~$A$.
+
+> (sy : S (psi y)) :
+The point $\psi(y)$ belongs to~$S$.
+
+> forall x, G y (adj (G y) x) =
+> (Id - (set_val (aer_tangent_plane surface sy) : Hom V V)) x.
+For every $x \in \R^n$, $G(y)(\transpose{G(y)}(x)) = x - \tau(x)$, where $\tau$ is the
+orthogonal projection of~$\R^n$ onto the tangent plane of~$S$ at~$\psi(y)$ (`aer_tangent_plane`,
+a~point of the Grassmannian). Thus $G(y) \circ \transpose{G(y)}$ is the orthogonal projection onto
+the normal space.
+
+@@ OpenAI2026aer.ExcessChoice :: aer_excess_choice
+> Theorem aer_excess_choice
+The choice of the parameters~\cite[(5.1)]{OpenAI2026aer} for large~$T$, together with the
+numerical comparisons required in~\cite[section~5.1]{OpenAI2026aer}: the strict continuation
+inequality at the top scale~$\rho$, the inequality $(C + 1)\eta \le e^{-F}$ stated
+after~\cite[(5.2)]{OpenAI2026aer}, and a~density threshold~$a$ for the exceptional set
+of~\cite[Lemma~5.1]{OpenAI2026aer} in the form `aer_lemma_5_1`. The section fixes the
+dimension~$m$ and numbers $k$, $B$, $v$, $J$, $N$, $c$; further $M = 2^m$, $K = M(1 + Mk^2)$, $l =
+16$ and $\mathrm{loss}(a) = 2 \cdot 64^m M a$. In the application `aer_signed_start` the
+number~$B$ is `aer_contact_ball_constant`, $v = \unitmeasure{m}$ is the volume of the unit ball,
+and $J$, $N$, $c$ are the constants of `aer_excess_chart_start`.
+
+> (q : nat) :
+The number~$q$ is the count, the integer~$Q$ of~\cite[(5.1)]{OpenAI2026aer}.
+
+> (0 < q)%N ->
+The count is positive.
+
+> 0 < B ->
+The number~$B$ is positive.
+
+> 0 < v ->
+The number~$v$ is positive.
+
+> 0 < c ->
+The number~$c$ is positive.
+
+> exists T0 : R, 1 < T0 /\ forall T, T0 <= T ->
+There is $T_0 > 1$ such that, for every $T \ge T_0$, the following holds.
+
+> let F := rate q T in
+Set $F = F_q(T)$, the rate `aer_signed_rate` of~\cite[(3.1)]{OpenAI2026aer}.
+
+> let eta := E (-(2*F)) in
+Set $\eta = e^{-2F}$.
+
+> let rho := @aer_excess_roof R T F in
+Set $\rho = \exp(-8F - 2\log T) = \eta^4 T^{-2}$, the top scale of~\cite[(5.1)]{OpenAI2026aer}
+(`aer_excess_roof`).
+
+> let d := E (-T) in
+Set $d = e^{-T}$, the bound for the mass in~\cite[(3.3)]{OpenAI2026aer}.
+
+> let delta := E (-(F^+2)) in
+Set $\delta = \exp(-F^2) = e^{-a_0}$, the threshold~$d_*$ of~\cite[(5.1)]{OpenAI2026aer}.
+
+> 0 < eta <= 1 /\ 0 < rho <= 1 /\
+Then $0 < \eta \le 1$ and $0 < \rho \le 1$.
+
+> (rho^+m)^-1*N*d < delta /\ rho <= c*eta^+2/T^+2 /\
+Moreover $\rho^{-m} N d < \delta$, which gives the strict continuation inequality $\tau_\rho \le
+Cd\rho^{-m} < d_*$ at the top scale, and $\rho \le c\eta^2 T^{-2}$.
+
+> (2+l^+m)*eta*d < E (-F)*d /\
+Moreover $(2 + l^m)\eta d < e^{-F} d$, the inequality $(C + 1)\eta \le e^{-F}$ stated
+after~\cite[(5.2)]{OpenAI2026aer} with $C + 1 = 2 + 16^m$.
+
+> exists a : R, [ /\ 0 < a, M*a <= 1, (M*a)*K <= 1,
+> 0 < loss a & J*loss a <= eta /\ 2*delta <= B*a*v ].
+Finally there is $a > 0$ with $Ma \le 1$, $MaK \le 1$, $0 < \mathrm{loss}(a)$, $J \cdot
+\mathrm{loss}(a) \le \eta$ and $2\delta \le Bav$. The inequality $J \cdot \mathrm{loss}(a) \le
+\eta$ is the hypothesis of `aer_excess_chart_start` on the loss, and $2\delta \le Bav$ is the
+hypothesis $2d \le Ba\unitmeasure{m}$ of `aer_lemma_5_1` at the threshold~$\delta$, where $a$ is
+a~lower bound for the density of the exceptional set.
+
+@@ OpenAI2026aer.ExcessCutoff :: aer_excess_cutoff
+> Theorem aer_excess_cutoff :
+Cut-off functions for the Gaussian identities at the contacts of section~5, with the cut-off
+convention of~\cite[section~2.3]{OpenAI2026aer} which precedes~\cite[(2.25)]{OpenAI2026aer}; they
+are used in the verification of the bank~\cite[(5.6)]{OpenAI2026aer}. The derivative bound of the
+cut-off does not depend on the contact. The section fixes the dimension~$m$, the period $l = 16$
+for the radius~$1$, the centre $z_0 = (8, \ldots, 8)$ of the cube $\R^m \cap \{ x : \text{$0 \le
+x_i \le 16$ for every~$i$} \}$ (`aer_contact_midpoint`), the displacement $d = z_0$ of
+`aer_contact_displacement`, which moves the origin onto~$z_0$, and the patch $\cball{0}{4}$.
+
+> exists D : R, 0 < D /\
+There is $D > 0$ such that
+
+> forall x K, mdist z0 x <= 1 ->
+for every point~$x$ of the closed unit ball about the centre~$z_0$ of the cube, that is with $|z_0 - x| \le
+1$, and every set~$K$
+
+> patch `<=` K ->
+which contains the patch $\cball{0}{4}$, the following holds.
+
+> let y := x-d in
+> mdist (0 : X) y <= 1 /\
+> exists f eta df, [ /\ aer_chart_cutoff y K 1 f eta df,
+> forall z, mdist y z <= 1 -> f z = 1,
+> forall z, ~ patch z -> f z = 0 /\ eta z = 0 &
+> forall z, eta z <= D ].
+The point $y = x - d$ satisfies $|y| \le 1$, and there are functions $f$, $\eta$ and a~differential
+$\uD f$ such that $f$ is a~cut-off at~$y$ with inner radius~$1$ inside~$K$ in the sense of
+`aer_chart_cutoff`, with the derivative majorant~$\eta$. Moreover $f(z) = 1$ whenever $|y - z| \le
+1$, $f(z) = 0 = \eta(z)$ whenever $z \notin \cball{0}{4}$, and $\eta(z) \le D$ for every $z \in
+\R^m$.
+
+@@ OpenAI2026aer.ExcessEntrance :: aer_lemma_5_1
+> Theorem aer_lemma_5_1 :
+\cite[Lemma~5.1]{OpenAI2026aer} in an~abstract and uniform form. A~finite Radon measure~$\mu$ on
+the torus, represented by a~measure carried by the cube of side~$l$, plays the role of~$\tau$; the
+threshold~$d$ plays the role of~$d_*$, the top scale~$c$ that of~$\rho$, and the bottom~$s$ that
+of~$\sigma$. For every sufficiently small bottom the lemma provides the continuation set and the
+threshold event~$H$ of~\cite[section~5.1]{OpenAI2026aer}. It bounds the mass of the bottom
+contacts outside~$H$ by $Le\mu(\R^n) + u$ for every contact measure whose smoothed spatial
+projection is at most $e\mu + 2\mu \restrict D$, where $D$ is an~exceptional set on which~$\mu$
+has density at least~$a$. Since $u > 0$ is arbitrary, this is the upper limit assertion of the
+lemma with~$e$ in the role of~$Cd_*$, uniformly in the contact measure; the threshold scales of
+the contacts in~$\mathcal G_\sigma$ appear in the alternative at the boundary points. The section
+fixes the dimension~$n$. Here $F_l\,\mu(x,t)$ denotes the Gaussian average~$\mu_t(x)$ with the
+Gaussian periodised with period~$l$ (`aer_contact_average` with `aer_contact_gaussian`), $B$ is
+`aer_contact_ball_constant`, $\mathrm{vol} = \unitmeasure{n}$, $M = \LM^n$, and $\pi : \R^n
+\times \R \to \R^n$ is the projection.
+
+> exists L : R, 0 < L /\
+There is $L > 0$ such that
+
+> forall (l : R) (mu : measure) (D : set X) (a d e c u : R),
+for every period~$l$, every measure~$\mu$ over~$\R^n$, every set $D \subseteq \R^n$ and all
+numbers $a$, $d$, $e$, $c$, $u$ the following holds.
+
+> 0 < l ->
+The period~$l$ is positive.
+
+> finite mu ->
+The measure~$\mu$ is finite (`aer_contact_finite_measure`).
+
+> is_radon_measure mu ->
+The measure~$\mu$ is a~Radon measure.
+
+> mu (~` cube l) = 0%E ->
+The measure~$\mu$ vanishes outside the closed cube of side~$l$ (`aer_contact_cube`).
+
+> borel_set D ->
+The set~$D$ is a~Borel set.
+
+> 0 < a ->
+The density bound~$a$ is positive.
+
+> 0 < d ->
+The threshold~$d$ is positive.
+
+> 0 < e ->
+The coefficient~$e$ is positive.
+
+> 0 < c ->
+The top scale~$c$ is positive.
+
+> 0 < u ->
+The tolerance~$u$ is positive.
+
+> 2*d <= B*a*vol ->
+The threshold satisfies $2d \le Ba\unitmeasure{n}$. Since $G_t \ge Bt^{-n}$ on $\cball{0}{t}$,
+the Gaussian average at scale~$t$ and at the centre of a~closed ball of radius~$t$ of the measure
+$a\LM^n$ restricted to that ball is at least $2d$.
+
+> (forall Z, Z `<=` D -> (a%:E * M Z <= mu Z)%E) ->
+On~$D$ the measure~$\mu$ dominates $a\LM^n$: $a\LM^n(Z) \le \mu(Z)$ whenever $Z \subseteq D$.
+
+> (forall x, F l mu (x,c) < d) ->
+At the top scale the averages are below the threshold: $F_l\,\mu(x,c) < d$ for every $x \in \R^n$.
+
+> exists r : R, 0 < r /\
+There is $r > 0$ such that
+
+> forall s, 0 < s <= r ->
+for every bottom scale~$s$ with $0 < s \le r$
+
+> exists O H : set Y, [ /\ @aer_contact_domain R V s c O,
+> @aer_contact_periodic_domain R n l O, compact (entrance l O `&` H),
+> (forall x t, @aer_contact_boundary R V O (x,t) ->
+> [ /\ s <= t <= c, forall v, t <= v <= c -> F l mu (x,v) <= d &
+> if pselect (H (x,t)) then
+> exists v, t <= v < c /\ F l mu (x,v) = d
+> else t = s ]) &
+> forall (m : R) (sigma : set Y -> \bar R),
+> let h := measure_scale m (measure_pushforward pi sigma) in
+> 0 < m -> prob sigma -> measure_support sigma `<=` entrance l O ->
+> finite h ->
+> (forall x t, measure_support sigma (x,t) ->
+> @aer_contact_room R n l x 1 /\
+> F l h (x,t) <= e*F l mu (x,t) + 2*F l (measure_restrict mu D) (x,t)) ->
+> (measure_scale m sigma (entrance l O `\` H) <=
+> (L*e*fine (mu setT)+u)%:E)%E ].
+there are sets $O, H \subseteq \R^n \times \R$ with the following properties. The set~$O$ is
+a~continuation set with bottom~$s$ and top~$c$ (`aer_contact_domain`), periodic with period~$l$,
+and the part $\mathrm{entrance}(l,O) \cap H$ of~$H$ in the entrance boundary over the cube is
+compact. At every point $(x,t)$ of the entrance boundary of~$O$ one has $s \le t \le c$ and
+$F_l\,\mu(x,v) \le d$ for $t \le v \le c$; if $(x,t) \in H$, there is $v$ with $t \le v < c$ and
+$F_l\,\mu(x,v) = d$, and otherwise $t = s$. Finally, let $0 < m$ and let $\sigma$ be a~probability
+measure carried by the entrance boundary over the cube such that $h = m\,\pi_\# \sigma$ is finite
+and such that, at every point $(x,t)$ of the support of~$\sigma$, the ball $\cball{x}{1}$ lies in
+the interior of the cube (`aer_contact_room`) and $F_l\,h(x,t) \le e\,F_l\,\mu(x,t) + 2F_l\,(\mu
+\restrict D)(x,t)$. Then $m\,\sigma(\mathrm{entrance}(l,O) \without H) \le Le\mu(\R^n) + u$.
+Here $m\sigma$ is the contact measure~$\widehat h_\sigma$ and $h$ its spatial
+projection~$h_\sigma$.
+
+@@ OpenAI2026aer.ExcessGaussian :: aer_excess_gaussian
+> Theorem aer_excess_gaussian
+The Gaussian mass identity~\cite[(2.27)]{OpenAI2026aer} of~\cite[Lemma~2.9]{OpenAI2026aer} on
+an~inherited chart, in the form used for the bank~\cite[(5.6)]{OpenAI2026aer}: the derivative of
+$A(s) = s^2M_s$ equals $s^{-1}(2A - s^2D_s + s^2R_s)$ up to an~error at most $s$ times
+a~prescribed price, and the radial term~$R_s$ is nonnegative. The derivative is taken with respect
+to~$s$; its product with~$s$ is the derivative with respect to $\log s$. The section fixes
+a~Gaussian chart `aer_gaussian_chart` of a~submanifold~$S$ of~$\R^n$ of dimension~$m$, with the
+inverse~$\phi$, the parametrisation~$\psi$ after the change of scale, the horizontal frame~$E$, the
+compact set~$K$ of the patch $\psi[K]$, the physical radius~$l$ and the deviation~$d$. It fixes the
+setting `aer_selection_tube` of a~stationary integral varifold~$V_0$ in the nearest-point tube
+of~$S$, with the curvature bound~$k$, the flag \rc{curved}, the nearest point projection~$p$ and the
+bound $|q_0 - p(q_0)| \le t$ for the heights over the patch. It fixes the count~$q$, the signed
+functional \rc{signed}, which integrates against the difference of the push forwards by~$\phi$ of
+$p_\# \|V_0\|$ and of $q\HM^m$, both restricted to the patch, and its total variation measure~$\rho$
+(`aer_total_variation`). Finally it fixes $j = l^{-m}$, a~centre~$x$, a~scale $0 < s \le 1$, and
+a~cut-off~$f$ at~$x$ with the derivative majorant~$\eta$ (`aer_chart_cutoff`). Further $gg = f
+\cdot G_s(x - \cdot)$ is the localised Gaussian, $u = (\cdot - x)/s$, $W_0 = gg \cdot (1 +
+|u|^2)$, $\mathrm{tail} = \eta \cdot G_s(x - \cdot) \cdot (1 + |u|^2)$, $\mathrm{moment}(r) =
+\mathrm{signed}(f \cdot G_r(x - \cdot))$ and $\mathrm{mass}(r) = r^2 j\,\mathrm{moment}(r)$, so
+that $\mathrm{mass}(s) = A(s)$. For a~weight~$w$ on the Grassmann bundle, $\mathrm{proj}\,w$ is the
+image in the chart of the measure $wV_0$ under the map which takes a~point of the bundle to the
+nearest point of its position; \rc{tilt} is the tilt and \rc{ref} the
+reference weight. Then $I(g) = j\bigl(\textint{}{} g \ud \rho + \textint{}{} g \ud
+(\mathrm{proj}\,\mathrm{tilt}) + \textint{}{} g \ud (\mathrm{proj}\,\mathrm{ref})\bigr)$
+integrates against $\tau = |M| + D + \Lambda$. The constants are $c(B_0) = (6n + 18)B_0 + 4k +
+2c_v$ of `aer_gaussian_error_constant`, with $c_v$ the constant of `aer_variation_constant`, and
+$J_0 = 4n + 12$ of `aer_gaussian_transition_constant`.
+
+> (p0 B0 gamma price : R) :
+The theorem concerns numbers $p_0$, $B_0$, $\gamma$ and $\mathrm{price}$.
+
+> l <= p0 ->
+The physical radius~$l$ is at most~$p_0$.
+
+> 0 <= B0 ->
+The number~$B_0$ is nonnegative.
+
+> d <= B0 * p0 ->
+The deviation of the chart satisfies $d \le B_0 p_0$.
+
+> (gamma = p0+t \/ [ /\ curved = false, d = 0 & gamma = 0 ]) ->
+Either $\gamma = p_0 + t$, an~upper bound for $\gamma = l + \sup |z_{\mathrm{phys}}|$
+of~\cite[(2.6)]{OpenAI2026aer}, or the flat case \rc{curved = false} holds with $d = 0$ and $\gamma
+= 0$.
+
+> c B0*gamma*I W0 + J0*I tail <= price ->
+The price dominates the error terms: $c(B_0)\gamma I(W_0) + J_0 I(\mathrm{tail}) \le
+\mathrm{price}$. The first term is the geometric error $C\gamma s^2 \textint{}{} G_s(y - x)(1 +
+|u|^2) \ud \tau y$ of~\cite[(2.27)]{OpenAI2026aer} divided by~$s^2$, and the second bounds the
+cut-off tail~$\mathcal T_s$.
+
+> exists z err, [ /\ int (fun q0 => pull gg q0 * radial q0) z,
+> 0 <= j*z, `|err| <= s^+2*price &
+> deriv (fun r => mass r) s
+> ((s^+2*(2*(j*moment s) - j*val (proj tilt) gg)+s^+2*(j*z)+err)/s) ].
+Then there are numbers $z$ and $\mathrm{err}$ such that $z = \textint{}{} \mathrm{pull}\,gg \cdot
+\mathrm{radial} \ud V_0$, where $\mathrm{pull}\,gg$ evaluates the localised Gaussian at the chart
+coordinates of the nearest point and $\mathrm{radial}$ is the horizontal defect $B[u,u]$ of the
+plane of the point of the Grassmann bundle (`aer_radial_defect`), so that $jz = R_s$
+of~\cite[Lemma~2.9]{OpenAI2026aer}. Further $0 \le jz$, $|\mathrm{err}| \le s^2 \cdot
+\mathrm{price}$, and the function $\mathrm{mass}$ has at~$s$ the derivative $s^{-1}\bigl(s^2(2M_s
+- D_s) + s^2 jz + \mathrm{err}\bigr)$, where $M_s = j\,\mathrm{moment}(s)$ and $D_s = j
+\textint{}{} gg \ud (\mathrm{proj}\,\mathrm{tilt})$. In the notation of the manuscript, $\dot A = 2A
+- s^2D_s + s^2R_s + \mathrm{err}$.
+
+@@ OpenAI2026aer.ExcessRatio :: aer_excess_ratio_lipschitz
+> Theorem aer_excess_ratio_lipschitz
+A~Lipschitz estimate for a~quotient by a~positive function, used for the last assertion
+$|(Z'/I)'| \le C$ of~\cite[(6.4)]{OpenAI2026aer}: if $f$ and its derivative are bounded by~$CI$
+and $\log I$ is Lipschitz with constant~$M$, then $f/I$ is Lipschitz with constant $C + CM$. In the
+application $f = Z'$, $D = Z''$, and the time is $\log s$.
+
+> (a b C M : R)
+The interval is $[a,b]$, and $C$ and~$M$ are constants.
+
+> (I f D : R -> R) :
+The functions $I$, $f$ and~$D$ map~$\R$ into~$\R$.
+
+> a <= b ->
+The interval is nonempty: $a \le b$.
+
+> 0 <= C ->
+The constant~$C$ is nonnegative.
+
+> (forall t, a <= t <= b -> 0 < I t) ->
+The function~$I$ is positive on $[a,b]$.
+
+> (forall t, a <= t <= b -> {for t, continuous (I : line -> line)}) ->
+The function~$I$ is continuous at every point of $[a,b]$.
+
+> (forall t u, a <= t <= b -> a <= u <= b -> t <= u ->
+> `|L (I u)-L (I t)| <= M*(u-t)) ->
+The logarithm of~$I$ is Lipschitz on $[a,b]$ with constant~$M$: $|\log I(u) - \log I(t)| \le M(u -
+t)$ whenever $a \le t \le u \le b$.
+
+> (forall t, a <= t <= b -> diff f t (D t)) ->
+The function~$f$ has the derivative~$D(t)$ at every $t \in [a,b]$ (`has_real_curve_derivative`).
+
+> (forall t, a <= t <= b -> `|f t| <= C*I t) ->
+The function~$f$ satisfies $|f| \le CI$ on $[a,b]$.
+
+> (forall t, a <= t <= b -> `|D t| <= C*I t) ->
+The derivative satisfies $|D| \le CI$ on $[a,b]$.
+
+> `|f b/I b-f a/I a| <= (C+C*M)*(b-a).
+Then $|f(b)/I(b) - f(a)/I(a)| \le (C + CM)(b - a)$.
+
+@@ OpenAI2026aer.ExcessSpeed :: aer_excess_envelope_speed
+> Theorem aer_excess_envelope_speed x y :
+The Lipschitz property of the envelope and of its level asserted
+in~\cite[Lemma~5.2]{OpenAI2026aer}; it gives the bound $|\dot a| + |\dot I|/I \le C$
+of~\cite[(5.9)]{OpenAI2026aer} and~\cite[(6.4)]{OpenAI2026aer}. The section fixes an~interval
+$[a,b]$ of times $t = \log s$, numbers $K \ge 0$ and $h > 0$, a~function~$A$ with the
+derivative~$dA$ on $[a,b]$, and the envelope~$I$ of~$A$ with exponent~$K$ and endpoint value~$h$
+(`aer_excess_envelope`); it assumes $dA \ge -CI$ on $[a,b]$ for a~number $C \ge 0$. The level is
+$\mathrm{level}(t) = 2t - \log I(t)$ and the speed is $2 + K + C$.
+
+> path x ->
+The time~$x$ lies in $[a,b]$.
+
+> path y ->
+The time~$y$ lies in $[a,b]$.
+
+> `|level x-level y| <= speed* `|x-y| /\
+Then $|\mathrm{level}(x) - \mathrm{level}(y)| \le (2 + K + C)|x - y|$
+
+> `|L (I x)-L (I y)| <= speed* `|x-y|.
+and $|\log I(x) - \log I(y)| \le (2 + K + C)|x - y|$.
+
+@@ OpenAI2026aer.ExcessWellsMerge :: aer_excess_moment_close
+> Theorem aer_excess_moment_close x r :
+A~small value of the height multiplier locates a~nearby well. This is used
+for~\cite[(5.23)]{OpenAI2026aer} and for the representation of the configuration by the wells in
+the proof of~\cite[Proposition~5.4]{OpenAI2026aer}. The section fixes $0 < s$ and a~list~$W$ of~$N$
+distinct wells in~$\R^n$. The multiplier $\Gamma = M_W$ of `aer_excess_moment` satisfies
+$\Gamma(z)^{-1} = s^{-2} + \textsum{b \in W}{} |z - b|^{-2}$ away from the wells and vanishes at
+the wells. It is the formal counterpart of the clipped multiplier~$\Gamma_s$
+of~\cite[(5.13)]{OpenAI2026aer} and satisfies $(N + 1)^{-1}\min \{ \dist(z,W)^2, s^2 \} \le
+\Gamma(z) \le \min \{ \dist(z,W)^2, s^2 \}$.
+
+> (size W).+1%:R*M W x < r^+2 ->
+The value of the multiplier at~$x$ satisfies $(N + 1)\Gamma(x) < r^2$, where $N$ is the number of
+wells.
+
+> r^+2 <= s^+2 ->
+The radius satisfies $r^2 \le s^2$.
+
+> 0 <= r ->
+The radius~$r$ is nonnegative.
+
+> exists b, b \in W /\ N (x-b) < r.
+Then there is a~well $b \in W$ with $|x - b| < r$.
+
+@@ OpenAI2026aer.ExcessWellsNear :: aer_excess_moment_rate_upper
+> Theorem aer_excess_moment_rate_upper
+The logarithmic derivative in the scale of the height multiplier is bounded, as used in the proof
+of~\cite[(5.18)]{OpenAI2026aer}, where the manuscript computes the derivative $\dot\Gamma_s =
+2s^2[\chi(t) - t\chi'(t)]$ of its clipped multiplier. The section fixes $0 < s$ and a~list~$W$ of
+distinct wells in~$\R^n$. Here $\mathrm{rate}\,W\,z = 2s^{-3}\Gamma(z)^2$ (`aer_excess_moment_rate`)
+is the derivative with respect to~$s$ of the multiplier $\Gamma(z)$ of `aer_excess_moment`, so
+that $s \cdot \mathrm{rate}\,W\,z$ is its derivative with respect to $\log s$.
+
+> (z : E) :
+The point~$z$ belongs to~$\R^n$.
+
+> 0 <= s*rate W z <= 2*s^+2.
+Then $0 \le s \cdot \mathrm{rate}\,W\,z \le 2s^2$.
+
+@@ OpenAI2026aer.BandChoice :: aer_band_spacing
+> Definition aer_band_spacing Q
+The spacing of the bands chosen in the proof of~\cite[Lemma~5.5]{OpenAI2026aer}: the
+conditions~\cite[(5.27)]{OpenAI2026aer}, the ordering of the bands, and the comparison of $b(T) +
+b(a_0)$ with~$a_0$ from that proof. The number~$Q$ is one less than the count~$Q$ of the
+manuscript; thus there are $Q + 1$ bands $[B_i, 2B_i]$, numbered from~$0$, whereas the manuscript
+numbers its bands from~$1$. Here $F_j$ is the rate `aer_signed_rate` of~\cite[(3.1)]{OpenAI2026aer},
+and $b$ is the separation scale `aer_separation_scale`~$Q$, $b(t) = 1 + (\log t)^{201} +
+4F_Q^{-1}((\log t)^3)$ with the inverse $F_Q^{-1}(u) = \exp_{2Q}((\log_{2Q} u)^2)$ of
+`aer_rate_preimage`; it is the function~$b$ of~\cite[section~5.3]{OpenAI2026aer} which defines
+$S_1 = \exp(Cb)$.
+
+> (T c eps : R)
+The number~$T$ is the parameter of~\cite[(5.1)]{OpenAI2026aer}, $c$ bounds the exponents of the
+losses, and $\varepsilon$ is the exponent of the spacing.
+
+> (B : nat -> R) :=
+The function~$B$ assigns to every index~$i$ the left endpoint~$B_i$ of a~band.
+
+> let x := F Q.+1 T in
+Set $x = F_{Q+1}(T)$, the number~$F$ of~\cite[(5.1)]{OpenAI2026aer}.
+
+> let a := x^+2 in
+Set $a = x^2$, the number~$a_0$ of~\cite[(5.1)]{OpenAI2026aer}.
+
+> [ /\ 2*a < B 0%N, 2*x^+3 <= real_power (B 0%N) (1/10),
+> 2*B Q < T/2,
+> forall i, (i <= Q)%N -> 0 < B i /\
+> ((i < Q)%N -> 2*B i < B i.+1) &
+> (0 < Q)%N ->
+> b Q T + b Q a <= 2 * Num.sqrt a /\
+> forall d, 0 <= d -> d <= c ->
+> E (d*b Q a) <= real_power (B 0%N) eps /\
+> forall i, (i < Q)%N ->
+> E (d*b Q (2*B i)) <= real_power (B i.+1) eps ].
+The conditions are $2a < B_0$, $2x^3 \le B_0^{1/10}$ and $2B_Q < T/2$; $0 < B_i$ for $i \le Q$
+and $2B_i < B_{i+1}$ for $i < Q$; and, if $Q > 0$, $b(T) + b(a) \le 2a^{1/2}$, and $\exp(d\,b(a))
+\le B_0^{\varepsilon}$ and $\exp(d\,b(2B_i)) \le B_{i+1}^{\varepsilon}$ for $i < Q$ whenever $0
+\le d \le c$. The powers with real exponents are those of `real_power`. Since $S_1 = \exp(Cb)$
+and $S_h$ is a~fixed power of~$S_1$, the last two conditions express $S_h(a_0)^{C_*} \le
+B_1^{\varepsilon_0}$ and $S_1(2B_i)^{C_*} \le B_{i+1}^{\varepsilon_0}$ of~\cite[(5.27)]{OpenAI2026aer}
+for all exponents up to~$c$, and the second condition strengthens $B_1^{1/10} \gg F_Q(T)^3$.
+
+@@ OpenAI2026aer.ExcessBandCap :: aer_excess_band_cap
+> Definition aer_excess_band_cap
+The bound for the parameter~$p$ of `aer_excess_inverse_coefficient`, which determines the
+coefficient $k = (p - 1/a)^{-1}$ of the moment, on entering the band with index~$i$. It charges
+the losses of all preceding mergers; in the proof of~\cite[Lemma~5.5]{OpenAI2026aer} the total
+loss before the band is bounded by a~fixed power of $S_1(2B_{i-1})$ and~$S_h(a_0)$. The section
+fixes $Q$, $T$, $H$, a~nonnegative integer~$N$ and the bands~$B$; further $x = F_{Q+1}(T)$, $a_0 =
+x^2$, $h_i = 4^i H$, $y_0 = a_0$, $y_i = 2B_{i-1}$ for $i \ge 1$, and $b$ is
+`aer_separation_scale`~$Q$.
+
+> (i : nat) :=
+The index~$i$ is a~nonnegative integer.
+
+> if (0 < Q)%N then E (h i*b Q (y i)) else x^+N.
+If $Q > 0$, the value is $\exp(4^i H\, b(y_i))$; if $Q = 0$, so that the count is one, the value
+is $x^N$.
+
+@@ OpenAI2026aer.ExcessBank :: aer_excess_balance
+> Record aer_excess_balance : Prop := {
+> aer_excess_balance_cost : 1 <= C;
+> aer_excess_balance_first : forall t, path t -> diff A t (dA t);
+> aer_excess_balance_second : forall t, path t -> diff Z t (f t);
+> aer_excess_balance_start : Z a = 0 /\ 0 <= f a;
+> aer_excess_balance_terms : forall t, path t ->
+> [ /\ 0 <= Z t, 0 <= D t, 0 <= Y t, 0 <= H t & 0 <= J t ];
+> aer_excess_balance_source : forall t, path t -> f t = 2*A t-D t-C*Y t-J t;
+> aer_excess_balance_error : forall t, path t ->
+> `|dA t-(2*A t-D t+H t)| <= J t
+> }.
+The bank~\cite[(5.5)]{OpenAI2026aer}, \cite[(5.6)]{OpenAI2026aer} on the interval $[a,b]$ of times
+$t = \log s$, in the form used by the formalisation. The section fixes a~number~$C$ and functions
+$A$, $Z$, $dA$, $f$, $D$, $Y$, $H$, $J$: here $A = s^2M_s$ is the signed mass, $D = s^2D_s$ the
+tilt, $Y = s^2\Lambda_s$ the reference charge, $H = s^2R_s$ the radial term, and $J$ the reserved
+part $\frac{\eta}{4}s^2(\tau_s + d)$ of the background. The fields state: $1 \le C$; at every time
+of $[a,b]$ the function~$A$ has the derivative~$dA$ and $Z$ has the derivative~$f$; $Z(a) = 0$ and
+$0 \le f(a)$; the functions $Z$, $D$, $Y$, $H$, $J$ are nonnegative on $[a,b]$; the source is $f =
+2A - D - CY - J$; and the Gaussian identity holds up to~$J$, $|dA - (2A - D + H)| \le J$. Thus
+$Z(t) = \textint{a}{t} f$ is the cumulative source of~\cite[(5.5)]{OpenAI2026aer} with $C$ in the
+role of~$C_Q$, and $f(a) \ge 0$ is the sign at the first contact scale.
+
+@@ OpenAI2026aer.ExcessBarrier :: aer_excess_offset
+> Definition aer_excess_offset
+The offset~$p(a)$ of the coefficient of~$Z$ in the comparison~\cite[(5.15)]{OpenAI2026aer},
+divided by the moment coefficient: with $k$ the coefficient of the moment~$U$, the formalisation
+takes $\alpha = 1 + k\,p(a)$ for the coefficient of~$Z$. The section fixes the flag \rc{multi},
+true when there are several wells, and the parameter~$b$ of `aer_excess_inverse_coefficient`.
+
+> (a : R) :=
+The argument~$a$ is the level.
+
+> if multi then a/64 else -2-(a^+2)^-1.
+With several wells $p(a) = a/64$, and with one well $p(a) = -2 - a^{-2}$. The manuscript has
+$\alpha - 1 = C_1ka/\log a$ for several wells and $\alpha - 1 = k(-2 - (1 - 4k)a^{-2})$ for one
+well; thus the formalisation uses $a/64$ in place of $C_1a/\log a$ in the first case and omits the
+term $4ka^{-2}$ in the second.
+
+@@ OpenAI2026aer.ExcessBarrier :: aer_excess_inverse_coefficient
+> Definition aer_excess_inverse_coefficient
+The reciprocal of the moment coefficient as a~function of the level: the explicit solution
+$k(a)^{-1} = k(a_j)^{-1} + a_j^{-1} - a^{-1}$ of~\cite[(5.17)]{OpenAI2026aer} on a~stage starting
+at the level~$a_j$, given in the proof of~\cite[Proposition~5.4]{OpenAI2026aer}. The section
+fixes the flag \rc{multi} and the parameter $b = k(a_j)^{-1} + a_j^{-1}$, which is constant
+between two mergers.
+
+> (a : R) := b-a^-1.
+For the level~$a$ the value is $b - a^{-1} = k(a)^{-1}$.
+
+@@ OpenAI2026aer.ExcessBarrier :: aer_excess_barrier
+> Definition aer_excess_barrier
+The comparison~\cite[(5.15)]{OpenAI2026aer} divided by the moment coefficient, the quantity
+whose sign is followed in the proof of~\cite[Proposition~5.4]{OpenAI2026aer}. The section fixes
+the flag \rc{multi} and the parameter~$b$; $B(a) = b - a^{-1}$ is
+`aer_excess_inverse_coefficient` and $p$ is `aer_excess_offset`.
+
+> (a I Z U : R) :=
+The arguments are the level~$a$, the envelope value~$I$, the cumulative source~$Z$ and the
+moment~$U$.
+
+> B a*(I-Z)-U-p a*Z.
+The value is $B(a)(I - Z) - U - p(a)Z$. When $B(a) > 0$, with $k = B(a)^{-1}$, it is nonnegative
+if and only if $kU + (1 + k\,p(a))Z \le I$, the comparison~\cite[(5.15)]{OpenAI2026aer} with
+$\alpha = 1 + k\,p(a)$.
+
+@@ OpenAI2026aer.ExcessFuture :: aer_excess_envelope
+> Record aer_excess_envelope
+The future envelope~\cite[(5.7)]{OpenAI2026aer} of~\cite[Lemma~5.2]{OpenAI2026aer} in the time
+$t = \log s$, characterised by its properties. The section fixes the interval $[a,b]$ of times,
+where $b$ corresponds to $\log\rho$, the exponent~$K$, the artificial endpoint value~$h$ and the
+function~$A$. The weight $e^{K(t - v)}$ equals $(s/s')^K$ for $t = \log s$ and $v = \log s'$.
+
+> (I : line -> line) : Prop := {
+The function~$I$ of the time is the envelope if the following fields hold.
+
+> aer_excess_end : forall t, path t -> endp t <= I t;
+For every $t \in [a,b]$, $e^{K(t-b)}h \le I(t)$: the artificial endpoint term is a~lower bound.
+
+> aer_excess_later : forall t v, path t -> t <= v <= b -> w t v <= I t;
+For every $t \in [a,b]$ and every $v$ with $t \le v \le b$, $e^{K(t-v)}A(v) \le I(t)$.
+
+> aer_excess_attained : forall t, path t -> I t = endp t \/
+> exists v, t <= v <= b /\ I t = w t v;
+For every $t \in [a,b]$, either $I(t) = e^{K(t-b)}h$ or $I(t) = e^{K(t-v)}A(v)$ for some~$v$ with
+$t \le v \le b$. Together with the previous fields, $I(t) = \max \bigl\{ e^{K(t-b)}h, \sup \{
+e^{K(t-v)}A(v) : t \le v \le b \} \bigr\}$, and the supremum is attained whenever it exceeds the
+endpoint term.
+
+> aer_excess_continuous : forall t, path t -> {for t, continuous I}
+> }.
+The function~$I$ is continuous at every $t \in [a,b]$. In the manuscript the endpoint value is
+$\rho^2 d\rho^{-2m-4}$, and the continuity follows from the definition.
+
+@@ OpenAI2026aer.ExcessParameters :: aer_excess_roof
+> Definition aer_excess_roof
+The top scale~$\rho$ of~\cite[(5.1)]{OpenAI2026aer}, the upper end of the strip of scales in which
+the contacts are selected.
+
+> (T F : R) := E (-(8*F+2*L T)).
+For numbers $T$ and~$F$ the value is $\exp(-8F - 2\log T) = \eta^4 T^{-2}$ with $\eta =
+e^{-2F}$; in the application $F = F_Q(T)$.
+
+@@ OpenAI2026aer.ExcessPath :: aer_excess_path
+> Record aer_excess_path : Prop := {
+> aer_excess_times : t0 <= tb < te;
+> aer_excess_levels : a tb = B /\ a te = 2*B;
+> aer_excess_traversal : forall t, band t -> B <= a t <= 2*B;
+> aer_excess_floor : forall t, path t -> a0/2 <= a t;
+> aer_excess_order : forall t, path t -> 0 <= Z t <= A t /\ A t <= I t;
+> aer_excess_identity : forall t, path t -> I t = E (2*t-a t);
+> aer_excess_level_continuous : forall t, path t ->
+> {for t, continuous (a : line -> line)};
+> aer_excess_value_continuous : forall t, path t ->
+> {for t, continuous (I : line -> line)};
+> aer_excess_first : forall t, path t -> diff A t (dA t);
+> aer_excess_second : forall t, path t -> diff Z t (dZ t);
+> aer_excess_margin : forall t, path t -> dZ t <= dA t;
+> aer_excess_movement : forall t u, path t -> path u ->
+> `|a t-a u| <= C* `|t-u|;
+> aer_excess_ratio : forall t u, path t -> path u ->
+> `|dZ t/I t-dZ u/I u| <= C* `|t-u|;
+> aer_excess_free : forall t, path t -> I t != A t ->
+> exists r : R, 0 < r /\ forall u, path u -> `|u-t| < r ->
+> I u = E (K*(u-t))*I t;
+> aer_excess_history : forall u t, path u -> path t -> u <= t ->
+> I u <= I t \/ exists v, u <= v <= t /\ I u <= A v;
+> aer_excess_components : forall t, band t -> [/\ 0 <= D t, 0 <= Y t & 0 <= H t];
+> aer_excess_source : forall t, band t -> dZ t <= 2*A t-D t-Q0*Y t;
+> aer_excess_horizontal : forall t, band t -> 2*A t-D t-I t/4 <= dA t;
+> aer_excess_scalar : forall t, band t -> A t <= C0*(D t+Y t)+err t;
+> aer_excess_initial : multi -> Z t0 <= (a0^+P)^-1 * I t0;
+> aer_excess_previous : multi -> forall t, path t -> dZ t <= err t;
+> aer_excess_transition : multi -> forall t, band t ->
+> dZ t+c0* price t*H t <= err t
+> }.
+A~traversal of the band $[B, 2B]$ by a~contact path, with the estimates
+of~\cite[Lemma~5.5]{OpenAI2026aer} which~\cite[Lemma~6.1]{OpenAI2026aer} uses. The time is $t =
+\log s$; the path is $[t_0, t_e]$, starting at the threshold time~$t_0$, and the traversal is $[t_b,
+t_e]$. The section fixes the flag \rc{multi}, true when there are several wells, the exponent~$P$,
+the numbers $a_0$, $B$, $K$, $C$, $C_0$, $c_0$, $Q_0$, and the functions $a$ (the level), $I$ (the
+envelope), $A$ (the signed mass), $Z$ (the cumulative source), their derivatives $dA$ and~$dZ$, and
+$D$, $Y$, $H$, which are $s^2$ times the Gaussian averages of the tilt, of the reference charge and
+of the transition tilt; $\mathrm{err}(t) = a(t)^{-P} I(t)$ and $\mathrm{price}(t) = (\log
+a(t))^2/a(t)$. The fields state: $t_0 \le t_b < t_e$, $a(t_b) = B$, $a(t_e) = 2B$, and $B \le a
+\le 2B$ on the traversal. On the path $a \ge a_0/2$, $0 \le Z \le A \le I$, $I(t) = \exp(2t -
+a(t))$, the functions $a$ and~$I$ are continuous, $A$ and~$Z$ have the derivatives $dA$ and~$dZ$,
+$dZ \le dA$, and $a$ and $dZ/I$ are Lipschitz with constant~$C$, as in~\cite[(5.9)]{OpenAI2026aer}
+and~\cite[(6.4)]{OpenAI2026aer}. Where $I(t) \ne A(t)$, one has $I(u) = e^{K(u-t)}I(t)$ for all
+$u$ of the path near~$t$, the reset rule of~\cite[(5.9)]{OpenAI2026aer}. For times $u \le t$ of
+the path either $I(u) \le I(t)$ or $I(u) \le A(v)$ for some $v \in [u,t]$, which
+gives~\cite[(6.9)]{OpenAI2026aer}. On the traversal $D$, $Y$, $H$ are nonnegative, $dZ \le 2A - D -
+Q_0Y$ by the bank~\cite[(5.5)]{OpenAI2026aer}, $2A - D - I/4 \le dA$ by the Gaussian identity with
+the nonnegative radial term, and $A \le C_0(D + Y) + \mathrm{err}$
+by~\cite[(5.10)]{OpenAI2026aer}. Finally, with several wells, $Z(t_0) \le a_0^{-P} I(t_0)$ as
+in~\cite[Lemma~5.3]{OpenAI2026aer}, $dZ \le \mathrm{err}$ on the whole path, and $dZ +
+c_0\,\mathrm{price}\cdot H \le \mathrm{err}$ on the traversal, as in~\cite[(5.20)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ExcessRun :: aer_excess_run
+> Record aer_excess_run
+A~run of the envelope from the threshold time to an endpoint at which the level is~$T/2$, bounded
+by~$T/2$ throughout, as in~\cite[Lemma~5.2]{OpenAI2026aer}. The record does not require this
+endpoint to be the first time at which the level reaches~$T/2$. The section fixes the threshold
+time~$a$, the
+time~$b$ of the top scale, the numbers $T$ and~$a_0$, the exponent~$K$, a~room~$r$, a~constant~$C$,
+the signed mass~$A$ and a~function~$W$, which in the application is $v^2\tau_v$ as a~function of
+$\log v$. The level of a~function~$I$ is $\mathrm{level}(t) = 2t - \log I(t)$; for $t = \log s$ it
+is $a(s) = \log(s^2/I(s))$ of~\cite[(5.7)]{OpenAI2026aer}.
+
+> (e : R)
+The time~$e$ is the end of the run.
+
+> (I : line -> line) : Prop := {
+The function~$I$ of the time is the envelope along the run if the following fields hold.
+
+> aer_excess_run_time : a < e <= b;
+The end satisfies $a < e \le b$.
+
+> aer_excess_run_value : 0 < I e;
+The envelope is positive at the end.
+
+> aer_excess_run_envelope : aer_excess_envelope a e K (I e) A I;
+On $[a,e]$ the function~$I$ is the envelope of~$A$ with exponent~$K$ and endpoint value~$I(e)$
+at~$e$ (`aer_excess_envelope`).
+
+> aer_excess_run_start : level I a <= a0+L C;
+The initial level is at most $a_0 + \log C$, as in $a(s_0) = a_0 + O(1)$
+of~\cite[(5.8)]{OpenAI2026aer}.
+
+> aer_excess_run_end : level I e = T/2;
+The level at the end is $T/2$; the run stops at the scale~$s_*$
+of~\cite[Lemma~5.2]{OpenAI2026aer}.
+
+> aer_excess_run_levels : forall t, path e t -> a0 <= level I t <= T/2;
+Along the run the level lies in $[a_0, T/2]$. The manuscript states the weaker lower bound $a \ge
+a_0 - O(1)$ in~\cite[(5.8)]{OpenAI2026aer}.
+
+> aer_excess_run_room : forall t, path e t -> t+r < b;
+Every time~$t$ of the run satisfies $t + r < b$; thus there is room~$r$ in $\log s$ below the top.
+
+> aer_excess_run_future : forall t, path e t ->
+> forall u, t <= u <= b -> W u <= factor t u*(C*I t)
+> }.
+For every time~$t$ of the run and every~$u$ with $t \le u \le b$, $W(u) \le e^{K(u - t)}CI(t)$,
+the dilation bound $v^2\tau_v \le C(v/s)^K I(s)$ of~\cite[(5.8)]{OpenAI2026aer}. The bound extends
+to the original top~$b$ although the run ends at~$e$.
+
+@@ OpenAI2026aer.ExcessState :: aer_excess_state
+> Record aer_excess_state
+The state of the barrier argument at the time~$t$ for a~list~$W$ of wells and the parameter~$p$,
+as maintained in the proof of~\cite[Lemma~5.5]{OpenAI2026aer} between mergers. The section fixes
+a~metric space~$X$ of heights, the exponent~$P$, the number~$Q$, the initial time~$v$, the
+number~$a_0$, a~lower bound~$A$ for~$p$, a~tolerance factor~$h$, the level~$a$, the envelope~$I$,
+the cumulative source~$Z$ with the derivative~$f$, the moment $U(W,t)$ of each list of wells, and
+the configuration lists \rc{lists t} $\subseteq X$. Further $\mathrm{err}(t) = a(t)^{-P}I(t)$ and
+$\mathrm{tol}(p,t) = phI(t)^{1/2}$.
+
+> (W : seq X)
+The list~$W$ consists of wells, which are points of~$X$.
+
+> (p t : R) : Prop := {
+The number~$p$ determines the coefficient of the moment, and $t$ is the time; the state holds if
+the following fields hold.
+
+> aer_excess_state_unique : uniq W;
+The wells are distinct.
+
+> aer_excess_state_size : (size W <= Q.+1)%N;
+There are at most $Q + 1$ wells.
+
+> aer_excess_state_price : A <= p;
+The parameter satisfies $A \le p$.
+
+> aer_excess_state_group : forall w, w \in W ->
+> exists x, lists t x /\ mdist w x <= tol p t;
+Every well $w \in W$ lies within $\mathrm{tol}(p,t)$ of an~entry~$x$ of the configuration list
+at~$t$.
+
+> aer_excess_state_moment : 0 <= F (multi W) p (a t) (I t) (Z t) (U W t);
+The barrier `aer_excess_barrier` with the parameter~$p$, and with the offset for several wells if
+$W$ has more than one member, is nonnegative at $(a(t), I(t), Z(t), U(W,t))$. Thus the
+comparison~\cite[(5.15)]{OpenAI2026aer} holds with $k = (p - 1/a(t))^{-1}$.
+
+> aer_excess_state_history : multi W ->
+> Z v <= (a0^+P)^-1*I v /\ forall u, v <= u < t -> f u <= err u
+> }.
+If there are several wells, $Z(v) \le a_0^{-P} I(v)$ and $f(u) \le \mathrm{err}(u)$ whenever $v \le
+u < t$. This is the bound $\dot Z \le a^{-P_0}I$ on the preceding stages with several wells
+of~\cite[Lemma~5.5]{OpenAI2026aer}; the interval is half-open, so that several mergers can occur at
+one time.
+
+@@ OpenAI2026aer.ExcessInitialState :: aer_excess_initial_state
+> Theorem aer_excess_initial_state :
+> exists W : seq X, (0 < size W <= Q.+1)%N /\ state W p x.
+The initialisation of~\cite[Lemma~5.3]{OpenAI2026} in an~abstract form. The section fixes a~bank
+`aer_excess_balance`, a~time~$x$, an~envelope~$I$ and a~level, inner and outer configuration lists
+of length~$Q + 1$, a~separation radius~$r$ and a~matching error~$g$. There is a~covering property
+for the outer list by a~list of wells, with allowance $(Q + 1)r + g$. The inputs include the moment
+bound $U(W,x) \le MI(x)$, the small initial source in the separated case, and, for a~singleton,
+scalar and radial estimates on a~short preceding interval with $A(t) \ge I(x)/4$. The positive
+inverse coefficient~$p$ is chosen above an~explicit allowance. The conclusion gives a~nonempty list
+of at most~$Q + 1$ wells satisfying `aer_excess_state` at~$x$: its barrier is nonnegative, its wells
+are represented by inner configuration entries, and with several wells the initial source bound
+holds. The Gaussian and stationarity calculations of the manuscript enter through these hypotheses.
+
+@@ OpenAI2026aer.ExcessRun :: aer_excess_run_exists
+> Theorem aer_excess_run_exists : exists e I, aer_excess_run e I.
+The existence of the future envelope and stopping scale of~\cite[Lemma~5.2]{OpenAI2026}, in
+logarithmic time. The section fixes a~continuous signed mass~$A$ and a~continuous function~$W$
+on $[a,b]$ with $A \le W \le [t \mapsto e^{2t-a_0}]$ and $W(a) = e^{2a-a_0}$. The parameters satisfy
+$a \le b$, $K \ge 2$, $h > 0$, $C \ge 1$, $a_0 + \log C < T/2$ and $a_0 \le T/2$, with
+$h \le e^{2b-T/2}$ and $A(b) \le h$. Every envelope candidate above $e^{2t-T/2}$ must satisfy the
+room condition $t + r < b$. Moreover, if $e^{2t-T/2} \le W(t)$ and the subsequent values of~$W$
+obey the free dilation inequality $W(u) \le e^{K(u-t)}W(t)$, then $W(t) \le CA(t)$. This is the
+packaged estimate at an~uncontrolled maximiser. The conclusion gives $e$ and~$I$ satisfying
+`aer_excess_run`; thus $I$ is the future envelope, its level reaches $T/2$ at~$e$, and the level,
+room and future dilation bounds of the record hold. The proof chooses the first crossing, although
+minimality of~$e$ is not a~field of the record.
+
+@@ OpenAI2026aer.ExcessRunBarrier :: aer_excess_run_barrier
+> Theorem aer_excess_run_barrier :
+The comparison between two mergers in the proof of~\cite[Proposition~5.4]{OpenAI2026}. The section
+fixes a~flag \rc{multi}, a~constant parameter~$b$, a~run and a~bank on compatible logarithmic time
+intervals, and a~stage $[l,r]$ contained in the run. With level $a(t)$, inverse coefficient
+$B(a) = b-a^{-1}$ and the one-well or several-well offset $p(a)$, the quantity \rc{val0 t} is
+$B(a(t))(I(t)-Z(t))-U(t)-p(a(t))Z(t)$. Nonnegativity of \rc{val0} is equivalent to the normalised
+barrier~\cite[(5.15)]{OpenAI2026}. The section assumes the rate and reserve bounds, continuity of
+$U$ on the stage, and moment inequalities whenever all earlier values satisfy
+$U(y) \le (B(a(y))+1)I(y)$. These give a~derivative of~$U$, a~transition term~$H$ and either the
+singleton condition $H=0$ or the several-well estimate involving~$G$.
+
+> 0 <= val0 l ->
+Suppose the normalised barrier is nonnegative at the initial time~$l$ of the stage. This is the
+initial comparison $kU + \alpha Z \le I$ after multiplication by the inverse coefficient~$k$.
+
+> 0 <= val0 r.
+Then the barrier is also nonnegative at the final time~$r$. Thus the comparison persists across
+the stage. The theorem does not itself construct wells or perform a~merger; its moment and radial
+estimates are hypotheses, and its proof uses reset and exponential alternatives for the envelope.
+

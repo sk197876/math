@@ -1,0 +1,80 @@
+%% key: OpenAI2026aer.ContactMeasure :: aer_lemma_4_1
+%% item: Lemma 4.1
+\begin{miniremark}
+    For a positive number $d$, let $G$ be the Gaussian kernel periodised by the lattice
+    $d\Z^n$, and write $\mu_s(x)$ for the average of $[ z \mapsto G(x-z,s) ]$ against a
+    measure $\mu$ over $\R^n$. In this notation the theorem~\ref{@aer_lemma_4_1@} reads as
+    follows. Suppose $0<a<c$, and the closed set $D\subseteq\R^n\times\R$ satisfies the
+    following conditions for all $x\in\R^n$ and $s,v\in\R$.
+    \begin{gather}
+        D(x,s) \Longrightarrow a\le s \,, \qquad
+        D(x,s) \text{ and } s\le v \Longrightarrow D(x,v) \,, \qquad
+        c\le s \Longrightarrow D(x,s) \,,\\
+        D(x,s) \Longrightarrow D(x+dz,s)
+        \quad \text{for every $x\in\R^n$, $s\in\R$ and $z\in\Z^n$} \,,
+    \end{gather}
+    the compact set $E\subseteq\R^n$ meets every periodicity class, so that for every
+    $x\in\R^n$ there is $z\in\Z^n$ with $x-dz\in E$, and $\mu$ and $\nu$ are finite
+    positive measures over $\R^n$ for which all Borel sets are measurable. Let
+    \begin{displaymath}
+        m=\mu(\R^n)-\nu(\R^n)>0 \,, \qquad f=\mu-\nu \,, \qquad
+        K_E=D\cap\operatorname{Bdry}D\cap(E\times\R) \,.
+    \end{displaymath}
+    Then there is a Radon probability measure $\sigma$ over $\R^n\times\R$, supported in
+    $K_E$, such that $h=m(\pi_1)_\#\sigma$ is a Radon measure of total mass $m$ with
+    $\spt h\subseteq E$ and, for every $(x,s_0)\in\spt\sigma$,
+    \begin{gather}
+        0\le f_{s_0}(x)-h_{s_0}(x) \,, \qquad
+        0\le\int_{s_0}^{s}v\bigl(f_v(x)-h_v(x)\bigr)\ud v
+        \quad\text{for every $s\ge s_0$} \,.
+    \end{gather}
+    The difference $v^2\ud\log v=v\ud v$ identifies the last conclusion
+    with~\cite[(4.2)]{OpenAI2026}.
+
+    The theorem~\ref{@aer_lemma_4_1_daniell@} states the same conclusion when $f$ is
+    presented by a Daniell integral $A$ on $\ccspace{\R^n}$ whose variation has finite total
+    mass. Its positive and negative representing measures replace $\mu$ and $\nu$, its
+    positive total mass is the extension of $A$ to the constant function $1$, and its signed
+    Gaussian average replaces $f_s$. The hypotheses on $D$ and $E$ are unchanged.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[Lemma~4.1]{OpenAI2026} concerns a finite signed
+    Borel measure $f$ on a flat torus. The Rocq statements use a periodic lift to $\R^n$.
+    The scale $c$ is the scale $s_{\mathrm{top}}$ of the manuscript, and $K_E$ consists of
+    the entrance-boundary points whose spatial representatives lie in $E$. Quotienting the
+    periodic lift and the covering set $E$ recovers the torus formulation; $E$ may contain
+    several representatives of one torus point. The additional conclusion $\spt h\subseteq E$
+    records the representative set of the lift and presents no restriction on the manuscript
+    assertion.
+
+    A signed measure represented by the difference of the two finite positive measures $\mu$
+    and $\nu$ has $M_f=m$. The Daniell version is another presentation of the same source,
+    with finiteness of its total variation replacing the manuscript's standing finiteness
+    assumption. Both Rocq conclusions explicitly assert that $\sigma$ and $h$ are Radon and
+    that $h(\R^n)=m$. The mass and support assertions in the source follow from
+    $h=m(\pi_1)_\#\sigma$. Apart from the lift and these explicit measurability conclusions,
+    the two declarations state the initial and cumulative inequalities
+    of~\cite[Lemma~4.1]{OpenAI2026} for exactly the same ranges of contacts and scales.
+\end{miniremark}
+
+\begin{miniremark}
+    The space $\R^n$ is the Euclidean coordinate metric space `X`, and $D$ and $\sigma$ live
+    on its metric product with the real line. Periodicity is imposed separately on $D$ and
+    on the heat kernel. Measures are functions on all subsets, with values in the extended
+    real numbers; `aer_contact_finite_measure` adds Borel measurability and finite total mass.
+    The real mass $m$ is obtained with `fine`, whose use is justified by finiteness.
+
+    The type `aer_contact_probability` consists of Radon measures of total mass one. The
+    measure $h$ is defined by a pushforward followed by scalar multiplication, not by an
+    abstract signed-measure type. Its Gaussian average and the two averages of $f$ are real
+    values of `radon_value`; the Gaussian itself is the real finite part of a nonnegative
+    lattice sum. In the Daniell version, `aer_contact_daniell_value` is the difference of the
+    integrals against the positive and negative representing measures, and the corresponding
+    variation is their sum.
+
+    The cumulative integrals in `aer_contact_result` are Lebesgue integrals over closed scale
+    intervals with integrand $[ v\mapsto v(f_v(x)-h_v(x)) ]$. Conclusion and hypothesis both
+    assert the existence of a nonnegative real integral rather than using an infinite or
+    undefined extended-real value.
+\end{miniremark}

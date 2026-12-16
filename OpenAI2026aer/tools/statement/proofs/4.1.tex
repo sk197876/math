@@ -1,0 +1,43 @@
+%% proof: 4.1
+%% decls: OpenAI2026aer.ContactMeasure :: aer_lemma_4_1, OpenAI2026aer.ContactMeasureDaniell :: aer_lemma_4_1_daniell
+The proof of `aer_lemma_4_1` first obtains a continuous periodised heat kernel $k$ from
+`aer_contact_periodised_heat`, with coordinate derivative witnesses and the oscillation bounds
+required by the comparison construction. On scales at least the bottom scale $a$, this kernel
+agrees with the periodised Gaussian $G$. It then applies `aer_contact_solution`, so only this
+agreement above $a$ is needed; the continuous extension of $k$ below $a$ has no effect on the
+conclusion.
+
+The main reduction is carried out by `aer_contact_solution`. A Borel choice of representatives in
+the compact covering set $E$ turns integration against $\mu-\nu$ into a bounded linear functional
+on continuous functions on $E$. The signed mass is its value at $1$. The theorem
+`aer_contact_inequalities` then supplies a probability on the entrance boundary with the required
+sign properties for the residual functional. Pushforward to $\R^n\times\R$ and spatial projection
+produce $\sigma$ and $h=m(\pi_1)_\#\sigma$. Theorems on preservation of probability, compact
+support and Radon regularity give their measure-theoretic properties. Finally,
+`aer_contact_transfer` and `aer_contact_excess_eq` identify the residual heat average with
+$(f-h)_s(x)$, using periodicity to change representatives without changing a Gaussian test.
+
+The comparison argument behind `aer_contact_inequalities` reorganises the manuscript's
+self-maximiser and maximum-principle argument. For every $C\ge0$ and $e>0$,
+`aer_contact_strip` chooses a linear scale penalty and an artificial top scale. A self-maximising
+probability for the penalised potential is supplied by `aer_contact_source_selfmax`. The strict
+heat inequality and `aer_contact_maximum` bound every value on the truncated continuation set by a
+value at its entrance boundary, including a maximum at the artificial top. Self-maximisation and
+upward closure therefore bound every increment of the unpenalised potential below by $-e$.
+Weak compactness in `aer_contact_comparison_limit` lets $e$ tend to zero and $C$ tend to infinity,
+giving nonnegative potential increments at every contact. This replaces the direct passage from
+maximisers on finite nets in~\cite[Lemma~4.1]{OpenAI2026} by a stability statement for increment
+tests.
+
+The derivative of the heat potential and `aer_contact_signs` convert nonnegativity of every future
+increment into the initial sign and the cumulative sign. In particular, the cumulative integral is
+the potential increment itself, rather than an assertion that each later instantaneous average is
+nonnegative. These are the same two deductions used at the end of the proof
+of~\cite[Lemma~4.1]{OpenAI2026}.
+
+For `aer_lemma_4_1_daniell`, `aer_contact_parts_finite` derives finiteness and Borel measurability
+of the positive and negative representing measures from finiteness of the total variation. The
+identity `aer_contact_daniell_mass` identifies the signed total mass with the difference of their
+masses. The preceding theorem can then be applied directly. Its residual average is definitionally
+the Daniell signed Gaussian average minus the average of $h$, which gives the second displayed
+form of the same contact conclusion.

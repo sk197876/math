@@ -17,6 +17,34 @@ for _f in T.files: T.emit_file(_f, [])     # fills T.CTX_BOXES and T.CTX_SENT
 # explains (T.items); those of the other account which they reach (T.bitems) are explained there
 BND = set(T.bitems) if T.BOUNDARY else set()
 nodes, ES, EP, treeset, root, mods = X.build(set(T.items) if T.BOUNDARY else None)
+if root == cl.VROOT:
+    # several roots (ROOTS in project.py): the atlas is rooted at ATLAS['root'] = (module, name)
+    rootset = list(T.nodes[cl.VROOT]['deps'])
+    _m = g.mod(ATLAS['root'][0])
+    root = next((ATLAS['root'][0], _m.sentence_at(d[1])) for d in _m.defs
+                if d[4] == ATLAS['root'][1] and d[0] not in ('var', 'sec', 'binder'))
+    if ATLAS.get('item_proofs'):
+        # proof links between roots: from a root of a library of ATLAS['item_proofs'] to every root which its
+        # proof reaches through declarations of those libraries that are not roots (statements and proofs)
+        _libs = tuple(l + '.' for l in ATLAS['item_proofs']); _stop = set(rootset); _cache = {}
+        def _refs(x):
+            if x not in _cache:
+                try:
+                    nx = X.make_node(x, True)
+                    _cache[x] = [y for y in X.expand(nx.stmt_refs + nx.proof_refs, x[0], follow_vars=False) if y != x]
+                except Exception:
+                    _cache[x] = []
+            return _cache[x]
+        for r in rootset:
+            if not r[0].startswith(_libs): continue
+            seen, hits, todo = {r}, [], list(_refs(r))
+            while todo:
+                x = todo.pop()
+                if x in seen: continue
+                seen.add(x)
+                if x in _stop: hits.append(x); continue
+                if x[0].startswith(_libs) and x[1] != 'SIG': todo.extend(_refs(x))
+            EP[r] = [h for h in hits if h in nodes and h not in ES[r]]
 ids = sorted(nodes, key=lambda n: (n[0], nodes[n].s))
 num = {nid: i for i, nid in enumerate(ids)}
 BNUM = set(num[n] for n in BND if n in num)
@@ -70,7 +98,7 @@ def layout_kind(nid, text):
     w = text.split()
     return w[1] if w[0] in ('Local', 'Global', '#[local]', '#[global]', '#[export]') and len(w) > 1 else w[0]
 
-def render(mp, s, e, selfid=None, kind=None):
+def render(mp, s, e, selfid=None, kind=None, extra=None):
     """HTML of the bytes [s,e) of module mp, one line of the display for each line; the layout
     of a declaration of the given kind is that of the LaTeX account (layout_edits of gen.py),
     which differs from the source only in whitespace"""
@@ -104,6 +132,8 @@ def render(mp, s, e, selfid=None, kind=None):
             spans.append((a, z, 'd', None))
         elif t[1] in num:
             spans.append((a, z, 'n', num[t[1]]))
+        elif extra is not None and t[1] in extra:
+            spans.append((a, z, 'p', extra[t[1]]))
         else:
             continue
         used.append((a, z))
@@ -133,6 +163,7 @@ def render(mp, s, e, selfid=None, kind=None):
         out.append(plain(pos, a))
         tok = html.escape(txt[a:z], quote=False)
         if c == 'n': out.append('<a data-n="%d"%s>%s</a>' % (tgt, ' class="o"' if tgt in BNUM else '', tok))
+        elif c == 'p': out.append('<a data-p="%s">%s</a>' % (tgt, tok))
         else: out.append('<span class="%s">%s</span>' % (c, tok))
         pos = z
     out.append(plain(pos, len(txt)))
@@ -164,6 +195,7 @@ for nid in ids:
         byname[nm].append(nid)
 CITE = {'Federer1969': 'Fed69', 'Allard1972': 'All72', 'DePhilippis2018': 'DPDRG18',
         'DePhilippisGennaioliPigatiRindler2026': 'DPGPR26', 'Kolasinski2026': 'Kol26', 'Gilbarg2001': 'GT01'}
+CITE.update(ATLAS.get('cite', {}))   # further citation labels of an account
 texlist = []      # every math snippet, for the KaTeX check
 
 def untex(s):
@@ -630,7 +662,8 @@ for nid in ids:
     out_nodes.append(o)
 
 # notes on the theorem
-notes = open(os.path.join(STMT, 'sec_theorem_after.tex'), encoding='utf-8').read()
+_nf = os.path.join(STMT, 'sec_theorem_after.tex')
+notes = open(_nf, encoding='utf-8').read() if os.path.exists(_nf) else ''
 blocks_ = re.findall(r'\\begin\{miniremark\}(.*?)\\end\{miniremark\}', notes, flags=re.S)
 titles = ATLAS['notes']
 note_html = []
@@ -639,6 +672,80 @@ for t, b in zip(titles, blocks_):
     b = '\n'.join(l.strip() for l in b.strip().split('\n'))
     note_html.append(dict(t=t, h=latex_html(b, root[0])))
 out_nodes[num[root]]['notes'] = note_html
+# notes on the items of the manuscript (T.NOTES): their three miniremarks under the titles of
+# ATLAS['item_notes'], in which '{item}' stands for the item named by the note
+if T.NOTES and ATLAS.get('item_notes'):
+    bykey = {expl_key(nid): nid for nid in ids}
+    for _k, (_fn, _it, _t) in T.NOTES.items():
+        assert _k in bykey, ('note for a declaration not in the atlas', _fn)
+        _b = T.read_note(os.path.join(T.NOTES_DIR, _fn))[3]
+        out_nodes[num[bykey[_k]]]['notes'] = [
+            dict(t=t.replace('{item}', _it), h=latex_html('\n'.join(l.strip() for l in b.strip().split('\n')), bykey[_k][0]))
+            for t, b in zip(ATLAS['item_notes'], _b)]
+
+# the proofs (ATLAS['proof_view'] = dict(libs, dir, out)): the proof scripts of the declarations of the atlas
+# in these libraries, and the statements and proofs of the declarations of these libraries outside the
+# atlas which those proofs reach (the steps), with links; and the explanations of the proofs of the
+# manuscript, PV['dir']/<proof>.tex, whose line '%% decls:' names the declarations whose proofs they explain
+# (keys as in the notes, 'Module :: name'). Written to PV['out'] beside data.js, loaded on demand.
+PV = ATLAS.get('proof_view')
+if PV:
+    _libs = tuple(l + '.' for l in PV['libs'])
+    _made = {}
+    def _node(x):
+        if x not in _made:
+            try: _made[x] = X.make_node(x, True)
+            except Exception: _made[x] = None
+        return _made[x]
+    def _reach(x):
+        nx = _node(x)
+        if nx is None: return []
+        return [y for y in X.expand(nx.stmt_refs + nx.proof_refs, x[0], follow_vars=False)
+                if y != x and y[0].startswith(_libs) and y[1] != 'SIG']
+    starts = [nid for nid in ids if nid[0].startswith(_libs) and nid[1] != 'SIG']
+    steps, todo = set(), [y for x in starts for y in _reach(x) if y not in num]
+    while todo:
+        x = todo.pop()
+        if x in steps or x in num: continue
+        steps.add(x); todo.extend(y for y in _reach(x) if y not in num and y not in steps)
+    steps = sorted(steps, key=lambda x: (x[0], x[1]))
+    skey = {x: 's%d' % i for i, x in enumerate(steps)}
+    P_ent = {}
+    for nid in starts:
+        nx = _node(nid)
+        if nx is None or nx.ps is None: continue
+        P_ent['n%d' % num[nid]] = dict(p=render(nid[0], nx.ps, nx.pe, selfid=nid, extra=skey),
+                                       ln=g.mod(nid[0]).src[:nx.ps].count(b'\n') + 1)
+    for x in steps:
+        nx = _node(x)
+        if nx is None: continue
+        m = g.mod(x[0])
+        P_ent[skey[x]] = dict(n=nx.name, f=x[0].split('.', 1)[1], l=LIBS.index(x[0].split('.')[0]) if x[0].split('.')[0] in LIBS else -1,
+                              ln=m.src[:nx.s].count(b'\n') + 1, k=nx.kind,
+                              c=render(x[0], nx.s, nx.e, selfid=x, extra=skey),
+                              p=render(x[0], nx.ps, nx.pe, selfid=x, extra=skey) if nx.ps is not None else '')
+    bykey = {expl_key(nid): nid for nid in ids}
+    _cnt = collections.Counter(_node(x).name for x in steps if _node(x) is not None)
+    _sname = {_node(x).name: skey[x] for x in steps if _node(x) is not None and _cnt[_node(x).name] == 1}
+    P_expl = {}
+    _dir = os.path.join(STMT, PV.get('dir', 'proofs'))
+    for _fn in sorted(globmod.glob(os.path.join(_dir, '*.tex'))):
+        _t = open(_fn, encoding='utf-8').read()
+        _id = re.search(r'^%% proof: *(\S+)', _t, re.M).group(1)
+        assert os.path.basename(_fn) == _id + '.tex', _fn
+        _ds = re.search(r'^%% decls: *(.*)$', _t, re.M).group(1)
+        _keys = [k.strip() for k in _ds.split(',') if k.strip()]
+        for k in _keys: assert k in bykey, ('proof explanation: declaration not in the atlas', _fn, k)
+        _body = re.sub(r'^%%.*\n', '', _t, flags=re.M)
+        _h = latex_html('\n'.join(l.strip() for l in _body.strip().split('\n')), bykey[_keys[0]][0] if _keys else '')
+        # the names of steps written as code link to their entries
+        _h = re.sub(r'<code( class="nw")?>([\w\']+)</code>',
+                    lambda m: '<a data-p="%s">%s</a>' % (_sname[m.group(2)], m.group(0)) if m.group(2) in _sname else m.group(0), _h)
+        P_expl[_id] = dict(nodes=[num[bykey[k]] for k in _keys], h=_h)
+    _pj = 'window.ATLAS_PROOFS = ' + json.dumps(dict(e=P_ent, x=P_expl), ensure_ascii=False, separators=(',', ':')) + ';\n'
+    open(os.path.join(OUT, PV.get('out', 'proofs.js')), 'w', encoding='utf-8').write(_pj)
+    print('proofs: declarations of the atlas with a proof', sum(1 for k in P_ent if k[0] == 'n'), '; steps', len(steps),
+          '; explanations', len(P_expl), '; %s %.1f MB' % (PV.get('out', 'proofs.js'), len(_pj.encode()) / 1e6))
 
 meta = dict(root=num[root], libs=LIBS, nsub=len(SUB), rootLabel=ATLAS['root_label'],
             quick=[q for q in ATLAS['quick'] if q[0] in byname], regions=ATLAS['regions'],

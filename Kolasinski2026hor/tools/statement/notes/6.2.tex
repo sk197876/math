@@ -1,0 +1,97 @@
+%% key: MK2.EllipticOperators :: mk2_6_2_L_action
+%% item: Definition 6.2
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_6_2_L_action@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d
+    \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $U$ be an~open subset
+    of~$\R^d$, let $H = \Hom(\R^d,\R^{n-d})$, and let $D \subseteq \R^d$, $G : H \to \Hom(H,\R)$,
+    $g : \R^d \to H$ and $S \in \distr{U}{\R^{n-d}}$; here $G$ takes the place of~$\uD F$ and $g$
+    that of~$\weakD u$. Then $S = L_{F;D}(u)$ if and only if, for every $\theta \in
+    \dspace{U}{\R^{n-d}}$, the function $[ x \mapsto G(g(x))(\uD\theta(x)) ]$ is $\LM^d \restrict
+    (D \cap U)$ summable and
+    \begin{displaymath}
+        S(\theta) = - \textint{D \cap U}{} G(g(x))(\uD\theta(x)) \ud \LM^d x \,.
+    \end{displaymath}
+    The definition~\ref{@mk2_6_2_T_action@} is the analogue for $A : \R^d \to \bigodot^2 H$:
+    $S = T_{A;D}(u)$ if and only if, for every $\theta \in \dspace{U}{\R^{n-d}}$, the function $[ x
+    \mapsto \langle \uD\theta(x) \odot g(x), A(x) \rangle ]$ is $\LM^d \restrict (D \cap U)$
+    summable with integral $-S(\theta)$. By~\ref{@mk2_6_2_L_unique@} and~\ref{@mk2_6_2_T_unique@},
+    at most one $S$ has either property. Let $e_1, \ldots, e_d$ and $v_1, \ldots, v_{n-d}$ be the
+    standard bases of $\R^d$ and~$\R^{n-d}$, and let $\epsilon_{i,l} = [ x \mapsto (x \bullet e_i)
+    v_l ] \in H$. By~\ref{@mk2_6_2_L_exists_of_class_one_growth@}, if $F : H \to \R$ is of
+    class~$1$ with $\uD F = G$,
+    \begin{displaymath}
+        \sup \bigl\{ \|G(\sigma)\| \, (1 + |\sigma|)^{-1} : \sigma \in H \bigr\} < \infty \,,
+    \end{displaymath}
+    $D \cap U$ is $\LM^d$ measurable, $g$ is $\LM^d \restrict (D \cap U)$ measurable and $|g| \in
+    \Lp{1}(\LM^d \restrict (D \cap U))$, then there is $S$ with $S = L_{F;D}(u)$. By~\ref{@mk2_6_2_T_exists_of_locally_bounded_coefficients@}, if $D
+    \cap U$ is $\LM^d$ measurable, $g$ is $\LM^d \restrict (D \cap U)$ measurable, $|g| \in
+    \Lp{1}(\LM^d \restrict (D \cap U))$, the functions $[ x \mapsto A(x)(\epsilon_{i,l},
+    \epsilon_{j,r}) ]$ are $\LM^d \restrict (D \cap U)$ measurable, and for each compact $K
+    \subseteq U$ there is $B$ with $|A(x)(\epsilon_{i,l}, \epsilon_{j,r})| \le B$ for $x \in K$ and
+    all indices, then there is $S$ with $S = T_{A;D}(u)$. Here $\dspace{U}{\R^{n-d}}$ and
+    $\distr{U}{\R^{n-d}}$ are the spaces of~\cite[4.1.1]{Federer1969}, class~$1$ is that
+    of~\cite[3.1.11]{Federer1969}, $|\sigma|$ is the norm of the inner product $\sigma \bullet
+    \tau$ of~\cite[1.7.9]{Federer1969}, $\|G(\sigma)\|$ the norm of~\cite[3.1.1]{Federer1969}
+    of $G(\sigma)$ relative to it, and $\Lp{1}$ the space of~\cite[2.4.12]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[6.2]{Kolasinski2026hor} introduces, for $F$ of class~$1$ with finite
+    growth quantity, an~open set~$U$, an~$\LM^d$ measurable set~$D$ and $u \in
+    \VSob{1,1}(U,\R^{n-d})$, the distribution $L_{F;D}(u)$, and, for an~$\LM^d \restrict U$
+    measurable and locally bounded $A : U \to \bigodot^2 H$, the distribution $T_{A;D}(u)$. The
+    Rocq statement differs from it in the following respects.
+
+    The definitions~\ref{@mk2_6_2_L_action@} and~\ref{@mk2_6_2_T_action@} are relations between
+    the data and a~candidate distribution~$S$, not functions with values in
+    $\distr{U}{\R^{n-d}}$. That the formula defines at most one distribution is the content
+    of~\ref{@mk2_6_2_L_unique@} and~\ref{@mk2_6_2_T_unique@}; that it defines one is the content
+    of the existence theorems. The hypotheses on~$F$, $A$, $D$ and~$u$ are not part of the
+    definitions: $G$ is an~arbitrary map, $D$ an~arbitrary set, and $g$ an~arbitrary field, not
+    required to be the weak differential of a~Sobolev map. The relation between $u$ and~$g$ is
+    the separate definition~\ref{@mk2_6_2_vector_w1p@} of the pairs $(u,g)$ with $u \in
+    \VSob{1,p}(U,\R^{n-d})$ and weak differential~$g$, which is not a~declaration of the item and
+    which later items combine with these actions, mostly for $p = 2$. The abbreviations $L_F = L_{F;U}$ and $T_A = T_{A;U}$ are the
+    cases $D = U$; they have no names of their own.
+
+    The existence theorems assume less than the manuscript: $D \cap U$ measurable in place of~$D$
+    measurable, and only measurability of~$g$ and summability of~$|g|$ over $D \cap U$, in place
+    of $u \in \VSob{1,1}(U,\R^{n-d})$. The growth quantity is computed with the Euclidean norm
+    $|\sigma|$ in place of the operator norm $\|\sigma\|$; since the two norms on~$H$ are
+    equivalent, its finiteness does not depend on the choice. Local boundedness of~$A$
+    on~$U$ is stated as boundedness of its coefficients on compact subsets of~$U$, which is
+    equivalent, and measurability of~$A$ is that of its coefficients on the basis $\epsilon_{i,l}$
+    of~$H$, relative to $\LM^d \restrict (D \cap U)$.
+
+    The space $\VSob{1,p}(U,\R^{n-d})$ is defined for real exponents~$p$; the definition
+    of~$\Lp{p}$ forces $p \ge 1$, and $p = \infty$ is not covered. The weak differential is tested
+    against vector valued tests~$\theta$; this is equivalent to testing each coordinate of~$u$
+    against real valued tests, since $\theta$ may be taken of the form $[ x \mapsto \varphi(x) v_l
+    ]$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    A~distribution is a~continuous real linear function on the space
+    $\dspace{U}{\R^{n-d}}$ of~\cite[4.1.1]{Federer1969}; only its values on tests enter the
+    definitions, and the topology is used only to know that the formula gives a~member of
+    $\distr{U}{\R^{n-d}}$. A~test is a~total function on~$\R^d$, and $\uD\theta$ is
+    `current_map_differential`, the differential relative to~$U$ extended by~$0$ outside~$U$.
+    It agrees on~$U$ with the first differential given by
+    the smooth structure of the test space, the one with which the topology of
+    $\dspace{U}{\R^{n-d}}$ is built.
+
+    The fields $g$ and~$A$ are total functions on~$\R^d$, and $G$ is a~total function on~$H$. The
+    integrals are taken over $D \cap U$ with respect to $\LM^d$ (`is_measure_subset_integral`), so
+    only the values of $g$ and~$A$ on $D \cap U$ matter, and only the values of~$G$ on the image
+    of $D \cap U$ under~$g$. An~integral equal to the real number $-S(\theta)$ exists in the sense
+    of~\cite[2.4.2]{Federer1969} and is finite; thus the definitions include the summability of
+    the integrand for every test, which the manuscript leaves implicit.
+
+    A~symmetric bilinear form $A(x) \in \bigodot^2 H$ is a~member of `S_m`, and $\langle
+    \uD\theta(x) \odot g(x), A(x) \rangle$ is its value $A(x)(\uD\theta(x), g(x))$
+    (`elliptic_form_value`). The open set~$U$ is a~predicate with the proof that each of its
+    points is interior.
+\end{miniremark}

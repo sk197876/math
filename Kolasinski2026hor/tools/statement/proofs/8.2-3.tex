@@ -1,0 +1,18 @@
+%% proof: 8.2-3
+%% decls: MK2.Section8Lemma :: mk2_8_2
+The part~(r) of the theorem~\ref{@mk2_8_2@} is proved in `mk2_8_2_r_of` from
+`mk2_8_2_r_open_domain`, and the Rocq proof follows the manuscript. As there, the radii witnessing
+$z \in B \cap \cball 0s$ are shortened to $(0, 2\min \{ s, r \})$ by the part~(q)
+(`mk2_8_2_q_bad_radius`). In addition, $V$ is replaced by its restriction over a compact ball
+(`allard_local_base_cut`), so that $\|V\|$, $\|\delta V\|$ and the tilt measures are finite Radon
+measures; the manuscript uses this finiteness tacitly. The separation of~$B \cap \cball 0s$ into
+the sets $B_1$ and~$B_2$, with separate witnessing balls, is `mk2_8_2_r_shortened_bad_set`.
+
+The covering by finitely many families of pairwise disjoint closed balls,
+from~\cite[2.8.9, 2.8.14]{Federer1969}, and the summation in~(1) and~(2) are
+`mk2_8_2_besicovitch_mass_bounds`. The number of families is a positive integer $N$ depending only
+on~$n$, which takes the place of~$\besicovitch{n}$ in the formal statement. The inequality~(3),
+from~\cite[8.9(1)(2)(3)]{Allard1972}, is `mk2_8_2_projector_hilbert_bound`, and together with
+H\"older's inequality it gives the bound of the squared tilt on a witnessing ball
+(`mk2_integrated_squared_tilt_comparison`, `mk2_section8_squared_tilt_bound`). The final count with
+$\gamma \leq 1$ is the end of `mk2_8_2_r_shortened_bad_set`.

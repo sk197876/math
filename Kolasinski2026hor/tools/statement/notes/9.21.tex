@@ -1,0 +1,66 @@
+%% key: MK2.DecayRelativeHeight :: mk2_9_21_relative_height_on_approximation
+%% item: Lemma 9.21
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_21_relative_height_on_approximation@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$Q$ (the variables \rc{k}, \rc{l} and \rc{Q} of the source); let $n = d+l$. Suppose $0 <
+    d$, $0 < l$, $0 < Q$, $1 \le M$, $0 < L$ and $0 < \delta \le 1$. Then there exist $\eta_8 >
+    0$ and $\eta > 0$ with the following property. Suppose $0 < \gamma \le \eta$, $\varepsilon
+    \le \gamma$, $6^d \varepsilon \le \lambda_0 \le \eta_8 \unitmeasure{d}$, and suppose $Q$, $M$,
+    $\delta$, $r$, $h = r$, $T$, $p$, $q$ and $V$ satisfy the hypotheses of 8.2, where $V$ is
+    a~varifold in $U \subseteq \R^n$. Let $C = \cylinder T0rr$, let $B$, $A = C \without B$ and $X$
+    be the sets of 8.2(g)--(i) formed with $\|V\|$, $\|\delta V\|$ and~$\gamma$, and let $f :
+    \R^d \to \qspace_Q(\R^l)$. Suppose $\|\delta V\|(U) = 0$, $f$ satisfies the requirement of
+    8.2(j), $\mathscr{G}(f(x),f(y)) \le L |x-y|$ for $x, y \in X$, for $\|V\|$~almost all $z \in
+    C$
+    \begin{gather}
+        \textint{\oball z{2r} \times \grass{n}{d}}{} | \project S - \project T | \ud V(x,S) \le
+        \varepsilon \|V\|(\oball z{2r}) \,,
+        \\
+        \unitmeasure{d} t^d \le \|V\|(\cball zt) \quad \text{for $0 < t < 2r$} \,,
+    \end{gather}
+    and $\LM^d(\cball 0s \without X) \le 6^d \varepsilon s^d$ for $0 < s \le r/8$. Then, whenever
+    $0 < s < 2^{-8} r$, $\cball 0s \subseteq D_v \subseteq \R^d$, $v : \R^d \to \R^l$ and $|v(x) -
+    v(y)| \le |x-y|$ for $x, y \in \cball 0s$, we have
+    \begin{displaymath}
+        \phi(v,p,0,s) \le \Gamma Q s^{-(d+2)/2} \bigl( \norm{k}{2}{X \cap \cball 0s} + \LM^d(\cball
+        0s \without X)^{1/2 + 1/d} \bigr) \,,
+    \end{displaymath}
+    where $k(x) = \mathscr{G}(f(x),Q \boldsymbol{[} v(x) \boldsymbol{]})$ for $x \in \R^d$,
+    $\phi(v,p,0,s)$ is the height of 9.8 formed with the domain~$D_v$, and $\Gamma$ is the
+    constant of~\cite[Lemma~5.7(8)]{Menne2012a}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.21]{Kolasinski2026hor} asserts, under 9.11 and $6^d \varepsilon \le
+    \lambda_0$, the existence of $C$ depending only on $d$ and~$Q$ such that 9.21(1) holds
+    whenever $0 < s < 2^{-8} r_0$, with $\phi(s) = \phi(v_s|\oball 0{4s},p,0,s)$ and $k_s(x) =
+    \mathscr{G}(f(x),Q \boldsymbol{[} v_s(x) \boldsymbol{]})$. The Rocq statement differs from it
+    in the following respects.
+
+    The constant is explicit, $C = \Gamma Q$, at most the constant $\max \{ 1 , Q \Gamma \}$ of
+    the proof. The comparison map~$v_s$ is replaced by an~arbitrary map which is
+    $1$~Lipschitzian on $\cball 0s$; the manuscript uses $\Lip (v_s|\cball 0{4s}) \le 2^{-8}$ and
+    the inclusion of the graph in $\cylinder T0ss$. The hypotheses of 9.2 and 9.11 are replaced
+    by those used: the data of 8.2 with $h = r$, stationarity, the requirement on~$f$ and its
+    Lipschitz constant, the tilt and density bounds at almost all points of~$C$ (from 9.7(f),
+    9.6(4) and 9.6(5)), and the hole bound 9.10(2). The thresholds $\eta$ for~$\gamma$ and
+    $\eta_8 \unitmeasure{d}$ for~$\lambda_0$ are given existentially; they depend on $d$, $l$,
+    $Q$, $M$, $L$ and~$\delta$ and play the part of the last number in the definition of~$\gamma$
+    and of the number $\varepsilon(d,\delta,\delta)$ of~\cite[Lemma~5.7(8)]{Menne2012a} in the
+    definition of~$\lambda_0$ in 9.2. The varifold~$V$ need not be integral.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$;
+    its weight and the tilt measure (`menne_local_tilt`, with the Euclidean norm $| \project S -
+    \project T |$) are defined on all subsets of~$\R^n$. The height~$\phi$ is an~upper
+    integral with values in $\overline{\R}$; since $|p(z)| \le s$ for $z \in \cylinder T0ss$, it
+    does not depend on the choice of $D_v \supseteq \cball 0s$. The norm $\norm{k}{2}{X \cap
+    \cball 0s}$ is the extended real number `total_scalar_lp_norm` with respect to $\LM^d
+    \restrict (X \cap \cball 0s)$, and the power $1/2 + 1/d$ of the extended real number
+    $\LM^d(\cball 0s \without X)$ is `extended_positive_power`. The real power $s^{-(d+2)/2}$ is
+    `real_power`.
+\end{miniremark}

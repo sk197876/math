@@ -1,0 +1,17 @@
+From Whitney1934 Require Import InfiniteExtensionScales InfiniteExtensionTruncation.
+Print Assumptions whitney_12_infinite_extension_scales.
+Print Assumptions whitney_12_infinite_extension_truncation.
+
+From Whitney1934 Require Import InfiniteExtensionOverlap InfiniteExtensionFunction InfiniteExtensionBoundary.
+Print Assumptions whitney_12_truncation_on_overlap.
+Print Assumptions whitney_12_variable_order_on.
+Print Assumptions whitney_12_variable_order_smooth_off.
+Print Assumptions whitney_12_variable_order_sum.
+Print Assumptions whitney_12_flat_difference.
+
+From Whitney1934 Require Import InfiniteExtensionCoefficientBounds InfiniteExtensionSummand
+  InfiniteExtensionLocalTail InfiniteExtensionTheorem.
+Print Assumptions whitney_12_compact_coefficient_bound.
+Print Assumptions whitney_12_summand_tail_bound.
+Print Assumptions whitney_12_variable_order_local_tail.
+Print Assumptions whitney_1934_theorem_I_infinite.

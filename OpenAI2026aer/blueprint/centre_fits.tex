@@ -1,0 +1,362 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\section{Minimal comparison graphs}
+\label{sec:centre}
+
+\begin{miniremark}
+This section assumes the signed estimate at the multiplicity of the tangent plane. A minimal graph is fitted at each accepted scale. Failure at the next scale gives two distinct heights on a set of positive base measure. The resulting balls determine the set on which the glued graph can differ from the support.
+\end{miniremark}
+\subsection*{The tangent plane and the multiplicity defect}
+\addcontentsline{toc}{subsection}{The tangent plane and the multiplicity defect}
+\begin{miniremark}
+\label{ce:new-typical}
+We specify the points at which the construction is made.  Translate such a
+point to the origin, and write $P_0=\R^\vdim{}\times\{0\}$ and $\pi_0$ for its
+orthogonal projection.  Define the dilated varifold explicitly by
+$V_r(\Phi)=r^{-\vdim{}}\int\Phi(X/r,\Tan(E,X))\,\ud\mu(X)$.
+The hypotheses are
+\begin{equation}
+ \label{eq:ce:typical}
+ V_r\longrightarrow Q|P_0|,
+ \qquad
+ r^{-\vdim{}}\mu\bigl(\mathbf B_r(0)\cap\{\theta\ne Q\}\bigr)
+       \longrightarrow0,
+ \qquad Q\in\natp,
+\end{equation}
+where the first convergence includes the tangent-plane variable.
+Thus dilated masses and tangent projections converge to those of the
+multiplicity-$Q$ plane.  As usual, $\theta$ is the integer multiplicity
+at almost every point of the rectifiable set.
+
+These hypotheses also give a support statement.  In a sufficiently small
+punctured ambient ball,
+\begin{equation}
+ \label{eq:ce:cone}
+ |X_v|\le\varepsilon(|X|)|X_h|\quad\text{for $X\in\spt\mu$},
+ \qquad \varepsilon(s)\longrightarrow0.
+\end{equation}
+Indeed, if $|X_v|\ge\varepsilon_0|X|$ along a sequence $X\to0$, the balls
+$\mathbf B_{c\varepsilon_0|X|}(X)$ have mass at least
+$c'\varepsilon_0^\vdim{}|X|^\vdim{}$ by \ref{lt:monotonicity}.  After dilation by
+$|X|^{-1}$ these balls stay a fixed positive distance from $P_0$, contrary
+to \eqref{eq:ce:typical}.  Passing from $|X|$ to $|X_h|$ changes the function
+$\varepsilon$ only by a factor tending to one.
+
+Choose a cylinder strictly inside that ambient ball, with the support
+separated from its vertical boundary, and dilate it to contain the fixed
+base ball $B_{300}\subset P_0$.  All varifolds below are restrictions to
+this cylinder, and all tests have horizontal support away from its side.
+The mass of each fixed interior ball is bounded above by a constant
+depending on the fixed data, including $Q$, times its radius to the power $\vdim{}$: apply monotonicity at that
+centre and a fixed larger radius.  By choosing the initial dilation
+sufficiently small, the height on the fixed cylinder and the weak mass
+error can be made arbitrarily small.  In addition the measure
+\begin{equation}
+ \label{eq:ce:defectmeasure}
+ \lambda=(\pi_0)_\#\bigl(\mu\restrict (E\cap\{X:\theta(X)\ne Q\})\bigr)
+\end{equation}
+satisfies, for all radii needed in the fixed chart,
+\begin{equation}
+ \label{eq:ce:initialdefect}
+ \lambda(B_s(0))\le\eta s^\vdim{},
+ \qquad \lim_{s\downarrow0}s^{-\vdim}\lambda(B_s(0))=0 .
+\end{equation}
+Here $\eta>0$ can be prescribed before making the dilation.  To see this,
+\eqref{eq:ce:cone} puts the relevant part of the cylinder above $B_s(0)$
+inside $\mathbf B_{2s}(0)$, and then one uses the second limit in
+\eqref{eq:ce:typical}.  We will choose one sufficiently small $\eta$ below
+and keep the resulting data fixed.
+\end{miniremark}
+\begin{miniremark}
+The mean normal displacement approximately satisfies the Jacobi equation on a smaller ball. Solving first the linear equation and then the minimal graph equation gives a fit whose mean displacement is of second order. On an overlap the difference of two fits solves a homogeneous elliptic system.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~7.1]{OpenAI2026}}]
+\label{ce:fit}
+Fix a finite derivative order $J\ge6$.  There are an integer
+$h_0>J+4$, integers $q,N$, and constants $C,m_{\rm max}>0$, depending only on the
+dimensions, $Q$, and these fixed orders, with the following property.
+For $0<m_0<m_{\rm max}$ and sufficiently small initial height and mass error,
+one can make the following construction simultaneously for every
+$x\in B_5$.
+
+At the scales $\ell_j=2^{-j}$ construct smooth minimal graphs
+$S_{x,j}=\graph f_{x,j}$ over $B_{80\ell_j}(x)$, and stop at
+the first scale for which
+\begin{equation}
+ \label{eq:ce:accept}
+ \sup\bigl\{|X_v-f_{x,j}(X_h)|:
+       X\in\spt\mu,\ X_h\in B_{64\ell_j}(x)\bigr\}
+       \le m_0\ell_j^{h_0}
+\end{equation}
+fails.  If there is no failure, all scales are constructed.  The graph at
+the first failed scale is included in the construction.  On fixed
+interior enlargements of its test ball, every constructed graph satisfies
+the height upper bound $C m_0\ell_j^{h_0}$, the tilt and mass-defect bounds
+\begin{equation}
+ \label{eq:ce:fitenergy}
+ \ell_j^{-\vdim{}}\bigl(D+\|M\|\bigr)(B_{70\ell_j}(x))
+       \le C a_j^2,
+ \qquad a_j=m_0\ell_j^{h_0-1},
+\end{equation}
+and the following centring estimate.  For each smooth vector test
+$\zeta$ supported in $B_{70}$,
+\begin{equation}
+ \label{eq:ce:moment}
+ \left|\ell_j^{-\vdim{}}\int
+   \frac{X_v-f_{x,j}(X_h)}{\ell_j}\bullet
+   \zeta\left(\frac{X_h-x}{\ell_j}\right)\,\ud\mu(X)\right|
+       \le C a_j^2\|\zeta\|_{H^q}.
+\end{equation}
+The same assertion holds in normal coordinates over $S_{x,j}$, with
+base volume in the definition of the distribution.
+
+Every graph has physical derivatives of orders $1,\ldots,J$ bounded by
+$Cm_0$ in the fixed initial coordinates.  If two constructed fits have
+comparable scales and a common interior region containing a ball of
+radius comparable to $\ell$, then, on a fixed smaller ball in that
+region,
+\begin{equation}
+ \label{eq:ce:overlap}
+ \|D^i(f-f')\|_{L^\infty}
+       \le C m_0^2\ell^{2h_0-1-i},\qquad 0\le i\le J.
+\end{equation}
+The constants in this last assertion can depend on the fixed scale ratio
+and the fixed interior room.  No measurability of $[x\mapsto f_{x,j}]$ is
+required.
+\end{lemma}
+
+\begin{proof}
+We first give a local correction argument, keeping all its domains a
+fixed positive distance apart.  Work in units of one fitting scale and
+normal coordinates over a smooth minimal input $S'$.  Suppose that its
+slope and a sufficiently large finite number of its scaled derivatives
+are small, the mass is bounded, the selected integer is $Q$, and
+$|z|\le Ca$.  Here and throughout this proof constants may incorporate
+fixed factors such as $2^{h_0}$.
+
+For the ambient normal displacement field $Z(X)=X-\pi(X)$, direct
+differentiation gives
+\begin{equation}
+ \label{eq:ce:normaltrace}
+ \project{T}\bullet\uD Z
+  =e-P_{hh}\bullet(A_z\circ(I-A_z)^{-1})
+  =e-H_{S'}\bullet z+\epsilon_z,\qquad |\epsilon_z|\le C(|A|^2|z|^2+|A|e|z|).
+\end{equation}
+Testing stationarity with $\chi^2Z$, absorbing the last term, and using
+$|P_{vh}|^2\le e$ gives
+\[
+ \int\chi^2e\,\ud\mu
+ \le C\int\bigl(|\grad\chi|^2+|A|^2\chi^2\bigr)|z|^2\,\ud\mu
+ \le Ca^2.
+\]
+The linear height term vanishes since $H_{S'}=0$.
+Lemma~\ref{lt:scalar} then gives $\|M\|\le Ca^2$ on smaller balls.  The integer
+is the previously selected $Q$: moving a normalised smooth mass test
+between the old and new projections changes its average by at most $Ca$,
+while the old mass defect has variation at most $Ca^2$. For small $a$ its average
+therefore remains within $1/4$ of $Q$. The exceptional projection counts occupy only
+a proportion at most $Ca^2$ of each such ball.  Apply \ref{lt:scalar} successively through
+overlapping balls if the smaller region is not concentric.
+
+Let $u=Q^{-1}\pi_\#(z\mu)$, interpreted as a distributional normal
+section using $\operatorname{vol}_{S'}$.  Normal stationarity and horizontal
+stationarity with a linear height multiplier imply
+\begin{equation}
+ \label{eq:ce:jacobi}
+ \left|\int_{S'}\left(
+       \nabla^\perp u\bullet\nabla^\perp v-\trace(A_u\circ A_v)\right)
+          \ud\operatorname{vol}_{S'}\right|
+       \le Ca^2\|v\|_{C^N}
+\end{equation}
+for compactly supported smooth normal fields $v$ in a smaller region.
+Derivatives of $u$ in this formula are distributional.  For a smooth test normal field $v$, the tangential divergence of
+$v\circ\pi$ is
+\[
+ -P_{hh}\bullet(A_v\circ K_z)+P_{vh}\bullet(\nabla^\perp v\circ K_z),
+ \qquad K_z=(I-A_z)^{-1}.
+\]
+Using $P_{hh}=I-B$, $K_z=I+A_z+A_z^2\circ K_z$ and
+$\trace A_v=0$, the difference from
+$-\trace(A_z\circ A_v)+P_{vh}\bullet\nabla^\perp v$ is bounded by
+$C\|v\|_{C^1}(e+|z|^2+|z|\sqrt e)$.
+To identify the weak derivative of $u$, take a tangent test field $Y$
+and a normal test field $w$. Multiply the horizontal lift of $Y$ by
+$z\bullet(w\circ\pi)$. Write $b=\pi(X)$. Differentiation gives
+\[
+ \uD[z\bullet(w\circ\pi)](X)(h)
+   =P_v h\bullet w(b)
+       +z\bullet\nabla^\perp w(b)((K_z\circ P_h)(h)).
+\]
+The term from differentiating the lift is
+$(z\bullet w)\operatorname{div}_S Y$ up to an error bounded by
+$C\|Y\|_{C^1}\|w\|_{C^1}(|z|e+|z|^2+|z|\sqrt e)$,
+by~\ref{lt:new-lift}. In the other term use $K_z-I=A_z\circ K_z$
+and $P_{hh}=I-B$. Its two first-order terms are
+$P_{vh}Y\bullet w$ and $z\bullet\nabla^\perp_Yw$.
+The integrated error is bounded by $Ca^2\|Y\|_{C^1}\|w\|_{C^1}$,
+by the tilt estimate and Cauchy--Schwarz. Stationarity therefore
+identifies the distributional pairing of $\nabla^\perp u$ against
+$Y,w$ with the average of $P_{vh}Y\bullet w$ to that accuracy.
+Expand $\nabla^\perp v$ in a smooth orthonormal tangent frame on
+the smaller ball and add the finitely many pairings. Their error is at
+most $Ca^2\|v\|_{C^2}$. The normal divergence identity gives
+\eqref{eq:ce:jacobi} with $N=2$.
+
+Choose an integer $q>\vdim{}/2+1$ sufficiently
+large that the right side of \eqref{eq:ce:jacobi} is bounded by the
+$H^{q+2}$ norm of $v$, and choose a positive integer $s>\vdim{}/2+J+3$.
+Fix a nested chain between the available radius $128$ and the required
+radius $80$, for example with intermediate radii $120,112,104,96,88$,
+subdividing these intervals into finitely many further radii for the
+Sobolev bootstrap. Successive restrictions below use this fixed chain;
+all cut-offs and extensions have a positive buffer.
+For any nested pair of these working balls the Jacobi operator
+$\mathcal J$ has a local right inverse $\mathcal R$ with
+\begin{equation}
+ \label{eq:ce:inverse}
+ \|\mathcal R g\|_{H^{t+2}}
+       \le C_t\|g\|_{H^t},\qquad -q-2\le t\le s,
+ \qquad \mathcal J(\mathcal R g)=g
+ \quad\hbox{on the smaller ball}.
+\end{equation}
+Choose the period $L>512$ and a fundamental cube $C$ containing
+the closed ball of radius $128$ in its interior. Extend the coefficient
+perturbations of $-\Delta$ by a smooth cut-off. Choose a smooth
+nonnegative $L$-periodic function $b$, supported away from the larger
+working ball, with $\int_C b\,\ud\LM^\vdim=1$. Given $g$, set
+$c=\int_C g\,\ud\LM^\vdim$. Solve $-\Delta w=g-bc$ by Fourier
+series with $\int_C w\,\ud\LM^\vdim=0$. Then $v=w+c/L^\vdim$
+satisfies $-\Delta v+b\int_C v\,\ud\LM^\vdim=g$.
+The zero Fourier coefficient gives uniqueness. The
+Fourier multiplier gains two derivatives on every integer Sobolev
+scale.  Its sufficiently small coefficient perturbation is invertible
+on each of the finitely many scales in \eqref{eq:ce:inverse} by a Neumann
+series.  Multiply $g$ by a cut-off equal to one on the desired smaller
+ball and apply this inverse.  On that ball the added bump term is zero,
+so the asserted equation is exact.
+
+Apply this construction to the residual $\mathcal Ju$.  On a smaller
+ball,
+$v_0=u-\mathcal R(\mathcal Ju)$ satisfies $\mathcal Jv_0=0$ and
+$\|u-v_0\|_{H^{-q}}\le Ca^2$. The measure $u$ has variation at most $Ca$, so Sobolev embedding gives $\|u\|_{H^{-q}}\le C_1a$.  Interior regularity gives
+$\|v_0\|_{H^{s+2}}\le Ca$ after another restriction.  This last
+estimate follows directly from \eqref{eq:ce:inverse}: apply the equation
+to nested cut-offs of $v_0$; each commutator has order at most one, so
+each step improves the available Sobolev order by one.  Iteration
+reaches $s+2$ and then Sobolev embedding gives every fixed derivative
+bound required here.
+
+Write the minimal graph equation for a normal section as
+$\mathcal Jv+\mathcal N(v)=0$.  In $H^{s+2}$ on these fixed balls,
+the product rule and $s>\vdim{}/2$ give
+\[
+ \|\mathcal N(v)\|_{H^s}\le C\|v\|_{H^{s+2}}^2,
+ \quad
+ \|\mathcal N(v)-\mathcal N(w)\|_{H^s}
+ \le C(\|v\|_{H^{s+2}}+\|w\|_{H^{s+2}})
+           \|v-w\|_{H^{s+2}}.
+\]
+Extend $v_0$ by a cut-off and solve
+$w=-\mathcal R\mathcal N(v_0+w)$ on a ball of radius $Ca^2$ in
+$H^{s+2}$, putting the nonlinear cut-off equal to one on the ultimate
+working region.  This is a contraction for small $a$.  On that region
+$v=v_0+w$ defines an exact minimal graph and
+$\|v-u\|_{H^{-q}}\le Ca^2$.  Interior differentiation of the equation
+gives smoothness and any further fixed derivative estimates.
+
+Converting this normal graph to a graph over $P_0$ gives the desired
+centred fit.  Vertical displacement at the fixed horizontal base is
+a smooth linear transformation of $z$, with an error of norm at most $C|z|^2$.  Moving the
+argument of a smooth test from one projection to the other costs at most
+$Ca^2\|\zeta\|_{H^q}$ when multiplied by the height.  Finally, evaluating the graph
+correction against $\pi_\#\mu$ instead of $Q\operatorname{vol}_{S'}$ costs at most
+$Ca^3\|\zeta\|_{H^q}$, by the mass-defect bound and its supremum bound $Ca$.  The first-order
+term is $Q(u-v)$, proving \eqref{eq:ce:moment}.  The same argument after
+changing to the new normal coordinates proves the normal version.
+The new graph has height error $Ca$ and tilt $Ca^2$; another application
+of \ref{lt:scalar} gives its mass estimate.
+
+We apply this procedure at $j=0$ using the horizontal plane as input,
+with initial errors small enough that \eqref{eq:ce:accept} holds there.
+At $j>0$ use the preceding successful fit.  Its test ball has radius
+$128\ell_j$, whereas the new graph is required only on
+$B_{80\ell_j}(x)$.  Thus all the fixed intermediate balls just used
+fit inside the available region.  Its height error in the new scaled
+units is at most $2^{h_0}m_0\ell_j^{h_0-1}$.  This proves the stated
+bounds at every constructed scale, including the first failure.  The
+correction at scale $\ell$ has physical derivatives of order $i$
+bounded by $Cm_0\ell^{h_0-i}$.  Summing over the earlier dyadic scales
+is finite for $i\le J<h_0$.  This maintains the small physical
+$C^J$ bounds.  The order choices here are noncircular: first fix $J$
+and the finite test order in \eqref{eq:ce:jacobi}, then $q,s$ and the
+finite coefficient order required by \eqref{eq:ce:inverse}, then $h_0$
+and finally the smallness threshold for $m_0$.  For the coefficient estimates fix $\alpha=1/2$. At the
+next half scale the supremum of the scaled second derivative is
+multiplied by $1/2$ and its Hölder seminorm by $2^{-1-\alpha}$.
+The perturbation adds at most $Ca_j$ to the scaled $C^{2,\alpha}$
+norm. The slope increments have sum at most
+$Cm_0/(1-2^{1-h_0})$. Starting from the plane this gives a uniform
+scaled $C^{2,\alpha}$ bound of $C_2m_0$, after subtraction of a
+constant height.
+
+For a minimal graph $f$ over the plane set
+$G=(I+\transpose{\uD f}\circ\uD f)^{-1}$.
+Each real component $f_\nu$ satisfies
+$\trace(G\circ \uD(\grad f_\nu))=0$. On a pair of nested interior
+balls the eigenvalues of $G$ belong to $[1/2,1]$ after decreasing
+$m_0$. For a constant coordinate vector $b$, differentiation yields
+\[
+ \trace(G\circ\uD(\grad\partial_b f_\nu))
+   =-\trace(\partial_bG\circ\uD(\grad f_\nu)).
+\]
+Suppose the scaled derivatives through order $i+2$, with Hölder
+seminorm of the last, are bounded by $C_i m_0$. After $i+1$
+differentiations the principal part has the same coefficient $G$.
+Each term on the right is a contraction of a derivative of $G$
+of order $1$ to $i+1$ and a derivative of $f_\nu$ of order at
+most $i+2$. Its $C^{0,\alpha}$ norm is at most $C'_i m_0$ by the
+product rule and the formula for $G$. Apply the interior estimate
+of~\cite[Theorem~6.2]{Gilbarg2001} to each component on a smaller
+ball. The supremum of the differentiated unknown is already bounded
+by $C_i m_0$. This gives the estimate through order $i+3$.
+The initial graphs are smooth in the interior, so the differentiations
+are legitimate. There are finitely many steps and a positive distance
+between the successive boundaries. Thus all coefficient bounds required
+in \eqref{eq:ce:inverse}, including those for multiplication of negative
+Sobolev distributions by duality, are uniform in $j$. For each of the
+finitely many Sobolev orders reduce $m_0$ until the norm of the
+perturbation composed with the flat inverse is at most $1/2$.
+
+It remains to prove the quadratic compatibility.  Scale a common
+interior ball to unit size and put $a=m_0\ell^{h_0-1}$.  For two fits
+$f_1,f_2$, the difference $d=f_1-f_2$ solves a homogeneous uniformly
+elliptic linear system: integrate the derivative of the minimal-graph
+flux along the segment between their gradients.  Its coefficients
+have the bounded derivatives and small ellipticity perturbation
+already established.  The height bounds on the support and the
+projection-count conclusion of \ref{lt:scalar} first give
+$\|d\|_{L^1}\le Ca$ on an interior ball.  Indeed, on a typical normal fibre of the first fit, choose a support
+point. Both fits are within $Ca$ of that point at its horizontal
+coordinate. Moving back to the horizontal coordinate of the normal
+base point costs at most $Ca$ by the small slopes, so the difference there
+is $Ca$. The exceptional base volume
+is at most $Ca^2$, and the small slopes bound the difference there by a fixed
+constant once it is bounded at one point.  Interior estimates for this
+homogeneous system therefore give $\|d\|_{C^{q+2}}\le Ca$ on a
+smaller ball.
+
+Subtract the two fixed-base moment estimates.  This gives
+$\left|\int d\bullet\zeta\,\ud((\pi_0)_\#\mu)\right|\le Ca^2\|\zeta\|_{H^q}$,
+increasing $q$ once if necessary.  To compare this with base volume,
+first replace $\pi_0X$ by $\pi_0\pi_{S_1}X$ in the test $d\zeta$.
+The displacement is at most $Ca$ and the derivative of $d\zeta$ has norm at most $Ca\|\zeta\|_{H^q}$, so
+the error is bounded by $Ca^2\|\zeta\|_{H^q}$.  Now \ref{lt:scalar} changes the measure to
+$Q\operatorname{vol}_{S_1}$ with error bounded by $Ca^3\|\zeta\|_{H^q}$.  Thus, writing $J_{f_1}$ for the
+area density of the graph over $P_0$,
+$\|J_{f_1}d\|_{H^{-q}}\le Ca^2$.  Multiplication by
+$J_{f_1}^{-1}$ preserves that bound.  The same homogeneous interior
+estimates, now starting from this negative norm, give
+$\|d\|_{C^J}\le Ca^2$.  Returning to physical coordinates gives
+\eqref{eq:ce:overlap}.
+\end{proof}

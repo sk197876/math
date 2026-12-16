@@ -1,0 +1,24 @@
+%% proof: 6.29
+%% decls: MK2.HigherOrderEstimates :: mk2_6_29_quantitative_regularity
+The whole proof is formalised in the Federer library, as a quantitative form
+of~\cite[5.2.15]{Federer1969}. The theorem~\ref{@mk2_6_29_quantitative_regularity@} states that the
+predicate `ho_statement` holds and is proved by `federer_5_2_15_quantitative`. That theorem derives
+it from the conclusion of~\cite[5.2.14]{Federer1969}, formalised as `federer_5_2_14_holds_proved`, in
+`federer_5_2_15_quantitative_of_5_2_14`. The library proof is organised as the manuscript proof.
+The qualitative assertions (i), (j), (k) and~(l) come from~\cite[5.2.15]{Federer1969} on $\oball
+b\varrho$ (`ho_conclusions_of_5_2_14`); the smallness hypothesis~(h) is not used there.
+
+The estimate of~$F_2$ uses difference quotients $f_h$ and~\cite[6.24(2)]{Kolasinski2026hor},
+with radii $\varrho_2=3\varrho/4$ and $7\varrho/8$ and weight $\varrho/8$. Its final bound is
+$136\Gamma_{\mathrm{int}}(\Lambda(1+E))^3/\varrho$ for the coordinate Hessian bounds, as in
+`ho_q2_estimate`; `ho_estimate_two` gives~(m) for $q = 2$.
+
+For $q \geq 3$, the radii $r$ and~$r'$ differ by $\tau = 2\varrho/(3\cdot2^q)$, so
+$\varrho/\tau=3\cdot2^{q-1}$. The coefficient and source bounds are
+built from the rank-one entries of the coefficients and iterated in the same way as in the
+manuscript. The one-derivative estimate for words of length~$q-2$, followed by full-jet conversion,
+gives the particular recursive order bound of~`mk2_6_29_quantitative_regularity`. The homogeneous
+case has zero sources. The order-two factor is $72\vdim^4$ for the full second jet, and the
+higher-order recursion uses the entry bound `ho_homog_entry_bound` to keep the dependence
+on~$\Lambda_0$ explicit. These pieces are assembled by induction in
+`federer_5_2_15_quantitative_of_5_2_14_steps`.

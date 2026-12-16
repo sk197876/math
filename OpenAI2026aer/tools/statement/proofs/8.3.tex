@@ -1,0 +1,81 @@
+%% proof: 8.3
+%% decls: OpenAI2026aer.InwardBootstrap :: aer_bounded_inward_frequency, OpenAI2026aer.InwardDoubling :: aer_inward_energy_bound, OpenAI2026aer.InwardRadii :: aer_inward_doubling, OpenAI2026aer.InwardRadii :: aer_selected_radii, OpenAI2026aer.InwardIntegral :: aer_inward_integral, OpenAI2026aer.TubeInward :: aer_tube_inward
+The scalar input `aer_inward_estimates` records positive height, exponential mass and error bounds,
+the radial frequency inequalities, and actual derivatives $A_s=-vH$ and $H_s=-hH$ in inward time
+$s=-\log r$. Thus $v$ and~$h$ are the manuscript's $\dot A/H$ and $\dot H/H$, while the inward
+derivative of $P=A/H$ is $P_s=Ph-v$. The proof of `aer_inward_quotient_derivative` establishes this
+formula directly from the derivative record.
+
+The principal theorem `aer_bounded_inward_frequency` begins by using `aer_inward_tail` to make the
+logarithmic scale~$T$ large, the frequency threshold effective, and the error as small as required.
+Below a sufficiently negative frequency, `aer_negative_frequency_derivative` gives $v>0$ and
+$P_s<0$. Hence $A$ remains negative and its inward derivative $-vH$ is nonpositive, so a negative
+excursion persists and prevents $A$ from approaching zero. The recorded bound
+$|A(s)|\leq Ce^{-2s}$ contradicts this persistence through `aer_inward_mass_limit`. The general
+barrier `aer_frequency_lower` turns that contradiction into a uniform lower bound $P>-K$.
+
+For the upper bound, the proof defines $Z=T-\log P$. In the large-positive regime,
+`aer_positive_frequency_derivative` supplies a nonnegative lower bound for $Z_s=v/P-2$, with a fixed
+positive multiple of $T^2$ below it when $P>T^2$. If no arbitrarily late moderate time existed,
+`aer_arbitrarily_late_moderate` would turn this into a finite-time blow-up of~$Z$, although the
+scalar system remains defined. The proof therefore chooses $t$ with $P(t)\leq T(t)^2$. On each
+subsequent moderate component it applies `aer_moderate_inward_derivative`. That estimate combines
+$q_*\geq n_*^2$ up to errors with the signed collar estimate $n_*\geq2P$ up to errors; the leading
+terms factor as $(n_*-1)(n_*-2P)$, and preservation of the coefficient one in the collar estimate
+is essential. The barrier `aer_frequency_upper` integrates these componentwise bounds from the
+moderate starting point or from $P=K$. The conclusion has the explicit form
+$P(s)\leq2\max\{K,P(t)\}$, and the earlier lower bound yields $|P(s)|\leq B$.
+
+The theorem `aer_inward_energy_bound` fixes this~$B$ and reduces the tail again so that the error
+times $1+B$ is at most $1/8$. It takes the later of the initial frequency and error-reduction
+times. The declaration `aer_scaled_frequency_bounds` puts the collar, normal and height errors into
+a common small-radius form. Then `aer_integral_energy_derivative` proves
+$P_s\leq F-w^2/2$ with $F=(4B+6)^2+B(m+5)+4$,
+`aer_bounded_height_derivative` gives $h\leq12+w^2$, and
+`aer_energy_from_radial` gives $N\leq2w+1$. These four conclusions at every late time are the
+actual content of the theorem; bounding~$P$ is now an input rather than the only conclusion.
+
+For `aer_inward_doubling`, the auxiliary `aer_inward_log_comparison` differentiates
+$2P-\log H$. The energy derivative cancels the radial term in one direction, while the lower
+height-frequency estimate $h\geq-m$ bounds $\log H$ in the other. Using $|P|\leq B$ at the
+endpoints yields exponential two-sided comparisons over every finite inward-time interval. In the
+radius variable the initial radius is $e^{-b}$, and the constants for $0<\lambda<1$ are
+$\exp[-(12+2F)(-\log\lambda)-4B]$ below and $\exp[m(-\log\lambda)]$ above. The theorem also carries
+the same uniform bound for~$P$ back to $|P(-\log r)|\leq B$.
+
+The declaration `aer_selected_radii` chooses a point in each interval $[b+2j,b+2j+1]$. The helper
+`aer_select_inward_time` shows that if $w^2$ exceeded $2(F+2B+1)$ throughout such an interval,
+integration of $P_s\leq F-w^2/2$ would make $P$ fall by more than $2B+1$, contradicting its
+established range. At the selected time, $N\leq2w+1$ supplies the normal-energy bound. Setting
+$r_j=e^{-t_j}$ makes successive radii strictly decrease because successive choices are separated
+by at least one unit of inward time. The Archimedean property gives a tail below every prescribed
+positive radius, and the two uniform energy bounds follow by enlarging the common constant once.
+
+The supporting theorem `aer_inward_integral` formalises the logarithmic energy estimate with the
+monotone primitive $G(x)=2[P(-\log x)-F(-\log x)]$. The quotient derivative and
+`aer_negative_log_derivative` give, for $\lambda r\leq x\leq r$,
+\begin{displaymath}
+  G'(x)=-2x^{-1}(P_s(-\log x)-F)\geq w(-\log x)^2/x.
+\end{displaymath}
+The endpoint increment is bounded independently of~$r$ by $2(F(-\log\lambda)+2B)$, using
+$|P|\leq B$ and $-\log(\lambda r)=-\log r-\log\lambda$.
+
+The auxiliary `aer_integrate_derivative_bound` justifies the integration without assuming that
+$w^2(x)/x$ is measurable. It extends~$G$ by constants outside the interval and proves the extension
+nondecreasing from the lower derivative estimate. Locally finite variation and
+`real_bv_absolute_derivative_interval_integral` identify the total variation with the increment and
+bound the absolute-derivative integral. The endpoint singletons are removed as Lebesgue-null, and
+interior derivative agreement identifies the original integrand below the absolute derivative.
+Monotonicity of the subset upper integral then gives the stated bound over $[\lambda r,r]$, with
+the positive constant named~$U_\lambda$ above.
+
+Finally, `aer_tube_inward` constructs the scalar record used by all these proofs. It applies
+`aer_half_gradient_field` and `aer_tube_rates` to choose the radial moment functions $I,J_2$ and
+all mass, tilt, radial and rate integrals. The height is $H_0(s)=e^{ms}I(e^{2s})$, and
+`aer_radial_integrals` records the moments for $2p|z|^2h_r$. At each scale,
+`aer_tube_scale_frequency` uses the assumed geometric estimates to produce positivity of~$H_0$,
+the mass bound and the frequency record with $N=E_0/H_0$, $w=(R_0/H_0)^{1/2}$, and the derivative
+quotients read from the radial rates. The declaration `aer_inward_rates` chooses a common constant
+and verifies $\eta\leq Ce^{-cT}$ on the entire inward interval. The resulting
+`aer_inward_estimates` is the input to the bootstrap, not an additional conclusion of the
+manuscript's proposition.

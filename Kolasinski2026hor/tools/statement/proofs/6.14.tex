@@ -1,0 +1,20 @@
+%% proof: 6.14
+%% decls: MK2.ComparisonLoneEstimate :: mk2_6_14_lone_nonlinear_comparison
+The Rocq proof follows the manuscript and makes its measure-theoretic steps explicit. The bound~(2)
+is `mk2_6_9_form_perturbation`. From it, `mk2_6_14_covector_growth_of_difference_bound` derives a
+linear growth bound for~$\uD F$, and the distributions $L_F(u)$ and $L_F(v)$ are constructed by
+`mk2_6_2_measurable_L_exists_of_growth`; the Rocq statement asserts their existence. The inclusion
+of $\VSob{1,2}$ in $\VSob{1,1}$ on the ball is `mk2_6_14_nonnegative_lone_from_ltwo` and
+`mk2_6_14_zero_trace_ltwo_to_lone`.
+
+The averaged coefficient~$A$ is a Borel family of integrals over $\{ t : 0 \leq t \leq 1 \}$
+(`mk2_6_14_borel_hessian_remainder`), which also provides the identity of~\cite[3.1.11]{Federer1969}
+along segments and the pointwise bound~(6). The coefficient $B = \uD^2 F \circ \uD w$ is bounded and
+measurable by `mk2_6_14_lipschitz_gradient_on_ball`. The distributions $T_A(v-u)$ and $T_B(v-u)$
+exist by `mk2_6_14_averaged_and_frozen_actions`, and~(4) is
+`mk2_6_14_distribution_linearisation`. Then~(5) is the application
+of~\ref{@mk2_6_11_lone_estimate@}, in the form `mk2_6_11_lone_estimate_nondecreasing` whose
+constant is nondecreasing in~$\Lambda \Theta$, with $\Lip B \leq \Lambda \Lip \uD w$. The
+estimate~(7), together with $(\alpha + \beta)^2 \leq 2 \alpha^2 + 2 \beta^2$, is
+`mk2_6_14_remainder_negative_norm`, and its combination with~(5) is
+`mk2_6_14_comparison_from_adjoint`.

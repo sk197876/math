@@ -1,0 +1,91 @@
+
+@@ Carmo1992.PiecewiseCurveDistance :: carmo_piecewise_curve
+> Inductive carmo_piecewise_curve
+The parameter interval $[a,b]$ admits a~finite partition $a = t_0 < t_1 < \cdots < t_j = b$ such
+that $P(t_{i-1},t_i)$ holds for $i = 1, \ldots, j$: the partition of a~piecewise differentiable curve
+in~\cite[Chap.~7, 2.4]{Carmo1992}, with the regularity of the pieces given by~$P$.
+
+> (P : R -> R -> Prop) : R -> R -> Prop :=
+The parameter~$P$ is a~relation between real numbers, read as ``the curve is regular on $[a,b]$'';
+the inductive predicate is a~relation between the endpoints $a$ and~$b$.
+
+> | carmo_curve_one_piece a b : a < b -> P a b -> carmo_piecewise_curve P a b
+The first constructor: if $a < b$ and $P(a,b)$, then $[a,b]$ consists of one piece.
+
+> | carmo_curve_join a b c : carmo_piecewise_curve P a b -> carmo_piecewise_curve P b c ->
+> carmo_piecewise_curve P a c.
+The second constructor: if $[a,b]$ and $[b,c]$ admit such partitions, so does $[a,c]$. Hence the
+relation holds exactly for the intervals that are finite unions of adjacent nondegenerate pieces
+satisfying~$P$.
+
+@@ Carmo1992.PiecewiseCurveDistance :: carmo_class_one_piece
+> Definition carmo_class_one_piece
+The curve~$C$ is of class~$1$ on a~neighbourhood of $[a,b]$: the class~$1$ reading of the
+differentiable pieces of~\cite[Chap.~7, 2.4]{Carmo1992}.
+
+> (C : RM -> EM) a b :=
+The curve~$C$ maps~$\R$ into~$\R^n$; the endpoints $a$ and~$b$ are real numbers.
+
+> exists U : set R^o, (forall t, a <= t <= b -> U t) /\ norm_class_one abs N U C.
+There is a~set $U \subseteq \R$ containing $[a,b]$ such that $C$ is of class~$1$ on~$U$
+in the sense of `norm_class_one`, for the absolute value on~$\R$ and the Euclidean norm on~$\R^n$.
+Here `R^o` is~$\R$ regarded as a~normed space over itself.
+
+@@ Carmo1992.PiecewiseCurveDistance :: carmo_piecewise_distance
+> Definition carmo_piecewise_distance
+The distance of~\cite[Chap.~7, 2.4]{Carmo1992} on a~subset~$M$ of~$\R^n$ with the Riemannian metric
+induced by the Euclidean inner product: the infimum of the lengths of the piecewise regular curves
+in~$M$ joining $x$ to~$y$.
+
+> (P : (RM -> EM) -> R -> R -> Prop)
+The parameter~$P$ prescribes the regularity of a~piece: $P(C,a,b)$ says that the curve~$C$ is
+admissible on $[a,b]$, for instance `carmo_class_one_piece`.
+
+> (M : set EM)
+The set~$M$ is a~subset of~$\R^n$.
+
+> (x y : EM) : \bar R :=
+The points $x$ and~$y$ belong to~$\R^n$; the value is an~extended real number.
+
+> extended_real_inf [set z | exists (C : RM -> EM) (a b : R),
+> carmo_piecewise_curve (P C) a b /\
+> (forall t, a <= t <= b -> M (C t)) /\ C a=x /\ C b=y /\
+> z=riemannian_curve_cost (fun _ => @euclidean_inner_product R n) C a b].
+The value is the infimum, by `extended_real_inf`, of the numbers
+\begin{displaymath}
+    \textint{a}{b} |C'(t)| \ud \LM^1 t
+\end{displaymath}
+over all curves $C : \R \to \R^n$ and $a, b \in \R$ such that $[a,b]$ is partitioned into pieces
+on which $P(C,\cdot,\cdot)$ holds (`carmo_piecewise_curve`), $C(t) \in M$ for $a \le t \le b$,
+$C(a) = x$ and $C(b) = y$. The length is `riemannian_curve_cost` for the constant field of
+Euclidean inner products. The infimum of the empty set is~$\infty$.
+
+@@ ctx Carmo1992.PiecewiseCurveDistance :: 1
+> Section PiecewiseCurveDistance.
+The section~\rc{PiecewiseCurveDistance} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation EM := (inner_metric_space hP).
+The abbreviation `EM` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation RM := (real_line_metric R).
+The abbreviation `RM` stands for the real line regarded as a~metric space with the distance $|s -
+t|$, given by `real_line_metric`.
+
+> Local Notation abs := (fun t : R^o => `|t|).
+The abbreviation `abs` stands for the absolute value $[ t \mapsto |t| ]$ on~$\R$, regarded as
+a~norm on the normed space `R^o` of MathComp, the real line as a~vector space over itself.
+

@@ -1,0 +1,50 @@
+%% proof: 8.1
+%% decls: OpenAI2026aer.CollarConclusion :: aer_collar_conclusion
+The proof of~\cite[Lemma~8.1]{OpenAI2026} divides $\phi$ into a bulk part and a thin boundary
+collar. On the bulk, small cells carry local mass, tilt and reference estimates. The scalar lemma
+selects one common integer, identified as~$Q$, and the signed-excess estimate on each cell gives a
+signed bulk bound whose flat remainder is absorbed by a negative power of $T=\log(r^2/H)$. On the
+thin part, a radially integrated field is tested against stationarity. The principal radial stress
+is bounded using $R$, and the derivative and cutoff errors are absorbed into small multiples of~$E$
+and $r^2H$. Recombining the parts proves the multiplier estimate, while the same split with
+multiplier one proves the signed estimate. The displayed numerical theorem takes these geometric
+outputs as its bulk-cell and thin-bound hypotheses.
+
+The proof of `aer_collar_conclusion` starts with `aer_bulk_signed`. That declaration supplies the
+relative-height threshold and the mechanism for choosing a common logarithmic parameter on which
+the finite signed-cell inequalities lose a sufficiently flat factor. The proof then writes
+$g=[-\log(H/r^2)]^{-20}$ and $e=2Bd^{1/4}$. It derives $0<g\leq1$, bounds $Bd^{1/4}$ by~$g$, and
+uses the height-power inequality to obtain $d^2\leq g$. These are the numerical facts that allow
+powers of relative height to be charged to the very small signed-excess remainder rather than to
+the main tilt term. The bounds $r^2\leq1$, $E_0,R_0\geq0$ and positivity of~$H$ control all
+multiplications in the subsequent additions.
+
+The declaration `aer_collar_reference` next converts the reference budget
+$G\leq Cr^2(H+d^2E_0)$ into the form needed in both recombinations. In particular, the reference
+part of a signed cell estimate can be assigned either to $E_0$ or to the $r^2H$ and~$g$ errors
+without adding an unrestricted second copy of~$E_0$. The auxiliary `aer_thin_to_collar` uses this
+reference bound to turn the thin estimate
+$|b|\leq ML_0d^{1/4}(E_0+R_0+G)$ into an estimate involving $M[K(E_0+r^2H)+eR_0]$. The condition
+$L_0(1+C)\leq B$ provides the room needed for the factors left by this conversion.
+
+For the absolute conclusion, `aer_collar_total_absolute` adds the bulk and converted thin bounds.
+The parameter $M$ is kept throughout, so normalising a multiplier is unnecessary in this numerical
+statement. Nonnegativity of the energy, height and reference contributions permits the small terms
+to be placed inside the common factor~$M$. The resulting formula is exactly
+$|a+b|\leq M[K(E_0+r^2H)+eR_0]$.
+
+For the signed conclusion, the proof unfolds `aer_bulk_cells` into finite families
+$A_i,P_i,Z_i,W_i,x_i,\gamma_i$. The signed estimate selected at the beginning is applied to the
+whole family, with $\sum_iP_i$ charged to~$E_0$, $\sum_iZ_i$ to the reference budget, and
+$\sum_iW_ix_i$ to the weighted local energy. The remaining cover-volume sum $\sum_iW_i$ is bounded
+by $Cr^2$. Adding the thin term with multiplier one and applying
+`aer_collar_total_signed` gives
+$2(a+b)\leq E_0+Kg(E_0+H)+Kr^2H+eR_0$. Thus the visible coefficient one of~$E_0$ is not the result
+of a later coarse estimate: it is preserved separately through the cell sum and the thin addition.
+
+The geometric identification of $a+b$ with the signed mass~$A$ is completed downstream by
+`aer_collar_from_split`, using linearity and uniqueness of mass-excess values. Division by~$H$ and
+translation into the frequency record occur in `aer_collar_ratios` and `aer_frequency_ratios`.
+Those later interfaces retain the same coefficient one, which is what makes the principal
+frequency terms factor as $(n_*-1)(n_*-2P)$ up to errors in the moderate-frequency argument
+of~\cite[Proposition~8.3]{OpenAI2026}.

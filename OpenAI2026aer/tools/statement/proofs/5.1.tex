@@ -1,0 +1,38 @@
+%% proof: 5.1
+%% decls: OpenAI2026aer.ExcessEntrance :: aer_lemma_5_1
+The Rocq proof of~\ref{@aer_lemma_5_1@} separates construction of the stopping domain from the
+uniform estimate on the bottom contacts. It first invokes `aer_excess_bottom`. This supplies
+$L>0$ and, for every admissible $\mu,D,a,d,e,u$, a scale $r>0$. For every $0<s\le r$, every finite
+measure $h$ and every set $T$ of centres, the estimate applies whenever each $x\in T$ satisfies
+`aer_contact_room` at unit radius and
+\begin{displaymath}
+    F_l h(x,s)\le eF_l\mu(x,s)+2F_l(\mu\restrict D)(x,s), \qquad F_l\mu(x,s)\le d \,.
+\end{displaymath} The estimate is $\operatorname{fine}(h(T))\le Le\operatorname{fine}(\mu(\R^n))+u$.
+The proof of that supporting theorem divides the centres between a neighbourhood of a small
+exceptional core and its complement, and then applies the near-exception and far-exception
+estimates. These retain the density-charging term $D$ and the arbitrary tolerance $u$. Thus the
+grid approximation, differentiation and density estimates in the proof
+of~\cite[Lemma~5.1]{OpenAI2026} are encapsulated in an interface which requires no measurability
+hypothesis on $T$.
+
+The domain is obtained next from `aer_excess_strip_gaussian`. Its continuous extension of the
+periodised heat averages allows `aer_excess_strip` to be used as the continuation set and
+`aer_excess_hit` as the threshold event. The strict top inequality gives the alternative between
+an equality $F_l\mu(x,v)=d$ with $t\le v<c$ and a bottom point $t=s$. Choosing the bottom below
+both $r$ and $c/2$ makes the domain and the bottom estimate available simultaneously. The event
+is closed, so intersecting it with the compact entrance boundary gives the stated compactness.
+
+For a contact probability $\sigma$, set $T=\pi_X[\spt\sigma\without H]$. Every point of
+$\spt\sigma\without H$ is a bottom boundary point. Consequently the threshold bound at the top
+of its outward interval yields $F_l\mu(x,s)\le d$, while the domination assumed at support points
+specialises to the entrance scale $s$. The bottom estimate therefore applies to $h(T)$. Finally,
+`aer_excess_failed_mass` covers the complement of $H$ by the preimage of $T$ together with the
+complement of $\spt\sigma$. The latter is $\sigma$-null because $\sigma$ is Radon. It follows that
+\begin{displaymath}
+    m\sigma(K_{s,c}\without H)\le h(T),
+\end{displaymath}
+and finite-valued conversion gives the conclusion. This last projection argument replaces the
+restriction measure $\beta_\sigma$ and its cube-wise estimate in the proof
+of~\cite[Lemma~5.1]{OpenAI2026}. The Rocq wrapper does not itself repeat the area-formula
+calculation for $f_{\mathrm{ac}}$; that geometrical input is required only through the abstract
+domination by $e\mu+2\mu\restrict D$.

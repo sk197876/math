@@ -1,0 +1,28 @@
+From Simon1983 Require Import TangentialChartTrace TangentialNormalDivergence.
+
+Print Assumptions simon_7_1_tangential_chart_trace.
+Print Assumptions simon_7_1_gram_variation_trace.
+Print Assumptions simon_7_5_normal_divergence.
+Print Assumptions simon_7_6_tangential_divergence_split.
+
+From Simon1983 Require Import ChartTangentProjection ChartAreaPullback
+  TangentialDivergenceIntegral ChartDivergenceFormula.
+
+Print Assumptions simon_7_1_chart_projection_formula.
+Print Assumptions simon_7_1_chart_area_pullback.
+Print Assumptions simon_7_2_compact_coordinate_divergence.
+Print Assumptions simon_7_6_integrated_split.
+Print Assumptions simon_7_6_compact_chart_tangent_integral.
+
+From Simon1983 Require Import ChartTangentDifferential WeightedCoordinateDivergence
+  ProjectedChartDivergence CompactChartFieldExtension ChartVectorDivergenceIntegral ChartMeanCurvatureIntegral.
+Print Assumptions simon_7_1_tangent_field_chart_differential.
+Print Assumptions simon_7_1_trace_scalar_vector_product.
+Print Assumptions simon_7_1_weighted_coordinate_differential.
+Print Assumptions simon_7_1_projected_chart_divergence.
+Print Assumptions simon_7_2_compact_chart_field_extension.
+Print Assumptions simon_7_6_compact_chart_vector_divergence.
+Print Assumptions simon_7_6_zero_first_variation_mean_curvature.
+
+From Simon1983 Require Import WeightedChartDivergenceIntegral.
+Print Assumptions simon_7_6_weighted_chart_divergence_integral.

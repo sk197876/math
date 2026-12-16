@@ -1,0 +1,449 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\section{Witness scales and packing}
+\label{sec:packing}
+
+\begin{miniremark}
+In the notation of section~\ref{sec:excess}, let $t=\log s$, let a prime denote differentiation in $t$, and let $\nu$ be the restriction of the scaled measure $\tau_l$ to the working chart. On a traversal without mergers, a sequence of scales carries definite normal flux. At each such scale a positive fraction of the measure has controlled density on every descendant cube. The resulting packing estimate bounds the total mass of contacts.
+\end{miniremark}
+\begin{miniremark}
+The first increasing passages of the level function occur on its coincidence set with the mass envelope. In the case of several wells one controls the levels on which the accumulated source decreases rapidly. For one well the derivative has opposite bounds on and off the coincidence set.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~6.1]{OpenAI2026}}]
+\label{pk:witnesses}
+Consider a contact path and a merger-free traversal of $[B,2B]$
+provided by \ref{ex:bands}, with $\omega{}\ge B^{-\varepsilon_0}$ throughout the
+traversal.  Given a sufficiently small fixed number $\vartheta>0$,
+there are at least $cB^{1/2}$ scales $s_j$, ordered in outward time,
+whose levels satisfy
+\begin{equation}\label{eq:pk:level-spacing}
+ B+1<a(s_j)<2B-1,\qquad
+ a(s_{j+1})-a(s_j)\ge B^{1/3}.
+\end{equation}
+If more than one well remains, these scales satisfy
+\begin{equation}\label{eq:pk:multi-witness}
+ D_{s_j}\ge c e^{-a(s_j)},\qquad
+ D_{\mathrm{tr}}(s_j)\le\vartheta e^{-a(s_j)}.
+\end{equation}
+If only one well remains, they satisfy
+\begin{equation}\label{eq:pk:single-witness}
+ D_{s_j}\ge B^{-\varepsilon_0}e^{-a(s_j)}.
+\end{equation}
+The constants are independent of the contact and of the positive
+bottom scale.  The large threshold for $B$ may depend on $\varepsilon_0$.
+\end{lemma}
+
+\begin{proof}
+We first record precisely the differential information used here.
+By \ref{ex:envelope}, \ref{ex:barrier}, $0\le Z\le A\le I$,
+$A'-Z'\ge0$, and
+\begin{equation}\label{eq:pk:regular-path}
+ |a'|+|I'|/I+|Z'|/I\le C,\qquad
+ \left|(Z'/I)'\right|\le C
+\end{equation}
+almost everywhere.  The last estimate follows also directly by
+differentiating the Gaussian source: its first two logarithmic
+derivatives are bounded by Gaussian averages of fixed polynomial
+weights times $\tau$, and the dilation estimate bounds these by
+$CI/s^2$.  The constant background in the source is negligible since
+$a\le \parT{}/2$.  At a reset $I=A$ we have $I'=A'$ almost everywhere on
+the reset set.  Off that set $I'=KI$ and $a'=2-K<0$.
+The weighted scalar estimate is
+\begin{equation}\label{eq:pk:weighted-scalar}
+ \|M\|_s\le C_0(D_s+\Lambda_s)+a^{-P}I/s^2,
+\end{equation}
+where $P$ can be chosen as large as needed.  With several wells,
+\begin{equation}\label{eq:pk:source-transition}
+ Z'+c_0\frac{(\log a)^2}{a}s^2D_{\mathrm{tr}}(s)
+ \le a^{-P}I.
+\end{equation}
+Here $D_{\mathrm{tr}}(s)$ is the Gaussian average over the
+enlarged transition set of \ref{ex:barrier}.  This set
+includes all regions where derivatives of either $\Gamma$
+or $V_b$ differ from their near-well values, in particular
+the cut-off annuli of $V_b$ inside the quadratic neighbourhoods
+of $\Gamma$; clipping tails are estimated separately.
+These inequalities retain the cumulative contact condition $Z\ge0$;
+no sign for $Z'$ at a later scale is asserted.
+
+ Fix an endpoint $t_1$ of an interval on which
+$a\ge A_*>2$, and put $M_* =\max_{t\le t_1}I(t)$ on that interval.
+For nonnegative integers $j$ and integers $i\ge\lfloor A_*\rfloor$,
+the simultaneous conditions
+\[
+ i\le a(t)<i+1,\qquad e^{-j-1}M_*<I(t)\le e^{-j}M_*
+\]
+confine $t$ to an interval of length at most one, because
+\begin{equation}\label{eq:pk:time-identity}
+ t=\frac{a(t)+\log I(t)}2.
+\end{equation}
+The total length of the set of such times, even if it has many
+components, is therefore at most one.  Summing the integral over
+these sets gives
+\begin{equation}\label{eq:pk:time-bin}
+ \int_{t\le t_1}a(t)^{-P}I(t)\,\ud t
+ \le CM_*\sum_{j\ge0}e^{-j}
+       \sum_{i\ge\lfloor A_*\rfloor}i^{-P}
+ \le C A_*^{1-P}M_*.
+\end{equation}
+For an interval confined to $[B,2B]$, the same estimate has
+$CB^{1-P}$ on the right.
+
+Suppose first that the selected traversal has several wells.  All
+earlier stages also had several wells, since the construction only
+removes wells.  Its initialisation gives
+$Z(t_0)\le a_0^{-P}I(t_0)$.  By
+\eqref{eq:pk:source-transition} and \eqref{eq:pk:time-bin}, the positive
+variation of $Z$ up to any endpoint is at most $\epsilon M_*$,
+where $\epsilon\to0$ as $a_0\to\infty$.  Since $A-Z$ is
+nondecreasing, for $u\le t$ we have
+\[
+ A(t)\ge A(u)-Z(u)
+ \ge A(u)-Z(t_0)-\int_{t_0}^t(Z')_+\,\ud v.
+\]
+The future envelope has the elementary property
+\begin{equation}\label{eq:pk:envelope-history}
+ \max_{t_0\le u\le t}I(u)
+ \le\max\left\{I(t),\max_{t_0\le v\le t}A(v)\right\}.
+\end{equation}
+Indeed a term realising $I(u)$ either comes from an $A(v)$ with
+$v\le t$, when its exponential weight is at most one, or comes
+from a later $v$ or from the artificial endpoint, when the same
+term at $t$ is larger by $e^{K(t-u)}$.  Approximating a supremum
+proves the assertion if it is not attained.  Combining these facts,
+and taking $a_0$ large, yields
+\begin{equation}\label{eq:pk:quasi-monotone}
+ I(t)\ge \tfrac12\max_{t_0\le u\le t}I(u).
+\end{equation}
+This argument is unchanged at a merger: $I,A,Z$ do not jump, and
+\eqref{eq:pk:source-transition} holds on both adjacent multiple-well
+stages.
+
+Choose a traversal $[t_b,t_e]$ with $a(t_b)=B$,
+$a(t_e)=2B$, and $B\le a\le2B$ between them.  Let
+$M(t)=\max_{t_b\le v\le t}I(v)$ and $I_b=I(t_b)$.
+On this interval
+\begin{equation}\label{eq:pk:band-positive}
+ \int_{t_b}^t(Z')_+\,\ud v\le CB^{1-P}M(t),\qquad
+ Z(t)\le I_b+CB^{1-P}M(t),\qquad I(t)\ge M(t)/2.
+\end{equation}
+Fix a small constant $\delta_1>0$ and set
+$h_B=\delta_1(\log B)^2/B$.
+We bound the levels whose first increasing passage has
+$Z'/I<-h_B$.
+
+Before $M$ first reaches $B^{10}I_b$, split the range of $M$ into
+successive factors of two.  The number of pieces is at most $1+10\log B/\log 2$.
+Applying \eqref{eq:pk:time-bin} on each piece shows that
+\[
+ \int\frac{(Z')_+}{M}\,\ud t\le CB^{1-P}\log B.
+\]
+Integration by parts against the continuous nondecreasing function
+$M$ gives
+\[
+ \int\frac{-Z'}M\,\ud t
+ =\frac{Z(t_b)}{M(t_b)}-\frac{Z(t)}{M(t)}
+   -\int \frac{Z}{M^2}\,\ud M\le1.
+\]
+Consequently $\int (Z')_-/M\le2$ for large $B$.  In view of
+\eqref{eq:pk:quasi-monotone}, the time spent with $Z'/I<-h_B$ is at
+most $C/h_B$.  By $|a'|\le C$, the image of these times in the
+level variable has length at most
+\begin{equation}\label{eq:pk:bad-levels}
+ C B/(\log B)^2.
+\end{equation}
+Constants here may depend on the fixed $\delta_1$.
+
+After this growth of $M$, \eqref{eq:pk:band-positive} implies
+$Z(t)\le C(B^{-10}+B^{1-P})I(t)$.  If $Z'/I<-h_B$ at a time
+with $B+1<a<2B-1$, \eqref{eq:pk:regular-path} keeps
+$Z'/I<-h_B/2$ on a following interval of length $c h_B$.
+The interval stays in the traversal, and $I$ changes by at most a
+fixed factor there.  It would decrease $Z$ by at least
+$c h_B^2 I(t)$, exceeding the available value of $Z(t)$ for
+$P>12$ and large $B$.  This contradicts $Z\ge0$.  Thus no such
+bad time occurs after the stated growth.
+
+First increasing passages can be selected without
+assuming that $a$ itself is increasing.  Use the running maximum of
+$a$ starting at $t_b$.  It is Lipschitz.  Except for a null set of
+levels, a first passage is a differentiability point with $a'>0$:
+the image under a Lipschitz function of its nondifferentiability
+set is null, and the image of its zero-derivative set is null by
+the one-dimensional area formula.  First passages so obtained
+are ordered.  Since off resets $a'=2-K<0$, they are resets.
+The excluded levels are bounded by \eqref{eq:pk:bad-levels}.
+
+At every remaining passage $I=A$, so $M_s=I/s^2=e^{-a}$.
+The lower bound $Z'/I\ge-h_B$ and the definition of the source
+imply
+\[
+ C_Q\Lambda_s\le(2+h_B)e^{-a}.
+\]
+Apply \eqref{eq:pk:weighted-scalar}.  Taking $C_Q$ sufficiently
+large compared with $C_0$, and then $B$ large, forces
+$D_s\ge c e^{-a}$.  Moreover \eqref{eq:pk:source-transition} gives
+\[
+ D_{\mathrm{tr}}(s)
+ \le C\left(\delta_1+\frac{B^{1-P}}{(\log B)^2}\right)e^{-a}.
+\]
+Choose $\delta_1$ first so that the last bound is at most
+$\vartheta e^{-a}$.  This proves \eqref{eq:pk:multi-witness} on
+all first-passage levels outside a set of length at most $CB/(\log B)^2$ in the band.
+
+Now suppose there is one well.  If no scale in a traversal of a
+level interval of length $B^{1/4}$ satisfied
+\eqref{eq:pk:single-witness}, then throughout it
+$s^2D_s<B^{-\varepsilon_0}I$.  At a reset the Gaussian horizontal
+identity gives
+\[
+ I'\ge2I-s^2D_s+s^2R_s-I/4\ge I.
+\]
+Also \eqref{eq:pk:weighted-scalar}, together with $M_s=e^{-a}$,
+forces $\Lambda_s\ge c e^{-a}$.  Thus $Z'\le-I$ when $C_Q$
+is sufficiently large.  At a nonreset, the same scalar estimate
+and $C_Q>2C_0$ instead give
+\[
+ Z'\le C s^2D_s+C B^{-P}I\le C_1 B^{-\varepsilon_0}I.
+\]
+These estimates explicitly include the possible geometry
+contribution.  In the flat case a reset with such small tilt is
+already excluded by the scalar estimate.
+
+Put $W=Z/I$.  It is nonnegative and initially at most one.  At
+resets $W'\le-1$; at nonresets $W'\le C B^{-\varepsilon_0}$.
+If the two time sets have lengths $\mathcal R,\mathcal N$,
+integration gives
+\[
+ \mathcal R\le1+C B^{-\varepsilon_0}\mathcal N.
+\]
+On the other hand $a'\le1$ at resets, while $a'=2-K$ at
+nonresets.  A net increase of $B^{1/4}$ therefore requires
+\[
+ \mathcal R\ge B^{1/4}+(K-2)\mathcal N,
+\]
+a contradiction for large $B$.
+
+In the multiple-well case select good first-passage levels
+greedily with separation $2B^{1/3}$; removing an interval of
+length at most $2B^{1/3}$ per choice leaves at least $cB^{2/3}$
+choices.  In the one-well case use ordered, disjoint level
+intervals of length $B^{1/4}$ separated by $2B^{1/3}$, and choose
+a witness in each corresponding first-passage traversal.
+These traversals are ordered in time.  Discarding witnesses if
+necessary gives \eqref{eq:pk:level-spacing} and the asserted number.
+\end{proof}
+
+\begin{miniremark}
+The normal test gives a lower bound for the flux. A height moment of order greater than two bounds the fraction of this flux over cubes with large density. The remaining points lie in a cube from one of the adjacent dyadic systems.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~6.2]{OpenAI2026}}]
+\label{pk:reverse}
+Fix a finite family of nested dyadic grids with the property that
+every sufficiently small ball is contained in a cube of one of
+the grids with comparable diameter.  The grids may be taken
+half-open, so their cubes form genuine partitions.
+At each witness of \ref{pk:witnesses} there is a cube $J$ of
+one of these grids such that, with $\delta=e^{-a(s)}$,
+\begin{equation}\label{eq:pk:cube-range}
+ B_s(x)\subset\operatorname{int}J,\qquad
+ \ell(J)\le C s\sqrt{\log B},\qquad
+ cB^{-2\varepsilon_0}\delta\le\frac{\nu(J)}{|J|}
+       \le B^{\varepsilon_0}\delta.
+\end{equation}
+There are fixed constants $C_*,c_*>0$, independent of
+$\varepsilon_0$, such that
+\begin{equation}\label{eq:pk:reverse-fraction}
+ \nu\left(\left\{y\in J:
+    \frac{\nu(R)}{|R|}\le B^{C_*}\delta
+    \text{ for every dyadic }R\subset J\text{ containing }y
+    \right\}\right)
+ \ge B^{-c_*\varepsilon_0}\nu(J).
+\end{equation}
+Here $|J|$ denotes coordinate Lebesgue volume.  The metric volume
+is uniformly comparable to it.
+\end{lemma}
+
+\begin{proof}
+A finite family as stated can be constructed by using, in each
+coordinate, the three dyadic grids whose shifts alternate between
+the one-third positions at successive generations; this standard
+Euclidean construction is described in \cite[p.~2]{Hytoenen2012}.
+At a scale
+between a fixed multiple of the ball diameter and twice that
+multiple, one of the three boundary sets in each coordinate is
+farther than the ball diameter from the centre.  Taking their
+product gives the required cube.  We shall apply this property
+to a larger concentric ball, so the first inclusion in
+\eqref{eq:pk:cube-range} has room to spare.
+
+Let $V_b$ be the normal multiplier of \ref{ex:barrier}, and put
+$u=(y-x)/s$. In the scale-$s$ height coordinate $z'=z/s$, define
+$v(z')=V_b(sz')/s$. Thus $D_{z'}v(z')=DV_b(sz')$, equal to the
+identity when $sz'$ is near a represented well. In all integrals below,
+$v$ means $v(z/s)=V_b(z)/s$, while the measures remain in the section
+coordinates. Dividing the normal first-variation identity in
+\ref{ex:barrier} by $s^2$, with its Gaussian cut-off, therefore gives
+\begin{equation}\label{eq:pk:flux-lower}
+ \mathcal F=\int G_s\,v\bullet P_{vh}u\,\ud\mu
+ \ge c B^{-\varepsilon_0}\delta.
+\end{equation}
+For multiple wells the discarded terms are bounded by a fixed
+multiple of $D_{\mathrm{tr}}(s)$, and $\vartheta$ in
+\ref{pk:witnesses} is chosen small enough to absorb them.
+For one well there is no transition contribution.  Clipping and
+chart tails have the arbitrarily small bounds in
+\ref{ex:barrier}, and the curved first-variation errors are
+at most $C B^{-2\varepsilon_0}\delta$. This bound follows from
+$\omega{}\ge B^{-\varepsilon_0}$, the moment barrier, the dilation bound,
+and the original hypothesis
+\ref{sx:signed}\eqref{eq:sx:signed:physical}. In fact, for any fixed
+exponents $i,j,P>0$ the chart error coefficient is bounded by
+$C e^{-\kappa\parT}(1+2B)^i B^{j\varepsilon_0}\le B^{-P}$
+once $\kappa\parT\ge \log C+(i+j\varepsilon_0+P)\log(1+2B)$.
+This holds uniformly since $2B\le\parT/2$. The flat chart has
+zero geometric error.
+
+We give the moment and tail details needed to use this flux. Fix the
+witness scale $s$, and keep its wells, clipping scale, and multiplier
+$V_b=V_b(s)$ fixed while the ball radius varies. Choose a fixed $p>2$
+in the range \ref{lt:config}\eqref{eq:lt:p-range}, and fix an exceptional proportion
+small enough for the concentric dyadic comparisons below, independently
+of $\parT{}$, $a$, and $R$. For $R\ge1$ in any fixed polynomial range in $a$,
+the dilation bound and a Gaussian lower bound give
+\[
+ (Rs)^{-\vdim{}}\tau(B_{cRs}(x))
+ \le d_R=C(1+R)^{K-2}e^{-a}
+\]
+on the required fixed enlargement. Its $\|M\|$ part identifies $Q$ by
+the smooth mass average in \ref{lt:scalar}. Choose the joint
+majority-and-$L^p$ witness $\mathcal B_R$ in \ref{lt:config}, with
+that exceptional proportion. For $1\le R\le a^j$ with $j$ fixed, one has $d_R\le C(1+a^j)^{K-2}e^{-a}\le d_0(\delta_{\rm maj})$ for all $a$ above a threshold depending on $j$ and the fixed data. Its moment bound is
+\[
+ \left((Rs)^{-\vdim{}}\int_{\pi^{-1}(B_{Rs}(x))}
+       \dist(z,\mathcal B_R)^p\,\ud\mu\right)^{1/p}
+ \le C(1+R)^{K/2}s\sqrt\delta.
+\]
+This integral includes exceptional fibres and points with zero
+projection Jacobian.
+
+Take the analogous witness $\mathcal B_1$ at scale $s$. For each of
+its entries, the matched projection entry on every good fibre is
+within $Cs\sqrt\delta$. The area formula and the uniform upper bound
+for $J_\pi$ give these entries a fixed amount of $G_s$-weighted
+$\mu$-mass. Using $|DV_b|\le C$, $|V_b|^2\le\Gamma_s$, and the
+barrier $U\le s^2\delta/\omega{}$ therefore gives
+\[
+ \max_{\xi\in\mathcal B_1}|V_b(\xi)|^2
+ \le C U+Cs^2\delta
+ \le C\omega{}^{-1}s^2\delta.
+\]
+This estimate is made one entry at a time, so repeated entries require
+no disjoint allocation of mass. Match the centres of $\mathcal B_R$
+to those of $\mathcal B_1$ through concentric dyadic dilations.
+The majority sets have fixed positive relative overlaps, and the sum
+of the local matching bounds is at most
+$C(1+R)^{K/2}s\sqrt\delta$. For the fixed multiplier,
+\[
+ |v(z/s)|\le \frac C s\dist(z,\mathcal B_R)
+          +\max_{\xi\in\mathcal B_R}\frac{|V_b(\xi)|}{s}.
+\]
+The last three bounds and the bounded normalised projected mass give
+\begin{equation}\label{eq:pk:moment-dilation}
+ \left((Rs)^{-\vdim{}}\int_{\pi^{-1}(B_{Rs}(x))}|v|^p\,\ud\mu
+       \right)^{1/p}
+ \le C(1+R)^C \omega{}^{-1/2}\sqrt\delta.
+\end{equation}
+All these bounds use displacements from the fixed wells. Gaussian summation of
+\eqref{eq:pk:moment-dilation} and of the energy dilation bound
+gives
+\begin{equation}\label{eq:pk:flux-moments}
+ \left(\int G_s|v|^p\,\ud\mu\right)^{1/p}
+       \le B^{c_1\varepsilon_0}\sqrt\delta,
+ \qquad
+ \int G_s(1+|u|^2)e\,\ud\mu\le C\delta.
+\end{equation}
+The constants $c_1$ and $C$ are fixed.  To control more distant
+tails uniformly even when $s$ is very small, note that clipping
+gives $|v|\le C$ and the projected mass identity and dilation
+bound give $(\pi_\#\mu)_{\sqrt2s}\le C$.  Gaussian comparison
+therefore gives
+\[
+ \int_{|u|>R}G_s|v|^p\,\ud\mu\le Ce^{-R^2/4}.
+\]
+At $R=C\sqrt a$, with $C$ sufficiently large, this is
+smaller than $B^{-N}\delta^{p/2}$ for any prescribed fixed
+$N$.  Likewise Gaussian comparison, with a slightly larger
+fixed dilation to absorb $|u|^2$, bounds the energy tail by
+$Ce^{-cR^2}\delta$.  These estimates cover the part beyond
+the polynomial dilation range and the fixed chart cut-off;
+they introduce no negative power of $s$.
+
+Take $R_B=C_1\sqrt{\log B}$, with $C_1$ fixed sufficiently
+large.  Annular Gaussian summation using
+\eqref{eq:pk:moment-dilation} makes both the flux tail outside
+$B_{R_Bs}(x)$ and the tilt tail there smaller than
+$cB^{-\varepsilon_0}\delta/4$, where $c$ is the constant in~\eqref{eq:pk:flux-lower}. Choose $J$ to contain this ball in
+its interior, with $\ell(J)\le C R_Bs$.
+The remaining tilt has Gaussian integral at least
+$cB^{-\varepsilon_0}\delta$.  Since $G_s\le Cs^{-\vdim{}}$,
+\[
+ \nu(J)\ge cB^{-\varepsilon_0}\delta s^\vdim{}.
+\]
+The upper density bound follows from the energy dilation
+estimate on a ball containing $J$.  All resulting factors are
+fixed powers of $\log B$, and hence are at most $B^{\varepsilon_0}$
+after increasing the threshold for $B$.  This proves
+\eqref{eq:pk:cube-range}.
+
+Let $H$ be the union of the maximal dyadic subcubes of $J$
+with density larger than $B^{C_*}\delta$.  They are disjoint,
+and the upper bound in \eqref{eq:pk:cube-range} gives
+\begin{equation}\label{eq:pk:bad-volume}
+ \frac{|H|}{|J|}\le B^{\varepsilon_0-C_*}.
+\end{equation}
+It is essential here to estimate mass as well as volume.
+The identity $\pi_\#\mu=Q\operatorname{vol}_S+M$ gives
+\begin{equation}\label{eq:pk:bad-mass}
+ \frac{\mu(\pi^{-1}H)}{|J|}
+ \le C Q\frac{|H|}{|J|}+\frac{\|M\|(J)}{|J|}
+ \le C B^{\varepsilon_0-C_*}+B^{\varepsilon_0}\delta.
+\end{equation}
+In particular the mass defect has not been discarded.  Writing
+$\sigma=\tfrac12-\tfrac1p>0$, the Gaussian-weighted mass of
+$\pi^{-1}H$ is at most
+$B^{c_2\varepsilon_0-C_*}+B^{c_2\varepsilon_0}\delta$, after absorbing
+the volume ratio $|J|/s^\vdim{}$ into a power of $B^{\varepsilon_0}$.
+H\"older's inequality with exponents $p,2,1/\sigma$, together
+with $|P_{vh}u|\le\sqrt e\,|u|$ and
+\eqref{eq:pk:flux-moments}, bounds the absolute flux on this set
+by
+\begin{equation}\label{eq:pk:bad-flux}
+ B^{c_3\varepsilon_0}\delta
+ \left(B^{c_2\varepsilon_0-C_*}+B^{c_2\varepsilon_0}\delta\right)^\sigma.
+\end{equation}
+Choose $C_*$ large, independently of sufficiently small
+$\varepsilon_0$, and then $B$ large.  Expression
+\eqref{eq:pk:bad-flux} is less than one quarter of the lower
+bound in \eqref{eq:pk:flux-lower}.  The strict inequality $p>2$
+is used exactly at this step.
+
+There remains flux at least $cB^{-\varepsilon_0}\delta$ over
+$(J\setminus H)\cap B_{R_Bs}(x)$.  Cauchy--Schwarz, the
+second-moment consequence of \eqref{eq:pk:flux-moments}, and
+$|u|^2\le R_B^2$ on this core imply
+\[
+ cB^{-2\varepsilon_0}\delta^2
+ \le B^{c_4\varepsilon_0}\delta\,
+       C R_B^2s^{-\vdim{}}\nu(J\setminus H).
+\]
+Thus $\nu(J\setminus H)\ge
+B^{-c_5\varepsilon_0}\delta s^\vdim{}$.  Compare with
+$\nu(J)\le B^{\varepsilon_0}\delta|J|$ and absorb the remaining
+fixed logarithmic factors.  This proves
+\eqref{eq:pk:reverse-fraction} with a fixed $c_*$.  The set
+$J\setminus H$ is precisely the set in that formula, with
+the strict inequality defining the removed cubes.
+\end{proof}

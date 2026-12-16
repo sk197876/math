@@ -21,12 +21,21 @@ The scripts serve more than one account. The folder of an account holds `project
 `STATEMENT_DIR`, by default this folder. `project.py` defines
 
 - `ROOT`: the module and the name of the theorem at the root of the tree;
+- `ROOTS` (optional, instead of `ROOT`): a list of pairs (module, name). The tree then has several
+  roots, listed in the order of their labels; `closure.py` joins them under a virtual node
+  (`closure_lib.VROOT`), which is not printed. The account of `Kolasinski2026hor` uses this;
+  its roots are the declarations of the items of the manuscript and of the cited results;
 - `BOUNDARY`: `None`, or `dict(tex=..., prefix=...)`, the `.tex` file of another account
   (relative to the folder of the account) and a label prefix. The tree then stops at every
   declaration listed in that account; a reference to one shows its number there (`\RLO` in the
   code, `\rocqbref` in the lists of references, `\rocqbtree` in the tree), linked into the other
   PDF with `xr-hyper` (`\externaldocument[prefix]` in `head.tex`). The prefix must not contain
   `-`, which is active in the verbatim code.
+- `PROOF_CONTEXT` (optional, default `False`; also the environment variable of that name): a
+  lemma then also refers to the section variables and hypotheses of its file which its proof uses,
+  directly or through the lemmas, definitions and `Let`s of the same section that it names. When
+  the section closes these become hypotheses of the lemma, so they belong to its statement. The
+  account of `Kolasinski2026hor` sets it; the DGPR and hsys accounts do not.
 
 The account of `hsys_theorem_4_7` (`Kolasinski2026hsys/tools/statement`) uses this account as
 its boundary and runs the scripts through its `tool.py`. `python3 items.py skeleton` appends an
@@ -62,3 +71,12 @@ box of the file). `python3 items.py convert-ctx` gives each line of a context bo
 lines (section variables of MathComp structures, hypotheses such as `is_inner_product B`, the
 Euclidean abbreviations, `Section` and `End`) receive a fixed text (`ctx_text` in `items.py`), the
 others `TODO`.
+An account may hold notes on the items of its manuscript in `notes/*.tex`: a file starts with the
+lines `%% key: Module :: name` (the declaration after whose explanation and lists of references it is
+printed) and `%% item: Lemma 3.2` (the item, for the titles in the atlas), followed by three
+miniremarks. `gen.py` refuses a note whose declaration is not in the account. The account of
+`Kolasinski2026hor` has them.
+
+`python3 items.py realign-ctx` rebuilds the explanations of the context boxes after the boxes have
+changed (for instance after setting `PROOF_CONTEXT`): an old item is kept wherever the lines it
+quotes recur in the new box; a new line gets `TODO`.

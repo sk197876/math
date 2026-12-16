@@ -1,0 +1,114 @@
+%% key: OpenAI2026aer.GaussianIdentity :: aer_lemma_2_9
+%% item: Lemma 2.9
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.9]{OpenAI2026}, the theorem~\ref{@aer_lemma_2_9@} is stated relative to a
+    fixed Gaussian chart and a fixed stationary tube. The parameter set $K$ is compact, the chart
+    parametrisation and the horizontal frame are of class $1$, their differentials have the bounds
+    of `aer_gaussian_chart`, and the positive length $l$ and the nonnegative deviation $d$ satisfy
+    \begin{gather}
+        l|v|/2\le |M(y)v|\le 2l|v|\,,\qquad
+        |M(y)v-lE(y)v|\le dl|v|\,,\\
+        |\uD M(y)(v,w)|\le dl|v||w|
+        \quad \text{for $y\in K$ and all displayed vectors $v,w$}\,.
+    \end{gather}
+    The horizontal frame is orthonormal on the tangent planes, and the class $3$ reference surface,
+    stationary integral varifold, nearest-point map and reference tensor satisfy `aer_selection_tube`;
+    no additional normal-frame hypothesis enters this declaration. Suppose $m\le n$ and choose $Q\in\nat$.
+
+    There are a measure $\rho$ and Radon-measure structures on the coordinate projections of the
+    varifold weight and of $\HM^m$ such that $\rho=|M|$ is a total variation for the signed mass
+    action $M=\pi_\sharp\mu-Q\HM^m\restrict S$. These measures are chosen once and then used for
+    every centre, scale and cut-off below. Write $j=l^{-m}$.
+
+    Consider every centre $x$, Gaussian scale $s$, radius $h$, continuous scalar cut-off $\chi$,
+    continuous majorant $\eta$, differential $\uD\chi$, and physical height bound $t$ satisfying
+    $0<s\le1$, $0\le\chi\le1$, $0\le\eta$ and $t\ge0$. Require $\chi$ to be of class $1$ with
+    $|\uD\chi(y)v|\le\eta(y)|v|$. Require $\chi(y)=1$ and $\eta(y)=0$ for $|y-x|<h$, and
+    $\chi(y)=\eta(y)=0$ outside $K$. For every support point $q\in U\cap\spt\mu$ whose projection
+    $\pi q$ belongs to the image of $K$, require $|q-\pi q|\le t$. Set
+    \begin{gather}
+        u=(y-x)/s\,,\qquad G_s^\chi(y)=\chi(y)G_s(y-x)\,,\\
+        W_s^\chi=G_s^\chi(1+|u|^2)\,,\qquad
+        W_s^\eta=\eta G_s(1+|u|^2)\,.
+    \end{gather}
+    The cut-off is independent of $s$.
+
+    With $M_s=\int G_s^\chi\ud M$, define $A(s)=s^2jM_s$. The theorem supplies finite real integrals
+    $D_s,R_s,u_0,v_0$ and real errors $\mathcal E_s,\mathcal T_s$ for which the following holds.
+    The integrals $D_s$ and $R_s$ are the tilting and radial moments
+    \begin{displaymath}
+        D_s=\int G_s^\chi e\ud\mu\,,\qquad
+        R_s=\int G_s^\chi B[u,u]\ud\mu\,,
+    \end{displaymath}
+    evaluated with the transported horizontal frame. The nonnegative quantities $u_0,v_0$ are the
+    integrals of $W_s^\chi,W_s^\eta$ against the tilt plus reference-weight measure. The map $A$
+    has an ordinary curve derivative at $s$, and with $L_s=2M_s-D_s$ it satisfies
+    \begin{displaymath}
+        \dot A=s^2jL_s+s^2jR_s+\mathcal E_s+\mathcal T_s\,,
+        \qquad \dot{}=\frac{\ud}{\ud\log s}\,,
+    \end{displaymath}
+    in the sense that the ordinary derivative equals the right side divided by $s$.
+
+    For every $B_0\ge0$ such that $d\le B_0l$, the errors obey
+    \begin{gather}
+        |\mathcal E_s|\le s^2c(B_0)(l+t)j
+            \left(u_0+\int W_s^\chi\ud\rho\right)\,,\\
+        |\mathcal T_s|\le s^2(4n+12)j
+            \left(v_0+\int W_s^\eta\ud\rho\right)\,,
+    \end{gather}
+    where $c(B_0)=(6n+18)B_0+4k+2c_{\rm var}$ and $c_{\rm var}$ is the dimensional variation
+    coefficient used by the formal first-variation estimate. If `curved = false` and $d=0$, then
+    $\mathcal E_s=0$. The cut-off error $\mathcal T_s$ need not vanish in this flat case.
+\end{miniremark}
+
+\begin{miniremark}
+    The principal flat identity agrees with the source after the volume factor is restored. Indeed
+    $L_s=2M_s-D_s$, so differentiation of $s^2jM_s$ gives the two terms $s^2jL_s$ and $s^2jR_s$.
+    The formal derivative is an ordinary derivative with respect to $s$, with value divided by
+    $s$; this is equivalent to the logarithmic derivative in the manuscript. The fixed factor
+    $j=l^{-m}$ is the conversion between physical volume and the scaled base convention. The
+    signed measure $M$ is present in both the Gaussian moment and its scale derivative, which
+    implements the subtraction of the reference mass before the divergence error is estimated.
+
+    The curved error is split into a geometric error $\mathcal E_s$ and a cut-off error
+    $\mathcal T_s$, rather than combined into one formal symbol. The bound for $\mathcal E_s$
+    contains $l+t$: when $t$ bounds the physical height on the relevant support, this is the
+    available expression for the manuscript's $\gamma=l+\sup|z_{\rm phys}|$. The sum of the bundle
+    integral and the $\rho$ integral involves the same ingredients as $|M|+D+\Lambda$. The
+    additional hypothesis $d\le B_0l$ makes explicit the dependence of the universal coefficient
+    on the chart deviation. The flat alternative requires both the flat tensor alternative and
+    $d=0$, and then eliminates only the geometric part.
+
+    The formal statement retains the transition contributions as weighted integrals against the
+    tilt and reference-weight error and against $|M|$. It does not replace these integrals in this
+    declaration by the polynomial-times-exponential estimate of the manuscript's cut-off
+    convention, nor does it identify a separate exterior-chart extension. Chart lift functions
+    are zero outside the compact chart image. In particular, the constant $4n+12$ multiplying the
+    cut-off term is not itself the final exponential tail factor. The theorem is a statement with
+    majorants for integrability and derivative errors, not a claim that all unspecified tails are
+    zero.
+\end{miniremark}
+
+\begin{miniremark}
+    The spaces are finite-coordinate Euclidean spaces, with $\Hom$ used for derivatives and for the
+    transported frames. The record `aer_gaussian_coordinates` retains a coordinate system of class
+    $2$, while the separate differential and frame fields in `aer_gaussian_chart` are of class $1$. The radial term is encoded by `aer_radial_defect`, a contraction in the
+    orthogonal projection representing the varifold plane, and does not require a vector to be
+    identified with a covector. The `projection_grassmann` value is coerced to such a linear map
+    when its trace or operator norm is taken.
+
+    All six scalar quantities are real numbers. The moments $D_s,R_s,u_0,v_0$ are witnesses of
+    `is_measure_integral`, not merely formal infinite integrals. The two variation integrals use
+    the chosen Radon measure $\rho$ and a compactly supported continuous test. The bundle points
+    carry both an ambient point and a projection, so tilt and radial contractions can use the
+    actual varifold plane while the Gaussian and frame are evaluated at its base.
+
+    The record `aer_chart_cutoff` packages the regularity, boundedness, vanishing and derivative
+    majorant assumptions of $\chi,\eta$. The function `aer_chart_lift` provides a total extension
+    by zero, allowing pullback formulas to be written outside the chart without an extension
+    axiom. The curve-derivative relation `has_real_curve_derivative` concerns ordinary real
+    differentiation at the positive scale $s$. Finally, the boolean `curved` and the chart
+    deviation $d$ are separate data: the first controls the reference tensor, and the second
+    controls comparison of the coordinate differential and frame with their centred Euclidean
+    models.
+\end{miniremark}

@@ -35,6 +35,18 @@ Federer 4.1.1. The finite-exponent norm records the derivative fields as
 explicit representatives and uses the finite sum of their Lebesgue norm
 powers in (7.22). Federer 4.5.9(30) addresses the overlapping scalar
 local first-order \(L^1\) theory.
+[WeakDerivativeRestriction.v](theories/WeakDerivativeRestriction.v)
+restricts the signed identity (7.16) to an open subdomain. Compactly
+supported tests extend by zero, and this extension commutes with the
+iterated derivatives in the test integral.
+
+[PotentialMeanSubsetFubini.v](theories/PotentialMeanSubsetFubini.v)
+extends the signed average in Lemma 7.16 to a measurable subset of the
+convex domain, as used in Menne (2012), Lemma 6.1.
+[PotentialMeanSubsetEstimate.v](theories/PotentialMeanSubsetEstimate.v)
+proves the pointwise order-one potential bound on the convex domain
+using this average. [PotentialMeanMeasurableSubset.v](theories/PotentialMeanMeasurableSubset.v)
+allows any Lebesgue-measurable averaging subset of positive measure.
 
 ## Compact support, cutoffs and zero extension (§7.5, pp. 153–154)
 

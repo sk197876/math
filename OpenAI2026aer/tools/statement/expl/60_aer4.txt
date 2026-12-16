@@ -1,0 +1,1244 @@
+
+@@ OpenAI2026aer.ContactChartAverage :: aer_contact_chart_signed_average
+> Theorem aer_contact_chart_signed_average :
+The transfer of a~node to the torus in the proof of~\cite[Proposition~4.3]{OpenAI2026aer},
+paragraph on the stopping tests at a~large node: the signed source of the node, restricted to the
+node ball and moved into the fundamental cube, has at $(y + d, s)$ the Gaussian averages which the
+restricted measures have at $(y,s)$. The averages in~\cite[(4.23)]{OpenAI2026aer}
+and~\cite[(4.26)]{OpenAI2026aer} are computed in this way. The section fixes $x \in \R^n$, $0 < r$,
+the period $l = 16r$, the closed ball $D = \cball{x}{4r}$, the closed cube~$S$ of side~$l$ of
+`aer_contact_cube`, regarded as a~metric space~$Z$ with the inclusion~$j$ into~$\R^n$, the
+displacement~$d$ of `aer_contact_displacement`, which maps $x$ onto the centre of~$S$, and $0 < a$.
+For a~measure~$\mu$ over~$\R^n$ the measure \rc{place mu} over~$Z$ is $a$ times the image of $\mu
+\restrict D$ under the translation by~$d$, by `aer_contact_placed_measure`. The function `S0` is
+`aer_contact_combination` for the placed measures of $N$, $H$, $P$, $Q$, $F$ and the numbers $q$,
+$C$, $c$. The kernel $G(\xi,s)$ is the Gaussian of scale~$s$ periodised with period~$l$
+(`aer_contact_gaussian`); \rc{avg mu (y,s)} is the Gaussian average $\mu_s(y) = \textint{}{} G(y -
+z, s) \ud \mu z$ of `aer_contact_average`, and \rc{cut mu} is $\mu \restrict D$. Finally $y \in \R^n$
+and $0 < s$. In the application $N$ is the projected mass, $H$ the reference volume, $q$ the
+count, $P$ the tilt, $Q$ the reference term~$\Lambda$, $F$ the far tilt $D_{\mathrm{far}}$, $C =
+C_Q$ and $c = c(T)$.
+
+> is_measure N ->
+The function~$N$ is a~measure over~$\R^n$ in the sense of `is_measure`.
+
+> is_radon_measure N ->
+The measure~$N$ is a~Radon measure.
+
+> is_measure H ->
+The function~$H$ is a~measure over~$\R^n$.
+
+> is_radon_measure H ->
+The measure~$H$ is a~Radon measure.
+
+> is_measure P ->
+The function~$P$ is a~measure over~$\R^n$.
+
+> is_radon_measure P ->
+The measure~$P$ is a~Radon measure.
+
+> is_measure Q ->
+The function~$Q$ is a~measure over~$\R^n$.
+
+> is_radon_measure Q ->
+The measure~$Q$ is a~Radon measure.
+
+> is_measure F ->
+The function~$F$ is a~measure over~$\R^n$.
+
+> is_radon_measure F ->
+The measure~$F$ is a~Radon measure.
+
+> S0 (fun z => G (y+d-j z,s)) =
+The left side is the integral of the function $[ Z \ni z \mapsto G(y + d - j(z), s) ]$, the
+periodised Gaussian centred at $y + d$, with respect to the combination $2(N - qH) - P - CQ + cF$
+of the placed measures, computed term by term by `aer_contact_combination`.
+
+> a * (2*(avg (cut N) (y,s) - q * avg (cut H) (y,s)) -
+> avg (cut P) (y,s) - C*avg (cut Q) (y,s) + c*avg (cut F) (y,s)).
+The right side is
+\begin{displaymath}
+    a \bigl( 2 \bigl( (N \restrict D)_s(y) - q (H \restrict D)_s(y) \bigr) - (P \restrict D)_s(y)
+    - C (Q \restrict D)_s(y) + c (F \restrict D)_s(y) \bigr) \,;
+\end{displaymath}
+the translation by~$d$ cancels in the kernel, and the factor~$a$ comes from the placement.
+
+@@ OpenAI2026aer.ContactFarRadon :: aer_contact_dominated_radon
+> Theorem aer_contact_dominated_radon
+A~Borel regular measure dominated by a~Radon measure over~$\R^n$ is a~Radon measure. This is
+applied to the far tilt $D_{\mathrm{far}}$ of~\cite[(4.12)]{OpenAI2026aer}, which is dominated by
+the tilt. The section fixes the dimension~$n$ and a~function~$H$ on the subsets of~$\R^n$.
+
+> (F : set X -> \bar R) :
+The function~$F$ assigns an~extended real number to every subset of~$\R^n$.
+
+> is_radon_measure H ->
+The function~$H$ is a~Radon measure over~$\R^n$.
+
+> is_measure F ->
+The function~$F$ is a~measure over~$\R^n$.
+
+> is_borel_regular_measure F ->
+The measure~$F$ is Borel regular~\cite[2.2.3]{Federer1969}.
+
+> (forall U, (F U <= H U)%E) ->
+We have $F(U) \le H(U)$ for every subset~$U$ of~$\R^n$; the scope \rc{\%E} reads the inequality
+in the extended real numbers.
+
+> is_radon_measure F.
+The measure~$F$ is a~Radon measure.
+
+@@ OpenAI2026aer.ContactMeasure :: aer_lemma_4_1
+> Theorem aer_lemma_4_1 :
+The contact measure lemma~\cite[Lemma~4.1]{OpenAI2026aer} for a~signed measure $f = \mu - \nu$
+given as the difference of two finite measures. The torus is represented by periodic objects
+on~$\R^n$ with period~$d$; $G$ is the Gaussian kernel periodised with period~$d$
+(`aer_contact_gaussian`), $Y = \R^n \times \R$, and $m = \mu(\R^n) - \nu(\R^n)$ by
+`aer_contact_signed_mass`. The numbers $a$ and~$c$ are the bottom and the top scale, $D \subseteq
+Y$ is the continuation set, and $E \subseteq \R^n$ is a~set of representatives. The function
+\rc{excess mu nu} of `aer_contact_excess` maps a~measure~$h$ and a~pair $(x,s)$ onto $\mu_s(x) -
+\nu_s(x) - h_s(x)$, the Gaussian average of $f - h$.
+
+> @aer_contact_domain R V a c D ->
+The set~$D$ is a~continuation set with bottom scale~$a$ and top scale~$c$
+(`aer_contact_domain`): $0 < a < c$, $D$ is closed, its scales are at least~$a$, it is closed
+under increase of the scale, and it contains all pairs whose scale is at least~$c$.
+
+> @aer_contact_periodic_domain R n d D ->
+The set~$D$ is periodic with period~$d$ in the spatial variable (`aer_contact_periodic_domain`);
+it represents a~continuation set on the torus.
+
+> compact E ->
+The set~$E$ is compact.
+
+> @aer_contact_cover R n d E ->
+The translates of~$E$ by the vectors $d z$ corresponding to $z \in \Z^n$ cover~$\R^n$
+(`aer_contact_cover`); thus $E$ meets every class of points of the torus.
+
+> @aer_contact_finite_measure R V mu ->
+The function~$\mu$ is a~measure over~$\R^n$ for which all Borel sets are measurable and
+$\mu(\R^n) < \infty$ (`aer_contact_finite_measure`).
+
+> @aer_contact_finite_measure R V nu ->
+The function~$\nu$ has the same properties. The difference $f = \mu - \nu$ represents the finite
+signed Borel measure of the manuscript.
+
+> 0 < m ->
+The total mass $m = \mu(\R^n) - \nu(\R^n)$ is positive; it is $M_f = f(X)$ of the manuscript.
+
+> @aer_contact_result R n D E m (excess mu nu).
+The conclusion `aer_contact_result` for the averages of $f - h$: there is a~probability
+measure~$\sigma$ carried by the entrance boundary over~$E$ such that $h = m \, \pp_\# \sigma$ is
+a~Radon measure with $h(\R^n) = m$ and $\spt h \subseteq E$, and at every $(x,s_0) \in \spt
+\sigma$ the Gaussian averages of $f - h$ satisfy the two inequalities~\cite[(4.2)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ContactMeasureDaniell :: aer_contact_daniell_average
+> Definition aer_contact_daniell_average
+The Gaussian average $f_s(x) = \textint{}{} G(x - z, s) \ud f z$ of a~signed measure~$f$, as in
+the notation $(f - h)_s(x)$ of~\cite[Lemma~4.1]{OpenAI2026aer}. The signed measure is given by
+a~Daniell integral~$A$ on $\ccspace{\R^n}$ fixed by the section, and $G$ is the Gaussian kernel
+periodised with period~$d$. The integral is `value`, that is, `aer_contact_daniell_value`: the
+difference of the integrals with respect to the two measures associated with~$A$.
+
+> (y : X * line) :=
+The argument is a~pair $y = (x,s)$ of a~point $x \in \R^n$ and a~real number~$s$, the scale.
+
+> value (fun z => G (y.1-z,y.2)).
+The value is $\textint{}{} G(x - z, s) \ud f z$, the integral of the periodised Gaussian kernel of
+scale~$s$ centred at~$x$.
+
+@@ OpenAI2026aer.ContactMeasureDaniell :: aer_lemma_4_1_daniell
+> Theorem aer_lemma_4_1_daniell :
+The contact measure lemma~\cite[Lemma~4.1]{OpenAI2026aer} for a~signed measure~$f$ given by
+a~Daniell integral, in the form of the blueprint. The section fixes the period $0 < d$, the
+Gaussian kernel~$G$ periodised with period~$d$, the scales $a$ and~$c$, the sets $D \subseteq
+\R^n \times \R$ and $E \subseteq \R^n$, and a~Daniell integral~$A$ on $\ccspace{\R^n}$ whose
+variation measure `aer_contact_variation` has finite total mass. Moreover, $m = \textint{}{} 1
+\ud f$ is the total mass, $S(x,s) = f_s(x)$ is given by `aer_contact_daniell_average`, and
+\rc{F h (x,s)} is $h_s(x)$, by `aer_contact_average`.
+
+> @aer_contact_domain R V a c D ->
+The set~$D$ is a~continuation set with bottom scale~$a$ and top scale~$c$
+(`aer_contact_domain`).
+
+> @aer_contact_periodic_domain R n d D ->
+The set~$D$ is periodic with period~$d$ in the spatial variable.
+
+> compact E ->
+The set~$E$ is compact.
+
+> @aer_contact_cover R n d E ->
+The translates of~$E$ by the vectors $d z$ corresponding to $z \in \Z^n$ cover~$\R^n$.
+
+> 0 < m ->
+The total mass $m = \textint{}{} 1 \ud f$ is positive.
+
+> @aer_contact_result R n D E m (fun h y => S y - F h y).
+The conclusion of~\cite[Lemma~4.1]{OpenAI2026aer} in the form `aer_contact_result`, for the
+Gaussian averages $f_s(x) - h_s(x)$ of $f - h$.
+
+@@ OpenAI2026aer.ContactSmallUniform :: aer_contact_small_uniform
+> Theorem aer_contact_small_uniform
+A~choice of constants made once for all small nodes in the proof
+of~\cite[Proposition~4.3]{OpenAI2026aer}: from the signed-excess
+estimate~\cite[Theorem~3.1]{OpenAI2026aer} at every count~$p$ with $0 < p < q$ one obtains
+a~common constant~$C$ and threshold~$t$, and a~number~$T_0$ above which the scale conditions of
+the small nodes hold; compare \cite[(4.11), (4.21), (4.22)]{OpenAI2026aer}. The section fixes the
+dimensions $n$ and~$m$, the flag \rc{curved} of the reference geometry, the order~$j$ of
+differentiability, the count~$q$, which is $Q$ of the manuscript, and real numbers $k$, $k_1$,
+$\kappa$, $A_0$, $L_1$, $t_0$, $D$. The notation \rc{centre u C t} stands for
+`aer_contact_signed_centre`: the estimate of~\cite[Theorem~3.1]{OpenAI2026aer} at the count~$u$
+with constant~$C$ and threshold~$t$. Further, $c$ is the constant `aer_inward_scalar_constant` of
+the scalar estimate multiplied by $1 + q$, \rc{scales t T} is `aer_contact_small_scales` with lower
+threshold~$t$ and constant $1 + c$, and $K$ is `aer_contact_small_loss` at $1 + c$.
+
+> (C0 : R) :
+The number~$C_0$ is a~prescribed lower bound for the constant~$C$.
+
+> (1 < q)%N ->
+The count satisfies $q > 1$, read in the natural numbers by \rc{\%N}.
+
+> 0 < A0 ->
+The constant~$A_0$ of the chart bounds of the scalar selection is positive.
+
+> 0 <= L1 ->
+The coefficient~$L_1$ of the scalar estimate~\cite[Lemma~2.5]{OpenAI2026aer} is nonnegative.
+
+> 0 < t0 ->
+The smallness threshold~$t_0$ of the scalar estimate is positive.
+
+> (forall p, (0 < p < q)%N -> exists C t, centre p C t) ->
+The induction hypothesis: for every count~$p$ with $0 < p < q$ the estimate
+of~\cite[Theorem~3.1]{OpenAI2026aer} holds with some constant~$C$ and some threshold~$t$.
+
+> exists C t T0, [ /\ C0 <= C, 1 < T0, 0 < K,
+> (forall p, (0 < p < q)%N -> centre p C t) &
+> forall T, T0 <= T -> scales t T ].
+There exist $C$, $t$ and~$T_0$ such that $C_0 \le C$, $1 < T_0$, $0 < K$, the estimate
+of~\cite[Theorem~3.1]{OpenAI2026aer} holds at every count~$p$ with $0 < p < q$ with the common
+constant~$C$ and the common threshold~$t$, and the conditions `aer_contact_small_scales` with
+lower threshold~$t$ hold for every $T \ge T_0$.
+
+@@ OpenAI2026aer.Localisation :: aer_lemma_4_2
+> Theorem aer_lemma_4_2 :
+The uniform weight localisation~\cite[Lemma~4.2]{OpenAI2026aer}, with the signed source~$L'$ given
+by a~bounded linear functional~$A$ on the continuous functions on a~compact metric space~$Y$ of
+representatives, which a~map~$j$ sends into~$\R^n$; the measure~$\tau$ over~$Y$ is the controlling
+measure. The torus is represented by periodic functions with period~$l$. The section fixes $E =
+\exp$, the lattice vectors \rc{v l z} of period~$l$ (`aer_contact_lattice_vector`), the Gaussian
+kernel \rc{kernel l} periodised with period~$l$ (`aer_contact_gaussian`), the notation \rc{int a b f v0}
+for $\textint{a}{b} f \ud \LM^1 = v_0$ (`is_measure_subset_integral` over the closed interval),
+and real numbers $C$, $D$, $k$: the constants $C_0$ and~$C_1$ of the manuscript and a~lower bound
+for the ratio of the period to the scale~$r$ of the weight. The dimension of the torus is~$n$,
+which is $m$ in the manuscript.
+
+> 0 <= C ->
+The constant~$C$ of the bound $|L'| \le C \tau$ is nonnegative.
+
+> 0 < k ->
+The constant~$k$ is positive.
+
+> exists c : R, 0 < c /\ forall (Y : metricType R) (j : Y -> X) (A : (Y -> R) -> R)
+> (tau : set Y -> \bar R) (m : R),
+> compact (@setT Y) ->
+There is $0 < c$, depending only on $C$, $D$, $k$ and~$n$, with the following property for every
+metric space~$Y$, every map $j : Y \to \R^n$, every functional~$A$ on the real functions on~$Y$,
+every function~$\tau$ on the subsets of~$Y$, and every real number~$m$. The space~$Y$ is compact.
+
+> continuous j ->
+The map~$j$ is continuous.
+
+> @aer_contact_action R Y setT A m ->
+The functional~$A$ is additive and homogeneous on continuous functions, and $|A(f)| \le m \sup
+|f|$ for continuous~$f$, by `aer_contact_action` with $K = Y$.
+
+> is_measure tau ->
+The function~$\tau$ is a~measure over~$Y$.
+
+> is_radon_measure tau ->
+The measure~$\tau$ is a~Radon measure.
+
+> (forall f : Y -> line, continuous f -> `|A f| <= C * radon_value tau (fun x => `|f x|)) ->
+We have $|A(f)| \le C \textint{}{} |f| \ud \tau$ for every continuous $f : Y \to \R$; this is
+the hypothesis $|L'| \le C_0 \tau$ of the manuscript.
+
+> forall r l t e d : R, 0 < r ->
+For all real numbers $r$, $l$, $t$, $e$, $d$ the following holds. The scale~$r$ of the weight,
+$R$ in the manuscript, is positive.
+
+> k*r <= l ->
+The period~$l$ is at least $k r$.
+
+> 1 <= t ->
+The parameter~$t$, which is $T$ of the manuscript, satisfies $t \ge 1$; the manuscript assumes
+that $T$ is sufficiently large.
+
+> 0 < e ->
+The margin $e = \eta$ is positive.
+
+> e <= 1 ->
+The margin satisfies $e \le 1$; the manuscript assumes $\eta < 1$.
+
+> 0 < d ->
+The constant density~$d$ is positive.
+
+> radon_value tau (fun _ => 1) <= d*r^+n * E (D*t) ->
+The total mass of~$\tau$, the integral of the constant function~$1$, is at most $d r^n
+\exp(D t)$; this is the condition $\tau(X)/(dR^m) \le e^{C_1 T}$ of the manuscript.
+
+> forall w : X ->
+For every function~$w$ of~$\R^n$
+
+> line, continuous w ->
+into~$\R$ which is continuous, the following holds.
+
+> (forall x, 0 <= w x <= 1) ->
+The weight satisfies $0 \le w(x) \le 1$ for $x \in \R^n$.
+
+> (forall x z, w (x+v l z) = w x) ->
+The weight is periodic with period~$l$: $w(x + l z) = w(x)$ for $x \in \R^n$ and $z \in \Z^n$.
+
+> (forall x y, `|w y-w x| <= mdist x y / r) ->
+We have $|w(y) - w(x)| \le |x - y|/r$ for $x, y \in \R^n$, that is, $\Lip w \le r^{-1}$.
+
+> forall x, let rho := c*e^+2*r/t^+2 in
+> let g := fun s y => kernel l (x-j y,s) in
+> let L := fun s => A (g s) in
+> let V0 := fun s => radon_value tau (g s) + d in
+> let f := fun s => A (fun y => w (j y)*g s y) - e*V0 s in
+> (forall s, 0 < s -> s <= rho -> f s <= w x*L s - (e/2)*V0 s) /\
+> forall (s : R) (h : R -> R), 0 < s ->
+For every $x \in \R^n$ let $\rho = c e^2 r / t^2$, let $g(s,y) = G(x - j(y), s)$ with the
+periodised kernel~$G$ of period~$l$, and let
+\begin{displaymath}
+    L(s) = A(g(s,\cdot)) \,, \quad
+    V_0(s) = \textint{}{} g(s,y) \ud \tau y + d \,, \quad
+    f(s) = A \bigl( [ y \mapsto w(j(y)) g(s,y) ] \bigr) - e V_0(s) \,;
+\end{displaymath}
+these are $L'_s(x)$, $\nu_s(x) = \tau_s(x) + d$, and the average of $w L' - \eta \nu$ at~$x$.
+The first conclusion is $f(s) \le w(x) L(s) - (e/2) V_0(s)$ whenever $0 < s \le \rho$,
+which is~\cite[(4.6)]{OpenAI2026aer}. The second conclusion concerns every scale $0 < s$ and
+every function $h : \R \to \R$, which represents the Gaussian averages at~$x$ of the projected
+contact measure.
+
+> s <= rho ->
+The scale satisfies $s \le \rho$.
+
+> (forall u, s <= u <= rho -> 0 <= h u) ->
+The function~$h$ is nonnegative at every~$u$ with $s \le u \le \rho$.
+
+> 0 <= f s - h s ->
+The initial contact inequality $f(s) - h(s) \ge 0$ holds.
+
+> (forall u, s <= u <= rho -> exists z, 0 <= z /\
+> int s u (fun a => a * (f a - h a)) z) ->
+The cumulative contact inequality holds: whenever $s \le u \le \rho$, the integral
+$\textint{s}{u} a ( f(a) - h(a) ) \ud \LM^1 a$ exists and is a~nonnegative number~$z$.
+
+> [ /\ 0 < w x, h s + (e/2)*V0 s <= L s &
+> forall u, s <= u <= rho -> exists z, 0 <= z /\
+> int s u (fun a => a * (L a - (e/2)*V0 a)) z ].
+Then $w(x) > 0$, $h(s) + (e/2) V_0(s) \le L(s)$, which is~\cite[(4.7)]{OpenAI2026aer}, and the
+integral $\textint{s}{u} a ( L(a) - (e/2) V_0(a) ) \ud \LM^1 a$ exists and is nonnegative whenever
+$s \le u \le \rho$, which is~\cite[(4.8)]{OpenAI2026aer}; note $v^2 \ud \log v = v \ud v$.
+
+@@ OpenAI2026aer.LocalisationAmbient :: aer_lemma_4_2_measures
+> Theorem aer_lemma_4_2_measures :
+The uniform weight localisation~\cite[Lemma~4.2]{OpenAI2026aer} with measures: the signed
+source~$L'$ is a~Daniell integral~$A$ on the continuous functions on a~compact metric space~$Y$
+of representatives, its variation measure~$\rho$ is dominated by $C \tau$, and the contact
+measure~$h$ is a~finite Radon measure over~$\R^n$. The section fixes the periodised Gaussian
+kernel \rc{G l} of period~$l$, the Gaussian averages \rc{F l} with this kernel
+(`aer_contact_average`), $\exp$, the lattice vectors \rc{v l z}, the notation \rc{int a b f v0} for
+$\textint{a}{b} f \ud \LM^1 = v_0$, and real numbers $C$, $D$, $k$, as in `aer_lemma_4_2`.
+
+> 0 <= C ->
+The constant~$C$ of the bound $|L'| \le C \tau$ is nonnegative.
+
+> 0 < k ->
+The constant~$k$ is positive.
+
+> exists c : R, 0 < c /\ forall (Y : metricType R) (j : Y -> X) (A : (Y -> R) -> R)
+> (tau rho : set Y -> \bar R),
+> compact (@setT Y) ->
+There is $0 < c$, depending only on $C$, $D$, $k$ and~$n$, with the following property for every
+metric space~$Y$, every map $j : Y \to \R^n$, every functional~$A$ on the real functions on~$Y$,
+and all functions $\tau$ and~$\rho$ on the subsets of~$Y$. The space~$Y$ is compact.
+
+> continuous j ->
+The map~$j$ is continuous.
+
+> is_daniell_integral (@compactly_supported_continuous_functions R Y) A ->
+The functional~$A$ is a~Daniell integral on $\ccspace{Y}$, which consists of all continuous
+functions since $Y$ is compact.
+
+> is_measure tau ->
+The function~$\tau$ is a~measure over~$Y$.
+
+> is_radon_measure tau ->
+The measure~$\tau$ is a~Radon measure.
+
+> aer_total_variation A rho ->
+The function~$\rho$ is the variation measure of~$A$, by `aer_total_variation`; it represents
+$|L'|$.
+
+> (forall B, (rho B <= C%:E * tau B)%E) ->
+We have $\rho(B) \le C \tau(B)$ for every $B \subseteq Y$, that is, $|L'| \le C_0 \tau$.
+
+> forall r l t e d : R, 0 < r ->
+For all real numbers $r$, $l$, $t$, $e$, $d$ the following holds. The scale~$r$ of the weight is
+positive.
+
+> k*r <= l ->
+The period~$l$ is at least $k r$.
+
+> 1 <= t ->
+The parameter~$t$, which is $T$ of the manuscript, satisfies $t \ge 1$.
+
+> 0 < e ->
+The margin $e = \eta$ is positive.
+
+> e <= 1 ->
+The margin satisfies $e \le 1$.
+
+> 0 < d ->
+The constant density~$d$ is positive.
+
+> (tau setT <= (d*r^+n * Exp (D*t))%:E)%E ->
+We have $\tau(Y) \le d r^n \exp(D t)$, the condition $\tau(X)/(dR^m) \le e^{C_1 T}$ of the
+manuscript.
+
+> forall w : X ->
+For every function~$w$ of~$\R^n$
+
+> line, continuous w ->
+into~$\R$ which is continuous, the following holds.
+
+> (forall x, 0 <= w x <= 1) ->
+The weight satisfies $0 \le w(x) \le 1$ for $x \in \R^n$.
+
+> (forall x z, w (x+v l z) = w x) ->
+The weight is periodic with period~$l$.
+
+> (forall x y, `|w y-w x| <= mdist x y / r) ->
+We have $|w(y) - w(x)| \le |x - y|/r$ for $x, y \in \R^n$, that is, $\Lip w \le r^{-1}$.
+
+> forall x, let R0 := c*e^+2*r/t^+2 in
+> let g := fun s y => G l (x-j y,s) in
+> let L := fun s => A (g s) in
+> let nu := @aer_localisation_background R n l d Y j tau in
+> let B := fun s => F l nu (x,s) in
+> let f := fun s => A (fun y => w (j y)*g s y) - e*B s in
+> (forall s, 0 < s -> s <= R0 -> f s <= w x*L s - (e/2)*B s) /\
+> forall s h, 0 < s ->
+For every $x \in \R^n$ let $R_0 = c e^2 r / t^2$, let $g(s,y) = G(x - j(y), s)$ with the
+periodised kernel~$G$ of period~$l$, let $L(s) = A(g(s,\cdot))$, let $\nu$ be the measure $j_\#
+\tau + d \, \LM^n \restrict C$ of `aer_localisation_background`, where $C$ is the half-open
+fundamental cell, let $B(s) = \nu_s(x)$, and let $f(s) = A \bigl( [ y \mapsto w(j(y)) g(s,y) ]
+\bigr) - e B(s)$. The first conclusion is $f(s) \le w(x) L(s) - (e/2) B(s)$ whenever $0 < s \le
+R_0$, which is~\cite[(4.6)]{OpenAI2026aer}. The second conclusion concerns every scale $0 < s$
+and every function~$h$ on the subsets of~$\R^n$.
+
+> s <= R0 ->
+The scale satisfies $s \le R_0$.
+
+> is_measure h ->
+The function~$h$ is a~measure over~$\R^n$.
+
+> is_radon_measure h ->
+The measure~$h$ is a~Radon measure.
+
+> (h setT < +oo)%E ->
+The total mass $h(\R^n)$ is finite.
+
+> 0 <= f s - F l h (x,s) ->
+The initial contact inequality $f(s) - h_s(x) \ge 0$ holds.
+
+> (forall u, s <= u <= R0 -> exists z, 0 <= z /\
+> int s u (fun a => a * (f a - F l h (x,a))) z) ->
+The cumulative contact inequality holds: whenever $s \le u \le R_0$, the integral
+$\textint{s}{u} a ( f(a) - h_a(x) ) \ud \LM^1 a$ exists and is nonnegative.
+
+> [ /\ 0 < w x, F l h (x,s) + (e/2)*B s <= L s &
+> forall u, s <= u <= R0 -> exists z, 0 <= z /\
+> int s u (fun a => a * (L a - (e/2)*B a)) z ].
+Then $w(x) > 0$, $h_s(x) + (e/2) \nu_s(x) \le L(s)$, which is~\cite[(4.7)]{OpenAI2026aer}, and
+the integral $\textint{s}{u} a ( L(a) - (e/2) \nu_a(x) ) \ud \LM^1 a$ exists and is nonnegative
+whenever $s \le u \le R_0$, which is~\cite[(4.8)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ContactAction :: aer_contact_action
+> Record aer_contact_action : Prop := {
+> aer_contact_action_norm : 0 <= b;
+> aer_contact_action_add : forall f g : X -> line,
+> continuous f -> continuous g ->
+> A (fun x => f x + g x) = A f + A g;
+> aer_contact_action_scale : forall (a : R) (f : X -> line),
+> continuous f -> A (fun x => a * f x) = a * A f;
+> aer_contact_action_bound : forall (f : X -> line) (e : R),
+> continuous f -> 0 <= e -> (forall x, K x -> `|f x| <= e) ->
+> `|A f| <= b * e
+> }.
+A~functional~$A$ on the real functions on a~topological space~$X$ which is linear on the
+continuous functions and bounded by $b$ times the supremum over a~set $K \subseteq X$; it
+represents the signed source in the localisation~\cite[Lemma~4.2]{OpenAI2026aer}, and the bound
+is the one used for the weak continuity of potentials in the blueprint. The fields state that $0
+\le b$, that $A(f + g) = A(f) + A(g)$ and $A(a f) = a A(f)$ for continuous functions $f, g : X
+\to \R$ and $a \in \R$, and that $|A(f)| \le b e$ whenever $f$ is continuous, $0 \le e$, and
+$|f(x)| \le e$ for $x \in K$. In applications $K$ is the support of a~finite measure or a~closed
+interval.
+
+@@ OpenAI2026aer.ContactBad :: aer_contact_ball_constant
+> Definition aer_contact_ball_constant := Z * E (-(1/2)).
+The number $(2 \boldsymbol{\pi})^{-n/2} \exp(-1/2)$, the value of the Gaussian~$G_1$ at a~point
+of unit distance from the origin, which enters the layer-cake estimate~\cite[(4.35)]{OpenAI2026aer}.
+Here `Z` is $(2 \boldsymbol{\pi})^{-n/2}$, computed by `real_power` with the constant
+$\boldsymbol{\pi}$ given by `half_period`, and `E` is the exponential function.
+
+@@ OpenAI2026aer.ContactBorel :: aer_contact_cover
+> Definition aer_contact_cover := forall x : X, exists z, E (x-v z).
+The translates of a~set $E \subseteq \R^n$ by the lattice of period~$l$ cover~$\R^n$: for every
+$x \in \R^n$ there exists $z \in \Z^n$ with $x - l z \in E$. Here \rc{v z} is the lattice vector $l
+z$ of `aer_contact_lattice_vector`. Such a~set meets every class of points of the torus; in the
+blueprint form of~\cite[Lemma~4.1]{OpenAI2026aer} a~compact set with this property replaces the
+compact torus.
+
+@@ OpenAI2026aer.ContactBorelSource :: aer_contact_finite_measure
+> Record aer_contact_finite_measure
+A~finite measure over a~metric space~$X$ for which all Borel sets are measurable. Two such
+measures represent a~finite signed Borel measure on the torus of~\cite[section~4.1]{OpenAI2026aer}
+by their difference. A~measure in the sense of Federer is defined on all sets.
+
+> (mu : measure) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the record is
+a~proposition with three fields.
+
+> aer_contact_is_measure : is_measure mu;
+The function~$\mu$ is a~measure over~$X$.
+
+> aer_contact_borel_sets : forall B, borel_set B -> measure_measurable mu B;
+Every Borel set of~$X$ is $\mu$~measurable.
+
+> aer_contact_finite : (mu setT < +oo)%E
+> }.
+The total mass $\mu(X)$ is finite.
+
+@@ OpenAI2026aer.ContactBorelSource :: aer_contact_signed_mass
+> Definition aer_contact_signed_mass
+The total mass $\mu(X) - \nu(X)$ of the signed measure $\mu - \nu$; it is $M_f = f(X)$
+of~\cite[Lemma~4.1]{OpenAI2026aer} for $f = \mu - \nu$.
+
+> (mu nu : measure) :=
+The functions $\mu$ and~$\nu$ assign extended real numbers to the subsets of the metric
+space~$X$.
+
+> fine (mu setT) - fine (nu setT).
+The value is the difference of the real numbers $\mu(X)$ and~$\nu(X)$; the function `fine` maps
+an~extended real number onto the real number it represents, and $\pm\infty$ onto~$0$.
+
+@@ OpenAI2026aer.ContactCell :: aer_contact_lattice_vector
+> Definition aer_contact_lattice_vector
+The vector $l z$ corresponding to $z \in \Z^n$, a~member of the lattice of periods of the flat
+torus of~\cite[section~4.1]{OpenAI2026aer}; the period in every coordinate is~$l$.
+
+> (z : lattice) : X :=
+The argument~$z$ is an~integer vector, a~function of the set $\{0, \ldots, n-1\}$ of indices into
+the integers; the value is a~point of~$\R^n$.
+
+> [ffun i => (z i)%:~R * l].
+The $i$th coordinate of the value is $z_i l$, where the integer~$z_i$ is regarded as a~real
+number.
+
+@@ OpenAI2026aer.ContactCell :: aer_contact_periodic_domain
+> Definition aer_contact_periodic_domain
+Periodicity of a~subset of $\R^n \times \R$ in the spatial variable with period~$l$. A~subset of
+the product of the torus with~$\R$, such as a~continuation set
+of~\cite[section~4.1]{OpenAI2026aer}, is represented by its periodic preimage.
+
+> (D : set Y) :=
+The set~$D$ is a~subset of $Y = \R^n \times \R$.
+
+> forall x s z, D (x,s) -> D (x+v z,s).
+If $x \in \R^n$, $s \in \R$, $z \in \Z^n$, and $(x,s) \in D$, then $(x + l z, s) \in D$.
+
+@@ OpenAI2026aer.ContactCell :: aer_contact_cell
+> Definition aer_contact_cell : set X := [set x | forall i, 0 <= x i < l].
+The half-open cube $\R^n \cap \{ x : \text{$0 \le x_i < l$ for every~$i$} \}$, which contains
+exactly one point of every class modulo the lattice of period~$l$. The restriction of~$\LM^n$ to
+it represents the volume measure of the torus of~\cite[section~4.1]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ContactCell :: aer_contact_cube
+> Definition aer_contact_cube : set X := [set x | forall i, 0 <= x i <= l].
+The closed cube $\R^n \cap \{ x : \text{$0 \le x_i \le l$ for every~$i$} \}$, the closure of the
+cell of `aer_contact_cell`. It is compact and contains a~set of representatives of the points of
+the torus of~\cite[section~4.1]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ContactCombination :: aer_contact_total
+> Definition aer_contact_total
+The measure $\tau = |M| + D + \Lambda$ of~\cite[section~3]{OpenAI2026aer}, which controls a~node
+in~\cite[(4.17)]{OpenAI2026aer}, written for measures over a~metric space~$X$ fixed by the
+section: $\rho$ is the variation~$|M|$ of the signed mass, $P$ the tilt~$D$, and $Q$ the reference
+term~$\Lambda$.
+
+> (S : set X) := (rho S + P S + Q S)%E.
+For $S \subseteq X$ the value is $\rho(S) + P(S) + Q(S)$, a~sum of extended real numbers.
+
+@@ OpenAI2026aer.ContactCombination :: aer_contact_combination
+> Definition aer_contact_combination
+The integral of a~function with respect to the source $L' = L - C_Q \Lambda + c(T)
+D_{\mathrm{far}}$ of a~node in the proof of~\cite[Proposition~4.3]{OpenAI2026aer},
+following~\cite[(4.17)]{OpenAI2026aer}, where $L = 2M - D$ and $M = N - qH$. The measures over
+a~metric space~$X$ and the numbers are fixed by the section: $N$ is the projected mass, $H$ the
+reference volume, $q$ the count, $P$ the tilt~$D$, $Q$ the reference term~$\Lambda$, $F$ the far
+part $D_{\mathrm{far}}$ of the tilt, $C = C_Q$ and $c = c(T)$. The integrals are given by
+`radon_value`, abbreviated `value`.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> 2*(value N f - q * value H f) - value P f - C*value Q f + c*value F f.
+The value is $2 ( N(f) - q H(f) ) - P(f) - C Q(f) + c F(f)$, where $\mu(f) = \textint{}{} f \ud
+\mu$.
+
+@@ OpenAI2026aer.ContactDaniell :: aer_contact_positive_part
+> Definition aer_contact_positive_part :=
+> @monotone_daniell_measure R X L P hL dp.
+The measure~$\psi^+$ associated with a~Daniell integral~$A$ on $\ccspace{\R^n}$, as in the
+conventions of the blueprint for~\cite[section~4.1]{OpenAI2026aer}. The positive variation~$P$
+of~$A$~\cite[2.5.5]{Federer1969} is a~monotone Daniell integral on the set~$L$ of nonnegative
+members of $\ccspace{\R^n}$, and `monotone_daniell_measure` gives the measure representing it
+by~\cite[2.5.2]{Federer1969}. The section fixes~$A$ and the proof~`da` that $A$ is a~Daniell
+integral; `hL` and~`dp` are the proofs that $L$ is a~lattice and that $P$ is a~monotone Daniell
+integral.
+
+@@ OpenAI2026aer.ContactDaniell :: aer_contact_negative_part
+> Definition aer_contact_negative_part :=
+> @monotone_daniell_measure R X L Q hL dq.
+The measure~$\psi^-$ associated with~$A$, constructed in the same way from the negative
+variation~$Q$ of~$A$~\cite[2.5.5]{Federer1969}. Thus $A(u) = \textint{}{} u \ud \psi^+ -
+\textint{}{} u \ud \psi^-$ for $u \in \ccspace{\R^n}$.
+
+@@ OpenAI2026aer.ContactDaniell :: aer_contact_variation
+> Definition aer_contact_variation
+The variation measure $\| f \| = \psi^+ + \psi^-$ of the signed measure~$f$ given by the Daniell
+integral~$A$, as in the conventions of the blueprint for~\cite[section~4.1]{OpenAI2026aer}.
+
+> (S : set X) := (mu S + nu S)%E.
+For $S \subseteq \R^n$ the value is $\psi^+(S) + \psi^-(S)$; here $\mu$ and~$\nu$ abbreviate
+`aer_contact_positive_part` and `aer_contact_negative_part`.
+
+@@ OpenAI2026aer.ContactDaniell :: aer_contact_daniell_value
+> Definition aer_contact_daniell_value
+The integral $\textint{}{} u \ud f = \textint{}{} u \ud \psi^+ - \textint{}{} u \ud \psi^-$ with
+respect to the signed measure~$f$ given by~$A$. For bounded Borel functions and finite variation
+it extends~$A$; the number $\textint{}{} 1 \ud f$ is the total mass of~$f$.
+
+> (f : X -> R) := value mu f - value nu f.
+For $f : \R^n \to \R$ the value is the difference of the integrals of~$f$ with respect to
+$\psi^+$ and~$\psi^-$, each given by `radon_value`.
+
+@@ OpenAI2026aer.ContactDomain :: aer_contact_domain
+> Record aer_contact_domain : Prop := {
+> aer_contact_bottom_pos : 0 < a;
+> aer_contact_top_gt : a < c;
+> aer_contact_closed : closed D;
+> aer_contact_bottom_le : forall x s, D (x,s) -> a <= s;
+> aer_contact_upward : forall x s v, D (x,s) -> s <= v -> D (x,v);
+> aer_contact_above : forall x s, c <= s -> D (x,s)
+> }.
+A~continuation set with bottom scale~$a$ and top scale~$c$, \cite[section~4.1]{OpenAI2026aer},
+over a~metric space~$X$; periodicity in the spatial variable is treated separately by
+`aer_contact_periodic_domain`. The set~$D$ is a~subset of $X \times \R$. The fields state that $0
+< a$, $a < c$, $D$ is closed, $a \le s$ whenever $(x,s) \in D$, $(x,v) \in D$ whenever $(x,s) \in
+D$ and $s \le v$, and $(x,s) \in D$ whenever $c \le s$. The manuscript writes $s_{\mathrm{top}}$
+for~$c$.
+
+@@ OpenAI2026aer.ContactDomain :: aer_contact_boundary
+> Definition aer_contact_boundary : set Y := D `&` (~` interior D).
+The entrance boundary $K = D \without \Int D$ of~\cite[section~4.1]{OpenAI2026aer}: the
+intersection of~$D$ with the complement of its interior. The interior is taken in $X \times \R$;
+since the bottom scale is positive, it agrees with the interior in $X \times \{ s : 0 < s < \infty
+\}$ used in the manuscript.
+
+@@ OpenAI2026aer.ContactDomain :: aer_contact_entrance
+> Definition aer_contact_entrance
+The part $K \cap (E \times \R)$ of the entrance boundary~$K$ over a~set $E \subseteq X$. In the
+blueprint form of~\cite[Lemma~4.1]{OpenAI2026aer} the contact measure is carried by this set,
+which is compact when $E$ is compact and $D$ is a~continuation set.
+
+> (E : set X) : set Y :=
+The set~$E$ is a~subset of~$X$; the value is a~subset of $Y = X \times \R$.
+
+> aer_contact_boundary `&` (E `*` setT).
+The value is the intersection of the entrance boundary `aer_contact_boundary` with $E \times \R$.
+
+@@ OpenAI2026aer.ContactGaussian :: aer_contact_gaussian_sum
+> Definition aer_contact_gaussian_sum
+The sum $\textsum{z \in \Z^n}{} G_s(x + l z)$ in $\{ t : 0 \le t \le \infty \}$, which defines
+the Gaussian kernel periodised with period~$l$, a~kernel on the torus
+of~\cite[section~4.1]{OpenAI2026aer}. Here $G_s(\xi) = (2 \boldsymbol{\pi} s^2)^{-n/2} \exp (
+-|\xi|^2 / (2 s^2) )$ is the Gaussian of `aer_gaussian`.
+
+> (y : X * line) :=
+The argument is a~pair $y = (x,s)$ of a~point $x \in \R^n$ and a~real number~$s$, the scale.
+
+> nonnegative_sum (@setT lattice)
+> (fun z => (@aer_gaussian R V 0 y.2 n (y.1+v z))%:E).
+The value is the sum of~\cite[2.1.1]{Federer1969}, by `nonnegative_sum`, over all integer
+vectors~$z$, of the numbers $G_s(x + l z)$: the Gaussian of scale~$s$ centred at~$0$ in
+dimension~$n$, evaluated at $x + l z$.
+
+@@ OpenAI2026aer.ContactGaussian :: aer_contact_gaussian
+> Definition aer_contact_gaussian
+The Gaussian kernel periodised with period~$l$, $P_s(x) = \textsum{z \in \Z^n}{} G_s(x + l z)$,
+as a~real function of $(x,s)$; it is the periodised Gaussian kernel on the torus
+of~\cite[section~4.1]{OpenAI2026aer}. The sum is finite whenever $0 < l$ and $0 < s$.
+
+> (y : X * line) : line :=
+For a~pair $y = (x,s)$ the value is a~real number.
+
+> fine (aer_contact_gaussian_sum y).
+The value is the real number given by the sum `aer_contact_gaussian_sum`; the function `fine`
+would give~$0$ for an~infinite sum.
+
+@@ OpenAI2026aer.ContactHeatKernel :: aer_contact_gaussian_continuous
+> Theorem aer_contact_gaussian_continuous s :
+Continuity of the periodised Gaussian kernel in the spatial variable at a~fixed positive scale,
+part of the regularity of the kernels on the torus of~\cite[section~4.1]{OpenAI2026aer}. Here
+`kernel` is `aer_contact_gaussian` with period~$l$, and the number~$s$ is the scale.
+
+> 0 < l ->
+The period~$l$ is positive.
+
+> 0 < s ->
+The scale~$s$ is positive.
+
+> continuous (fun x : X => kernel (x,s)).
+The function $[ \R^n \ni x \mapsto P_s(x) ]$ is continuous.
+
+@@ OpenAI2026aer.ContactPlacement :: aer_contact_displacement
+> Definition aer_contact_displacement := centre - x.
+The translation vector $d = (l/2, \ldots, l/2) - x$, which moves the centre~$x$ of a~node to the
+centre of the closed cube of side $l = 16r$ of `aer_contact_cube`; the node and its surrounding
+chart become the central portion of the fundamental cube of the torus used at a~large node, as
+at~\cite[(4.23)]{OpenAI2026aer}. Here `centre` is `aer_contact_midpoint`. The translation has no
+scale factor.
+
+@@ OpenAI2026aer.ContactPlacement :: aer_contact_placed_measure
+> Definition aer_contact_placed_measure
+The placement of a~measure of a~node in the fundamental cube in the proof
+of~\cite[Proposition~4.3]{OpenAI2026aer}, for the measures of~\cite[(4.17)]{OpenAI2026aer}: the
+restriction of~$\mu$ to the ball $D = \cball{x}{4r}$ is translated by the displacement~$d$ into
+the closed cube~$S$ of side $l = 16r$ and multiplied by~$a$; the result is a~measure over the
+compact metric space~$Z$ of the points of~$S$. The factor~$a$ allows a~common normalisation of
+the chart.
+
+> (mu : measure) : compact_measure :=
+The function~$\mu$ is defined on the subsets of~$\R^n$; the value is a~function on the subsets
+of~$Z$.
+
+> fun U => (a%:E * mu (D `&` ((fun y : X => (y+d)%R) @^-1` (j @` U))))%E.
+For $U \subseteq Z$ the value is $a \, \mu \bigl( D \cap \{ y : y + d \in j[U] \} \bigr)$: the
+measure $a \, \mu \restrict D$ pushed forward by the translation $[ y \mapsto y + d ]$, evaluated
+at~$U$, where $j$ is the inclusion of~$Z$ into~$\R^n$.
+
+@@ OpenAI2026aer.ContactProbability :: aer_contact_probability
+> Definition aer_contact_probability : set M :=
+> [set mu | is_measure mu /\ is_radon_measure mu /\ mu T = 1%:E].
+The probability measures over a~metric space~$X$: the Radon measures~$\mu$ with $\mu(X) = 1$.
+They are members of the type `allard_weak_space` of functions on the subsets of~$X$, which carries
+the weak topology of~\cite[2.6(2)]{Allard1972}. Carried by the entrance boundary~$K$, they are
+the measures $\sigma \in \mathcal P(K)$ of the proof of~\cite[Lemma~4.1]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ContactRoom :: aer_contact_room
+> Definition aer_contact_room x r :=
+> forall y, ball x r y -> forall i, 0 < y i < l.
+The closed ball $\cball{x}{r}$ lies in the interior of the closed cube of side~$l$: every $y \in
+\R^n$ with $|y - x| \le r$ satisfies $0 < y_i < l$ for every~$i$. It is used for the covering
+argument which leads to~\cite[(4.36)]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.ContactSmallTest :: aer_contact_small_loss
+> Definition aer_contact_small_loss
+A~constant of the small nodes in the proof of~\cite[Proposition~4.3]{OpenAI2026aer}, for the sum
+of the group budgets~\cite[(4.21)]{OpenAI2026aer}. Here $A$ is `aer_contact_small_constant`; the
+factor~$4$ accounts for the two groups and the halving of each weight.
+
+> (H : R) := A*4*(1+H).
+For a~real number~$H$ the value is $4 A (1 + H)$. In applications $1 + H$ is a~bound for the
+constant of the scalar estimate.
+
+@@ OpenAI2026aer.ContactSmallThreshold :: aer_contact_small_scales
+> Definition aer_contact_small_scales
+The scale conditions of the small nodes in the proof of~\cite[Proposition~4.3]{OpenAI2026aer}
+at a~given value~$T$, gathered from~\cite[(4.15), (4.20), (4.22)]{OpenAI2026aer}. The section fixes
+the dimension~$m$, the count~$Q$, $E = \exp$, $L = \log$, the rates $F_q$
+of~\cite[(3.1)]{OpenAI2026aer} (`aer_signed_rate`), the function $b = $ `sep` of
+`aer_separation_scale` for the count~$Q$, and real numbers $A$, $H$, $t_0$, $t_1$, $D$, $C$; the
+notation `low` is $A^{-1} \unitmeasure{m}$, and \rc{bound e} is $5^m A \cdot 2 H e$. Here $A$ is the
+chart constant, $H$ and~$t_0$ are the coefficient and the smallness threshold of the scalar
+estimate~\cite[Lemma~2.5]{OpenAI2026aer}, $t_1$ is a~lower threshold for the parameters of the
+smaller counts, $D$ a~density constant, and $C$ the constant of the group budget.
+
+> (T : R) :=
+The number~$T$ is the parameter of~\cite[Theorem~3.1]{OpenAI2026aer}.
+
+> forall r u, 0 < r -> 0 <= u -> u <= D*r^+m*E (-(2*sep T)) ->
+> let h := r/64 in let e := u/h^+m in
+> [ /\ e <= t0, 2*bound e < low &
+> exists t, [ /\ t1 <= t <= T, C*u <= E (-t)*h^+m,
+> E (-t)*h^+m <= (1+C)*(u+E (-T)*r^+m) &
+> forall q, (0 < q < Q)%N -> E (-F q t) <= E (-((L T)^+3)) ] ].
+For every radius $0 < r$ and every energy~$u$ with $0 \le u \le D r^m \exp(-2 b(T))$, which
+expresses the smallness~\cite[(4.15)]{OpenAI2026aer} of the envelope, put $h = r/64$, the radius of
+the cells, and $e = u / h^m$. Then $e \le t_0$ and $2 \cdot 5^m A \cdot 2 H e < A^{-1}
+\unitmeasure{m}$, so that the scalar estimate selects the count, and there is~$t$ with $t_1 \le t
+\le T$, $C u \le \exp(-t) h^m$, $\exp(-t) h^m \le (1 + C) ( u + \exp(-T) r^m )$, and $\exp ( -
+F_q(t) ) \le \exp ( - (\log T)^3 )$ for $0 < q < Q$. The number~$t$ plays the role of $T_{g\alpha}
+= - \log d_{g\alpha}$ of~\cite[(4.20)]{OpenAI2026aer}; the last three conditions correspond
+to~\cite[(4.20)--(4.22)]{OpenAI2026aer} and to the bound $F_q(T_{g\alpha}) \ge (\log T)^3$ which
+follows them.
+
+@@ OpenAI2026aer.ContactSolution :: aer_contact_result
+> Definition aer_contact_result
+The conclusion of~\cite[Lemma~4.1]{OpenAI2026aer} for a~set $D \subseteq \R^n \times \R$, a~set
+$E \subseteq \R^n$, a~mass~$m$, and a~function~$u$ which maps a~measure~$h$ and a~pair $(x,s)$
+onto the Gaussian average $(f - h)_s(x)$. The section fixes $D$ and~$E$, the set `entrance` $= K
+\cap (E \times \R)$ of `aer_contact_entrance`, and the probability measures over $\R^n \times \R$
+of `aer_contact_probability`.
+
+> (m : R)
+The number~$m$ is the total mass of the signed measure.
+
+> (u : measure -> X * line -> line) :=
+The function~$u$ assigns to every function~$h$ on the subsets of~$\R^n$ a~real function on $\R^n
+\times \R$.
+
+> exists sigma, probability sigma /\ measure_support sigma `<=` entrance /\
+> let h := measure_scale m (measure_pushforward (@fst X line) sigma) in
+> is_measure h /\ is_radon_measure h /\ h setT = m%:E /\
+> measure_support h `<=` E /\
+> forall x s, measure_support sigma (x,s) ->
+> 0 <= u h (x,s) /\ forall t, s <= t -> exists w, 0 <= w /\
+> is_measure_subset_integral (@lebesgue_scalar_measure R) `[s,t]
+> (real_total_integrand (fun r => r * u h (x,r))) w%:E.
+There exists a~probability measure~$\sigma$ over $\R^n \times \R$ with $\spt \sigma \subseteq K
+\cap (E \times \R)$ such that the measure $h = m \, \pp_\# \sigma$, the image of~$\sigma$ under
+$\pp(x,s) = x$ multiplied by~$m$ (`measure_pushforward`, `measure_scale`), is a~Radon measure with
+$h(\R^n) = m$ and $\spt h \subseteq E$, and such that for every $(x,s) \in \spt \sigma$ we have
+$u(h)(x,s) \ge 0$ and, for every $t \ge s$, the integral $\textint{s}{t} r \, u(h)(x,r) \ud \LM^1
+r$ exists and is nonnegative. These are the two inequalities~\cite[(4.2)]{OpenAI2026aer}, since
+$v^2 \ud \log v = v \ud v$.
+
+@@ OpenAI2026aer.ContactTransfer :: aer_contact_average
+> Definition aer_contact_average
+The Gaussian average $\mu_s(x) = \textint{}{} k(x - z, s) \ud \mu z$ of a~measure~$\mu$
+over~$\R^n$ with respect to a~kernel~$k$; for the periodised Gaussian kernel this is the
+notation $\mu_s(x)$ of~\cite[section~4.1]{OpenAI2026aer}.
+
+> (k : X * line -> line)
+The kernel~$k$ is a~real function on $\R^n \times \R$.
+
+> (mu : measure)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^n$.
+
+> (y : X * line) :=
+The argument is a~pair $y = (x,s)$ of a~point and a~scale.
+
+> @radon_value R V mu (fun z => k (y.1-z,y.2)).
+The value is the integral $\textint{}{} k(x - z, s) \ud \mu z$ given by `radon_value`, which is
+$0$ when this integral is not a~real number.
+
+@@ OpenAI2026aer.ContactTransfer :: aer_contact_excess
+> Definition aer_contact_excess
+The Gaussian average $(\mu - \nu - h)_s(x)$ of the difference of the signed measure $f = \mu -
+\nu$ and the contact measure~$h$, as in~\cite[(4.2)]{OpenAI2026aer}.
+
+> (k : X * line -> line)
+The kernel~$k$ is a~real function on $\R^n \times \R$.
+
+> (mu nu h : measure)
+The functions $\mu$, $\nu$ and~$h$ are defined on the subsets of~$\R^n$.
+
+> (y : X * line) :=
+The argument is a~pair $y = (x,s)$.
+
+> F k mu y - F k nu y - F k h y.
+The value is $\mu_s(x) - \nu_s(x) - h_s(x)$, with the averages of `aer_contact_average`.
+
+@@ OpenAI2026aer.ContactWeight :: aer_contact_midpoint
+> Definition aer_contact_midpoint : X := [ffun _ => l/2].
+The point $(l/2, \ldots, l/2)$ of~$\R^n$, the centre of the closed cube of side~$l$ of
+`aer_contact_cube`; the nodes in the proof of~\cite[Proposition~4.3]{OpenAI2026aer} are moved to
+this point.
+
+@@ OpenAI2026aer.LocalisationBackground :: aer_localisation_background
+> Definition aer_localisation_background
+The measure $\nu = \tau + d \ud y$ of~\cite[Lemma~4.2]{OpenAI2026aer}, represented over~$\R^n$:
+the image $j_\# \tau$ of the controlling measure~$\tau$ over~$Y$ plus $d$ times the Lebesgue
+measure on the half-open fundamental cell~$C$ of `aer_contact_cell`. The section fixes the
+period~$l$, the density~$d$, a~metric space~$Y$, a~map $j : Y \to \R^n$ and a~function~$\tau$ on
+the subsets of~$Y$.
+
+> (A : set X) :=
+The set~$A$ is a~subset of~$\R^n$.
+
+> (image A + uniform A)%E.
+The value is $\tau ( j^{-1}[A] ) + d \, \LM^n(C \cap A)$.
+
+@@ OpenAI2026aer.SeparationScale :: aer_separation_scale
+> Definition aer_separation_scale
+The function $b(t) = 1 + (\log t)^{201} + 4 F_Q^{-1} ( (\log t)^3 )$ given after~\cite[(4.11)]{OpenAI2026aer}
+in the proof of~\cite[Proposition~4.3]{OpenAI2026aer}, for the count $Q + 1$: the parameter~$Q$
+is the largest of the smaller counts, $Q - 1$ in the manuscript. Here $L = \log$, and \rc{inv Q} is
+the inverse $F_Q^{-1}$ of the rate~$F_Q$ of~\cite[(3.1)]{OpenAI2026aer}, given by
+`aer_rate_preimage`.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (t : R) :=
+The number~$t$ is the parameter~$T$ of the manuscript.
+
+> 1 + (L t)^+201 + 4 * inv Q ((L t)^+3).
+The value is $1 + (\log t)^{201} + 4 F_Q^{-1} ( (\log t)^3 )$.
+
+@@ OpenAI2026aer.ContactSmallSum :: aer_contact_small_constant
+> Definition aer_contact_small_constant := A*((8*64)^+m).
+The constant $A \cdot (8 \cdot 64)^m$ for the sum~\cite[(4.21)]{OpenAI2026aer} over the cells of
+a~small node: $A$ is the normalisation `aer_contact_small_coefficient` of the pieces of a~weight,
+and $(8 \cdot 64)^m$ bounds the number of cells of radius $r/64$ used for a~ball of radius~$r$.
+Each cell has the same radius.
+
+@@ OpenAI2026aer.RateComparison :: aer_rate_preimage
+> Definition aer_rate_preimage Q
+The inverse $F_Q^{-1}(u) = \exp_{2Q} ( (\log_{2Q} u)^2 )$ of the rate $F_Q(T) = \exp_{2Q} (
+\sqrt{\log_{2Q} T} )$ of~\cite[(3.1)]{OpenAI2026aer}; this is~\cite[(5.28)]{OpenAI2026aer} with
+$Q - 1$ there replaced by~$Q$, and it inverts~$F_Q$ above the threshold of the iterated
+logarithms. The section abbreviates the iterated exponential and logarithm, `aer_iterated_exp` and
+`aer_iterated_log`, by `X` and~`Y`. The number~$Q$ is a~natural number.
+
+> (u : R) := X (Q * 2)%N ((Y (Q * 2)%N u)^+2).
+For a~real number~$u$ the value is $\exp_{2Q} ( (\log_{2Q} u)^2 )$, where $\exp_j$ and~$\log_j$
+denote $j$-fold compositions.
+
+@@ OpenAI2026aer.ContactSmallPartition :: aer_contact_small_coefficient
+> Definition aer_contact_small_coefficient := @aer_inward_product_scale R 1 A 1.
+The normalisation constant of the partition of a~weight into weights on small cells in the proof
+of~\cite[Proposition~4.3]{OpenAI2026aer}, used for~\cite[(4.21)]{OpenAI2026aer}: the number $1
+\cdot (1 + A + 1) = 6 + 8^{m+1}$ of `aer_inward_product_scale` with $A = 4 + 8 \cdot 8^m$. The
+same normalisation is used on each member of the cover.
+
+@@ OpenAI2026aer.SeparationPhysical :: aer_separation_physical
+> Definition aer_separation_physical
+The full physical form of the separated-configurations estimate
+of~\cite[Proposition~4.3]{OpenAI2026}. Given a majority list partitioned into two nonempty
+groups with a large height gap, the signed action of every admissible test is bounded
+as in~\cite[(4.12)]{OpenAI2026}. The predicate is stated on a ball of physical radius~$l$
+inside a chart inherited from scale~$p_0$; its normal frame, mass variation, far tilt and all
+other geometric inputs are recorded explicitly below.
+
+> (curved : bool)
+The flag `curved` selects the curved or flat reference geometry and the corresponding tube
+weight. In the flat case the additional hypothesis below forces $k=0$.
+
+> (j q : nat)
+The natural number~$j$ is the differentiability order of the manifold and chart, and $q$ is
+the number of entries in the configuration, including repetitions; it is $Q$ in the
+manuscript. The height list is indexed by the finite type \rc{'I\_q}.
+
+> (qp : (0 < q)%N)
+The proof `qp` that $q>0$ makes the list nonempty. It is used in particular to define the
+nearest-entry distance in the far-height cutoff.
+
+> (k kappa P0 Cmaj delta C t0 : R) :=
+The real number~$k$ controls the chart and normal derivatives, $\kappa$ is the exponential
+curvature-decay rate, $P_0$ is the requested polynomial exponent~$P$, and `Cmaj` is the
+coefficient in the majority matching error. The number $\delta$ is the exceptional volume
+fraction, $C$ is the coefficient $C_Q$ of the reference charge, and $t_0$ is the lower bound
+for the logarithmic mass parameter~$t$.
+
+> forall (S U W : set X) (A K : set Y) (phi : E -> T) (psi : T -> E)
+> (tube : @aer_nearest_tube R n m S U k) (Xi : E -> J) (D : E -> H)
+> (V : set (bundle U) -> \bar R) (P : E -> H)
+> (rho : set Y -> \bar R) (p0 h : R) (y : Y) (l t : R)
+> (Z : T -> ZV) (DZ : T -> Hom T ZV)
+> (a : 'I_q -> Z0) (label : 'I_q -> bool),
+The universally quantified data are the manifold patch $S,U,W$, base sets $A,K$, coordinate
+maps $\phi,\psi$, tube and mean fields, the varifold~$V$ and its mass variation $\rho$, the
+inherited scale $p_0$ and height bound~$h$, the centre~$y$ and physical radius~$l$, and the
+large parameter~$t$. The map~$Z$ is a normal frame and `DZ` its derivative field. Finally,
+$a$ is the list of $q$ heights in $\R^{n-m}$ and `label` assigns each entry to one of two
+Boolean groups; repetitions in the list remain distinct indices.
+
+> @is_euclidean_submanifold R n m j S ->
+The set~$S$ is an $m$ dimensional Euclidean submanifold of $\R^n$ of class $j$. The present
+predicate does not separately assume $m\le n$; that hypothesis is added in the uniform
+theorem below.
+
+> aer_selection_tube k S Xi D curved V P ->
+The selection-tube predicate packages the standing tube geometry: the surface~$S$, fields
+$\Xi$ and~$D$, flat or curved reference data, varifold~$V$, field~$P$ and curvature bound $k$
+satisfy the hypotheses used for the nearest-point and energy measures.
+
+> is_norm_coordinate_system GN GT S W A phi psi 2%N ->
+The maps $\phi:\R^n\to\R^m$ and $\psi:\R^m\to\R^n$ form a norm coordinate system of class~$2$
+for $S$ between the ambient domain~$W$ and parameter domain~$A$.
+
+> open W -> open A -> is_inner_convex A -> psi @` A = S ->
+Both coordinate domains are open, $A$ is inner convex, and the parameterisation $\psi$ maps
+$A$ onto $S$. Inner convexity supplies the segment geometry used in the derivative
+estimates.
+
+> compact K -> K `<=` A -> K `<=` cb 0 (4* p0) ->
+The compact parameter set~$K$ is contained in~$A$ and in $\cball{0}{4p_0}$. It is the
+compact part of the inherited chart on which all projected and restricted measures are
+formed.
+
+> (forall z, A z -> k*NT z <= 1/6) ->
+For every $z\in A$, the curvature-scale product satisfies $k|z|\le1/6$. This smallness
+condition keeps the whole parameter domain within the region where the chart derivative
+estimates apply.
+
+> norm_class GT GN A psi j -> cls A psi j k ->
+The parameterisation $\psi$ has norm class~$j$ on~$A$, and its higher ambient derivatives
+satisfy the bounds collected in `aer_inward_derivatives`, with coefficient~$k$.
+
+> aer_contact_interior_reference A psi k ->
+There is a linear isometry $I:\R^m\to\R^n$ such that, at every $z\in A$, some derivative
+$M$ of $\psi$ satisfies $|M(u)-I(u)|\le k|z||u|$ for every $u\in\R^m$. This replaces the
+centred first-derivative hypothesis after restriction to an inherited chart.
+
+> norm_class GT gz A Z (j-2)%N -> is_norm_class_one_field NT oz A Z DZ ->
+The frame~$Z$ has class $j-2$ for the approximating norm, and `DZ` represents its derivative
+as a class-one field with values in $\Hom(\R^m,\Hom(\R^{n-m},\R^n))$. Here $j\ge2$ in the
+uniform theorem makes $j-2$ an ordinary subtraction.
+
+> (forall x, A x -> range (Z x) = inner_normal_cone N B S (psi x)) ->
+For every $x\in A$, the image of the linear map $Z(x):\R^{n-m}\to\R^n$ is exactly the
+normal cone to $S$ at $\psi(x)$.
+
+> (forall x, A x -> forall v w, B (Z x v) (Z x w) = BZ v w) ->
+The frame preserves the Euclidean inner products:
+$Z(x)(v)\bullet Z(x)(w)=v\bullet w$ for every $x\in A$ and all
+$v,w\in\R^{n-m}$. Its adjoint therefore supplies the height coordinates.
+
+> (forall x, A x -> forall u v,
+> N (DZ x u v) <= k*NT u*NZ v /\
+> NZ (adj (Z x) (DZ x u v)) <= k^+2*NT x*NT u*NZ v) ->
+For every $x\in A$, $u\in\R^m$ and $v\in\R^{n-m}$, the frame derivative satisfies
+$|DZ(x)(u)(v)|\le k|u||v|$ and
+$|\transpose{Z(x)}(DZ(x)(u)(v))|\le k^2|x||u||v|$, with norms in their respective
+Euclidean spaces. The second bound controls differentiation of the height coordinates.
+
+> aer_chart_variation S V K phi psi q rho ->
+The coordinate projected mass and reference measures are Radon, and $\rho$ is the total
+variation of the signed mass action at multiplicity~$q$ on their common compact chart
+patch. The existential Radon-regularity witnesses are included in this predicate, not
+repeated as separate hypotheses.
+
+> 0 <= h ->
+The permitted height~$h$ of the support above the reference surface is nonnegative.
+
+> (forall x, U x -> measure_support (@local_varifold_weight R n m U V) x ->
+> N (x-point S x) <= h) ->
+For every $x\in U$ in the support of the local varifold weight, the distance from $x$ to its
+nearest point on the closure of~$S$ is at most $h$. The varifold support therefore lies in
+the tube of radius~$h$ about the reference surface.
+
+> 0 < l -> l <= 1 -> l <= p0 -> cb y (4* l) `<=` K -> t0 <= t ->
+The working radius is positive and satisfies $l\le1$ and $l\le p_0$, its closed fourfold ball
+$\cball{y}{4l}$ is contained in the compact chart set~$K$, and the logarithmic parameter
+satisfies $t\ge t_0$. The unit case $l=1$ is the root normalisation.
+
+> ((curved = false /\ k=0) \/ p0+h <= exp0 (-(kappa*t))) ->
+Either the geometry is flat and $k=0$, or the sum of the inherited chart scale and support
+height satisfies $p_0+h\le\exp(-\kappa t)$. This is the physical small-at-large-time
+curvature hypothesis.
+
+> let d := exp0 (-t) in
+The mass parameter~$d$ is $\exp(-t)$. Thus $t=-\log d$ is the large parameter~$T$ of the
+manuscript, rather than an additional radius.
+
+> let b := aer_separation_scale q.-1 t in
+The function~$b$ is the explicit separation scale
+$1+(\log t)^{201}+4F_{q-1}^{-1}((\log t)^3)$ of `aer_separation_scale`, corresponding to the
+choice in~\cite[(4.11)]{OpenAI2026}. Since $q>1$ in the uniform application, $q-1$ is the
+largest smaller multiplicity.
+
+> let r := l*(exp0 (6*b)*Num.sqrt d) in
+The far distance and the unit of group separation are $r=l\exp(6b)\sqrt d$. Different groups
+will be separated by at least $10r$, while tilt at height distance greater than~$r$ from the
+root list is called far. On a unit ball this is $S(T)\sqrt d$ with exponential factor fixed
+to $\exp(6b)$.
+
+> let Z1 := fun x => adj (Z (phi x)) in
+The field~$Z_1$ is the adjoint normal frame, evaluated through the coordinate map~$\phi$.
+The height coordinates `aer_height_coordinates` apply $Z_1$ at the nearest point on~$S$ to
+the normal displacement from that point.
+
+> let F := fun v : bundle U => point S (pt (set_val v)) in
+For a point of the Grassmann bundle over~$U$, the map~$F$ takes its spatial component and
+then applies nearest point projection to the closure of~$S$. Tangent-plane data in the bundle
+point do not otherwise enter~$F$.
+
+> let proj := fun w : bundle U -> R =>
+> measure_pushforward F (measure_with_density V (real_total_integrand w)) in
+For a bundle weight $w_0$, `proj` forms the measure with density $w_0$ relative to~$V$ and
+pushes it forward by~$F$. Applied to tilt or reference weight, this produces the corresponding
+projected energy measure on the reference surface.
+
+> let nu := measure_pushforward (point S) (@local_varifold_weight R n m U V) in
+The measure~$\nu$ is the pushforward of the local varifold weight under nearest point
+projection to~$S$, with no additional bundle density.
+
+> let coord := fun mu => measure_pushforward (phi : X -> Y)
+> (measure_restrict mu (psi @` K)) in
+The coordinate representative `coord` first restricts a measure to the physical patch
+$\psi[K]$ and then pushes it forward by $\phi$ to the parameter space $\R^m$. All mass and
+energy measures use this same compact patch.
+
+> let tilt := coord (proj (aer_tube_tilt tube)) in
+The measure `tilt` is the coordinate representative of the projected tube tilt, the projected
+energy denoted by~$D$ in the manuscript.
+
+> let cost := coord (proj (@aer_tube_weight R n m S U Xi D curved)) in
+The measure `cost` is the analogous coordinate representative of the projected reference tube
+weight, corresponding to the charge~$\Lambda$ in the manuscript. The Boolean flag chooses
+the curved or flat reference weight.
+
+> let far := @aer_contact_far_measure R n m k S U tube V K phi psi
+> (n-m)%N Z1 q qp a r in
+The measure `far` is $D_{\mathrm{far}}$ of~\cite[(4.12)]{OpenAI2026}: restrict the tube tilt
+to bundle points whose height distance from the fixed list~$a$ exceeds~$r$, project under
+nearest point projection and then transfer by `coord`. It is therefore fixed by the original
+configuration and is not recomputed at a descendant node.
+
+> let val0 := @aer_contact_total R Y rho tilt cost in
+The controlling measure `val0` is $\rho+\mathrm{tilt}+\mathrm{cost}$, with addition in the
+extended reals. The mass variation~$\rho$, tilt and reference charge are evaluated on common
+subsets of the coordinate space.
+
+> (val0 (cb y (4* l)%R) <= (d* l^+m)%:E)%E ->
+The controlling mass on the closed fourfold ball satisfies
+$(\rho+\mathrm{tilt}+\mathrm{cost})(\cball{y}{4l})\le d\,l^m$ in the extended reals. This is
+the node mass hypothesis at physical scale~$l$.
+
+> aer_majority_configuration V (point S) P (aer_height_coordinates S Z1)
+> Ha (psi @` ob y (l/16)) a (Cmaj* l*Num.sqrt d) delta ->
+On the surface patch $\psi[\oball{y}{l/16}]$, the fibres match the fixed height list~$a$
+within $C_{\mathrm{maj}}l\sqrt d$, after permutation and with multiplicities, outside an
+exceptional set of $\HM^m$-measure at most $\delta$ times the measure of that patch. This is
+the majority-configuration hypothesis of~\cite[Proposition~4.3]{OpenAI2026}.
+
+> @aer_separated_groups R (n-m)%N q a label r ->
+Both Boolean labels occur, so the two groups are nonempty, and entries with different labels
+satisfy $|a_i-a_j|\ge10r$. Thus identical heights cannot be assigned to different separated
+groups, while repeated indices remain available for multiplicity bookkeeping.
+
+> forall w, @aer_inward_signed_weight R Y y l w ->
+> @aer_contact_combination R Y (coord nu) (coord Ha) tilt cost far q%:R C
+> (c t) w <= pow t (-P0)*d* l^+m.
+For every weight with $0\le w\le1$, $|w(x)-w(x')|\,l\le|x-x'|$, and $w(x)=0$ whenever
+$|x-y|\ge l$, the signed action is bounded as in~\cite[(4.12)]{OpenAI2026}:
+\begin{displaymath}
+    2\bigl(N(w)-qH(w)\bigr)-\mathscr D(w)-C\Lambda(w)+(\log t)^2D_{\mathrm{far}}(w)/t
+    \le t^{-P_0}d\,l^m \,.
+\end{displaymath}
+Here $N$ and $H$ are `coord nu` and `coord Ha`; each measure is integrated by the
+corresponding real value of `radon_value`.
+
+@@ OpenAI2026aer.SeparationUniform :: aer_separation_uniform
+> Theorem aer_separation_uniform :
+The uniform-constant form of~\cite[Proposition~4.3]{OpenAI2026}. Assuming the interior
+signed estimate at every smaller positive multiplicity, the theorem fixes an admissible range
+of exceptional fractions and then produces one coefficient and one large-time threshold for
+the full physical predicate. Its proof implements the order of constant choices in the
+separated recursion, including the separation scale of~\cite[(4.11)]{OpenAI2026}.
+
+> (0 < m <= n)%N ->
+The reference dimension is positive and $m\le n$ ensures that $\R^{n-m}$ has the ordinary
+codimension rather than a truncated natural-number subtraction changing its meaning.
+
+> (2 <= j)%N ->
+The manifold and chart have at least two derivatives. This supplies the second-derivative
+chart estimates and gives the frame regularity $j-2$ its ordinary meaning.
+
+> (1 < q)%N ->
+The original multiplicity is greater than one, so the separated groups have positive
+multiplicities strictly below~$q$ and the induction on multiplicity can be applied.
+
+> 0 <= k ->
+The chart and normal derivative coefficient~$k$ is nonnegative.
+
+> 0 < kappa ->
+The decay rate~$\kappa$ is positive, so the curved physical hypothesis becomes stronger as
+$t$ increases.
+
+> (curved = false -> k = 0) ->
+In the flat case the curvature coefficient vanishes. This makes the chart assumptions agree
+with the flat reference geometry and the vanishing flat reference charge.
+
+> (forall d, (0 < d < q)%N -> exists c t, interior d c t) ->
+For every integer multiplicity $p$ with $0<p<q$ there are a coefficient~$c$ and a starting
+parameter~$t$ for which `aer_contact_signed_interior` holds. This is the induction hypothesis
+corresponding to the assumption of~\cite[Theorem~3.1]{OpenAI2026} at all smaller integers;
+the proof subsequently makes $c$ and $t$ uniform over this finite range.
+
+> exists delta0 : R, 0 < delta0 /\
+The first conclusion is a positive threshold $\delta_0$ for the exceptional volume fraction.
+It is chosen from the configuration and volume geometry before any particular final exponent
+or majority coefficient.
+
+> forall delta P0 Cmaj, 0 < delta <= delta0 ->
+For every exceptional fraction with $0<\delta\le\delta_0$, every final exponent $P_0$ and
+every real majority-matching coefficient~$C_{\mathrm{maj}}$, the remaining constants can be
+chosen. No separate positivity condition is imposed on $C_{\mathrm{maj}}$ in the theorem.
+
+> 0 < P0 ->
+The exponent $P_0$ in the final factor $t^{-P_0}$ is strictly positive; it corresponds to the
+fixed positive~$P$ requested in the manuscript proposition.
+
+> exists C t0, [ /\ 1 <= C, 1 < t0 & goal P0 Cmaj delta C t0 ].
+There exist $C\ge1$ and $t_0>1$ such that the full predicate `aer_separation_physical`
+holds with exponent $P_0$, majority coefficient $C_{\mathrm{maj}}$, exceptional fraction
+$\delta$ and threshold $t_0$. The coefficient~$C$ plays the role of $C_Q$; the separation
+coefficient itself is already fixed in the physical predicate.
+
+@@ OpenAI2026aer.ContactFarHeight :: aer_contact_far_set
+> Definition aer_contact_far_set : set (bundle U) :=
+> [set z | t < dist (pos z)].
+The far bundle set used for $D_{\mathrm{far}}$ in~\cite[(4.12)]{OpenAI2026}. A bundle point
+belongs to it precisely when its spatial height has distance strictly greater than~$t$ from
+the fixed list~$a$: `pos` takes the spatial component, $Z_0$ supplies height coordinates via
+`aer_height_coordinates`, and `dist` is the nearest-entry distance `aer_list_distance`. In
+`aer_separation_physical` the threshold~$t$ of this section is instantiated by the radius $r$,
+not by the large logarithmic parameter.
+
+@@ OpenAI2026aer.ContactFarHeight :: aer_contact_far_measure
+> Definition aer_contact_far_measure := coord (cut tilt far).
+The far measure~$D_{\mathrm{far}}$ of~\cite[(4.12)]{OpenAI2026}. First `cut tilt far`
+restricts the tilt-density measure on the varifold to the far bundle set and projects it
+under nearest point projection; then `coord` restricts to the common chart patch and pushes
+it to the parameter space. In particular, $D_{\mathrm{far}}$ is dominated by the full
+projected tilt.
+
+@@ OpenAI2026aer.NearHitRates :: aer_far_coefficient
+> Definition aer_far_coefficient
+The coefficient $c(T)$ multiplying $D_{\mathrm{far}}$ in the signed action
+of~\cite[Proposition~4.3]{OpenAI2026} and~\cite[(4.12)]{OpenAI2026}. The same coefficient is
+retained at every recursive node; its logarithmic factor is used in the estimates around a
+nearby threshold hit.
+
+> (T : R) := (L T)^+2 / T.
+For every real number~$T$, the value is $c(T)=(\log T)^2/T$. The squared logarithm is a
+natural-number power and the quotient is ordinary real division.
+
+@@ OpenAI2026aer.SeparationGroups :: aer_separated_groups
+> Definition aer_separated_groups :=
+> (forall b, exists i, g i = b) /\
+> forall i j, g i != g j -> 10*t <= N (a i-a j).
+The finite list is partitioned into two nonempty groups by the Boolean labels $g(i)$: for each
+Boolean value, some index carries it. Entries with different labels satisfy
+$|a_i-a_j|\ge10t$. This encodes the separated partition preceding~\cite[(4.12)]{OpenAI2026},
+with the physical predicate taking $t=r$; repetitions remain separate indices, and identical
+heights must have the same label when $t>0$.
+

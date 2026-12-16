@@ -1,0 +1,73 @@
+%% key: MK2.DecayExcess :: mk2_9_8_phi
+%% item: Definition 9.8
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_9_8_phi@} and the
+    definitions \ref{@mk2_9_8_psi@}, \ref{@mk2_9_8_tau@} and \ref{@mk2_9_8_beta@} read as
+    follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$l$ (the
+    variables \rc{k} and \rc{l} of the source); let $n = d + l$. Suppose $U \subseteq \R^n$, $V$
+    is a~function on the subsets of $(U \times \grass{n}{d})$ with values in $\overline{\R}$, $T
+    \in \grass{n}{d}$, $a \in \R^n$, $s \in \R$, $p \in \Hom(\R^n,\R^d)$, $q \in
+    \Hom(\R^n,\R^l)$, $A \subseteq \R^d$, $v : \R^d \to \R^l$, $P : \R^d \to \grass{n}{d}$ and $M
+    \subseteq \R^n$. Let
+    \begin{gather}
+        C = U \cap \cylinder Tass \cap p^{-1} \lIm A \rIm \,, \qquad
+        D = U \cap \cylinder Tass \cap \Unp(M) \,,
+        \\
+        e_j(I) = (s^{-j} I)^{1/2} \quad \text{for $I \in \overline{\R}$ and $j \in \{ d, d+2 \}$} \,.
+    \end{gather}
+    Then
+    \begin{gather}
+        \phi = e_{d+2} \bigl( \textint{C}{*} |q(z) - v(p(z))|^2 \ud \|V\|(z) \bigr) \,, \qquad
+        \psi = e_d \bigl( \textint{C \times \grass{n}{d}}{*} \| \project{P(p(z))} - \project S
+        \|^2 \ud V(z,S) \bigr) \,,
+        \\
+        \tau = e_d \bigl( \textint{(U \cap \cylinder Tass) \times \grass{n}{d}}{} \| \project S -
+        \project T \|^2 \ud V(z,S) \bigr) \,, \qquad
+        \beta = e_{d+2} \bigl( \textint{D}{*} \dist(z,M)^2 \ud \|V\|(z) \bigr) \,.
+    \end{gather}
+    Here $\textint{}{*}$ is the upper integral of~\cite[2.4.2, 2.4.10]{Federer1969}, $\|V\|$ is
+    the weight of~\cite[3.1]{Allard1972}, $\cylinder Tass$ is the closed cuboid
+    of~\cite[section~2]{Kolasinski2026hor}, $\Unp(M)$ and $\dist(z,M) = \inf \{ |z-b| : b \in
+    M \}$ are as in~\cite[4.1]{Federer1959}, with $\dist(z,\varnothing) = \infty$, and $\| \cdot
+    \|$ is the operator norm. The power $1/2$ is extended to $\overline{\R}$ by
+    $\infty^{1/2} = \infty$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.8]{Kolasinski2026hor} defines, for a~varifold $V \in \Var{d}(U)$,
+    $T$, $p$, $q$ with $\im p^* = T = \ker q$, and $v : A \to \R^{n-d}$ of class~$1$ with $\Lip
+    v < \infty$ on an~open set~$A$, the sets $C(v,p,a,s)$ and $D(M,T,a,s)$ and the excesses
+    $\phi(v,p,a,s)$, $\psi(v,p,a,s)$, $\tau(T,a,s)$ and $\beta(M,T,a,s)$, where $M = \im (p^* +
+    q^* \circ v)$. The Rocq definitions differ from it in the following respects.
+
+    None of the hypotheses of the definition is imposed: $U$ need not be open, $V$ is an~arbitrary
+    set function, $p$ and~$q$ are arbitrary linear maps, $v$ is an~arbitrary function on~$\R^d$,
+    $A$ and~$M$ are arbitrary sets, and $s$ is an~arbitrary real number. The declarations that use
+    the excesses impose the hypotheses separately. In~$\psi$ the tangent planes $\Tan(M, w \circ
+    p(z))$ are supplied as a~field of planes~$P$; the declarations using $\psi$ identify $P(x)$
+    with $\Tan(M,w(x))$. In~$\beta$ the set~$M$ is
+    arbitrary and is not tied to~$v$.
+
+    The integrals in $\phi$, $\psi$ and~$\beta$ are upper integrals, so that the excesses are
+    defined without measurability hypotheses; they agree with the integrals of the manuscript
+    whenever these exist. The sets $C(v,p,a,s)$ and $D(M,T,a,s)$ are the definitions
+    \ref{@mk2_9_8_graph_cylinder@} and~\ref{@mk2_9_8_nearest_cylinder@}; the set
+    $C(v,p,a,s)$ depends on~$v$ only through its domain~$A$. The common normalisation~$e_j$
+    is~\ref{@mk2_9_8_normalised_excess@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The excesses are extended real numbers; each is $\infty$ when $s > 0$ and its integral is~$\infty$.
+    For $s \le 0$ the factor $s^{-j}$ is formed in the field~\rc{R}, where $0^{-1} = 0$; only
+    $s > 0$ occurs in the uses. The functions $v$ and~$P$ are total functions on~$\R^d$; only
+    their values on $p \lIm C \rIm \subseteq A$ enter $\phi$ and~$\psi$.
+
+    The weight $\|V\|$ is `local_varifold_weight`, a~measure over~$\R^n$ vanishing outside~$U$,
+    and the integral in~$\tau$ is `mk2_squared_tilt`, formed with $V$ extended by zero to $\R^n
+    \times \grass{n}{d}$. The planes are orthogonal projections, members of `GA`. The cuboid
+    $\cylinder Tass$ is `mk2_closed_cylinder`, defined with~$T$ and $1 - T$. The definitions
+    take the data as section variables, so that $\phi$ depends on $U$, $T$, $a$, $s$, $V$, $p$,
+    $q$, $A$ and~$v$, and $\psi$ also on the field~$P$.
+\end{miniremark}

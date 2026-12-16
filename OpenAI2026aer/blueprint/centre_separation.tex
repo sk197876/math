@@ -1,0 +1,264 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\begin{miniremark}
+After division by the square of the height error the measures have weak limits. The signed inequality yields a frequency bound for these measures. Positive height on one ball then implies positive height in every smaller interior ball. The vanishing first moment converts this height into separation of two entries.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~7.2]{OpenAI2026}}]
+\label{ce:failed}
+Fix $0<c_0<1/10$ and a tilt threshold $\varepsilon_0>0$.  By reducing
+the admissible upper bound for $m_0$ in \ref{ce:fit}, there is a
+constant $c>0$ with the following property.  If the first failure at
+$x$ has scale $\ell$, then in every base ball of radius $c_0\ell$
+whose centre lies in $B_{30\ell}(x)$, normal projection onto the failed
+fit has a subset of base volume at least $c\ell^\vdim{}$ on which the total
+integer count is $Q$ and two entries have separation at least
+$c m_0\ell^{h_0}$.  Those two entries have tilt at most
+$\varepsilon_0$ relative to the fit and each has multiplicity strictly
+less than $Q$.  The word ``entry'' refers to a point where the
+projection Jacobian is nonzero, with its integer multiplicity; no
+smoothness of a sheet is asserted.  In particular no failure occurs
+when $Q=1$.
+\end{lemma}
+
+\begin{proof}
+Suppose the assertion fails along a sequence $m_0\downarrow0$.  Dilate
+each failed fitting ball by $\ell^{-1}$ and put
+$a=m_0\ell^{h_0-1}$.  Relative to its failed fit, $|z|\le Ca$ and
+$D+\|M\|\le Ca^2$ on fixed interior balls.  The reference graphs converge
+smoothly to a plane.  Identify their bases by their graph coordinates,
+including their volume densities in the transported measures.  After
+taking a subsequence on the connected interior disk $B_{70}$,
+\begin{equation}
+ \label{eq:ce:limits}
+ a^{-2}\pi_\#(|z|^2\mu)\rightharpoonup\nu,
+ \qquad a^{-2}\pi_\#(B\mu)\rightharpoonup\beta,
+ \qquad a^{-2}D\rightharpoonup d,
+ \qquad a^{-2}M\rightharpoonup\xi,
+ \qquad d=\trace\beta.
+\end{equation}
+Here $\nu,d$ are positive, $\beta$ is a positive semidefinite
+measure with values in the symmetric endomorphisms of the tangent plane, and $\xi$ is signed.  The bound
+$|z|/a\le C$ and $\|\pi_\#\mu-Q\operatorname{vol}_S\|(B_{70})\le Ca^2$
+imply $\nu\le C\,\ud y$ on every compact interior set.
+
+Failure means that the fixed-base vertical error exceeds $a$ at a
+support point over $B_{64}$.  Since the failed graph has uniformly small
+slope, its nearest normal distance is comparable to that vertical error.
+Thus $|z|\ge ca$ at this point.  The change of projection moves its base
+point by at most $Ca$, so a fixed interior ball about it still lies over $B_{70}$.
+By \ref{ce:fit}\eqref{eq:ce:normaltrace} and the vanishing curvature of the
+scaled fits, the tangential Laplacian of $|z|^2$ is bounded below by
+$-C\|\mathbf b\|_\infty^2a^2$.  More explicitly, absorb the $e|A||z|$ term in the
+nonnegative $e$ term and retain $-C|A|^2|z|^2$.  Adding
+$C\|\mathbf b\|_\infty^2a^2|X-X_1|^2$ gives a nonnegative subharmonic function on a fixed
+interior ambient ball about that point.  Its mean-value inequality
+from \ref{lt:monotonicity} shows that $\nu(B_{70})\ge c>0$.
+
+The signed estimate gives
+\begin{equation}
+ \label{eq:ce:limitsign}
+ 2\xi\le d.
+\end{equation}
+We check its physical-scale hypothesis even if $\ell$ stays bounded
+away from zero.  Before applying \ref{sx:signed}, dilate the original
+physical space by $\lambda_0=m_0^\sigma$, where
+$0<\sigma<1/(J-1)$ and $J$ is increased beforehand if further fixed
+coordinate derivatives are required.  A physical derivative of order
+$i\le J$ of a fit is now bounded by
+$Cm_0\lambda_0^{1-i}$, hence uniformly bounded.  A comparable test
+ball has physical radius $c\lambda_0\ell\le l\le C\lambda_0\ell$, and its physical
+height is at most $C\lambda_0\ell a$.  With $d_0=Ca^2$ and
+$\parT{}=-\log d_0$, choose
+\begin{equation}
+ \label{eq:ce:physicalparameters}
+ 0<\kappa<\min\left\{\frac\sigma2,
+                          \frac1{2(h_0-1)}\right\}.
+\end{equation}
+Then $l+\sup|z_{\rm phys}|\le d_0^\kappa$ for all sufficiently
+small $m_0$, uniformly in $0<\ell\le1$.  The fits are minimal, so
+their $\Lambda$ consists only of physical height squared and
+$\Lambda/a^2\le C\lambda_0^2\ell^2\pi_\#\mu\to0$ locally.
+Apply \ref{sx:signed} on finitely many interior balls to an arbitrary
+nonnegative smooth test, rescaling its size and Lipschitz constant by
+fixed factors.  Divide by $a^2$ and pass to the limit.  Its error is
+bounded by $C e^{-\rateF{Q}(\parT)}$, which tends to zero, proving \eqref{eq:ce:limitsign}.
+
+We next prove that $\nu$ is nonzero in \emph{every} open interior
+subball.  This is a finite-radius unique-continuation argument for
+the limiting measures, and requires no regularity theorem for a
+multiple-valued limiting function.  Fix an interior centre $y_0$ and
+an integer $p\ge4$, and set
+\[
+ \phi_s(y)=s^{-\vdim{}}\left(1-\frac{|y-y_0|^2}{s^2}\right)_+^p,
+ \qquad
+ \psi_s(y)=2p\,s^{-\vdim{}}\left(1-\frac{|y-y_0|^2}{s^2}\right)_+^{p-1}.
+\]
+In this paragraph only, define
+\[
+ \mathcal H=\int\psi_s\,\ud\nu,
+ \quad \mathcal A=s^2\int\phi_s\,\ud\xi,
+ \quad \mathcal D=s^2\int\phi_s\,\ud d,
+ \quad \mathcal R=\int\psi_s\,\ud\beta[y-y_0,y-y_0].
+\]
+Dots denote differentiation in $\log s$.  Stationarity gives
+\begin{equation}
+ \label{eq:ce:limitidentities}
+ \dot{\mathcal A}=2\mathcal A-\mathcal D+\mathcal R,
+ \qquad \dot{\mathcal H}=2\mathcal D,
+ \qquad \mathcal R\mathcal H\ge\mathcal D^2,
+ \qquad 2\mathcal A\le\mathcal D.
+\end{equation}
+Here are the identities before the limit.  The horizontal test
+$(y-y_0)\phi_s$ gives the first equation.  The normal test $z\phi_s$
+identifies $s^2\int\phi_s e/a^2\,\ud\mu$ with
+\[
+ \int\psi_s\,\frac{z\bullet P_{vh}(y-y_0)}{a^2}\,\ud\mu+\epsilon_i,\qquad \lim_{i\to\infty}\epsilon_i=0.
+\]
+The horizontal test $(y-y_0)\psi_s|z|^2/a^2$ gives twice this flux
+for the derivative of the height integral.  Terms containing both
+tilt and $|z|^2/a^2$ have mass at most $Ca^2$. For the geometric errors use the
+same ambient dilation $\lambda_0$ as for~\eqref{eq:ce:limitsign}.
+The scaled chart radius and the physical height give
+$\gamma\le C\lambda_0\ell$, while
+$a^{-2}\tau(B_{70})\le C$. Thus the horizontal error in the first
+identity tends to zero by~\ref{lt:gaussian}. For a fixed $s>0$
+the compact radial tests have bounded derivatives. In the
+height-multiplied test $\|\uD(|z|^2/a^2)\|\le C/a$ on the support.
+By~\ref{lt:heighttests} its derivative error is bounded by
+$C\gamma a^{-1}\int(\sqrt e+\sqrt\lambda)\,\ud\mu\le C_1\gamma$.
+The part with undifferentiated multiplier is bounded by $C$ times
+the ordinary horizontal error and the coordinate volume term
+$Cl\int |z|^2/a^2\,\ud\mu$. The normal test with linear displacement
+has the bounds of~\ref{lt:heighttests} with $|v|\le Ca$,
+$\|\uD v\|\le1$ and $H_{S'}=0$. After division by $a^2$ their
+sum is bounded by $C(l+\gamma)$. All these bounds tend to zero
+on each fixed interior ball.
+Finally $P_{hv}\circ P_{vh}=B-B^2\le B$ and Cauchy--Schwarz bound the square
+of the flux by the product defining $\mathcal R\mathcal H$.
+The last inequality is \eqref{eq:ce:limitsign}.
+
+Suppose there is a positive first radius $s_0$ at which this height
+becomes nonzero.  Put $t=\log s$, $t_0=\log s_0$, and choose a fixed
+$t_1>t_0$ with all the balls strictly interior.  On $(t_0,t_1]$ put
+$P=\mathcal A/\mathcal H$ and $\mathsf{N}=\mathcal D/\mathcal H$.  Then
+\begin{equation}
+ \label{eq:ce:limitfrequency}
+ \mathsf{N}\ge0,\qquad 2P\le \mathsf{N},\qquad
+ \dot P\ge 2P-\mathsf{N}+\mathsf{N}^2-2\mathsf{N}P.
+\end{equation}
+For $P\ge1$ the last expression is nonnegative on $\mathsf{N}\ge2P$.
+Consequently $P(t)\le\max(1,P(t_1))$ going inward.
+On the zero-height core, the second identity in
+\eqref{eq:ce:limitidentities}, applied also to smaller balls and other
+centres, gives $d=0$.  To pass the total-variation estimate of
+\ref{lt:scalar} to this core, reuse the auxiliary physical dilation
+$\lambda_0=m_0^\sigma$ above: it leaves normalised $M,D$ unchanged
+and makes $a^{-2}\Lambda\to0$.  For a ball $B$ with $3B$ compactly
+inside the core, take $\chi\in C_c(3B)$ equal to one on $2B$.
+For every $\zeta\in C_c(B)$ with $|\zeta|\le1$, that estimate gives
+\[
+ |\xi(\zeta)|
+ \le C\lim_i\int\chi\,a_i^{-2}(D_i+\Lambda_i)
+ =C\int\chi\,\ud d=0.
+\]
+Hence $\xi=0$ in the core, without a boundary-continuity
+assumption on the limiting measures.  The compact kernels converge
+uniformly as $t\downarrow t_0$ and vanish on the boundary of the
+core, so $\mathcal A(t)\to0$ even if $\xi$ charges that
+boundary.  Moreover
+\[
+ (e^{-2t}\mathcal A)^{\displaystyle\cdot}
+ =e^{-2t}(\mathcal R-\mathcal D)
+ \ge-\tfrac14e^{-2t}\mathcal H,
+\]
+because $\mathsf{N}^2-\mathsf{N}\ge-1/4$.  The function $\mathcal H$ is nondecreasing.
+Integrating from $t_0$ therefore gives the explicit lower bound
+\[
+ P(t)\ge-\frac{e^{2(t-t_0)}-1}{8}.
+\]
+With $P$ bounded on this finite interval,
+\eqref{eq:ce:limitfrequency} implies $\dot P\ge \mathsf{N}^2/2-C$.
+Integration gives a uniform bound for
+$\int_{t_0+\epsilon}^{t_1}\mathsf{N}^2\,\ud t$.  Cauchy--Schwarz and
+$(\log\mathcal H)^{\displaystyle\cdot}=2\mathsf{N}$ now preclude
+$\mathcal H(t)\to0$ at $t_0$, a contradiction.  If $\nu$ vanished
+in an open ball but were nonzero elsewhere in the connected interior
+disk, choose a point of the zero set sufficiently close to its boundary.
+Its distance to $\spt\nu$ is positive and smaller than the available
+interior radius, producing precisely the excluded $s_0$.
+
+We next prove convergence of the first moments in measure.  Fix a constant unit normal vector $w$ in the limiting
+normal frame. Put $U_w=\pi_\#((z\bullet w)\mu/a)$ using the height
+coordinates of that frame. For every constant unit horizontal vector
+$h$, the horizontal height test gives a signed measure $f_{w,h}$
+and a horizontal vector measure $E_{w,h}$ such that
+\begin{equation}\label{eq:ce:momentcompact}
+ \partial_h U_w=f_{w,h}+\operatorname{div} E_{w,h},\qquad
+ \|f_{w,h}\|(B)\le C_B,\qquad
+ \lim_{i\to\infty}\|E_{w,h}\|(B)=0
+\end{equation}
+on each fixed interior ball $B$, along the sequence indexed by $i$.
+For a plane the two measures are the images under $\pi$ of
+$(w\bullet P_{vh}h)\mu/a$ and $((z\bullet w)/a)B(h)\mu$.
+Cauchy--Schwarz and the tilt bound give variation at most $C_B$
+for the first and $C_Ba^2$ for the second. On a curved graph use the
+horizontal test associated to $Y/a_l$ in~\ref{lt:new-chart-volume}
+to obtain coordinate divergence. Its derivative contains a principal
+term acting on $\uD Y$ and a term with the derivative of the
+coefficient acting on $Y$. The latter contributes to $f_{w,h}$.
+In the principal term each deviation from the identity is multiplied
+by tilt or by a coefficient tending uniformly to zero. Since
+$|z|/a\le C$ and the local masses are bounded, these terms give
+vector measures tending to zero in variation. The connection term
+in~\ref{lt:heighttests} multiplied by $a^{-1}$ is bounded in
+variation by $C\gamma a^{-1}\int(\sqrt e+\sqrt\lambda)\,\ud\mu$.
+This proves~\eqref{eq:ce:momentcompact} for the changing frames.
+
+Apply $\partial_h$ in~\eqref{eq:ce:momentcompact}, sum over an orthonormal horizontal basis and solve on a smaller
+ball by a cut-off Newtonian potential.  First derivatives of the
+Newtonian kernel convolved with bounded measures form a precompact
+family in local $L^1$: their local kernels are integrable and have a
+uniform $L^1$ translation modulus.  The second-derivative potential
+of each component of $E_{w,h}$ tends to zero in measure by the weak $(1,1)$ estimate proved
+in \ref{lt:potential}.  The remaining harmonic
+distributions are compact on interior balls by their bounded negative
+norms.  Thus $U$ is precompact locally in measure after replacing it
+by its projection-count density.  This replacement is legitimate:
+the area formula and the Jacobian estimate give
+\[
+ \left\|U-\left(\sum_{X\in\pi^{-1}(y)}
+                  \theta(X)z(X)/a\right)\ud\operatorname{vol}_S(y)\right\|
+       \longrightarrow0.
+\]
+One can make the potential argument for functions throughout by
+mollifying with a radius chosen separately for each member of the
+sequence so that the count density changes by at most $1/i$ in $L^1$ at index $i$.
+The above small total-variation difference still tends to zero after
+mollification.  The densities are uniformly integrable, since
+$|z|/a\le C$ and their total counts converge to $Q$ in local $L^1$.  Finally \ref{ce:fit}\eqref{eq:ce:moment} says that their distributional
+limit is zero.  Precompactness in measure and uniform integrability
+therefore show that the normalised count first moment tends to zero
+in measure (indeed in local $L^1$).
+
+On each fixed subball, the limiting second moment is positive.
+Fibres of total count different from $Q$ have vanishing count mass by
+\ref{lt:scalar}; points with tilt exceeding a number tending slowly
+to zero have vanishing mass by \ref{ce:fit}\eqref{eq:ce:fitenergy}.  Discard both.
+On a remaining fibre list its $Q$ normalised heights with repetitions
+as $w_1,\ldots,w_Q$, and set $\bar w=Q^{-1}\sum_iw_i$.  The identity
+\[
+ \sum_{i=1}^Q|w_i|^2
+   =\sum_{i=1}^Q|w_i-\bar w|^2+Q|\bar w|^2
+\]
+and $|w_i|\le C$ show that a positive amount of the second moment
+is variance.  Hence a subset of fixed positive base volume has
+variance bounded below, and therefore has two heights separated by
+a fixed positive amount.  Their distinct spatial entries each have
+multiplicity less than $Q$.  Restoring lengths gives the asserted
+separation.  For $Q=1$ the variance is identically zero, so failure
+is impossible.  If uniform constants for the prescribed comparable
+subballs failed, their centres and radii would have a convergent
+subsequence in the compact permitted range; the preceding argument
+on an interior subball of its limit gives the same contradiction.
+\end{proof}

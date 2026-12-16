@@ -1,0 +1,52 @@
+%% key: MK2.DerivativeOnSubsets :: mk2_derivative_on_subset
+%% item: Definition 3.4
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_derivative_on_subset@}
+    reads as follows, for every field of real numbers \rc{R} and every vector space~$Y$ over~$\R$
+    with a~norm $|\cdot|$. Suppose $S \subseteq \R$ and $g : \R \to Y$, and let $\gamma = g|S$.
+    Then $\gamma'$ is the partial function of~$\R$ into~$Y$ such that $\gamma'(a) = v$ if and
+    only if $a \in \Clos S$, every linear subspace of~$\R$ containing $\Tan(S,a)$ equals~$\R$, and
+    there are an~open subset~$U$ of~$\R$, a~function $\beta : \R \to Y$ and $D \in \Hom(\R,Y)$
+    such that
+    \begin{displaymath}
+        a \in U \,, \quad \uD (\beta|U)(a) = D \,, \quad \beta(x) = g(x) \quad \text{for $x \in S
+        \cap U$} \,, \quad D(1) = v \,.
+    \end{displaymath}
+    Here $\Tan(S,a)$ is the tangent cone of~\cite[3.1.21]{Federer1969}, $\Clos S$ is the closure
+    of~$S$ in~$\R$, and $\uD (\beta|U)(a)$ is the differential of~\cite[3.1.1]{Federer1969}, so
+    that $D(1) = \beta'(a)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[3.4]{Kolasinski2026hor} defines $\gamma'$ for $S \subseteq \R$, a~normed
+    space~$Y$ and $\gamma : S \to Y$, with domain the set of $a \in \Clos S$ such that the linear
+    span of $\Tan(S,a)$ is~$\R$ and $\gamma|(S \cap U) = \beta|(S \cap U)$ for some open
+    neighbourhood~$U$ of~$a$ and some $\beta : U \to Y$ differentiable at~$a$, and with value
+    $\beta'(a)$. The Rocq definition differs from it in the following respects.
+
+    The condition that the linear span of $\Tan(S,a)$ equals~$\R$ is stated as the condition that
+    every linear subspace containing $\Tan(S,a)$ is~$\R$ (`mk2_scalar_tangent_spans`); the two are
+    equivalent, the span being the least such subspace. The value $\beta'(a)$ is $\uD
+    (\beta|U)(a)(1)$.
+
+    The independence of $\beta'(a)$ from the choice of~$U$ and~$\beta$, implicit in the manuscript
+    and justified by the reference to~\cite[3.1.22]{Federer1969} in~\cite[3.5]{Kolasinski2026hor},
+    is the lemma~\ref{@mk2_derivative_on_subset_unique@}, without which the partial function could
+    not be formed.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The function~$\gamma$ on~$S$ is given by a~total function~$g$ on~$\R$; the definition uses
+    only the values of~$g$ on~$S$, and $\gamma'$ depends only on $g|S$. The function~$\beta$ is
+    a~total function on~$\R$, and its differential is taken relative to~$U$: only its values
+    on~$U$ near~$a$ matter. The derivative $\gamma'$ is a~partial function
+    (`partial_function`), given by its graph `mk2_derivative_on_subset_graph`.
+
+    The space~$Y$ is a~module over~$\R$ (`lmodType`) with a~function $|\cdot|$ certified to be
+    a~norm; completeness is not required. The certificate is a~parameter of the definition, since
+    it is used in the proof of single valuedness. The intervals of the later items are of the
+    form $\{ t : a \le t \le b \}$ with $a < b$; at their points, including the end points, the
+    tangent cone spans~$\R$.
+\end{miniremark}

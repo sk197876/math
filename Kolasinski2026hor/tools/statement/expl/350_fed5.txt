@@ -1,0 +1,2110 @@
+
+@@ ctx Federer.Federer5215Final :: 1
+> Section Federer5215Final.
+The section~\rc{Federer5215Final} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+
+@@ Federer.Federer5215Final :: federer_5_2_15
+> Theorem federer_5_2_15 :
+The regularity theorem~\cite[5.2.15]{Federer1969} for weak solutions of the Euler--Lagrange system
+of a~nonparametric integrand: under the hypotheses (1)--(6), the solution~$f$ satisfies~(7), and
+there are maps~$\Omega_s$ satisfying (8)--(10). The statement is the proposition
+`federer_5_2_15_statement` of~\ref{@federer_5_2_15_statement@}.
+
+> (0 < m)%N ->
+The hypothesis states $0 < m$. Federer assumes $0 < m < n$; here $k$ takes the place of $n - m$
+and may be any natural number.
+
+> federer_5_2_15_statement R m k.
+The conclusion is `federer_5_2_15_statement` for the field~`R` and the dimensions $m$ and~$k$:
+the theorem of~\cite[5.2.15]{Federer1969} for $f : U \to \R^k$ with $U \subseteq \R^m$, as
+formulated in~\ref{@federer_5_2_15_statement@}, with the Hölder condition on $\uD^{q-p}
+\Omega_s$ omitted.
+
+@@ Federer.EllipticInnerTwoForm :: elliptic_inner_two_form_exists
+> Theorem elliptic_inner_two_form_exists
+An~inner product~$B$ on a~vector space~$V$ is represented by a~symmetric bilinear form of
+norm at most~$1$. This is used for the inner-product term in the coefficient
+of~\cite[5.2.3, p.~536]{Federer1969}; the bound on the norm is Cauchy's
+inequality~\cite[1.7.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~real number to every pair of members of~$V$.
+
+> (hB : is_inner_product B) :
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> exists A : S_m V R^o 2,
+The conclusion asserts the existence of a~member~$A$ of $\bigodot^2(V,\R)$, the symmetric
+bilinear forms on~$V$ of~\cite[1.10.1]{Federer1969}, given by `S_m`; \rc{R\^{}o} is~`R` as
+a~vector space over itself.
+
+> (forall x y, elliptic_form_value A x y=B x y) /\
+The form~$A$ satisfies $A(x,y) = B(x,y)$ for $x, y \in V$; here `elliptic_form_value A x y` is the
+value $A(x,y)$.
+
+> (symmetric_operator_norm (inner_norm_real_norm hB).1 (fun z : R^o => (`|z|)%R) A <= 1%:E)%E.
+The norm $\|A\|$ of~\cite[1.10.5]{Federer1969}, computed with the norm $[ x \mapsto B(x,x)^{1/2} ]$
+of~$V$ and the absolute value of~`R`, is at most~$1$. The term \rc{(inner\_norm\_real\_norm
+hB).1} is the part of the proof `inner_norm_real_norm hB` stating that the norm of~$B$ is
+a~seminorm; \rc{1\%:E} is the number~$1$ as an~extended real number, and the suffix \rc{\%E}
+reads the inequality between extended real numbers.
+
+@@ Federer.EllipticL2 :: elliptic_inner_product_field
+> Definition elliptic_inner_product_field
+The function $[ x \mapsto f(x) \bullet g(x) ]$, the integrand of the pairing $(f,g)_U$
+of~\cite[5.2.1]{Federer1969}, defined where both $f$ and~$g$ are defined.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~real number to every pair of members of~$V$; it takes the place of
+the inner product~$\bullet$.
+
+> (f g : partial_function X V) :
+The partial functions $f$ and~$g$ map subsets of~$X$ into~$V$.
+
+> partial_function X (extended_real_line R) :=
+The value is a~partial function of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> partial_function_binary_on f g setT (fun p => (B p.1 p.2)%:E).
+It is `partial_function_binary_on` for $f$, $g$, the whole of $V \times V$ (`setT`) and the
+function $[ (v,w) \mapsto B(v,w) ]$ with values read as extended real numbers: the partial function
+$[ x \mapsto B(f(x),g(x)) ]$ with domain $\dmn f \cap \dmn g$. In the lambda abstraction
+\rc{fun p => (B p.1 p.2)\%:E} the components of the pair~$p$ are \rc{p.1} and \rc{p.2}.
+
+@@ Federer.EllipticL2 :: elliptic_l2_pairing
+> Definition elliptic_l2_pairing
+The proposition that the pairing $(f,g) = \textint{}{} f(x) \bullet g(x) \ud \mu x$
+of~\cite[5.2.1]{Federer1969} exists and equals~$a$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~real number to every pair of members of~$V$; it takes the place of
+the inner product~$\bullet$.
+
+> (f g : partial_function X V)
+The partial functions $f$ and~$g$ map subsets of~$X$ into~$V$.
+
+> (a : \bar R) :=
+The candidate~$a$ is an~extended real number.
+
+> is_measure_integral mu (elliptic_inner_product_field B f g) a.
+The function $[ x \mapsto B(f(x),g(x)) ]$ of~\ref{@elliptic_inner_product_field@} is
+$\mu$~integrable with integral~$a$, in the sense of `is_measure_integral`. With
+$\mu = \LM^m \restrict U$ this is $(f,g)_U = a$.
+
+@@ Federer.EllipticL2 :: elliptic_l2_norm
+> Definition elliptic_l2_norm
+The square norm $|f| = ( \textint{}{} |f|^2 \ud \mu )^{1/2}$ of~\cite[5.2.1]{Federer1969}, the
+case $p = 2$ of $\Lpnorm{\mu}{p}{f}$ in~\cite[2.4.12]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~real number to every pair of members of~$V$.
+
+> (hB : is_inner_product B)
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> (f : partial_function X (inner_metric_space hB)) : \bar R :=
+The partial function~$f$ maps a~subset of~$X$ into~$V$, regarded as the metric space of the
+inner product~$B$ (`inner_metric_space`); the value is an~extended real number.
+
+> measure_lp_norm mu (inner_norm hB) 2%R f.
+The value is $\Lpnorm{\mu}{2}{f}$, given by `measure_lp_norm` with the norm $[ v \mapsto B(v,v)^{1/2}
+]$ of~$B$ and the exponent~$2$.
+
+@@ Federer.EllipticL2 :: elliptic_ball_l2_norm
+> Definition elliptic_ball_l2_norm
+The square norm $|f|_{b,r}$ over the open ball $\oball{b}{r}$ of~\cite[5.2.1]{Federer1969},
+written $\norm{f}{2}{b,r}$ in~\cite{Kolasinski2026hor}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (m : nat)
+The number~$m$ is a~natural number, the dimension of the domain.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (B : V -> V -> R)
+The function~$B$ assigns a~real number to every pair of members of~$V$.
+
+> (hB : is_inner_product B)
+The hypothesis `hB` states that $B$ is an~inner product.
+
+> (b : inner_metric_space (@euclidean_inner_productP R m))
+The centre~$b$ is a~point of~$\R^m$, regarded as a~metric space with the Euclidean distance.
+
+> (r : R)
+The radius~$r$ is a~real number.
+
+> (f : partial_function (inner_metric_space (@euclidean_inner_productP R m))
+> (inner_metric_space hB)) : \bar R :=
+The partial function~$f$ maps a~subset of~$\R^m$ into~$V$ with the metric of~$B$; the value is
+an~extended real number.
+
+> elliptic_l2_norm (measure_restrict (@euclidean_lebesgue_measure R m)
+> (metric_open_ball b r)) f.
+The value is the square norm `elliptic_l2_norm` of~$f$ with respect to the measure $\LM^m
+\restrict \oball{b}{r}$, given by `measure_restrict`, `euclidean_lebesgue_measure` and
+`metric_open_ball`.
+
+@@ Federer.EllipticSymbolOperator :: elliptic_coefficient
+> Definition elliptic_coefficient
+The coefficient $Y_{i,j;k,l} = Y(X_i \cdot v_j, X_k \cdot v_l)$ of~\cite[5.2.11, p.~547]{Federer1969},
+with~$A$ in place of~$Y$. Here $X_i \cdot v_j$ is the rank one map $[ x \mapsto X_i(x) v_j ]$,
+where $X_i(x) = x \bullet e_i$ is the coordinate function.
+
+> (i : 'I_m)
+The index~$i$ is a~member of `'I_m`, a~natural number below~$m$, and numbers a~coordinate
+of~$\R^m$.
+
+> (j : 'I_k)
+The index~$j$ is a~member of `'I_k` and numbers a~coordinate of~$\R^k$.
+
+> (i' : 'I_m)
+The index~`i'`, in the role of Federer's~$k$, numbers a~coordinate of~$\R^m$.
+
+> (l : 'I_k) : R :=
+The index~$l$ numbers a~coordinate of~$\R^k$; the value is a~real number.
+
+> a (r1 (e i) (v j)) (r1 (e i') (v l)).
+The value is $A(X_i \cdot v_j, X_{i'} \cdot v_l)$: `r1 (e i) (v j)` is the rank one map $[ x
+\mapsto (x \bullet e_i) v_j ]$ given by `euclidean_rank_one_hom`.
+
+@@ ctx Federer.EllipticSystemForms :: 1
+> Section TwoForm.
+The section~\rc{TwoForm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+
+@@ ctx Federer.EllipticSystemForms :: 2
+> End TwoForm.
+The section~\rc{TwoForm} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section EllipticSystem.
+The section~\rc{EllipticSystem} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables m k : nat.
+The numbers $m$ and~$k$ are natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^m$ is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation mu := (@euclidean_lebesgue_measure R m).
+The abbreviation~$\mu$ stands for the Lebesgue measure $\LM^m$.
+
+
+@@ Federer.EllipticSystemForms :: elliptic_form_value
+> Definition elliptic_form_value
+The value $A(v,w) = \langle v \odot w, A \rangle$ of a~symmetric bilinear form~$A$, as
+in~\cite[5.2.3, p.~534]{Federer1969}. The field~`R` and the vector space~`V` are fixed by the
+section.
+
+> (A : S_m V R^o 2)
+The argument~$A$ is a~member of $\bigodot^2(V,\R)$, given by `S_m`.
+
+> (v w : V) : R :=
+The vectors $v$ and~$w$ belong to~`V`; the value is a~real number.
+
+> A [tuple v; w].
+The value is~$A$ applied to the pair $(v,w)$, given as the tuple \rc{[tuple v; w]}.
+
+@@ Federer.EllipticSystemForms :: is_elliptic_system_test
+> Definition is_elliptic_system_test
+The proposition that $\theta$ belongs to $\dspace{U}{\R^k}$, the space of the functions of class~$\infty$
+with compact support in~$U$ of~\cite[4.1.1]{Federer1969}, the test functions
+of~\cite[5.2.3, p.~534]{Federer1969}.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (theta : X -> Y) :=
+The function~$\theta$ maps~$\R^m$ into~$\R^k$.
+
+> norm_class_all_orders GX GY U theta /\
+The function~$\theta$ is of class~$\infty$ on~$U$, by `norm_class_all_orders`, with the
+Euclidean norms of $\R^m$ and~$\R^k$.
+
+> exists K : set X,
+> compact [set x : T | K x] /\ K `<=` U /\
+> forall x, ~ K x -> theta x = 0.
+There is a~set~$K$ which is compact in~$\R^m$ with the Euclidean metric, contained in~$U$, and
+such that $\theta(x) = 0$ for $x \in \R^m \without K$. Hence $\spt \theta$ is a~compact subset
+of~$U$.
+
+@@ Federer.EllipticSystemForms :: is_elliptic_energy
+> Definition is_elliptic_energy
+The proposition that
+\begin{displaymath}
+    \textint{U}{} \langle \eta(x) \odot \zeta(x), A(x) \rangle \ud \LM^m x = b \,,
+\end{displaymath}
+the signed integral of~\cite[5.2.3, p.~534]{Federer1969} with $\eta = \uD \theta$ and $\zeta =
+\uD \chi$ for test functions $\theta$ and~$\chi$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (eta zeta : X -> H)
+The functions $\eta$ and~$\zeta$ map~$\R^m$ into $\Hom(\R^m,\R^k)$.
+
+> (b : R) :=
+The value~$b$ is a~real number.
+
+> is_measure_subset_integral mu [set x : T | U x]
+> (real_total_integrand
+> (fun x : T => elliptic_form_value (A x) (eta x) (zeta x))) b%:E.
+The function $[ x \mapsto A(x)(\eta(x),\zeta(x)) ]$ has the integral \rc{b\%:E}, that is $b$, over~$U$
+with respect to~$\LM^m$, by `is_measure_subset_integral` and `real_total_integrand`. In
+particular it is $\LM^m \restrict U$ summable.
+
+@@ Federer.EllipticSystemForms :: is_elliptic_gradient_square
+> Definition is_elliptic_gradient_square
+The proposition that $\textint{U}{} |\eta(x)|^2 \ud \LM^m x = s$, where $|\cdot|$ is the norm
+of the inner product of $\Hom(\R^m,\R^k)$ of~\cite[1.7.9]{Federer1969}. For $\eta = \uD \theta$
+this is $|\uD \theta|_U^2$ of~\cite[5.2.3, p.~534]{Federer1969}.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (eta : X -> H)
+The function~$\eta$ maps~$\R^m$ into $\Hom(\R^m,\R^k)$.
+
+> (s : R) :=
+The value~$s$ is a~real number.
+
+> is_measure_subset_integral mu [set x : T | U x]
+> (real_total_integrand
+> (fun x : T => (inner_norm hH (eta x)) ^+ 2)) s%:E.
+The function $[ x \mapsto |\eta(x)|^2 ]$ has the integral~$s$ over~$U$ with respect to~$\LM^m$;
+`inner_norm hH` is the norm of the inner product of $\Hom(\R^m,\R^k)$.
+
+@@ Federer.EllipticSystemForms :: is_strong_ellipticity_bound
+> Definition is_strong_ellipticity_bound
+The proposition that $c$ is an~ellipticity bound of the form~$A$, as
+in~\cite[5.2.3, p.~534]{Federer1969}.
+
+> (A : S_m H R^o 2)
+The form~$A$ is a~member of $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (c : R) :=
+The number~$c$ is real.
+
+> 0 < c /\
+First, $c > 0$.
+
+> forall theta, is_elliptic_system_test setT theta ->
+Second, for every $\theta \in \dspace{\R^m}{\R^k}$, in the sense
+of~\ref{@is_elliptic_system_test@} with $U = \R^m$ (`setT`),
+
+> let D := @current_map_differential R m k setT theta in
+writing $D$ for the differential $\uD \theta$, given by `current_map_differential` relative
+to~$\R^m$,
+
+> exists b s,
+> is_elliptic_energy setT (fun _ => A) D D b /\
+> is_elliptic_gradient_square setT D s /\ c * s <= b.
+there are real numbers $b$ and~$s$ with
+\begin{displaymath}
+    b = \textint{}{} \langle \uD \theta \odot \uD \theta, A \rangle \ud \LM^m \,, \quad
+    s = \textint{}{} |\uD \theta|^2 \ud \LM^m \,, \quad
+    c s \le b \,.
+\end{displaymath}
+Here the constant field $[ x \mapsto A ]$ is the argument of `is_elliptic_energy`.
+
+@@ Federer.EllipticSystemForms :: is_strongly_elliptic_form
+> Definition is_strongly_elliptic_form
+The proposition that the form~$A$ is strongly elliptic~\cite[5.2.3, p.~534]{Federer1969}.
+
+> (A : S_m H R^o 2) :=
+The form~$A$ is a~member of $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> exists c, is_strong_ellipticity_bound A c.
+Some real number~$c$ is an~ellipticity bound of~$A$ in the sense of
+`is_strong_ellipticity_bound`.
+
+@@ ctx Federer.EuclideanEndomorphismAlgebra :: 1
+> Section EuclideanEndomorphisms.
+The section~\rc{EuclideanEndomorphisms} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation I := (hom_of_linear (linear_id X)).
+The abbreviation~`I` stands for the identity map of~`X`, given by `linear_id`, as a~member of
+$\Hom(X,X)$ by `hom_of_linear`.
+
+
+@@ Federer.EuclideanEndomorphismAlgebra :: euclidean_endomorphism_comp_bilinear
+> Lemma euclidean_endomorphism_comp_bilinear : bilinear (@hom_comp R X X X).
+Composition $[ (\phi,\chi) \mapsto \phi \circ \chi ]$ of endomorphisms of~$\R^n$, given by
+`hom_comp`, is bilinear. This lemma supports~\cite[5.4.11, p.~633]{Federer1969}, where the powers
+of an~endomorphism enter the exponential series.
+
+@@ Federer.EuclideanEndomorphismAlgebra :: euclidean_endomorphism_comp_associative
+> Lemma euclidean_endomorphism_comp_associative : associative (@hom_comp R X X X).
+Composition of endomorphisms of~$\R^n$ is associative. This lemma
+supports~\cite[5.4.11, p.~633]{Federer1969}.
+
+@@ Federer.EuclideanEndomorphismAlgebra :: euclidean_endomorphism_comp_left_id
+> Lemma euclidean_endomorphism_comp_left_id : left_id I (@hom_comp R X X X).
+The identity map~`I` is a~left unit for composition: $\mathrm{I} \circ \phi = \phi$ for every
+endomorphism~$\phi$ of~$\R^n$. It gives the zeroth power in~\cite[5.4.11, p.~633]{Federer1969}.
+
+@@ Federer.EuclideanEndomorphismAlgebra :: euclidean_endomorphism_comp_right_id
+> Lemma euclidean_endomorphism_comp_right_id : right_id I (@hom_comp R X X X).
+The identity map~`I` is a~right unit for composition: $\phi \circ \mathrm{I} = \phi$ for every
+endomorphism~$\phi$ of~$\R^n$.
+
+@@ Federer.EuclideanEndomorphismAlgebra :: euclidean_endomorphism_algebra
+> Definition euclidean_endomorphism_algebra : algebra R :=
+> @Algebra R H (@hom_comp R X X X) I euclidean_endomorphism_comp_bilinear
+> euclidean_endomorphism_comp_associative euclidean_endomorphism_comp_left_id
+> euclidean_endomorphism_comp_right_id.
+The algebra $\Hom(\R^n,\R^n)$ of the endomorphisms of~$\R^n$, with composition as multiplication
+and the identity as unit, in which the powers of an~endomorphism
+of~\cite[5.4.11, p.~633]{Federer1969} are formed. The constructor `Algebra` of the record `algebra`
+receives the space~`H`, the multiplication `hom_comp`, the unit~`I` and the four preceding lemmas.
+
+@@ ctx Federer.FrozenSystemStatements :: 1
+> Section FrozenSystemStatements.
+The section~\rc{FrozenSystemStatements} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation GH := (inner_norm_real_norm hH).
+The abbreviation `GH` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hH` is a~norm.
+
+> Local Notation NS := (fun a : R^o => `|a|).
+The abbreviation `NS` stands for the absolute value $[ a \mapsto |a| ]$, the norm of~`R` regarded as
+a~vector space over itself (\rc{R\^{}o}).
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+
+@@ Federer.FrozenSystemStatements :: elliptic_coefficient_holder_bound
+> Definition elliptic_coefficient_holder_bound
+The proposition that a~field~$A$ of symmetric bilinear forms satisfies on~$S$ a~Hölder condition
+with exponent~$\delta$ and constant~$h$, as in~\cite[5.2.1, p.~532]{Federer1969}; the forms are
+measured by the norm $\|\cdot\|$ of~\cite[1.10.5]{Federer1969}, as in the hypothesis $R^\delta
+\hoelder{\delta}{A} \le \varepsilon$ of~\cite[5.2.14]{Federer1969}.
+
+> (S : set T)
+The set~$S$ is a~subset of~$\R^m$ with the Euclidean metric.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (delta h : R) :=
+The exponent~$\delta$ and the constant~$h$ are real numbers.
+
+> 0 <= h /\ forall x y : T, S x -> S y ->
+> (symmetric_operator_norm GH.1 NS (A x - A y)%R <=
+> (h * real_power (mdist x y) delta)%:E)%E.
+The constant is nonnegative, and
+\begin{displaymath}
+    \| A(x) - A(y) \| \le h |x - y|^\delta
+    \quad \text{for $x, y \in S$} \,.
+\end{displaymath}
+Here $\|\cdot\|$ is `symmetric_operator_norm`, computed with the norm of $\Hom(\R^m,\R^k)$, whose
+seminorm part is \rc{GH.1}, and the absolute value~`NS`; `mdist x y` is the distance $|x - y|$,
+and `real_power` gives the power with exponent~$\delta$.
+
+@@ ctx Federer.HoQualitative :: 1
+> Section HoQualitative.
+The section~\rc{HoQualitative} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^m$, the norm of the inner product
+certified by~`hX`, given by `inner_norm`.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation Bo := (@metric_open_ball R T).
+The abbreviation `Bo a r` stands for the open ball $\oball{a}{r}$.
+
+
+@@ Federer.HoQualitative :: ho_open_ball_interior
+> Lemma ho_open_ball_interior
+Every point of an~open ball is an~interior point of the ball~\cite[3.1.1]{Federer1969}, in the
+sense of `norm_domain_interior` for the Euclidean norm of~$\R^m$.
+
+> (b : T)
+The centre~$b$ is a~point of~$\R^m$ with the Euclidean metric.
+
+> (r : R)
+The radius~$r$ is a~real number.
+
+> (y : X) :
+The point~$y$ belongs to~$\R^m$.
+
+> Bo b r y ->
+The hypothesis states $y \in \oball{b}{r}$.
+
+> norm_domain_interior NX (Bo b r) y.
+The conclusion states that some ball $\{ y + h : |h| < s \}$ with $s > 0$ is contained in
+$\oball{b}{r}$.
+
+@@ ctx Federer.HoStatement :: 1
+> Section HoScaledNorm.
+The section~\rc{HoScaledNorm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (T W : metricType R) (N : W -> R).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp; $T$ and~$W$ are metric
+spaces with distances in~`R`, and the function~$N$ maps~$W$ into~`R`, in the role of the norm of
+the values.
+
+
+@@ ctx Federer.HoStatement :: 2
+> End HoScaledNorm.
+The section~\rc{HoScaledNorm} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section HoStatement.
+The section~\rc{HoStatement} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^m$, the norm of the inner product
+certified by~`hX`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hY).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hY`, given by `inner_norm`.
+
+> Local Notation NH := (inner_norm hH).
+The abbreviation `NH` stands for the norm $|A| = (A \bullet A)^{1/2}$ of the inner product
+certified by~`hH`, given by `inner_norm`.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^m$ is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation GH := (inner_norm_real_norm hH).
+The abbreviation `GH` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hH` is a~norm.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation NT := (real_norm_metric_space GX).
+The abbreviation `NT` stands for the vector space of the norm certified by~`GX`, regarded as
+a~metric space with the distance of that norm, given by `real_norm_metric_space`.
+
+> Local Notation TH := (inner_metric_space hH).
+The abbreviation `TH` stands for the vector space of the inner product certified by~`hH`, regarded
+as a~metric space with the distance $|A - B|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation hXY := (product_inner_productP hX hY).
+The abbreviation `hXY` stands for the proof that the product inner product on $X \times Y$ is an~inner
+product.
+
+> Local Notation hP := (product_inner_productP hXY hH).
+The abbreviation `hP` stands for the proof that the product inner product on~$P$ is an~inner
+product.
+
+> Local Notation P := ((X * Y) * H)%type.
+The abbreviation~$P$ stands for the product $(X \times Y) \times H$.
+
+> Local Notation NP := (inner_norm hP).
+The abbreviation `NP` stands for the norm of the inner product certified by~`hP`, given by
+`inner_norm`.
+
+> Local Notation GP := (inner_norm_real_norm hP).
+The abbreviation `GP` stands for the proof that the norm of~`hP` is a~norm.
+
+> Local Notation NS := (fun t : R^o => `|t|).
+The abbreviation `NS` stands for the absolute value $[ t \mapsto |t| ]$, the norm of the real line.
+
+> Local Notation GS := (@scalar_absolute_value_norm R).
+The abbreviation `GS` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation ZNG :=
+> (fun j => @ContinuousMultilinear.norm R j P R^o NP NS GP GS).
+The abbreviation `ZNG j` stands for the norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} on the
+space of the continuous $j$~linear maps of~$P$ into~$\R$, computed with the norm~`NP` of~$P$ and
+the absolute value; it is the function `norm` of the sealed module `ContinuousMultilinear`.
+
+> Local Notation ZNY :=
+> (fun j => @ContinuousMultilinear.norm R j X Y NX NY GX GY).
+The abbreviation `ZNY j` stands for the norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} on the
+space of the continuous $j$~linear maps of~`X` into~`Y`, computed with the norms `NX` and~`NY`;
+it is the function `norm` of the sealed module `ContinuousMultilinear`.
+
+> Local Notation hZY :=
+> (fun j => @ContinuousMultilinear.laws R j X Y NX NY GX GY).
+The abbreviation `hZY j` stands for the law `laws` of the sealed module `ContinuousMultilinear`
+for the continuous $j$~linear maps of~`X` into~`Y`: the evaluation and the norm satisfy
+`is_continuous_multilinear_space`.
+
+> Local Notation D := (@current_map_differential R m k).
+The abbreviation `D V u` stands for the differential of~$u$ on the open set~$V$, extended to
+a~total function on~$\R^m$.
+
+> Local Notation B := (@metric_closed_ball R T).
+The abbreviation `B a r` stands for the closed ball $\cball{a}{r}$.
+
+> Local Notation Bo := (@metric_open_ball R T).
+The abbreviation `Bo a r` stands for the open ball $\oball{a}{r}$.
+
+> Local Notation r1 := (@euclidean_rank_one_hom R m k).
+The abbreviation `r1` stands for the rank one maps $\omega \cdot y$, `r1 v y` being $[ x \mapsto (x
+\bullet v) y ]$.
+
+
+@@ Federer.HoStatement :: ho_scaled_norm
+> Definition ho_scaled_norm
+The quantity
+\begin{displaymath}
+    \sup \{ |v(x)| : x \in K \} + t^\delta \hoelder{\delta}{v|K}
+\end{displaymath}
+of~\cite[6.22]{Kolasinski2026hor}, where $\hoelder{\delta}{\cdot}$ is the Hölder constant
+of~\cite[5.2.1]{Federer1969}. With $K = \cball{b}{r}$ it is $\hnorm{\delta}{v}{b,r}{t}$. The
+metric spaces $T$ and~$W$ and the function~$N$, in the role of $|\cdot|$, are fixed by the
+section.
+
+> (v : T -> W)
+The function~$v$ maps~$T$ into~$W$.
+
+> (K : set T)
+The set~$K$ is a~subset of~$T$.
+
+> (t delta : R) : \bar R :=
+The numbers $t$ and~$\delta$ are real; the value is an~extended real number.
+
+> (ereal_sup [set (N (v x))%:E | x in K] +
+> (real_power t delta)%:E * holder_constant K v delta)%E.
+The value is the sum of the supremum `ereal_sup` of the numbers $N(v(x))$ for $x \in K$ and of
+the product of $t^\delta$, given by `real_power`, with the Hölder constant $\hoelder{\delta}{v|K}$,
+given by `holder_constant`. The sum and the product are those of the extended real numbers; for
+$K = \varnothing$ the supremum is $-\infty$.
+
+@@ Federer.HoStatement :: ho_jet_metric
+> Definition ho_jet_metric
+The space of the continuous $j$~linear maps of~$\R^m$ into~$\R^k$ with the metric of the
+norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969}, in which the values of $\uD^j f$ lie; it serves
+for $\hoelder{\delta}{\uD^j f}$ in~\cite[6.22]{Kolasinski2026hor}.
+
+> (j : nat) : metricType R :=
+The degree~$j$ is a~natural number; the value is a~metric space with distances in~`R`.
+
+> real_norm_metric_space
+> (continuous_multilinear_norm_is_norm GY (hZY j)).
+It is `real_norm_metric_space` for the norm `ZNY j`, which is a~norm by
+`continuous_multilinear_norm_is_norm`.
+
+@@ Federer.HoStatement :: ho_legendre_set
+> Definition ho_legendre_set
+The proposition $A \in W(c,M)$ of~\cite[6.19]{Kolasinski2026hor}: $\ellipticity{A} > c$ and
+$\|A\| < M$.
+
+> (c M : R)
+The numbers $c$ and~$M$ are real.
+
+> (A : S_m H R^o 2) : Prop :=
+The form~$A$ is a~member of $\bigodot^2 \Hom(\R^m,\R^k)$; the value is a~proposition.
+
+> (exists c' : R, c < c' /\ forall (v : X) (y : Y),
+> c' * NX v ^+ 2 * NY y ^+ 2 <= elliptic_form_value A (r1 v y) (r1 v y)) /\
+There is a~real number $c' > c$ with
+\begin{displaymath}
+    c' |v|^2 |y|^2 \le A(r_1(v,y), r_1(v,y))
+    \quad \text{for $v \in \R^m$ and $y \in \R^k$} \,,
+\end{displaymath}
+where $r_1(v,y) = [ x \mapsto (x \bullet v) y ]$ is the rank one map `r1 v y`, and `NX` and `NY`
+are the Euclidean norms. By homogeneity this is $\ellipticity{A} > c$: the infimum
+of~\cite[6.19]{Kolasinski2026hor} over $|\xi| = 1 = |y|$ is attained. The manuscript takes $\xi
+\in \Hom(\R^m,\R)$; here $\xi = [ x \mapsto x \bullet v ]$ is represented by the vector~$v$, with
+$|\xi| = |v|$.
+
+> (symmetric_operator_norm GH.1 NS A < M%:E)%E.
+Moreover, the norm $\|A\|$ of~\cite[1.10.5]{Federer1969}, computed with the Euclidean norm of
+$\Hom(\R^m,\R^k)$ and the absolute value, is less than~$M$.
+
+@@ Federer.HoStatement :: ho_radius
+> Definition ho_radius
+The radius $\varrho_p = \varrho ( \frac{1}{2} + 2^{-p} )$ of~\cite[6.29]{Kolasinski2026hor}.
+
+> (rho : R)
+The radius~$\varrho$ is a~real number.
+
+> (p : nat) : R :=
+The index~$p$ is a~natural number; the value is real.
+
+> rho * (2^-1 + (2 ^+ p)^-1).
+The value is $\varrho ( 2^{-1} + (2^p)^{-1} )$.
+
+@@ Federer.HoStatement :: ho_lambda
+> Definition ho_lambda
+The number $\Lambda = \max \{ 1, \varrho \} \cdot \max \{ 1, \alpha_0, \ldots, \alpha_{q+1} \}$
+of~\cite[6.29]{Kolasinski2026hor}.
+
+> (rho : R)
+The radius~$\varrho$ is a~real number.
+
+> (alpha : nat -> R)
+The sequence~$\alpha$ assigns a~real number~$\alpha_p$ to every natural number~$p$.
+
+> (q : nat) : R :=
+The order~$q$ is a~natural number; the value is real.
+
+> Num.max 1 rho * \big[Num.max/1]_(p < q.+2) alpha p.
+The value is the product of $\max \{ 1, \varrho \}$ and of the maximum over $p < q + 2$ of the
+numbers~$\alpha_p$, started with~$1$: the iterated maximum \rc{\textbackslash{}big[Num.max/1]}
+of MathComp.
+
+@@ Federer.HoStatement :: ho_lambda_zero
+> Definition ho_lambda_zero
+The number $\Lambda_0 = \max \{ 1, \alpha_2, \ldots, \alpha_{q+1} \}$
+of~\cite[6.29(n)]{Kolasinski2026hor}.
+
+> (alpha : nat -> R)
+The sequence~$\alpha$ assigns a~real number~$\alpha_p$ to every natural number~$p$.
+
+> (q : nat) : R :=
+The order~$q$ is a~natural number; the value is real.
+
+> \big[Num.max/1]_(2 <= p < q.+2) alpha p.
+The value is the maximum of~$1$ and of the numbers~$\alpha_p$ with $2 \le p < q + 2$.
+
+@@ Federer.HoStatement :: ho_gamma
+> Fixpoint ho_gamma
+The numbers~$\Gamma_p$ of~\cite[6.29(m)]{Kolasinski2026hor}: $\Gamma_1 = E$ and $\Gamma_p =
+\Delta ( \Lambda (1 + \Gamma_{p-1}) )^{(p+1)^2}$ for $p \ge 2$, defined by recursion on~$p$
+(\rc{Fixpoint}).
+
+> (Delta Lambda E : R)
+The numbers $\Delta$, $\Lambda$ and~$E$ are real.
+
+> (p : nat) : R :=
+The index~$p$ is a~natural number; the value is real.
+
+> match p with
+The definition distinguishes the cases of~$p$.
+
+> | 0 => E
+For $p = 0$ the value is~$E$; the manuscript does not use~$\Gamma_0$.
+
+> | p1.+1 =>
+> match p1 with
+> | 0 => E
+> | _.+1 =>
+> Delta * (Lambda * (1 + ho_gamma Delta Lambda E p1)) ^+ (p1.+2 ^ 2)
+> end
+> end.
+For $p = p_1 + 1$ there are two cases. If $p_1 = 0$, that is $p = 1$, the value is~$E$. If $p_1
+\ge 1$, that is $p \ge 2$, the value is $\Delta ( \Lambda (1 + \Gamma_{p_1}) )^{(p_1+2)^2}$, and
+$p_1 = p - 1$ and $p_1 + 2 = p + 1$. Here \rc{\^{}+} is the power with a~natural exponent and
+\rc{\^{}} the power of natural numbers.
+
+@@ Federer.HoStatement :: ho_derivative_sum
+> Definition ho_derivative_sum
+The left side
+\begin{displaymath}
+    \textsum{p=1}{q} \varrho^{p-1} \hnorm{\delta}{\uD^p f}{b,r}{\varrho}
+\end{displaymath}
+of the estimate of~\cite[6.29(m)]{Kolasinski2026hor}, with $r = \varrho_q$ or $r = \varrho/2$;
+the differentials are those of~$f$ relative to $\oball{b}{\varrho}$.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (b : T)
+The centre~$b$ is a~point of~$\R^m$ with the Euclidean metric.
+
+> (rho r delta : R)
+The numbers $\varrho$, $r$ and~$\delta$ are real.
+
+> (q : nat) : \bar R :=
+The order~$q$ is a~natural number; the value is an~extended real number.
+
+> (\sum_(1 <= p < q.+1)
+> (rho ^+ p.-1)%:E *
+> @ho_scaled_norm R T (ho_jet_metric p) (ZNY p)
+> (regularity_jet hY (Bo b rho) f p : T -> ho_jet_metric p)
+> (B b r) rho delta)%E.
+The value is the sum over $1 \le p \le q$ of the products of $\varrho^{p-1}$ with
+`ho_scaled_norm` of $\uD^p f$ over $\cball{b}{r}$ with $t = \varrho$. Here $\uD^p f$ is
+`regularity_jet hY (Bo b rho) f p`, the $p$-th differential of~$f$ relative to
+$\oball{b}{\varrho}$ of~\ref{@regularity_jet@}, with values in the space `ho_jet_metric p`, and
+its values are measured by the norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} (`ZNY p`). The term
+\rc{p.-1} is $p - 1$.
+
+@@ Federer.HoStatement :: ho_hypotheses
+> Definition ho_hypotheses
+The hypotheses (a)--(g) of~\cite[6.29]{Kolasinski2026hor}, with the set $W(c,M)$
+of~\cite[6.19]{Kolasinski2026hor}. Hypothesis~(h) is `ho_smallness`, and $0 < \delta < 1$ is
+assumed in~\ref{@ho_statement@}.
+
+> (c M : R)
+The numbers $c$ and~$M$ are real.
+
+> (q : nat)
+The order~$q$ is a~natural number.
+
+> (V : set P)
+The set~$V$ is a~subset of $P = \R^m \times \R^k \times \Hom(\R^m,\R^k)$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$; only its values on~$V$ matter.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$; only its values on~$U$ matter.
+
+> (delta : R)
+The exponent~$\delta$ is real.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (b : T)
+The centre~$b$ is a~point of~$\R^m$.
+
+> (rho : R)
+The radius~$\varrho$ is real.
+
+> (Z : set P)
+The set~$Z$ is a~subset of~$P$.
+
+> (alpha : nat -> R) :=
+The sequence~$\alpha$ assigns a~real number~$\alpha_p$ to every natural number~$p$.
+
+> (2 <= q)%N /\
+Hypothesis~(a): $q \ge 2$.
+
+> @open (real_norm_metric_space GP) V /\ norm_class GP GS V G q.+1 /\
+Hypothesis~(b): $V$ is open in~$P$ with the metric of the norm of the product inner product, and
+$G$ is of class $q + 1$ on~$V$ (`norm_class`), with the norm of~$P$ and the absolute value.
+
+> @open NT U /\ norm_class GX GY U f 1%N /\
+Hypothesis~(c), first part: $U$ is open in~$\R^m$, and $f$ is of class~$1$ on~$U$.
+
+> (holder_constant [set x : T | U x] (D U f : T -> TH) delta < +oo)%E /\
+Hypothesis~(c), second part: $\hoelder{\delta}{\uD f} < \infty$, where $\uD f$ is the
+differential of~$f$ relative to~$U$, restricted to~$U$, with values in $\Hom(\R^m,\R^k)$ measured by
+the Euclidean norm of~\cite[1.7.9]{Federer1969}.
+
+> (forall x, U x -> V (regularity_lift U f x)) /\
+Hypothesis~(c), third part: $\psi(x) = (x, f(x), \uD f(x)) \in V$ for $x \in U$, where $\psi$ is
+`regularity_lift U f`.
+
+> (forall theta : X -> Y, is_elliptic_system_test U theta ->
+> is_measure_subset_integral (@euclidean_lebesgue_measure R m)
+> [set x : T | U x]
+> (real_total_integrand (fun x : T =>
+> regularity_first V G ((0, theta x), D U theta x)
+> (regularity_lift U f x))) 0%:E) /\
+Hypothesis~(d), the Euler--Lagrange system:
+\begin{displaymath}
+    \textint{U}{} \langle (0, \theta(x), \uD \theta(x)), \uD G(\psi(x)) \rangle \ud \LM^m x = 0
+    \quad \text{for $\theta \in \dspace{U}{\R^k}$} \,,
+\end{displaymath}
+the integral existing; the integrand is given by `regularity_first`.
+
+> (forall x, U x -> forall sigma tau : H,
+> A x [tuple sigma; tau] =
+> regularity_second V G ((0, 0), sigma) ((0, 0), tau)
+> (regularity_lift U f x)) /\
+Hypothesis~(e): $A(x)(\sigma,\tau) = \langle (0,0,\sigma) \odot (0,0,\tau), \uD^2 G(\psi(x))
+\rangle$ for $x \in U$ and $\sigma, \tau \in \Hom(\R^m,\R^k)$, by `regularity_second`.
+
+> 0 < rho /\ B b rho `<=` U /\ Z `<=` V /\
+Hypothesis~(f), first part: $0 < \varrho$, $\cball{b}{\varrho} \subseteq U$ and $Z \subseteq V$.
+
+> (forall z w : P, Z z -> Z w -> forall s : R, 0 <= s <= 1 ->
+> Z ((1 - s) *: z + s *: w)) /\
+The set~$Z$ is convex: $(1-s) z + s w \in Z$ for $z, w \in Z$ and $0 \le s \le 1$.
+
+> (forall x, B b rho x -> Z (regularity_lift U f x)) /\
+Next, $\psi[\cball{b}{\varrho}] \subseteq Z$.
+
+> (forall (p : nat) (w : P), (p <= q.+1)%N -> Z w ->
+> ZNG p (regularity_integrand_jet V G p w) <= alpha p) /\
+Next, $\| \uD^p G(w) \| \le \alpha_p$ for $p \in \{0, \ldots, q+1\}$ and $w \in Z$, with the
+norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} (`ZNG p`). The manuscript defines $\alpha_p$ as the
+supremum; here $\alpha_p$ is any upper bound, a~stronger statement.
+
+> (forall w : P, Z w -> exists Ups : S_m H R^o 2,
+> ho_legendre_set c M Ups /\ forall sigma tau : H,
+> Ups [tuple sigma; tau] =
+> regularity_second V G ((0, 0), sigma) ((0, 0), tau) w).
+Hypothesis~(g): for every $w \in Z$ there is $\Upsilon \in W(c,M)$ with $\Upsilon(\sigma,\tau) =
+\langle (0,0,\sigma) \odot (0,0,\tau), \uD^2 G(w) \rangle$ for $\sigma, \tau \in
+\Hom(\R^m,\R^k)$. The formula determines~$\Upsilon$, so this is the map $\Upsilon : Z \to W(c,M)$
+of the manuscript.
+
+@@ Federer.HoStatement :: ho_smallness
+> Definition ho_smallness
+Hypothesis~(h) of~\cite[6.29]{Kolasinski2026hor}: $\varrho^\delta \alpha_3
+\hoelder{\delta}{\psi|\cball{b}{\varrho}} \le \varepsilon$, where $\psi(x) = (x, f(x), \uD
+f(x))$.
+
+> (eps : R)
+The bound~$\varepsilon$ is real.
+
+> (V : set P)
+The set~$V$ is a~subset of~$P$; it does not occur in the value.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$, relative to which $\uD f$ is taken.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (delta : R)
+The exponent~$\delta$ is real.
+
+> (b : T)
+The centre~$b$ is a~point of~$\R^m$.
+
+> (rho : R)
+The radius~$\varrho$ is real.
+
+> (alpha : nat -> R) :=
+The sequence~$\alpha$ assigns a~real number~$\alpha_p$ to every natural number~$p$.
+
+> ((real_power rho delta * alpha 3%N)%:E *
+> holder_constant (B b rho)
+> (regularity_lift U f : T -> real_norm_metric_space GP) delta
+> <= eps%:E)%E.
+The product of the real number $\varrho^\delta \alpha_3$ with the Hölder constant
+$\hoelder{\delta}{\psi|\cball{b}{\varrho}}$ is at most~$\varepsilon$. Here $\psi$ is
+`regularity_lift U f`, with values in~$P$ measured by the norm of the product inner product
+(`real_norm_metric_space GP`); the product and the inequality are those of the extended real
+numbers.
+
+@@ Federer.HoStatement :: ho_E
+> Definition ho_E
+The number $E = \hnorm{\delta}{\uD f}{b,\varrho}{\varrho}$ of~\cite[6.29]{Kolasinski2026hor}.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$, relative to which $\uD f$ is taken.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (b : T)
+The centre~$b$ is a~point of~$\R^m$.
+
+> (rho delta : R) : \bar R :=
+The numbers $\varrho$ and~$\delta$ are real; the value is an~extended real number.
+
+> @ho_scaled_norm R T TH NH (D U f : T -> TH) (B b rho) rho delta.
+The value is `ho_scaled_norm` of $\uD f$ over $\cball{b}{\varrho}$ with $t = \varrho$, the values
+of $\uD f$ being measured by the Euclidean norm `NH` of $\Hom(\R^m,\R^k)$
+of~\cite[1.7.9]{Federer1969}. The term $p = 1$ of `ho_derivative_sum` uses instead the norm
+$\|\cdot\|$ of~\cite[3.1.11]{Federer1969}; the two norms differ at most by the factor $\min \{ m,
+k \}^{1/2}$.
+
+@@ Federer.HoStatement :: ho_conclusions
+> Definition ho_conclusions
+The conclusions (i)--(l) of~\cite[6.29]{Kolasinski2026hor}, with (l) in the form
+of~\cite[5.2.15(10)]{Federer1969}.
+
+> (q : nat)
+The order~$q$ is a~natural number.
+
+> (V : set P)
+The set~$V$ is a~subset of~$P$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (delta : R)
+The exponent~$\delta$ is real.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (b : T)
+The centre~$b$ is a~point of~$\R^m$.
+
+> (rho : R) :=
+The radius~$\varrho$ is real.
+
+> is_holder_jet_class hY (Bo b rho) f q delta /\
+Conclusion~(i): $f$ is of class~$q$ on $\oball{b}{\varrho}$, and $\hoelder{\delta}{\uD^q f|K} <
+\infty$ for every compact subset~$K$ of $\oball{b}{\varrho}$, by `is_holder_jet_class`
+of~\ref{@is_holder_jet_class@}.
+
+> exists Om : seq 'I_m -> X -> H,
+> federer_5_2_15_omega q V G (Bo b rho) f A Om.
+Conclusions (j)--(l): there is a~family $\Omega$ assigning to every finite sequence~$s$ of indices
+in $\{1, \ldots, m\}$ a~map $\Omega_s : \R^m \to \Hom(\R^m,\R^k)$ such that
+`federer_5_2_15_omega` of~\ref{@federer_5_2_15_omega@} holds with $\oball{b}{\varrho}$ in place
+of~$U$. That proposition is~\cite[5.2.15(8)--(10)]{Federer1969}. The recursion~(10) of Federer
+replaces the recursion~\cite[6.20(1)]{Kolasinski2026hor} applied with $\uD_i f$ in place of~$f$,
+which (l) refers to; by the symmetry of the partial derivatives the two recursions agree.
+
+@@ Federer.HoStatement :: ho_statement
+> Definition ho_statement :=
+> forall c M delta : R, 0 < c -> c < M -> 0 < delta -> delta < 1 ->
+> exists eps : R, 0 < eps /\
+> forall q : nat, (2 <= q)%N ->
+> exists (Delta : R) (Delta0 : R -> R),
+> forall (V : set P) (G : P -> R^o) (U : set X) (f : X -> Y)
+> (A : X -> S_m H R^o 2) (b : T) (rho : R) (Z : set P)
+> (alpha : nat -> R),
+> ho_hypotheses c M q V G U f delta A b rho Z alpha ->
+> exists E : R, ho_E U f b rho delta = E%:E /\
+> (ho_smallness eps V U f delta b rho alpha ->
+> ho_conclusions q V G f delta A b rho /\
+> let Gamma := ho_gamma Delta (ho_lambda rho alpha q) E q in
+> (ho_derivative_sum f b rho (ho_radius rho q) delta q <= Gamma%:E)%E /\
+> (ho_derivative_sum f b rho (rho / 2) delta q <= Gamma%:E)%E) /\
+> ((forall z w : P, V z -> V w -> z.2 = w.2 -> G z = G w) ->
+> (forall (i : 'I_m) x (sigma : H), U x ->
+> regularity_first V G ((0, sigma (@coordinate_basis R m i)), 0)
+> (regularity_lift U f x) -
+> regularity_second V G ((0, 0), sigma)
+> ((@coordinate_basis R m i,
+> regularity_partial hY U f [:: i] x), 0)
+> (regularity_lift U f x) = 0) /\
+> (alpha 3%N * E <= eps -> E <= 1 ->
+> ho_conclusions q V G f delta A b rho /\
+> let Gamma0 := Delta0 (ho_lambda_zero alpha q) * E in
+> (ho_derivative_sum f b rho (ho_radius rho q) delta q
+> <= Gamma0%:E)%E /\
+> (ho_derivative_sum f b rho (rho / 2) delta q <= Gamma0%:E)%E)).
+Theorem~\cite[6.29]{Kolasinski2026hor}, the regularity theorem with estimates, as a~proposition;
+it is proved for $0 < m$ in the Federer library. The proposition reads: whenever $0 < c < M$
+and $0 < \delta < 1$, there is $\varepsilon > 0$ such that for every integer $q \ge 2$ there are
+a~number~$\Delta$ and a~function $\Delta_0 : \R \to \R$ with the following property. Suppose
+$V$, $G$, $U$, $f$, $A$, $b$, $\varrho$, $Z$ and~$\alpha$ satisfy the hypotheses (a)--(g)
+of~\ref{@ho_hypotheses@}. Then $E = \hnorm{\delta}{\uD f}{b,\varrho}{\varrho}$ of~\ref{@ho_E@}
+is a~real number, and the following hold.
+
+First, if (h) holds (`ho_smallness`), then the conclusions (i)--(l) hold (`ho_conclusions`), and
+\begin{displaymath}
+    \textsum{p=1}{q} \varrho^{p-1} \hnorm{\delta}{\uD^p f}{b,r}{\varrho} \le \Gamma_q
+    \quad \text{for $r = \varrho_q$ and for $r = \varrho/2$} \,,
+\end{displaymath}
+where $\Gamma_q$ is `ho_gamma` with $\Delta$, $\Lambda$ of~\ref{@ho_lambda@} and~$E$, and
+$\varrho_q$ is `ho_radius`. This is~(m).
+
+Second, suppose $G(z) = G(w)$ whenever $z, w \in V$ have the same third component (\rc{z.2 = w.2}),
+that is, $G$ is independent of its first two variables. Then
+\begin{displaymath}
+    \langle (0, \sigma(e_i), 0), \uD G(\psi(x)) \rangle
+    - \langle (0,0,\sigma) \odot (e_i, \uD_i f(x), 0), \uD^2 G(\psi(x)) \rangle = 0
+\end{displaymath}
+for $i \in \{1, \ldots, m\}$, $x \in U$ and $\sigma \in \Hom(\R^m,\R^k)$; by~(k) this is
+$\Omega_{(i)} = 0$. Moreover, if $\alpha_3 E \le \varepsilon$ and $E \le 1$, then (i)--(l) hold,
+and the two estimates above hold with $\Delta_0(\Lambda_0) E$ in place of~$\Gamma_q$, where
+$\Lambda_0$ is `ho_lambda_zero`. This is~(n).
+
+Here $\uD_i f$ is `regularity_partial hY U f [:: i]`, and $e_i$ is `coordinate_basis`. The order
+of the quantifiers expresses the dependence of the constants: $\varepsilon$ on $m$, $k$, $\delta$,
+$c$, $M$; $\Delta$ and~$\Delta_0$ also on~$q$. Differences from the manuscript, besides those noted
+in~\ref{@ho_hypotheses@}, \ref{@ho_E@} and~\ref{@ho_conclusions@}: the number~$\varepsilon$ is
+asserted to exist, whereas the manuscript takes it from~\cite[6.24]{Kolasinski2026hor}; the
+vanishing of~$\Omega_{(i)}$ is stated on all of~$U$ as the vanishing of the right side of~(k);
+the finiteness of~$E$ is a~conclusion.
+
+@@ ctx Federer.HolderConstant :: 1
+> Section HolderConstant.
+The section~\rc{HolderConstant} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y : metricType R.
+The types $X$ and~$Y$ are metric spaces with distances in~`R`.
+
+> Variables (U : set X) (f : X -> Y) (delta : R).
+The set~$U$ is a~subset of~$X$, the function~$f$ maps~$X$ into~$Y$, and the exponent~$\delta$ is
+a~real number; only the values of~$f$ on~$U$ matter.
+
+
+@@ Federer.HolderConstant :: holder_quotients
+> Definition holder_quotients : set R :=
+> [set 0] `|` [set q | exists x y, U x /\ U y /\ x != y /\
+> q = mdist (f x) (f y) / real_power (mdist x y) delta].
+The set of the quotients $\dist(f(x),f(y)) / \dist(x,y)^\delta$ for distinct points $x, y \in U$,
+together with~$0$, as in~\cite[5.2.1, p.~532]{Federer1969}; the number~$0$ makes the set nonempty
+when $U$ has at most one point. Here `mdist` is the distance, and `real_power` gives the power
+with exponent~$\delta$.
+
+@@ Federer.HolderConstant :: holder_quotients_nonempty
+> Lemma holder_quotients_nonempty : holder_quotients !=set0.
+The set `holder_quotients` is nonempty; it contains~$0$.
+
+@@ Federer.HolderConstant :: holder_constant
+> Definition holder_constant : \bar R := ExtendedSupremum.value holder_quotients_nonempty.
+The Hölder constant $\hoelder{\delta}{f|U}$ of~\cite[5.2.1, p.~532]{Federer1969}: the supremum,
+an~extended real number, of the set `holder_quotients`, given by `ExtendedSupremum.value`. It is
+the least $t \in [0,\infty]$ with $\dist(f(x),f(y)) \le t \dist(x,y)^\delta$ for $x, y \in U$.
+
+@@ Federer.NonparametricAreaIntegrand :: parametric_integrand_on_maps
+> Definition parametric_integrand_on_maps
+The integrand $\tilde F(z,L) = F(z, (\extpower{m} L)(e_1 \wedge \cdots \wedge e_m))$
+of~\cite[5.1.9, p.~527]{Federer1969}: a~parametric integrand~$F$ evaluated on the image of the
+standard $m$~vector of~$\R^m$ under $\extpower{m} L$.
+
+> (R : realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (F : R_n R n -> exterior_power (R_n R n) m -> R)
+The function~$F$ assigns a~real number to every pair of a~point of~$\R^n$ and an~$m$~vector
+of $\extpower{m} \R^n$ (`exterior_power`).
+
+> (z : R_n R n)
+The point~$z$ belongs to~$\R^n$.
+
+> (L : Hom (R_n R m) (R_n R n)) : R :=
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$; the value is a~real number.
+
+> F z (exterior_power_map (hom_as_linear L) m
+> (e_lambda (@coordinate_basis R m) (ord_tuple m))).
+The value is $F(z, (\extpower{m} L)(e_1 \wedge \cdots \wedge e_m))$. Here `hom_as_linear L` is~$L$
+as a~linear map of MathComp, `exterior_power_map` gives $\extpower{m} L$, and `e_lambda` applied
+to the standard basis of~$\R^m$ and to the tuple `ord_tuple m` of all indices in increasing order
+gives $e_1 \wedge \cdots \wedge e_m$.
+
+@@ Federer.NonparametricAreaIntegrand :: nonparametric_integrand
+> Definition nonparametric_integrand
+The nonparametric integrand of~\cite[5.1.9, p.~527]{Federer1969}: $\tilde F$ evaluated at the
+differential $\mathbf p^* + \mathbf q^* \circ L$ of the graph map $[ x \mapsto (x, L(x)) ]$, where
+$\mathbf p^*$ and~$\mathbf q^*$ are the inclusions of $\R^m$ and~$\R^n$ into $\R^{m+n}$.
+
+> (R : realType) m n
+The type~`R` is a~field of real numbers, and $m$ and~$n$ are natural numbers.
+
+> (F : R_n R (m+n) -> exterior_power (R_n R (m+n)) m -> R)
+The function~$F$ is a~parametric integrand of degree~$m$ on~$\R^{m+n}$: it assigns a~real number
+to every pair of a~point of~$\R^{m+n}$ and an~$m$~vector of $\extpower{m} \R^{m+n}$.
+
+> (z : R_n R (m+n))
+The point~$z$ belongs to~$\R^{m+n}$.
+
+> (L : Hom (R_n R m) (R_n R n)) : R :=
+The map~$L$ is a~member of $\Hom(\R^m,\R^n)$; the value is a~real number.
+
+> parametric_integrand_on_maps F z
+> (@euclidean_first_injection_map R m n +
+> hom_comp (@euclidean_last_injection_map R m n) L).
+The value is `parametric_integrand_on_maps` of~$F$ at~$z$ and at the map $\mathbf p^* +
+\mathbf q^* \circ L$ of $\Hom(\R^m,\R^{m+n})$, where $\mathbf p^*$ is
+`euclidean_first_injection_map`, $\mathbf q^*$ is `euclidean_last_injection_map`, and the
+composition is `hom_comp`. Thus the value is $F(z, (\mathbf p^* + \mathbf q^* \circ L) e_1
+\wedge \cdots \wedge (\mathbf p^* + \mathbf q^* \circ L) e_m)$.
+
+@@ ctx Federer.ParametricAreaIntegrand :: 1
+> Section Integrands.
+The section~\rc{Integrands} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables n m : nat.
+The numbers $n$ and~$m$ are natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation V := (exterior_power (R_n R n) m).
+The abbreviation `V` stands for the space $\extpower{m} \R^n$ of $m$~vectors of~$\R^n$, given by
+`exterior_power`.
+
+
+@@ Federer.ParametricAreaIntegrand :: parametric_area_integrand
+> Definition parametric_area_integrand
+The area integrand $F(z,\xi) = |\xi|$ of~\cite[5.1.1, p.~516]{Federer1969}: the norm of
+the inner product of $\extpower{m} \R^n$ induced by the Euclidean inner product of~$\R^n$.
+
+> (_ : X)
+The first argument, a~point of~$\R^n$, is unnamed: the value does not depend on it.
+
+> (xi : V) : R :=
+The argument~$\xi$ is an~$m$~vector of $\extpower{m} \R^n$; the value is a~real number.
+
+> exterior_norm (euclidean_two_nonzero R) (@euclidean_inner_productP R n) xi.
+The value is $|\xi|$, given by `exterior_norm` for the Euclidean inner product of~$\R^n$; the
+argument `euclidean_two_nonzero R` is the proof of $1 + 1 \ne 0$ in~`R`.
+
+@@ ctx Federer.RegularityEquationRestrict :: 1
+> Section RegularityEquationRestrict.
+The section~\rc{RegularityEquationRestrict} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation Q := (@euclidean_hom_inner_product R m k).
+The abbreviation~$Q$ stands for the inner product $\sigma \bullet \tau$ of $\Hom(\R^m,\R^k)$.
+
+> Local Notation mu := (@euclidean_lebesgue_measure R m).
+The abbreviation~$\mu$ stands for the Lebesgue measure $\LM^m$.
+
+> Local Notation D := (@current_map_differential R m k).
+The abbreviation `D V u` stands for the differential of~$u$ on the open set~$V$, extended to
+a~total function on~$\R^m$.
+
+
+@@ Federer.RegularityEquationRestrict :: regularity_weak_equation
+> Definition regularity_weak_equation
+The proposition that $g$ is a~weak solution on~$W$ of the linear system with coefficients~$A$
+and source~$S$, as on~\cite[5.2.15, p.~556]{Federer1969}:
+\begin{displaymath}
+    \textint{W}{} \langle \uD g \odot \uD \theta, A \rangle \ud \LM^m
+    = \textint{W}{} S \bullet \uD \theta \ud \LM^m
+    \quad \text{for $\theta \in \dspace{W}{\R^k}$} \,.
+\end{displaymath}
+
+> (W : set X)
+The set~$W$ is a~subset of~$\R^m$.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (S : X -> H)
+The function~$S$, the source, maps~$\R^m$ into $\Hom(\R^m,\R^k)$.
+
+> (g : X -> Y) :=
+The function~$g$ maps~$\R^m$ into~$\R^k$.
+
+> forall theta, is_elliptic_system_test W theta ->
+For every test function $\theta \in \dspace{W}{\R^k}$, in the sense of `is_elliptic_system_test`,
+
+> exists a : R,
+> is_elliptic_energy W A (D W g) (D W theta) a /\
+> is_measure_subset_integral mu W
+> (real_total_integrand (fun x => Q (S x) (D W theta x))) a%:E.
+there is a~real number~$a$ which is the integral over~$W$ of $\langle \uD g \odot \uD \theta, A
+\rangle$, by `is_elliptic_energy`, and also the integral over~$W$ of $[ x \mapsto S(x) \bullet
+\uD \theta(x) ]$ with respect to~$\LM^m$. The differentials $\uD g$ and $\uD \theta$ are taken
+relative to~$W$.
+
+@@ ctx Federer.RegularityStatement :: 1
+> Section HolderJetClass.
+The section~\rc{HolderJetClass} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m : nat) (W : lmodType R) (C : W -> W -> R).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp; $m$ is a~natural
+number, `W` is a~vector space over~`R`, and the function~$C$ assigns a~real number to every pair
+of members of~`W`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation NX := (inner_norm hX).
+The abbreviation `NX` stands for the Euclidean norm of~$\R^m$, the norm of the inner product
+certified by~`hX`, given by `inner_norm`.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^m$ is a~norm.
+
+> Local Notation NW := (inner_norm hC).
+The abbreviation `NW` stands for the norm of the inner product certified by~`hC`, given by
+`inner_norm`.
+
+> Local Notation GW := (inner_norm_real_norm hC).
+The abbreviation `GW` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hC` is a~norm.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation Z := (fun j => @ContinuousMultilinear.space R j X W NX NW GX GW).
+The abbreviation `Z j` stands for the space of the continuous $j$~linear maps of~`X` into~`W`,
+with the norms `NX` and~`NW`; it is the vector space `space` of the sealed module
+`ContinuousMultilinear`.
+
+> Local Notation ev :=
+> (fun j => @ContinuousMultilinear.evaluation R j X W NX NW GX GW).
+The abbreviation `ev j` stands for the evaluation of the sealed module `ContinuousMultilinear`:
+to every $u \in X^j$, a~function on `'I_j`, it assigns the linear map $[ z \mapsto z(u_1, \ldots,
+u_j) ]$ of `Z j` into~`W`.
+
+> Local Notation ZN := (fun j => @ContinuousMultilinear.norm R j X W NX NW GX GW).
+The abbreviation `ZN j` stands for the norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} on~`Z j`,
+the function `norm` of the sealed module `ContinuousMultilinear`.
+
+> Local Notation hZ := (fun j => @ContinuousMultilinear.laws R j X W NX NW GX GW).
+The abbreviation `hZ j` stands for the law `laws` of the sealed module `ContinuousMultilinear`:
+`ev j` and `ZN j` satisfy `is_continuous_multilinear_space`.
+
+
+@@ ctx Federer.RegularityStatement :: 2
+> End HolderJetClass.
+The section~\rc{HolderJetClass} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section RegularityStatement.
+The section~\rc{RegularityStatement} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hX := (@euclidean_inner_productP R m).
+The abbreviation `hX` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hY := (@euclidean_inner_productP R k).
+The abbreviation `hY` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation hS := (scalar_inner_productP R).
+The abbreviation `hS` stands for the proof `scalar_inner_productP` that multiplication is an~inner
+product on~$\R$.
+
+> Local Notation Q := (@euclidean_hom_inner_product R m k).
+The abbreviation~$Q$ stands for the inner product $\sigma \bullet \tau$ of $\Hom(\R^m,\R^k)$.
+
+> Local Notation GX := (inner_norm_real_norm hX).
+The abbreviation `GX` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^m$ is a~norm.
+
+> Local Notation GY := (inner_norm_real_norm hY).
+The abbreviation `GY` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hY` is a~norm.
+
+> Local Notation GH := (inner_norm_real_norm hH).
+The abbreviation `GH` stands for the proof `inner_norm_real_norm` that the norm of the inner
+product certified by~`hH` is a~norm.
+
+> Local Notation T := (inner_metric_space hX).
+The abbreviation `T` stands for~$\R^m$ as a~metric space with the Euclidean distance, given by
+`inner_metric_space`.
+
+> Local Notation NT := (real_norm_metric_space GX).
+The abbreviation `NT` stands for the vector space of the norm certified by~`GX`, regarded as
+a~metric space with the distance of that norm, given by `real_norm_metric_space`.
+
+> Local Notation TH := (inner_metric_space hH).
+The abbreviation `TH` stands for the vector space of the inner product certified by~`hH`, regarded
+as a~metric space with the distance $|A - B|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation hXY := (product_inner_productP hX hY).
+The abbreviation `hXY` stands for the proof that the product inner product on $X \times Y$ is an~inner
+product.
+
+> Local Notation hP := (product_inner_productP hXY hH).
+The abbreviation `hP` stands for the proof that the product inner product on~$P$ is an~inner
+product.
+
+> Local Notation P := ((X * Y) * H)%type.
+The abbreviation~$P$ stands for the product $(X \times Y) \times H$.
+
+> Local Notation NP := (inner_norm hP).
+The abbreviation `NP` stands for the norm of the inner product certified by~`hP`, given by
+`inner_norm`.
+
+> Local Notation GP := (inner_norm_real_norm hP).
+The abbreviation `GP` stands for the proof that the norm of~`hP` is a~norm.
+
+> Local Notation NS := (fun t : R^o => `|t|).
+The abbreviation `NS` stands for the absolute value $[ t \mapsto |t| ]$, the norm of the real line.
+
+> Local Notation GS := (@scalar_absolute_value_norm R).
+The abbreviation `GS` stands for the proof `scalar_absolute_value_norm` that the absolute value is
+a~norm on~$\R$.
+
+> Local Notation ZG :=
+> (fun j => @ContinuousMultilinear.space R j P R^o NP NS GP GS).
+The abbreviation `ZG j` stands for the space of the continuous $j$~linear maps of~$P$ into~$\R$,
+with the norm~`NP` of~$P$ and the absolute value; it is the vector space `space` of the sealed
+module `ContinuousMultilinear`.
+
+> Local Notation evG :=
+> (fun j => @ContinuousMultilinear.evaluation R j P R^o NP NS GP GS).
+The abbreviation `evG j` stands for the evaluation of the sealed module `ContinuousMultilinear`:
+to every $u \in P^j$ it assigns the linear map $[ z \mapsto z(u_1, \ldots, u_j) ]$ of `ZG j`
+into~$\R$.
+
+> Local Notation ZNG :=
+> (fun j => @ContinuousMultilinear.norm R j P R^o NP NS GP GS).
+The abbreviation `ZNG j` stands for the norm $\|\cdot\|$ of~\cite[3.1.11]{Federer1969} on the
+space of the continuous $j$~linear maps of~$P$ into~$\R$, computed with the norm~`NP` of~$P$ and
+the absolute value; it is the function `norm` of the sealed module `ContinuousMultilinear`.
+
+> Local Notation hZG :=
+> (fun j => @ContinuousMultilinear.laws R j P R^o NP NS GP GS).
+The abbreviation `hZG j` stands for the law `laws` of the sealed module `ContinuousMultilinear`
+for the continuous $j$~linear maps of~$P$ into~$\R$.
+
+> Local Notation mu := (@euclidean_lebesgue_measure R m).
+The abbreviation~$\mu$ stands for the Lebesgue measure $\LM^m$.
+
+> Local Notation D := (@current_map_differential R m k).
+The abbreviation `D V u` stands for the differential of~$u$ on the open set~$V$, extended to
+a~total function on~$\R^m$.
+
+> Local Notation Ht g := (partial_function_total (fun x : T => (g x : TH))).
+The abbreviation `Ht g` stands for an~everywhere defined function~$g$ of~$\R^m$ into
+$\Hom(\R^m,\R^k)$ regarded as a~partial function, by `partial_function_total`; the values carry
+the metric of the inner product of $\Hom(\R^m,\R^k)$.
+
+> Local Notation e := (@coordinate_basis R m).
+The abbreviation~$e$ stands for the standard basis $e_1, \ldots, e_m$ of~$\R^m$.
+
+
+@@ Federer.RegularityStatement :: regularity_jet
+> Definition regularity_jet
+The $j$-th differential $\uD^j g$ of~\cite[3.1.11]{Federer1969} relative to~$U$, as used
+in~\cite[5.2.1]{Federer1969} and~\cite[5.2.15]{Federer1969}, extended by~$0$ outside its domain; only its values at the
+points of its domain matter. The field~`R`, the dimension~$m$ and the inner product space~`W` are
+fixed by the section.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (g : X -> W)
+The function~$g$ maps~$\R^m$ into~`W`.
+
+> (j : nat) : X -> Z j :=
+The degree~$j$ is a~natural number; the value is a~function of~$\R^m$ into the space `Z j` of
+the continuous $j$~linear maps of~$\R^m$ into~`W`.
+
+> @PartialFunctionExtension.value X (Z j)
+> (@norm_higher_differential R X W NX NW GX GW Z ev ZN hZ U g j) 0.
+The partial function $\uD^j g$, given by `norm_higher_differential` for the Euclidean norm
+of~$\R^m$ and the norm of~$C$, is extended to~$\R^m$ by the value~$0$, by
+`PartialFunctionExtension.value`.
+
+@@ Federer.RegularityStatement :: regularity_jet_length
+> Definition regularity_jet_length
+The norm $|z|$ of a~$j$~linear map of~$\R^m$ into~`W` associated with the inner product
+of~\cite[1.10.6]{Federer1969}, as in~\cite[5.2.1, p.~532]{Federer1969}.
+
+> (j : nat)
+The degree~$j$ is a~natural number.
+
+> (z : Z j) : R :=
+The argument~$z$ belongs to `Z j`; the value is a~real number.
+
+> sobolev_hilbert_differential_length hC (@coordinate_basis R m) (ev j) z.
+The value is `sobolev_hilbert_differential_length` of~$z$ for the inner product~$C$ of~`W`,
+the standard basis of~$\R^m$ and the evaluation `ev j`:
+\begin{displaymath}
+    |z| = \bigl( \frac{1}{j!} \sum_{s} |z(e_{s(1)}, \ldots, e_{s(j)})|^2 \bigr)^{1/2} \,,
+\end{displaymath}
+the sum extending over all maps~$s$ of $\{1, \ldots, j\}$ into $\{1, \ldots, m\}$.
+
+@@ Federer.RegularityStatement :: is_holder_jet_class
+> Definition is_holder_jet_class
+Conclusion~(7) of~\cite[5.2.15]{Federer1969} for a~general function: $g$ is of class~$j$ on~$U$,
+and $\hoelder{\delta}{\uD^j g|K} < \infty$ for every compact subset~$K$ of~$U$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (g : X -> W)
+The function~$g$ maps~$\R^m$ into~`W`.
+
+> (j : nat)
+The class~$j$ is a~natural number.
+
+> (delta : R) :=
+The exponent~$\delta$ is real.
+
+> norm_class GX GW U g j /\
+The function~$g$ is of class~$j$ on~$U$, by `norm_class` with the Euclidean norm of~$\R^m$ and
+the norm of~$C$.
+
+> exists (B : Z j -> Z j -> R) (hB : is_inner_product B),
+> (forall z, inner_norm hB z = regularity_jet_length z) /\
+> forall K : set T, compact K -> K `<=` U ->
+> (holder_constant K (regularity_jet U g j : T -> inner_metric_space hB)
+> delta < +oo)%E.
+There is an~inner product~$B$ on `Z j` whose norm equals the norm `regularity_jet_length`
+of~\cite[1.10.6]{Federer1969}, and for every compact subset~$K$ of~$\R^m$ contained in~$U$ the
+Hölder constant $\hoelder{\delta}{\uD^j g|K}$ is finite, the values of $\uD^j g$ being measured by
+the metric of~$B$. The norm determines the metric, so the choice of~$B$ does not matter.
+
+@@ Federer.RegularityStatement :: regularity_partial
+> Definition regularity_partial
+The iterated partial derivative $\uD_s g$ of~\cite[3.1.11]{Federer1969} relative to~$U$, in the
+coordinate directions listed by~$s$, as used in~\cite[5.2.15(8)--(10)]{Federer1969}; the first
+entry of~$s$ gives the outermost derivative.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (g : X -> W)
+The function~$g$ maps~$\R^m$ into~`W`.
+
+> (s : seq 'I_m) :
+The sequence~$s$ lists indices in `'I_m`, standing for $\{1, \ldots, m\}$.
+
+> X -> W :=
+The value is a~function of~$\R^m$ into~`W`.
+
+> @PartialFunctionExtension.value X W (norm_iterated_partial GW U g s) 0.
+The partial function $\uD_s g$, given by `norm_iterated_partial` with the norm of~$C$, is
+extended to~$\R^m$ by the value~$0$. For a~single index, $\uD_{(i)} g = \uD_i g$.
+
+@@ Federer.RegularityStatement :: regularity_integrand_jet
+> Definition regularity_integrand_jet
+The differentials $\uD^j G$ of the integrand $G : V \to \R$
+of~\cite[5.2.15(2)]{Federer1969}, as in~\cite[3.1.11]{Federer1969}, extended by~$0$ outside
+their domain.
+
+> (V : set P)
+The set~$V$ is a~subset of $P = \R^m \times \R^k \times \Hom(\R^m,\R^k)$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$.
+
+> (j : nat) :
+The degree~$j$ is a~natural number.
+
+> P -> ZG j :=
+The value is a~function of~$P$ into the space `ZG j` of the continuous $j$~linear maps of~$P$
+into~$\R$.
+
+> @PartialFunctionExtension.value P (ZG j)
+> (@norm_higher_differential R P R^o NP NS GP GS ZG evG ZNG hZG V G j) 0.
+The partial function $\uD^j G$ relative to~$V$, given by `norm_higher_differential` for the norm
+of the product inner product of~$P$ and the absolute value, is extended to~$P$ by the value~$0$.
+
+@@ Federer.RegularityStatement :: regularity_first
+> Definition regularity_first
+The number $\langle w, \uD G(z) \rangle$ of~\cite[5.2.15(4), (9)]{Federer1969}.
+
+> (V : set P)
+The set~$V$ is a~subset of~$P$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$.
+
+> (w z : P) : R :=
+The points $w$ and~$z$ belong to~$P$; the value is a~real number.
+
+> evG 1%N [ffun j => tnth [tuple w] j] (regularity_integrand_jet V G 1 z).
+The value is $\uD G(z)$, given by `regularity_integrand_jet` with $j = 1$, evaluated by `evG 1`
+at the one-term sequence~$(w)$; the finite function \rc{[ffun j => tnth [tuple w] j]} lists the
+terms of the tuple \rc{[tuple w]}.
+
+@@ Federer.RegularityStatement :: regularity_second
+> Definition regularity_second
+The number $\langle w_1 \odot w_2, \uD^2 G(z) \rangle = \uD^2 G(z)(w_1,w_2)$
+of~\cite[5.2.15(5), (9)]{Federer1969}.
+
+> (V : set P)
+The set~$V$ is a~subset of~$P$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$.
+
+> (w1 w2 z : P) : R :=
+The points $w_1$, $w_2$ and~$z$ belong to~$P$; the value is a~real number.
+
+> evG 2%N [ffun j => tnth [tuple w1; w2] j] (regularity_integrand_jet V G 2 z).
+The value is $\uD^2 G(z)$, given by `regularity_integrand_jet` with $j = 2$, evaluated by `evG 2`
+at the pair $(w_1,w_2)$.
+
+@@ Federer.RegularityStatement :: regularity_lift
+> Definition regularity_lift
+The map $\psi(x) = (x, f(x), \uD f(x))$ of~\cite[5.2.15(3)]{Federer1969}.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$, relative to which $\uD f$ is taken.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (x : X) : P :=
+The point~$x$ belongs to~$\R^m$; the value is a~member of~$P$.
+
+> ((x, f x), D U f x).
+The value is the triple $((x, f(x)), \uD f(x))$, where `D U f` is the differential of~$f$
+relative to~$U$, extended by~$0$.
+
+@@ Federer.RegularityStatement :: federer_5_2_15_hypotheses
+> Definition federer_5_2_15_hypotheses
+The hypotheses (1)--(6) of~\cite[5.2.15]{Federer1969}.
+
+> (q : nat)
+The order~$q$ is a~natural number.
+
+> (V : set P)
+The set~$V$ is a~subset of $P = \R^m \times \R^k \times \Hom(\R^m,\R^k)$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (delta : R)
+The exponent~$\delta$ is real.
+
+> (A : X -> S_m H R^o 2) :=
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (2 <= q)%N /\
+Hypothesis~(1): $q \ge 2$.
+
+> @open (real_norm_metric_space GP) V /\ norm_class GP GS V G q.+1 /\
+Hypothesis~(2): $V$ is open in~$P$ with the metric of the norm of the product inner product,
+and $G$ is of class $q + 1$ on~$V$.
+
+> @open NT U /\ norm_class GX GY U f 1%N /\ 0 < delta /\ delta < 1 /\
+Hypothesis~(3), first part: $U$ is open in~$\R^m$, $f$ is of class~$1$ on~$U$, and $0 < \delta
+< 1$.
+
+> (holder_constant [set x : T | U x] (D U f : T -> TH) delta < +oo)%E /\
+Next, $\hoelder{\delta}{\uD f} < \infty$, where $\uD f$ is the differential of~$f$ relative
+to~$U$, restricted to~$U$, with values measured by the Euclidean norm of $\Hom(\R^m,\R^k)$.
+
+> (forall x, U x -> V (regularity_lift U f x)) /\
+Next, $\psi(x) = (x, f(x), \uD f(x)) \in V$ for $x \in U$.
+
+> (forall theta : X -> Y, is_elliptic_system_test U theta ->
+> is_measure_subset_integral mu [set x : T | U x]
+> (real_total_integrand (fun x : T =>
+> regularity_first V G ((0, theta x), D U theta x)
+> (regularity_lift U f x))) 0%:E) /\
+Hypothesis~(4):
+\begin{displaymath}
+    \textint{U}{} \langle (0, \theta(x), \uD \theta(x)), \uD G(\psi(x)) \rangle \ud \LM^m x = 0
+    \quad \text{for $\theta \in \dspace{U}{\R^k}$} \,;
+\end{displaymath}
+the integral exists and is zero.
+
+> (forall x, U x -> forall sigma tau : H,
+> A x [tuple sigma; tau] =
+> regularity_second V G ((0, 0), sigma) ((0, 0), tau)
+> (regularity_lift U f x)) /\
+Hypothesis~(5): $A(x)(\sigma,\tau) = \langle (0,0,\sigma) \odot (0,0,\tau), \uD^2 G(\psi(x))
+\rangle$ for $x \in U$ and $\sigma, \tau \in \Hom(\R^m,\R^k)$.
+
+> (forall x, U x -> is_strongly_elliptic_form (A x)).
+Hypothesis~(6): $A(x)$ is strongly elliptic for $x \in U$, by `is_strongly_elliptic_form`.
+
+@@ Federer.RegularityStatement :: federer_5_2_15_omega
+> Definition federer_5_2_15_omega
+The conclusions (8)--(10) of~\cite[5.2.15]{Federer1969} for a~family~$\Omega$ of maps~$\Omega_s$
+indexed by the sequences~$s$ of indices. The Hölder condition on $\uD^{q-p} \Omega_s$ printed
+in~(8) is omitted: it is false in general, as the Federer library records, and the proof does not
+use it.
+
+> (q : nat)
+The order~$q$ is a~natural number.
+
+> (V : set P)
+The set~$V$ is a~subset of~$P$.
+
+> (G : P -> R^o)
+The function~$G$ maps~$P$ into~$\R$.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (f : X -> Y)
+The function~$f$ maps~$\R^m$ into~$\R^k$.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (Om : seq 'I_m -> X -> H) :=
+The family~$\Omega$ assigns to every finite sequence~$s$ of indices a~map $\Omega_s : \R^m \to
+\Hom(\R^m,\R^k)$.
+
+> let Ds := regularity_partial hY U f in
+The abbreviation `Ds s` stands for the partial derivative $\uD_s f$ relative to~$U$,
+by `regularity_partial`.
+
+> (forall s : seq 'I_m, (1 <= size s <= q.-1)%N ->
+> norm_class GX GH U (Om s) (q - size s) /\
+> forall theta : X -> Y, is_elliptic_system_test U theta ->
+> exists a : R,
+> is_elliptic_energy U A (D U (Ds s)) (D U theta) a /\
+> elliptic_l2_pairing (measure_restrict mu [set x : T | U x]) Q
+> (Ht (Om s)) (Ht (D U theta)) a%:E) /\
+Conclusion~(8): whenever $s \in \Sequence{m}{p}$ with $1 \le p \le q - 1$, the map $\Omega_s$ is
+of class $q - p$ on~$U$, and
+\begin{displaymath}
+    \textint{U}{} \langle \uD \uD_s f(x) \odot \uD \theta(x), A(x) \rangle \ud \LM^m x
+    = (\Omega_s, \uD \theta)_U
+    \quad \text{for $\theta \in \dspace{U}{\R^k}$} \,,
+\end{displaymath}
+both sides existing. The pairing $(\Omega_s, \uD \theta)_U$ of~\cite[5.2.1]{Federer1969} is
+`elliptic_l2_pairing` for $\LM^m \restrict U$ and the inner product of $\Hom(\R^m,\R^k)$.
+
+> (forall (i : 'I_m) x (sigma : H), U x ->
+> Q (Om [:: i] x) sigma =
+> regularity_first V G ((0, sigma (e i)), 0) (regularity_lift U f x) -
+> regularity_second V G ((0, 0), sigma) ((e i, Ds [:: i] x), 0)
+> (regularity_lift U f x)) /\
+Conclusion~(9):
+\begin{displaymath}
+    \Omega_{(i)}(x) \bullet \sigma
+    = \langle (0, \sigma(e_i), 0), \uD G(\psi(x)) \rangle
+    - \langle (0,0,\sigma) \odot (e_i, \uD_i f(x), 0), \uD^2 G(\psi(x)) \rangle
+\end{displaymath}
+for $i \in \{1, \ldots, m\}$, $x \in U$ and $\sigma \in \Hom(\R^m,\R^k)$; here \rc{[:: i]} is the
+sequence~$(i)$.
+
+> (forall (s : seq 'I_m) (i : 'I_m) x (sigma : H),
+> (1 <= size s <= q - 2)%N -> U x ->
+> Q (Om (rcons s i) x) sigma =
+> Q (regularity_partial hH U (Om s) [:: i] x) sigma -
+> regularity_partial hS U
+> (fun y => (A y [tuple D U (Ds s) x; sigma] : R^o)) [:: i] x).
+Conclusion~(10):
+\begin{displaymath}
+    \Omega_{(s_1, \ldots, s_p, i)}(x) \bullet \sigma
+    = \uD_i \Omega_s(x) \bullet \sigma
+    - \langle \uD \uD_s f(x) \odot \sigma, \uD_i A(x) \rangle
+\end{displaymath}
+for $s \in \Sequence{m}{p}$ with $1 \le p \le q - 2$, $i \in \{1, \ldots, m\}$, $x \in U$ and
+$\sigma \in \Hom(\R^m,\R^k)$; `rcons s i` appends~$i$ to~$s$. The last term is the partial
+derivative~$\uD_i$ at~$x$ of the real function $[ y \mapsto A(y)(\uD \uD_s f(x), \sigma) ]$, and
+$\uD_i \Omega_s$ is taken with the Euclidean norm of $\Hom(\R^m,\R^k)$.
+
+@@ Federer.RegularityStatement :: federer_5_2_15_statement
+> Definition federer_5_2_15_statement :=
+> forall (q : nat) (V : set P) (G : P -> R^o) (U : set X) (f : X -> Y)
+> (delta : R) (A : X -> S_m H R^o 2),
+> federer_5_2_15_hypotheses q V G U f delta A ->
+> is_holder_jet_class hY U f q delta /\
+> exists Om : seq 'I_m -> X -> H, federer_5_2_15_omega q V G U f A Om.
+Theorem~\cite[5.2.15]{Federer1969} as a~proposition: for every $q$, $V$, $G$, $U$, $f$, $\delta$
+and~$A$ satisfying the hypotheses (1)--(6) of~\ref{@federer_5_2_15_hypotheses@}, the function~$f$
+satisfies~(7), that is, $f$ is of class~$q$ on~$U$ and $\hoelder{\delta}{\uD^q f|K} < \infty$ for
+every compact subset~$K$ of~$U$ (`is_holder_jet_class`), and there is a~family~$\Omega$
+satisfying (8)--(10) of~\ref{@federer_5_2_15_omega@}. It differs from Federer's statement only
+by the omission of the Hölder condition on $\uD^{q-p} \Omega_s$ in~(8).
+
+@@ ctx Federer.SobolevHilbertDifferential :: 1
+> Section HilbertDifferential.
+The section~\rc{HilbertDifferential} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables X Y Z : lmodType R.
+The types `X`, `Y` and~`Z` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variables (B : X -> X -> R) (C : Y -> Y -> R).
+The functions $B$ and~$C$ assign real numbers to the pairs of members of~`X` and of~`Y`.
+
+> Hypotheses (hB : is_inner_product B) (hC : is_inner_product C).
+The hypotheses `hB` and~`hC` state that $B$ and~$C$ are inner products.
+
+> Variables (m i : nat) (e : 'I_m -> X).
+The numbers $m$ and~$i$ are natural numbers, and $e$ assigns a~vector $e_a$ of~`X` to every index
+$a$ in `'I_m`; in the applications $e$ is an~orthonormal basis of~`X`.
+
+> Variable ev : {ffun 'I_i -> X} -> Hom Z Y.
+The function `ev` assigns to every $u \in X^i$, a~function on `'I_i` with values in~`X`, a~linear
+map of~`Z` into~`Y`; in the applications it is the evaluation $[ z \mapsto z(u_1, \ldots, u_i) ]$
+of $i$~linear maps.
+
+
+@@ Federer.SobolevHilbertDifferential :: sobolev_hilbert_differential_length
+> Definition sobolev_hilbert_differential_length
+The norm of an~$i$~linear map associated with the inner product of~\cite[1.10.6]{Federer1969},
+in the form used in~\cite[5.2.4, pp.~537--538]{Federer1969}.
+
+> (z : Z) : R :=
+The argument~$z$ belongs to~`Z`; the value is a~real number.
+
+> Num.sqrt ((i`!)%:R^-1 *
+> \sum_(s : {ffun 'I_i -> 'I_m})
+> (inner_norm hC (ev [ffun j => e (s j)] z))^+2).
+The value is
+\begin{displaymath}
+    \bigl( (i!)^{-1} \textstyle\sum_{s} |\mathrm{ev}(e_{s(1)}, \ldots, e_{s(i)})(z)|^2 \bigr)^{1/2} \,,
+\end{displaymath}
+the sum extending over all maps~$s$ of `'I_i` into `'I_m`, and $|\cdot|$ being the norm of~$C$.
+The factorial~$i!$ is read in~`R` by \rc{\%:R}, and `Num.sqrt` is the square root.
+
+@@ ctx Federer.RegularityLinearStep :: 1
+> Section RegularityLinearStep.
+The section~\rc{RegularityLinearStep} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation hH := (@euclidean_hom_inner_productP R m k).
+The abbreviation `hH` stands for the proof `euclidean_hom_inner_productP` that the form
+`euclidean_hom_inner_product` on $\Hom(\R^m,\R^k)$, the inner product $A \bullet B$
+of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation hS := (scalar_inner_productP R).
+The abbreviation `hS` stands for the proof `scalar_inner_productP` that multiplication is an~inner
+product on~$\R$.
+
+> Local Notation Q := (@euclidean_hom_inner_product R m k).
+The abbreviation~$Q$ stands for the inner product $\sigma \bullet \tau$ of $\Hom(\R^m,\R^k)$.
+
+> Local Notation D := (@current_map_differential R m k).
+The abbreviation `D V u` stands for the differential of~$u$ on the open set~$V$, extended to
+a~total function on~$\R^m$.
+
+
+@@ Federer.RegularityLinearStep :: regularity_linear_functional
+> Definition regularity_linear_functional
+The right side of~\cite[5.2.15(10)]{Federer1969}, and of~\cite[6.20(1)]{Kolasinski2026hor}, as
+a~function of~$\sigma$, for a~general map~$g$ in place of $\uD_s f$:
+\begin{displaymath}
+    \uD_i \Omega(x) \bullet \sigma
+    - \uD_i \bigl[ y \mapsto A(y)(\uD g(x), \sigma) \bigr](x) \,.
+\end{displaymath}
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$, relative to which the derivatives are taken.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (Om : X -> H)
+The function~$\Omega$ maps~$\R^m$ into $\Hom(\R^m,\R^k)$.
+
+> (g : X -> Y)
+The function~$g$ maps~$\R^m$ into~$\R^k$.
+
+> (i : 'I_m)
+The index~$i$ numbers a~coordinate direction of~$\R^m$.
+
+> (x : X)
+The point~$x$ belongs to~$\R^m$.
+
+> (sigma : H) : R :=
+The argument~$\sigma$ is a~member of $\Hom(\R^m,\R^k)$; the value is a~real number.
+
+> Q (regularity_partial hH U Om [:: i] x) sigma -
+The first term is $\uD_i \Omega(x) \bullet \sigma$, the partial derivative given by
+`regularity_partial` with the Euclidean norm of $\Hom(\R^m,\R^k)$.
+
+> regularity_partial hS U
+> (fun y => (A y [tuple D U g x; sigma] : R^o)) [:: i] x.
+The second term is the partial derivative~$\uD_i$ at~$x$ of the real function $[ y \mapsto
+A(y)(\uD g(x), \sigma) ]$, with~$\R$ normed by its inner product (`hS`); the differential $\uD g$
+is taken relative to~$U$ and frozen at~$x$.
+
+@@ Federer.RegularityLinearStep :: regularity_linear_omega_step
+> Definition regularity_linear_omega_step
+The map~$\Omega'$ of~\cite[5.2.15(10)]{Federer1969} and of~\cite[6.20(1)]{Kolasinski2026hor},
+with $\Omega'(x) \bullet \sigma$ equal to the value of `regularity_linear_functional` at~$\sigma$,
+represented through the inner product of~\cite[1.7.9]{Federer1969}.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^m$.
+
+> (A : X -> S_m H R^o 2)
+The function~$A$ maps~$\R^m$ into $\bigodot^2 \Hom(\R^m,\R^k)$.
+
+> (Om : X -> H)
+The function~$\Omega$ maps~$\R^m$ into $\Hom(\R^m,\R^k)$.
+
+> (g : X -> Y)
+The function~$g$ maps~$\R^m$ into~$\R^k$.
+
+> (i : 'I_m) :
+The index~$i$ numbers a~coordinate direction of~$\R^m$.
+
+> X -> H :=
+The value is a~map of~$\R^m$ into $\Hom(\R^m,\R^k)$:
+
+> fun x => regularity_riesz (regularity_linear_functional U A Om g i x).
+at~$x$ it is `regularity_riesz` applied to the function \rc{regularity\_linear\_functional U A Om g
+i x} of~$\sigma$, that is, the member of $\Hom(\R^m,\R^k)$ representing this linear function
+of~$\sigma$.
+
+@@ ctx Federer.RegularityOmega :: 1
+> Section RegularityOmega.
+The section~\rc{RegularityOmega} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation I := ('I_m * 'I_k)%type.
+The abbreviation~$I$ stands for the type of pairs $(a,b)$ with $a < m$ and $b < k$.
+
+> Local Notation e := (@coordinate_basis R m).
+The abbreviation~$e$ stands for the standard basis $e_1, \ldots, e_m$ of~$\R^m$.
+
+> Local Notation ey := (@coordinate_basis R k).
+The abbreviation `ey` stands for the standard basis $v_1, \ldots, v_k$ of~$\R^k$.
+
+> Local Notation E := (fun q : I => euclidean_rank_one_hom (e q.1) (ey q.2)).
+The abbreviation~$E$ stands for the rank one maps $E_{(a,b)} = [ x \mapsto (x \bullet e_a) v_b ]$
+for $(a,b)$ in~$I$, given by `euclidean_rank_one_hom`; they form an~orthonormal basis of
+$\Hom(\R^m,\R^k)$ with respect to the inner product of~\cite[1.7.9]{Federer1969}.
+
+
+@@ Federer.RegularityOmega :: regularity_riesz
+> Definition regularity_riesz
+The member of $\Hom(\R^m,\R^k)$ representing a~linear function~$F$ on $\Hom(\R^m,\R^k)$ through
+the inner product of~\cite[1.7.9]{Federer1969}.
+
+> (F : H -> R) : H :=
+The argument~$F$ is a~real function on $\Hom(\R^m,\R^k)$; the value belongs to
+$\Hom(\R^m,\R^k)$.
+
+> regularity_hom_coefficients (fun q => F (E q)).
+The value is $\textsum{(a,b) \in I}{} F(E_{(a,b)}) E_{(a,b)}$, given by
+`regularity_hom_coefficients`. If $F$ is linear, it is the unique $\Omega$ with $\Omega \bullet
+\sigma = F(\sigma)$ for $\sigma \in \Hom(\R^m,\R^k)$, because the maps $E_{(a,b)}$ are
+orthonormal.
+
+@@ ctx Federer.RegularityQ2Data :: 1
+> Section RegularityBlockForm.
+The section~\rc{RegularityBlockForm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation X := (R_n R m).
+The abbreviation `X` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Y := (R_n R k).
+The abbreviation `Y` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation H := (Hom X Y).
+The abbreviation `H` stands for the space $\Hom(X,Y)$ of linear maps of~`X` into~`Y`.
+
+> Local Notation I := ('I_m * 'I_k)%type.
+The abbreviation~$I$ stands for the type of pairs $(a,b)$ with $a < m$ and $b < k$.
+
+> Local Notation ex := (@coordinate_basis R m).
+The abbreviation `ex` stands for the standard basis $e_1, \ldots, e_m$ of~$\R^m$.
+
+> Local Notation ey := (@coordinate_basis R k).
+The abbreviation `ey` stands for the standard basis $v_1, \ldots, v_k$ of~$\R^k$.
+
+> Local Notation E := (fun q : I => euclidean_rank_one_hom (ex q.1) (ey q.2)).
+The abbreviation~$E$ stands for the rank one maps $E_{(a,b)} = [ x \mapsto (x \bullet e_a) v_b ]$
+for $(a,b)$ in~$I$, given by `euclidean_rank_one_hom`; they form an~orthonormal basis of
+$\Hom(\R^m,\R^k)$ with respect to the inner product of~\cite[1.7.9]{Federer1969}.
+
+
+@@ Federer.RegularityQ2Data :: regularity_hom_coefficients
+> Definition regularity_hom_coefficients
+The member of $\Hom(\R^m,\R^k)$ with the coefficients~$c_{(a,b)}$ with respect to the basis of
+the rank one maps, as in~\cite[1.7.9]{Federer1969}.
+
+> (c : I -> R) : H :=
+The argument~$c$ assigns a~real number to every pair $(a,b)$ in~$I$; the value belongs to
+$\Hom(\R^m,\R^k)$.
+
+> \sum_(q : I) c q *: E q.
+The value is the sum $\textsum{(a,b) \in I}{} c_{(a,b)} E_{(a,b)}$; \rc{*:} is the multiplication
+of a~vector by a~scalar.
+

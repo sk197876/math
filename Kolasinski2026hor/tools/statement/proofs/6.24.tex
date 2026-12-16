@@ -1,0 +1,17 @@
+%% proof: 6.24
+%% decls: MK2.HigherOrderEstimates :: mk2_6_24_interior_estimates
+The proof is carried out in the Federer library. The theorem~\ref{@mk2_6_24_interior_estimates@}
+takes the numbers $\varepsilon_0$ and $\Delta_0$ of~\cite[5.2.14]{Federer1969}, named as in~6.22(d),
+from its formalisation (`federer_5_2_14_holds_proved`), sets $\varepsilon = \min \{ \varepsilon_0, c/4 \}$,
+and applies `ho_interior_estimate`, which derives~(1) and~(2) from the conclusion
+of~\cite[5.2.14]{Federer1969}. The membership $A(x) \in W(c,M)$ is converted into the bounds used
+there by `mk2_6_19_ho_legendre_set`.
+
+The library proof follows the manuscript. The local estimate applies~\cite[5.2.14]{Federer1969}
+on the balls $\oball z{\tau/4}$ with $z \in \cball br$, with inner radius $\tau/8$. The patching
+argument is part of the same step (`ho_interior_core`), and the local scaled norm is assembled as
+in the manuscript. For~(2), the basic estimate of~\cite[5.2.3, p.~536]{Federer1969} is used on
+$\oball z{\tau/2}$ with coercivity constant $c/2$, and the $\Lp{2}$ bounds are exchanged for
+supremum norms as in the manuscript. The hypotheses on~$g$ and~$\Omega$ are imposed on the open
+ball $\oball b{r'}$, which is weaker than on the closed ball, and the supremum of~$|g|$ is taken
+over $\oball b{r'}$.

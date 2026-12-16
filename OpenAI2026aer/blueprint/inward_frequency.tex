@@ -1,0 +1,212 @@
+% Adapted from OpenAI, Almost-everywhere regularity of stationary integral
+% varifolds (23 September 2026). Source items are cited at their statements.
+\begin{miniremark}
+The radial component of the tilt and the radial factor in the height come from the same orthogonal projection. Their product bounds the square of the normal flux. A second horizontal test differentiates the height without differentiating that projection along the varifold.
+\end{miniremark}
+
+\begin{lemma}[{\cite[Lemma~8.2]{OpenAI2026}}]
+\label{in:frequency}
+With a dot denoting differentiation with respect to $\log r$, the
+quantities in \ref{in:new-variables}\eqref{eq:in:variables} satisfy
+\begin{align}
+ \mathsf{N}&\leq\sqrt{\mathsf{R}}+Cr^2+\eta \mathsf{N},\label{eq:in:normalfrequency}\\
+ \left|\frac{\dot A}{H}-(2P-\mathsf{N}+\mathsf{R})\right|
+  &\leq C\{r\sqrt{\mathsf{R}}+r^2(1+\mathsf{N})\}+\eta(\mathsf{N}+\mathsf{R}),
+                         \label{eq:in:horizontalfrequency}\\
+ -\vdim{}\leq\frac{\dot H}{H}
+  &\leq2\mathsf{N}+Cr+\eta(\mathsf{N}+\mathsf{R}).\label{eq:in:heightfrequency}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Test normal stationarity with $z\phi$.  The exact normal-displacement trace formula
+\ref{ce:fit}\eqref{eq:ce:normaltrace} and \ref{in:new-variables}\eqref{eq:in:weightcomparison} give
+\begin{equation}\label{eq:in:normalflux}
+ \left|E-\int^{(r)}\rho\psi
+                     z\bullet P_{vh}v\,\ud\mu\right|
+       \leq Cr^2H+\eta E.
+\end{equation}
+In particular the $H_S\bullet z$ term is bounded using the weighted
+curvature-square estimate, rather than a height-independent error.
+For the tangent projection $\project{T}$, the algebra is exact: $\project{T}^2=\project{T}$
+and $(\project{T})_{hh}=I-B$
+imply
+\[
+ |P_{vh}v|^2=v\bullet(B-B^2)v
+       =b-|Bv|^2
+       \leq b-\frac{b^2}{|v|^2}=bh_r.
+\]
+Cauchy--Schwarz therefore bounds the absolute value of the flux in
+\eqref{eq:in:normalflux} by $\sqrt{RH}$.  Division by $H$ proves
+\eqref{eq:in:normalfrequency}.
+
+For the horizontal identity put $Z_0=\rho\mathbf u$ on $S$ and let
+$\overline Z_0(q)=J_zZ_0(\pi q)$ be its unweighted lift.  We first
+compute the full derivative of the kernel in the test
+$(\phi\circ\pi)\overline Z_0$.  Since $\uD\pi=K_z\circ P_h$ and
+$\grad_S\phi=-(\rho/r^2)\psi\mathbf u$,
+\[
+ \grad(\phi\circ\pi)=-\frac{\rho}{r^2}\psi K_z\mathbf u.
+\]
+Both this vector and $\overline Z_0=\rho J_z\mathbf u$ are horizontal.
+The product rule and $(\project{T})_{hh}=I-B$ therefore give exactly
+\[
+ \begin{split}
+ \project{T}\bullet\uD \bigl((\phi\circ\pi)\overline Z_0\bigr)
+ &=\phi \project{T}\bullet\uD \overline Z_0
+   -\frac{\rho^2}{r^2}\psi
+       (K_z\mathbf u)\bullet(I-B)(J_z\mathbf u)\\
+ &=\phi \project{T}\bullet\uD \overline Z_0-\frac{\rho^2}{r^2}\psi
+   +\frac{\rho^2}{r^2}\psi B[K_z\mathbf u,J_z\mathbf u].
+ \end{split}
+\]
+The identity coefficient is one because $J_z,K_z$ are self-adjoint
+inverses and $(K_z\mathbf u)\bullet(J_z\mathbf u)=|\mathbf u|^2=1$.
+The radial terms are understood to be zero on the central fibre, as
+their factors of $\rho^2$ require.
+
+For the remaining derivative, the pointwise block calculation in the
+proof of \ref{lt:curvedvariation} gives
+\[
+ \begin{split}
+ \project{T}\bullet\uD \overline Z_0
+ &=\operatorname{div}_SZ_0-B\bullet\nabla_SZ_0+\varepsilon_Z,\\
+ |\varepsilon_Z|
+ &\leq C\left\{|z|e|\nabla_SZ_0|
+  +\left[(|\nabla^\perp H_S|+|z|)|z|+\sqrt e\,|z|\right]|Z_0|\right\}.
+ \end{split}
+\]
+This is the estimate for the unweighted lift, so the product formula
+multiplies its entire remainder by $\phi$.  Subtract the reference
+identity $Q\int_S\operatorname{div}_S(\phi Z_0)\,\ud\operatorname{vol}_S=0$, in which
+$\operatorname{div}_S(\phi Z_0)=\phi\operatorname{div}_SZ_0-\rho^2\psi/r^2$.  Since
+$\dot A=(2-\vdim{})A+\int^{(r)}\rho^2\psi\,\ud M$, we obtain, with
+\[
+ \widetilde R=\int^{(r)}\rho^2\psi
+                  B[K_z\mathbf u,J_z\mathbf u]\,\ud\mu,
+\]
+the exact identity
+\begin{equation}\label{eq:in:horizontalidentity}
+ \begin{split}
+ \dot A={}&2A-E+\widetilde R
+   +r^2\int^{(r)}\phi(\operatorname{div}_SZ_0-\vdim{})\,\ud M\\
+ &-r^2\int^{(r)}\phi B\bullet(\nabla_SZ_0-I)\,\ud\mu
+   +r^2\int^{(r)}\phi\varepsilon_Z\,\ud\mu.
+ \end{split}
+\end{equation}
+
+In geodesic normal coordinates $y$, Gauss' lemma gives
+$Z_0(F(y))=\uD F(y)(y)$, where $F$ is the exponential chart.
+For the volume density $a(y)=\det\mathsf C(y)$ of~\ref{st:scaling},
+the divergence formula of~\ref{lt:new-chart-volume} gives
+\[
+ f=\operatorname{div}_SZ_0-\vdim{}=y\bullet \grad\log a.
+\]
+The logarithmic volume factor has vanishing first derivative at $0$
+and bounded second derivative in the fixed chart.  Consequently
+\[
+ |f|\leq C\rho^2,\qquad |\grad_S f|\leq C\rho,
+ \qquad \|a_r\|_{1,r}\leq K_{\mathrm{geo}},\quad a_r=f/r^2,
+\]
+for one fixed $K_{\mathrm{geo}}$.  Also
+$\|\nabla_SZ_0-I\|\le C\rho^2$.  The number
+$K_{\mathrm{app}}=\max\{1,K_{\mathrm{geo}}\}$ bounds both actual
+collar multipliers: $a_r$ here and $a=1$ in the bootstrap.  Choose
+$C_\eta$ in the convention above to dominate $K_{\mathrm{app}}C_1$
+and the finitely many other error prefactors in the frequency estimates.
+Then $\eta\geq K_{\mathrm{app}}\eta_1$ has a fixed prefactor, so
+\ref{in:new-variables}\eqref{eq:in:exponentialerror} applies.  The first line of
+\ref{in:collar}\eqref{eq:in:collarestimates} and positivity of $B$ now give
+\[
+ \begin{split}
+ r^2\left|\int^{(r)}\phi(\operatorname{div}_SZ_0-\vdim{})\,\ud M\right|
+   &\leq Cr^2(E+r^2H)+r^2\eta R,\\
+ r^2\left|\int^{(r)}\phi B\bullet(\nabla_SZ_0-I)\,\ud\mu\right|
+   &\leq Cr^2E.
+ \end{split}
+\]
+For the pointwise remainder use $|Z_0|\leq r$,
+$|\nabla_SZ_0|\leq C$, and $\sup|z|\leq\delta r$.  The first
+and last lines of \ref{in:new-variables}\eqref{eq:in:weightcomparison}, followed by
+Cauchy--Schwarz, bound its three terms respectively by
+\[
+ \begin{split}
+ r^2\int^{(r)}\phi|\varepsilon_Z|\,\ud\mu
+ &\leq C\delta rE+Cr^3(H+\delta^2E)
+                  +Cr^2\sqrt{E(H+\delta^2E)}\\
+ &\leq Cr^2(E+H)+\eta E.
+ \end{split}
+\]
+Here the term involving $\nabla^\perp H_S$ uses the weighted
+curvature-square bound inside $\Lambda$; the last term comes from
+$\sqrt e\,|z|\,|Z_0|$.
+
+It remains to compare the radial stress $\widetilde R$ with $R$.
+Positivity of $B$, its trace $e$, and $|J_z-K_z|\leq C|z|$ imply
+$|B[v,(J_z-K_z)\mathbf u]|\leq C|z|\sqrt{be}$.  Thus
+$|\widetilde R-R|$ is at most
+\begin{equation}\label{eq:in:radialreplacement}
+ Cr\sqrt R\left(\int^{(r)}\psi|z|^2e\,\ud\mu\right)^{1/2},
+\end{equation}
+by Cauchy--Schwarz.  Since $e\leq \vdim{}$, the second line of
+\ref{in:new-variables}\eqref{eq:in:weightcomparison} gives
+\[
+ |\widetilde R-R|
+ \leq Cr\sqrt{RH}+C\delta r\sqrt{R(E+R)}
+ \leq Cr\sqrt{RH}+\eta(E+R).
+\]
+Combining these estimates in \eqref{eq:in:horizontalidentity} and dividing
+by $H$ proves \eqref{eq:in:horizontalfrequency}.  The differentiated
+kernel has been exhausted by $\widetilde R$; every other remainder in
+that identity carries the weight $\phi$.
+
+Finally, set
+\[
+ Y=\frac{\rho K_z\mathbf u}{|K_z\mathbf u|^2}.
+\]
+This field is defined independently of the varifold tangent plane.
+Since $\grad\rho=K_z\mathbf u$, it satisfies
+$Y\bullet\grad_{T}\rho=\rho h_r$.  Testing stationarity with
+$\psi|z|^2Y$ consequently cancels the differentiated kernel exactly
+and gives
+\begin{equation}\label{eq:in:heightidentity}
+ \dot H=\int^{(r)}\psi\left\{
+ |z|^2(\trace_{T} DY-\vdim{}h_r)
+ +\frac{2\rho z\bullet P_{vh}K_z\mathbf u}{|K_z\mathbf u|^2}
+                         \right\}\,\ud\mu.
+\end{equation}
+There is no derivative of the measurable tangent projection in this
+calculation.  Also $\grad |z|^2=2z$ in the ambient Euclidean space,
+so normal-frame connection terms do not arise from this factor.
+
+The centre estimates give $t(y)/\rho(y)\to0$ as $\rho(y)\downarrow0$ and hence
+$|z|\leq C\rho^2$ on the support near the origin.  Although
+derivatives of $\mathbf u$ have norm at most $C/\rho$, differentiation
+of $Y$ thus gives, on the support,
+\[
+ \|\uD Y-P_h\|\le C(\rho+|z|/\rho)\le C_1r.
+\]
+It follows that $|\trace_T\uD Y-\vdim{}h_r-\vdim{}(1-h_r)+e|\le C\vdim r$.
+The positive $\vdim{}(1-h_r)$ contribution is bounded by
+$C\delta^2(E+R)$, by the proof of \ref{in:new-variables}\eqref{eq:in:weightcomparison}.
+The last error is at most $CrH+\eta(E+R)$, and the term
+$-e|z|^2$ can be discarded for an upper bound.  Replacing the
+denominator in the second term of \eqref{eq:in:heightidentity} by one
+costs at most $C\delta r\sqrt{RH}\leq CrH+\eta R$.
+Equation \eqref{eq:in:normalflux} now proves the upper bound in
+\eqref{eq:in:heightfrequency}.
+
+To justify the test at the central fibre, first remove $\rho<\epsilon$
+by a smooth radial cut-off $\chi_\epsilon$, equal to zero for
+$\rho\leq\epsilon$, equal to one for $\rho\geq2\epsilon$, and satisfying
+$|\grad\chi_\epsilon|\leq C/\epsilon$.  Since $|Y|\leq C\rho$,
+$|Y||\grad\chi_\epsilon|\leq C$ on the transition annulus.  Its extra
+term is therefore bounded, at fixed $r$, by a constant times
+$r^{-\vdim{}}\int_{\rho<2\epsilon}|z|^2\,\ud\mu$, which tends to zero.
+The preceding support bound and local mass bounds also justify all
+other limiting terms.  The lower bound in
+\eqref{eq:in:heightfrequency} follows directly from differentiating
+$r^{-\vdim{}}\psi_r$: its derivative in $\log r$ is at least
+$-\vdim{} r^{-\vdim{}}\psi_r$, and the remaining factor $|z|^2h_r$ is
+nonnegative and independent of $r$.
+\end{proof}

@@ -1,0 +1,175 @@
+%% key: OpenAI2026aer.SignedCurved :: aer_theorem_3_1_curved
+%% item: Theorem 3.1
+\begin{miniremark}
+  The theorem~\ref{@aer_theorem_3_1_curved@} concerns the curved case of the signed excess estimate
+  of~\cite[Theorem~3.1]{OpenAI2026}. Let $N$ denote the ambient dimension, called $n$ in the Rocq source. Fix natural
+  numbers $m,N,j$ and real numbers $\varkappa,\kappa$ with
+  \begin{displaymath}
+    0 < m \le N \,, \qquad 2 \le j \,, \qquad 0 < \varkappa \,, \qquad 0 < \kappa \,.
+  \end{displaymath}
+  For every positive integer $Q$, the theorem gives real constants $C \ge 1$ and $T_0 > 1$ with the
+  following property. Consider arbitrary sets $S,U,W \subseteq \R^N$ and $A,K \subseteq \R^m$,
+  maps $\varphi : \R^N \to \R^m$ and $\psi : \R^m \to \R^N$, tensor and derivative fields $\Xi$ and
+  $D$, a varifold $V$ over $U$, a derivative field $P$, a function $\sigma$ on the subsets of
+  $\R^m$, real numbers $p_0,b,l$, and a point $y \in \R^m$. Assume the following hypotheses.
+
+  The set $S$ is an $m$ dimensional submanifold of class $j$, and is also of class $3$. The pair
+  $(S,U)$ satisfies `aer_nearest_tube`: $U$ is open and consists of points of unique nearest
+  projection to $\Clos{S}$, the nearest-point map $\pi$ sends $U$ into $S$, the norm of the second
+  fundamental form of $S$ is at most $\varkappa$, $\varkappa \ge 0$, and
+  \begin{displaymath}
+    2\varkappa |q-\pi(q)| \le 1 \qquad \text{for every $q \in U$} \,.
+  \end{displaymath}
+  The tensor $\Xi$ represents the second fundamental form after tangent projection, $D$ is a
+  tangential derivative of its mean-curvature trace, and the required derivative of $\Xi$ obeys the
+  bound $\varkappa^2$ in tangent directions. Moreover, $V \in \IVar{m}(U)$, $\|\delta V\|(U)=0$,
+  the support of $\|V\|$ is proper over compact subsets of $S$, and $\pi|U$ is a field of class $1$
+  whose derivative is $P$. These conditions are collected in `aer_selection_tube`, with its curved
+  flag set to true.
+
+  The pair $(\varphi,\psi)$ is a chart of $S$ of class $2$ on $W$ and $A$, the sets $W$ and $A$ are
+  open, $A$ is convex, $\psi[A]=S$, and $K$ is a compact subset of $A$. The map $\psi$ is of class $j$,
+  and its differentials of orders $2,\ldots,j$ are bounded respectively by
+  $\varkappa,\varkappa^2,\ldots,\varkappa^{j-1}$. There is a linear isometry $I : \R^m \to \R^N$ such that for
+  every $z \in A$ some differential $M_z = \uD\psi(z)$ relative to $A$ satisfies
+  \begin{displaymath}
+    |M_z(u)-I(u)| \le \varkappa |z|\,|u| \,, \qquad
+    \bigl| |M_z(u)|-|u| \bigr| \le \varkappa |z|\,|u|
+    \qquad \text{for every $u \in \R^m$} \,.
+  \end{displaymath}
+  The hypothesis `aer_inward_normal_gauge` supplies maps $Z$ and $\uD Z$ giving a normal frame: for
+  every $z \in A$, the map $Z(z)$ is an isometry onto the normal space of $S$ at $\psi(z)$, so the
+  images of its coordinate vectors form an orthonormal frame; the frame is of class $j-2$ and has a
+  derivative field of class $1$, and for all
+  tangent and normal vectors $u$ and $v$
+  \begin{displaymath}
+    |\uD Z(z)(u)(v)| \le \varkappa |u|\,|v| \,, \qquad
+    |\transpose{Z(z)}(\uD Z(z)(u)(v))| \le \varkappa^2 |z|\,|u|\,|v| \,.
+  \end{displaymath}
+  The measure $\sigma$ is the total variation supplied by `aer_chart_variation` for the difference
+  between the two measures
+  \begin{displaymath}
+    \varphi_\#(\nu \restrict \psi[K]) \qquad \text{and} \qquad
+    Q\,\varphi_\#(\HM^m \restrict \psi[K]) \,,
+  \end{displaymath}
+  including the measure and Radon hypotheses used to form this variation. Here and below
+  $\nu=\pi_\#\|V\|$. The number $b$ is nonnegative and
+  \begin{displaymath}
+    |x-\pi(x)| \le b \qquad
+    \text{for every $x \in U \cap \spt\|V\|$} \,.
+  \end{displaymath}
+  Finally, $l \le p_0$ and $\cball{y}{4l} \subseteq \cball{0}{4p_0}$.
+
+  Let $e$ be half the squared Hilbert--Schmidt norm of the difference between the varifold tangent
+  projector and the tangent projector of $S$ at $\pi(x)$, and at $(x,T)$ over $U$ put
+  \begin{displaymath}
+    \lambda(x,T) = |x-\pi(x)|^2 + |H_S(\pi(x))|^2
+      + |\nabla^\perp H_S(\pi(x))|^2 \,.
+  \end{displaymath}
+  The measures in the conclusion are $D=\pi_\#(e\,V)$ and $\Lambda=\pi_\#(\lambda\,V)$, with the
+  densities taken with respect to the varifold measure on its bundle. For the cell
+  $B=\cball{y}{4l}$, set
+  \begin{displaymath}
+    \tau(B) = \sigma(B) + D(\psi[B]) + \Lambda(\psi[B]) \,.
+  \end{displaymath}
+  Suppose $l>0$, $B\subseteq K$, and $t\ge T_0$ satisfies
+  \begin{displaymath}
+    \tau(B) \le e^{-t}l^m \,, \qquad p_0+b \le e^{-\kappa t} \,.
+  \end{displaymath}
+  For all real numbers $a$ and $b'$, and for every $w : \R^m \to \R$ satisfying
+  \begin{displaymath}
+    0 \le w \le 1 \,, \qquad |w(x)-w(z)|\,l \le |x-z|
+      \quad \text{for all $x,z \in \R^m$} \,, \qquad
+    w(x)=0 \quad \text{whenever $|x-y|\ge l$} \,,
+  \end{displaymath}
+  let $\widetilde w$ equal $w\circ\varphi$ on $\psi[K]$ and zero elsewhere. If
+  \begin{displaymath}
+    a = 2\biggl(\int \widetilde w \,\mathrm d\nu
+      -Q\int_S \widetilde w \,\mathrm d\HM^m\biggr)
+      -\int \widetilde w \,\mathrm dD \,, \qquad
+    b' = \int \widetilde w \,\mathrm d\Lambda \,,
+  \end{displaymath}
+  with these integrals finite and real, then
+  \begin{displaymath}
+    a-Cb' \le \exp(-F_Q(t))\,e^{-t}l^m \,, \qquad
+    F_Q(t) = \exp_{2Q}\bigl((\log_{2Q}t)^{1/2}\bigr) \,.
+  \end{displaymath}
+  The separate corollary `aer_signed_curved_centre` specialises the same conclusion to $y=0$,
+  $p_0=l$, and $\gamma=l+b$, with $\uD\psi(0)$ itself required to be the linear isometry. It also uses
+  the same coefficient $C$ and threshold $T_0$.
+\end{miniremark}
+
+\begin{miniremark}
+  This is the curved case of~\cite[Theorem~3.1]{OpenAI2026}; it does not cover the whole item. The
+  formal development represented by the item map contains no declaration asserting the flat case as
+  part of this theorem: in that case the source puts $\Lambda=0$, omits the height-smallness
+  condition, and allows unbounded constant sheet offsets. The generic definition
+  `aer_contact_signed_interior` does have a Boolean flat/curved switch, and its inner estimate has the
+  alternative $\varkappa=0$, but the displayed root fixes the switch to true and assumes
+  $\varkappa>0$. It therefore does not state the flat assertion.
+
+  The curved conclusion corresponds to $\int w(L-C_Q\Lambda)\le e^{-F_Q(T)}d$
+  in~\cite[(3.4)]{OpenAI2026}. The Rocq version is in physical units: with $d=e^{-t}$,
+  both the smallness bound $\tau(B)\le d\,l^m$ and the right-hand side carry the factor $l^m$.
+  The test has $\operatorname{Lip}w\le 1/l$ instead of the normalised bound $1$. The reference manifold of~\cite[section~2]{OpenAI2026} is said to have
+  sufficiently high finite regularity for the later construction. The root assumes only $j\ge2$,
+  together with class $3$ for $S$ in `aer_selection_tube`; callers such as the centre construction
+  choose larger orders where needed. The extra normalisations $C\ge1$ and $T_0>1$ impose no
+  mathematical restriction on the unnamed sufficiently large constant and threshold
+  of~\cite[Theorem~3.1]{OpenAI2026}.
+
+  For the centred reading, taking $p_0=l$ and $b$ to be an upper bound for the support height gives
+  the smallness $\gamma\le e^{-\kappa t}$ with $\gamma=l+b$, corresponding to
+  $l+\sup|z_{\mathrm{phys}}|\le e^{-\kappa T}$ in~\cite[(2.6), (3.3)]{OpenAI2026}. In the
+  interior reading,~\cite[Theorem~3.1]{OpenAI2026} permits a smaller ball in an inherited frame; the
+  formal parameters $y,p_0$ retain the centre and scale of
+  the parent chart, and the smallness parameter is $p_0+b$. The ball $\cball{y}{4l}$ is constrained
+  to $\cball{0}{4p_0}$ and $K$. Both the ball and the support bound for the test are encoded with
+  closed metric balls; the test itself is zero for $|x-y|\ge l$.
+
+  There is also a change in the presentation of $\tau=|M|+D+\Lambda$. The coordinate function
+  $\sigma$ is the total variation of projected mass minus $Q$ times reference Hausdorff measure,
+  whereas $D$ and $\Lambda$ remain measures on the ambient space and are evaluated on $\psi[B]$.
+  Under the chart hypotheses this expresses the same quantity as the base-measure formulation
+  of~\cite[(2.5)]{OpenAI2026}. The reference term is $\HM^m$ restricted to $S$ rather than a
+  separate Riemannian volume type. In the curved case the weight $\lambda$ is exactly the sum of
+  squared support height, squared mean curvature and squared normal derivative of mean curvature
+  used in~\cite[(2.3)]{OpenAI2026}.
+  The hypotheses keep the chart derivative bounds and the normal-gauge bounds uniform with the same
+  $\varkappa$, as required by the fixed-geometry hierarchy.
+\end{miniremark}
+
+\begin{miniremark}
+  The Euclidean spaces are finite-coordinate types `R_n R N` and `R_n R m` over an arbitrary
+  MathComp `realType`. Linear maps are terms of `Hom`, tangent planes are orthogonal projectors, and
+  the varifold is an extended-real-valued set function on a dependent local Grassmann-bundle type.
+  The nearest-point map is a total function whose geometric specification is imposed on $U$. The
+  fields $\Xi$, $D$ and $P$ are likewise total functions; their values away from the relevant
+  surface or chart do not add geometric content. The second fundamental form and its derivative use
+  curried multilinear-map types, while the tilt and the normal derivative of mean curvature use
+  Hilbert--Schmidt norms. The normal gauge uses a linear map from $\R^{N-m}$, with the truncated
+  natural-number subtraction harmless because $m\le N$.
+
+  The measure arguments are functions on all subsets, with extended-real values. The definition
+  `aer_chart_variation` explicitly packages the Radon-measure data needed to define the signed mass
+  action and its Daniell total variation; it does not introduce an arbitrary unrelated function
+  $\sigma$. The projected tilt and curvature measures are formed by weighting the varifold measure
+  and then taking the pushforward by $[ (x,T) \mapsto \pi(x) ]$. The reference measure is the ordinary
+  Hausdorff measure on $\R^N$. Test functions are pulled back through $\varphi$ and multiplied by the
+  characteristic function of $\psi[K]$, producing a total ambient function.
+
+  Real integrals are represented existentially by real witnesses through `is_measure_integral` and
+  `aer_corrected_excess`. This is why the formal conclusion quantifies over $a,b'$ instead of placing
+  possibly nonfinite extended-real integrals directly in a subtraction. The weights are described by
+  a record containing the pointwise range, the undivided Lipschitz inequality, and vanishing outside
+  the open ball. The iterated exponential, logarithm and square root are total real functions; the
+  statement imposes no separate iterated-logarithm domain condition beyond $t\ge T_0$, while its
+  intended use and the growth arguments concern sufficiently large $t$.
+
+  The section hypotheses $0<m\le N$, $j\ge2$, $\varkappa>0$ and $\kappa>0$ become premises when the
+  theorem is exported. The Boolean `curved` of the supporting definitions is fixed to true, and
+  $\Lambda$ is built with that flag. The additional metric comparison is retained beside the common
+  reference isometry even though the former follows from the latter by the reverse triangle
+  inequality. Finally, the root proves only existence of $C,T_0$ and does not itself include the
+  separate centred corollary in its conclusion.
+\end{miniremark}

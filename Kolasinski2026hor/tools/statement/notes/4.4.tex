@@ -1,0 +1,68 @@
+%% key: MK2.HeightDisplacementDifferential :: mk2_4_4_normal_displacement_differential
+%% item: Lemma 4.4
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_4_4_normal_displacement_differential@} reads as follows, for every field of
+    real numbers \rc{R} and all natural numbers $n$ and~$m$. Suppose $M$ is an~$m$~dimensional
+    submanifold of class~$2$ of~$\R^n$, and let $\tau$, $\uD \tau$ and~$\kappa_M$ be as
+    in~\cite[4.2]{Kolasinski2026hor}, with $\nu(x) = \id{\R^n} - \tau(x)$ for $x \in \R^n$. Suppose
+    $\kappa_M < \infty$, let $\kappa_M^{-1} = \infty$ if $\kappa_M = 0$, let
+    \begin{displaymath}
+        U = \R^n \cap \bigl\{ x : \dist(x,M) < \min \{ \kappa_M^{-1} ,\, \reach(M) \} \bigr\} \,,
+        \qquad \alpha(y) = y - \npp{M}(y) \quad \text{for $y \in \R^n$} \,,
+    \end{displaymath}
+    suppose $x \in U$, and let $a = \npp{M}(x)$. Then there are $\gamma, \delta, L \in
+    \Hom(\R^n,\R^n)$ such that
+    \begin{gather}
+        \gamma(u) = \bigl\langle \alpha(x) ,\, \uD \tau(a)(\tau(a)(u)) \bigr\rangle \in \Tan(M,a)
+        \quad \text{for $u \in \R^n$} \,, \qquad \|\gamma\| \le \kappa_M |\alpha(x)| \,, \\
+        \delta(u) \in \Tan(M,a) \,, \quad \delta \bigl( (\tau(a) - \gamma)(u) \bigr) = u \,, \quad
+        (\tau(a) - \gamma) (\delta(u)) = u \quad \text{for $u \in \Tan(M,a)$} \,,
+    \end{gather}
+    $\alpha|U$ is differentiable at~$x$ with $\uD (\alpha|U)(x) = L$, and
+    \begin{displaymath}
+        L(u) = - \delta(\gamma(u)) + \nu(a)(u) \quad \text{for $u \in \R^n$} \,.
+    \end{displaymath}
+    Here $\dist(x,M)$ is the distance in the extended real numbers, $\reach(M)$ the reach
+    of~\cite[4.1]{Federer1959}, $\npp{M}$ the nearest point map
+    of~\cite[section~2]{Kolasinski2026hor} at the points of $\Unp(M)$, and $\|\gamma\|$ the
+    operator norm for the Euclidean norm.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[4.4]{Kolasinski2026hor} defines, for $x \in U$, $\alpha(x) = x -
+    \npp{M}(x)$, $\gamma(x) = \uD [ M \ni y \mapsto \tau(y) \alpha(x) ](\npp{M}(x)) \circ
+    \tau(\npp{M}(x))$ and $\beta(x) = \tau(\npp{M}(x)) - \gamma(x)$, and asserts $\uD \alpha(x) u
+    = - \beta(x)^{-1} \circ \gamma(x) u + \nu(\npp{M}(x)) u$ for $u \in \R^n$, where $\beta(x)^{-1}$
+    is the inverse on $\Tan(M,\npp{M}(x))$ and $\im \gamma(x) \subseteq \Tan(M,\npp{M}(x))$. The
+    Rocq statement differs from it in the following respects.
+
+    The statement concerns one point $x \in U$. The maps $\gamma(x)$ and $\beta(x)^{-1}$ are given
+    existentially: $\gamma$ by its values, and $\delta$ as a~linear map whose restriction to
+    $\Tan(M,a)$ is the inverse of $\beta(x)|\Tan(M,a)$. The differential of $[ M \ni y \mapsto
+    \tau(y) \alpha(x) ]$ at~$a$ is written as the evaluation at $\alpha(x)$ of $\uD \tau(a)$; the
+    two agree on $\Tan(M,a)$, where both are defined, since the evaluation at $\alpha(x)$ is
+    linear.
+
+    The existence of $\uD \alpha(x)$, the inclusion $\im \gamma(x) \subseteq \Tan(M,a)$ and the
+    invertibility of $\beta(x)$ on $\Tan(M,a)$, which the manuscript states as remarks or within
+    the proof, are conclusions. The bound $\|\gamma(x)\| \le \kappa_M |\alpha(x)|$, stated
+    in~\cite[4.5]{Kolasinski2026hor}, is also a~conclusion here.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The set~$U$ is `mk2_height_tube M`, the distance and the reach being extended real numbers, and
+    $\kappa_M^{-1}$ is `mk2_height_curvature_radius M`; the hypothesis $\kappa_M < \infty$ is part
+    of~\ref{@mk2_4_1_height_setup@}. If $U$ is empty, the statement is vacuous.
+
+    The maps $\npp{M}$ and~$\alpha$ are total functions on~$\R^n$ (`federer1959_nearest_point`,
+    `mk2_height_normal_displacement`); $U$ is open and contained in $\Unp(M)$, so that their
+    values on~$U$ are the ones of the manuscript, and the differential of~$\alpha$ is taken
+    relative to~$U$. The maps $\tau$ and~$\nu$ are the total functions
+    `allard_finite_tangent_projector M` and `allard_finite_normal_projector M`; they are used only
+    at the point $a \in M$. The differential $\uD \tau(a)$ is a~partial function with domain
+    $\Tan(M,a)$, applied to $\tau(a)(u) \in \Tan(M,a)$. The inequality $\|\gamma\| \le \kappa_M
+    |\alpha(x)|$ is one of extended real numbers.
+\end{miniremark}

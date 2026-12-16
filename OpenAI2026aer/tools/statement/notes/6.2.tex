@@ -1,0 +1,136 @@
+%% key: OpenAI2026aer.FluxUniform :: aer_lemma_6_2
+%% item: Lemma 6.2
+\begin{miniremark}
+    In the notation of~\cite[Lemma~6.2]{OpenAI2026}, the declaration~\ref{@aer_lemma_6_2@}
+    reads as follows, for every field of real numbers \rc{R}. Fix $0<m \le n$, an order
+    $j \ge 2$, a positive count $q$, a curvature bound $k \ge 0$, and $L_2>0$; if the Boolean
+    \rc{curved} is false, suppose $k=0$. There is a natural number $k_0$ such that, for every
+    $0<\varepsilon \le 1$, there is $b_0>1$ for which `aer_flux_physical` holds whenever
+    $B_1 \ge b_0$. The exponent $k_0$ is chosen before $\varepsilon$, and the threshold $b_0$ after
+    it.
+
+    The physical assertion concerns every reference $S \subseteq \R^n$, tube $U$, chart
+    $\psi:\R^m \to \R^n$ on $A \subseteq \R^m$ with inverse coordinate map $\phi$ on
+    $W \subseteq \R^n$, compact $K \subseteq A$, and stationary integral varifold $V$ over the
+    Grassmann bundle above $U$. More precisely, `aer_selection_tube` requires $S$ to be a
+    submanifold of class~$3$, with its reference tensor, tangential derivative and curvature
+    bound $k$, requires the tensor to vanish in the flat case, and includes stationarity,
+    properness on the support and regularity of the nearest-point projection. The maps
+    $\phi,\psi$ form a coordinate system of class~$2$, the sets $W,A$ are open, $A$ is convex,
+    $\psi[A]=S$, and $k|z| \le 1/6$ for every $z \in A$. The chart $\psi$ has class $j$, its
+    derivatives of orders $2,\ldots,j$ satisfy their $k$-power bounds, and a fixed linear
+    isometry approximates its first derivative with error at most $k|z||v|$. There is a
+    class~$1$ normal frame $Z(z):\R^{n-m}\to\R^n$ with derivative $DZ$, preserving inner
+    products and having image $\Nor(S,\psi(z))$, such that
+    $|DZ(z)(u)(v)| \le k|u||v|$ for every $z \in A$, $u \in \R^m$ and $v \in \R^{n-m}$.
+    The spatial support of $\|V\|$ in $U$ also satisfies the height bound
+    $k|z-\npp{S}(z)| \le 1/16$.
+
+    The measure $\rho$ over $\R^m$ is the total variation supplied by `aer_chart_variation` for
+    the difference, restricted to $\psi[K]$ and transported by $\phi$, of the projected weight
+    of $V$ and $q\HM^m$. Let the tilt and reference measures be the corresponding coordinate
+    images of their weighted varifold measures, let their sum with $\rho$ be $\tau$, and let
+    $\mu$ be `aer_flux_placed` applied to $\tau$. Thus $\mu$ is the $l^{-m}$-normalised measure
+    in the unit chart about $y$, restricted to $\cball{0}{4}$ and placed in the fundamental
+    cube of side~$16$. Put $\operatorname{unit}(z)=(z-y)/l$, $\operatorname{dil}(z)=lz+y$,
+    $Q_0=\operatorname{unit}[K]$, and let the centre be $x-\mathrm{mid}$, where
+    $\mathrm{mid}=(8,\ldots,8)$.
+
+    The remaining hypotheses are as follows. The physical radius satisfies $0<l \le 1$ and
+    $kl \le 1$, and $\cball{y}{4l} \subseteq K$ and $|\mathrm{mid}-x| \le 1$. The run parameters
+    satisfy $T_0>0$, $\log T_0 \le F_0$, $e^b \le 1$, $a \le t \le e$, and
+    \begin{displaymath}
+        b_0 \le B_1 \le T_0 \,, \qquad B_1 \le 2t-\log I(t) \,.
+    \end{displaymath}
+    The cutoff $f$ is continuous, $0 \le f \le 1$, $f=1$ on $\cball{0}{2}$, and $f=0$ outside
+    $Q_0$. The tilt and reference measures are measures, and $\mu$ is finite. Set $s=e^t$,
+    $\operatorname{lev}=2t-\log I(t)$, $\delta=e^{-\operatorname{lev}}$ and
+    $L=B_1^\varepsilon$, and let $G(u)$ be the periodised Gaussian average $\mu_u(x)$. Set
+    $W_0(v)=e^{2v}G(e^v)$. The record `aer_excess_run` requires $a<e \le b$ and $I(e)>0$;
+    $I$ is the future envelope of $A_2$ with exponent $K_1$; its initial and terminal levels
+    satisfy
+    \begin{displaymath}
+        2a-\log I(a) \le a_0+\log L_2 \,, \qquad 2e-\log I(e)=T_0/2 \,;
+    \end{displaymath}
+    and, for every $t \in [a,e]$, it requires
+    $a_0 \le 2t-\log I(t) \le T_0/2$ and $t+F_0<b$. It also requires
+    $W_0(u) \le e^{K_1(u-t)}L_2I(t)$ whenever $a \le t \le e$ and $t \le u \le b$.
+    At twice the scale, the local tilt average is bounded by the periodised average:
+    \begin{displaymath}
+        l^{-m}\int fG_{2s}^{x-\mathrm{mid}}\,\ud(\operatorname{unit}_\#\mathrm{tilt})
+        \le G(2s) \,.
+    \end{displaymath}
+
+    The final input is `aer_excess_flux_witness`. Explicitly, in the unit chart there are a
+    nonnegative normal multiplier $M$ with Lipschitz constant at most $6/(ls)$ and a flux
+    integrand $F$ such that the cutoff second moment has the same finite integral for $V$ and
+    $\|V\|$, lies between zero and $L^2\delta$, and the flux integral is at least $\delta/L$.
+    At every bundle point the pointwise inequality in the record bounds $F^2$ by the product
+    of this multiplier cost and the cutoff value of $|u|^2$ times the tilt. Here $u$ is the
+    displacement from the centre divided by $s$; the cutoff and weighting include $f$ and
+    $l^{-m}$, exactly as in the record.
+
+    Define $r=(80\log L)^{1/2}s$. The conclusion is $40r<1$ and, for every cube $Q$ in any of
+    the $3^m$ alternating half-open dyadic grids with $16r<\ell(Q) \le 40r$ and
+    \begin{displaymath}
+        \cball{x}{r} \subseteq Q \subseteq \cball{x}{40mr} \,,
+    \end{displaymath}
+    the density $d(Q)=\mu(Q)/|Q|$ satisfies
+    \begin{displaymath}
+        L^{-8}\delta \le d(Q) \le L^2\delta \,, \qquad
+        L^{-10}\mu(Q) \le \mu(Q \without H) \,,
+    \end{displaymath}
+    where $H$ is the union of all subcubes $R \subseteq Q$ in the same grid with
+    $d(R)>L^{k_0}\delta$. This is `aer_grid_reverse` with the explicit conclusion
+    `aer_flux_controlled`.
+\end{miniremark}
+
+\begin{miniremark}
+    The formal statement is a uniform physical-chart theorem with the controlled-density
+    fraction as its conclusion, not an assertion about an arbitrary abstract family of grids.
+    The $3^m$ grids are the concrete adjacent grids obtained from one-third shifts, and their
+    cubes are half-open. The universal conclusion for all suitably placed cubes is stronger
+    than merely naming one cube. The separate declaration `aer_grid_witness_cube` uses the grid
+    covering property to produce such a cube at a witness level. Its side is comparable to
+    $s(\varepsilon\log B_1)^{1/2}$ with an explicit dimensional constant, which supplies the
+    logarithmic side-length bound and the required inclusion after enlarging the threshold.
+    The placed measure $\mu$, rather than the unnormalised manuscript measure $\nu$, is used
+    throughout; the physical factor $l^{-m}$ is therefore retained in the formal input.
+
+    With $L=B_1^\varepsilon$, the density bounds use $L^{-8}$ and $L^2$, and the fraction is
+    $L^{-10}$. These powers replace the unspecified constants in~\cite[(6.13)]{OpenAI2026}
+    and give the explicit value $c_*=10$ in~\cite[(6.14)]{OpenAI2026}. There is an important difference in the other exponent. The dense
+    threshold is $(B_1^\varepsilon)^{k_0}\delta=B_1^{k_0\varepsilon}\delta$, not literally
+    $B_1^{C_*}\delta$ with $C_*$ independent of $\varepsilon$. The order in which $k_0$ and
+    $\varepsilon$ are chosen fixes the exponent relative to $L$, but does not by itself make
+    $k_0\varepsilon$ independent of $\varepsilon$. This qualification should not be hidden by
+    calling the two formulations identical.
+
+    The flux and second-moment record replaces the manuscript's long derivation
+    of~\cite[(6.15)]{OpenAI2026} and~\cite[(6.17)]{OpenAI2026}, while the run and chart
+    hypotheses organise the dilation, tail and comparison
+    estimates needed to establish it in applications. The theorem itself provides uniform
+    constants for that whole package. In the completion of~\cite[Theorem~3.1]{OpenAI2026},
+    `aer_grid_from_path_uniform` feeds the controlled fraction into the grid construction that
+    supplies the payment condition on marked witness cubes, which is then combined
+    with~\cite[Lemmas~6.1 and~6.3]{OpenAI2026}.
+\end{miniremark}
+
+\begin{miniremark}
+    The ambient spaces are Euclidean coordinate types over \rc{R}; dimensions and $j,q,k_0$ are
+    natural numbers, whereas $k,B_1,\varepsilon$ and the run parameters are real. Truncated
+    subtraction in the type $\R^{n-m}$ is harmless under $m \le n$. The Boolean \rc{curved}
+    separates a flat reference, for which $k=0$, from the curved case. The expression
+    $B_1^\varepsilon$ is `real_power`, but $L^{k_0}$ and the other exponents written with
+    natural indices are ordinary iterated powers.
+
+    The varifold is an extended-real-valued set function on the Grassmann-bundle subtype above
+    $U$. All measures are outer set functions with extended real values, and the measure and
+    integral hypotheses are predicates rather than assignments of arbitrary conventional
+    values. Grid densities are real numbers computed through `fine`; for the finite cubes used
+    here they are the genuine quotients by coordinate Lebesgue volume. The second-moment
+    hypothesis deliberately includes both the varifold integral and its weight integral.
+    Restriction to $\psi[K]$, nearest-point projection, chart pushforward and the subsequent
+    placement are separate operations in the encoding, which prevents the physical and unit
+    chart normalisations from being conflated.
+\end{miniremark}

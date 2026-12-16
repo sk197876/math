@@ -1,0 +1,138 @@
+%% key: MK2.HigherOrderEstimates :: mk2_6_29_quantitative_regularity
+%% item: Theorem 6.29
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_6_29_quantitative_regularity@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $d$ and~$n$ with $1 \le d \le n$; the Rocq numbers
+    \rc{m} and~\rc{k} are $d$ and $n-d$. It asserts the proposition~\ref{@ho_statement@}. Let $H =
+    \Hom(\R^d,\R^{n-d})$ and $P = \R^d \times \R^{n-d} \times H$, with the inner product
+    of~\cite[1.7.11]{Federer1969}. Suppose $0 < c < M$ and $0 < \delta < 1$. Then there is
+    $\varepsilon > 0$ such that for every integer $q \ge 2$ there are a~real number~$\Delta$ and
+    a~function $\Delta_0 : \R \to \R$ with the following property. Suppose $V \subseteq P$, $G : P
+    \to \R$, $U \subseteq \R^d$, $f : \R^d \to \R^{n-d}$, $A : \R^d \to \bigodot^2 H$, $b \in
+    \R^d$, $\varrho \in \R$, $Z \subseteq P$ and $\alpha : \{ 0, 1, 2, \ldots \} \to \R$ satisfy
+    the following hypotheses (\ref{@ho_hypotheses@}): $V$ is open and $G$ is of class~$q+1$ on~$V$;
+    $U$ is open, $f$ is of class~$1$ on~$U$, $\hoelder{\delta}{\uD f|U} < \infty$ and $\psi(x) =
+    (x, f(x), \uD f(x)) \in V$ for $x \in U$; whenever $\theta \in \dspace{U}{\R^{n-d}}$, the
+    function $[ x \mapsto \langle (0, \theta(x), \uD\theta(x)), \uD G(\psi(x)) \rangle ]$ is
+    $\LM^d \restrict U$ summable with integral~$0$;
+    \begin{gather}
+        A(x)(\sigma,\tau) = \langle (0,0,\sigma) \odot (0,0,\tau), \uD^2 G(\psi(x)) \rangle
+        \quad \text{for $x \in U$ and $\sigma, \tau \in H$} \,, \\
+        0 < \varrho \,, \qquad \cball b\varrho \subseteq U \,, \qquad Z \subseteq V \,, \qquad
+        \psi[\cball b\varrho] \subseteq Z \,, \\
+        \|\uD^p G(w)\| \le \alpha_p \quad \text{for $p \in \{ 0, 1, \ldots, q+1 \}$ and $w \in Z$}
+        \,;
+    \end{gather}
+    the set~$Z$ is convex; and for every $w \in Z$ there is $\Upsilon \in W(c,M)$ with
+    $\Upsilon(\sigma,\tau) = \langle (0,0,\sigma) \odot (0,0,\tau), \uD^2 G(w) \rangle$ for
+    $\sigma, \tau \in H$. Then $E = \hnorm{\delta}{\uD f}{b,\varrho}{\varrho}$ is a~real number
+    (\ref{@ho_E@}), and the following two statements hold, with $\Lambda$, $\varrho_q$
+    and~$\Gamma_q$ formed from $\Delta$, $E$ and~$\alpha$ as in~\cite[6.29(m)]{Kolasinski2026hor}
+    (\ref{@ho_lambda@}, \ref{@ho_radius@}, \ref{@ho_gamma@}) and $\Lambda_0 = \max \{ 1, \alpha_2,
+    \ldots, \alpha_{q+1} \}$ (\ref{@ho_lambda_zero@}).
+
+    First, suppose $\varrho^\delta \alpha_3 \hoelder{\delta}{\psi|\cball b\varrho} \le \varepsilon$
+    (\ref{@ho_smallness@}). Then the conclusions of~\ref{@ho_conclusions@} hold: $f$ is of
+    class~$q$ on $\oball b\varrho$ and $\hoelder{\delta}{\uD^q f|K} < \infty$ for every compact $K
+    \subseteq \oball b\varrho$; and there are maps $\Omega_s : \R^d \to H$, for all finite
+    sequences~$s$ of members of $\{ 1, \ldots, d \}$, such that, with $\uD_s$ and the derivatives
+    taken relative to $\oball b\varrho$,
+    \begin{gather}
+        \textint{\oball b\varrho}{} \langle \uD\uD_s f \odot \uD\theta, A \rangle \ud \LM^d
+        = \textint{\oball b\varrho}{} \Omega_s \bullet \uD\theta \ud \LM^d
+        \quad \text{for $\theta \in \dspace{\oball b\varrho}{\R^{n-d}}$} \,, \\
+        \Omega_{(i)}(x) \bullet \sigma = \langle (0, \sigma(e_i), 0), \uD G(\psi(x)) \rangle -
+        \langle (0,0,\sigma) \odot (e_i, \uD_i f(x), 0), \uD^2 G(\psi(x)) \rangle \,, \\
+        \Omega_{(s_1, \ldots, s_p, i)}(x) \bullet \sigma = \uD_i \Omega_s(x) \bullet \sigma -
+        \uD_i \bigl[ y \mapsto A(y)(\uD\uD_s f(x), \sigma) \bigr](x) \,,
+    \end{gather}
+    where $\Omega_s$ is of class $q-p$ on $\oball b\varrho$ and both integrals exist in the
+    first line for $s$ of length $p \in \{ 1, \ldots, q-1 \}$, the second line holds for $i \in \{
+    1, \ldots, d \}$, $x \in \oball b\varrho$ and $\sigma \in H$, and the third for $s$ of length $p
+    \in \{ 1, \ldots, q-2 \}$, $i$, $x$ and~$\sigma$ as before (\ref{@federer_5_2_15_omega@} with
+    $\oball b\varrho$ in place of~$U$). Moreover,
+    \begin{displaymath}
+        \textsum{p=1}{q} \varrho^{p-1} \hnorm{\delta}{\uD^p f}{b,r}{\varrho} \le \Gamma_q
+        \quad \text{for $r = \varrho_q$ and for $r = \varrho/2$} \,,
+    \end{displaymath}
+    the left side being formed with the derivatives relative to $\oball b\varrho$
+    (\ref{@ho_derivative_sum@}).
+
+    Second, suppose $G(z) = G(w)$ whenever $z, w \in V$ have the same third component. Then
+    \begin{displaymath}
+        \langle (0, \sigma(e_i), 0), \uD G(\psi(x)) \rangle - \langle (0,0,\sigma) \odot (e_i,
+        \uD_i f(x), 0), \uD^2 G(\psi(x)) \rangle = 0
+        \quad \text{for $i \in \{ 1, \ldots, d \}$, $x \in U$ and $\sigma \in H$} \,,
+    \end{displaymath}
+    with $\uD_i$ relative to~$U$; and if $\alpha_3 E \le \varepsilon$ and $E \le 1$, then the
+    conclusions of~\ref{@ho_conclusions@} and the two estimates above hold with $\Delta_0(\Lambda_0)
+    E$ in place of~$\Gamma_q$.
+
+    Here $\uD f$ and $\uD\theta$ are the differentials relative to~$U$, $e_1, \ldots, e_d$ is the
+    standard base of~$\R^d$, and $\uD_s$ is the iterated partial derivative
+    (\ref{@regularity_partial@}) whose outermost derivative is given by the first entry of~$s$; the
+    norm $\|\uD^p G(w)\|$ and the norms of the values of $\uD^p f$ in the estimate are those
+    of~\cite[3.1.11]{Federer1969}, while $E$ and $\hoelder{\delta}{\uD f|U}$ are formed with the
+    Euclidean norm of~$H$ of~\cite[1.7.9]{Federer1969}, and the Hölder constants of $\uD^q f$ on
+    compact sets with the norm of~\cite[1.10.6]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.29]{Kolasinski2026hor} takes $d$, $n$, $\delta$, $c$, $M$ as
+    in~\cite[6.24]{Kolasinski2026hor}, asserts the existence of $\varepsilon > 0$, and assumes
+    the hypotheses (a)--(h) with
+    $f$, $A$ defined on~$U$, $G$ on~$V$ and $\alpha_p$ the supremum of $\|\uD^p G\|$ over~$Z$, and
+    concludes (i)--(n); the constant $\Delta(d,n,\delta,c,M,q)$ of~(m) and the
+    constant~$\Delta_0(d,n,\delta,c,M,q,\Lambda_0)$ of~(n) are asserted to exist. The Rocq
+    statement differs from it in the following respects.
+
+    Both statements posit an~existential $\varepsilon$ before~$q$ and identify it with a suitable
+    threshold of~\cite[6.24]{Kolasinski2026hor} only in the proof. The case $d = n$ is admitted,
+    and the hypothesis $1
+    \le d$ is that of~\ref{@mk2_6_29_quantitative_regularity@}. The numbers~$\alpha_p$ are any
+    upper bounds of $\|\uD^p G\|$ on~$Z$ instead of the suprema; this strengthens the statement,
+    which yields that of the manuscript when $\alpha_p$ are the suprema. The finiteness of~$E$ is
+    a~conclusion.
+
+    The recursion~(l) for~$\Omega_s$ is stated in the form of~\cite[5.2.15(10)]{Federer1969}: the
+    new index is appended to~$s$, and $\uD_i A$ enters through the partial derivative of the real
+    function $[ y \mapsto A(y)(\uD\uD_s f(x), \sigma) ]$. The manuscript refers instead to the
+    recursion~\cite[6.20(1)]{Kolasinski2026hor} applied with $\uD_i f$ in place of~$f$; the two
+    recursions agree by the symmetry of the partial derivatives of~$f$. The vanishing of
+    $\Omega_{(i)}$ in~(n) is stated, without the smallness hypothesis, as the vanishing of the right
+    side of~(k) at every point of~$U$; by~(k) it gives $\Omega_{(i)} = 0$ on $\oball b\varrho$
+    whenever the conclusions (i)--(l) hold. The independence of~$G$ of its first two variables is
+    expressed by $G(z) = G(w)$ for $z, w \in V$ with equal third components.
+
+    The membership $\Upsilon \in W(c,M)$ is the proposition~\ref{@ho_legendre_set@}: there is $c' >
+    c$ with $c' |v|^2 |y|^2 \le \Upsilon(\omega \cdot y, \omega \cdot y)$, where $\omega = [ x
+    \mapsto x \bullet v ]$, for $v \in \R^d$ and $y \in \R^{n-d}$, and $\|\Upsilon\| < M$ with the
+    norm of~\cite[1.10.5]{Federer1969}. By compactness of the unit spheres this is equivalent to
+    the definition~\cite[6.19]{Kolasinski2026hor}. The term $p = 1$ of the estimate is measured with
+    the norm of~\cite[3.1.11]{Federer1969}, whereas~$E$ uses the Euclidean norm of~$H$; the two
+    norms differ by a~factor at most $\min \{ d, n-d \}^{1/2}$.
+
+    The theorem is proved by the theorem \rc{federer\_5\_2\_15\_quantitative} of the Federer
+    library, a~quantitative form of~\cite[5.2.15]{Federer1969}, and does not use the declarations
+    formalising~\cite[6.27]{Kolasinski2026hor}. In the theorem `federer_5_2_15` of that library the
+    Hölder condition printed in~\cite[5.2.15(8)]{Federer1969} for $\uD^{q-p}\Omega_s$ is omitted,
+    because it is false in general; the manuscript's conclusion~(j) does not contain it, so this
+    omission causes no difference here.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The functions $G$, $f$, $A$ and~$\Omega_s$ are total; only the values of $G$ on~$V$, of $f$
+    and~$A$ on~$U$, and of~$\Omega_s$ on $\oball b\varrho$ enter. The differentials of~$f$ are
+    taken relative to~$U$ in the hypotheses and relative to $\oball b\varrho$ in the conclusions;
+    on $\oball b\varrho$ they agree. The integral of the Euler--Lagrange system~(d) is asserted to
+    exist, with value~$0$. The smallness hypothesis is an~inequality of extended real numbers; the
+    product $\varrho^\delta \alpha_3 \hoelder{\delta}{\psi|\cball b\varrho}$ uses the convention
+    $0 \cdot \infty = 0$, and $\psi$ takes values in~$P$ measured by the norm of the inner
+    product. The sequence~$\Gamma_p$ is defined by recursion on~$p$ with $\Gamma_0 = \Gamma_1 = E$;
+    the value $\Gamma_0$ does not occur. The dependence of the constants is expressed by the order
+    of the quantifiers: $\varepsilon$ depends on $d$, $n-d$, $\delta$, $c$ and~$M$, and $\Delta$
+    and the function~$\Delta_0$ also on~$q$.
+\end{miniremark}

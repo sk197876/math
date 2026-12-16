@@ -1,0 +1,42 @@
+@@ ctx Menne2010.ApproximationStatement :: 2
+> End ApproximationNotation.
+The section~\rc{ApproximationNotation} ends; its variables, hypotheses and abbreviations are no longer in scope.
+
+> Section JoinNorm.
+The section~\rc{JoinNorm} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+@@ Menne2010.ApproximationStatement :: menne_3_14_projections
+> Definition menne_3_14_projections
+The orthogonal projections $\pi$ and~$\sigma$ of~\cite[3.14]{Menne2010} adapted to~$T$.
+
+> (T : G)
+The variable~$T$ is a~member of $\pgrass{n+m}{n}$,
+
+> (pi : Hom E (R_n R n))
+$\pi \in \Hom(\R^{n+m},\R^n)$,
+
+> (sigma : Hom E (R_n R m)) :
+and $\sigma \in \Hom(\R^{n+m},\R^m)$;
+
+> Prop :=
+the value is a~proposition:
+
+> exists (pis : Hom (R_n R n) E) (sigmas : Hom (R_n R m) E),
+> [/\ is_orthogonal_map (@euclidean_inner_product R n) (@euclidean_inner_product R (n + m))
+> (hom_as_linear pis) /\
+> is_adjoint (@euclidean_inner_product R n) (@euclidean_inner_product R (n + m))
+> (hom_as_linear pis) (hom_as_linear pi),
+> is_orthogonal_map (@euclidean_inner_product R m) (@euclidean_inner_product R (n + m))
+> (hom_as_linear sigmas) /\
+> is_adjoint (@euclidean_inner_product R m) (@euclidean_inner_product R (n + m))
+> (hom_as_linear sigmas) (hom_as_linear sigma),
+> (forall z, (set_val T : Hom E E) z = z <-> range pis z) &
+> (forall y, pi (sigmas y) = 0)].
+there are orthogonal injections $\pi^* : \R^n \to \R^{n+m}$ and $\sigma^* : \R^m \to \R^{n+m}$
+(`is_orthogonal_map`), adjoint to $\pi$ and~$\sigma$ (`is_adjoint`), such that $\im T = \im \pi^*$
+and $\pi \circ \sigma^* = 0$.
+

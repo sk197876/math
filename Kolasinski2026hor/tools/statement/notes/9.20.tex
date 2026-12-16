@@ -1,0 +1,54 @@
+%% key: MK2.DecayCoincidence :: mk2_9_20_coincidence_complement
+%% item: Lemma 9.20
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_20_coincidence_complement@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$Q$ (the variables \rc{k}, \rc{l} and \rc{Q} of the source); let $n = d+l$. Suppose $Q >
+    0$, $\mu$ is a~Borel regular measure over~$\R^n$ with $\mu(\R^n) < \infty$, $T \in
+    \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* =
+    T^\perp$, $A \subseteq \cylinder T0{r_0}{r_0}$, $f : \R^d \to \qspace_Q(\R^l)$ and $g : \R^d
+    \to \R^l$. Let $X$ be the set of 8.2(i) formed with $\mu$, $p$, $A$ and~$Q$, and let
+    \begin{displaymath}
+        Y = X \cap \{ x : f(x) = Q \boldsymbol{[} g(x) \boldsymbol{]} \} \,.
+    \end{displaymath}
+    Suppose $f$ satisfies the requirement of 8.2(j), that is $\density^d(\mu,z) =
+    \density^0(\|f(x)\|,q(z))$ whenever $x \in X$ and $z \in A(x)$, and $g$ satisfies the
+    requirement of 8.2(k), that is $g$ is a~Lipschitzian extension of $\boldsymbol{\eta}_Q
+    \circ f|X$ with $\Lip g = \Lip (\boldsymbol{\eta}_Q \circ f|X)$. Suppose $\rho$ and
+    $\varepsilon$ are real numbers with
+    \begin{gather}
+        \LM^d(\cball 0\rho \without X) \le 6^d \varepsilon \rho^d \,,
+        \\
+        \mu \bigl( \cylinder T0\rho{r_0} \without \{ z : \density^d(\mu,z) = Q \} \bigr) \le
+        \varepsilon \rho^d \,.
+    \end{gather}
+    Then
+    \begin{displaymath}
+        \LM^d(\cball 0\rho \without Y) \le (6^d+1) \varepsilon \rho^d \,.
+    \end{displaymath}
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.20]{Kolasinski2026hor} asserts, under 9.11, the bound 9.20(1) for
+    all $0 < \rho \le 2^{-3} r_0$. The Rocq statement differs from it in the following respects.
+
+    It is stated for one radius~$\rho$, and the two facts which the proof takes from earlier
+    items at that radius are hypotheses: the hole bound 9.10(2) and the density bound 9.7(e),
+    the latter in the weaker form of a~bound on the mass of the points of the cylinder whose
+    density differs from~$Q$. The varifold~$V$ is replaced by its weight, a~Borel regular measure
+    $\mu$ of finite total mass, and the other hypotheses of 9.2 and 9.11 are omitted. The data
+    $X$, $f$ and~$g$ enter only through the requirements of 8.2(i)(j)(k); the map~$f$ need not be
+    the canonical map of 8.2(j).
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The measure $\mu$ is defined on all subsets of~$\R^n$, in the sense
+    of~\cite[2.1.2]{Federer1969}, and its values are extended real numbers; so are the values
+    of $\LM^d$. The density $\density^d(\mu,z)$ is given as a~partial function
+    (`metric_density`), and the set $\{ z : \density^d(\mu,z) = Q \}$ consists of the points
+    where the density exists and equals~$Q$. No sign conditions are imposed on $\rho$
+    and~$\varepsilon$; the two hypotheses carry the whole content of the range $0 < \rho \le
+    2^{-3} r_0$.
+\end{miniremark}

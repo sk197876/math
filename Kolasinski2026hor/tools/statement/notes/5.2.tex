@@ -1,0 +1,155 @@
+%% key: MK2.RegraphTangentGraph :: mk2_5_2_class_two_tangent_graph
+%% item: Remark 5.2
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the five declarations of this item read as
+    follows, for every field of real numbers \rc{R} and all natural numbers $n$, $m$ and~$k$. For
+    a~map $\phi$ of class~$2$ write $\uD^2 \phi(x)(u,v) = \langle v, \uD(\uD \phi)(x)(u) \rangle$;
+    norms of linear maps are operator norms, and $\Lip$ refers to the Euclidean norms and these
+    operator norms.
+
+    The theorem~\ref{@mk2_5_2_class_two_tangent_graph@}: suppose $f : \R^m \to \R^n$ is of
+    class~$2$, $f(0) = 0$, $p, q \in \Hom(\R^n,\R^m)$, $j, l \in \Hom(\R^m,\R^n)$, $\project P, \project Q \in
+    \Hom(\R^n,\R^n)$ are orthogonal projections of trace~$m$, $p \circ f = \id{\R^m} = p \circ j$,
+    $\project P = j \circ p$, $\project Q = l \circ q$, $\{ z : \project Q(z) = z \} = \im \uD f(0)$, $|j(u)| =
+    |u| = |l(u)|$ for $u \in \R^m$, $q = l^*$, $0 \le \gamma < 1$, $0 < s < \infty$, $\Lip(f - j)
+    \le \gamma$ and $\Lip(\uD f - j) \le s^{-1}$. Let $C_\gamma = \gamma (1 + (1+\gamma^2)^{1/2}) /
+    (1 - \gamma^2)$ and $\Sigma = \im f$. Then there are $0 < r < \infty$, $G : \R^m \to \R^m$ and
+    $\uD G : \R^m \to \Hom(\R^m,\R^m)$ such that, with
+    \begin{gather}
+        F = q \circ f \,, \quad U = \oball 0r \,, \quad V = F \lIm U \rIm \,, \quad g = f \circ G
+        \,, \\
+        E(y) = \uD f(G(y)) \circ \uD G(y) \,, \quad L(y) = (\id{\R^n} - \project Q) \circ E(y) \circ q
+        \quad \text{for $y \in \R^m$} \,,
+    \end{gather}
+    the map $F|U$ is a~diffeomorphism of class~$2$ of~$U$ onto~$V$ with inverse $G|V$ in the
+    sense of~\cite[3.1.18]{Federer1969}, $f \lIm U \rIm = g \lIm V \rIm$, $g|V$ is of class~$2$,
+    and, for $y \in V$ and $u, v \in \R^m$,
+    \begin{gather}
+        \uD (g|V)(y) = E(y) \,, \quad \|E(y) - l\| \le C_\gamma \,, \quad \|L(y)\| \le C_\gamma
+        \,, \\
+        \uD^2 (g|V)(y)(u,v) = (\id{\R^n} - \project Q - L(y)) \bigl( \uD^2 f(G(y))(\uD G(y) u, \uD G(y)
+        v) \bigr) \,, \\
+        |\uD^2 (g|V)(y)(u,v)| \le \frac{(1 + C_\gamma)(1+\gamma^2)}{s (1-\gamma^2)^2} |u| \, |v|
+        \,;
+    \end{gather}
+    moreover $L(0) = 0$, and there is $b : \R^n \times \R^n \to \R^n$ satisfying the conditions
+    of~\cite[2.5(1)]{Allard1972} for $\mathbf{b}(\Sigma,0)$ with $b(l(u),l(v)) = \uD^2
+    (g|V)(0)(v,u)$ for $u, v \in \R^m$ and
+    \begin{displaymath}
+        \sup \bigl( \{0\} \cup \{ |b(\sigma,\tau)| : \sigma,\tau \in \Tan(\Sigma,0) ,\, |\sigma| =
+        |\tau| = 1 \} \bigr) = \|\uD^2 (g|V)(0)\| \le \frac{1+\gamma^2}{s (1-\gamma^2)^2} \,,
+    \end{displaymath}
+    the norm of $\uD^2 (g|V)(0)$ being that of a~bilinear map, with the number~$0$ added to the
+    set.
+
+    The theorem~\ref{@mk2_5_2_reach@}: suppose $f : \R^m \to \R^{m+k}$ is of class~$2$, $j \in
+    \Hom(\R^m,\R^{m+k})$ preserves the inner product, $p = j^*$, $p \circ f = \id{\R^m}$, $0 <
+    \gamma < 1$, $0 < s < \infty$, $\Lip(f - j) \le \gamma$ and $\Lip(\uD f - j) \le s^{-1}$. Then
+    $\reach(\im f) \ge s \ge s (1-\gamma^2)^2 / (1+\gamma^2)$.
+
+    The theorem~\ref{@mk2_5_2_correction_norm@}: suppose $\sigma \in \Hom(\R^n,\R^n)$ is an~orthogonal
+    projection of trace~$m$, $q \in \Hom(\R^n,\R^m)$, $j, D \in \Hom(\R^m,\R^n)$, $\sigma = j \circ
+    q$, $q \circ j = \id{\R^m}$, $q \circ D$ is invertible, and $L = (\id{\R^n} - \sigma) \circ D
+    \circ (q \circ D)^{-1} \circ q$. Then
+    \begin{gather}
+        \|L\| = \|L^*\| = \sup \bigl( \{0\} \cup \{ |z| : \sigma(z) = z ,\, \sigma(w) = 0 ,\, |w|
+        = 1 ,\, D^*(z) = D^*(w) \} \bigr) \,, \\
+        \|L\| = \sup \bigl( \{0\} \cup \{ |(\id{\R^n} - \sigma)(D u)| / |\sigma(D u)| : u \in \R^m
+        \without \{0\} \} \bigr) \,.
+    \end{gather}
+
+    The lemma~\ref{@mk2_5_2_second_field_lipschitz_bound@}: if $D : \R^m \to \Hom(\R^m,\R^n)$ is
+    differentiable at every point and $0 \le M < \infty$, then $\Lip D \le M$ if and only if
+    $|\langle v, \uD D(z)(u) \rangle| \le M |u| \, |v|$ for all $z, u, v \in \R^m$.
+
+    The theorem~\ref{@mk2_5_2_regraph_coordinates@}: suppose $k \ge 1$, $f : \R^m \to \R^n$ is of
+    class~$k$ with a~continuous field of differentials~$\uD f$, $f(0) = 0$, $p \in
+    \Hom(\R^n,\R^m)$, $p \circ f = \id{\R^m}$, $q \in \Hom(\R^n,\R^m)$, $j \in
+    \Hom(\R^m,\R^n)$, and $j \circ q$ fixes exactly the points of $\im \uD f(0)$; let $F = q \circ
+    f$. Then there are $r > 0$ and $G : \R^m \to \R^m$ such that, with $U = \oball 0r$, $V =
+    F[U]$ and $g = f \circ G$, the map $F|U$ is a~diffeomorphism of class~$k$ of~$U$ onto~$V$ with
+    inverse $G|V$, $g$ is of class~$k$ on~$V$, $f[U] = g[V]$, $\uD G(y) = (q \circ \uD
+    f(G(y)))^{-1}$ and $\uD g(y) = \uD f(G(y)) \circ \uD G(y)$ for $y \in V$, $0 \in V$, $G(0) =
+    0$, $\uD g(0) = j$ and $\uD(g - j)(0) = 0$.
+
+    The lemma~\ref{@mk2_5_2_original_graph_angle@}: if $\sigma, \varpi \in \Hom(\R^n,\R^n)$ are
+    orthogonal projections of trace~$m$, $p \in \Hom(\R^n,\R^m)$, $j, D \in \Hom(\R^m,\R^n)$, $0 \le
+    \gamma$, $\varpi = j \circ p$, $p \circ j = \id{\R^m} = p \circ D$, $|j(v)| = |v|$ for $v \in
+    \R^m$, $\im \sigma = \im D$ and $\|D - j\| \le \gamma$, then $\|\sigma - \varpi\| \le \gamma (1 +
+    \gamma^2)^{-1/2}$.
+
+    The lemma~\ref{@mk2_regraph_slope_rational_upper@}: if $0 \le \gamma < 1$, then $C_\gamma =
+    \gamma (1 + (1+\gamma^2)^{1/2}) / (1 - \gamma^2) \le \gamma (4 + \gamma^2) / (2 - 2\gamma^2)$.
+
+    The theorem~\ref{@mk2_5_2_whole_graph_reach@}: if $0 < \gamma < 1$, $0 < s$, $h : \R^m \to
+    \R^k$ is of class~$2$ on~$\R^m$, $\Lip h \le \gamma$ and $\Lip \uD h \le s^{-1}$, then, for
+    the graph $\Sigma = \{ (x, h(x)) : x \in \R^m \} \subseteq \R^m \times \R^k$, $\sup \{
+    \|\mathbf{b}(\Sigma,z)\| : z \in \Sigma \} \le s^{-1}$ and $\reach(\Sigma) \ge s$; the norms
+    $\|\mathbf{b}(\Sigma,z)\|$ are those of `mk2_closed_graph_curvature_values`.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[5.2]{Kolasinski2026hor} constructs, for $f : \R^d \to \R^n$ of
+    class~$\cnt1$ with $f(0) = 0$, $p \circ f = \id{\R^d}$ and $Q = \im \uD f(0)$, the local
+    inverse $F^{-1}$ of $F = (q \circ f)|U$ and the map $g = f \circ F^{-1}$ whose graph over~$Q$
+    is that of~$f$; it computes $\uD g$, $\uD^2 g$, $\uD F^{-1}$, $\uD^2 F^{-1}$ and $\mathbf{b}(\Sigma,0)$;
+    under the hypotheses $\Lip h \le \gamma$ and $\Lip \uD h \le s^{-1}$ for $h = f - p^*$ it
+    estimates $\|\project Q \circ \perpproject P\|$, $|q \circ \uD f(x) u|$, $\|\uD(g -
+    q^*)\|$, $\|L\|$, $\|\uD^2 g\|$ and $\|\mathbf{b}(\Sigma,0)\|$; it shows by an~example that
+    $C_\gamma$ has the correct order; and it concludes $\reach(\Sigma) \ge s \ge s(1-\gamma^2)^2 /
+    (1+\gamma^2)$. The Rocq statements differ from it in the following respects.
+
+    The dimension~$d$ is~$m$, and $p^*$ and~$q^*$ are the maps $j$ and~$l$, characterised by the
+    hypotheses listed. The theorem~\ref{@mk2_5_2_class_two_tangent_graph@} formalises the
+    construction, the formulas for $\uD g$ and $\uD^2 g$, the bounds $\|\uD(g - q^*)\| \le
+    C_\gamma$, $\|L\| \le C_\gamma$ and the bound for $\|\uD^2 g\|$, and the identity and the
+    bound for $\mathbf{b}(\Sigma,0)$. It assumes $f$ of class~$2$ throughout, also for the first
+    order estimates, for which the manuscript needs only class~$\cnt1$, and it allows $\gamma = 0$.
+    The neighbourhood~$U$ is a~ball. The map $\uD G$ is not described in the statement; it is
+    determined by $p \circ E(y) = \uD G(y)$, which follows from $p \circ \uD f = \id{\R^m}$, and
+    is the differential $\uD F(G(y))^{-1}$ of the inverse. The construction for $f$ of
+    class~$\cnt1$, or of class~$k \ge 1$, with the formulas for $\uD F^{-1}$ and $\uD g$ and with
+    $\uD(g - q^*)(0) = 0$, is the theorem~\ref{@mk2_5_2_regraph_coordinates@}, in which $j$ takes
+    the place of~$q^*$. The inequality $C_\gamma \le \gamma (4 + \gamma^2)/(2 - 2\gamma^2)$ is
+    the lemma~\ref{@mk2_regraph_slope_rational_upper@}. The formulas for $\uD^2 F^{-1}$ and for
+    the differential of the inversion~$\Phi$ are steps of the derivation of $\uD^2 g$
+    (`mk2_5_2_inverse_second_differential`, `mk2_5_2_inversion_differential`, outside the
+    account).
+
+    The theorem~\ref{@mk2_5_2_correction_norm@} formalises the identities for~$\|L\|$, for
+    a~general $j$ with $q \circ j = \id{\R^m}$ and $j \circ q$ an~orthogonal projection; it applies
+    with $D = \uD f(x)$. The lemma~\ref{@mk2_5_2_second_field_lipschitz_bound@} gives the identity
+    $\sup_x \|\uD^2 h(x)\| = \Lip \uD h$. The theorem~\ref{@mk2_5_2_reach@} formalises the final
+    assertion in $\R^{m+k}$. The intermediate bound $\sup \{ \|\mathbf{b}(\Sigma,z)\| : z \in
+    \Sigma \} \le s^{-1}$ is the theorem~\ref{@mk2_5_2_whole_graph_reach@}, stated for the graph
+    of~$h$ over $\R^m \times \{0\}$, that is with $P$ identified with $\R^m \times \{0\}$; it
+    gives also $\reach(\Sigma) \ge s$.
+
+    The estimate $\|\project Q \circ \perpproject P\|^2 \le \gamma^2/(1+\gamma^2)$ is the
+    lemma~\ref{@mk2_5_2_original_graph_angle@}, in the form $\|\project Q - \project P\| \le \gamma
+    (1+\gamma^2)^{-1/2}$ with $D = \uD f(x)$; the two forms are equivalent, since $\|\project Q -
+    \project P\| = \|\project Q \circ \perpproject P\|$ for orthogonal projections onto planes of
+    the same dimension. The lower bounds for $|q \circ p^*(u)|$ and $|q \circ \uD f(x) u|$ enter
+    the proof of~\ref{@mk2_5_2_class_two_tangent_graph@} as a~bound for $\|\uD F(x)^{-1}\|$ and
+    are not stated separately. The example showing that $C_\gamma$ has the correct order is
+    omitted on purpose, as the README of the formalisation records.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The differentials of~$f$ are given as separate fields on~$\R^m$, required to be the actual
+    differentials at every point; the second differential is a~field with values in
+    $\Hom(\R^m,\Hom(\R^m,\R^n))$, and in the theorem~\ref{@mk2_5_2_class_two_tangent_graph@} it
+    is a~conclusion. The hypotheses $\Lip(f - j) \le \gamma$ and $\Lip(\uD f - j) \le s^{-1}$ are
+    stated as inequalities for all pairs of points. The orthogonal projections are linear maps
+    satisfying `is_orthogonal_projector`, and the planes $P$ and~$Q$ of the manuscript are their
+    images.
+
+    The norm $\|\uD^2(g|V)(0)\|$ is `mk2_regraph_bilinear_norm`, an~extended real number, and the
+    norm of~$b$ is `mk2_second_fundamental_form_norm` on $\Tan(\Sigma,0)$; the suprema of the
+    theorem~\ref{@mk2_5_2_correction_norm@} are extended real numbers, and the quotient
+    $|(\id{\R^n} - \sigma)(Du)| / |\sigma(Du)|$ is that of the field~\rc{R}, whose denominator
+    does not vanish for $u \ne 0$ since $q \circ D$ is invertible. The reach is
+    `federer1959_reach`. The constant $C_\gamma$ is `mk2_regraph_slope_bound`.
+\end{miniremark}

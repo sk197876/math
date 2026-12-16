@@ -88,6 +88,21 @@ reduced to zero by Lemma 7.5 applied to t ↦ t − c; the uniqueness of the
 weak derivative is `gt_7_3_weak_density_difference_test` with
 `gt_7_3_zero_test_density`.
 
+## Lemma 7.16 and (7.41), pp. 162–163
+
+[PotentialMeanSubsetFubini.v](../theories/PotentialMeanSubsetFubini.v)
+averages the signed segment identity over a measurable subset of the
+convex domain. The book averages over the whole domain. The subset form
+uses the restricted Lebesgue measure and the same order of integration
+as the book. Menne (2012), Lemma 6.1, uses this step with its averaging set.
+[PotentialMeanSubsetEstimate.v](../theories/PotentialMeanSubsetEstimate.v)
+integrates the signed segment derivative over the averaging subset and
+the time envelope over the containing convex domain. It uses any positive
+upper bound for distances from the pole to the domain. The measurable
+subset form uses a Borel subset with the same restricted Lebesgue measure.
+These estimates are for scalar fields of class one on the whole space
+with a bounded gradient majorant on the domain.
+
 ## (7.45), p. 164: vanishing gradient on a ball
 
 File: `PoincareBallZeroGradient.v`.

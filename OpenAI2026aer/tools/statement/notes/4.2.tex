@@ -1,0 +1,124 @@
+%% key: OpenAI2026aer.Localisation :: aer_lemma_4_2
+%% item: Lemma 4.2
+\begin{miniremark}
+    Each of the theorems~\ref{@aer_lemma_4_2@}
+    and~\ref{@aer_lemma_4_2_measures@} asserts the existence, after its constants $C$, $D$ and
+    $k$ have been fixed, of a positive constant $c$ with the following common geometric
+    setting. Suppose $C\ge0$, $D\in\R$ and $k>0$ throughout. Let $Y$ be a compact metric
+    space, let $j:Y\to\R^n$ be continuous and let $\tau$
+    be a Radon measure over $Y$. Suppose $r>0$, $k r\le l$, $t\ge1$, $0<e\le1$, $d>0$, and
+    \begin{displaymath}
+        \tau(Y)\le d r^n\exp(Dt) \,.
+    \end{displaymath}
+    Let $w:\R^n\to\R$ be continuous, with $0\le w(x)\le1$ for every $x$, with
+    $w(x+lz)=w(x)$ for every $x\in\R^n$ and $z\in\Z^n$, and with
+    \begin{displaymath}
+        |w(y)-w(x)|\le |y-x|/r
+        \quad\text{for all $x,y\in\R^n$} \,.
+    \end{displaymath}
+    Here $lz$ denotes the vector with coordinates $lz_i$. Let $G$ be the Gaussian kernel
+    periodised with period $l$ in every coordinate. For every $x\in\R^n$, put
+    $\rho=ce^2r/t^2$, $g(s,y)=G(x-j(y),s)$ and
+    \begin{displaymath}
+        L(s)=A\bigl([y\mapsto g(s,y)]\bigr) \,,
+    \end{displaymath}
+    where $A:(Y\to\R)\to\R$ is the functional specified separately below. Write
+    $I_s^u(F)=\int_s^u aF(a)\ud a$.
+
+    The theorem~\ref{@aer_lemma_4_2@} assumes moreover that $A$ is additive and homogeneous
+    on continuous functions and admits a number $m\ge0$ with
+    $|A(f)|\le m\sup_{y\in Y}|f(y)|$ for every continuous $f$, in the sense of
+    `aer_contact_action`, that the integral of $1$ against $\tau$
+    satisfies the mass bound displayed above, and that
+    \begin{displaymath}
+        |A(f)|\le C\int_Y|f|\ud\tau
+        \quad\text{for every continuous $f:Y\to\R$} \,.
+    \end{displaymath}
+    Define
+    \begin{displaymath}
+        V_0(s)=\int_Y g(s,y)\ud\tau y+d \,, \qquad
+        \Phi(s)=A\bigl([y\mapsto w(j(y))g(s,y)]\bigr)-eV_0(s) \,.
+    \end{displaymath}
+    The first conclusion is
+    \begin{displaymath}
+        \Phi(s)\le w(x)L(s)-\frac e2V_0(s)
+        \quad\text{whenever $0<s\le\rho$} \,.
+    \end{displaymath}
+    Next let $0<s\le\rho$, and let $\zeta:\R\to\R$ satisfy $\zeta(u)\ge0$ for every
+    $u\in[s,\rho]$, $0\le\Phi(s)-\zeta(s)$, and existence and nonnegativity of
+    $I_s^u(\Phi-\zeta)$ for every $u\in[s,\rho]$. Then $w(x)>0$,
+    \begin{displaymath}
+        \zeta(s)+\frac e2V_0(s)\le L(s) \,,
+    \end{displaymath}
+    and $I_s^u(L-(e/2)V_0)$ exists and is nonnegative for every $u\in[s,\rho]$.
+
+    The theorem~\ref{@aer_lemma_4_2_measures@} instead assumes that $A$ is a Daniell integral
+    on $\ccspace{Y}$ and that there is a Radon measure $\varrho$ representing its total
+    variation, with $\varrho(B)\le C\tau(B)$ for every subset $B\subseteq Y$. If $C_l$ is the
+    half-open fundamental cube of side $l$, put
+    \begin{displaymath}
+        \nu=j_\#\tau+d\,\LM^n\restrict C_l \,, \qquad
+        \Phi(s)=A\bigl([y\mapsto w(j(y))g(s,y)]\bigr)-e\nu_s(x) \,.
+    \end{displaymath}
+    The localisation inequality is now $\Phi(s)\le w(x)L(s)-(e/2)\nu_s(x)$ whenever
+    $0<s\le\rho$. For every finite Radon measure $h$ over $\R^n$ satisfying
+    $0\le\Phi(s)-h_s(x)$ and existence and nonnegativity of
+    $I_s^u([\alpha\mapsto\Phi(\alpha)-h_\alpha(x)])$ for every
+    $u\in[s,\rho]$, the conclusions are $w(x)>0$,
+    \begin{displaymath}
+        h_s(x)+\frac e2\nu_s(x)\le L(s) \,,
+    \end{displaymath}
+    and existence and nonnegativity of
+    $I_s^u([\alpha\mapsto L(\alpha)-(e/2)\nu_\alpha(x)])$ for every $u\in[s,\rho]$.
+\end{miniremark}
+
+\begin{miniremark}
+    These two declarations jointly represent~\cite[Lemma~4.2]{OpenAI2026}, including
+    its equations~\cite[(4.6)--(4.8)]{OpenAI2026}, on a periodic lift of the torus. The integer $n$ replaces the
+    spatial dimension $m$, the parameters $r,l,t,e$ replace $R$, the fixed torus period, $T$
+    and $\eta$, and $\Phi$ is the Gaussian average of $wL'-\eta\nu$. The scale bound
+    $\rho=ce^2r/t^2$ is~\cite[(4.5)]{OpenAI2026}, and $v^2\ud\log v=v\ud v$ identifies the cumulative
+    integrals with the manuscript's.
+
+    The condition $kr\le l$ makes the fixed torus shape comparable to the scale of the weight,
+    and periodicity of $w$ spells out its descent from the torus. The manuscript's
+    ``sufficiently large $T$'' is replaced by the explicit range $t\ge1$, with $c$ chosen
+    small enough; the formal range $0<e\le1$ also admits $\eta=1$. Both theorems abstract the
+    contact property into hypotheses instead of taking a particular measure from Lemma~4.1.
+    The first version even allows an arbitrary nonnegative scale function $\zeta$ with the two
+    contact properties. The second restores the genuine finite Radon measure $h$ of the
+    source. Neither version abandons the uniform conclusion as the bottom scale tends to
+    zero, because no positive lower bound on the contact scale is assumed.
+
+    In the second version the displayed measure $\nu$ is the actual lifted background, and
+    its Gaussian average equals $V_0$. Its proof applies the first version with domination
+    constant $1+C$, so the constant $c$ selected there need not be the same numerical value as
+    in the first version. The first version's additional supremum bound $m$ is part of
+    `aer_contact_action`; the second version derives the corresponding action and test bounds
+    from its Daniell and variation hypotheses. With these changes of presentation, no
+    assertion of~\cite[Lemma~4.2]{OpenAI2026} is omitted.
+\end{miniremark}
+
+\begin{miniremark}
+    The type `Y` is a compact metric space of representatives, not necessarily a literal
+    fundamental cube, and `j` embeds its test functions into the periodic Euclidean problem.
+    Measures are extended-real-valued functions on every subset. The real functional
+    `radon_value` converts integration against $\tau$ and against a finite measure on the
+    covering space into real numbers. The first statement's mass bound is written using the
+    integral of $1$, while the second uses $\tau(Y)$; compactness and Radon regularity make
+    these quantities agree.
+
+    The functional $A$ is defined on all real functions on $Y$, but `aer_contact_action`
+    constrains it only on continuous functions. The stronger `is_daniell_integral` hypothesis
+    concerns compactly supported continuous functions, which on compact $Y$ include every
+    continuous function. The measure `aer_total_variation` is characterised by suprema on
+    positive compactly supported tests, and its domination is imposed on arbitrary sets.
+
+    In the ambient statement the uniform part of $\nu$ is normalised Lebesgue measure on one
+    half-open cell, so periodising the Gaussian makes its integral equal to $d$. Theorem
+    `aer_background_average` records the resulting identity $\nu_s(x)=V_0(s)$. The finite
+    Radon hypothesis on $h$ ensures that its periodised Gaussian averages are finite integrals.
+    Finally, `is_measure_subset_integral` requires an actual Lebesgue integral on $[s,u]$;
+    every nonnegative cumulative conclusion includes both existence of that real integral and
+    its sign.
+\end{miniremark}

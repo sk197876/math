@@ -1,0 +1,80 @@
+%% key: OpenAI2026aer.Witnesses :: aer_lemma_6_1
+%% item: Lemma 6.1
+\begin{miniremark}
+    In the notation of~\cite[Lemma~6.1]{OpenAI2026}, the declaration~\ref{@aer_lemma_6_1@}
+    reads as follows, for every field of real numbers \rc{R}. Suppose $1 \le C_0$ and
+    $c_0,\vartheta,\varepsilon_0 > 0$. There is a threshold $b \ge 4096$, determined by these four
+    constants, with the following property. Let \rc{multi} indicate whether several wells
+    remain, and let $P \ge 2$, $a_0 \ge 16$, $B \ge b$, $K \ge 4$ and $Q_0 \ge 20C_0$.
+    Consider functions $a,I,A,Z,D,Y,H$ on logarithmic scale time $t=\log s$, together with
+    functions $A'$ and $Z'$ supplying derivatives. Write $D=s^2D_s$, $Y=s^2\Lambda_s$ and
+    $H=s^2D_{\mathrm{tr}}(s)$ at the corresponding scale. The hypotheses of `aer_excess_path`
+    are that $t_0 \le t_b < t_e$, that $a(t_b)=B$ and $a(t_e)=2B$, that $B \le a(t) \le 2B$
+    for every $t \in [t_b,t_e]$, and that $a_0/2 \le a(t)$ for every $t \in [t_0,t_e]$.
+    Throughout $[t_0,t_e]$, the functions $a$ and $I$ are continuous, $A$ and $Z$ are
+    differentiable with the respective derivatives $A'$ and $Z'$, and
+    \begin{gather}
+        0 \le Z \le A \le I \,, \qquad I(t)=e^{2t-a(t)} \,, \qquad Z'(t) \le A'(t) \,, \\
+        |a(t)-a(u)| \le C|t-u| \,, \qquad
+        \left|\frac{Z'(t)}{I(t)}-\frac{Z'(u)}{I(u)}\right| \le C|t-u| \,.
+    \end{gather}
+    Whenever $t \in [t_0,t_e]$ and $I(t) \ne A(t)$, there is $r>0$ such that
+    $I(u)=e^{K(u-t)}I(t)$ for every $u \in [t_0,t_e]$ with $|u-t|<r$. Whenever
+    $t_0 \le u \le t \le t_e$, either $I(u) \le I(t)$ or there is $v \in [u,t]$ with
+    $I(u) \le A(v)$. Throughout $[t_b,t_e]$, the functions $D,Y,H$ are nonnegative and
+    \begin{gather}
+        Z' \le 2A-D-Q_0Y \,, \qquad 2A-D-I/4 \le A' \,, \qquad
+        A \le C_0(D+Y)+a^{-P}I \,.
+    \end{gather}
+    If several wells remain, then additionally $Z(t_0) \le a_0^{-P}I(t_0)$, the inequality
+    $Z' \le a^{-P}I$ holds throughout $[t_0,t_e]$, and
+    \begin{displaymath}
+        Z'+c_0\frac{(\log a)^2}{a}H \le a^{-P}I
+        \quad \text{holds throughout $[t_b,t_e]$} \,.
+    \end{displaymath}
+    Under all these hypotheses there are a natural number $n \ge B^{1/2}/8$ and times
+    $t_i$, indexed by the natural numbers $i<n$, such that $t_i \in [t_b,t_e]$ and
+    $B+1<a(t_i)<2B-1$. If several wells remain, then
+    \begin{displaymath}
+        (10C_0)^{-1}I(t_i) \le D(t_i) \,, \qquad H(t_i) \le \vartheta I(t_i) \,;
+    \end{displaymath}
+    if one well remains, then $B^{-\varepsilon_0}I(t_i) \le D(t_i)$. For all $i<j<n$, the times
+    satisfy $t_i<t_j$ and $a(t_j)-a(t_i) \ge B^{1/3}$. The identity for $I$ converts these
+    estimates into the estimates for $D_s$ and $D_{\mathrm{tr}}(s)$ at the scales $s_j=e^{t_j}$
+    in~\cite[(6.1)--(6.3)]{OpenAI2026}.
+\end{miniremark}
+
+\begin{miniremark}
+    The manuscript starts with an actual contact path and a merger-free traversal satisfying
+    $k \ge B^{-\varepsilon_0}$, and derives the differential and integral information used in its
+    argument. The Rocq declaration instead quantifies over the abstract record displayed above.
+    It neither constructs that path nor verifies the curvature inequality; these inputs are
+    supplied by the surrounding development. Its differentiability requirements are imposed
+    at every point of the path, rather than almost everywhere as in the manuscript's preliminary
+    discussion. The formal selection argument uses supporting functions and avoids choosing a
+    differentiability point on a level set. It admits every $P \ge 2$, whereas the manuscript's
+    particular first-passage argument later chooses $P>12$.
+
+    The conclusion has the constant $c=(10C_0)^{-1}$ in the multiple-well tilt estimate and the
+    explicit lower bound $B^{1/2}/8$ on the number of witnesses.
+    The threshold $b$ depends only on $C_0,c_0,\vartheta,\varepsilon_0$, not on the contact or on the
+    positive bottom scale, just as in the manuscript. All-pairs time order and level separation
+    are equivalent to the corresponding neighbouring assertions. In the completion
+    of~\cite[Theorem~3.1]{OpenAI2026}, these ordered witnesses are used by `aer_grid_route`
+    to form the nested chains to which dyadic packing is applied.
+\end{miniremark}
+
+\begin{miniremark}
+    The type \rc{R -> R} makes all the path functions total, including the supplied derivative
+    functions \rc{dA} and \rc{dZ}; the path conditions restrict only their values on
+    $[t_0,t_e]$ and $[t_b,t_e]$ as indicated. The flag \rc{multi} is a Boolean, and the
+    single-well and multiple-well conclusions are selected by a Boolean conditional. The
+    output \rc{T} is likewise a total function on the natural numbers, but only its first $n$
+    values are constrained. Natural-number coercions make the inequality for $n$ an
+    inequality over \rc{R}. The powers $B^{1/2}$ and $B^{1/3}$ use `real_power`, while
+    $a^{-P}$ uses an ordinary natural power and inverse. Exponentials and logarithms are the
+    abstract real operations of the Federer library. A reset is encoded by the exact equality
+    $I(t)=A(t)$; away from it, the local exponential law for $I$ is part of the record.
+    Finally, $D,Y,H$ are the $s^2$-weighted quantities, not the unweighted Gaussian averages
+    themselves, and $I(t)=s^2e^{-a(t)}$ supplies the common conversion factor.
+\end{miniremark}

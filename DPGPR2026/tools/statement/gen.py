@@ -86,7 +86,7 @@ while q:
     for y in alldeps[x]:
         if y not in depth and y not in blabel:
             depth[y] = depth[x] + 1; parent[y] = x; q.append(y)
-items = [n for n in allitems if n in depth]
+items = [n for n in allitems if n in depth and n != cl.VROOT]
 bitems = sorted(set(y for n in items for y in alldeps[n] if y in blabel), key=lambda n: blabel[n])
 ideps = {n: alldeps[n] for n in items}
 rdeps = collections.defaultdict(list)
@@ -488,6 +488,26 @@ def reflist(lst, cap=None):
     if more: s += r', and %d more' % more
     return s
 
+# notes on the items of the manuscript: notes/*.tex of the account, each with the lines
+# '%% key: Module :: name' (the declaration after whose explanation it is printed) and
+# '%% item: Lemma 3.2' (the item, for the titles of the atlas), and three miniremarks
+NOTES_DIR = os.path.join(PROJ, 'notes')
+def read_note(path):
+    """(key, item, the text of the file, the bodies of its miniremarks)"""
+    t = open(path, encoding='utf-8').read()
+    key = re.search(r'^%% key: (.*)$', t, flags=re.M).group(1).strip()
+    item = re.search(r'^%% item: (.*)$', t, flags=re.M).group(1).strip()
+    return key, item, t, re.findall(r'\\begin\{miniremark\}(.*?)\\end\{miniremark\}', t, flags=re.S)
+NOTES = {}
+if os.path.isdir(NOTES_DIR):
+    for _fn in sorted(os.listdir(NOTES_DIR)):
+        if _fn.endswith('.tex'):
+            _k, _it, _t, _b = read_note(os.path.join(NOTES_DIR, _fn))
+            assert _k not in NOTES, ('two notes for', _k)
+            assert len(_b) == 3, (_fn, 'needs three miniremarks')
+            NOTES[_k] = (_fn, _it, _t)
+used_notes = set()
+
 def emit_file(f, out, skip_items=()):
     m = g.mod(f)
     its = sorted(files[f], key=node_start)
@@ -558,6 +578,9 @@ def emit_file(f, out, skip_items=()):
         if dl: out.append('\\rocqrefs{Refers to}{%s}\n' % reflist(dl))
         rl = rdeps.get(n, [])
         if rl: out.append('\\rocqrefs{Referred to by}{%s}\n' % reflist(rl, cap=12))
+        if key in NOTES:
+            used_notes.add(key)
+            out.append(inline(re.sub(r'^%%.*\n', '', NOTES[key][2], flags=re.M), f) + '\n')
     flush()
 
 def tree(out):
@@ -575,7 +598,12 @@ def tree(out):
         for x in ideps[n]:
             if x in blabel: bfirst.setdefault(x, n)
     sys.setrecursionlimit(10000)
-    rec(root, 0)
+    if root == cl.VROOT:
+        # several roots: each starts a tree of its own, in the order of the account
+        for c in sorted(children[root], key=lambda x: int(label[x][1:])):
+            rec(c, 0)
+    else:
+        rec(root, 0)
 
 def main():
     out = [open(os.path.join(PROJ, 'head.tex'), encoding='utf-8').read()]
@@ -608,6 +636,8 @@ def main():
     open(os.path.join(PROJ, 'missing.txt'), 'w').write('\n'.join(missing) + '\n')
     unused = set(expl) - used_keys
     if unused: print('UNUSED KEYS', sorted(unused)[:40])
+    if set(NOTES) - used_notes:
+        raise SystemExit('NOTES FOR DECLARATIONS NOT IN THE ACCOUNT: %s' % sorted(NOTES[k][0] for k in set(NOTES) - used_notes))
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] != '--lib':
     main()

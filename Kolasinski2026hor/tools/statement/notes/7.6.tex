@@ -1,0 +1,100 @@
+%% key: MK2.AreaApproximation :: mk2_7_6_smooth_area_approximation
+%% item: Lemma 7.6
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_7_6_smooth_area_approximation@} reads as follows, for every field of real
+    numbers \rc{R}, every positive integer~$m$ and every natural number~$k$. Let $H = \Hom(\R^m,\R^k)$
+    carry the inner product $\bullet$ of~\cite[1.7.9]{Federer1969}, its norm $|\sigma|$ and the
+    operator norm $\|\sigma\|$, let $\Phi : H \to \R$ be the function of the
+    definition~\ref{@mk2_7_2_area_integrand@}, let the $j$~linear forms on~$H$ and the $j$~linear
+    maps of $\R^m$ into $\R^k$ carry the operator norm of~\cite[3.1.11]{Federer1969}, and let
+    $\varepsilon_0$ be the number~$\varepsilon$ of the theorem~\ref{@mk2_6_14_lone_nonlinear_comparison@}
+    for the dimensions $m$ and~$k$. There exist $0 < \kappa \le 1$, $0 < \varepsilon < \min \{ 1/2,
+    \varepsilon_0 \}$, $G : H \to \R$ of class~$\infty$, $0 < \Gamma_0 < \infty$ and $0 < \Gamma_j <
+    \infty$ for every natural number~$j$ with the following properties. The differentials $\uD^j
+    \Phi(\sigma)$ and $\uD^j G(\sigma)$ exist for every~$j$ and $\sigma \in H$,
+    \begin{gather}
+        \uD^j \Phi(\sigma) = \uD^j G(\sigma) \quad \text{for every~$j$, whenever $\sigma \in H$ and
+        $|\sigma| \le \kappa$} \,, \\
+        (1 - \varepsilon) |\tau|^2 \le \langle (\tau,\tau), \uD^2 G(\sigma) \rangle \le (1 +
+        \varepsilon) |\tau|^2 \quad \text{for $\sigma, \tau \in H$} \,,
+    \end{gather}
+    and $\uD^2 G$ is Lipschitzian. Moreover, whenever $0 < r < \infty$, $0 \le \lambda \le \kappa$, $U
+    = \oball 0r$, and $g : \R^m \to \R^k$ satisfies $|g(x) - g(y)| \le \lambda |x - y|$ for $x, y
+    \in \R^m$, there exist $u : \R^m \to \R^k$ and $F_g : \R^m \to H$ such that $u|U$ is of
+    class~$\infty$, $F_g(x) = \uD g(x)$ for $\LM^m$~almost all $x \in U$, $(g,F_g)$ and $(u,\uD
+    (u|U))$ belong to $\VSob{1,2}(U,\R^k)$ in the sense of~\cite[6.2]{Kolasinski2026hor}, $u - g$
+    has zero trace on~$U$ with weak gradient $\uD (u|U) - F_g$, and
+    \begin{gather}
+        L_G(u) = 0 \quad \text{on~$U$} \,, \\
+        \textint{\oball 0{r/4}}{} \bigl\langle \uD \theta(x), \uD \Phi(\uD u(x)) \bigr\rangle \ud
+        \LM^m(x) = 0 \quad \text{whenever $\theta \in \dspace{\R^m}{\R^k}$ and $\spt \theta
+        \subseteq \oball 0{r/4}$} \,, \\
+        \norm{\uD (u|U) - F_g}{2}{0,r} \le 3 \norm{F_g - F_w}{2}{0,r} \quad \text{whenever
+        $(w,F_w) \in \VSob{1,2}(U,\R^k)$ and $L_G(w) = 0$} \,, \\
+        {\textstyle \sup \{ |\uD u(x)| : x \in \cball 0{r/4} \} + r^{1/2} \hoelder{1/2}{\uD u |
+        \cball 0{r/4}} \le \Gamma_0 r^{-m/2} \norm{F_g}{2}{0,r}} \,, \\
+        {\textstyle \sum_{i=1}^{j} \bigl( r^{i-1} \sup \{ \|\uD^i u(x)\| : x \in \cball 0{r/16} \} +
+        r^{i-1/2} \hoelder{1/2}{\uD^i u | \cball 0{r/16}} \bigr) \le \Gamma_j r^{-m/2}
+        \norm{F_g}{2}{0,r}} \quad \text{for every~$j$} \,;
+    \end{gather}
+    the estimate of $\uD u$ holds also with $\|\uD u(x)\|$ in place of $|\uD u(x)|$ and with the
+    H\"older constant taken for the operator norm. Here $L_G(u) = 0$ is the equation
+    of~\cite[6.2(1)]{Kolasinski2026hor} with $\uD G$ in place of $\uD F$, the
+    differentials of~$u$ are those of $u|U$, and the norms of $F_g$ and $F_w$ are taken pointwise
+    with~$|\cdot|$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[7.6]{Kolasinski2026hor} asserts, for $0 < d \le n$, the existence of
+    $\kappa$, $0 < \varepsilon < \min \{ 1/2, \varepsilon_{6.11}(n,d) \}$ and~$G$ with the three
+    properties displayed in its statement, such that, whenever $0 < r < \infty$ and $\Lip g \le
+    \kappa$, there is $u \in \espace{\oball 0r}{\R^{n-d}}$ satisfying 7.6(1)--(3), together with
+    constants $\Gamma_0(n,d)$ and $\Gamma(n,d,k)$ for 7.6(4) and~7.6(5). The Rocq statement differs
+    from it in the following respects.
+
+    The dimension~$d$ is~$m$, positive, and $n - d$ is~$k$; every $k \ge 0$ is allowed. In the
+    source, $m$ is written $n+1$ with a~natural number~$n$. The
+    number $\varepsilon_{6.11}(n,d)$ is replaced by the threshold~$\varepsilon_0$ chosen in the
+    formalisation of~\cite[6.14]{Kolasinski2026hor}, where the manuscript uses
+    $\varepsilon_{6.11}(n,d)$ as the bound of $\|\Upsilon - \uD^2 F(\sigma)\|$; the later uses
+    of~$\varepsilon$ go through that theorem. The differentials of $\Phi$ and~$G$ agree to every
+    order, not only for $i \in \{0,1,2\}$. The hypothesis $\Lip g \le \kappa$ is stated with
+    an~intermediate~$\lambda$, which is equivalent.
+
+    The map~$g$ is Lipschitzian but its weak gradient is a~separate map~$F_g$, which equals $\uD
+    g$ almost everywhere on~$U$; the conclusion $u - g \in \VSobz{1,2}(U,\R^k)$ is expressed by
+    the membership of $(g,F_g)$ and $(u,\uD u)$ in $\VSob{1,2}(U,\R^k)$ and the zero trace of $(u -
+    g, \uD u - F_g)$. The equation 7.6(2) is stated twice, once integrated over $\oball 0{r/4}$ with
+    the differentials relative to that ball and once integrated over~$\R^m$ with $\uD u$ relative
+    to~$U$; the two forms are equivalent because the integrand vanishes off $\spt \theta$. The
+    estimate 7.6(4) is stated both for the Euclidean norm, as in the manuscript, and for the
+    operator norm on~$H$. The suprema in 7.6(4) and~7.6(5) are taken over closed balls, and those
+    of the manuscript are essential suprema over open balls; they agree since $\uD^i u$ is
+    continuous on~$U$. In 7.6(5) the differentials $\uD^i u$ are measured with the operator norm
+    of $i$~linear maps, and not with the Euclidean norm of the miniremark preceding the lemma in
+    the manuscript; the two norms are equivalent with constants depending only on $m$, $k$ and~$i$,
+    so that only $\Gamma_j$ changes. The sum for $j = 0$ is empty.
+
+    The definition~\ref{@mk2_7_6_sixteenth_ball_sum@} is the left side of 7.6(5).
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $u$, $g$, $F_g$ and the differential of $u|U$ are total functions on~$\R^m$; the
+    differential is `current_map_differential`, defined on~$U$ and extended by~$0$, and only its
+    values on~$U$ matter. The differentials of $\Phi$ and~$G$ are two families of continuous
+    $j$~linear forms, given by `has_norm_higher_differential`; $\uD G$ in $L_G$ is the first member
+    of the family. The test maps of 7.6(2) are `is_elliptic_system_test`: maps of class~$\infty$
+    on $\oball 0{r/4}$ vanishing off a~compact subset of that ball.
+
+    The membership in $\VSob{1,2}$ is~\ref{@mk2_6_2_vector_w1p@} and the zero trace
+    is~\ref{@mk2_6_16_vector_w1p_zero_trace@}, approximation by test maps in the norm of $\VSob{1,2}$. The
+    left sides of 7.6(4) and~7.6(5) are extended real numbers, by `ho_scaled_norm` and
+    by~\ref{@mk2_7_6_sixteenth_ball_sum@}, and may a~priori be~$\infty$; the right sides are real. The norm
+    $\norm{F_g}{2}{0,r}$ is the real number `finite_total_scalar_lp_norm` of $|F_g|$ for $\LM^m
+    \restrict U$, finite since $|F_g| \le m^{1/2} \lambda$ almost everywhere on~$U$. The power
+    $r^{-m/2}$ is `real_power`. The constants $\kappa$, $\varepsilon$, $\Gamma_0$, $\Gamma_j$
+    and~$G$ depend only on $m$ and~$k$.
+\end{miniremark}

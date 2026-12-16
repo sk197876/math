@@ -1,0 +1,46 @@
+%% key: MK2.HeightNearestClass :: mk2_height_nearest_class_one
+%% item: Paragraph 4.3
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_height_nearest_class_one@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$d$
+    (the Rocq numbers \rc{n} and~\rc{m}). Suppose $M \subseteq \R^n$ satisfies the hypotheses
+    of~\cite[4.1]{Kolasinski2026hor} in the form of~\ref{@mk2_4_1_height_setup@}: $M$ is
+    a~$d$~dimensional submanifold of~$\R^n$ of class~$2$ and $\kappa_M < \infty$. Let
+    \begin{displaymath}
+        U = \R^n \cap \bigl\{ x : \dist(x,M) < \min \{ \kappa_M^{-1} , \reach(M) \} \bigr\} \,,
+        \qquad \alpha(x) = x - \npp{M}(x) \quad \text{for $x \in \R^n$} \,.
+    \end{displaymath}
+    Then $\npp{M}$ and~$\alpha$ are of class~$1$ on~$U$ in the sense of~\cite[3.1.11]{Federer1969}.
+    Here $\npp{M}$ is the nearest point projection of~\cite[4.1]{Federer1959}, extended by~$0$
+    outside the set of points with a~unique nearest point in~$M$, $\reach(M)$ is the reach
+    of~\cite[4.1]{Federer1959}, $\kappa_M^{-1}$ is `mk2_height_curvature_radius`, and $U$ is
+    `mk2_height_tube`, the set~$U$ of~\cite[4.4]{Kolasinski2026hor}.
+\end{miniremark}
+
+\begin{miniremark}
+    Paragraph~\cite[4.3]{Kolasinski2026hor} asserts that the nearest point projection onto
+    a~submanifold of class~$2$ is of class~$1$ within the reach, by~\cite[3.17]{Kolasinski2026hor}
+    and~\cite[4.8(13)]{Federer1959}, and that the curvature bound alone does not ensure the
+    uniqueness of nearest points; its last sentence announces~\cite[4.4]{Kolasinski2026hor}.
+    The Rocq statement differs from it in the following respects.
+
+    The first assertion is stated under the standing hypotheses of~\cite[4.1]{Kolasinski2026hor},
+    including $\kappa_M < \infty$, and on the set~$U$ of~\cite[4.4]{Kolasinski2026hor}, where
+    the distance is bounded by $\min \{ \kappa_M^{-1} , \reach(M) \}$ in place of $\reach(M)$.
+    For a~closed~$M$ the two sets agree, since $\reach(M) \le \kappa_M^{-1}$
+    (`mk2_height_reach_le_curvature_radius`, outside the account). The conclusion adds the
+    class~$1$ of the normal displacement~$\alpha$, which follows from that of~$\npp{M}$.
+
+    The assertion that the curvature bound alone does not ensure the uniqueness of nearest points
+    is not formalised. The last sentence has no formal counterpart.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $\npp{M}$ and~$\alpha$ are total functions on~$\R^n$; the class~$1$ on~$U$ concerns
+    only their values near the points of~$U$, at which the nearest point is unique. The distance,
+    the reach and~$\kappa_M^{-1}$ are extended real numbers, and the minimum is taken in the
+    extended real numbers; if $\kappa_M = 0$, then $\kappa_M^{-1} = \infty$. Class~$1$ is
+    `norm_class` with the order~$1$, for the Euclidean norm on both sides.
+\end{miniremark}

@@ -1,0 +1,16 @@
+%% proof: 6.16
+%% decls: MK2.EnergyBoundedHessianComparison :: mk2_6_16_bounded_hessian_weak_comparison
+The averaged coefficient~$A$ of the manuscript, built from $\weakD w$ and $\weakD v$, is a Borel family
+of integrals (`mk2_6_16_borel_averaged_hessian_family`); this lemma also gives $\|A(x)\| \leq M$,
+the lower bound $A(x)(\tau,\tau) \geq c|\tau|^2$, and the identity behind the first display. The
+measurability and square integrability of the products are provided by
+`mk2_6_16_measurable_averaged_hessian_pairing` and `mk2_6_16_hom_difference_l2`.
+
+The Rocq proof establishes a fact the manuscript leaves tacit: $\norm{L_F(v)}{-1,2}{a,r}$ is finite.
+The first display, with $L_F(w) = 0$, is `mk2_6_16_weak_identity`; combined with H\"older's inequality
+(`mk2_6_16_mixed_energy_l2_bound`), it gives $\norm{L_F(v)}{-1,2}{a,r} \leq M \norm{\weakD
+(v-w)}{2}{a,r}$. The conclusion is then `mk2_6_16_zero_trace_comparison`, which uses~(1) for test
+functions. The zero trace of $v-u$ is defined by approximation with test functions in the norm
+of $\VSob{1,2}$ (\ref{@mk2_6_16_vector_w1p_zero_trace@}), and
+`mk2_6_16_zero_trace_test_sequence` and `mk2_6_16_comparison_by_approximation` carry out the
+approximation in~(1) and the final inequality.

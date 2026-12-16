@@ -1,0 +1,55 @@
+%% key: MK2.AreaIntegrandModification :: mk2_7_4_area_integrand_modification
+%% item: Lemma 7.4
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_7_4_area_integrand_modification@} reads as follows, for every field of real
+    numbers \rc{R} and all natural numbers $m$ and~$n$. Let $H = \Hom(\R^{m+1},\R^n)$ carry the
+    inner product $\bullet$ of~\cite[1.7.9]{Federer1969} and its norm $|\sigma| = (\sigma \bullet
+    \sigma)^{1/2}$, let $\Phi : H \to \R$ be the function of the
+    definition~\ref{@mk2_7_2_area_integrand@}, and let the $j$~linear forms on~$H$ carry the norm
+    \begin{displaymath}
+        \|A\| = \sup \bigl\{ |A(\sigma_1, \ldots, \sigma_j)| : \sigma_1, \ldots, \sigma_j \in H ,\,
+        |\sigma_1| \le 1 , \ldots , |\sigma_j| \le 1 \bigr\} \,.
+    \end{displaymath}
+    If $0 < \varepsilon \le 1$, then there exist $0 < \eta \le 1$ and $G : H \to \R$ of
+    class~$\infty$ such that $\uD^j \Phi(\sigma)$ and $\uD^j G(\sigma)$ exist for every natural
+    number~$j$ and $\sigma \in H$, and
+    \begin{gather}
+        \uD^j \Phi(\sigma) = \uD^j G(\sigma) \quad \text{for every natural number~$j$, whenever
+        $\sigma \in H$ and $|\sigma| \le \eta$} \,, \\
+        \|\uD^2 G(\sigma) - \uD^2 \Phi(0)\| \le \varepsilon \,, \quad \|\uD^2 G(\sigma)\| \le 1 +
+        \varepsilon \,, \quad \langle (\tau,\tau), \uD^2 G(\sigma) \rangle \ge (1 - \varepsilon)
+        |\tau|^2 \quad \text{for $\sigma, \tau \in H$} \,, \\
+        G(\sigma) = 1 + \tfrac12 |\sigma|^2 \quad \text{whenever $\sigma \in H$ and $|\sigma| > 2
+        \eta$} \,.
+    \end{gather}
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[7.4]{Kolasinski2026hor} asserts, for $0 < \varepsilon \le 1$, the
+    existence of $0 < \eta \le 1$ and $G : \Hom(\R^d,\R^{n-d}) \to \R$ of class~$\cnt\infty$ with
+    $\uD^i \Phi(\sigma) = \uD^i G(\sigma)$ for $i \in \{0,1,2\}$ and $|\sigma| \le \eta$, and with
+    the four other relations displayed above. The Rocq statement differs from it in the following
+    respects.
+
+    The domain dimension~$d$ is $m+1$, hence positive; the codomain dimension $n-d$ is~$n$. For
+    $d = 0$ the space $\Hom(\R^d,\R^{n-d})$ is $\{0\}$, the choice $G = \Phi$ satisfies the
+    assertion, and this case is excluded.
+
+    The differentials of $\Phi$ and~$G$ agree to every order~$j$ on $\{ \sigma : |\sigma| \le \eta
+    \}$, not only for $j \in \{0,1,2\}$; this is stronger than the manuscript. The existence of the
+    differentials of every order of $\Phi$ and~$G$ is part of the conclusion.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The differentials are given by two families $D$ and~$E$, with $D(j,\sigma)$ and $E(j,\sigma)$
+    continuous $j$~linear forms on~$H$ in the space of~\cite[3.1.11]{Federer1969}, required to be
+    the differentials of order~$j$ of $\Phi$ and~$G$ at~$\sigma$ by `has_norm_higher_differential`;
+    for $j = 0$ they are the values. The norm $\|A\|$ is the norm of that space, the least number
+    $C$ with $|A(\sigma_1, \ldots, \sigma_j)| \le C |\sigma_1| \cdots |\sigma_j|$. The value
+    $\langle (\tau,\tau), \uD^2 G(\sigma) \rangle$ is the evaluation at the pair $(\tau,\tau)$,
+    which is $\langle \tau \odot \tau, \uD^2 G(\sigma) \rangle$ of the manuscript. The class~$\infty$
+    is `norm_class_all_orders` on the whole space~$H$.
+\end{miniremark}

@@ -1,0 +1,66 @@
+%% key: OpenAI2026aer.PackingDyadic :: aer_lemma_6_3
+%% item: Lemma 6.3
+\begin{miniremark}
+    In the notation of~\cite[Lemma~6.3]{OpenAI2026}, the declaration~\ref{@aer_lemma_6_3@}
+    reads as follows, for every field of real numbers \rc{R}. Let \rc{X} be a choice type and
+    \rc{J} a countable index type, with cubes $Q_i \subseteq X$ and depths
+    $\operatorname{depth}(i)$ for $i \in J$. Suppose that, whenever
+    $\operatorname{depth}(i) \le \operatorname{depth}(j)$ and $Q_i$ meets $Q_j$, one has
+    $Q_j \subseteq Q_i$, with $i=j$ if the depths are equal. Let $\mu$ and $\operatorname{vol}$
+    be measures over $X$. For a set $A$ of marked indices and numbers $d_i$, suppose every
+    marked $Q_i$ is measurable for both measures and there is $w_i>0$ such that
+    \begin{displaymath}
+        \operatorname{vol}(Q_i)=w_i \,, \qquad \mu(Q_i)=d_iw_i
+        \quad \text{for every marked $i$} \,.
+    \end{displaymath}
+    Suppose $a,e,s,L>0$, $S \ge Ls$, $0<z<1$, and $a \le d_i<ae^N$ for every marked $i$,
+    where $n$ and $N$ are natural numbers. For every marked $i$, suppose there is
+    $H_i \subseteq Q_i$ such that $\mu(H_i) \ge z\mu(Q_i)$ and such that $d_j \le Ld_i$
+    whenever $j$ is marked, $Q_j \subseteq Q_i$, and $Q_j$ meets $H_i$. Define the terminal
+    indices recursively: at depth zero every marked index is terminal; at depth $n+1$ an index
+    $i$ is terminal if it is marked and there are a terminal $j$ at depth $n$ with
+    $Q_i \subseteq Q_j$ and $Sd_j \le d_i$. Then the union $\bigcup_i Q_i$ over the terminal
+    indices at depth $n$ satisfies
+    \begin{displaymath}
+        \mu\bigl(\textstyle\bigcup_i Q_i\bigr)
+        \le \bigl((1-z)^n+N(e/s)\bigr)\mu(X) \,.
+    \end{displaymath}
+    The measures in this formula take extended real values. This is the abstract packing
+    estimate of the manuscript, with $a=\lambda_-$, $ae^N=\lambda_+$, $s=R_*$ and $z=\zeta$.
+\end{miniremark}
+
+\begin{miniremark}
+    The forest condition represents the nesting of half-open dyadic cubes, but no cubical
+    geometry is required. The payment condition tests only marked descendants meeting the
+    chosen set $H_i$, whereas the manuscript imposes its density inequality on every descendant.
+    The set $H_i$ need not be measurable, and its measure is therefore evaluated by the outer
+    measure $\mu$. The terminal chains use non-strict inclusion and non-strict growth
+    $d_i \ge Sd_j$, while the manuscript writes strict nesting and $S>LR_*$.
+    A chain at depth $n$ contains $n+1$ marked cubes, so the decay exponent $n$ is the
+    manuscript's $N-1$. The supplied natural number $N$ replaces
+    $1+\lfloor\log(\lambda_+/\lambda_-)\rfloor$; any base $e>0$ with the displayed covering of
+    the density range is allowed, rather than only Euler's number.
+
+    The formal statement is precise about finite positive volumes on marked cubes and about
+    their measurability. It does not assume finiteness of $\mu(X)$, and its reference mass is
+    $\mu(X)$; using the restriction of $\mu$ to the union of the roots gives the manuscript's
+    normalisation. The declaration represents the abstract estimate~\cite[(6.22)]{OpenAI2026}.
+    It does not state the subsequent specialisation~\cite[(6.23)]{OpenAI2026} for full innermost
+    witness cubes. That specialisation
+    is constructed separately in the grid development, eventually by `aer_grid_packed` and
+    `aer_grid_bands`, and is the packing input to the contradiction
+    completing~\cite[Theorem~3.1]{OpenAI2026}.
+\end{miniremark}
+
+\begin{miniremark}
+    The types \rc{choiceType} and \rc{countType} supply the ambient set and a countable family
+    without introducing a Euclidean coordinate system. The functions \rc{Q} and \rc{d} are
+    total, although the density identity and measurability are required only on marked cubes.
+    Both $\mu$ and $\operatorname{vol}$ are functions on all subsets with values in the
+    extended real numbers, in the sense of Federer measures; thus measurability cannot be left
+    implicit in the stopping arguments. The final coefficient is embedded from \rc{R} into the
+    extended reals before multiplication by $\mu(X)$. Indexed unions use the countable index
+    type, and \rc{setT} denotes the whole ambient type, not intrinsically the union of dyadic
+    roots. The names $e$, $n$ and $N$ are independent variables: $e^N$ is a natural power,
+    $n$ counts the inclusion/growth steps in the recursive chain, and $N$ counts geometric density bins.
+\end{miniremark}

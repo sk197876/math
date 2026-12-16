@@ -1,0 +1,78 @@
+%% key: MK2.DecayCommonComparisonGraph :: mk2_9_13_cutoff_graph_of_common_solution
+%% item: Lemma 9.13
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_13_cutoff_graph_of_common_solution@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$l$
+    (the variables \rc{m} and \rc{l} of the source); let $n = d+l$ and $H = \Hom(\R^d,\R^l)$.
+    There exist a~real number $c_* \ge c_p$, where $c_p$ is the constant of 9.2, and a~function
+    $\chi : \R^d \to \R$ of class~$\infty$ with $\chi(x) = 1$ for $|x| \le 3/2$ and $\chi(x) =
+    0$ for $|x| > 7/4$, with the following property. Suppose $T \in \grass{n}{d}$, $p \in
+    \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* = T^\perp$, $0 < s$, $0 \le
+    \Lambda$, $c_* \Lambda \le 2^{-4}$, $u : \R^d \to \R^l$ is of class~$\infty$ on $\oball
+    0{2^5s}$,
+    \begin{gather}
+        |u(x)| \le c_p \Lambda s \quad \text{for $x \in \cball 0{4s}$} \,,
+        \\
+        \| \uD u(x) \| + 2^5 s \| \uD^2 u(y) \| \le \Lambda
+        \quad \text{for $x \in \cball 0{4s}$ and $y \in \cball 0{2s}$} \,,
+    \end{gather}
+    $\uD \Phi : H \to \Hom(H,\R)$ is the differential of the area integrand~$\Phi$ of 7.2, and
+    $\textint{}{} \langle \uD \theta(x) , \uD \Phi(\uD u(x)) \rangle \ud \LM^d x = 0$ for every
+    test map $\theta \in \dspace{\R^d}{\R^l}$ with $\spt \theta \subseteq \oball 0{2^3s}$. Let
+    $\tilde v(x) = \chi(x/s) u(x)$ for $|x| < 2^5 s$ and $\tilde v(x) = 0$ for $|x| \ge 2^5s$,
+    and $M = \{ p^*(x) + q^*(\tilde v(x)) : x \in \R^d \}$. Then $\tilde v$ is of class~$\infty$,
+    $\tilde v(x) = u(x)$ for $|x| \le 3s/2$,
+    \begin{gather}
+        |\tilde v(x)| \le 2^{-4} s \,, \quad \| \uD \tilde v(x) \| \le c_* \Lambda \,, \quad
+        \| \uD^2 \tilde v(x) \| \le c_* \Lambda s^{-1}
+        \quad \text{for $x \in \R^d$} \,,
+        \\
+        \reach M \ge 16s \,, \qquad \kappa_M \le (16s)^{-1} \,,
+        \\
+        \mathbf{h}(M,z) = 0 \quad \text{whenever $z \in M$ and $|p(z)| < 3s/2$} \,,
+        \\
+        z \in \Unp(M) \,, \quad \dist(z,M) \le 17s/16 \,, \quad |p(\npp{M}(z))| < 3s/2
+        \quad \text{for $z \in \cylinder T0ss$} \,.
+    \end{gather}
+    Here $\reach$, $\Unp(M)$, $\dist$ and $\npp{M}$ are as in~\cite[4.1]{Federer1959}, $\kappa_M$
+    is the number of 4.2, $\mathbf{h}(M,z)$ is the mean curvature vector
+    of~\cite[2.5(2)]{Allard1972}, $\| \uD u(x) \|$ is the operator norm and $\| \uD^2 u(y) \|$
+    the norm of a~bilinear map of~\cite[1.10.5]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.13]{Kolasinski2026hor} asserts, under 9.11 and for $0 < s <
+    2^{-8} r_0$, the bounds 9.13(1) on $\tilde v_s$ and the properties 9.13(2)--(4) of $M_s$.
+    The Rocq statement differs from it in the following respects.
+
+    The conclusions of 9.12 on $v_s$ are hypotheses, with $\Lambda$ in place of $\Delta_1
+    \tau(T,0,2^8 s)$ and with the Euler--Lagrange equation 7.6(2) of the area integrand on $\oball
+    0{2^3s}$; the map~$u$ is any map with these properties, and the scale~$s$ is any positive
+    number. The cutoff~$\chi$ and the constant~$c_*$ are existential, with $\chi = 1$ on $\cball
+    0{3/2}$ and $\chi = 0$ outside $\cball 0{7/4}$; the manuscript fixes in 9.2 a~radial~$\chi$
+    with $0 \le \chi \le 1$ and $\spt \chi \subseteq \oball 02$, and $c_* = c_\chi (3 + c_p)$. The
+    inequalities $c_* \Lambda \le 2^{-4}$ of 9.13(1) are consequences of the hypothesis $c_*
+    \Lambda \le 2^{-4}$. The conclusions that $\tilde v$ is of class~$\infty$ and agrees with~$u$
+    on $\cball 0{3s/2}$ are added.
+
+    The theorem \ref{@mk2_9_13_comparison_graph_from_decay_estimates@} is the same statement for
+    a~given cutoff with $0 \le \chi \le 1$ and bounds $c_1$, $c_2$ on its first and second
+    differentials, with $c_* = (1 + c_1 + c_2)(3 + c_p)$, the constant of the manuscript.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The order of the quantifiers makes $c_*$ and~$\chi$ depend on $d$ and~$l$ only; they are
+    chosen before $T$, $p$, $q$, $s$, $\Lambda$, $u$ and $\uD \Phi$. The map~$u$ is a~total
+    function on~$\R^d$; its derivatives are taken relative to $\oball 0{2^5s}$, and only its
+    values there matter. The cutoff $\tilde v$ is~\ref{@mk2_9_11_comparison_cutoff@}, defined by cases
+    on $|x| < 2^5 s$.
+
+    The bounds of 9.13(1) are stated with differentials $\uD \tilde v$ and $\uD^2 \tilde v$ that
+    are shown to exist everywhere, in the form $|\uD \tilde v(x)(a)| \le c_* \Lambda |a|$ and
+    $|\uD^2 \tilde v(x)(a,b)| \le c_* \Lambda s^{-1} |a| \, |b|$, which is equivalent to the
+    bounds on the norms. The reach and the distance are extended real numbers. The equation
+    $\mathbf{h}(M,z) = 0$ is `allard_is_finite_mean_curvature` with the vector~$0$: the trace
+    formula of~\cite[2.5(3)]{Allard1972} holds with $\mathbf{h}(M,z) = 0$.
+\end{miniremark}

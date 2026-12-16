@@ -1,0 +1,51 @@
+%% key: MK2.HigherOrderEstimates :: mk2_6_18_partial_word
+%% item: Definition 6.18
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the lemma~\ref{@mk2_6_18_partial_word@} reads as
+    follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $d
+    \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $e_1, \ldots, e_d$ be the
+    standard basis of~$\R^d$, let $V \subseteq \R^d$, $f : \R^d \to \R^{n-d}$, let $p$ be a~natural
+    number, $s \in \Sequence{d}{p}$ and $a \in V$. If $f$ is of class~$p$ on~$V$, then
+    \begin{displaymath}
+        \uD_s f(a) = \uD^p f(a)(e_{s(1)}, \ldots, e_{s(p)})
+        = \langle e_{s(1)} \odot \cdots \odot e_{s(p)}, \uD^p f(a) \rangle \,.
+    \end{displaymath}
+    Here $\Sequence{d}{p}$ is the set of maps of $\{ 1, \ldots, p \}$ into $\{ 1, \ldots, d \}$
+    of~\cite[1.10.6]{Federer1969}; $\uD_s f$ is the definition~\ref{@mk2_6_18_partial@}, the iterated
+    partial derivative $\uD_{s(1)} \uD_{s(2)} \cdots \uD_{s(p)} f$ relative to~$V$, $\uD_{s(1)}$
+    being the outermost derivative, extended by~$0$ outside the set where it is defined; and
+    $\uD^p f$ is the $p$-th differential relative to~$V$ of~\cite[3.1.11]{Federer1969}, extended
+    by~$0$ in the same way. The lemma~\ref{@mk2_6_18_partial_nil@} states that $\uD_s f(a) =
+    f(a)$ whenever $s$ is the member of $\Sequence{d}{0}$ and $a \in V$, without hypothesis
+    on~$f$.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[6.18]{Kolasinski2026hor} defines $\Sequence{k}{p}$ for integers $k > 0$
+    and $p \ge 0$, and, for a~map~$f$ of class~$p$ from an~open subset of~$\R^d$ into a~normed
+    space and $s \in \Sequence{d}{p}$, the derivatives $\uD_i f = \langle e_i, \uD f \rangle$ and
+    $\uD_s f = \uD_{s(1)} \cdots \uD_{s(p)} f = \langle e_{s(1)} \odot \cdots \odot e_{s(p)},
+    \uD^p f \rangle$, with $\uD_s f = f$ for $p = 0$. The Rocq statement differs from it in the
+    following respects.
+
+    The definition of $\uD_s f$ is~\ref{@mk2_6_18_partial@}, the iterated partial derivative; the
+    lemmas~\ref{@mk2_6_18_partial_word@} and~\ref{@mk2_6_18_partial_nil@} state the second
+    equality of the manuscript and the convention for $p = 0$. The set $\Sequence{d}{p}$ is the
+    finite type of functions from \rc{'I\_p} to \rc{'I\_m}; it is not restricted to $d > 0$. The
+    remark that $\Sequence{k}{0}$ contains only the map $\varnothing \to \{ 1, \ldots, k \}$ is not
+    stated; it is immediate for this type. The maps take values
+    in~$\R^{n-d}$, not in an~arbitrary normed space, and the domain~$V$ is an~arbitrary set,
+    with differentiability relative to~$V$; for open~$V$ this is the classical notion.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The function~$f$ is a~total function on~$\R^d$, and $\uD_s f$ and $\uD^p f$ are total
+    functions on~$\R^d$, extended by~$0$ outside their domains; the identities are asserted only
+    at points $a \in V$. The member $s \in \Sequence{d}{p}$ is turned into the word $s(1) \cdots
+    s(p)$ by enumerating $\{ 1, \ldots, p \}$ in increasing order. The differential $\uD^p f(a)$
+    is a~continuous $p$~linear map of~$\R^d$ into~$\R^{n-d}$, evaluated at the tuple $(e_{s(1)},
+    \ldots, e_{s(p)})$; the pairing with $e_{s(1)} \odot \cdots \odot e_{s(p)}$ is this
+    evaluation.
+\end{miniremark}

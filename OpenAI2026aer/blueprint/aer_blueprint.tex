@@ -1,0 +1,103 @@
+\pdfoutput=1
+
+\documentclass[a4paper,twoside,leqno]{article}
+
+\input{preambule.tex}
+
+\input{macros.tex}
+
+\input{aer_header.tex}
+
+\date{\today}
+
+\title{Blueprint of the formalisation of ``Almost-everywhere regularity of stationary integral
+    varifolds''}
+
+\author{Working note}
+
+\begin{document}
+
+% Long names of declarations break only after an underscore.
+\sloppy
+
+\maketitle
+
+\makeatletter
+\renewcommand{\@pnumwidth}{1.8em}
+\makeatother
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+Suppose $\vdim$ and $\adim$ are integers, $1 \le \vdim < \adim$, $U$ is an
+open subset of~$\R^{\adim}$, $V \in \IVar{\vdim}(U)$, and $\delta V = 0$. Let $\operatorname{Reg}
+V$ consist of those $a \in \spt \|V\|$ for which there exist an open set $W$ with $a \in W
+\subseteq U$, a~$\vdim$~dimensional submanifold $\Sigma$ of class~$\infty$ of~$\R^{\adim}$ with
+$\mathbf{h}(\Sigma,x) = 0$ for $x \in \Sigma$, and a~positive integer~$q$ such that
+\begin{displaymath}
+    V(\beta) = q \textint{W \cap \Sigma}{} \beta(x,\Tan(\Sigma,x)) \ud \HM^{\vdim} x
+\end{displaymath}
+whenever $\beta \in \ccspace{U \times \grass{\adim}{\vdim}}$ and
+$\spt \beta \subseteq W \times \grass{\adim}{\vdim}$.
+Set $\operatorname{Sing} V = (\spt \|V\|) \without \operatorname{Reg} V$.
+Then~\cite[Theorem~1.1]{OpenAI2026} states that
+\begin{displaymath}
+    \HM^{\vdim}(\operatorname{Sing} V) = 0 \,.
+\end{displaymath}
+The dimension of the varifold is $\vdim$ and the ambient dimension
+is $\adim$, as in \cite[3.1--3.5]{Allard1972}.
+
+The signed estimate in~\cite[Theorem~3.1]{OpenAI2026} compares twice
+the projected mass defect with the tilt. Its proof is by induction
+on the multiplicity $Q$. The induction hypothesis is used on the
+pieces of a separated configuration in~\ref{ct:separated}. The
+passage from contacts to disjoint cubes at multiplicity $Q$ is
+completed in section~\ref{sec:packing}. Sections~\ref{sec:centre}
+and~\ref{sec:inward} use the estimate at the multiplicity of the
+tangent plane. The proof at almost every point ends in~\ref{thm:main}.
+
+Items taken from the manuscript carry its printed numbers in their
+headings. References within this note use the numbers in the margin.
+Section~\ref{sec:summary} records the analytic inputs and the status
+of the deductions on which the formalisation depends. The project
+treats the Euclidean theorem through~\cite[Theorem~1.1]{OpenAI2026}.
+The spherical corollary has a separate proof in~\cite[section~9]{OpenAI2026}.
+
+\input{setting.tex}
+\input{local_variation.tex}
+\input{local_potential.tex}
+\input{local_config.tex}
+\input{local_gaussian.tex}
+
+\input{signed.tex}
+
+\input{contact_measure.tex}
+\input{contact_local.tex}
+\input{contact_separated.tex}
+\input{contact_charging.tex}
+
+\input{excess_envelope.tex}
+\input{excess_initial.tex}
+\input{excess_barrier.tex}
+
+\input{packing_witness.tex}
+\input{packing_charge.tex}
+\input{packing_completion.tex}
+
+\input{centre_fits.tex}
+\input{centre_separation.tex}
+\input{centre_glued.tex}
+
+\input{inward_collar.tex}
+\input{inward_frequency.tex}
+\input{inward_bootstrap.tex}
+
+\input{brouwer.tex}
+
+\input{summary.tex}
+
+\bibliographystyle{halpha}
+\bibliography{blueprint}
+
+\end{document}

@@ -1,0 +1,70 @@
+%% key: MK2.HomogeneousIntegrand :: mk2_6_31
+%% item: Lemma 6.31
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_6_31@} reads as follows,
+    for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$ with $1 \le d \le
+    n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$, and the order of differentiation,
+    denoted~$k$ in the manuscript, is denoted~$q$. Let $H = \Hom(\R^d,\R^{n-d})$, and suppose $0 <
+    \lambda < 1$ and $G : H \to \R$ is of class~$j$ on~$H$ for every nonnegative integer~$j$, with
+    differentials $\uD G : H \to \Hom(H,\R)$ and $\uD^2 G : H \to \bigodot^2 H$, given as the data
+    \rc{dG} and \rc{Hess}, such that
+    \begin{displaymath}
+        \lambda |\tau|^2 \le \uD^2 G(\sigma)(\tau,\tau) \le \lambda^{-1} |\tau|^2
+        \quad \text{for $\sigma, \tau \in H$} \,.
+    \end{displaymath}
+    Then there is $\eta_0$ with $0 < \eta_0 < 1$ such that for every integer $q \ge 2$ there is
+    a~real number~$\Gamma$ with the following property. Suppose $f : \R^d \to \R^{n-d}$, $b \in
+    \R^d$, $0 < r < \infty$, $\eta \le \eta_0$, $f$ is of class~$j$ on $\oball br$ for every
+    nonnegative integer~$j$, $L_{G;\oball br}(f) = 0$, that is,
+    \begin{displaymath}
+        \textint{\oball br}{} \uD G(\uD f(x))(\uD\theta(x)) \ud \LM^d x = 0
+        \quad \text{for $\theta \in \dspace{\oball br}{\R^{n-d}}$} \,,
+    \end{displaymath}
+    the integrands being $\LM^d \restrict \oball br$ summable (\ref{@mk2_6_2_L_action@}), and
+    \begin{displaymath}
+        \sup \{ |\uD f(x)| : x \in \oball br \} + r^{1/2} \hoelder{1/2}{\uD f|\oball br} \le \eta
+        \,.
+    \end{displaymath}
+    Then
+    \begin{displaymath}
+        \textsum{i=1}{q} \bigl( r^{i-1} \sup \{ \|\uD^i f(x)\| : x \in \cball b{r/4} \} + r^{i-1/2}
+        \hoelder{1/2}{\uD^i f|\cball b{r/4}} \bigr) \le \Gamma \eta \,,
+    \end{displaymath}
+    the left side being \ref{@mk2_6_31_original_ball_sum@}. Here the differentials of~$f$ are taken
+    relative to $\oball br$, $|\uD f(x)|$ and $|\tau|$ are the Euclidean norms of~$H$
+    of~\cite[1.7.9]{Federer1969}, and $\|\uD^i f(x)\|$, also for $i = 1$, is the norm
+    of~\cite[3.1.11]{Federer1969} of an~$i$~linear map of~$\R^d$ into~$\R^{n-d}$; the Hölder
+    constants in the conclusion are formed with the same norm.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[6.31]{Kolasinski2026hor} assumes $d, n \in \natp$, $d \le n$, $k \ge 2$,
+    $0 < r < \infty$, $0 < \eta < 1$, $0 < \lambda < 1$, $G$ of class~$\infty$ with the displayed
+    bounds for $\uD^2 G$, $u : \oball 0r \to \R^{n-d}$ of class~$\infty$ with $L_G(u) = 0$ and $r^{1/2}
+    \hoelder{1/2}{\uD u|\oball 0r} + \norm{\uD u}{\infty}{0,r} \le \eta$, and asserts the existence
+    of $\eta_0(n,d,\lambda,G)$ in $(0,1)$ and $\Gamma(n,d,\lambda,k,G)$ such that the estimate~\cite[6.31(1)]{Kolasinski2026hor} holds
+    whenever $\eta \le \eta_0$. The Rocq statement differs from it in the following respects.
+
+    The ball has an~arbitrary centre~$b$ in place of~$0$. The hypothesis $0 < \eta < 1$ is replaced
+    by $\eta \le \eta_0$ alone. The quantifiers place~$\eta_0$ before the order~$q$, as the
+    manuscript requires, and~$\Gamma$ after it; both depend on $d$, $n-d$, $\lambda$ and~$G$ (and
+    on the field~\rc{R}), and $\Gamma$ also on~$q$. The differentials $\uD G$ and $\uD^2 G$ are
+    passed as separate data with hypotheses identifying them as the first and second differentials
+    of~$G$. The equation $L_G(u) = 0$ is the definition~\cite[6.2]{Kolasinski2026hor} with $D$
+    equal to the ball, $F = G$ and the zero distribution. The values of~$\uD f$ are measured by
+    the Euclidean norm in the hypothesis and by the norm of~\cite[3.1.11]{Federer1969} in the
+    conclusion; the two norms differ by a~factor at most $\min \{ d, n-d \}^{1/2}$, which is
+    absorbed in~$\Gamma$.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The function~$f$ is total; its differentials are those relative to the open ball, extended
+    by~$0$, and only its values on the ball enter. The supremum of $|\uD f|$ in the hypothesis is
+    taken over the open ball, the domain of~$u$ in the manuscript. The hypothesis and the
+    conclusion are inequalities of extended real numbers with real right sides; the conclusion
+    implies that each term of the sum is finite. The openness of the ball enters as the
+    argument \rc{hU} of the test space. The summand of index~$i$ is $r^{i-1}$ times $\sup \|\uD^i
+    f\| + r^{1/2} \hoelder{1/2}{\uD^i f|\cball b{r/4}}$, which equals the summand of~\cite[6.31(1)]{Kolasinski2026hor}.
+\end{miniremark}

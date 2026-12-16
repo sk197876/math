@@ -1,0 +1,18 @@
+%% proof: 8.2-6
+%% decls: MK2.Section8Lemma :: mk2_8_2
+The part~(u) of the theorem~\ref{@mk2_8_2@} is proved in `mk2_8_2_u_of` from `mk2_8_2_u_a`,
+`mk2_8_2_u_b` and `mk2_8_2_u_c`, and the Rocq proof follows the manuscript. The part~(a) uses the
+formalisation of~\cite[Remark~4.2, Corollary~4.3]{KolRMI} in the Kolasinski2017 subproject
+(`kolasinski_2017_4_3`) and the inequality~8.2(3) (`mk2_8_2_projector_hilbert_bound`). The
+tangent planes of~$\Sigma$ and their orthogonal projections are constructed in
+`mk2_graph_tangent_plane`.
+
+The part~(b) is `mk2_8_2_u_b`; it combines the part~(a), the triangle inequality for the tilt and
+the part~(q) with $2s$ in place of~$s$. The part~(c) is `mk2_8_2_u_c`, which repeats the covering
+argument of the part~(r) with $2s$, $\Tan(\Sigma, w(p(\xi)))$ and~$\gamma/2$ in place of $s$, $T$
+and~$\gamma$. The integrands of (b) and~(c) make sense only where $p(\xi) \in W$. For the
+measurability and the integrals, the Rocq proof replaces the field $[\xi \mapsto \Tan(\Sigma,
+w(p(\xi)))]$ by a continuous field that agrees with it where $|p(\xi)| \leq 8s$
+(`mk2_retracted_tangent_field`), and it computes the integrals for the restriction of~$V$ over the
+ball $\cball 0{7s}$. The constant of~(c) is $16 d N \gamma^{-2}$, where $N$ is the number of families
+of disjoint balls of the covering, depending only on~$n$.

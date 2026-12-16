@@ -1,0 +1,18 @@
+%% proof: 9.18
+%% decls: MK2.DecaySheetVariationNorm :: mk2_9_18_sum_sheet_variation_negative_norm, MK2.DecaySheetFluxSum :: mk2_9_18_integrated_sheet_flux_bound
+The Rocq proof follows the manuscript, in the abstract form of the statement: $\|V - W\|$ is replaced
+by the restriction of~$\|V\|$ to the complement of $A \cap p^{-1} \lIm X \rIm$, and the sheets are
+arbitrary locally rectifiable sets in that set. The ambient test~$Z$, built from~$\theta$ and a
+cutoff in the normal variable, is `mk2_9_18_ambient_vertical_test`. The inclusion~(3) of the support
+in the open region where $V$ is stationary is `mk2_9_18_vertical_test_local_stationarity`, and the
+agreement~(4) on the carrier is `mk2_9_18_vertical_test_plateau_on_carrier`.
+
+The identity~(5) is proved sheet by sheet. The first variation of a sheet along~$Z$ is pulled back to
+its base by the area formula of the Simon1983 subproject and computed by the formalisation
+of~\cite[2.6]{Menne2012a} (`mk2_9_18_sheet_first_variation_integral`,
+`mk2_9_18_sheet_flux_eq_variation`). The sum over the sheets and its estimate by the omitted mass,
+with~(6), are `mk2_9_18_sum_sheet_variation_bound`. The
+theorem~\ref{@mk2_9_18_integrated_sheet_flux_bound@} gives the bound for one test,
+and~\ref{@mk2_9_18_sum_sheet_variation_negative_norm@} passes to the norm of~6.6 with the unit tests
+of `mk2_9_18_unit_test_operator_gradient`. The replacement of $\uD \Phi$ by~$\uD G$ at small slopes,
+by~(2) and~\cite[7.6]{Kolasinski2026hor}, is not part of these theorems.

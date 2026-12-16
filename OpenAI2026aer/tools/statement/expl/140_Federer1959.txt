@@ -1,0 +1,96 @@
+@@ ctx Federer1959.NearestPointContinuity :: 1
+> Section NearestPointContinuity.
+The section~\rc{NearestPointContinuity} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation E := (inner_metric_space hP).
+The abbreviation `E` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+@@ Federer1959.NearestPointContinuity :: federer1959_nearest_point_graph
+> Definition federer1959_nearest_point_graph
+The partial function $\npp{A}$ of~\cite[4.1]{Federer1959}, defined on $\Unp{A}$, which
+assigns to~$x$ its unique nearest point in~$A$.
+
+> (A : set E) : partial_function E E.
+For $A \subseteq \R^n$ the value is a~partial function of~$\R^n$ into~$\R^n$, built by the
+following script.
+
+> Proof.
+The script begins.
+
+> refine (@Build_partial_function E E (fun x y=>federer1959_unique_nearest A x y) _).
+The graph is the relation `federer1959_unique_nearest A`, which relates~$x$ to its unique nearest
+point; `Build_partial_function` requires a~proof that this relation is single valued.
+
+> move=> x y z [_ hY] [hZ _]; exact: esym (hY _ hZ).
+> Defined.
+The proof of single valuedness: two unique nearest points of~$x$ coincide. The definition is
+closed by \rc{Defined}, so that it can be computed.
+
+@@ Federer1959.NearestPointContinuity :: federer1959_nearest_point
+> Definition federer1959_nearest_point
+The nearest point map $\npp{A}$ of~\cite[4.1]{Federer1959}, extended by~$0$ outside
+$\Unp{A}$.
+
+> (A : set E) : E->E :=
+For $A \subseteq \R^n$ the value is a~map of~$\R^n$ into~$\R^n$:
+
+> @PartialFunctionExtension.value E E (federer1959_nearest_point_graph A) 0.
+the extension `PartialFunctionExtension.value` of `federer1959_nearest_point_graph A` by~$0$.
+
+@@ ctx Federer1959.NearestPointDisplacements :: 1
+> Section NearestPointDisplacements.
+The section~\rc{NearestPointDisplacements} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the number~$n$
+is a~natural number.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation B := (@euclidean_inner_product R n).
+The abbreviation `B` stands for the Euclidean inner product $x \bullet y$ of~$\R^n$, given by
+`euclidean_inner_product`.
+
+> Local Notation hB := (@euclidean_inner_productP R n).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation nearest := (@is_inner_nearest R E B hB).
+The abbreviation `nearest` stands for the relation `is_inner_nearest`: `nearest x A a` states that
+$a \in A$ and $|x - a| \le |x - b|$ for every $b \in A$.
+
+@@ Federer1959.NearestPointDisplacements :: federer1959_unique_nearest
+> Definition federer1959_unique_nearest
+The point~$a$ is the unique nearest point of~$x$ in~$A$, \cite[4.1]{Federer1959}.
+
+> (A : set E)
+The set~$A$ is a~subset of~$\R^n$,
+
+> (x a : E) :=
+and $x$ and~$a$ are points of~$\R^n$.
+
+> nearest x A a /\ forall b, nearest x A b -> b=a.
+The point~$a$ is a~nearest point of~$x$ in~$A$, and every nearest point~$b$ equals~$a$.
+
+@@ Federer1959.NearestPointDisplacements :: federer1959_unp
+> Definition federer1959_unp
+The set $\Unp{A}$ of~\cite[4.1]{Federer1959} of the points with a~unique nearest point in~$A$.
+
+> (A : set E) : set E :=
+For $A \subseteq \R^n$ the value is a~subset of~$\R^n$:
+
+> fun x => exists a, federer1959_unique_nearest A x a.
+the set of the points~$x$ which have a~unique nearest point in~$A$.
+

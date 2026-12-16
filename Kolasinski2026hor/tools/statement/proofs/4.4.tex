@@ -1,0 +1,26 @@
+%% proof: 4.4
+%% decls: MK2.HeightDisplacementDifferential :: mk2_4_4_normal_displacement_differential
+The first paragraph of the proof, the class~$1$ of~$\npp{M}$ on~$U$, is the separate
+theorem~\ref{@mk2_height_nearest_class_one@}. It follows the manuscript: in local coordinates
+of~$\Nor(M)$ the addition map has a univalent differential
+by~\ref{@mk2_3_2_normal_bundle_addition_differential@} (`mk2_height_normal_chart_addition_inverse`),
+and the inverse function theorem of the Federer library gives a local inverse of class~$1$, which
+agrees with the continuous map $[ x \mapsto (\npp{M}(x), x - \npp{M}(x)) ]$ near~$x$
+(`mk2_height_local_continuous_right_inverse`).
+
+The computation follows the manuscript. Differentiating~(1) gives, in
+`mk2_height_displacement_normality`,
+\begin{displaymath}
+    \tau(a) ( \uD \alpha(x) u ) + \langle \alpha(x), \uD \tau(a) ( \uD \npp{M}(x) u ) \rangle = 0
+    \quad \text{for $u \in \R^n$},
+\end{displaymath}
+where $a = \npp{M}(x)$ and $\im \uD \npp{M}(x) \subseteq \Tan(M,a)$
+(`mk2_height_nearest_differential_tangent`). The bound $\| \gamma(x) \| \leq \| \mathbf b(M,a) \|
+\cdot |\alpha(x)|$ is `mk2_height_normal_shape_operator`; with $\kappa_M |\alpha(x)| < 1$
+(`mk2_height_tube_curvature_product`) and the description of~$\kappa_M$
+in~\ref{@mk2_4_2_curvature_second_form@}, it gives $\|\gamma(x)\| < 1$, which the manuscript uses
+tacitly. Hence the restriction of $\beta(x)$ to $\Tan(M,a)$ is invertible
+(`mk2_height_beta_inverse`), and for $u \in \Tan(M,a)$ the identity above reads $\beta(x) (\uD
+\alpha(x) u) = - \gamma(x) u$, which gives the formula. For $u \in \Tan(M,a)^\perp$ it reads $\uD
+\npp{M}(x) u = \gamma(x) ( \uD \npp{M}(x) u )$; hence $\uD \npp{M}(x) u = 0$ by the same bound
+(`mk2_height_contraction_fixed_zero`), which is the last display of the manuscript.

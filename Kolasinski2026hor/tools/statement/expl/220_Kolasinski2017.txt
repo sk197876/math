@@ -1,0 +1,208 @@
+
+@@ ctx Kolasinski2017.GraphTangentRemainder :: 1
+> Section GraphTangentRemainder.
+The section~\rc{GraphTangentRemainder} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hC := (@euclidean_inner_productP R (n-m)).
+The abbreviation `hC` stands for the proof that the Euclidean inner product of $\R^{n-m}$ is an~inner
+product.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation Z := (R_n R (n-m)).
+The abbreviation `Z` stands for the vector space $\R^{n-m}$.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation NZ := (inner_norm hC).
+The abbreviation `NZ` stands for the Euclidean norm of $\R^{n-m}$.
+
+> Local Notation ON := (@euclidean_operator_norm R n n).
+The abbreviation `ON` stands for the operator norm $\|L\| = \sup \{ |L(x)| : |x| \le 1 \}$ on
+$\Hom(\R^n,\R^n)$, given by `euclidean_operator_norm`.
+
+> Local Notation OW := (@euclidean_operator_norm R m (n-m)).
+The abbreviation `OW` stands for the operator norm of $\Hom(\R^m,\R^{n-m})$, given by
+`euclidean_operator_norm`.
+
+> Local Notation proj := (is_orthogonal_projector hP (@coordinate_basisP R n) m).
+The abbreviation `proj` stands for the predicate, given by `is_orthogonal_projector`, of the
+orthogonal projections of~$\R^n$ of trace~$m$; such projections represent the members of
+$\grass{n}{m}$.
+
+> Local Notation Tan S x := (norm_tangent_cone N S x).
+The abbreviation `Tan S x` stands for the tangent cone $\Tan(S,x)$ of~\cite[3.1.21]{Federer1969}.
+
+> Local Notation Id := (hom_of_linear (linear_id X)).
+The abbreviation `Id` stands for the identity map of~$\R^{\adim}$ as a~member of `Hom`.
+
+
+@@ Kolasinski2017.GraphTangentRemainder :: kolasinski_2017_4_3
+> Theorem kolasinski_2017_4_3
+Corollary~4.3 of~\cite[Corollary~4.3]{KolRMI}: the slope of the tangent plane of a~graph and the
+comparison~(4.2) of the remainder of~$f$ with the normal component of $b - a$.
+
+> (p : Hom X Y)
+The map $p \in \Hom(\R^n,\R^m)$ is linear,
+
+> (j : Hom Y X)
+$j \in \Hom(\R^m,\R^n)$ plays the role of~$p^*$,
+
+> (k : Hom Z X)
+$k \in \Hom(\R^{n-m},\R^n)$ plays the role of~$q^*$,
+
+> (s t : H)
+$s$ and~$t$ are members of $\Hom(\R^n,\R^n)$,
+
+> (A : set Y)
+$A$ is a~subset of~$\R^m$,
+
+> (f : Y -> Z)
+$f$ maps~$\R^m$ into $\R^{n-m}$,
+
+> (Sigma : set X)
+$\Sigma$ is a~subset of~$\R^n$,
+
+> (a : X)
+$a$ is a~point of~$\R^n$,
+
+> (D : Hom Y Z) :
+and $D \in \Hom(\R^m,\R^{n-m})$.
+
+> proj s ->
+If $s$ is an~orthogonal projection of rank~$m$,
+
+> proj t ->
+and so is~$t$,
+
+> kolasinski_2017_graph_coordinates p j k t ->
+if $j$, $k$, $p$ and~$t$ are the coordinates of~\cite[Remark~4.1]{KolRMI}, by
+`kolasinski_2017_graph_coordinates`, so that $t$ is the projection onto $T = \im j$,
+
+> Sigma a ->
+if $a \in \Sigma$,
+
+> Sigma `<=` (kolasinski_2017_4_1_graph j k f @` A) ->
+if $\Sigma \subseteq F[A]$ for $F = j + k \circ f$,
+
+> (forall z, s z = z <-> Tan Sigma a z) ->
+if $s$ is the orthogonal projection onto $\Tan(\Sigma,a)$,
+
+> has_norm_differential NY NZ A f (p a) D ->
+and if $D = \uD f(p(a))$ on~$A$,
+
+> ON (s-t)^+2 = OW D^+2/(1+OW D^+2) /\
+then $\|s - t\|^2 = \|D\|^2 / (1 + \|D\|^2)$, the identity~(4.1) of~\cite{KolRMI}, with operator
+norms,
+
+> forall b, Sigma b ->
+and for every $b \in \Sigma$,
+
+> let x := p a in let y := p b in
+> let u := f y-f x-D (y-x) in let v := (Id-s) (b-a) in
+> N v<=NZ u /\ NZ u<=(1-OW D/Num.sqrt (1+OW D^+2))^-1*N v.
+with $x = p(a)$, $y = p(b)$, $u = f(y) - f(x) - D(y - x)$ and $v = (\id{\R^n} - s)(b - a)$, there hold
+$|v| \le |u|$ and $|u| \le \bigl( 1 - \|D\| (1 + \|D\|^2)^{-1/2} \bigr)^{-1} |v|$, as in~(4.2).
+
+@@ ctx Kolasinski2017.GraphTangentCoordinates :: 1
+> Section GraphTangentCoordinates.
+The section~\rc{GraphTangentCoordinates} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation hB := (@euclidean_inner_productP R m).
+The abbreviation `hB` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hC := (@euclidean_inner_productP R (n-m)).
+The abbreviation `hC` stands for the proof that the Euclidean inner product of $\R^{n-m}$ is an~inner
+product.
+
+> Local Notation X := (R_n R n).
+The abbreviation `X` stands for the vector space~$\R^n$, given by `R_n`.
+
+> Local Notation Y := (R_n R m).
+The abbreviation `Y` stands for the vector space~$\R^m$.
+
+> Local Notation Z := (R_n R (n-m)).
+The abbreviation `Z` stands for the vector space $\R^{n-m}$.
+
+> Local Notation H := (Hom X X).
+The abbreviation `H` stands for the space $\Hom(X,X)$ of linear maps of~`X` into itself.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation NY := (inner_norm hB).
+The abbreviation `NY` stands for the norm $|y| = (y \bullet y)^{1/2}$ of the inner product
+certified by~`hB`, given by `inner_norm`.
+
+> Local Notation NZ := (inner_norm hC).
+The abbreviation `NZ` stands for the Euclidean norm of $\R^{n-m}$.
+
+> Variables (p : Hom X Y) (j : Hom Y X) (k : Hom Z X).
+The maps $p \in \Hom(\R^n,\R^m)$, $j \in \Hom(\R^m,\R^n)$ and $k \in \Hom(\R^{n-m},\R^n)$ are
+linear; $j$ and~$k$ play the roles of $p^*$ and~$q^*$.
+
+
+@@ Kolasinski2017.GraphTangentCoordinates :: kolasinski_2017_4_1_graph
+> Definition kolasinski_2017_4_1_graph
+The map $F = p^* + q^* \circ f$ of~\cite[Remark~4.1]{KolRMI}, whose image is the graph of~$f$.
+
+> (f : Y -> Z)
+The map~$f$ maps~$\R^m$ into $\R^{n-m}$,
+
+> (x : Y) : X :=
+and for $x \in \R^m$ the value is a~point of~$\R^n$:
+
+> j x+k (f x).
+the point $j(x) + k(f(x))$.
+
+@@ Kolasinski2017.GraphTangentCoordinates :: kolasinski_2017_graph_coordinates
+> Definition kolasinski_2017_graph_coordinates
+The coordinates of~\cite[Remark~4.1]{KolRMI}: $j$ and~$k$ are isometric injections with
+complementary images, and $t$ is the projection onto $\im j$.
+
+> (t : H) :=
+The map~$t$ is a~member of $\Hom(\R^n,\R^n)$; the value is a~proposition:
+
+> [ /\ cancel j p,
+> t = hom_comp j p,
+> (forall x, N (j x) = NY x),
+> (forall z, N (k z) = NZ z) &
+> forall z, p (k z) = 0 ].
+$p \circ j = \id{\R^m}$ (\rc{cancel j p}), $t = j \circ p$, $|j(x)| = |x|$ for $x \in \R^m$, $|k(z)| =
+|z|$ for $z \in \R^{n-m}$, and $p \circ k = 0$.
+

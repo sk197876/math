@@ -1,0 +1,148 @@
+\subsection*{The end of the induction}
+\addcontentsline{toc}{subsection}{The end of the induction}
+
+\begin{miniremark}
+A contact may have several witnesses in several dyadic systems. For
+each system we estimate the union of all eligible innermost cubes.
+The projection of a set of contacts need only have small outer measure.
+\end{miniremark}
+
+\begin{lemma}[{\cite[(6.23)]{OpenAI2026}}]\label{pk:new-witness-union}
+Suppose \ref{pk:witnesses} and \ref{pk:reverse}. Fix a band $[B,2B]$
+and one of the dyadic systems. Let $E$ be the union of the innermost
+cubes of all chains obtained by retaining at least a fraction
+$3^{-\vdim}$ of the witnesses of one contact in this system. If
+$c_*\varepsilon_0<1/4$, there is $B_0$, depending only on the constants
+of those two lemmas and on $\varepsilon_0$, such that
+\begin{equation}\label{eq:pk:packed-witnesses}
+ \nu(E)\le\exp(-B^{1/8})d \qquad\text{for $B\ge B_0$}.
+\end{equation}
+Here $\nu$ is the restricted excess measure of mass at most $d$.
+\end{lemma}
+\begin{proof}
+Mark every eligible cube, including a cube admitting several witness
+levels. For a cube $J$ write $d(J)=\nu(J)/\LM^{\vdim}(J)$.
+By \ref{pk:reverse} the density bounds and the payment condition of
+\ref{pk:packing} hold with
+\[
+ \lambda_-=c B^{-2\varepsilon_0} e^{-2B},\quad
+ \lambda_+=B^{\varepsilon_0}e^{-B},\quad
+ L=\max\{1,c^{-1}B^{C_*+2\varepsilon_0}\},\quad
+ \zeta=B^{-c_*\varepsilon_0}.
+\]
+Indeed, for each label $a$ of $J$ we have $L d(J)\ge B^{C_*}e^{-a}$.
+Use as roots the maximal cubes in the bounded working region as in
+\ref{pk:new-forest-comments}. All roots are disjoint.
+
+List a retained subsequence from the largest to the smallest radius.
+The centres in this list represent the same contact. Consecutive
+levels decrease by at least $B^{1/3}$ by \ref{pk:witnesses}.
+Since $|\ud a/\ud\log s|\le C$, the quotient of the larger radius
+by the smaller one is at least $\exp(B^{1/3}/C)$. The larger cube
+contains the common centre in its interior and has side at least
+the diameter of the ball it contains. The smaller cube has side
+at most $Cs\sqrt{\log B}$ at its radius $s$. Thus the cubes in this
+system nest strictly once $\exp(B^{1/3}/C)>C\sqrt{\log B}$.
+Their densities increase by a factor at least
+$c B^{-3\varepsilon_0}\exp(B^{1/3})$. With
+$R_0=\exp(B^{1/4})$ and $S_0=\exp(B^{1/3}/2)$ choose $B_0$ so that
+this factor exceeds $S_0>L R_0$. There are at least
+$c_0 B^{1/2}$ retained cubes, with $c_0>0$ depending on the dimensions
+and the witness constant. The integer $J_*$ in \ref{pk:packing}
+is bounded by $C B$, since $\log(\lambda_+/\lambda_-)\le C B$.
+Formula \ref{pk:packing}\eqref{eq:pk:pack:conclusion} gives
+\[
+ \nu(E)\le
+ \big(\exp(-c_0 B^{1/2-c_*\varepsilon_0}/2)
+          +C B\exp(-B^{1/4})\big)d .
+\]
+Each summand in parentheses is at most $\exp(-B^{1/8})/2$ after
+increasing $B_0$. The dyadic system is countable, so $E$ is Borel.
+\end{proof}
+
+\begin{lemma}\label{pk:new-periodic-charge}
+Use \ref{ct:new-conventions}. Suppose $\nu,h$ are positive finite
+measures represented on a fundamental cube and $Z$ is a set in its
+interior. Suppose $0<u(x)\le s(x)\le\rho$ and
+\[
+ \nu_{s(x)}(x)\ge\theta,\qquad
+ \nu_{\sqrt2s(x)}(x)\le K\theta,\qquad h_{u(x)}(x)\le K\theta
+ \qquad\text{for $x\in Z$},
+\]
+where $K\ge1$ and $\theta>0$. Put
+$L_0=\max\{2,2\sqrt{\log(2^{1+\vdim/2}K)}\}$.
+Suppose the balls $\cball{x}{(L_0+3)\rho}$ lie in the interior
+of a common fundamental cube for $x\in Z$. Then
+\[
+ h^*(Z)\le C(\vdim,K)\,
+ \nu\big(\textstyle\bigcup_{x\in Z}\oball{x}{L_0s(x)}\big).
+\]
+Here $h^*$ denotes outer measure on arbitrary subsets.
+\end{lemma}
+\begin{proof}
+Extend each cube measure periodically to $\R^{\vdim}$. Its periodic
+convolution is the Euclidean integral of $G_s$ against this extension
+by summation over the disjoint fundamental cubes. For $|y-x|\ge L_0s$
+we have $G_s(y-x)\le(2K)^{-1}G_{\sqrt2s}(y-x)$.
+The outside contribution is at most $\theta/2$. As
+$G_s\le(2\pi)^{-\vdim/2}s^{-\vdim}$, the mass of $\oball{x}{L_0s}$
+is at least $\theta(2\pi)^{\vdim/2}s^{\vdim}/2$.
+On $\cball{x}{3u}$ the lower bound for $G_u$ gives
+$h(\cball{x}{3u})\le K\theta(2\pi)^{\vdim/2}\exp(9/2)u^{\vdim}$.
+Both balls are in the chosen cube. Apply \ref{pk:new-charge-balls}
+to its finite measures with $r(x)=L_0s(x)\ge2u(x)$.
+\end{proof}
+
+\begin{proof}[Proof of \ref{sx:signed}]
+Proceed by induction on $Q$. For $Q>1$ take the constants in
+\ref{ct:separated} after fixing the signed estimates at each positive
+integer less than $Q$. For $Q=1$ the initial list has one entry and
+every application of the separated estimate is absent. Choose the
+parameters of \ref{ex:new-parameters}, including $C_Q$ to cover the
+bottom estimate, the envelope, the barrier and the witnesses. Write
+$F_0=\rateF{Q}(\parT)$, $\eta=\exp(-2F_0)$ and $a_0=F_0^2$.
+Suppose the mass of the localised source is at least $\eta d$. At each
+bottom scale $\sigma>0$ use the contact probability of \ref{ct:contact}
+multiplied by that mass, denoting the result by $\widehat h$ and its
+spatial projection by $h$. By \ref{ex:bottom} the upper limit of the
+mass of contacts without a threshold equality is at most $Ce^{-a_0}d$
+as $\sigma\downarrow0$.
+
+For any other contact $(x,u)$ take an equality at scale $s_0\ge u$.
+Then $\tau_{s_0}(x)=e^{-a_0}$, $h_u(x)\le Ce^{-a_0}$, and the
+continuation bound holds up to $\rho$. For $\rho/\sqrt2\le s\le\rho$
+the total mass gives $\tau_s(x)\le C\rho^{-\vdim}d$. This is less
+than $e^{-a_0}$ once $\parT>a_0+\vdim|\log\rho|+\log C$, which is
+possible by \ref{sx:new-growth}. Thus $\sqrt2s_0<\rho$.
+The inequalities of \ref{pk:new-periodic-charge} hold with
+$\theta=e^{-a_0}$ and the same $K$ at all contacts. The weight confines
+their centres to the unit ball by \ref{ct:localization}. The original
+period is fixed larger than the working chart, and $\rho\to0$, so that
+the required enlarged balls lie inside the central fundamental cube.
+
+By \ref{ex:bands} and \ref{pk:witnesses}, \ref{pk:reverse} each
+remaining contact belongs to a class specified by a band and a grid
+containing at least $3^{-\vdim}$ of its witnesses. Write $A$ for one
+such class and $E$ for its set in \ref{pk:new-witness-union}. The
+smallest retained scale $s$ satisfies
+$\log(s/s_0)\ge(B-a_0-C)/C$ by \ref{ex:envelope}. Since $B>2a_0$
+this gives $s>L_0s_0$ when $a_0>C(1+\log L_0)$. Thus each threshold
+ball lies in its innermost cube. Apply \ref{pk:new-periodic-charge}
+to the spatial projection of $A$, using one representative per centre.
+For any Borel set containing this projection its inverse image contains
+$A$ and has the same mass for $\widehat h$. Consequently
+\[
+ \widehat h^*(A)\le h^*(\pp[A])\le C\nu(E)\le C e^{-B^{1/8}} d.
+\]
+There are at most $Q3^{\vdim}$ classes. Sum their outer measures, then
+let $\sigma\downarrow0$. This gives
+$\eta d\le C(e^{-a_0}+Q3^{\vdim}e^{-B_1^{1/8}})d$.
+The right side is less than $\eta d$ for all $\parT$ above a fixed
+threshold by \ref{ex:bands}. Therefore the localised mass is less
+than $\eta d$. Restoring the subtracted measure costs at most
+$C\eta d$, since its unweighted mass before multiplication by $\eta$
+is at most $Cd$. Finally $(1+C)e^{-2F_0}\le e^{-F_0}$ for
+$F_0\ge\log(1+C)$. The change of scale in \ref{sx:new-comments}
+gives the physical factor $r^{\vdim}$ in
+\ref{sx:signed}\eqref{eq:sx:signed:conclusion}.
+\end{proof}

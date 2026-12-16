@@ -1,0 +1,85 @@
+%% key: OpenAI2026aer.StationaryDensity :: aer_2_1_density_closed_balls
+%% item: Lemma 2.1
+\begin{miniremark}
+    In the notation of~\cite[Lemma~2.1]{OpenAI2026}, let $U$ be an open subset of $\R^n$,
+    let $V$ be a stationary integral $m$ varifold in $U$, write $\mu=\|V\|$, and let
+    $\omega_m$ be the volume of the unit ball in $\R^m$. The
+    declaration~\ref{@aer_2_1_density_closed_balls@} states the following for every $p\in\R^n$
+    and $r>0$ such that $\overline{\mathbf B_r(p)}\subseteq U$. There is a real number
+    $\Theta$ such that $\Theta^m(\mu,p)=\Theta$, and
+    \begin{gather}
+        s^{-m}\mu(\overline{\mathbf B_s(p)})
+        \le t^{-m}\mu(\overline{\mathbf B_t(p)})
+        \quad\text{whenever $0<s\le t\le r$},\\
+        \omega_m\Theta s^m\le\mu(\overline{\mathbf B_s(p)})
+        \quad\text{whenever $0<s\le r$}.
+    \end{gather}
+    The declaration~\ref{@aer_2_1_support_density@} states that $\Theta\ge1$ whenever
+    $p\in U\cap\spt\mu$ and $\Theta^m(\mu,p)=\Theta$. The
+    declaration~\ref{@aer_2_1_open_ball_mass@} then states, for every $p\in\spt\mu$ and
+    $r>0$ with $\overline{\mathbf B_r(p)}\subseteq U$, the open-ball estimate
+    \begin{displaymath}
+        \omega_m r^m\le\mu(\mathbf B_r(p)).
+    \end{displaymath}
+
+    For the mean-value declarations, suppose in addition that $m>0$, $p\in\spt\mu$, and
+    $u$ is nonnegative and of class $1$ on $\mathbf B_r(p)$, with differential $Du$ and
+    gradient $g$ there. Their common conclusion is that the integral
+    $b=\int_{\mathbf B_r(p)}u\,\ud\mu$ exists in the extended real sense used by the
+    development and satisfies
+    \begin{displaymath}
+        \omega_m r^m u(p)\le b.
+    \end{displaymath}
+    The declaration~\ref{@aer_2_1_weak_mean@} obtains this conclusion from the weak
+    inequality
+    \begin{displaymath}
+        \int_{\mathbf B_r(p)}\uD w(x)(P_T(g(x)))\,\ud V(x,T)\le0
+    \end{displaymath}
+    for every nonnegative function $w$ of class $\infty$ with compact support in
+    $\mathbf B_r(p)$ and differential $Dw$. The
+    declaration~\ref{@aer_2_1_trace_mean@} instead assumes that $g$ is of class $1$ on the
+    ball, with differential $Dg$, and that $\Tr(P_T\circ Dg(x))\ge0$ for $V$ almost every
+    $(x,T)$ lying over the ball. The declaration~\ref{@aer_2_1_weak@} restates the weak
+    version using the coordinate gradient of any admissible differential $Du$, and
+    \ref{@aer_2_1_mean@} restates the trace version for $u$ of class $2$, quantifying over
+    every admissible pair of differentials of $u$ and of its coordinate gradient.
+\end{miniremark}
+
+\begin{miniremark}
+    Together with the support-density lower bound, the first and third declarations imply
+    the lower mass estimate of~\cite[Lemma~2.1]{OpenAI2026}; the existence of the
+    density and monotonicity on closed balls are additional conclusions. The mean-value
+    declarations give both the classical trace form and the weak form asserted in the
+    manuscript. They use an integral over the open ball whose closed counterpart is assumed
+    to lie in $U$.
+
+    The formal mean-value statements explicitly require $m>0$ and $p\in\spt\mu$. The
+    classical version asks for $u$ of class $2$ on the ball and expresses its Hessian
+    through the differential of the vector gradient. The trace inequality is imposed only
+    $V$ almost everywhere over the ball, as in~\cite[Lemma~2.1]{OpenAI2026}. The weak version needs only
+    class $1$ regularity of $u$, but requires the weak inequality for all nonnegative smooth
+    compactly supported tests. All admissible representations of the differentials are
+    quantified over, so the conclusion does not depend on a chosen representative.
+\end{miniremark}
+
+\begin{miniremark}
+    The ambient space is the Euclidean function space $\R^n$ encoded by `R_n R n`, and $V$
+    is an extended-real-valued function on subsets of the metric subtype of the Grassmann
+    bundle lying over $U$. Its weight is extended by zero to a Federer measure on all
+    subsets of the ambient space. Thus $\spt\mu$ is the ambient measure support, and the
+    hypotheses $p\in U$ and inclusion of the closed ball are kept separate.
+
+    The density is a partial function, and $\Theta$ is a real representative specified by a
+    graph assertion. The lower closed-ball estimate is first proved in the extended reals;
+    finiteness of weight on compact subsets of $U$ permits its monotonicity formula to use
+    finite real values. Open and closed metric balls are distinct primitives.
+
+    The functions $u$, $Du$, $g$, and $Dg$ are total functions on the ambient vector space,
+    but their regularity hypotheses are relative to the open ball. The derivative $Du(x)$ is
+    a covector, whereas $g(x)$ is the vector supplied by the coordinate gradient. The trace
+    uses the Hilbert--Schmidt pairing of $Dg(x)$ with the orthogonal projection representing
+    $T$. In the weak formulation, the bundle cut-off makes the test integrand zero away from
+    the ball, and the conclusion uses a partially defined extended-real integral whose value
+    is named separately. Natural-number exponents and extended-real coercions account for
+    the displayed normalisations.
+\end{miniremark}

@@ -1,0 +1,61 @@
+%% key: MK2.NegativeNorms :: mk2_6_6_negative_norm
+%% item: Definition 6.6
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the definition~\ref{@mk2_6_6_negative_norm@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$ and~$n$
+    with $d \le n$; the Rocq numbers \rc{m} and~\rc{k} are $d$ and $n-d$. Let $U$ be an~open
+    subset of~$\R^d$, let $i$ be a~natural number, let $q$ be an~extended real number, and let $S
+    \in \distr{U}{\R^{n-d}}$. The value of the definition is
+    \begin{displaymath}
+        N_{i,q}(S) = \sup \bigl\{ S(\theta) : \theta \in \dspace{U}{\R^{n-d}} ,\,
+        \norm{\uD^{i+1}\theta}{q}{U} \le 1 \bigr\} \in \overline{\R} \,;
+    \end{displaymath}
+    if $1 \le q \le \infty$ and $1/p + 1/q = 1$, it is the number $\norm{S}{-(i+1),p}{U}$ of
+    the manuscript. Here (\ref{@mk2_6_6_test_norm@}) $\norm{\uD^{i+1}\theta}{q}{U} = (\LM^d \restrict
+    U)_{(q)}(|\uD^{i+1}\theta|)$ and, for $x \in \R^d$,
+    \begin{displaymath}
+        |\uD^{i+1}\theta(x)| = \bigl( \frac{1}{(i+1)!} \textsum{s}{} \bigl| \uD^{i+1}\theta(x)
+        (e_{s(1)}, \ldots, e_{s(i+1)}) \bigr|^2 \bigr)^{1/2} \,,
+    \end{displaymath}
+    the sum extending over all maps~$s$ of $\{ 1, \ldots, i+1 \}$ into $\{ 1, \ldots, d \}$, and
+    $e_1, \ldots, e_d$ being the standard basis of~$\R^d$; further, $\overline{\R}$ is the extended
+    real line, $\mu_{(q)}$ is the norm of~\cite[2.4.12]{Federer1969}, and $|\uD^{i+1}\theta(x)|$
+    is the norm of the inner product of~\cite[1.10.6]{Federer1969} on $\bigodot^{i+1}
+    (\R^d,\R^{n-d})$, as in~\cite[5.2.1]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The definition~\cite[6.6]{Kolasinski2026hor} defines, for $T \in \distr{U}{\R^{n-d}}$,
+    a~negative integer~$i$ and $1 \le p, q \le \infty$ with $1/p + 1/q = 1$, the number
+    $\norm{T}{i,p}{U}$ as the supremum of $T(\theta)$ over the tests~$\theta$ with
+    $\norm{\uD^{-i}\theta}{q}{U} \le 1$. The Rocq statement differs from it in the following
+    respects.
+
+    The negative integer of the manuscript is $-(i+1)$ for the natural number~$i$ of Rocq. The
+    exponent~$p$ does not occur: the definition takes the conjugate exponent~$q$ directly, so
+    the relation $1/p + 1/q = 1$ is not a~hypothesis, and neither is $1 \le q \le \infty$; the
+    lemmas that need $q \ge 1$ assume it. The exponent $q = \infty$ is admitted as the extended
+    real number $+\infty$.
+
+    The norm of $\uD^{i+1}\theta(x)$ is fixed as the norm of the inner product
+    of~\cite[1.10.6]{Federer1969}; the manuscript takes the norm of a~finite dimensional inner
+    product space without naming the inner product. For $i = 0$ it is the norm of
+    $\Hom(\R^d,\R^{n-d})$ of~\cite[1.7.9]{Federer1969}, as the lemma
+    `mk2_6_6_test_gradient_length`, outside the account, states for tests.
+
+    The supremum may equally be taken over the numbers $|S(\theta)|$, since the set of admissible
+    tests is symmetric.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The supremum is taken in the extended real numbers (\rc{ereal\_sup}); it is $+\infty$ when
+    $S$ is unbounded on the admissible tests, and it is at least $S(0) = 0$ whenever the test~$0$
+    is admissible. The derivatives $\uD^{i+1}\theta(x)$ are those given by the smooth structure of
+    the test space, as symmetric multilinear maps; only their values for $x \in U$ matter, since
+    the norm is taken with respect to $\LM^d \restrict U$. The norm $\mu_{(q)}$ is
+    `total_scalar_lp_norm`; for $q = \infty$ it is the essential supremum
+    of~\cite[2.4.12]{Federer1969}, and by the continuity of~$\uD\theta$ a~bound almost
+    everywhere in~$U$ is a~bound at every point of~$U$.
+\end{miniremark}

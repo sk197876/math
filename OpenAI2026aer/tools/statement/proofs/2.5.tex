@@ -1,0 +1,63 @@
+%% proof: 2.5
+%% decls: OpenAI2026aer.ScalarMass :: aer_lemma_2_5, OpenAI2026aer.ScalarPropagation :: aer_lemma_2_5_chain
+The proof of `aer_lemma_2_5` first fixes the scalar constants and then verifies the geometric
+inputs of a general selection law. Its arithmetic constants are the curvature term
+\begin{displaymath}
+    c_0=\frac12+2mk^3+3\sqrt m\,k^2
+\end{displaymath}
+and the chart-column factor `aer_scalar_column_factor A0 L0`. The divergence coefficient used
+in the scalar law is $(3+c_0)(m+1)$ times that column factor, while the area-comparison
+coefficient is $K=2^m(1+2^mk^2)$. Nonnegativity of these coefficients is established before
+`aer_scalar_law_exists` is invoked. That declaration produces $B_1$, $t$ and the additional
+threshold $t_1$ for every pair of test bounds, by calling `aer_scalar_criterion` and then
+`aer_ball_selection_intro`.
+
+For the geometric application, `aer_scalar_radius_mass` converts the extended-real energy
+bound into a real bound. With $b=s^m\varepsilon$, it proves both $b\ge0$ and
+$(D+\Lambda)(Z)\le b$, and recovers $s^{-m}b=\varepsilon$. Positivity of $s$ is essential to
+these multiplications and divisions. The proof then invokes `aer_scalar_application` with the
+stationarity, properness, tube, chart and derivative hypotheses.
+
+Inside `aer_scalar_application`, the projected coordinate measures are shown to be Radon, and
+`aer_scaled_reference` justifies the change of variables with volume factor
+$a=s^{-m}J(M_0)$. The declaration `aer_projected_area`, followed by
+`aer_scalar_scale_area`, supplies the comparison between projected mass and the integer count
+with area error $K\varepsilon$. This is the formal counterpart of using~\cite[Lemma~2.3]{OpenAI2026} to replace
+$a^{-1}\nu$ by an integer multiple of coordinate volume.
+
+The divergence input is supplied by `aer_scalar_scaled_divergence`. Its proof uses the
+stationary first variation with coordinate columns, the scalar-frame estimates and
+`aer_scalar_curvature_error`. Thinness of the tube bounds the term containing the height
+times tilt without requiring a separate global height estimate, while Young's inequality
+absorbs the curvature and mixed terms. Rescaling the resulting divergence inequality cancels
+the volume normalisation and yields the coefficient $(3+c_0)(m+1)$ times the column factor.
+The chart-count construction supplies an ordinary nonnegative integer-valued representative
+of the extended count, and the projected exception and majority lemmas identify its level-set
+volumes on every intermediate ball.
+
+At this point the generic scalar law has exactly the reference identity, area comparison and
+divergence inequality used in the proof of~\cite[Lemma~2.5]{OpenAI2026}. Its nested scalar criterion invokes the unit
+ball estimate `aer_scalar_unit`, which is where the potential estimate is applied. Comparison
+of a weak level set with integer levels selects $q$ and gives the relative exceptional-volume
+bound. The same construction yields uniqueness and the majority and smooth-average
+identifications. Total variation of $\nu-q\mu$ is formed from its Daniell action, and the
+positive and negative parts are estimated using the exceptional count volume and a normalised
+test. Conversion by `aer_ball_selection_intro` packages all these conclusions in one record.
+The final wrapper does not treat $\varepsilon=0$ by a separate argument; that case is
+contained in the general scalar development, whose limiting potential arguments are already
+available.
+
+The propagation proof isolates a purely measure-theoretic observation. In
+`aer_scalar_overlap`, suppose the two selected integers differ. Every point of
+$G\cap J_0$ then belongs to at least one of the two exceptional sets: if the count equals the
+first integer, it cannot equal the second. Consequently the union of those sets covers the
+intersection. Subadditivity of outer Hausdorff measure contradicts the hypothesis that the
+sum of their measures is strictly smaller than the measure of the intersection. Measurability
+is not needed for this cover argument.
+
+Finally, `aer_lemma_2_5_chain` applies induction to the length of the chain. The induction
+hypothesis identifies $q_0$ with $q_k$ on the initial segment, and `aer_scalar_overlap` at the
+last consecutive pair identifies $q_k$ with $q_{k+1}$. The chart-dependent lemmas elsewhere in
+the module translate scaled exceptional-volume estimates into the physical inequalities used
+by this induction. No quantitative estimate is lost in the induction itself, but the final
+theorem records only the common integer and not the intermediate energy bounds.

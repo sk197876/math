@@ -1,0 +1,57 @@
+%% proof: 5.5
+%% decls: OpenAI2026aer.ExcessBandChoice :: aer_excess_band_choice, OpenAI2026aer.ExcessBands :: aer_excess_bands
+The proof of~\ref{@aer_excess_band_choice@} replaces the inverse-rate asymptotics in the proof
+of~\cite[Lemma~5.5]{OpenAI2026} by an explicit iterated-exponential construction. Choose $v$ at least as large as $402$, $8^{Q+2}$,
+$c$, $(\varepsilon/2)^{-1}$ and $N/\varepsilon$, and set
+$T_0=\exp_{2Q+2}(v^2)$. For $T\ge T_0$, put $u=\log_{2Q+2}T$ and $z=\sqrt u$. Then $z\ge v$ and
+$T=\exp_{2Q+2}(z^2)$. The bands are
+\begin{displaymath}
+    B_i=\exp_{2Q+2}(8^{i+1}z).
+\end{displaymath}
+Thus $B_0=\exp_{2Q+2}(8z)$, and increasing $i$ multiplies the innermost argument by eight.
+
+The theorem `aer_band_choice_at` now supplies the spacing. Its component
+`aer_band_successor` proves positivity, the strict separation and
+$2B_i^3\le B_{i+1}^{1/10}$; `aer_band_top` uses $8^{Q+2}\le z$ to place $2B_Q$ below $T/2$.
+The initial factor and the successive factors come from `aer_band_next_factor`. That result first
+takes enough logarithms to turn the polynomial and inverse-rate terms in $b_Q$ into comparisons of
+the final exponents. The extra margin between $\varepsilon/2$ and $\varepsilon$ is reserved for
+the later coefficient estimate. The rate bound $b_Q(T)+b_Q(a_0)\le2\sqrt{a_0}$ is supplied by
+`aer_band_floor`.
+
+When $Q=0$, `aer_excess_first_band` evaluates $F_1(\exp_2(z^2))=e^{e^z}$ and uses
+$N/\varepsilon\le z$ together with $e^{7z}\ge7z$ to show
+$F_1(T)^N\le B_0^\varepsilon$. Unlike an asymptotic inversion argument, every comparison is made
+at a fixed threshold depending only on $Q,N,c,\varepsilon$.
+
+The proof of~\ref{@aer_excess_bands@} delegates the finite-merger construction to three larger
+interfaces. It first extracts continuity of $a$ and $I$ from `aer_excess_run`, the level bounds
+and final equality $a(e)=T/2$, and $0\le Z\le I$ from the bank and the future envelope. It then
+calls `aer_excess_band_passage`. Within it, `aer_excess_band_plan` and `aer_excess_schedule`
+implement the finite schedule: each failed attempt decreases the positive list count, so one of
+the $Q+1$ bands must eventually succeed. Level continuity provides the first and last crossings,
+and the initial caps and spacing bounds supply the price available on the selected band. The
+output includes a valid state at the start of
+a stage, crossing times $s,t$ with $a(s)=B_i$ and $a(t)=2B_i$, and the required band containment.
+
+The callback supplied to this passage theorem is `aer_excess_propagation`. Within a candidate stage,
+`aer_excess_stage` follows the barrier and representation state. Nonnegativity and continuity of
+$I$ make the tolerance $ph\sqrt I$ continuous and positive. The separation condition $4h<S_i$
+prevents two distinct wells from entering one another's tolerance neighbourhoods. The hypotheses
+\rc{overlap} and \rc{covered} transfer the configuration lists between nearby times and ensure
+that every configuration entry is represented when the moment is small. The \rc{moment} hypothesis
+then supplies exactly the horizontal, radial and transition estimates needed to preserve the
+barrier. At a merger, the transport estimate pays for replacing the old list by a shorter one.
+The endpoint theorem `aer_excess_stage_end` retains the barrier and the earlier small-source
+history. This is the abstract counterpart of the merger rule and comparison argument
+of~\cite[Proposition~5.4]{OpenAI2026}; the geometric verification of those estimates is not
+repeated here.
+
+Finally `aer_excess_stage_path` converts the successful stage into the required path record. It
+uses `aer_excess_stage_source` to extend the several-well bound $f\le a^{-20}I$ back to the
+initial threshold, and `aer_excess_regular_path` to collect the envelope, bank, scalar and
+Lipschitz estimates. On the traversal the stage values provide the transition function $J_0$, its
+nonnegativity and \rc{ready}; if one well remains, the same values give $J_0=0$. The selected index
+satisfies $a(v)\le B_i/2$ by the band-plan output. Consequently the final theorem proves a traversal
+under its abstract initial-state and differential-input hypotheses, rather than independently
+constructing the wells or proving the full geometric result of~\cite[Lemma~5.5]{OpenAI2026}.

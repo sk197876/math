@@ -1,0 +1,40 @@
+%% key: OpenAI2026aer.FitInduction :: aer_fit_induction
+%% item: Lemma 7.1
+\begin{miniremark}
+    In the notation of~\cite[Lemma~7.1]{OpenAI2026}, the theorem~\ref{@aer_fit_induction@} has the following meaning. Let $n=m+l$, let $T$ be an $m$ dimensional linear subspace of $\R^n$, and let $p,q$ be complementary orthogonal projections onto coordinates in $\R^m,\R^l$. For an open set $U\subseteq\R^n$, suppose that $V$ is a local $m$-varifold with $\|\delta V\|(U)=0$, that $m,Q>0$, and that $a,U,V,Q,T,p,q$ satisfy the initial-chart predicate `aer_initial_chart`. No integral-varifold hypothesis is made here. Put $\mu=\|V\|$ and, for $f:\R^m\to\R^l$ and $X\in\R^n$, write
+    \begin{displaymath}
+        X_h=p(X-a),\qquad X_v=q(X-a),\qquad \delta_f(X)=X_v-f(X_h).
+    \end{displaymath}
+
+    After a natural number $h$ is fixed, for every $J\ge\max\{6,h+2\}$ there are integers $j,k$, with $j>J+4$, $j\ge m+4$ and $j\ge h+4$, and positive constants $C_0,M_0$, with the following property. For every $0<M\le M_0$ there is $s_0>0$ such that, whenever $0<s\le s_0$, $r=512s$ and the cylinder of radius $r$ satisfies `aer_glued_cylinder` with tolerance $M$, there are a validity predicate for triples $(d,x,f)$ and positive constants $C,K$. Here $d$ is a natural number, $|x|\le s$, and $f:\R^m\to\R^l$. Set $\ell_d=s2^{-d}$. A valid fit exists at level zero for every such $x$. Whenever a fit at level $d$ satisfies
+    \begin{displaymath}
+        |\delta_f(X)|\le M(\ell_d/s)^{j-1}\ell_d
+    \end{displaymath}
+    for every $X\in\spt\mu$ in the initial cylinder with $X_h\in\oball{x}{64\ell_d}$, a valid fit at level $d+1$ exists.
+
+    Every valid fit at level $d$ has a $J$-jet on $\oball{x}{80\ell_d}$ with scale $s$ and bound $C_0Ms$, is an exact minimal graph there, and satisfies
+    \begin{displaymath}
+        |\delta_f(X)|\le C_0M(\ell_d/s)^{j-1}\ell_d
+    \end{displaymath}
+    for every support point in the initial cylinder with $X_h\in\oball{x}{76\ell_d}$. Its projected mass and first moment satisfy the assertions of `aer_fit_patch_data`. Thus, for every scalar test $u$ of class $1$ whose value and first derivatives are bounded by $1$ and which vanishes for $|y|\ge74$, there are finite integrals $I,J$ of $u(\ell_d^{-1}(X_h-x))$ against $\mu$ restricted to the initial cylinder and of $u$ against $\HM^m$, respectively, such that
+    \begin{displaymath}
+        |I-\ell_d^mQJ|\le C_0M\ell_d^m .
+    \end{displaymath}
+    For every normal coordinate $i$ and every scalar test $u$ with all derivatives through order $k$ bounded by $1$ and the same support condition, the corresponding integral $I_i$ of $\delta_f(X)_i u(\ell_d^{-1}(X_h-x))$ is finite and satisfies $|I_i|\le C_0M^2(\ell_d/s)^{2(j-1)}\ell_d^{m+1}$.
+
+    At level zero the fit has a $(h+2)$-jet on $\oball{0}{s/4}$ with scale $s$ and bound $K$. On $\oball{0}{s/4}$ every valid fit is minimal on the cell of radius $\ell_d/16$ about $x$. If $i=d$ or $i=d+1$, two fits are valid at levels $d,i$ about $x,y$, and $|x-y|\le\ell_d$, then the difference of their functions has a $(h+2)$-jet on the intersection of $\oball{0}{s/4}$ with $\oball{x}{\ell_d}$, normalised at scale $\ell_d$ and bounded by $C\ell_d^{2j-1}$. In particular its derivative of order $r\le h+2$ is bounded by $C\ell_d^{2j-1-r}$. There is no measurability requirement on the selected families.
+\end{miniremark}
+
+\begin{miniremark}
+    This is the principal quantified induction underlying~\cite[Lemma~7.1]{OpenAI2026}, not merely a one-scale correction lemma. The physical initial scale $s$ replaces the manuscript's normalised initial scale $1$, and centres range through $|x|\le s$ rather than through the fixed ball $B_5$ after normalisation. The variable $M$ corresponds to $m_0/s^{j-1}$, so the acceptance threshold is $M(\ell_d/s)^{j-1}\ell_d$. The extra order $h$ reserves $h+2$ derivatives for the later gluing argument. The integer $k$ indexes finite jet bounds on scalar tests, rather than a literal $H^q$ norm, and only one such order is returned; the manuscript's two auxiliary orders $q,N$ are not separately named.
+
+    The validity predicate encodes the construction only through existential continuation. A fit at the first failed scale remains available because it was constructed after acceptance at the preceding scale, while no continuation is asserted at its own failed test. Equal and consecutive dyadic levels with centres at most $\ell_d$ apart replace the manuscript's more general formulation involving arbitrary fixed scale ratios and common interior regions. The separate cell condition supplies the minimality needed by the gluing construction. The jet normalisation at the initial scale differs in form from the manuscript's statement that physical derivatives through order $J$ are bounded by $Cm_0$, although it gives uniform bounds at every level.
+
+    The mass assertion is formulated as comparison with the $Q$-fold projected base measure. The moment assertion is componentwise, with a finite jet norm and absolute error $C_0M^2(\ell_d/s)^{2(j-1)}\ell_d^{m+1}$; this is the unnormalised version of the manuscript's quadratic moment bound after fixing the test norm. The test support is controlled outside radius $74$, not at radius $70$. The displayed Rocq statement does not assert a separate bound for the tilt measure $D$ in the manuscript's combination $D+|M|$. Nor does it state the alternative first-moment estimate in normal coordinates over the constructed graph with base volume as the reference measure. Those source assertions are therefore not part of \ref{@aer_fit_induction@}.
+\end{miniremark}
+
+\begin{miniremark}
+    The ambient and coordinate spaces are finite products of real functions with Euclidean inner products and their induced metrics. The varifold is an extended-real-valued set function on subsets of the Grassmann bundle over $U$; `allard_local_varifold` is weaker in this statement than `is_local_integral_varifold`. Stationarity is the vanishing of the local total first variation on $U$. The type `R_n R d` supplies $\R^d$, and `mk2_8_2_projections` records that the linear maps $p,q$ form an orthogonal projection pair adapted to $T$.
+
+    A graph function is a total function $\R^m\to\R^l$, but `aer_glued_jet` imposes regularity and derivative bounds only on its specified open domain. Its differentials are continuous multilinear maps, with operator norms, not matrices. `aer_glued_minimal` uses the graph mean-curvature formula and explicit derivative witnesses. The scale `aer_scale_radius 2 s d` is $s2^{-d}$. Measures and integrals take extended-real values, while the finite real values $I,I_i,J$ are selected by `is_measure_integral`; this avoids assigning a value to a divergent integral. The mass comparison uses $\mu$ restricted to the initial cylinder and $\HM^m$ on the base. Natural-number subtraction occurs in $j.-1$ and $2*j-4$, but the imposed order inequalities make these the intended positive exponents in the applications.
+\end{miniremark}

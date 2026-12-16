@@ -1,0 +1,19 @@
+%% proof: 9.22
+%% decls: MK2.DecayInterpolation :: mk2_9_22_interpolation, MK2.DecayInterpolation :: mk2_9_22_interpolation_of_comparison_pair
+The theorem~\ref{@mk2_9_22_interpolation_of_comparison_pair@} proves~(1) for a given pair of
+comparison maps $v_s$ and~$v_{2s}$, and~\ref{@mk2_9_22_interpolation@} produces the pair by the
+construction of~\cite[9.11, 9.12]{Kolasinski2026hor} at $s$ and~$2s$
+(`mk2_9_22_stationary_comparison_pair`). The sheet decomposition of~\cite[9.15]{Kolasinski2026hor}
+and the bound of~\cite[9.20]{Kolasinski2026hor} for the coincidence set are applied in
+`mk2_9_22_geometry_of_canonical_approximation`. The measurability of~$Y$, as the zero set of a
+continuous function on the measurable set~$X$, is `mk2_9_22_coincidence_measurable`.
+
+As in the manuscript, the interpolation inequality of~\cite[Lemma~6.3]{Menne2012a} is used,
+through its formalisation in the Menne2012 subproject, for scalar functions
+(`mk2_9_22_menne_scalar_interpolation`). For~(4) it is applied to the extension~$\tilde k$ itself
+(`mk2_9_22_matching_extension_interpolation`); for~(5) it is applied to the function
+$|v_s - v_{2s}|$ and its weak gradient (`mk2_9_22_comparison_difference_interpolation`). The
+bound~(8), from~\cite[9.4]{Kolasinski2026hor} and~9.15(3), is `mk2_9_22_matching_gradient_cylinder_energy`,
+with the measurable representative of~$\uD \tilde k$ of `mk2_9_22_matching_actual_differential`.
+The bounds (6) and~(7), from~7.6(3), are supplied in `mk2_9_22_interpolation_from_dirichlet_solutions`,
+and the combination giving $C = 4 Q \Delta_5$ is `mk2_9_22_interpolation_height_at_scale`.

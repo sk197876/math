@@ -1,0 +1,154 @@
+%% key: OpenAI2026aer.SeparationPhysical :: aer_separation_physical
+%% item: Proposition 4.3
+\begin{miniremark}
+    The predicate~\ref{@aer_separation_physical@} is the following full chart-level statement
+    in the notation of~\cite[Proposition~4.3]{OpenAI2026}. Fix dimensions $n,m$, a regularity
+    order $j$, a multiplicity $q>0$, a Boolean flag `curved`, and real parameters
+    $k,\kappa,P_0,C_{\mathrm{maj}},\delta,C,t_0$. For every Euclidean $m$ dimensional
+    submanifold $S$ of $\R^n$ of class $j$, all sets $U,W\subseteq\R^n$ and
+    $A,K\subseteq\R^m$, charts $\phi:\R^n\to\R^m$ and $\psi:\R^m\to\R^n$, nearest-tube data
+    `tube`, associated linear-map fields $\Xi$ and $D$, a local $m$-varifold $V$ over $U$, a
+    nearest-point derivative field $P$, a measure $\rho$ over $\R^m$, a normal frame $Z$ with
+    derivative $DZ$, indexed height entries $a_1,\ldots,a_q\in\R^{n-m}$ with repetitions
+    allowed, Boolean labels $\ell_1,\ldots,\ell_q$, a point $y\in\R^m$, and real numbers
+    $p_0,h,l,t$, suppose the
+    following. The selection-tube predicate `aer_selection_tube` holds for these data. The
+    charts form a norm coordinate system of class $2$, $W$ and $A$ are open, $A$ is inner
+    convex, $\psi[A]=S$, $K$ is compact and contained in $A$ and in $\cball{0}{4p_0}$, and
+    \begin{displaymath}
+        k|z|\le1/6 \quad\text{for every $z\in A$} \,.
+    \end{displaymath}
+    The chart $\psi$ has class $j$ and the derivative bounds `aer_inward_derivatives` with
+    constant $k$, while `aer_contact_interior_reference` holds. The normal frame takes values
+    in the normal spaces, is isometric and has class $j-2$, $DZ$ is its class-one derivative,
+    the chart-variation predicate `aer_chart_variation` holds with multiplicity $q$ and measure
+    $\rho$, $h\ge0$, and
+    \begin{displaymath}
+        |x-\npp{S}(x)|\le h
+        \quad\text{for every $x\in U\cap\spt\|V\|$} \,.
+    \end{displaymath}
+    More explicitly, the conditions on $Z$ are
+    \begin{gather}
+        \im Z(x)=\Nor(S,\psi(x)) \,, \qquad
+        Z(x)(v)\bullet Z(x)(w)=v\bullet w
+        \quad\text{for all $x\in A$ and $v,w\in\R^{n-m}$} \,,\\
+        |DZ(x)(u)(v)|\le k|u||v| \,, \qquad
+        |\transpose{Z(x)}(DZ(x)(u)(v))|\le k^2|x||u||v|
+    \end{gather}
+    for every $x\in A$, $u\in\R^m$ and $v\in\R^{n-m}$. Finally suppose $0<l$, $l\le1$,
+    $l\le p_0$, $\cball{y}{4l}\subseteq K$, $t_0\le t$, and
+    \begin{displaymath}
+        (\text{`curved` is false and }k=0)
+        \quad\text{or}\quad p_0+h\le\exp(-\kappa t) \,.
+    \end{displaymath}
+
+    Put
+    \begin{displaymath}
+        d=\exp(-t) \,, \qquad b(t)=1+(\log t)^{201}
+        +4\operatorname{inv}_{q-1}((\log t)^3) \,, \qquad
+        r=l\exp(6b(t))\sqrt d \,, \qquad c(t)=(\log t)^2/t \,,
+    \end{displaymath}
+    where $\operatorname{inv}_{q-1}$ is the rate preimage `aer_rate_preimage` at $q-1$. Nearest
+    point projection to $S$ sends the varifold mass to $\nu$, and $\HM^m$ denotes the
+    $m$ dimensional Hausdorff measure. Restricting a measure to $\psi[K]$ and pushing it
+    forward by $\phi$ gives its coordinate representative. Let $N$ and $H$ be the coordinate
+    representatives of $\nu$ and $\HM^m$, let $\mathscr D$ and $\Lambda$ be the corresponding
+    projected tilt and reference charge, and let $D_{\mathrm{far}}$ be the part of the tilt
+    cut off where the height coordinates determined by the adjoint normal frame have distance
+    greater than $r$ from the list $\mathcal A=(a_1,\ldots,a_q)$. The node hypotheses are
+    \begin{displaymath}
+        (\rho+\mathscr D+\Lambda)(\cball{y}{4l})\le d\,l^m \,,
+    \end{displaymath}
+    a majority configuration on $\psi[\oball{y}{l/16}]$ given by $\mathcal A$, with matching
+    tolerance $C_{\mathrm{maj}}l\sqrt d$ and exceptional $\HM^m$-measure at most $\delta$
+    times that of the ball, and two nonempty labelled groups whose entries satisfy
+    \begin{displaymath}
+        |a_i-a_j|\ge10r \quad\text{whenever $\ell_i\ne\ell_j$} \,.
+    \end{displaymath}
+    Then every $w:\R^m\to\R$ with $0\le w\le1$, $\Lip w\le l^{-1}$, and $w(x)=0$ whenever
+    $|x-y|\ge l$, satisfies
+    \begin{gather}
+        2\bigl(\int w\ud N-q\int w\ud H\bigr)-\int w\ud\mathscr D
+        -C\int w\ud\Lambda+c(t)\int w\ud D_{\mathrm{far}}
+        \le t^{-P_0}d\,l^m \,.
+    \end{gather}
+    The left side is `aer_contact_combination`, with each displayed integral denoting the
+    corresponding value of `radon_value`.
+
+    The theorem~\ref{@aer_separation_uniform@} states the existence of this predicate with
+    uniform constants. Suppose $0<m\le n$, $j\ge2$, $q>1$, $k\ge0$, $\kappa>0$, that
+    `curved` being false forces $k=0$, and that for every integer $0<p<q$ there are $C,t$ for
+    which the interior signed estimate `aer_contact_signed_interior` holds at multiplicity $p$
+    with coefficient $C$ and lower threshold $t$. Then there is $\delta_0>0$ such that,
+    whenever $0<\delta\le\delta_0$, $P_0>0$ and $C_{\mathrm{maj}}$ is real, there exist
+    $C\ge1$ and $t_0>1$ for which the full predicate just displayed holds with these
+    parameters.
+\end{miniremark}
+
+\begin{miniremark}
+    This pair now represents the whole principal content
+    of~\cite[Proposition~4.3]{OpenAI2026}, rather than only auxiliary computations. The
+    majority fibre condition, the separated groups, the fixed list and far cutoff, the node
+    budget and the signed weighted estimate of~\cite[(4.12)]{OpenAI2026} all appear in
+    `aer_separation_physical`. The Boolean labels describe exactly two nonempty groups; an
+    arbitrary partition into at least two groups in the manuscript can be compared by merging
+    its groups on either side of a separation. The constant $C$ is the coefficient $C_Q$ of
+    the reference charge.
+
+    The formal parameter $t$ plays the role of $T=-\log d$, and the specialisation $l=1$ is
+    the root unit ball. The general $l$ supplies the statement after rescaling. The matching
+    tolerance is $C_{\mathrm{maj}}l\sqrt d$, and the majority ball has fixed radius $l/16$;
+    the manuscript instead introduces $r_{\mathrm{maj}}$ in its preliminary choices and folds
+    the resulting fixed factors into $C_{\mathrm{maj}}$. The mass hypothesis uses the actual
+    measure $\rho+\mathscr D+\Lambda$ on the closed fourfold ball. The chart, tube, frame,
+    support-height and curvature assumptions, which the manuscript collects under its standing
+    geometric hypotheses and normal-coordinate conventions, are premises of the Rocq
+    predicate.
+
+    The coefficient $c(t)$ agrees with the manuscript's $c(T)$. The function $b(t)$ is the
+    explicit separation scale of the development, written with the rate preimage at $q-1$, not
+    an existentially quantified arbitrary function. Moreover, the separation radius is
+    $r=l\exp(6b(t))\sqrt d$, so the group gap is $10r$. This fixes the exponential factor
+    corresponding to $S(T)=\exp(C_Sb(T))$ to $\exp(6b(t))$, apart from the physical scale $l$;
+    there is no separately quantified $C_S$ in either declaration. The rate and largeness
+    properties required by the argument are established separately for this explicit choice.
+
+    The weight encoding makes vanishing at and outside distance $l$ explicit, whereas the
+    manuscript says only that the weight is supported in $B_1$. It also states the Lipschitz
+    and range conditions pointwise. The lower-integer premise of
+    `aer_separation_uniform` is the chart-local predicate `aer_contact_signed_interior`, rather
+    than a literal invocation of the manuscript's numbered theorem by name. Finally, the last
+    sentence of the manuscript proposition, allowing polynomial factors in the Lipschitz norm
+    or Gaussian working-ball enlargement after increasing constants, is not a separate
+    conclusion of these two declarations.
+\end{miniremark}
+
+\begin{miniremark}
+    The declaration `aer_separation_physical` is a definition of a universally quantified
+    proposition; `aer_separation_uniform` is the theorem which produces it. The dimensions and
+    multiplicities are natural numbers, so $n-m$ and $j-2$ use truncated subtraction. The
+    uniform hypotheses $m\le n$ and $j\ge2$ make these the ordinary codimension and frame
+    regularity order. The normal frame is encoded by linear maps from $\R^{n-m}$ into $\R^n$,
+    their adjoints and the derivative field $DZ$, not by matrices.
+
+    The varifold is an extended-real-valued function on subsets of the Grassmann bundle over
+    $U$. The energy measures are obtained by weighted pushforwards under nearest point
+    projection, followed by restriction to $\psi[K]$ and pushforward by $\phi$. The measure
+    $D_{\mathrm{far}}$ is formed before this coordinate transfer by restricting the tilt to the
+    bundle set where height distance from the fixed list exceeds $r$. It is not an arbitrary
+    measure in the statement.
+
+    The fibre matching predicate uses finite functions from `'I_q`, with `aer_matches` fixing
+    both permutation and tolerance; repetitions therefore retain their multiplicity. The
+    exceptional set is measured by $\HM^m$ on the reference surface. `aer_separated_groups`
+    requires both Boolean values to occur and imposes the gap between indices with different
+    labels. The record `aer_inward_signed_weight` contains the range, Lipschitz and vanishing
+    conditions on $w$.
+
+    Measures and their mass inequality use extended real numbers, while `radon_value` converts
+    the five weighted integrals of the conclusion into real numbers. The exponential defect,
+    logarithmic coefficient $c(t)$, separation scale and real power $t^{-P_0}$ are explicit
+    total functions. Thus the statement uses finite inequalities in place of the manuscript's
+    asymptotic orders; a curved or flat geometric case is selected by the Boolean flag and the
+    displayed disjunction.
+\end{miniremark}

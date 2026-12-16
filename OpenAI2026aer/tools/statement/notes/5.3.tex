@@ -1,0 +1,111 @@
+%% key: OpenAI2026aer.ExcessInitialState :: aer_excess_initial_state
+%% item: Lemma 5.3
+\begin{miniremark}
+    The theorem~\ref{@aer_excess_initial_state@} constructs an initial state in the sense of the
+    record~\ref{@aer_excess_state@}. The time is logarithmic, and the initial time is $x\in[a,b]$.
+    The functions $A,Z,dA,f,D,Y,H,J$ form an `aer_excess_balance` on $[a,b]$ with coefficient
+    $C$. In particular, $A$ and $Z$ have derivatives $dA$ and $f$, all the designated terms are
+    nonnegative, $Z(a)=0$, $f(a)\ge0$, and
+    \begin{displaymath}
+        f=2A-D-CY-J, \qquad |dA-(2A-D+H)|\le J.
+    \end{displaymath}
+    The bank also gives $0\le Z\le A$.
+
+    At $x$, the scalar hypotheses are $L_0,C_0,M\ge1$, $I(x)>0$, $a_0\ge2$,
+    $a_0\le\ell(x)\le2a_0$, $A(x)\le I(x)$, and $f(t)\le2L_0I(x)$ whenever $a\le t\le x$. Here
+    $\ell$ is the level function. Put
+    \begin{displaymath}
+        h_0=(8L_0)^{-1}, \qquad d_0=(8C_0)^{-1}, \qquad w_0=d_0/(8M),
+    \end{displaymath}
+    and define the initial allowance by
+    $A_{\mathrm{init}}=8L_0(8M)(8C_0)^2M$. The inverse moment parameter $p$ satisfies
+    $p\ge1+A_{\mathrm{init}}$ and $p\ge1+2(M+1)$.
+
+    The height space $X$ is an arbitrary metric space. There are two lists
+    $\mathrm{small},\mathrm{large}$ indexed by $Q+1$ values, configuration sets
+    $\operatorname{lists}(t)$ and a moment $U(W,t)$ for each finite list $W$ in $X$. Every
+    $\mathrm{small}(i)$ belongs to $\operatorname{lists}(x)$, and every $\mathrm{large}(i)$ is
+    within $g$ of some $\mathrm{small}(j)$. A label means a surjective Boolean labelling of the
+    indices for which $\mathrm{large}(i)$ and $\mathrm{large}(j)$ are at least $r$ apart whenever
+    their labels differ. The separation radius satisfies $r\ge0$. A list $W$ covers the large list
+    if every $\mathrm{large}(i)$ is within $(Q+1)r+g$ of a member of $W$. The source bound
+    $Z(x)\le a_0^{-P}I(x)$ is required when such a label exists, with $P\ge1$.
+
+    For every list $W$ with distinct entries, positive length at most $Q+1$ and the covering
+    property, the initial moment satisfies $U(W,x)\le MI(x)$. In the singleton case there is an
+    additional earlier-interval hypothesis. For every earlier time $t$ with $x-h_0\le t\le x$ and
+    $I(x)/4\le A(t)$, one assumes
+    \begin{gather}
+        A(t)\le C_0(D(t)+Y(t))+I(x)/8,\\
+        4w_0D(t)\le H(t)+4w_0^2V+2w_0\,\mathrm{error}
+    \end{gather}
+    for some $V\le MI(x)$ and $\mathrm{error}\le d_0I(x)/2$. This is the packaged scalar and
+    radial estimate used to recover the surplus on a short preceding interval.
+
+    The conclusion gives a nonempty list $W$ of at most $Q+1$ distinct wells for which
+    `aer_excess_state` holds with parameters $p,\min_0,h_{\mathrm{tol}}$. The list satisfies
+    $\min_0\le p$ with $\min_0\ge1$ and $h_{\mathrm{tol}}\ge0$. Every well is within tolerance
+    $ph_{\mathrm{tol}}\sqrt{I(x)}$ of a configuration entry at $x$; the construction in fact
+    selects wells from the inner list. The barrier is
+    \begin{displaymath}
+        (p-\ell(x)^{-1})(I(x)-Z(x))-U(W,x)-o_W(\ell(x))Z(x)\ge0,
+    \end{displaymath}
+    where $o_W(a)=a/64$ for several wells and $o_W(a)=-2-a^{-2}$ for one well. With several wells
+    the state also records $Z(x)\le a_0^{-P}I(x)$. Its history field retains
+    $f(t)\le\ell(t)^{-P}I(t)$ on the preceding half-open interval up to the current state; at the
+    initial time $x$, that interval is empty.
+\end{miniremark}
+
+\begin{miniremark}
+    This theorem is the packaged initialisation for the barrier in~\cite[Lemma~5.3]{OpenAI2026}.
+    A nonempty list of at most $Q+1$ wells replaces the manuscript's at most $Q$ wells because the
+    formal index $Q$ is shifted by one. The list is chosen from the inner configuration list. A
+    separated Boolean labelling corresponds to the alternative with several groups; otherwise the
+    construction can choose one common well.
+
+    With the positive inverse coefficient $B(a)=p-a^{-1}$, the moment coefficient is
+    $k=B(a)^{-1}$ and the barrier is equivalent to
+    \begin{displaymath}
+        kU+(1+k\,o_W(a))Z\le I.
+    \end{displaymath}
+    This is the normalised form of the comparison~\cite[(5.15)]{OpenAI2026}. The formal offsets
+    differ from the manuscript's $C_1a/\log a$ and $-2-(1-4k)a^{-2}$. The explicit initial
+    allowances in $p$ replace the small coefficients $k_0$ and the powers of $S_h(a_0)$ in the
+    source. Thus the theorem does not state the two displayed source estimates literally; it
+    states their common conclusion as an `aer_excess_state`.
+
+    The multiple-well source estimate enters directly through the \rc{history} hypothesis, while
+    $U(W,x)\le MI(x)$ is the normalised moment input. The singleton \rc{earlier} hypothesis is the
+    scalar and square-completed radial estimate needed to recover $I-Z$ on the earlier interval.
+    Consequently the theorem includes the finite selection and the barrier algebra of the
+    manuscript, but does not itself derive the Gaussian body, tail and support estimates or the
+    stationarity calculations that furnish these hypotheses. This is a meaningful representation
+    of the initial-state result, not a claim that the abstract theorem independently proves every
+    geometric assertion of~\cite[Lemma~5.3]{OpenAI2026}.
+
+    The auxiliary moment and chart declarations previously associated with this item have more
+    limited roles. A small multiplier locates a well, `aer_excess_chart_projection` computes the
+    normal projection, and `aer_excess_chart_cost` bounds geometric coefficients. They are inputs
+    to the broader construction, not substitutes for the initial-state theorem described here.
+\end{miniremark}
+
+\begin{miniremark}
+    The state record is deliberately independent of the geometric origin of its lists. The height
+    space is any `metricType`, finite lists replace finite sets, and \rc{uniq} expresses
+    distinctness. A Boolean flag computed from list length selects the one-well or several-well
+    offset and permits the same record to be used after immediate mergers. The lower parameter
+    $\min_0$ and the tolerance coefficient $h_{\mathrm{tol}}$ are independent of the scale
+    parameter $p$.
+
+    The ordinary real functions $I,A,Z,U$ use logarithmic time, while measures and Gaussian
+    integrals occur only in the construction of their hypotheses. The separated-label predicate
+    uses finite-index types and classical existence of a surjective Boolean labelling. No global
+    choice of separated groups is hidden in `aer_excess_state`; the theorem supplies the labelled
+    history assumption when the selected list has several entries.
+
+    The two constants $h_0,d_0$ control respectively the logarithmic length of the preceding
+    interval and the tolerance in its radial estimate. Their product with $w_0$ occurs in the
+    recovered surplus, and $A_{\mathrm{init}}$ is chosen to make that surplus pay for $MI(x)$.
+    These explicit formulas explain why the singleton needs the earlier radial estimate whereas
+    the multiple-well branch needs only the small initial source and moment.
+\end{miniremark}

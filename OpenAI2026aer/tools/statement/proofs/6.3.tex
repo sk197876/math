@@ -1,0 +1,45 @@
+%% proof: 6.3
+%% decls: OpenAI2026aer.PackingDyadic :: aer_lemma_6_3
+The proof of~\ref{@aer_lemma_6_3@} divides the terminal region into a paying generation and a
+retracing region. The inclusion is `aer_packing_terminal_cover`. On the ancestry of a terminal
+cube, either a density retrace has occurred or induction on the marked chain shows that the
+whole cube lies in the $n$-th paying generation. At each step, the previous cube lies below a
+first paying cube $P$. A density retrace would put the terminal cube in the retrace region.
+In its absence, `aer_packing_terminal_survives` gives $d(P)<s\,d(W_j)$, and the next density
+satisfies
+\begin{displaymath}
+    d(W_{j+1}) \ge Sd(W_j) \ge Ls\,d(W_j)>Ld(P) \,.
+\end{displaymath}
+The next crossing therefore occurs no later than $W_{j+1}$, after which the first marked cube
+belongs to the next paying generation. Retaining the full terminal cube, rather than only the
+selected point on its ancestry, is essential to this inclusion.
+
+The mass of a paying generation is estimated by `aer_packing_survival`. Starting from a marked
+cube $Q_i$, the crossing cubes are the first marked descendants whose densities exceed $Ld_i$.
+They are measurable and pairwise disjoint. The set $H_i$ in `aer_packing_payment` stays outside
+their union and has mass at least $z\mu(Q_i)$. Splitting $\mu(Q_i)$ into its parts inside and
+outside that union, as in `aer_packing_payment_bound`, gives
+\begin{displaymath}
+    \mu(\operatorname{cross}(i)) \le (1-z)\mu(Q_i) \,.
+\end{displaymath}
+Countable additivity over the first cubes in a generation and induction on $n$ then yield
+$\mu(\operatorname{gen}(n)) \le (1-z)^n\mu(X)$.
+
+The retrace estimate is `aer_packing_retrace_mass`. It uses the geometric bins
+$ae^k \le d_i<ae^{k+1}$ for $k<N$. Within each bin it stops at first high cubes and then at
+first low descendants. Disjointness of these stopping families gives alternating comparisons
+of mass and coordinate volume: a low cube has mass at most $ae^{k+1}/s$ times its volume,
+whereas its parent high cube has mass at least $ae^k$ times its volume. Summing over each bin
+shows that its low cubes carry at most $(e/s)\mu(X)$, and summing over the $N$ bins gives
+\begin{displaymath}
+    \mu(\operatorname{retrace}(s)) \le N(e/s)\mu(X) \,.
+\end{displaymath}
+The two coefficients are nonnegative, so the proof may add the inequalities and factor out
+$\mu(X)$ in the extended real numbers. This yields the displayed bound.
+
+The argument follows the two components of the manuscript proof, with the formal recursion
+using $n+1$ terminal cubes and a supplied integer $N$ of density bins. It proves the abstract
+estimate only; the separate application to full innermost witness cubes is not reconstructed in
+this script. That application is supplied by the grid development, where `aer_grid_packed`
+obtains an exponentially small terminal region and `aer_grid_payment` charges the contact set
+to it, leading to the contradiction used in~\cite[Theorem~3.1]{OpenAI2026}.

@@ -1,0 +1,59 @@
+%% key: MK2.HeightDisplacementSeries :: mk2_4_5_normal_displacement_inverse_series
+%% item: Remark 4.5
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the
+    theorem~\ref{@mk2_4_5_normal_displacement_inverse_series@} reads as follows, for every field
+    of real numbers \rc{R} and all natural numbers $n$ and~$m$. Suppose $M$ is an~$m$~dimensional
+    submanifold of class~$2$ of~$\R^n$, and let $\tau$, $\uD \tau$ and~$\kappa_M$ be as
+    in~\cite[4.2]{Kolasinski2026hor}, with $\nu(y) = \id{\R^n} - \tau(y)$ for $y \in \R^n$. Suppose
+    $\kappa_M < \infty$, let $\kappa_M^{-1} = \infty$ if $\kappa_M = 0$, let
+    \begin{displaymath}
+        U = \R^n \cap \bigl\{ y : \dist(y,M) < \min \{ \kappa_M^{-1} ,\, \reach(M) \} \bigr\} \,,
+        \qquad \alpha(y) = y - \npp{M}(y) \quad \text{for $y \in \R^n$} \,,
+    \end{displaymath}
+    suppose $x \in U$, and let $a = \npp{M}(x)$. Then there are $\gamma, \delta, L \in
+    \Hom(\R^n,\R^n)$ such that
+    \begin{gather}
+        \gamma(u) = \bigl\langle \alpha(x) ,\, \uD \tau(a)(\tau(a)(u)) \bigr\rangle \in \Tan(M,a)
+        \quad \text{for $u \in \R^n$} \,, \qquad \|\gamma\| \le \kappa_M |\alpha(x)| \,, \\
+        \delta(u) \in \Tan(M,a) \,, \quad \delta \bigl( (\tau(a) - \gamma)(u) \bigr) = u \,, \quad
+        (\tau(a) - \gamma) (\delta(u)) = u \quad \text{for $u \in \Tan(M,a)$} \,, \\
+        \uD (\alpha|U)(x) = L \,, \qquad L(u) = - \delta(\gamma(u)) + \nu(a)(u) \quad \text{for $u
+        \in \R^n$} \,,
+    \end{gather}
+    and in addition
+    \begin{displaymath}
+        \lim_{k \to \infty} \textsum{j=1}{k} \gamma^j = \delta \circ \gamma
+    \end{displaymath}
+    in $\Hom(\R^n,\R^n)$ with the operator norm, where $\gamma^j$ is the composition of $j$ copies
+    of~$\gamma$. Here $\dist(y,M)$ is the distance in the extended real numbers, $\reach(M)$ the
+    reach of~\cite[4.1]{Federer1959}, $\npp{M}$ the nearest point map
+    of~\cite[section~2]{Kolasinski2026hor} at the points of $\Unp(M)$, and $\|\gamma\|$ the
+    operator norm for the Euclidean norm.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[4.5]{Kolasinski2026hor} asserts that the bound $\|\gamma(x)\| \le
+    \kappa_M |\alpha(x)| < 1$ gives $\beta(x)^{-1} \circ \gamma(x) = \sum_{j=1}^\infty \gamma(x)^j$
+    for $x \in U$. The Rocq statement differs from it in the following respects.
+
+    The statement concerns one point $x \in U$, and it repeats the conclusions of the
+    theorem~\ref{@mk2_4_4_normal_displacement_differential@}, of which the bound $\|\gamma\| \le
+    \kappa_M |\alpha(x)|$ is one; the series is identified with $\delta \circ \gamma$ for the
+    maps $\gamma$ and~$\delta$ given there. Since $\im \gamma \subseteq \Tan(M,a)$ and $\delta$
+    inverts $\beta(x) = \tau(a) - \gamma$ on $\Tan(M,a)$, the map $\delta \circ \gamma$ is
+    $\beta(x)^{-1} \circ \gamma(x)$ of the manuscript. The inequality $\kappa_M |\alpha(x)| < 1$,
+    which follows from $x \in U$, is not stated.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The convergence of the series is the convergence of its partial sums in the metric space of
+    $\Hom(\R^n,\R^n)$ with the Euclidean operator norm; the powers are taken in the algebra
+    `euclidean_endomorphism_algebra` of the endomorphisms of~$\R^n$, whose product is the
+    composition. The partial sum with $k$ terms is $\sum_{i=0}^{k-1} \gamma^{i+1}$. The maps
+    $\npp{M}$, $\alpha$, $\tau$ and~$\nu$ are total functions on~$\R^n$; the statement uses
+    $\npp{M}$ and~$\alpha$ on the open set $U \subseteq \Unp(M)$ (`mk2_height_tube M`) and
+    $\tau$ and~$\nu$ at the point $a \in M$ only.
+\end{miniremark}

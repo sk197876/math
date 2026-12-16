@@ -1,0 +1,50 @@
+%% key: MK2.SetToFunctionTangent :: mk2_10_11_approximate_differentiability_from_set
+%% item: Lemma 10.12
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_10_11_approximate_differentiability_from_set@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$k$ (the variables \rc{m}, \rc{l} and \rc{k} of the source); let $n = d+l$. Suppose $0 <
+    l$, $0 < \alpha \le 1$, $S \in \grass{n}{d}$, $p \in \orthproj{n}{d}$, $q \in
+    \orthproj{n}{l}$, $\im p^* = S$, $\im q^* = S^\perp$, $X \subseteq \R^d$ is
+    $\LM^d$~measurable, $A \subseteq \R^n$ is $\HM^d$~measurable, $f : \R^d \to \R^l$ is
+    $\LM^d$~measurable, $|f(y) - f(z)| \le L |y - z|$ for $y, z \in X$, $x \in X$, and, with
+    \begin{displaymath}
+        E = \{ p^*(y) + q^*(f(y)) : y \in X \} \,, \qquad a = p^*(x) + q^*(f(x)) \,,
+    \end{displaymath}
+    $E \subseteq A$. Suppose that $A$ is approximately differentiable of order~$(k,\alpha)$ at~$a$
+    with a~$d$~dimensional tangent plane in the sense of~\cite[Definition~3.8]{Santilli2019d},
+    that $\Tan^d(\HM^d \restrict A, a) \cap \ker p = \{0\}$, and that $\density^d(\LM^d
+    \restrict \R^d \without X, x) = 0$. Then $f$ is approximately differentiable of
+    order~$k$, that is of order~$(k,0)$, on~$X$ at~$x$ in the sense
+    of~\cite[Definition~2.3]{Santilli2019d}. Here
+    $\Tan^d(\HM^d \restrict A, a)$ is the cone of approximate tangent vectors
+    of~\cite[3.2.16]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[10.12]{Kolasinski2026hor} asserts, under the hypotheses above with $0
+    < \alpha \le 1$ and with 10.12(a) requiring $T = \ap \Tan(A,a) \in \grass{n}{d}$ and $T \cap
+    \ker p = \{0\}$, that $f$ is approximately differentiable of order~$k$ at~$x$. The Rocq
+    statement differs from it in the following respects.
+
+    The name of the theorem follows an~earlier numbering of the items. The plane $\ap
+    \Tan(A,a)$ of 10.12(a) is replaced by two conditions: the
+    plane of~\cite[Definition~3.8]{Santilli2019d} is only asserted to exist with dimension~$d$,
+    and the transversality to $\ker p$ is required of the cone $\Tan^d(\HM^d \restrict A, a)$
+    of~\cite[3.2.16]{Federer1969}. The approximate differentiability of~$f$ is taken with
+    domain~$X$ in~\cite[Definition~2.3]{Santilli2019d}, so that it concerns only $f|X$; the
+    density condition 10.12(b) is part of that definition.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The sets are predicates, and $\LM^d$ and $\HM^d$ are measures defined on all subsets, of
+    $\R^d$ and~$\R^n$ respectively. The map~$f$ is total; its measurability is that of the total
+    function, and the Lipschitz condition `is_metric_lipschitz_bound` on~$X$ includes $0 \le L$.
+    The predicate `santilli_3_8_at_dimension` contains the conditions $0 < d$, $0 < k$ and $0 \le
+    \alpha \le 1$ of~\cite[Definition~3.8]{Santilli2019d}; the hypothesis thus forces $0 < k$,
+    which the manuscript assumes as $k \in \natp$. The predicate
+    `santilli_2_3_approximately_differentiable` contains $0 < d$, $0 < l$ and $0 \le \alpha \le
+    1$.
+\end{miniremark}

@@ -1,0 +1,167 @@
+%% key: OpenAI2026aer.HorizontalHeight :: aer_lemma_2_10_horizontal
+%% item: Lemma 2.10
+\begin{miniremark}
+    The declarations formalise different parts of the same stationary-tube setting, rather than one
+    declaration containing the whole manuscript item~\cite[Lemma~2.10]{OpenAI2026}. All use a fixed Gaussian chart with positive
+    scale $l$, nonnegative chart deviation $d$ and compact parameter set $K$, and all use the class
+    $3$ surface, stationary integral varifold, nearest-point map and reference tensor hypotheses of
+    `aer_selection_tube`. The normal coordinates are
+    \begin{displaymath}
+        \zeta(q)=l^{-1}Z(\pi q)(q-\pi q)\in\R^j\,,
+    \end{displaymath}
+    where the normal frame $I_0:\R^j\to\R^n$ is isometric on the chart and $Z=I_0^*$. Its range is
+    the normal space, and the normal connection satisfies `aer_height_gauge` and `aer_normal_frame`.
+    Let $P$ be the varifold tangent projection, $E$ the horizontal isometric frame, and write
+    $P_{vv}=Z\circ P\circ I_0$ and $P_{vh}=Z\circ P\circ E$ in the given frames. Set $e=\trace B$ as
+    in the manuscript, and let $z=q-\pi q$. Integrals below are finite real integrals on the
+    Grassmann bundle, with chart functions extended by zero outside the image of $K$.
+
+    For the horizontal test in~\ref{@aer_lemma_2_10_horizontal@}, suppose $m\le n$, and let $X$ be
+    a base field of class $1$ vanishing outside $K$. Let $f:\R^j\to\R$ be of class $1$, and retain
+    the original radial-gauge normal frame and geometric coefficients. There are errors $r,b$,
+    vanishing outside the chart, such that
+    \begin{displaymath}
+        \int \left\{f(\zeta)(\operatorname{div}_SX-B:\nabla^SX)
+            +\uD f(\zeta)(P_{vh}X)+f(\zeta)r+b\right\}\ud\mu=0\,.
+    \end{displaymath}
+    Here $X$ and $\nabla^SX$ denote the tangent lift and derivative constructed by
+    `aer_horizontal_components`. The error $r$ is bounded by the sum of the scaled curved first
+    variation error, the coordinate divergence error $2dn|X|$ and
+    $6d(|X|+|\uD X|)e$. If $B_0\ge0$ and $|\uD f(\zeta)w|\le B_0|w|$ for every $w$, then
+    \begin{displaymath}
+        |b|\le B_0\left(8C_0l\sqrt{\rho_{\rm ref}}+(d+2k_c|z|)\sqrt e\right)|X|\,,
+    \end{displaymath}
+    where $\rho_{\rm ref}$ is the scalar reference-weight density, $k_c=k$ for a curved reference
+    and $k_c=0$ for a flat one. If `curved = false` and $d=0$, both errors vanish. The declaration
+    \ref{@aer_lemma_2_10_horizontal_flat@} records the resulting exact flat identity
+    \begin{displaymath}
+        \int \left\{f(\zeta)(\operatorname{div}X-B:\uD X)+\uD f(\zeta)(P_{vh}X)\right\}\ud\mu=0\,.
+    \end{displaymath}
+
+    For the normal test, let $\varphi$ be a base function of class $1$ vanishing outside $K$, with
+    differential represented by $\grad\varphi$, and let $v:\R^j\to\R^j$ be of class $1$. The
+    ambient test field is $[q\mapsto lI_0(\pi q)(v(\zeta(q)))]$. The flat theorem
+    \ref{@aer_lemma_2_10_normal_flat@} states
+    \begin{displaymath}
+        \int\left\{\varphi\,\uD v:P_{vv}+v\bullet P_{vh}(\grad\varphi)\right\}\ud\mu=0
+    \end{displaymath}
+    when `curved = false` and $d=0$. The curved theorem
+    \ref{@aer_lemma_2_10_normal_curved@}, for which $m\le n$, instead supplies $r,b$ with
+    \begin{displaymath}
+        \int\left\{\varphi\,\uD v:P_{vv}+v\bullet P_{vh}(\grad\varphi)
+            +\varphi r+b\right\}\ud\mu=0\,.
+    \end{displaymath}
+    Both errors vanish outside the chart, and on the chart they satisfy
+    \begin{gather}
+        |r|\le \kappa\left(l|\uD v||z|\sqrt e
+            +l|v|(|H_S|+|z|+e+\sqrt e)\right)\,,\\
+        |b|\le(4d+2k_c|z|)|v|\,\|P_{vh}\|\,|\grad\varphi|\,,
+    \end{gather}
+    for the explicit nonnegative constant $\kappa=\max\{1,2mC_0^sk_c,
+    2\sqrt{2n}C_0^s\}$, where $C_0^s$ is $C_0$ in the curved case and zero otherwise. Both errors
+    vanish in the flat, zero-deviation case.
+
+    The declaration \ref{@aer_lemma_2_10_normal_coordinates@} gives the flat normal test again, but
+    with the first pairing performed in $\R^j$ and with $P_{vv}$ as above. The auxiliary identity
+    `aer_normal_height_terms` proves equality with the ambient trace integrand, by moving the two
+    frames through the trace; it does not assume that $\uD v$ is symmetric.
+
+    The Gaussian declarations require the flat alternative `curved = false`, $d=0$, $m\le n$ and
+    $h\ge0$, together with the cut-off data of Lemma 2.9. Let $\Gamma$ be of class $2$ in the
+    encoded sense that $\Gamma$ and its gradient are of class $1$, with second derivative
+    $H=\uD\grad\Gamma$. For a fixed nonnegative volume factor $c$, define
+    \begin{gather}
+        I(s)=\int c\chi G_s\Gamma\ud\mu\,,\\
+        J_0(s)=\int c\chi G_s\left\{\Gamma(B[u,u]-e)+s^2H:P_{vv}\right\}\ud\mu\,,\\
+        B_0=c\int \eta\left((m+e)|\Gamma|+|\grad\Gamma|\right)\ud\mu\,.
+    \end{gather}
+    The coefficient $m+e$ records respectively the dimension-controlled horizontal trace error and
+    the tilt error in the transition region. For every $0<s\le1$, the theorem~\ref{@aer_lemma_2_10_gaussian@} provides an error $e_0(s)$ with
+    ordinary derivative
+    \begin{displaymath}
+        \uD I(s)=\frac{J_0(s)+e_0(s)}{s}\,,
+        \qquad |e_0(s)|\le 5(2\pi)^{-m/2}s^{-m}\exp(-h^2/(4s^2))B_0\,.
+    \end{displaymath}
+    The nonnegative $B_0$ is independent of $s$, and $c$ may be physical volume $1$ or the scaled
+    volume factor $l^{-m}$.
+
+    Finally \ref{@aer_lemma_2_10_family@} treats a family $a(y,r)$ differentiable in $r>0$ at fixed
+    $y$, with $\partial_ra(y,r)=v(y,r)$, and continuous jointly on $r>0$ in the specified slices.
+    Suppose $a(y,s)=\Gamma(y)$ at the radius $s$ under consideration. Set
+    \begin{displaymath}
+        I(r)=\int c\chi G_r a(\zeta,r)\ud\mu\,,\qquad
+        J_1(s)=\int c\chi G_s\,s\,v(\zeta,s)\ud\mu\,.
+    \end{displaymath}
+    All stated integrals exist as real integrals for every $r>0$, and the derivative at $s$ is
+    $(J_0(s)+J_1(s)+e_0(s))/s$, with the same Gaussian-tail bound
+    $|e_0(s)|\le5(2\pi)^{-m/2}s^{-m}\exp(-h^2/(4s^2))B_0$.
+    Since $sv=\dot a=\ud a/\ud\log s$, this adds the expected
+    integral of the scale derivative of the multiplier.
+\end{miniremark}
+
+\begin{miniremark}
+    The flat horizontal and normal identities have the manuscript's signs and factors. The chart
+    cut-off is part of the base test and is independent of $s$; terms where it changes are not
+    silently absorbed into the principal expressions. In the horizontal declaration the principal
+    trace is compared with the explicitly lifted tangent field, so the curved identity is not
+    confused with its coordinate approximation. The two horizontal errors respectively multiply
+    $f(\zeta)$ and its differential. Their exact formal coefficients replace the manuscript's
+    universal constants, and the reference-weight and displacement terms implement the schematic
+    factors $\sqrt\lambda$, $\sqrt e$ and $\gamma$. The flat theorem follows by substituting both
+    flat hypotheses, not by postulating a separate identity.
+
+    The curved normal trace bound has exactly the summands appearing in the source: the
+    derivative-of-height term, the physical-height trace term, the mean-curvature term, and the
+    mixed-frame term proportional to $\sqrt e$. The gradient-of-base-test estimate retains the
+    multiplier $|v|$ as well as the operator norm of $P_{vh}$ and a coefficient controlling
+    $d+2k_c|z|$. This is an explicit version of the coefficient error stated in the manuscript.
+    Passing from ambient trace form to the coordinate normal block is an algebraic equality, and
+    symmetry of $P_{vv}$ is used without any corresponding assumption on $\uD v$.
+
+    The Gaussian height formula is proved only for a flat, zero-deviation chart. It compounds the
+    flat horizontal and normal tests, and the resulting term $\Gamma(B[u,u]-e)$ and the factor
+    $s^2$ in $H:P_{vv}$ match the source. The formal tail has the precise factor
+    $5(2\pi)^{-m/2}s^{-m}\exp(-h^2/(4s^2))$ times a fixed $\eta$-weighted penalty. The encoded
+    majorant $\eta$ contains the available bounds on the cut-off derivative, so it accounts for
+    the $(1+h^{-1})$ dependence retained by the manuscript convention. Arbitrary nonnegative $c$
+    records the missing common volume normalisation. The moving-family declaration adds
+    $\int c\chi G_s(s\partial_s\Gamma_s)$, which is exactly the logarithmic-derivative contribution.
+
+    Some closing source assertions are not separate conclusions of the seven listed declarations.
+    No listed root spells out the further dilation $T_{x,s}$, the transformed multiplier
+    $v'(\zeta')=v(s\zeta')/s$, or the passage from first-order products to a quadratic bound by
+    Young's inequality. The auxiliary `aer_normal_frame_scaling` constructs a normal-frame gauge
+    after dilation but does not itself state those displayed estimates. Accordingly, the item has
+    substantial coverage across several roots, but its principal key cannot be read as a single
+    theorem containing every sentence of the manuscript.
+\end{miniremark}
+
+\begin{miniremark}
+    The frame conventions are encoded with linear maps, not matrices or component arrays. The map
+    $I_0$ takes $\R^j$ into the ambient Euclidean space and $Z$ is its adjoint on the chart. The
+    horizontal frame and its adjoint play the analogous roles for base derivatives. A varifold
+    plane belongs to `projection_grassmann`, and its coercion to $\Hom(\R^n,\R^n)$ is an orthogonal
+    projector. The symbol denoted by $P_{vv}$ and $P_{vh}$ is a composition of such maps with the
+    frames. Pairings written with a colon use the Hilbert--Schmidt inner product on linear maps,
+    while `aer_rectangular_trace` and symmetry permit the normal coordinate trace calculation.
+
+    Base derivatives and height derivatives are covectors in $\Hom(\R^m,\R)$ and $\Hom(\R^j,\R)$
+    respectively. A separate gradient field is introduced through the inner-product identity
+    $\uD\varphi(y)w=\grad\varphi(y)\bullet w$; the vector and covector are not identified in the
+    formal type. The Hessian is the derivative of the gradient. The class $1$ hypotheses concern
+    total functions with designated derivative fields and do not assume a uniformly bounded
+    derivative unless a local norm bound is separately supplied, as in the bound on $b$.
+
+    Chart lift functions are total functions extended by zero. This makes the curved and flat
+    integrands equal outside the image of $K$ and allows the error terms to be defined there as
+    zero by a boolean set decision. No first variation is evaluated at an arbitrary extension
+    without hypotheses. Integrals against $V_0$ use `is_measure_integral` with real witnesses;
+    the physical height $|z|$ and the frame height $\zeta$ remain distinct quantities.
+
+    The horizontal and normal identities use physical integration because a common $l^{-m}$ cancels
+    from both sides. The optional factor $c$ in the Gaussian declarations permits either physical
+    or scaled volume. The Gaussian tail uses the real exponential and the fixed inner radius $h$.
+    Differentiation is an ordinary curve derivative in $s$, and the moving-family theorem treats
+    differentiation of the height multiplier at fixed scaled height as a separate term rather
+    than absorbing it into the cutoff error.
+\end{miniremark}

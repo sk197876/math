@@ -1,0 +1,30 @@
+From Menne2009 Require Import DensityGrowthFromDerivative.
+From Menne2009 Require Import DensityGrowthIsoperimetry RadialShellDerivative RadialSuperlevelGeometry.
+From Menne2009 Require Import RadialIntegralBounds.
+
+Print Assumptions menne2009_2_5_density_growth.
+Print Assumptions menne2009_2_5_density_growth_from_restrictions.
+Print Assumptions menne2009_2_5_radial_shell_derivative.
+Print Assumptions menne2009_2_5_radial_smooth.
+Print Assumptions menne2009_2_5_radial_derivative.
+Print Assumptions menne2009_2_5_radial_smooth_at_centre.
+Print Assumptions menne2009_2_5_radial_shell_absolute.
+Print Assumptions menne2009_2_5_radial_subset_upper.
+Print Assumptions menne2009_2_5_radial_subset_absolute.
+From Menne2009 Require Import RadialCutVariation.
+Print Assumptions menne2009_2_5_radial_cut_test_bound.
+From Menne2009 Require Import RadialBallVariation.
+Print Assumptions menne2009_2_5_radial_ball_variation.
+From Menne2009 Require Import RadialBallRectifiability RadialBallSmallness
+  RadialBallDifferentiability RadialDensityLowerBound.
+Print Assumptions menne2009_2_5_radial_cut_rectifiable.
+Print Assumptions menne2009_2_5_radial_open_variation.
+Print Assumptions menne2009_2_5_radial_mass_differentiable.
+Print Assumptions menne2009_2_5_radial_density_growth.
+From Menne2009 Require Import StationaryDensityLowerBound DensityCompactLimit
+  DensityCompactNormalisation DensityCompactThreshold DensityCompactLowerBound.
+Print Assumptions menne2009_2_6_stationary_mass.
+Print Assumptions menne2009_2_6_stationary_limit_mass.
+Print Assumptions menne2009_2_6_normalise.
+Print Assumptions menne2009_2_6_uniform_variation_threshold.
+Print Assumptions menne2009_2_6_density_lower_bound.

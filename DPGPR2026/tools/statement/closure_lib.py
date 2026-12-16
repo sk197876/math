@@ -1,10 +1,80 @@
 #!/usr/bin/env python3
-import sys, json, collections
+import os, sys, json, collections
 sys.path.insert(0, '.')
 import globdeps as g
 
 # node id: (modpath, sentence index) ; for sealed signatures: (modpath, 'SIG', name)
 nodes = {}      # id -> dict(names, text, doc, deps(list of ids), ext(set), kind)
+VROOT = ('@ROOTS', 0)
+# Follow, from a lemma, the context declarations its proof refers to (PROOF_CONTEXT in project.py).
+PROOF_CONTEXT = bool(g.PROJECT.get('PROOF_CONTEXT', False) or os.environ.get('PROOF_CONTEXT'))
+THMKINDS = ('Lemma', 'Theorem', 'Corollary', 'Proposition', 'Fact', 'Remark', 'Example')
+CTXDECL = ('Variable', 'Variables', 'Hypothesis', 'Hypotheses', 'Context', 'Let')
+_secspans, _pctx = {}, {}
+
+def first_word(m, k):
+    w = m.text(k).split()
+    if w and w[0] in ('Local', 'Global', '#[local]', '#[global]', '#[export]', 'Program') and len(w) > 1:
+        return w[1]
+    return w[0] if w else ''
+
+def section_spans(m):
+    """the sentence index ranges (start, end) of the sections and modules of a file"""
+    if m.modpath not in _secspans:
+        spans, stack = [], []
+        for k in range(len(m.sents)):
+            w = m.text(k).split()
+            if len(w) == 2 and w[0] in ('Section', 'Module') and w[1].endswith('.'):
+                stack.append((w[1][:-1], k))
+            elif len(w) == 2 and w[0] == 'End' and stack and stack[-1][0] == w[1][:-1]:
+                spans.append((stack.pop()[1], k))
+        _secspans[m.modpath] = spans
+    return _secspans[m.modpath]
+
+def in_scope(m, c, k):
+    """the context declaration with sentence index c is in scope at the sentence k"""
+    inner = [sp for sp in section_spans(m) if sp[0] < c < sp[1]]
+    if not inner:
+        return True
+    sp = min(inner, key=lambda sp: sp[1] - sp[0])
+    return sp[0] < k < sp[1]
+
+def decl_end(m, k):
+    """the last sentence index of the declaration beginning at k (its proof or Defined included)"""
+    if first_word(m, k) in THMKINDS or m.text(k + 1 if k + 1 < len(m.sents) else k).strip().startswith('Proof'):
+        j = k + 1
+        while j < len(m.sents) and m.text(j).strip().split()[-1:] not in (['Qed.'], ['Defined.'], ['Admitted.'], ['Abort.']):
+            j += 1
+        return j if j < len(m.sents) else k
+    return k
+
+def proof_ctx(mp, k):
+    """the context declarations (same file) on which the declaration at sentence k depends after its
+    section closes: those its text or proof refers to, and those of the declarations of the file which
+    its text or proof refers to, as far as they are in scope at k"""
+    key = (mp, k)
+    if key in _pctx:
+        return _pctx[key] or []
+    _pctx[key] = None                     # in progress
+    m = g.mod(mp); out = []
+    for ref in m.refs_in(m.sents[k][0], m.sents[decl_end(m, k)][1]):
+        if ref[2] != mp or ref[5] in ('binder', 'lib', 'mod', 'modtype', 'sec'):
+            continue
+        for t in resolve(m, ref, ref[0]):
+            if t == 'EXT' or t[0] != mp or t[1] == 'SIG' or t[1] == k:
+                continue
+            w = first_word(m, t[1])
+            if w in CTXDECL:
+                cand = [t]
+            elif w in THMKINDS or w in ('Definition', 'Fixpoint', 'Let'):
+                cand = proof_ctx(mp, t[1])
+            else:
+                cand = []
+            for c in cand:
+                if c not in out and in_scope(m, c[1], k):
+                    out.append(c)
+    _pctx[key] = out
+    return out   # the virtual root of an account with several roots
 external = collections.Counter()
 unresolved = collections.Counter()
 
@@ -165,6 +235,12 @@ def build(nid):
                 if x not in node['ext']:
                     node['ext'].append(x)
             elif t != nid and t not in node['deps']:
+                node['deps'].append(t)
+    if PROOF_CONTEXT and nid[1] != 'SIG' and kind in THMKINDS:
+        # a section variable, hypothesis or local definition used in the proof, directly or through another
+        # declaration of the same section, is a parameter of the declaration when the section closes
+        for t in proof_ctx(mp, nid[1]):
+            if t not in node['deps'] and t != nid:
                 node['deps'].append(t)
     for d in node['deps']:
         build(d)

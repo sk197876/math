@@ -1,0 +1,30 @@
+% Common header of the blueprint of the formalisation of
+% "Almost-everywhere regularity of stationary integral varifolds" (OpenAI, 2026).
+% It is read by aer_blueprint.tex and by every test wrapper, after
+% preambule.tex and macros.tex.
+
+% Names of Rocq declarations and of files. With the package underscore the
+% character _ is typed directly in their arguments, and lines may break
+% after it.
+\usepackage[strings,nohyphen]{underscore}
+\newcommand{\rocq}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\usepackage{array,longtable}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+
+% A step of the manuscript that the blueprint could not justify completely.
+% Every occurrence is listed in the section "Open points".
+\newcommand{\gap}[1]{{\color{red}\textsf{[Gap: #1]}}}
+
+% Exterior powers: macros.tex provides \extpower{m} for vectors and \aforms{m}
+% for covectors.
+
+% Notation of the setting (section 2). Only setting.tex may extend this block.
+
+% Notation of section 3 (signed-excess estimate), used in sections 3 to 8.
+% The manuscript writes T for the parameter -log d and F_Q for the rate
+% function. In the blueprint T is a plane and F is the chart of the setting;
+% the parameter and the rate functions are therefore set in sans serif.
+\newcommand{\parT}{\mathsf{T}}
+\newcommand{\rateF}[1]{\mathsf{F}_{#1}}

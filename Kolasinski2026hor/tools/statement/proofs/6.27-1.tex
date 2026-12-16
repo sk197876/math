@@ -1,0 +1,21 @@
+%% proof: 6.27-1
+%% decls: MK2.FluxRecursion :: mk2_6_27_linear_qualitative
+The Rocq statement~\ref{@mk2_6_27_linear_qualitative@} concerns an arbitrary open set~$U$ with
+strongly elliptic coefficients, and its~$q$ is the~$q - 1$ of the manuscript. Part~(e) is
+`mk2_6_27_linear_regularity`, proved by induction on~$q$ as in the manuscript. In the inductive
+step, in the numbering of the manuscript, for each $s \in \Sequence{d}{q-2}$ the map $g = \uD_s f$ satisfies the equation with
+flux~$\Omega_s$ by `mk2_6_21_homogeneous_equations_finite`, the case $h = 0$
+of~\ref{@mk2_6_21_loaded_equations@}; the class $\cnt{1,\delta}$ of~$\Omega_s$ is
+`mk2_6_27_flux_holder_class`, the argument of the manuscript from~6.21(b).
+
+The difference-quotient and closure argument is not carried out in this subproject.
+It is the formalisation of the inductive step of the proof of~\cite[5.2.15]{Federer1969} in the
+Federer library (`regularity_linear_local_jet`). This step uses the conclusion
+of~\cite[5.2.14]{Federer1969} on small balls instead of~\cite[6.24]{Kolasinski2026hor}, and gives
+$g$ of class $\cnt{2,\delta}$ on~$U$. The coordinate derivatives are then assembled into the class
+of~$f$ (`holder_class_from_coordinate_words`).
+
+As in the manuscript, once~$f$ is known to be of class~$q$, the differentiated equations follow
+from~\ref{@mk2_6_21_loaded_equations@} with $h = 0$ for every $s \in \Sequence{d}{p}$ with
+$p \leq q-1$. The class of~$\Omega_s$ in part~(f) is `mk2_6_27_flux_holder_class`. The explicit
+sequence of difference quotients is encapsulated in the library's local regularity result.

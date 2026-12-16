@@ -1,0 +1,71 @@
+%% proof: 1.2
+%% decls:
+The proof of~\cite[Corollary~1.2]{OpenAI2026} constructs the cone over the spherical varifold, proves
+that it is stationary, and applies the Euclidean regularity theorem. No Rocq declaration currently
+formalises~\cite[Corollary~1.2]{OpenAI2026} or this cone-and-sphere argument; the empty declaration
+list above is therefore intentional. The Euclidean result used at the end is the separate
+theorem~\ref{@aer_theorem_1_1@}.
+
+Let $S$ be the full unit sphere $S^{m+n}\subseteq\R^{m+n+1}$. On its Grassmann bundle, with points
+written $(x,P)$ and $x\in S$, define $C(V)$ by
+\begin{displaymath}
+  \int \varphi\,\mathrm dC(V)
+    = \int \int_0^\infty \varphi(rx,\R x\oplus P)\,r^m\,\mathrm dr\,\mathrm dV(x,P) \,.
+\end{displaymath}
+The polar area formula identifies $C(V)$ with an integral $(m+1)$-varifold away from the vertex,
+with the same multiplicities as $V$. The vertex contributes no weight, and the mass formula is
+\begin{displaymath}
+  \|C(V)\|(\cball{0}{R}) = \frac{R^{m+1}}{m+1}\|V\|(S)
+  \qquad \text{for every $R>0$} \,.
+\end{displaymath}
+
+For a compactly supported ambient vector field $X$ of class $1$ vanishing near the vertex, decompose
+it at $rx$ as
+\begin{displaymath}
+  X(rx)=f(r,x)x+Y_r(x) \,, \qquad Y_r(x)\bullet x=0 \,.
+\end{displaymath}
+The tangential divergence in the radial cone plane $\R x\oplus P$ is
+\begin{displaymath}
+  \operatorname{div}_{\R x\oplus P}X(rx)
+    = \partial_r f+\frac{m}{r}f+\frac1r\operatorname{div}^S_PY_r \,.
+\end{displaymath}
+Multiplication by the polar Jacobian $r^m$ turns the radial terms into the derivative of $r^mf$.
+Their integral therefore leaves only vanishing endpoint values. For each fixed $r$, the remaining
+angular term integrates to zero because $Y_r$ is tangent to the sphere and $V$ is stationary for
+spherical variations. Hence $C(V)$ is stationary away from the vertex.
+
+For a general compactly supported field, cut off the field near the vertex with a radial cut-off
+whose transition lies between radii $\varepsilon$ and $2\varepsilon$. The mass formula bounds the
+resulting first-variation error by
+$\operatorname O_{X,V}(\varepsilon^{m+1}+\varepsilon^m)$. Since $m\ge1$, this error tends to zero
+with $\varepsilon$, so stationarity also holds across the vertex.
+
+The polar map identifies the support of $C(V)$ away from the origin with
+$(0,\infty)\times\spt\|V\|$. A spherical neighbourhood on which $V=q|\Sigma|$ gives a local smooth
+cone of multiplicity $q$; cone stationarity makes that cone minimal. Conversely, suppose $C(V)$ is
+$q|M|$ near $rx$, where $M$ is smooth, embedded and minimal. The polar varifold formula shows that
+the tangent planes of $M$ contain the radial line almost everywhere, and continuity extends this to
+every tangent plane. The radial vector field is consequently tangent to $M$, so the radius function
+is a submersion there. The dilation flow makes a smaller patch of $M$ a product of a radius interval
+with a smooth spherical section. Comparing the two polar varifold formulas on that product identifies
+$V$ with $q$ times the section, including the tangent planes; spherical stationarity makes the
+section minimal. It follows that
+\begin{displaymath}
+  \operatorname{Sing}C(V)\without\{0\}
+    = \{ rx : r>0,\ x\in\operatorname{Sing}_S V \} \,.
+\end{displaymath}
+
+Applying~\cite[Theorem~1.1]{OpenAI2026} with dimension $m+1$ and codimension $n$ gives
+$\HM^{m+1}(\operatorname{Sing}C(V))=0$. Put
+\begin{displaymath}
+  A=\operatorname{Sing}C(V)\cap\{z:1<|z|<2\} \,, \qquad \rho(z)=|z| \,.
+\end{displaymath}
+Regularity is local, so $A$ is Borel. Hausdorff slicing for $\rho$ yields
+\begin{displaymath}
+  \int_1^2 \HM^m(A\cap\rho^{-1}(r))\,\mathrm dr=0 \,.
+\end{displaymath}
+Almost every $r\in(1,2)$ therefore has zero slice measure. Since the slice is
+$r\operatorname{Sing}_S V$, homogeneity gives $\HM^m(\operatorname{Sing}_S V)=0$ for Hausdorff
+measure in the chordal metric. The chordal and round metrics are locally bi-Lipschitz equivalent and
+hence have the same Hausdorff-null sets. Finally, homotheties transfer the conclusion from the unit
+sphere to a round sphere of every positive radius.

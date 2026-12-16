@@ -1,0 +1,1575 @@
+\pdfoutput=1
+
+\documentclass[a4paper,twoside,leqno]{article}
+
+\input{preambule.tex}
+
+\input{macros.tex}
+
+% Local notation of this note.
+% The Laplace operator of Federer 5.2.10.
+\DeclareMathOperator{\Lap}{Lap}
+% Names of Rocq declarations and of files. With the package underscore the
+% character _ is typed directly in their arguments, and lines may break
+% after it.
+\usepackage[strings,nohyphen]{underscore}
+\newcommand{\rocq}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\usepackage{array,longtable}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+% A step that the blueprint could not justify completely.
+\newcommand{\gap}[1]{{\color{red}\textsf{[Gap: #1]}}}
+
+\date{\today}
+
+\title{Blueprint of the formalisation of two lemmas of Calder{\'o}n and Zygmund: the weak type
+    estimate for the second derivatives of the Newtonian potential}
+
+\author{Working note}
+
+\begin{document}
+
+% Long names of declarations break only after an underscore.
+\sloppy
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+\label{sec:intro}
+
+The scalar potential estimate~\cite[Lemma~2.4]{OpenAI2026} of the manuscript on the
+almost-everywhere regularity of stationary integral varifolds concerns a finite scalar
+measure~$v$ on a ball of~$\R^m$ whose partial derivatives are expressed by measures of small
+total variation and by their partial derivatives. It estimates the measure of the set where the
+density of~$v$ differs from a suitable constant by more than~$t$. Its proof represents~$v$, up
+to a harmonic function, by first and second partial derivatives of Newtonian potentials of
+regularised measures. It bounds the measure of the set where such a second partial derivative
+exceeds a level~$t$ in absolute value by a multiple of~$t^{-1}$. For this weak type estimate
+the manuscript refers to the decomposition and to the cancellation argument of Calder{\'o}n and
+Zygmund~\cite[Chapter~I, Lemmas~1 and~2]{Calderon1952}. The present note states and proves the
+part of these two lemmas that the manuscript uses.
+
+Suppose $m$ is a positive integer and $\Phi$ is the fundamental solution of the Laplace operator
+on~$\R^m$, normalised in~\ref{def:Phi} so that $\Lap (\Phi * f) = f$ for $f \in
+\dspace{\R^m}{\R}$. Theorem~\ref{thm:weak} asserts that
+\begin{displaymath}
+    \LM^m \bigl( \R^m \cap \{ x : |D_i D_j (\Phi * f)(x)| > t \} \bigr)
+    \le \bigl( 2^m ( 9 + m^{m/2} \unitmeasure m ) + 3 (m+5) 2^{2m+2} \bigr) t^{-1}
+    \textint{}{} |f| \ud \LM^m
+\end{displaymath}
+whenever $f \in \dspace{\R^m}{\R}$, $i, j \in \{ 1, \ldots, m \}$ and $0 < t < \infty$. The
+factor depends only on~$m$. The manuscript applies the estimate to regularisations~$f$ of
+measures with compact support, and it needs a factor that does not depend on the
+regularisation.
+
+The proof is that of~\cite[Chapter~I, Lemma~2]{Calderon1952} for the exponent $p = 1$.
+Lemma~\ref{lem:cz1} is~\cite[Chapter~I, Lemma~1]{Calderon1952} for $p = 1$: if $f \in \Lp
+1(\LM^m)$ is non-negative and $0 < t < \infty$, then there is a countable disjointed family~$G$
+of half-open dyadic cubes such that $t \LM^m(Q) < \textint{Q}{} f \ud \LM^m \le 2^m t \LM^m(Q)$
+for $Q \in G$, $f(x) \le t$ for $\LM^m$ almost all $x \in \R^m \without \tbcup G$, and
+$\LM^m(\tbcup G) \le t^{-1} \textint{}{} f \ud \LM^m$. It is derived from the theorem of
+Giusti~\cite[Theorem~2.10]{Giusti2003}, which the folder \file{Giusti2003} of the repository
+formalises on a single cube, by covering $\R^m$ with cubes so large that the mean of~$f$ over
+each of them is at most~$t$. Lemma~\ref{lem:split} writes a summable function~$f$ as the sum of
+a function~$h$ with $|h| \le 2^m t$ almost everywhere and of functions~$g_Q$ corresponding to
+$Q \in G$, each vanishing outside~$Q$ and with integral zero. The second partial derivatives of
+the potential of~$h$ are estimated in~$\Lp 2(\LM^m)$ by means of the
+identity~\ref{lem:energy},
+\begin{displaymath}
+    \textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} ( D_i D_j (\Phi * f) )^2 \ud \LM^m
+    = \textint{}{} f^2 \ud \LM^m
+    \quad \text{for $f \in \dspace{\R^m}{\R}$} \,,
+\end{displaymath}
+which is proved by integration by parts with a cut-off function; the manuscript
+and~\cite[Chapter~I, (4)]{Calderon1952} obtain the corresponding bound from the Fourier
+transform. The
+contribution of~$g_Q$ is estimated outside a ball around~$Q$ by~\ref{lem:cancel}, which rests on
+$\textint{}{} g_Q \ud \LM^m = 0$ and on the bound~\ref{lem:Phi}\eqref{eq:Phi:D3bound} for the
+third differential of~$\Phi$. In this note $D_i D_j (\Phi * f)$ is defined only for $f \in
+\dspace{\R^m}{\R}$. Therefore the proof of~\ref{thm:weak} regularises $h$ and finitely many of
+the functions~$g_Q$; the remainder is small in~$\Lp 2(\LM^m)$ and is estimated
+by~\ref{lem:energy}.
+
+The note is the plan of the Rocq formalisation in the folder \file{CalderonZygmund1952} of the
+repository \file{math}; see section~5.2(A) of \file{OpenAI2026aer/PLAN.md}. No Rocq
+declaration of that folder exists yet, and the headings of the items carry no declaration names.
+Each proof names the item of Federer~\cite{Federer1969}, of Gilbarg and
+Trudinger~\cite{Gilbarg2001}, or of Giusti~\cite{Giusti2003} that justifies an assertion. Where
+a library of the repository contains the item, the declaration is named as well; every
+declaration named in this note was located in the sources of the folders \file{Federer1969},
+\file{GT2001} and \file{Giusti2003}. Section~\ref{sec:summary} lists the external results in
+Table~\ref{tab:external}, the dependencies of the items in Table~\ref{tab:dependencies}, and the
+differences from~\cite[Chapter~I]{Calderon1952} and from the proof sketched in the manuscript.
+All proofs are complete; the note marks no open step.
+
+\section{Notation and auxiliary results}
+\label{sec:notation}
+
+\begin{miniremark}[notation]
+    \label{mr:notation}
+    This section fixes the notation and collects the auxiliary results: the
+    cubes~\ref{mr:cubes}, the theorem of Giusti~\ref{mr:giusti}, integration by
+    parts~\ref{mr:parts}, regularisation~\ref{mr:mollify}, and the estimate~\ref{lem:shell} of
+    an integral over the complement of a ball. Throughout the note, $m$ is a positive integer.
+
+    The notation follows~\cite[pp.~669--671]{Federer1969}. In particular, $\natp$ is the set of
+    positive integers, $\Z$ is the set of integers, $x \bullet y$ is the inner product of $x, y
+    \in \R^m$, $\oball ar$ and $\cball ar$ are the open and the closed ball with centre~$a$ and
+    radius~$r$, and $\LM^m$ is the Lebesgue measure over~$\R^m$. The standard base of~$\R^m$ is
+    $e_1, \ldots, e_m$, and
+    \begin{displaymath}
+        \Z^m = \R^m \cap \{ \nu : \nu \bullet e_i \in \Z \text{ for } i = 1, \ldots, m \} \,.
+    \end{displaymath}
+    The number $\unitmeasure m = \LM^m ( \oball 01 )$ satisfies
+    \begin{equation}
+        \label{eq:notation:ball}
+        \LM^m ( \oball ar ) = \unitmeasure m r^m
+        \quad \text{for $a \in \R^m$ and $0 < r < \infty$}
+    \end{equation}
+    by~\cite[2.7.16]{Federer1969}; in the folder \file{Federer1969} these are
+    \rocq{euclidean_unit_ball_volume} and \rocq{euclidean_ball_measure} of
+    \file{EuclideanBallVolume.v}.
+
+    Suppose $k \in \natp$ and $f$ is a real valued function of class~$k$ on an open subset~$W$
+    of~$\R^m$. For $x \in W$, the $k$-th differential $\uD^k f(x)$
+    of~\cite[3.1.11]{Federer1969} is a symmetric $k$ linear function on~$\R^m$; its value at
+    $v_1, \ldots, v_k \in \R^m$ is written $\uD^k f(x)(v_1,\ldots,v_k)$. If $k \ge 2$, then
+    $\uD^k f(x)(v_1,\ldots,v_k)$ is the value at~$v_k$ of the differential at~$x$ of the function
+    $[ W \ni y \mapsto \uD^{k-1} f(y)(v_1,\ldots,v_{k-1}) ]$. The partial derivatives
+    of~\cite[3.1.1]{Federer1969} are
+    \begin{displaymath}
+        D_i f(x) = \uD f(x)(e_i)
+        \quad \text{for $x \in W$ and $i \in \{ 1, \ldots, m \}$} \,,
+    \end{displaymath}
+    so that $D_i D_j f(x) = \uD^2 f(x)(e_i,e_j)$ in case $k \ge 2$, and $D_i D_j D_l f(x) = \uD^3
+    f(x)(e_i,e_j,e_l)$ in case $k \ge 3$. Following~\cite[5.2.10]{Federer1969} we define
+    \begin{displaymath}
+        \Lap f = \textsum{i=1}{m} D_i D_i f
+        \quad \text{in case $k \ge 2$} \,.
+    \end{displaymath}
+    The support of a real valued function~$\psi$ on~$\R^m$ is $\spt \psi = \Clos{\{ x : \psi(x)
+    \ne 0 \}}$, and $\dspace{\R^m}{\R}$ is the vector space of all functions $\psi : \R^m \to
+    \R$ of class~$\infty$ with compact support; see~\cite[4.1.1]{Federer1969}.
+
+    Integrals, the integrals $\textint{A}{} u \ud \LM^m$ over an $\LM^m$ measurable set~$A$,
+    the spaces $\Lp p(\LM^m)$, and the seminorms $\Lpnorm{\LM^m}{p}{u} = ( \textint{}{} |u|^p \ud
+    \LM^m )^{1/p}$ for $1 \le p < \infty$ are those
+    of~\cite[2.4.2, 2.4.10, 2.4.12]{Federer1969}. Every member of~$\Lp p(\LM^m)$ occurring in
+    this note has the domain~$\R^m$. If $A$ is an $\LM^m$ measurable subset of~$\R^m$, $u : \R^m
+    \to \R$ is $\LM^m$ measurable, $1 \le p < \infty$, and $0 < s < \infty$, then
+    \begin{equation}
+        \label{eq:notation:chebyshev}
+        s^p \LM^m ( A \cap \{ x : |u(x)| > s \} ) \le \textint{A}{} |u|^p \ud \LM^m
+    \end{equation}
+    by~\cite[2.4.12]{Federer1969}, applied to the measure $\LM^m \restrict A$;
+    this is \rocq{measure_norm_power_superlevel_bound} of \file{MeasureNormPowerMarkov.v}.
+
+    Suppose $K$ is a real valued $\LM^m$ measurable function with $\dmn K \subseteq \R^m$ and
+    $\LM^m( \R^m \without \dmn K ) = 0$, and $\psi : \R^m \to \R$. We define
+    \begin{displaymath}
+        (K * \psi)(x) = \textint{}{} K(x-z) \psi(z) \ud \LM^m z
+    \end{displaymath}
+    whenever $x \in \R^m$ and the function $[ z \mapsto K(x-z) \psi(z) ]$ is $\LM^m$ summable.
+    Since $\LM^m$ is invariant under the isometry $[ z \mapsto x - z ]$
+    by~\cite[2.7.16]{Federer1969}, also $(K * \psi)(x) = \textint{}{} K(z) \psi(x-z) \ud \LM^m
+    z$. This is the convolution written $\psi * K$ in~\cite[5.2.7]{Federer1969} and $K * \psi$
+    in~\cite[4.1.2]{Federer1969}; in the library it is \rocq{is_bilinear_kernel_convolution} of
+    \file{EssentialKernelConvolutionUP.v} and \rocq{is_smoothing_convolution} of
+    \file{SmoothingConvolutionUP.v}.
+\end{miniremark}
+
+\begin{miniremark}[cubes]
+    \label{mr:cubes}
+    By a \emph{cube} we mean a set
+    \begin{displaymath}
+        Q = \R^m \cap \{ x : a \bullet e_i \le x \bullet e_i < a \bullet e_i + s \text{ for }
+        i = 1, \ldots, m \}
+    \end{displaymath}
+    corresponding to $a \in \R^m$ and $0 < s < \infty$. Since $a \bullet e_i = \inf \{ x \bullet
+    e_i : x \in Q \}$ and $a \bullet e_i + s = \sup \{ x \bullet e_i : x \in Q \}$ for $i \in \{
+    1, \ldots, m \}$, the point~$a$ and the number~$s$ are determined by~$Q$. We set
+    \begin{displaymath}
+        \vertex Q = a \,, \quad
+        \side Q = s \,, \quad
+        \centre Q = a + (s/2) ( e_1 + \cdots + e_m ) \,.
+    \end{displaymath}
+    Every cube~$Q$ is $\LM^m$ measurable, and
+    \begin{gather}
+        \label{eq:cubes:volume}
+        \LM^m(Q) = \side{Q}^m \,,
+        \\
+        \label{eq:cubes:centre}
+        | x - \centre Q | \le m^{1/2} \side Q / 2
+        \quad \text{for $x \in Q$} \,.
+    \end{gather}
+    Equation~\eqref{eq:cubes:volume} follows from~\cite[2.6.5]{Federer1969}; in the folder
+    \file{Giusti2003} it is \rocq{giusti_2_10_cell_volume} of
+    \file{CalderonZygmundCubeVolume.v}. Inequality~\eqref{eq:cubes:centre} holds because $| ( x
+    - \centre Q ) \bullet e_i | \le \side Q / 2$ for $x \in Q$ and $i \in \{ 1, \ldots, m \}$.
+    A cube~$Q$ is called \emph{dyadic} if and only if there exists $k \in \Z$ with $\side Q =
+    2^k$ and $2^{-k} \vertex Q \in \Z^m$.
+\end{miniremark}
+
+\begin{miniremark}[the theorem of Giusti]
+    \label{mr:giusti}
+    Suppose $Q_0$ is a cube, $g : \R^m \to \R$, the function $g | Q_0$ is $\LM^m$ summable, $g(x)
+    \ge 0$ for $x \in Q_0$, $0 \le t < \infty$, and $\textint{Q_0}{} g \ud \LM^m \le t
+    \LM^m(Q_0)$. Then there exists a countable disjointed family~$G$ of cubes with the following
+    three properties.
+    \begin{gather}
+        \label{eq:giusti:dyadic}
+        \begin{gathered}
+            \text{If $Q \in G$, then $Q \subseteq Q_0$ and there exists a non-negative
+                integer~$k$ with} \\
+            \side Q = 2^{-k} \side{Q_0}
+            \quad \text{and} \quad
+            2^k \side{Q_0}^{-1} ( \vertex Q - \vertex{Q_0} ) \in \Z^m \,.
+        \end{gathered}
+        \\
+        \label{eq:giusti:mean}
+        t \LM^m(Q) < \textint{Q}{} g \ud \LM^m \le 2^m t \LM^m(Q)
+        \quad \text{for $Q \in G$} \,.
+        \\
+        \label{eq:giusti:ae}
+        g(x) \le t
+        \quad \text{for $\LM^m$ almost all $x \in Q_0 \without \tbcup G$} \,.
+    \end{gather}
+    This is~\cite[Theorem~2.10]{Giusti2003} in the form of the declaration
+    \rocq{giusti_2_10_calderon_zygmund_on_cube} of \file{CalderonZygmundDecomposition.v} in the
+    folder \file{Giusti2003}; the following remark compares the statements.
+\end{miniremark}
+
+\begin{remark*}
+    In~\cite[Theorem~2.10]{Giusti2003} the function~$g$ is positive and the mean of~$g$
+    over~$Q_0$ is less than~$t$; the formal statement admits $g \ge 0$ on~$Q_0$ and a mean at
+    most~$t$. The formal statement concerns a set of pairs $(k,j)$, where $k$ is a non-negative
+    integer and $j$ is a function on $\{ 1, \ldots, m \}$ with non-negative integers as values,
+    and the corresponding sets
+    \begin{displaymath}
+        \R^m \cap \{ x : \vertex{Q_0} \bullet e_i + j(i) 2^{-k} \side{Q_0} \le x \bullet e_i <
+        \vertex{Q_0} \bullet e_i + ( j(i) + 1 ) 2^{-k} \side{Q_0} \text{ for } i = 1, \ldots, m
+        \} \,,
+    \end{displaymath}
+    which the definition \rocq{giusti_calderon_zygmund_cube} of \file{CalderonZygmundCubes.v}
+    replaces by the empty set unless $j(i) < 2^k$ for $i \in \{ 1, \ldots, m \}$. The
+    formal statement asserts that the mean \rocq{giusti_calderon_zygmund_mean} of~$g$ over
+    each selected set is greater than~$t$ and at most $2^m t$. The mean of~$g$ over the empty
+    set equals~$0$, \rocq{giusti_2_10_empty_mean}. Since $t \ge 0$, each selected set is
+    non-empty, hence a cube~$Q$ satisfying~\eqref{eq:giusti:dyadic}; its mean is
+    $\LM^m(Q)^{-1} \textint{Q}{} g \ud \LM^m$ with $\LM^m(Q) > 0$, and the two inequalities for
+    the mean are equivalent to~\eqref{eq:giusti:mean}. The formal statement asserts that two selected sets
+    with different pairs $(k,j)$ do not meet; hence the family of the selected sets is
+    disjointed.
+\end{remark*}
+
+\begin{miniremark}[integration by parts]
+    \label{mr:parts}
+    Suppose $U$ is an open subset of~$\R^m$, $b : U \to \R$ is of class~$\infty$, $\psi \in
+    \dspace{\R^m}{\R}$, $\spt \psi \subseteq U$, and $i \in \{ 1, \ldots, m \}$. Then
+    \begin{equation}
+        \label{eq:parts}
+        \textint{U}{} b \, D_i \psi \ud \LM^m = - \textint{U}{} \psi \, D_i b \ud \LM^m \,.
+    \end{equation}
+    In fact, let $\theta : \R^m \to \R$ be the function with $\theta(x) = b(x) \psi(x)$ for $x
+    \in U$ and $\theta(x) = 0$ for $x \in \R^m \without U$. Since $\theta$ vanishes on the open
+    set $\R^m \without \spt \psi$, and $U \cup ( \R^m \without \spt \psi ) = \R^m$, we have
+    $\theta \in \dspace{\R^m}{\R}$, $D_i \theta(x) = \psi(x) D_i b(x) + b(x) D_i \psi(x)$ for $x
+    \in U$, and $D_i \theta(x) = 0$ for $x \in \R^m \without U$. Moreover, $\textint{}{} D_i
+    \theta \ud \LM^m = 0$, because $\spt \theta$ is compact; see~\cite[4.1.1]{Federer1969}. In
+    the library, \eqref{eq:parts} is \rocq{regularity_by_parts} of \file{RegularityByParts.v},
+    and the vanishing of the integral is \rocq{compact_scalar_directional_integral_zero} of
+    \file{CompactScalarDirectionalIntegralZero.v}; both are stated there for functions of
+    class~$1$.
+\end{miniremark}
+
+\begin{miniremark}[regularisation]
+    \label{mr:mollify}
+    As in~\cite[4.1.2]{Federer1969} we fix $\rho \in \dspace{\R^m}{\R}$ with
+    \begin{displaymath}
+        \rho(x) \ge 0 \quad \text{for $x \in \R^m$} \,, \quad
+        \spt \rho \subseteq \oball 01 \,, \quad
+        \textint{}{} \rho \ud \LM^m = 1 \,,
+    \end{displaymath}
+    and we define $\rho_\varepsilon(x) = \varepsilon^{-m} \rho( \varepsilon^{-1} x )$ for $0 <
+    \varepsilon < \infty$ and $x \in \R^m$. Then $\rho_\varepsilon \in \dspace{\R^m}{\R}$,
+    $\rho_\varepsilon(x) \ge 0$ for $x \in \R^m$, $\rho_\varepsilon(x) = 0$ for $x \in \R^m
+    \without \oball 0\varepsilon$, and $\textint{}{} \rho_\varepsilon \ud \LM^m = 1$. In the
+    library the conditions on~$\rho$ form the record \rocq{is_smoothing_kernel}, a function
+    satisfying them exists by \rocq{smoothing_kernel_exists}, the functions~$\rho_\varepsilon$
+    are described by \rocq{is_smoothing_dilation}, and their properties are
+    \rocq{smoothing_dilation_zero_beyond_radius}, which concerns the points~$x$ with $|x| >
+    \varepsilon$, and \rocq{smoothing_dilation_integral_one}.
+
+    Suppose $\chi : \R^m \to \R$ is a bounded $\LM^m$ measurable function, $A$ is a bounded
+    subset of~$\R^m$, $\chi(x) = 0$ for $x \in \R^m \without A$, and $0 < \varepsilon < \infty$.
+    Then $\chi \in \Lp 1(\LM^m) \cap \Lp 2(\LM^m)$, the function $\rho_\varepsilon * \chi$ is
+    defined on~$\R^m$, and the following four statements hold.
+    \begin{gather}
+        \label{eq:mollify:support}
+        \rho_\varepsilon * \chi \in \dspace{\R^m}{\R} \,, \quad
+        ( \rho_\varepsilon * \chi )(x) = 0
+        \quad \text{whenever $x \in \R^m$ and $A \cap \oball x\varepsilon = \varnothing$} \,.
+        \\
+        \label{eq:mollify:integral}
+        \textint{}{} \rho_\varepsilon * \chi \ud \LM^m = \textint{}{} \chi \ud \LM^m \,.
+        \\
+        \label{eq:mollify:contraction}
+        \Lpnorm{\LM^m}{p}{\rho_\varepsilon * \chi} \le \Lpnorm{\LM^m}{p}{\chi}
+        \quad \text{for $p \in \{ 1, 2 \}$} \,.
+        \\
+        \label{eq:mollify:convergence}
+        \lim_{\delta \to 0+} \Lpnorm{\LM^m}{2}{\rho_\delta * \chi - \chi} = 0 \,.
+    \end{gather}
+    Moreover, there exists a function~$\eta$ such that
+    \begin{equation}
+        \label{eq:mollify:cutoff}
+        \begin{gathered}
+            \eta \in \dspace{\R^m}{\R} \,, \quad
+            0 \le \eta(x) \le 1 \quad \text{for $x \in \R^m$} \,, \\
+            \eta(x) = 1 \quad \text{if $|x| \le 1$} \,, \quad
+            \eta(x) = 0 \quad \text{if $|x| \ge 2$} \,.
+        \end{gathered}
+    \end{equation}
+
+    The function $\rho_\varepsilon * \chi$ is of class~$\infty$ by~\cite[4.1.2]{Federer1969},
+    \rocq{compact_smooth_convolution_exists} and \rocq{compact_smooth_convolution_smooth}. If $x
+    \in \R^m$ and $A \cap \oball x\varepsilon = \varnothing$, then $\rho_\varepsilon(x-z)
+    \chi(z) = 0$ for $z \in \R^m$, because $\chi(z) = 0$ in case $z \in \oball x\varepsilon$ and
+    $\rho_\varepsilon(x-z) = 0$ otherwise. Hence $\spt ( \rho_\varepsilon * \chi )$ is contained
+    in the bounded closed set $\R^m \cap \{ x : \dist(x,A) \le \varepsilon \}$,
+    and~\eqref{eq:mollify:support} follows.
+
+    Suppose $\theta : \R^m \to \R$ is $\LM^m$ measurable and $\theta(z) \ge 0$ for $z \in
+    \R^m$. The function $[ \R^m \times \R^m \ni (x,z) \mapsto \rho_\varepsilon(x-z) \theta(z)
+    ]$ is non-negative and $\LM^m \times \LM^m$ measurable, because it is the product of a
+    continuous function and of the function $[ (x,z) \mapsto \theta(z) ]$, which is $\LM^m
+    \times \LM^m$ measurable by~\cite[2.6.2]{Federer1969}. Fubini's
+    theorem~\cite[2.6.2]{Federer1969}, \rocq{product_function_fubini}, applied to this
+    function, and the invariance of~$\LM^m$ under translations yield
+    \begin{equation}
+        \label{eq:mollify:fubini}
+        \textint{}{} \textint{}{} \rho_\varepsilon(x-z) \theta(z) \ud \LM^m z \ud \LM^m x
+        = \textint{}{} \theta(z) \textint{}{} \rho_\varepsilon(x-z) \ud \LM^m x \ud \LM^m z
+        = \textint{}{} \theta \ud \LM^m \,.
+    \end{equation}
+    By~\eqref{eq:mollify:fubini} with $\theta = |\chi|$, the function $[ (x,z) \mapsto
+    \rho_\varepsilon(x-z) \chi(z) ]$ is summable with respect to the product measure, and a
+    second application of~\cite[2.6.2]{Federer1969} to this function
+    gives~\eqref{eq:mollify:integral}. Since $| \rho_\varepsilon * \chi | \le \rho_\varepsilon *
+    |\chi|$, \eqref{eq:mollify:fubini} with $\theta = |\chi|$
+    implies~\eqref{eq:mollify:contraction} for $p = 1$. Since $\textint{}{}
+    \rho_\varepsilon(x-z) \ud \LM^m z = 1$ for $x \in \R^m$, H{\"o}lder's
+    inequality~\cite[2.4.14]{Federer1969} with both exponents equal to~$2$, applied to the
+    functions $[ z \mapsto \rho_\varepsilon(x-z)^{1/2} ]$ and $[ z \mapsto
+    \rho_\varepsilon(x-z)^{1/2} \chi(z) ]$, gives
+    \begin{displaymath}
+        ( \rho_\varepsilon * \chi )(x)^2
+        \le \textint{}{} \rho_\varepsilon(x-z) \chi(z)^2 \ud \LM^m z
+        \quad \text{for $x \in \R^m$} \,,
+    \end{displaymath}
+    and~\eqref{eq:mollify:fubini} with $\theta = \chi^2$ implies~\eqref{eq:mollify:contraction}
+    for $p = 2$. This is the argument of~\cite[(7.15)]{Gilbarg2001}; in the folder
+    \file{GT2001}, \eqref{eq:mollify:contraction} is part of
+    \rocq{gt_7_13_smooth_lone_regularisation} of \file{MollificationLoneRegularisation.v} for $p
+    = 1$ and of \rocq{gt_7_13_smooth_lp_regularisation} of \file{MollificationLpRegularization.v}
+    for $p = 2$. Statement~\eqref{eq:mollify:convergence} is~\cite[Lemma~7.2]{Gilbarg2001} with
+    $\Omega = \R^m$ and $p = 2$, formalised as \rocq{gt_7_2_mollification_lp_converges} of
+    \file{MollificationLpConvergence.v}.
+
+    To prove~\eqref{eq:mollify:cutoff}, we apply the preceding statements with $A = \cball
+    0{3/2}$, with $\chi$ equal to the characteristic function of~$A$, and with $\varepsilon =
+    1/2$, and we set $\eta = \rho_{1/2} * \chi$. Then $\eta \in \dspace{\R^m}{\R}$
+    by~\eqref{eq:mollify:support}, and $0 \le \eta(x) \le \textint{}{} \rho_{1/2}(x-z) \ud
+    \LM^m z = 1$ for $x \in \R^m$. If $|x| \le 1$, then $\oball x{1/2} \subseteq \cball
+    0{3/2}$, hence $\rho_{1/2}(x-z) \chi(z) = \rho_{1/2}(x-z)$ for $z \in \R^m$ and $\eta(x) =
+    1$. If $|x| \ge 2$, then $\cball 0{3/2} \cap \oball x{1/2} = \varnothing$ and $\eta(x) = 0$
+    by~\eqref{eq:mollify:support}.
+\end{miniremark}
+
+\begin{lemma}[an integral over the complement of a ball]
+    \label{lem:shell}
+    If $a \in \R^m$ and $0 < s < \infty$, then
+    \begin{displaymath}
+        \textint{\R^m \without \oball as}{} |x-a|^{-m-1} \ud \LM^m x
+        \le 2^{m+1} \unitmeasure m s^{-1} \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Define
+    \begin{displaymath}
+        A_n = \oball a{2^n s} \without \oball a{2^{n-1} s}
+        \quad \text{for $n \in \natp$} \,.
+    \end{displaymath}
+    Since $2^n s \to \infty$ as $n \to \infty$,
+    \begin{equation}
+        \label{eq:shell:cover}
+        \R^m \without \oball as = \tbcup \{ A_n : n \in \natp \} \,.
+    \end{equation}
+    If $n \in \natp$ and $x \in A_n$, then $|x-a| \ge 2^{n-1} s$. Moreover, $\LM^m(A_n) \le
+    \LM^m ( \oball a{2^n s} ) = \unitmeasure m 2^{nm} s^m$
+    by~\ref{mr:notation}\eqref{eq:notation:ball}. Hence
+    \begin{equation}
+        \label{eq:shell:piece}
+        \textint{A_n}{} |x-a|^{-m-1} \ud \LM^m x
+        \le ( 2^{n-1} s )^{-m-1} \unitmeasure m 2^{nm} s^m
+        = 2^{m+1-n} \unitmeasure m s^{-1}
+        \quad \text{for $n \in \natp$} \,.
+    \end{equation}
+    The sets~$A_n$ are $\LM^m$ measurable. Combining~\eqref{eq:shell:cover},
+    \cite[2.4.8]{Federer1969}, \rocq{measure_countable_nonnegative_sum_integral},
+    and~\eqref{eq:shell:piece}, we obtain
+    \begin{align*}
+        \textint{\R^m \without \oball as}{} |x-a|^{-m-1} \ud \LM^m x
+        & \le \textsum{n=1}{\infty} \textint{A_n}{} |x-a|^{-m-1} \ud \LM^m x \\
+        & \le \textsum{n=1}{\infty} 2^{m+1-n} \unitmeasure m s^{-1}
+        = 2^{m+1} \unitmeasure m s^{-1} \,. \qedhere
+    \end{align*}
+\end{proof}
+
+\section{The decomposition into cubes}
+\label{sec:cubes}
+
+\begin{miniremark}
+    \label{mr:cubes:summary}
+    This section contains~\cite[Chapter~I, Lemma~1]{Calderon1952} for $p = 1$ and the
+    decomposition of a summable function that~\cite[Chapter~I, Lemma~2]{Calderon1952} derives
+    from it. Lemma~\ref{lem:cz1} is obtained from~\ref{mr:giusti}. As
+    in the proof of~\cite[Chapter~I, Lemma~1]{Calderon1952}, the space~$\R^m$ is covered by a
+    disjointed family of cubes whose
+    common side is so large that the mean of the function over each cube does not exceed the
+    level~$t$; then~\ref{mr:giusti} is applied to each of these cubes.
+    Lemma~\ref{lem:split} defines the functions $h$ and~$g_Q$ and records their properties.
+\end{miniremark}
+
+\begin{lemma}[cube decomposition]
+    \label{lem:cz1}
+    Suppose $f \in \Lp 1(\LM^m)$, $f(x) \ge 0$ for $x \in \R^m$, and $0 < t < \infty$.
+
+    Then there exists a countable disjointed family~$G$ of dyadic cubes such that
+    \begin{gather}
+        \label{eq:cz1:mean}
+        t \LM^m(Q) < \textint{Q}{} f \ud \LM^m \le 2^m t \LM^m(Q)
+        \quad \text{for $Q \in G$} \,,
+        \\
+        \label{eq:cz1:ae}
+        f(x) \le t
+        \quad \text{for $\LM^m$ almost all $x \in \R^m \without \tbcup G$} \,,
+        \\
+        \label{eq:cz1:measure}
+        \LM^m ( \tbcup G ) = \textsum{Q \in G}{} \LM^m(Q)
+        \le t^{-1} \textint{\tbcup G}{} f \ud \LM^m
+        \le t^{-1} \textint{}{} f \ud \LM^m \,.
+    \end{gather}
+\end{lemma}
+
+\begin{proof}
+    Choose $N \in \natp$ with $2^{Nm} t \ge \textint{}{} f \ud \LM^m$ and set $s = 2^N$. For
+    $\nu \in \Z^m$ let $P_\nu$ be the cube with
+    \begin{displaymath}
+        \vertex{P_\nu} = s \nu \quad \text{and} \quad \side{P_\nu} = s \,.
+    \end{displaymath}
+    If $x \in \R^m$ and $\nu \in \Z^m$, then $x \in P_\nu$ if and only if $\nu \bullet e_i \le
+    s^{-1} ( x \bullet e_i ) < \nu \bullet e_i + 1$ for $i \in \{ 1, \ldots, m \}$. Since for
+    every real number~$y$ there exists exactly one integer~$k$ with $k \le y < k+1$, each $x \in
+    \R^m$ belongs to~$P_\nu$ for exactly one $\nu \in \Z^m$. Hence
+    \begin{equation}
+        \label{eq:cz1:mesh}
+        \tbcup \{ P_\nu : \nu \in \Z^m \} = \R^m \,, \quad
+        P_\nu \cap P_\mu = \varnothing
+        \quad \text{whenever $\nu, \mu \in \Z^m$ and $\nu \ne \mu$} \,.
+    \end{equation}
+    By~\ref{mr:cubes}\eqref{eq:cubes:volume} and the choice of~$N$,
+    \begin{displaymath}
+        \textint{P_\nu}{} f \ud \LM^m \le \textint{}{} f \ud \LM^m \le 2^{Nm} t = t
+        \LM^m(P_\nu)
+        \quad \text{for $\nu \in \Z^m$} \,.
+    \end{displaymath}
+    Therefore~\ref{mr:giusti} applies with $Q_0 = P_\nu$ and $g = f$. For each $\nu \in \Z^m$
+    we choose a countable disjointed family~$G_\nu$ of cubes
+    satisfying~\ref{mr:giusti}\eqref{eq:giusti:dyadic}, \ref{mr:giusti}\eqref{eq:giusti:mean}
+    and~\ref{mr:giusti}\eqref{eq:giusti:ae} with $Q_0 = P_\nu$ and $g = f$, and we define
+    \begin{displaymath}
+        G = \tbcup \{ G_\nu : \nu \in \Z^m \} \,.
+    \end{displaymath}
+    The set~$\Z^m$ is countable, because the function $[ \Z^m \ni \nu \mapsto ( \nu \bullet
+    e_1, \ldots, \nu \bullet e_m ) ]$ is univalent and the set of all sequences of $m$ integers
+    is countable. Hence the family~$G$ is countable, because each~$G_\nu$ is countable.
+
+    Suppose $\nu \in \Z^m$, $Q \in G_\nu$, and $k$ is a non-negative integer associated with~$Q$
+    in~\ref{mr:giusti}\eqref{eq:giusti:dyadic}. Then $\side Q = 2^{N-k}$ and
+    \begin{displaymath}
+        2^{k-N} \vertex Q = 2^k \nu + 2^k s^{-1} ( \vertex Q - \vertex{P_\nu} ) \in \Z^m \,.
+    \end{displaymath}
+    Thus every member of~$G$ is a dyadic cube.
+
+    Suppose $Q, Q' \in G$ and $Q \ne Q'$. Choose $\nu, \mu \in \Z^m$ with $Q \in G_\nu$ and $Q'
+    \in G_\mu$. If $\nu = \mu$, then $Q \cap Q' = \varnothing$, because $G_\nu$ is disjointed.
+    If $\nu \ne \mu$, then $Q \cap Q' \subseteq P_\nu \cap P_\mu = \varnothing$
+    by~\ref{mr:giusti}\eqref{eq:giusti:dyadic} and~\eqref{eq:cz1:mesh}. Thus $G$ is disjointed.
+
+    Statement~\eqref{eq:cz1:mean} is~\ref{mr:giusti}\eqref{eq:giusti:mean}. Since every member
+    of~$G_\nu$ is contained in~$P_\nu$, \eqref{eq:cz1:mesh} implies
+    \begin{displaymath}
+        ( \R^m \without \tbcup G ) \cap \{ x : f(x) > t \}
+        = \tbcup \bigl \{ ( P_\nu \without \tbcup G_\nu ) \cap \{ x : f(x) > t \} : \nu \in
+        \Z^m \bigr \} \,.
+    \end{displaymath}
+    By~\ref{mr:giusti}\eqref{eq:giusti:ae}, the right-hand side is the union of a countable
+    family of sets of $\LM^m$ measure zero; this proves~\eqref{eq:cz1:ae}. Finally, the members
+    of~$G$ are $\LM^m$ measurable, $G$ is countable and disjointed, and $f \ge 0$. Hence
+    \cite[2.1.3]{Federer1969}, \eqref{eq:cz1:mean} and~\cite[2.4.8]{Federer1969} yield
+    \begin{displaymath}
+        \LM^m ( \tbcup G ) = \textsum{Q \in G}{} \LM^m(Q)
+        \le t^{-1} \textsum{Q \in G}{} \textint{Q}{} f \ud \LM^m
+        = t^{-1} \textint{\tbcup G}{} f \ud \LM^m
+        \le t^{-1} \textint{}{} f \ud \LM^m \,. \qedhere
+    \end{displaymath}
+\end{proof}
+
+\begin{remark*}
+    The statement of~\cite[Chapter~I, Lemma~1]{Calderon1952} concerns $f \in \Lp p(\LM^m)$ with
+    $p \ge 1$, the level is denoted by~$y$, and the cubes are non-overlapping. The cubes
+    selected there have mean at least~$y$, and the conclusion reads $y \le \LM^m(I_k)^{-1}
+    \textint{I_k}{} f \ud \LM^m \le 2^m y$; the strict inequality in~\eqref{eq:cz1:mean} comes
+    from~\ref{mr:giusti}\eqref{eq:giusti:mean} and implies it.
+    Inequality~\eqref{eq:cz1:measure} replaces the estimate of $\LM^m ( \tbcup G )$ by the
+    function~$\beta^f$ of~\cite[p.~91]{Calderon1952}, which is defined through the
+    non-increasing
+    rearrangement of~$f$; this function and the two-sided estimate of the mean of~$f$ over
+    $\tbcup G$ are omitted. The following parts of the proof are not contained in the folder
+    \file{Giusti2003} and are to be formalised anew: the family~$\{ P_\nu : \nu \in \Z^m \}$
+    with~\eqref{eq:cz1:mesh}, the passage from the families~$G_\nu$ to~$G$, the dyadic form of
+    the cubes, and~\eqref{eq:cz1:measure}.
+\end{remark*}
+
+\begin{lemma}[decomposition of a summable function]
+    \label{lem:split}
+    Suppose $f \in \Lp 1(\LM^m)$ and $0 < t < \infty$.
+
+    Then there exists a countable disjointed family~$G$ of dyadic cubes such that the functions
+    $h : \R^m \to \R$ and $g_Q : \R^m \to \R$ corresponding to $Q \in G$ which are defined by
+    \begin{gather}
+        \label{eq:split:h}
+        h(x) = \LM^m(Q)^{-1} \textint{Q}{} f \ud \LM^m
+        \quad \text{if $x \in Q \in G$} \,, \quad
+        h(x) = f(x)
+        \quad \text{if $x \in \R^m \without \tbcup G$} \,,
+        \\
+        \label{eq:split:g}
+        g_Q(x) = f(x) - h(x)
+        \quad \text{if $x \in Q$} \,, \quad
+        g_Q(x) = 0
+        \quad \text{if $x \in \R^m \without Q$}
+    \end{gather}
+    are $\LM^m$ measurable and satisfy
+    \begin{gather}
+        \label{eq:split:mean}
+        t \LM^m(Q) < \textint{Q}{} |f| \ud \LM^m \le 2^m t \LM^m(Q)
+        \quad \text{for $Q \in G$} \,,
+        \\
+        \label{eq:split:measure}
+        \textsum{Q \in G}{} \LM^m(Q) \le t^{-1} \textint{}{} |f| \ud \LM^m \,,
+        \\
+        \label{eq:split:bound}
+        |h(x)| \le 2^m t
+        \quad \text{for $\LM^m$ almost all $x \in \R^m$} \,,
+        \\
+        \label{eq:split:hL1}
+        \textint{}{} |h| \ud \LM^m \le \textint{}{} |f| \ud \LM^m \,, \quad
+        \textint{}{} h^2 \ud \LM^m \le 2^m t \textint{}{} |f| \ud \LM^m \,,
+        \\
+        \label{eq:split:gQ}
+        \textint{}{} g_Q \ud \LM^m = 0 \quad \text{and} \quad
+        \textint{}{} |g_Q| \ud \LM^m \le 2 \textint{Q}{} |f| \ud \LM^m
+        \quad \text{for $Q \in G$} \,,
+        \\
+        \label{eq:split:sum}
+        f(x) = h(x) + \textsum{Q \in G}{} g_Q(x)
+        \quad \text{for $x \in \R^m$} \,,
+    \end{gather}
+    where at most one summand of the sum in~\eqref{eq:split:sum} is different from zero.
+\end{lemma}
+
+\begin{proof}
+    The function $[ x \mapsto |f(x)| ]$ belongs to~$\Lp 1(\LM^m)$ and is non-negative. We
+    apply~\ref{lem:cz1} to this function and to~$t$ and obtain a countable disjointed
+    family~$G$ of dyadic cubes such that \ref{lem:cz1}\eqref{eq:cz1:mean},
+    \ref{lem:cz1}\eqref{eq:cz1:ae} and~\ref{lem:cz1}\eqref{eq:cz1:measure} hold with $f$
+    replaced by~$|f|$. Since $G$ is disjointed, \eqref{eq:split:h} and~\eqref{eq:split:g} define
+    functions $h$ and~$g_Q$ on~$\R^m$. The function~$h$ agrees with~$f$ on the $\LM^m$
+    measurable set $\R^m \without \tbcup G$ and is constant on each of the countably many $\LM^m$
+    measurable sets $Q \in G$; hence $h$ and the functions~$g_Q$ are $\LM^m$ measurable.
+
+    Statements \eqref{eq:split:mean} and~\eqref{eq:split:measure}
+    are~\ref{lem:cz1}\eqref{eq:cz1:mean} and~\ref{lem:cz1}\eqref{eq:cz1:measure} for~$|f|$. If
+    $x \in Q \in G$, then
+    \begin{equation}
+        \label{eq:split:hQ}
+        |h(x)| \le \LM^m(Q)^{-1} \textint{Q}{} |f| \ud \LM^m \le 2^m t
+    \end{equation}
+    by~\eqref{eq:split:h} and~\eqref{eq:split:mean}. For $\LM^m$ almost all $x \in \R^m \without
+    \tbcup G$ we have $|h(x)| = |f(x)| \le t \le 2^m t$ by~\eqref{eq:split:h}
+    and~\ref{lem:cz1}\eqref{eq:cz1:ae}. This proves~\eqref{eq:split:bound}.
+
+    By~\eqref{eq:split:h}, $\textint{Q}{} |h| \ud \LM^m = | \textint{Q}{} f \ud \LM^m | \le
+    \textint{Q}{} |f| \ud \LM^m$ for $Q \in G$. Hence, by~\cite[2.4.8]{Federer1969},
+    \begin{align*}
+        \textint{}{} |h| \ud \LM^m
+        & = \textint{\R^m \without \tbcup G}{} |f| \ud \LM^m + \textsum{Q \in G}{}
+        \textint{Q}{} |h| \ud \LM^m \\
+        & \le \textint{\R^m \without \tbcup G}{} |f| \ud \LM^m + \textsum{Q \in G}{}
+        \textint{Q}{} |f| \ud \LM^m
+        = \textint{}{} |f| \ud \LM^m \,.
+    \end{align*}
+    Since $h(x)^2 \le 2^m t |h(x)|$ for $\LM^m$ almost all $x \in \R^m$
+    by~\eqref{eq:split:bound}, the second inequality of~\eqref{eq:split:hL1} follows from the
+    first.
+
+    Suppose $Q \in G$. By~\eqref{eq:split:g}, \eqref{eq:split:h} and the first inequality
+    of~\eqref{eq:split:hQ},
+    \begin{gather*}
+        \textint{}{} g_Q \ud \LM^m
+        = \textint{Q}{} f \ud \LM^m - \LM^m(Q) \LM^m(Q)^{-1} \textint{Q}{} f \ud \LM^m = 0 \,,
+        \\
+        \textint{}{} |g_Q| \ud \LM^m
+        \le \textint{Q}{} |f| \ud \LM^m + \textint{Q}{} |h| \ud \LM^m
+        \le 2 \textint{Q}{} |f| \ud \LM^m \,.
+    \end{gather*}
+    This proves~\eqref{eq:split:gQ}.
+
+    If $x \in \R^m \without \tbcup G$, then $g_Q(x) = 0$ for $Q \in G$ and $h(x) = f(x)$. If $x
+    \in Q \in G$, then $g_Q(x) = f(x) - h(x)$, and $g_P(x) = 0$ whenever $Q \ne P \in G$,
+    because $x \notin P$. This proves~\eqref{eq:split:sum} and the assertion on the summands.
+\end{proof}
+
+\section{The fundamental solution of the Laplace operator}
+\label{sec:potential}
+
+\begin{miniremark}
+    \label{mr:potential:summary}
+    This section defines the fundamental solution~$\Phi$ of the Laplace operator on~$\R^m$ and
+    computes its differentials up to order three~\ref{lem:Phi}. For $f \in \dspace{\R^m}{\R}$ it
+    records that $\Phi * f$ is of class~$\infty$ with $\Lap ( \Phi * f ) = f$,
+    \ref{lem:potential}, represents the partial derivatives of $\Phi * f$ outside the support
+    of~$f$ by integrals, \ref{lem:off}, estimates them far from the support, \ref{lem:decay}, and
+    proves the identity~\ref{lem:energy} for the second partial derivatives. All dimensions $m
+    \ge 1$ are treated together; \ref{rem:Phi} describes the cases $m = 1$ and $m = 2$.
+\end{miniremark}
+
+\begin{definition}[fundamental solution]
+    \label{def:Phi}
+    The function $\Phi : \R^m \without \{ 0 \} \to \R$ is defined by
+    \begin{gather*}
+        \Phi(x) = ( m \unitmeasure m )^{-1} (2-m)^{-1} |x|^{2-m}
+        \quad \text{in case $m \ne 2$} \,, \\
+        \Phi(x) = ( m \unitmeasure m )^{-1} \log |x|
+        \quad \text{in case $m = 2$}
+    \end{gather*}
+    whenever $x \in \R^m \without \{ 0 \}$.
+\end{definition}
+
+\begin{remark}
+    \label{rem:Phi}
+    If $m \ge 2$, then $\Phi$ is the function~$\Gamma$ of~\cite[(4.1)]{Gilbarg2001}, where
+    $\omega_m$ denotes~$\unitmeasure m$. If $m = 1$, then $\unitmeasure 1 = 2$
+    by~\cite[2.7.16]{Federer1969}, \rocq{euclidean_unit_ball_volume1}, hence $\Phi(x) = |x|/2$
+    for $x \in \R \without \{ 0 \}$; in this case $\uD^2 \Phi(x) = 0$ for $x \in \R \without \{ 0
+    \}$ by~\ref{lem:Phi}\eqref{eq:Phi:D2}, $D_1 D_1 ( \Phi * f ) = f$ for $f \in
+    \dspace{\R}{\R}$ by~\ref{lem:potential}\eqref{eq:potential:laplace}, and the assertions
+    of~\ref{lem:energy}, \ref{lem:cancel} and~\ref{thm:weak} are valid with the same proofs. If
+    $m = 2$, then $\Phi$ is not positively homogeneous. It is essentially homogeneous of
+    degree~$0$ in the sense of~\cite[5.2.7]{Federer1969}, and its differentials of order one,
+    two and three are given by the same formulae \ref{lem:Phi}\eqref{eq:Phi:D1},
+    \ref{lem:Phi}\eqref{eq:Phi:D2} and~\ref{lem:Phi}\eqref{eq:Phi:D3} as in case $m \ne 2$.
+    This is the reason why all later arguments use~$\Phi$ only through these formulae and
+    through~\ref{lem:potential}.
+\end{remark}
+
+\begin{lemma}[differentials of the fundamental solution]
+    \label{lem:Phi}
+    The function~$\Phi$ is of class~$\infty$. If $x \in \R^m \without \{ 0 \}$ and $u, v, w \in
+    \R^m$, then
+    \begin{gather}
+        \label{eq:Phi:D1}
+        \uD \Phi(x)(u) = ( m \unitmeasure m )^{-1} |x|^{-m} ( x \bullet u ) \,,
+        \\
+        \label{eq:Phi:D2}
+        \uD^2 \Phi(x)(u,v)
+        = ( m \unitmeasure m )^{-1} \bigl( |x|^{-m} ( u \bullet v ) - m |x|^{-m-2} ( x \bullet u
+        ) ( x \bullet v ) \bigr) \,,
+        \\
+        \label{eq:Phi:D3}
+        \begin{aligned}
+            \uD^3 \Phi(x)(u,v,w)
+            & = (m+2) \unitmeasure{m}^{-1} |x|^{-m-4} ( x \bullet u ) ( x \bullet v ) ( x
+            \bullet w ) \\
+            & \quad - \unitmeasure{m}^{-1} |x|^{-m-2} \bigl( ( x \bullet u ) ( v \bullet w ) + (
+            x \bullet v ) ( u \bullet w ) + ( x \bullet w ) ( u \bullet v ) \bigr) \,,
+        \end{aligned}
+        \\
+        \label{eq:Phi:D1bound}
+        | \uD \Phi(x)(u) | \le ( m \unitmeasure m )^{-1} |x|^{1-m} |u| \,,
+        \\
+        \label{eq:Phi:D2bound}
+        | \uD^2 \Phi(x)(u,v) | \le (m+1) ( m \unitmeasure m )^{-1} |x|^{-m} |u| \, |v| \,,
+        \\
+        \label{eq:Phi:D3bound}
+        | \uD^3 \Phi(x)(u,v,w) | \le (m+5) \unitmeasure{m}^{-1} |x|^{-m-1} |u| \, |v| \, |w| \,.
+    \end{gather}
+\end{lemma}
+
+\begin{proof}
+    Set $V = \R^m \without \{ 0 \}$. For $\lambda \in \R$ the functions $[ V \ni x \mapsto
+    |x|^\lambda ]$ and $[ V \ni x \mapsto \log |x| ]$ are of class~$\infty$, and
+    \begin{equation}
+        \label{eq:Phi:radial}
+        \uD ( [ V \ni y \mapsto |y|^\lambda ] ) (x)(u) = \lambda |x|^{\lambda-2} ( x \bullet u )
+        \,, \quad
+        \uD ( [ V \ni y \mapsto \log |y| ] ) (x)(u) = |x|^{-2} ( x \bullet u )
+    \end{equation}
+    for $x \in V$ and $u \in \R^m$. This follows from $|y|^\lambda = ( y \bullet y
+    )^{\lambda/2}$ and $\log |y| = \log ( y \bullet y ) / 2$ by the rules
+    of~\cite[3.1.1(2), 3.1.1(4), 3.1.11]{Federer1969}; these functions occur
+    in~\cite[5.2.10]{Federer1969}, and in the library the assertions are
+    \rocq{federer_5_2_10_power_smooth}, \rocq{federer_5_2_10_log_smooth} of
+    \file{LaplacianRadialPower.v} and \rocq{radial_power_partial}, \rocq{radial_log_partial} of
+    \file{LaplacianKernelHomogeneity.v}. Hence $\Phi$ is of class~$\infty$,
+    and~\eqref{eq:Phi:D1} follows from~\ref{def:Phi} and~\eqref{eq:Phi:radial}, with $\lambda =
+    2-m$ in case $m \ne 2$.
+
+    Fix $u, v, w \in \R^m$. The differential at~$x$ of the function $[ V \ni y \mapsto y
+    \bullet u ]$ maps $v$ onto $v \bullet u$ by~\cite[3.1.1(3)]{Federer1969}, and the
+    differential at~$x$ of $[ V \ni y \mapsto |y|^{-m} ]$ maps $v$ onto $-m |x|^{-m-2} ( x
+    \bullet v )$ by~\eqref{eq:Phi:radial}. Differentiating~\eqref{eq:Phi:D1} by the rule for
+    products~\cite[3.1.1(2), 3.1.1(4)]{Federer1969}, we obtain~\eqref{eq:Phi:D2}. In the same way,
+    \eqref{eq:Phi:radial} with $\lambda = -m$ and $\lambda = -m-2$ shows that the differentials
+    at~$x$ of the functions
+    \begin{displaymath}
+        [ V \ni y \mapsto |y|^{-m} ( u \bullet v ) ]
+        \quad \text{and} \quad
+        [ V \ni y \mapsto - m |y|^{-m-2} ( y \bullet u ) ( y \bullet v ) ]
+    \end{displaymath}
+    map $w$ onto
+    \begin{gather*}
+        - m |x|^{-m-2} ( x \bullet w ) ( u \bullet v )
+        \quad \text{and} \\
+        m (m+2) |x|^{-m-4} ( x \bullet w ) ( x \bullet u ) ( x \bullet v )
+        - m |x|^{-m-2} \bigl( ( w \bullet u ) ( x \bullet v ) + ( x \bullet u ) ( w \bullet v )
+        \bigr) \,,
+    \end{gather*}
+    respectively. Adding these two values, multiplying the sum by $( m \unitmeasure m )^{-1}$,
+    and using~\eqref{eq:Phi:D2}, we obtain~\eqref{eq:Phi:D3}.
+
+    Since $| y \bullet z | \le |y| \, |z|$ for $y, z \in \R^m$
+    by~\cite[1.7.1]{Federer1969}, \eqref{eq:Phi:D1} implies~\eqref{eq:Phi:D1bound},
+    \eqref{eq:Phi:D2} implies~\eqref{eq:Phi:D2bound}, and~\eqref{eq:Phi:D3} implies
+    \begin{displaymath}
+        | \uD^3 \Phi(x)(u,v,w) |
+        \le \unitmeasure{m}^{-1} \bigl( (m+2) + 3 \bigr) |x|^{-m-1} |u| \, |v| \, |w| \,,
+    \end{displaymath}
+    which is~\eqref{eq:Phi:D3bound}.
+\end{proof}
+
+\begin{lemma}[the potential]
+    \label{lem:potential}
+    Suppose $f \in \dspace{\R^m}{\R}$.
+
+    Then $( \Phi * f )(x)$ is defined for $x \in \R^m$, the function $\Phi * f$ is of
+    class~$\infty$, and
+    \begin{gather}
+        \label{eq:potential:derivative}
+        D_i ( \Phi * f ) = \Phi * D_i f
+        \quad \text{for $i \in \{ 1, \ldots, m \}$} \,,
+        \\
+        \label{eq:potential:laplace}
+        \Lap ( \Phi * f ) = f \,.
+    \end{gather}
+    Moreover, $\Phi * ( f + \lambda g ) = \Phi * f + \lambda ( \Phi * g )$ whenever $g \in
+    \dspace{\R^m}{\R}$ and $\lambda \in \R$.
+\end{lemma}
+
+\begin{proof}
+    By~\ref{lem:Phi}, $\Phi$ is of class~$\infty$. We verify that
+    \begin{displaymath}
+        \Phi(x) = \log ( |x| ) P(x) + Q(x)
+        \quad \text{for $x \in \R^m \without \{ 0 \}$}
+    \end{displaymath}
+    with functions $P$ and~$Q$ as in~\cite[5.2.7]{Federer1969}. In case $m \ne 2$ we take $P =
+    0$ and $Q = \Phi$, and we have $\Phi(sx) = s^{2-m} \Phi(x)$ for $x \in \R^m \without \{ 0
+    \}$ and $0 < s < \infty$. In case $m = 2$ we take for~$P$ the constant polynomial function
+    on~$\R^m$ with value $( m \unitmeasure m )^{-1}$, which is homogeneous of degree~$0$, and
+    $Q(x) = 0$ for $x \in \R^m \without \{ 0 \}$. Hence $\Phi$
+    is essentially homogeneous of degree $2-m$ in the sense of~\cite[5.2.7]{Federer1969}; in
+    the library the corresponding assertions for the functions $[ y \mapsto |y|^{2-m} ]$ and
+    $[ y \mapsto \log |y| ]$ are \rocq{radial_power_essential} and
+    \rocq{radial_log_essential}. Since
+    $2 - m > -m$, the function~$\Phi$ is $\LM^m$ summable over every bounded subset of~$\R^m$
+    by~\cite[5.2.7]{Federer1969}, \rocq{essential_kernel_compact_norm_integral}. The function~$f$
+    is bounded, $\LM^m$ measurable, has compact support, and is of class~$k$ for every $k \in
+    \natp$. Therefore~\cite[5.2.7]{Federer1969} yields that $( \Phi * f )(x)$ is defined for $x
+    \in \R^m$, that $\Phi * f$ is of class~$k$ for every $k \in \natp$, and
+    that~\eqref{eq:potential:derivative} holds; in the library these are
+    \rocq{bilinear_kernel_convolution_exists} of \file{EssentialKernelConvolutionExistence.v}
+    and \rocq{essential_kernel_convolution_input_derivatives} of
+    \file{EssentialKernelDifferentiation.v}. The last assertion of the lemma follows from the
+    linearity of the integral~\cite[2.4.4]{Federer1969}.
+
+    The function~$f$ is of class~$1$ with compact support. Hence $M = \sup \{ | \uD f(x)(u) | :
+    x \in \R^m, u \in \R^m, |u| \le 1 \} < \infty$ and $| f(x) - f(z) | \le M |x-z|$ for $x, z
+    \in \R^m$ by~\cite[2.2.7]{Federer1969}, \rocq{convex_lipschitz_limsup_criterion}. If $0 < \delta < 1$ and $S =
+    \sup \{ |f(x)| : x \in \R^m \}$, then also $| f(x) - f(z) | \le ( M + 2S ) |x-z|^\delta$ for
+    $x, z \in \R^m$, because $|x-z| \le |x-z|^\delta$ in case $|x-z| \le 1$, and $| f(x) - f(z)
+    | \le 2S \le 2S |x-z|^\delta$ in case $|x-z| > 1$. Thus $f$ satisfies a H{\"o}lder
+    condition with every exponent~$\delta$ such that $0 < \delta \le 1$, and $\spt f$ is
+    compact. Therefore \cite[5.2.10]{Federer1969} yields
+    \begin{gather*}
+        \Lap \bigl( [ y \mapsto |y|^{2-m} ] * f \bigr) = (2-m) \HM^{m-1} ( \sphere{m-1} ) f \,,
+        \\
+        \Lap \bigl( [ y \mapsto \log |y| ] * f \bigr) = \HM^1 ( \sphere 1 ) f
+        \quad \text{in case $m = 2$} \,,
+    \end{gather*}
+    where $\sphere{m-1} = \R^m \cap \{ y : |y| = 1 \}$; in the library these are
+    \rocq{federer_5_2_10_convolution} and \rocq{federer_5_2_10_log_convolution} of
+    \file{LaplacianConvolutionPower.v}. Since $\HM^{m-1} ( \sphere{m-1} ) = m \unitmeasure m$
+    by~\cite[3.2.13]{Federer1969}, \rocq{sphere_massE}, and since the convolution with~$f$ and
+    the operator~$\Lap$ commute with the multiplication by a real number, \ref{def:Phi}
+    implies~\eqref{eq:potential:laplace} in both cases.
+\end{proof}
+
+\begin{lemma}[partial derivatives of the potential outside the support]
+    \label{lem:off}
+    Suppose $\psi \in \dspace{\R^m}{\R}$, $x \in \R^m \without \spt \psi$, and $i, j \in \{ 1,
+    \ldots, m \}$.
+
+    Then
+    \begin{gather}
+        \label{eq:off:first}
+        D_i ( \Phi * \psi )(x) = \textint{}{} D_i \Phi(x-z) \psi(z) \ud \LM^m z \,,
+        \\
+        \label{eq:off:second}
+        D_i D_j ( \Phi * \psi )(x) = \textint{}{} D_i D_j \Phi(x-z) \psi(z) \ud \LM^m z \,.
+    \end{gather}
+\end{lemma}
+
+\begin{proof}
+    Set $U = \R^m \without \{ x \}$ and define $b : U \to \R$ by $b(z) = \Phi(x-z)$ for $z \in
+    U$. The set~$U$ is open, and $\spt \psi$ is a compact subset of~$U$. By~\ref{lem:Phi}
+    and~\cite[3.1.1(2), 3.1.1(3)]{Federer1969}, the function~$b$ is of class~$\infty$ and
+    \begin{equation}
+        \label{eq:off:b}
+        D_i b(z) = - D_i \Phi(x-z) \,, \quad
+        D_j D_i b(z) = D_j D_i \Phi(x-z) = D_i D_j \Phi(x-z)
+        \quad \text{for $z \in U$} \,;
+    \end{equation}
+    the last equation holds because $\uD^2 \Phi(x-z)$ is symmetric. Since $\LM^m ( \{ x \} ) =
+    0$,
+    \begin{equation}
+        \label{eq:off:conv}
+        ( \Phi * \theta )(x) = \textint{U}{} b \, \theta \ud \LM^m
+        \quad \text{for $\theta \in \dspace{\R^m}{\R}$} \,.
+    \end{equation}
+    By~\ref{lem:potential}\eqref{eq:potential:derivative}, \eqref{eq:off:conv} with $\theta =
+    D_i \psi$, \ref{mr:parts}\eqref{eq:parts}, and~\eqref{eq:off:b},
+    \begin{displaymath}
+        D_i ( \Phi * \psi )(x) = ( \Phi * D_i \psi )(x)
+        = \textint{U}{} b \, D_i \psi \ud \LM^m
+        = - \textint{U}{} \psi \, D_i b \ud \LM^m
+        = \textint{}{} D_i \Phi(x-z) \psi(z) \ud \LM^m z \,.
+    \end{displaymath}
+    This proves~\eqref{eq:off:first}. Since $D_j \psi \in \dspace{\R^m}{\R}$, two applications
+    of~\ref{lem:potential}\eqref{eq:potential:derivative} give $D_i D_j ( \Phi * \psi ) = D_i (
+    \Phi * D_j \psi ) = \Phi * D_i D_j \psi$. The supports of $D_j \psi$ and~$\psi$ are compact
+    subsets of~$U$. We apply~\eqref{eq:off:conv} with $\theta = D_i D_j \psi$,
+    then~\ref{mr:parts}\eqref{eq:parts} to $b$, $D_j \psi$ and~$i$,
+    then~\ref{mr:parts}\eqref{eq:parts} to $D_i b$, $\psi$ and~$j$, and
+    finally~\eqref{eq:off:b}:
+    \begin{align*}
+        D_i D_j ( \Phi * \psi )(x)
+        & = \textint{U}{} b \, D_i D_j \psi \ud \LM^m
+        = - \textint{U}{} D_j \psi \, D_i b \ud \LM^m \\
+        & = \textint{U}{} \psi \, D_j D_i b \ud \LM^m
+        = \textint{}{} D_i D_j \Phi(x-z) \psi(z) \ud \LM^m z \,.
+    \end{align*}
+    This proves~\eqref{eq:off:second}.
+\end{proof}
+
+\begin{lemma}[decay of the partial derivatives of the potential]
+    \label{lem:decay}
+    Suppose $f \in \dspace{\R^m}{\R}$, $0 < r < \infty$, $\spt f \subseteq \cball 0r$, $x \in
+    \R^m$, $|x| \ge 2r$, and $i, j \in \{ 1, \ldots, m \}$.
+
+    Then
+    \begin{gather}
+        \label{eq:decay:first}
+        | D_i ( \Phi * f )(x) |
+        \le 2^{m-1} ( m \unitmeasure m )^{-1} |x|^{1-m} \textint{}{} |f| \ud \LM^m \,,
+        \\
+        \label{eq:decay:second}
+        | D_i D_j ( \Phi * f )(x) |
+        \le (m+1) 2^m ( m \unitmeasure m )^{-1} |x|^{-m} \textint{}{} |f| \ud \LM^m \,.
+    \end{gather}
+\end{lemma}
+
+\begin{proof}
+    Since $|x| \ge 2r > r$, we have $x \in \R^m \without \spt f$. If $z \in \spt f$, then $|z|
+    \le r \le |x|/2$, hence $|x-z| \ge |x|/2 > 0$, and \ref{lem:Phi}\eqref{eq:Phi:D1bound}
+    and~\ref{lem:Phi}\eqref{eq:Phi:D2bound} with $u = e_i$ and $v = e_j$ yield
+    \begin{gather*}
+        | D_i \Phi(x-z) | \le ( m \unitmeasure m )^{-1} |x-z|^{1-m}
+        \le ( m \unitmeasure m )^{-1} ( |x|/2 )^{1-m} \,,
+        \\
+        | D_i D_j \Phi(x-z) | \le (m+1) ( m \unitmeasure m )^{-1} |x-z|^{-m}
+        \le (m+1) ( m \unitmeasure m )^{-1} ( |x|/2 )^{-m} \,,
+    \end{gather*}
+    because $1 - m \le 0$ and $-m < 0$. The conclusion follows
+    from~\ref{lem:off}\eqref{eq:off:first} and~\ref{lem:off}\eqref{eq:off:second} with $\psi =
+    f$.
+\end{proof}
+
+\begin{miniremark}
+    \label{mr:energy:strategy}
+    The identity~\ref{lem:energy} below replaces the bound for the Fourier multiplier $[ \xi
+    \mapsto |\xi|^{-2} ( \xi \bullet e_i ) ( \xi \bullet e_j ) ]$ in the manuscript and the
+    inequality~\cite[Chapter~I, (4)]{Calderon1952}. With $w = \Phi * f$ and a cut-off
+    function~$\eta_R$ equal to~$1$ on~$\cball 0R$, two integrations by parts transform
+    $\textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} \eta_R ( D_i D_j w )^2 \ud \LM^m$ into
+    $\textint{}{} f \Lap w \ud \LM^m = \textint{}{} f^2 \ud \LM^m$ and an error term. The error
+    term contains a partial derivative of~$\eta_R$ and is integrated over a set of measure at
+    most $3^m \unitmeasure m R^m$; by~\ref{lem:decay} the integrand is bounded there by a
+    multiple of $R^{-1} R^{1-m} R^{-m}$. Hence the error term tends to~$0$ as $R \to \infty$.
+\end{miniremark}
+
+\begin{lemma}[the identity for the second partial derivatives]
+    \label{lem:energy}
+    If $f \in \dspace{\R^m}{\R}$, then
+    \begin{displaymath}
+        \textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} ( D_i D_j ( \Phi * f ) )^2 \ud \LM^m
+        = \textint{}{} f^2 \ud \LM^m \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Set $w = \Phi * f$. By~\ref{lem:potential}, the function~$w$ is of class~$\infty$ and $\Lap
+    w = f$. Choose $0 < r < \infty$ with $\spt f \subseteq \cball 0r$, choose $\eta$ as
+    in~\ref{mr:mollify}\eqref{eq:mollify:cutoff}, and define
+    \begin{displaymath}
+        \kappa = \sup \bigl \{ | D_i \eta(x) | : x \in \R^m, i \in \{ 1, \ldots, m \} \bigr \}
+        \,, \quad
+        \eta_R(x) = \eta( R^{-1} x )
+        \quad \text{for $0 < R < \infty$ and $x \in \R^m$} \,.
+    \end{displaymath}
+    Then $\kappa < \infty$, because the functions $D_i \eta$ are continuous with compact
+    support. For $0 < R < \infty$ we have $\eta_R \in \dspace{\R^m}{\R}$ and
+    \begin{gather}
+        \label{eq:energy:eta}
+        0 \le \eta_R(x) \le 1 \quad \text{for $x \in \R^m$} \,, \quad
+        \eta_R(x) = 1 \quad \text{if $|x| \le R$} \,, \quad
+        \eta_R(x) = 0 \quad \text{if $|x| \ge 2R$} \,,
+        \\
+        \label{eq:energy:Deta}
+        | D_i \eta_R(x) | \le \kappa R^{-1} \quad \text{for $x \in \R^m$} \,, \quad
+        D_i \eta_R(x) = 0 \quad \text{unless $R \le |x| \le 2R$} \,,
+    \end{gather}
+    whenever $i \in \{ 1, \ldots, m \}$. The second part of~\eqref{eq:energy:Deta} holds because
+    $\eta_R$ is constant on each of the open sets $\oball 0R$ and $\R^m \without \cball
+    0{2R}$.
+
+    Suppose $r < R < \infty$ and $i, j \in \{ 1, \ldots, m \}$. We
+    apply~\ref{mr:parts}\eqref{eq:parts} with $U = \R^m$, with $b = D_j w$, with $\psi = \eta_R
+    \, D_i D_j w \in \dspace{\R^m}{\R}$, and with the index~$i$. Since $D_i \psi = D_i \eta_R \,
+    D_i D_j w + \eta_R \, D_i D_i D_j w$ and $D_i b = D_i D_j w$, we obtain
+    \begin{equation}
+        \label{eq:energy:first}
+        \textint{}{} \eta_R ( D_i D_j w )^2 \ud \LM^m
+        = - \textint{}{} D_i \eta_R \, D_j w \, D_i D_j w \ud \LM^m
+        - \textint{}{} \eta_R \, D_j w \, D_i D_i D_j w \ud \LM^m \,.
+    \end{equation}
+    Since $\uD^3 w(x)$ is symmetric for $x \in \R^m$ by~\cite[3.1.11]{Federer1969}, we have
+    $\textsum{i=1}{m} D_i D_i D_j w = D_j ( \Lap w ) = D_j f$. Summing~\eqref{eq:energy:first}
+    over~$i$ gives
+    \begin{equation}
+        \label{eq:energy:sum}
+        \textsum{i=1}{m} \textint{}{} \eta_R ( D_i D_j w )^2 \ud \LM^m
+        = - \textsum{i=1}{m} \textint{}{} D_i \eta_R \, D_j w \, D_i D_j w \ud \LM^m
+        - \textint{}{} \eta_R \, D_j w \, D_j f \ud \LM^m \,.
+    \end{equation}
+    Next we apply~\ref{mr:parts}\eqref{eq:parts} with $U = \R^m$, with $b = \eta_R \, D_j w$,
+    with $\psi = f$, and with the index~$j$. Since $\spt f \subseteq \cball 0r \subseteq \oball
+    0R$, \eqref{eq:energy:eta} and~\eqref{eq:energy:Deta} show that $f \, D_j \eta_R = 0$ and $f
+    \eta_R = f$. Hence
+    \begin{equation}
+        \label{eq:energy:second}
+        \textint{}{} \eta_R \, D_j w \, D_j f \ud \LM^m
+        = - \textint{}{} f ( D_j \eta_R \, D_j w + \eta_R \, D_j D_j w ) \ud \LM^m
+        = - \textint{}{} f \, D_j D_j w \ud \LM^m \,.
+    \end{equation}
+    Summing~\eqref{eq:energy:sum} over~$j$ and using~\eqref{eq:energy:second} and
+    $\textsum{j=1}{m} D_j D_j w = \Lap w = f$, we conclude
+    \begin{equation}
+        \label{eq:energy:identity}
+        \textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} \eta_R ( D_i D_j w )^2 \ud \LM^m
+        = \textint{}{} f^2 \ud \LM^m
+        - \textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} D_i \eta_R \, D_j w \, D_i D_j w \ud
+        \LM^m
+    \end{equation}
+    for $r < R < \infty$.
+
+    Suppose $2r \le R < \infty$ and $i, j \in \{ 1, \ldots, m \}$. If $x \in \R^m$ and $R \le
+    |x| \le 2R$, then $|x| \ge 2r$, and \ref{lem:decay} yields
+    \begin{gather*}
+        | D_j w(x) | \le 2^{m-1} ( m \unitmeasure m )^{-1} R^{1-m} \textint{}{} |f| \ud \LM^m
+        \,, \\
+        | D_i D_j w(x) | \le (m+1) 2^m ( m \unitmeasure m )^{-1} R^{-m} \textint{}{} |f| \ud
+        \LM^m \,,
+    \end{gather*}
+    because $1 - m \le 0$ and $-m < 0$.
+    Since $\R^m \cap \{ x : R \le |x| \le 2R \} \subseteq \oball 0{3R}$ and $\LM^m ( \oball
+    0{3R} ) = 3^m \unitmeasure m R^m$ by~\ref{mr:notation}\eqref{eq:notation:ball},
+    \eqref{eq:energy:Deta} implies
+    \begin{equation}
+        \label{eq:energy:error}
+        \bigl| \textint{}{} D_i \eta_R \, D_j w \, D_i D_j w \ud \LM^m \bigr|
+        \le \kappa (m+1) 2^{2m-1} 3^m m^{-2} \unitmeasure{m}^{-1} \bigl( \textint{}{} |f| \ud
+        \LM^m \bigr)^2 R^{-m} \,.
+    \end{equation}
+    The sum in~\eqref{eq:energy:identity} has $m^2$ summands. Hence~\eqref{eq:energy:identity}
+    and~\eqref{eq:energy:error} yield
+    \begin{equation}
+        \label{eq:energy:limit}
+        \bigl| \textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} \eta_R ( D_i D_j w )^2 \ud \LM^m
+        - \textint{}{} f^2 \ud \LM^m \bigr|
+        \le \kappa (m+1) 2^{2m-1} 3^m \unitmeasure{m}^{-1} \bigl( \textint{}{} |f| \ud \LM^m
+        \bigr)^2 R^{-m}
+    \end{equation}
+    for $2r \le R < \infty$. By~\eqref{eq:energy:eta},
+    \begin{equation}
+        \label{eq:energy:squeeze}
+        \begin{aligned}
+            \textint{\oball 0R}{} \textsum{i=1}{m} \textsum{j=1}{m} ( D_i D_j w )^2 \ud \LM^m
+            & \le \textsum{i=1}{m} \textsum{j=1}{m} \textint{}{} \eta_R ( D_i D_j w )^2 \ud
+            \LM^m \\
+            & \le \textint{}{} \textsum{i=1}{m} \textsum{j=1}{m} ( D_i D_j w )^2 \ud \LM^m
+        \end{aligned}
+    \end{equation}
+    for $0 < R < \infty$. As $R$ tends to~$\infty$ through the positive integers, the left
+    member of~\eqref{eq:energy:squeeze} tends to the right member by Lebesgue's increasing
+    convergence theorem~\cite[2.4.7]{Federer1969}, \rocq{measure_increasing_convergence}, and
+    the middle member tends to $\textint{}{} f^2 \ud \LM^m$ by~\eqref{eq:energy:limit}. Hence
+    \begin{displaymath}
+        \textint{}{} \textsum{i=1}{m} \textsum{j=1}{m} ( D_i D_j w )^2 \ud \LM^m
+        \le \textint{}{} f^2 \ud \LM^m
+        \le \textint{}{} \textsum{i=1}{m} \textsum{j=1}{m} ( D_i D_j w )^2 \ud \LM^m \,,
+    \end{displaymath}
+    and the conclusion follows from~\cite[2.4.4]{Federer1969}.
+\end{proof}
+
+\section{The weak type estimate}
+\label{sec:weak}
+
+\begin{miniremark}
+    \label{mr:weak:summary}
+    This section contains the cancellation estimate~\ref{lem:cancel} and the weak type
+    estimate~\ref{thm:weak}. They correspond to the two halves of the proof
+    of~\cite[Chapter~I, Lemma~2]{Calderon1952}: the estimate, outside the enlarged cubes, of the integral of the
+    transform of the part with mean value zero, and the combination of this estimate with the
+    bound in~$\Lp 2(\LM^m)$ and with the estimate of the measure of the cubes.
+\end{miniremark}
+
+\begin{lemma}[cancellation]
+    \label{lem:cancel}
+    Suppose $\psi \in \dspace{\R^m}{\R}$, $a \in \R^m$, $0 < r < \infty$, $\spt \psi \subseteq
+    \cball ar$, $\textint{}{} \psi \ud \LM^m = 0$, and $i, j \in \{ 1, \ldots, m \}$.
+
+    Then
+    \begin{displaymath}
+        \textint{\R^m \without \oball a{2r}}{} | D_i D_j ( \Phi * \psi ) | \ud \LM^m
+        \le (m+5) 2^{2m+1} \textint{}{} |\psi| \ud \LM^m \,.
+    \end{displaymath}
+\end{lemma}
+
+\begin{proof}
+    Suppose $x \in \R^m \without \oball a{2r}$ and $z \in \cball ar$. Define
+    \begin{displaymath}
+        \gamma(\tau) = x - a + \tau (a-z) \quad \text{for $\tau \in \R$} \,, \quad
+        J = \R \cap \{ \tau : \gamma(\tau) \ne 0 \} \,.
+    \end{displaymath}
+    Then $J$ is open, $\gamma(0) = x-a$, $\gamma(1) = x-z$, and
+    \begin{equation}
+        \label{eq:cancel:segment}
+        | \gamma(\tau) | \ge |x-a| - \tau |a-z| \ge |x-a| - r \ge |x-a|/2 > 0
+        \quad \text{for $0 \le \tau \le 1$} \,,
+    \end{equation}
+    so that $\R \cap \{ \tau : 0 \le \tau \le 1 \} \subseteq J$. By~\ref{lem:Phi},
+    \ref{mr:notation} and~\cite[3.1.1(2), 3.1.1(3)]{Federer1969}, the function $[ J \ni \tau
+    \mapsto D_i D_j \Phi( \gamma(\tau) ) ]$ is differentiable, and its derivative at $\tau \in
+    J$ equals $\uD^3 \Phi( \gamma(\tau) )(e_i,e_j,a-z)$. By~\ref{lem:Phi}\eqref{eq:Phi:D3bound}
+    and~\eqref{eq:cancel:segment},
+    \begin{displaymath}
+        | \uD^3 \Phi( \gamma(\tau) )(e_i,e_j,a-z) |
+        \le (m+5) \unitmeasure{m}^{-1} ( |x-a|/2 )^{-m-1} r
+        \quad \text{for $0 \le \tau \le 1$} \,.
+    \end{displaymath}
+    Hence~\cite[2.2.7]{Federer1969}, \rocq{convex_lipschitz_limsup_criterion}, applied on the
+    convex set $\R \cap \{ \tau : 0 \le \tau \le 1 \}$, gives
+    \begin{equation}
+        \label{eq:cancel:difference}
+        | D_i D_j \Phi(x-z) - D_i D_j \Phi(x-a) |
+        \le (m+5) 2^{m+1} \unitmeasure{m}^{-1} r |x-a|^{-m-1}
+    \end{equation}
+    whenever $x \in \R^m \without \oball a{2r}$ and $z \in \cball ar$.
+
+    Suppose $x \in \R^m \without \oball a{2r}$. Then $x \in \R^m \without \spt \psi$, because
+    $\spt \psi \subseteq \cball ar \subseteq \oball a{2r}$. Since $\psi(z) = 0$ for $z \in \R^m
+    \without \cball ar$ and $\textint{}{} \psi \ud \LM^m = 0$,
+    \ref{lem:off}\eqref{eq:off:second} gives
+    \begin{displaymath}
+        D_i D_j ( \Phi * \psi )(x)
+        = \textint{\cball ar}{} \bigl( D_i D_j \Phi(x-z) - D_i D_j \Phi(x-a) \bigr) \psi(z) \ud
+        \LM^m z \,.
+    \end{displaymath}
+    Therefore~\eqref{eq:cancel:difference} implies
+    \begin{equation}
+        \label{eq:cancel:pointwise}
+        | D_i D_j ( \Phi * \psi )(x) |
+        \le (m+5) 2^{m+1} \unitmeasure{m}^{-1} r |x-a|^{-m-1} \textint{}{} |\psi| \ud \LM^m
+        \quad \text{for $x \in \R^m \without \oball a{2r}$} \,.
+    \end{equation}
+    Integrating~\eqref{eq:cancel:pointwise} over $\R^m \without \oball a{2r}$ and
+    applying~\ref{lem:shell} with $s = 2r$, we obtain
+    \begin{align*}
+        \textint{\R^m \without \oball a{2r}}{} | D_i D_j ( \Phi * \psi ) | \ud \LM^m
+        & \le (m+5) 2^{m+1} \unitmeasure{m}^{-1} r \cdot 2^{m+1} \unitmeasure m (2r)^{-1}
+        \textint{}{} |\psi| \ud \LM^m \\
+        & = (m+5) 2^{2m+1} \textint{}{} |\psi| \ud \LM^m \,. \qedhere
+    \end{align*}
+\end{proof}
+
+\begin{miniremark}
+    \label{mr:weak:strategy}
+    The proof of~\ref{thm:weak} decomposes $f = h + \textsum{Q \in G}{} g_Q$ at the level~$t$
+    by~\ref{lem:split}. The functions $h$ and~$g_Q$ need not be continuous, and $D_i D_j ( \Phi
+    * \psi )$ is defined in this note only for $\psi \in \dspace{\R^m}{\R}$. Therefore we fix
+    $\delta > 0$, select a finite subfamily~$F$ of~$G$ such that the functions~$g_Q$ with $Q \in
+    G \without F$ contribute at most~$\delta^2$ to the integral of the square, and
+    regularise $h$ and the functions~$g_Q$ with $Q \in F$ with a parameter~$\varepsilon$ so
+    small that $\rho_\varepsilon * g_Q$ vanishes outside the ball $\cball{\centre Q}{m^{1/2}
+    \side Q}$. Then
+    \begin{displaymath}
+        f = \rho_\varepsilon * h + \textsum{Q \in F}{} \rho_\varepsilon * g_Q + \psi
+    \end{displaymath}
+    with $\psi \in \dspace{\R^m}{\R}$ and $\Lpnorm{\LM^m}{2}{\psi} \le 2 \delta$, and all four
+    functions in this equation belong to~$\dspace{\R^m}{\R}$, so that the equation may be
+    differentiated term by term. The first and the third term are estimated by~\ref{lem:energy}
+    and~\ref{mr:notation}\eqref{eq:notation:chebyshev} with $p = 2$. The second term is
+    estimated outside the balls $\oball{\centre Q}{2 m^{1/2} \side Q}$ by~\ref{lem:cancel}
+    and~\ref{mr:notation}\eqref{eq:notation:chebyshev} with $p = 1$; the measure of these balls
+    is controlled by~\ref{lem:split}\eqref{eq:split:measure}. Finally $\delta$ tends to~$0$.
+\end{miniremark}
+
+\begin{theorem}[weak type estimate]
+    \label{thm:weak}
+    Suppose $f \in \dspace{\R^m}{\R}$, $i, j \in \{ 1, \ldots, m \}$, and $0 < t < \infty$.
+
+    Then
+    \begin{displaymath}
+        \LM^m \bigl( \R^m \cap \{ x : | D_i D_j ( \Phi * f )(x) | > t \} \bigr)
+        \le \bigl( 2^m ( 9 + m^{m/2} \unitmeasure m ) + 3 (m+5) 2^{2m+2} \bigr) t^{-1}
+        \textint{}{} |f| \ud \LM^m \,.
+    \end{displaymath}
+\end{theorem}
+
+\begin{proof}
+    Define
+    \begin{displaymath}
+        T(\psi) = D_i D_j ( \Phi * \psi )
+        \quad \text{for $\psi \in \dspace{\R^m}{\R}$} \,.
+    \end{displaymath}
+    By~\ref{lem:potential}, $T(\psi)$ is a continuous real valued function on~$\R^m$, and
+    \begin{equation}
+        \label{eq:weak:linear}
+        T( \psi + \theta ) = T(\psi) + T(\theta)
+        \quad \text{for $\psi, \theta \in \dspace{\R^m}{\R}$} \,.
+    \end{equation}
+    By~\ref{lem:energy},
+    \begin{equation}
+        \label{eq:weak:L2}
+        \textint{}{} T(\psi)^2 \ud \LM^m \le \textint{}{} \psi^2 \ud \LM^m
+        \quad \text{for $\psi \in \dspace{\R^m}{\R}$} \,.
+    \end{equation}
+    We apply~\ref{lem:split} to $f$ and~$t$ and obtain a countable disjointed family~$G$ of
+    cubes and functions $h$ and~$g_Q$ corresponding to $Q \in G$ with the properties
+    \ref{lem:split}\eqref{eq:split:h}--\ref{lem:split}\eqref{eq:split:sum}.
+
+    Choose $0 < r < \infty$ with $\spt f \subseteq \cball 0r$, and set
+    \begin{displaymath}
+        M = \sup \{ |f(x)| : x \in \R^m \} \,, \quad
+        d = m^{1/2} \bigl( t^{-1} \textint{}{} |f| \ud \LM^m \bigr)^{1/m} \,.
+    \end{displaymath}
+    Then $M < \infty$, and \ref{lem:split}\eqref{eq:split:h}
+    and~\ref{lem:split}\eqref{eq:split:g} imply
+    \begin{equation}
+        \label{eq:weak:bounded}
+        |h(x)| \le M \quad \text{and} \quad |g_Q(x)| \le 2M
+        \quad \text{for $x \in \R^m$ and $Q \in G$} \,.
+    \end{equation}
+    Suppose $Q \in G$. By~\ref{lem:split}\eqref{eq:split:mean}, $\textint{Q}{} |f| \ud \LM^m >
+    0$, hence there exists $z \in Q \cap \cball 0r$.
+    By~\ref{mr:cubes}\eqref{eq:cubes:volume} and~\ref{lem:split}\eqref{eq:split:mean}, $\side
+    Q^m = \LM^m(Q) \le t^{-1} \textint{}{} |f| \ud \LM^m$, hence $m^{1/2} \side Q \le d$.
+    By~\ref{mr:cubes}\eqref{eq:cubes:centre}, $|x| \le |z| + |z - \centre Q| + |\centre Q - x|
+    \le r + d$ for $x \in Q$. Thus $\tbcup G \subseteq \cball 0{r+d}$, and
+    \ref{lem:split}\eqref{eq:split:h} and~\ref{lem:split}\eqref{eq:split:g} imply
+    \begin{equation}
+        \label{eq:weak:support}
+        h(x) = 0 \quad \text{for $x \in \R^m \without \cball 0{r+d}$} \,, \quad
+        g_Q(x) = 0 \quad \text{for $x \in \R^m \without Q$ and $Q \in G$} \,.
+    \end{equation}
+    By~\eqref{eq:weak:bounded} and~\eqref{eq:weak:support}, the function~$h$ satisfies the
+    hypotheses of~\ref{mr:mollify} on~$\chi$ with $A = \cball 0{r+d}$, and for $Q \in G$ the
+    function~$g_Q$ satisfies them with $A = Q$.
+
+    Suppose $0 < \delta < \infty$. By~\eqref{eq:weak:bounded}, \eqref{eq:weak:support}
+    and~\ref{lem:split}\eqref{eq:split:measure},
+    \begin{displaymath}
+        \textsum{Q \in G}{} \textint{}{} g_Q^2 \ud \LM^m
+        \le 4 M^2 \textsum{Q \in G}{} \LM^m(Q)
+        \le 4 M^2 t^{-1} \textint{}{} |f| \ud \LM^m < \infty \,.
+    \end{displaymath}
+    Since the sum of a countable family of non-negative numbers is the supremum of the sums of
+    its finite subfamilies~\cite[2.1.1]{Federer1969}, there exists a finite subfamily~$F$ of~$G$
+    with
+    \begin{equation}
+        \label{eq:weak:tail}
+        \textsum{Q \in G \without F}{} \textint{}{} g_Q^2 \ud \LM^m \le \delta^2 \,.
+    \end{equation}
+    By~\ref{mr:mollify}\eqref{eq:mollify:convergence}, applied to $h$ and to the finitely many
+    functions~$g_Q$ with $Q \in F$, there exists $\varepsilon$ such that
+    \begin{gather}
+        \label{eq:weak:epsilon}
+        0 < \varepsilon \le m^{1/2} \side Q / 2
+        \quad \text{for $Q \in F$} \,,
+        \\
+        \label{eq:weak:approximation}
+        \Lpnorm{\LM^m}{2}{h - \rho_\varepsilon * h} + \textsum{Q \in F}{} \Lpnorm{\LM^m}{2}{g_Q -
+            \rho_\varepsilon * g_Q} \le \delta \,.
+    \end{gather}
+    By~\ref{mr:mollify}\eqref{eq:mollify:support}, the functions $\rho_\varepsilon * h$ and
+    $\rho_\varepsilon * g_Q$ for $Q \in F$ belong to~$\dspace{\R^m}{\R}$. Define
+    \begin{displaymath}
+        \psi = f - \rho_\varepsilon * h - \textsum{Q \in F}{} \rho_\varepsilon * g_Q \in
+        \dspace{\R^m}{\R} \,.
+    \end{displaymath}
+    By~\ref{lem:split}\eqref{eq:split:sum},
+    \begin{displaymath}
+        \psi(x) = ( h - \rho_\varepsilon * h )(x) + \textsum{Q \in F}{} ( g_Q - \rho_\varepsilon
+        * g_Q )(x) + \textsum{Q \in G \without F}{} g_Q(x)
+        \quad \text{for $x \in \R^m$} \,.
+    \end{displaymath}
+    Since at most one summand of the last sum is different from zero, $( \textsum{Q \in G
+        \without F}{} g_Q(x) )^2 = \textsum{Q \in G \without F}{} g_Q(x)^2$ for $x \in \R^m$,
+    and~\cite[2.4.8]{Federer1969} and~\eqref{eq:weak:tail} show that the integral of the square
+    of the last sum is at most~$\delta^2$. Hence Minkowski's
+    inequality~\cite[2.4.15]{Federer1969}, \rocq{minkowski_inequality},
+    and~\eqref{eq:weak:approximation} yield
+    \begin{equation}
+        \label{eq:weak:psi}
+        \Lpnorm{\LM^m}{2}{\psi} \le 2 \delta \,.
+    \end{equation}
+    By the definition of~$\psi$ and~\eqref{eq:weak:linear},
+    \begin{equation}
+        \label{eq:weak:splitting}
+        T(f)(x) = T( \rho_\varepsilon * h )(x) + \textsum{Q \in F}{} T( \rho_\varepsilon * g_Q
+        )(x) + T(\psi)(x)
+        \quad \text{for $x \in \R^m$} \,.
+    \end{equation}
+    Define
+    \begin{gather*}
+        A_1 = \R^m \cap \{ x : | T( \rho_\varepsilon * h )(x) | > t/3 \} \,, \quad
+        A_2 = \R^m \cap \{ x : | T(\psi)(x) | > t/3 \} \,,
+        \\
+        A_3 = \R^m \cap \bigl \{ x : \bigl| \textsum{Q \in F}{} T( \rho_\varepsilon * g_Q )(x)
+        \bigr| > t/3 \bigr \} \,.
+    \end{gather*}
+    These sets are open, and~\eqref{eq:weak:splitting} implies
+    \begin{equation}
+        \label{eq:weak:inclusion}
+        \R^m \cap \{ x : | T(f)(x) | > t \} \subseteq A_1 \cup A_2 \cup A_3 \,.
+    \end{equation}
+
+    By~\ref{mr:notation}\eqref{eq:notation:chebyshev} with $p = 2$ and $s = t/3$,
+    by~\eqref{eq:weak:L2}, by~\ref{mr:mollify}\eqref{eq:mollify:contraction} with $p = 2$, and
+    by~\ref{lem:split}\eqref{eq:split:hL1},
+    \begin{equation}
+        \label{eq:weak:A1}
+        \begin{aligned}
+            \LM^m(A_1)
+            & \le 9 t^{-2} \textint{}{} T( \rho_\varepsilon * h )^2 \ud \LM^m
+            \le 9 t^{-2} \textint{}{} ( \rho_\varepsilon * h )^2 \ud \LM^m \\
+            & \le 9 t^{-2} \textint{}{} h^2 \ud \LM^m
+            \le 9 \cdot 2^m t^{-1} \textint{}{} |f| \ud \LM^m \,.
+        \end{aligned}
+    \end{equation}
+    By~\ref{mr:notation}\eqref{eq:notation:chebyshev} with $p = 2$ and $s = t/3$,
+    by~\eqref{eq:weak:L2}, and by~\eqref{eq:weak:psi},
+    \begin{equation}
+        \label{eq:weak:A2}
+        \LM^m(A_2) \le 9 t^{-2} \textint{}{} T(\psi)^2 \ud \LM^m
+        \le 9 t^{-2} \textint{}{} \psi^2 \ud \LM^m
+        \le 36 t^{-2} \delta^2 \,.
+    \end{equation}
+
+    For $Q \in F$ define $S(Q) = \oball{\centre Q}{2 m^{1/2} \side Q}$. Suppose $Q \in F$. If $x
+    \in \R^m$ and $( \rho_\varepsilon * g_Q )(x) \ne 0$, then there exists $z \in Q \cap \oball
+    x\varepsilon$ by~\ref{mr:mollify}\eqref{eq:mollify:support}
+    and~\eqref{eq:weak:support}, hence $| x - \centre Q | \le \varepsilon + m^{1/2} \side Q / 2
+    \le m^{1/2} \side Q$ by~\ref{mr:cubes}\eqref{eq:cubes:centre}
+    and~\eqref{eq:weak:epsilon}. Thus $\spt ( \rho_\varepsilon * g_Q ) \subseteq \cball{\centre
+        Q}{m^{1/2} \side Q}$. Moreover, $\textint{}{} \rho_\varepsilon * g_Q \ud \LM^m =
+    \textint{}{} g_Q \ud \LM^m = 0$ by~\ref{mr:mollify}\eqref{eq:mollify:integral}
+    and~\ref{lem:split}\eqref{eq:split:gQ}. Therefore~\ref{lem:cancel} applies with $\psi$
+    replaced by $\rho_\varepsilon * g_Q$, with $a = \centre Q$ and with $r = m^{1/2} \side Q$.
+    Together with~\ref{mr:mollify}\eqref{eq:mollify:contraction} for $p = 1$
+    and~\ref{lem:split}\eqref{eq:split:gQ} it yields
+    \begin{equation}
+        \label{eq:weak:bad}
+        \begin{aligned}
+            \textint{\R^m \without S(Q)}{} | T( \rho_\varepsilon * g_Q ) | \ud \LM^m
+            & \le (m+5) 2^{2m+1} \textint{}{} | \rho_\varepsilon * g_Q | \ud \LM^m \\
+            & \le (m+5) 2^{2m+1} \textint{}{} | g_Q | \ud \LM^m
+            \le (m+5) 2^{2m+2} \textint{Q}{} |f| \ud \LM^m
+        \end{aligned}
+    \end{equation}
+    for $Q \in F$. By~\ref{mr:notation}\eqref{eq:notation:ball}
+    and~\ref{mr:cubes}\eqref{eq:cubes:volume},
+    \begin{equation}
+        \label{eq:weak:balls}
+        \LM^m ( S(Q) ) = \unitmeasure m ( 2 m^{1/2} \side Q )^m = 2^m m^{m/2} \unitmeasure m
+        \LM^m(Q)
+        \quad \text{for $Q \in F$} \,.
+    \end{equation}
+    Set $B = \tbcup \{ S(Q) : Q \in F \}$. Since $\R^m \without B \subseteq \R^m \without S(Q)$
+    for $Q \in F$, \ref{mr:notation}\eqref{eq:notation:chebyshev} with $A = \R^m \without B$,
+    $p = 1$ and $s = t/3$, and~\eqref{eq:weak:bad} give
+    \begin{align*}
+        \LM^m ( A_3 \without B )
+        & \le 3 t^{-1} \textint{\R^m \without B}{} \bigl| \textsum{Q \in F}{} T(
+        \rho_\varepsilon * g_Q ) \bigr| \ud \LM^m \\
+        & \le 3 t^{-1} \textsum{Q \in F}{} \textint{\R^m \without S(Q)}{} | T( \rho_\varepsilon
+        * g_Q ) | \ud \LM^m \\
+        & \le 3 (m+5) 2^{2m+2} t^{-1} \textsum{Q \in F}{} \textint{Q}{} |f| \ud \LM^m \,.
+    \end{align*}
+    Since $F$ is disjointed, $\textsum{Q \in F}{} \textint{Q}{} |f| \ud \LM^m \le \textint{}{}
+    |f| \ud \LM^m$. By~\eqref{eq:weak:balls} and~\ref{lem:split}\eqref{eq:split:measure},
+    $\LM^m(B) \le \textsum{Q \in F}{} \LM^m ( S(Q) ) \le 2^m m^{m/2} \unitmeasure m t^{-1}
+    \textint{}{} |f| \ud \LM^m$. Hence
+    \begin{equation}
+        \label{eq:weak:A3}
+        \LM^m(A_3) \le \LM^m(B) + \LM^m ( A_3 \without B )
+        \le \bigl( 2^m m^{m/2} \unitmeasure m + 3 (m+5) 2^{2m+2} \bigr) t^{-1} \textint{}{} |f|
+        \ud \LM^m \,.
+    \end{equation}
+
+    Combining \eqref{eq:weak:inclusion}, \eqref{eq:weak:A1}, \eqref{eq:weak:A2}
+    and~\eqref{eq:weak:A3}, we obtain
+    \begin{align*}
+        \LM^m \bigl( \R^m \cap \{ x : | T(f)(x) | > t \} \bigr)
+        & \le \bigl( 2^m ( 9 + m^{m/2} \unitmeasure m ) + 3 (m+5) 2^{2m+2} \bigr) t^{-1}
+        \textint{}{} |f| \ud \LM^m \\
+        & \quad + 36 t^{-2} \delta^2 \,.
+    \end{align*}
+    The left-hand side and the first summand on the right-hand side do not depend on~$\delta$,
+    and $\delta$ is an arbitrary positive number. The conclusion follows.
+\end{proof}
+
+\begin{remark}
+    \label{rem:use}
+    The proof of~\cite[Lemma~2.4]{OpenAI2026} applies~\ref{thm:weak} to functions $f \in
+    \dspace{\R^m}{\R}$ that are regularisations of measures with compact support; the factor
+    in~\ref{thm:weak} depends only on~$m$, hence the estimate is uniform with respect to the
+    regularisation. The first order kernels, the harmonic remainder, and the passage to the
+    limit in that proof are not part of this note.
+\end{remark}
+
+\section{External results and dependencies}
+\label{sec:summary}
+
+\begin{miniremark}
+    \label{mr:summary:external}
+    This section lists the external results, the dependencies of the items, and the differences
+    from the sources. Table~\ref{tab:external} names, for each external result, its source, its
+    locator in the source, the folder of the repository that formalises it, and the
+    declarations referred to in this note. Each declaration in the table was found in the
+    sources of the named folder by a search for its name, and its statement was read there.
+    The hypotheses of the declarations are those of the library and may be more special than
+    those of the cited item; for example, \rocq{minkowski_inequality} is stated for exponents
+    greater than~$1$, and it is used here with the exponent~$2$. The items
+    \cite[1.7.1, 2.1.1, 2.1.3, 2.4.2, 2.4.4, 2.4.10, 2.4.14, 2.6.5, 3.1.1, 3.1.11]{Federer1969}
+    are cited without a declaration; no declaration was selected for them.
+\end{miniremark}
+
+\begin{longtable}{L{0.13\textwidth}L{0.17\textwidth}L{0.15\textwidth}L{0.43\textwidth}}
+    \caption{External results.}
+    \label{tab:external}
+    \\
+    Source & Locator & Folder & Declarations \\ \hline
+    \endfirsthead
+    Source & Locator & Folder & Declarations \\ \hline
+    \endhead
+    \cite{Federer1969} & 2.2.7 & \file{Federer1969} & \rocq{convex_lipschitz_limsup_criterion}
+    \\
+    \cite{Federer1969} & 2.4.7 & \file{Federer1969} & \rocq{measure_increasing_convergence} \\
+    \cite{Federer1969} & 2.4.8 & \file{Federer1969} &
+    \rocq{measure_countable_nonnegative_sum_integral} \\
+    \cite{Federer1969} & 2.4.12 & \file{Federer1969} &
+    \rocq{measure_norm_power_superlevel_bound} \\
+    \cite{Federer1969} & 2.4.15 & \file{Federer1969} & \rocq{minkowski_inequality} \\
+    \cite{Federer1969} & 2.6.2 & \file{Federer1969} & \rocq{product_function_fubini} \\
+    \cite{Federer1969} & 2.7.16 & \file{Federer1969} & \rocq{euclidean_unit_ball_volume},
+    \rocq{euclidean_ball_measure}, \rocq{euclidean_unit_ball_volume1} \\
+    \cite{Federer1969} & 3.2.13 & \file{Federer1969} & \rocq{sphere_massE} \\
+    \cite{Federer1969} & 4.1.1 & \file{Federer1969} & \rocq{regularity_by_parts},
+    \rocq{compact_scalar_directional_integral_zero} \\
+    \cite{Federer1969} & 4.1.2 & \file{Federer1969} & \rocq{is_smoothing_kernel},
+    \rocq{smoothing_kernel_exists}, \rocq{is_smoothing_dilation}, \rocq{is_smoothing_convolution},
+    \rocq{smoothing_dilation_zero_beyond_radius}, \rocq{smoothing_dilation_integral_one},
+    \rocq{compact_smooth_convolution_exists}, \rocq{compact_smooth_convolution_smooth} \\
+    \cite{Federer1969} & 5.2.7 & \file{Federer1969} & \rocq{is_bilinear_kernel_convolution},
+    \rocq{bilinear_kernel_convolution_exists}, \rocq{essential_kernel_compact_norm_integral},
+    \rocq{essential_kernel_convolution_input_derivatives} \\
+    \cite{Federer1969} & 5.2.10 & \file{Federer1969} & \rocq{federer_5_2_10_convolution},
+    \rocq{federer_5_2_10_log_convolution}, \rocq{federer_5_2_10_power_smooth},
+    \rocq{federer_5_2_10_log_smooth}, \rocq{radial_power_partial}, \rocq{radial_log_partial},
+    \rocq{radial_power_essential}, \rocq{radial_log_essential} \\
+    \cite{Gilbarg2001} & (7.13), (7.15) & \file{GT2001} &
+    \rocq{gt_7_13_smooth_lone_regularisation}, \rocq{gt_7_13_smooth_lp_regularisation} \\
+    \cite{Gilbarg2001} & Lemma~7.2 & \file{GT2001} & \rocq{gt_7_2_mollification_lp_converges}
+    \\
+    \cite{Giusti2003} & Theorem~2.10 & \file{Giusti2003} &
+    \rocq{giusti_2_10_calderon_zygmund_on_cube}, \rocq{giusti_calderon_zygmund_cube},
+    \rocq{giusti_calderon_zygmund_mean}, \rocq{giusti_2_10_empty_mean},
+    \rocq{giusti_2_10_cell_volume} \\
+\end{longtable}
+
+\begin{miniremark}
+    \label{mr:summary:dependencies}
+    Table~\ref{tab:dependencies} lists, for each lemma and for the theorem, the items of this
+    note and the external results used in its proof. Paragraphs \ref{mr:notation},
+    \ref{mr:cubes}, \ref{mr:giusti}, \ref{mr:parts} and~\ref{mr:mollify} recall external
+    results; the statements \ref{mr:mollify}\eqref{eq:mollify:support},
+    \ref{mr:mollify}\eqref{eq:mollify:integral}, \ref{mr:mollify}\eqref{eq:mollify:contraction}
+    and~\ref{mr:mollify}\eqref{eq:mollify:cutoff} are derived there
+    from~\cite[2.4.14, 2.6.2, 4.1.2]{Federer1969}.
+\end{miniremark}
+
+\begin{longtable}{L{0.08\textwidth}L{0.36\textwidth}L{0.47\textwidth}}
+    \caption{Dependencies of the items.}
+    \label{tab:dependencies}
+    \\
+    Item & Items used & External results \\ \hline
+    \endfirsthead
+    Item & Items used & External results \\ \hline
+    \endhead
+    \ref{lem:shell} & \ref{mr:notation} & \cite[2.4.8, 2.7.16]{Federer1969} \\
+    \ref{lem:cz1} & \ref{mr:cubes}, \ref{mr:giusti} & \cite[2.1.3, 2.4.8]{Federer1969},
+    \cite[Theorem~2.10]{Giusti2003} \\
+    \ref{lem:split} & \ref{lem:cz1} & \cite[2.4.8]{Federer1969} \\
+    \ref{lem:Phi} & \ref{def:Phi} & \cite[1.7.1, 3.1.1, 3.1.11, 5.2.10]{Federer1969} \\
+    \ref{lem:potential} & \ref{def:Phi}, \ref{lem:Phi} & \cite[2.2.7, 2.4.4, 3.2.13, 5.2.7,
+    5.2.10]{Federer1969} \\
+    \ref{lem:off} & \ref{mr:parts}, \ref{lem:Phi}, \ref{lem:potential} &
+    \cite[3.1.1, 4.1.1]{Federer1969} \\
+    \ref{lem:decay} & \ref{lem:Phi}, \ref{lem:off} & -- \\
+    \ref{lem:energy} & \ref{mr:notation}, \ref{mr:parts}, \ref{mr:mollify},
+    \ref{lem:potential}, \ref{lem:decay} & \cite[2.4.4, 2.4.7, 3.1.11, 4.1.1]{Federer1969} \\
+    \ref{lem:cancel} & \ref{lem:shell}, \ref{lem:Phi}, \ref{lem:off} &
+    \cite[2.2.7, 3.1.1]{Federer1969} \\
+    \ref{thm:weak} & \ref{mr:notation}, \ref{mr:cubes}, \ref{mr:mollify}, \ref{lem:split},
+    \ref{lem:potential}, \ref{lem:energy}, \ref{lem:cancel} &
+    \cite[2.1.1, 2.4.8, 2.4.12, 2.4.15, 2.7.16]{Federer1969}, \cite[(7.15),
+    Lemma~7.2]{Gilbarg2001} \\
+\end{longtable}
+
+\begin{miniremark}[differences from the text of Calder{\'o}n and Zygmund]
+    \label{mr:summary:cz}
+    The note differs from~\cite[Chapter~I, Lemmas~1 and~2]{Calderon1952} in the following
+    respects.
+    \begin{enumerate}
+    \item Only the exponent $p = 1$ is treated. The estimate for $1 < p \le 2$,
+        \cite[Chapter~I, Theorem~1]{Calderon1952},
+        and~\cite[Chapters~II and~III]{Calderon1952} are not included.
+    \item The non-increasing rearrangement of~$f$ and the functions $\beta_f$ and~$\beta^f$
+        of~\cite[p.~91]{Calderon1952} are omitted. In~\ref{lem:cz1} the estimate of the measure of the
+        union of the cubes by~$\beta^f$ is replaced by~\ref{lem:cz1}\eqref{eq:cz1:measure}, and
+        the two-sided estimate of the mean of~$f$ over the union is omitted. The initial cubes
+        have side~$2^N$ with $2^{Nm} t \ge \textint{}{} f \ud \LM^m$; in the proof
+        of~\cite[Chapter~I, Lemma~1]{Calderon1952} their measure is chosen by means
+        of~$\beta_f$.
+    \item The cubes are half-open, pairwise disjoint and dyadic;
+        in~\cite[Chapter~I, Lemma~1]{Calderon1952} they are non-overlapping. The lower
+        inequality in~\ref{lem:cz1}\eqref{eq:cz1:mean} is strict, because~\ref{mr:giusti}
+        selects the cubes whose mean exceeds the level, whereas the proof
+        of~\cite[Chapter~I, Lemma~1]{Calderon1952} selects those whose mean is at least the
+        level. The level is denoted by~$t$ here and by~$y$ there.
+    \item The kernel is $D_i D_j \Phi$. The kernels of~\cite[p.~89]{Calderon1952} have the form
+        $[ x \mapsto |x|^{-m} \Omega( |x|^{-1} x ) ]$, where $\Omega$ has mean value zero on the
+        unit sphere and its modulus of continuity satisfies a Dini condition. Here the Dini
+        condition is replaced by the bound~\ref{lem:Phi}\eqref{eq:Phi:D3bound}, and the mean value property is not
+        used.
+    \item No truncated kernels~$K_\lambda$ occur, and no convergence of truncated integrals is
+        asserted. The estimate concerns the function $D_i D_j ( \Phi * f )$ for $f \in
+        \dspace{\R^m}{\R}$. This function is not the limit of the truncated integrals of~$f$
+        with the kernel $D_i D_j \Phi$: the two differ by $m^{-1} ( e_i \bullet e_j ) f$. For
+        $m \ge 2$ this follows from~\cite[(4.9)]{Gilbarg2001} applied with a ball whose centre
+        is the point in question; for $m = 1$ see~\ref{rem:Phi}. This relation is not used in
+        the note.
+    \item The function~$f$ is real valued and belongs to~$\dspace{\R^m}{\R}$;
+        in~\cite[Chapter~I, Lemma~2]{Calderon1952} it is non-negative and belongs
+        to~$\Lp p(\LM^m)$. Lemma~\ref{lem:split} applies~\ref{lem:cz1} to~$|f|$.
+    \item The bound in~$\Lp 2(\LM^m)$ is the identity~\ref{lem:energy}, proved by integration
+        by parts. The inequality~\cite[Chapter~I, (4)]{Calderon1952} is derived there from the
+        Fourier transform of the truncated kernels.
+    \item In the proof of~\cite[Chapter~I, Lemma~2]{Calderon1952} the transforms of the
+        functions $h$ and~$g$ are the integrals with the truncated kernel~$K_\lambda$. Here $h$ and
+        finitely many of the functions~$g_Q$ are regularised, and a remainder~$\psi$ occurs;
+        see~\ref{mr:weak:strategy}. Accordingly the superlevel set is covered by three sets with
+        the level~$t/3$ instead of two sets with the level~$t/2$.
+    \item The ball associated with a cube~$Q$ is $\oball{\centre Q}{2 m^{1/2} \side Q}$, and
+        the regularised function is supported in $\cball{\centre Q}{m^{1/2} \side Q}$.
+        In the proof of~\cite[Chapter~I, Lemma~2]{Calderon1952} the ball has the centre of the
+        cube and its radius is the diameter of the cube. The radius is doubled here to leave
+        room for the regularisation.
+    \item The term $\textint{}{} [f]_y^2 \ud \LM^m$ of~\cite[Chapter~I, (3)]{Calderon1952} does
+        not occur; for $p = 1$ the integral of~$h^2$ is estimated
+        by~\ref{lem:split}\eqref{eq:split:hL1}.
+    \item All constants are explicit functions of~$m$, and the case $m = 1$ is included;
+        see~\ref{rem:Phi}.
+    \end{enumerate}
+\end{miniremark}
+
+\begin{miniremark}[differences from the manuscript and from the plan]
+    \label{mr:summary:manuscript}
+    The proof of~\cite[Lemma~2.4]{OpenAI2026} obtains the bound in~$\Lp 2(\LM^m)$ from the
+    sentence that the Fourier multiplier $[ \xi \mapsto |\xi|^{-2} ( \xi \bullet e_i ) ( \xi
+    \bullet e_j ) ]$ has norm at most one on~$\Lp 2(\LM^m)$, and section~5.2(A) of
+    \file{OpenAI2026aer/PLAN.md} foresees a proof by the identity of
+    Plancherel~\cite[Theorem~2.2.14]{Grafakos2014}; the folder \file{Grafakos2014} contains
+    \rocq{grafakos_2_2_14_real_plancherel} for bounded continuous summable functions with
+    summable Fourier transform. This note uses~\ref{lem:energy} instead. This is a planned
+    divergence: the proof of~\ref{lem:energy} needs only~\ref{mr:parts}, \ref{lem:potential}
+    and~\ref{lem:decay}, and it does not involve the Fourier transform. The proof
+    by~\cite[Theorem~2.2.14]{Grafakos2014} remains an alternative. The manuscript
+    decomposes ``a mollified finite measure at level~$t$ into its bounded part and zero-mean
+    pieces on maximal dyadic cubes'' and does not say how the second derivatives of the
+    potentials of these discontinuous pieces are defined; \ref{mr:weak:strategy} and the proof
+    of~\ref{thm:weak} supply this. The enlargement of the cubes, left unspecified in the
+    manuscript, is the ball $\oball{\centre Q}{2 m^{1/2} \side Q}$.
+\end{miniremark}
+
+\bibliographystyle{halpha}
+\bibliography{blueprint}
+
+\end{document}

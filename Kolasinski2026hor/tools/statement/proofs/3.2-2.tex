@@ -1,0 +1,18 @@
+%% proof: 3.2-2
+%% decls: MK2.NormalBundleAddition :: mk2_3_2_normal_bundle_addition_differential
+The Rocq proof first produces the relative differential. The map $\psi$ is the restriction to
+$\Nor(M)$ of the linear map $[ (x,y) \mapsto x+y ]$ (`mk2_normal_bundle_addition`); hence its
+relative differential at $(a,v)$ is the restriction of this linear map to $\Tan(\Nor(M),(a,v))$.
+The manuscript uses this tacitly.
+
+The univalence is proved on vectors, without the identity (1). If two vectors of $\Tan(\Nor(M),(a,v))$
+have the same image, their difference $w$ belongs to this cone, which is a linear subspace because
+$\Nor(M)$ is a submanifold of class~$1$ of $\R^n \times \R^n$ by~\cite[3.1.21]{Federer1969}. By
+\cite[3.2(a)]{Kolasinski2026hor}, formalised by~\ref{@mk2_3_2_normal_bundle_tangent@}, there are $t
+\in \Tan(M,a)$ and $u \in \Nor(M,a)$ with $w = \langle (t,u), L_a(v) \rangle$, and the vanishing of the
+image of~$w$ reads $( t - \langle t, Q_a(v) \rangle ) + u = 0$
+(`mk2_normal_bundle_linear_model_blocks`). The two summands are orthogonal
+(`mk2_submanifold_normal_pairing`); hence $u = 0$ and $\langle t, Q_a(v) \rangle = t$. Since $\|
+\mathbf b(M,a) \| \cdot |v| < 1$, the map $Q_a(v)$ is a strict contraction
+(`mk2_shape_operator_strict_contraction`); thus $t = 0$ and $w = 0$. This is the injectivity of
+$(\mathbf 1_{\Tan(M,a)} - Q_a(v)) \times \mathbf 1_{\Nor(M,a)}$ that the manuscript reads off from~(1).

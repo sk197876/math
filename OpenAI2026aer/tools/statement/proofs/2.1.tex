@@ -1,0 +1,54 @@
+%% proof: 2.1
+%% decls: OpenAI2026aer.StationaryDensity :: aer_2_1_density_closed_balls, OpenAI2026aer.StationaryDensity :: aer_2_1_support_density, OpenAI2026aer.StationaryDensity :: aer_2_1_open_ball_mass, OpenAI2026aer.MeanValue :: aer_2_1_weak_mean, OpenAI2026aer.MeanValue :: aer_2_1_trace_mean, OpenAI2026aer.MeanGradient :: aer_2_1_weak, OpenAI2026aer.MeanGradient :: aer_2_1_mean
+The three density declarations separate the monotonicity argument from its use at a
+support point. In `aer_2_1_density_closed_balls`, stationarity makes the local total first
+variation zero and gives the local finiteness required by Allard's monotonicity theory. The
+proof combines `allard_monotonicity_density`, which supplies a density and its lower mass
+bound, with `allard_5_1_2`, which supplies monotonicity on closed balls. The exponential in
+Allard's lower bound is $1$ when the first variation vanishes. Finiteness of the weight on
+compact subsets of $U$ then permits the remaining extended-real inequality to be written
+with real multiplication by $\omega_m\Theta s^m$.
+
+The proof of `aer_2_1_support_density` uses upper semicontinuity of the density rather than
+approximating the given support point by rectifiable points as
+in~\cite[Lemma~2.1]{OpenAI2026}. If the
+density at $p$ were below $1$, `allard_5_1_2_upper_semicontinuous` would give a ball about
+$p$ on which the density remained below $1$. That ball has positive weight because $p$ is in
+the support. Allard's integral-density theorem would then provide a point of positive integer
+density in the ball, contradicting the upper bound. In `aer_2_1_open_ball_mass`, the lower
+bound for closed balls is applied at radii $s<r$, their inclusion in the open ball of radius
+$r$ is used, and `allard_power_left_limit` passes to $s=r$. The factor $\Theta$ is removed by
+the preceding inequality $\Theta\ge1$.
+
+The common mean-value proof in `aer_2_1_weak_mean` first identifies the bundle integral of
+$u$ over the ball with its weight integral, using `aer_bundle_ball_integral`. For each
+$0<\alpha<1$, a radial profile is chosen with an inner plateau and an intermediate parameter
+$\beta$ satisfying $\alpha^2<\beta^2$. The declaration `aer_mean_monotonicity` compares the
+weighted moments at radii at most $r$. Its proof uses the nondecreasing radial primitive and
+the weak inequality with nonnegative test functions, filling in the sign argument given in
+the proof of~\cite[Lemma~2.1]{OpenAI2026}. The lower estimate in `aer_mean_centre` then exploits continuity at the
+support point and the integer-density lower mass input; it gives
+\begin{displaymath}
+    \omega_m r^m\alpha^m u(p)\le F(r).
+\end{displaymath}
+Here $F(r)$ is the moment attached to the profile. The estimate `aer_mean_upper` bounds that
+moment by the full integral because both $u$ and the profile are nonnegative and the profile
+is at most $1$. Finally `aer_mean_plateau_limit` lets $\alpha$ tend to $1$, thereby removing
+the extra factor $\alpha^m$ without requiring an interchange of derivatives and integrals at
+the level of the final statement.
+
+For `aer_2_1_trace_mean`, the proof applies `aer_trace_implies_weak`. That auxiliary result
+tests stationarity with $w\,g$ and splits the weighted divergence into a gradient pairing and
+a trace term. Nonnegativity of $w$ and of the trace almost everywhere gives the sign needed
+by the weak formulation. This is the weak-to-strong reduction left implicit in the final
+sentence of the proof of~\cite[Lemma~2.1]{OpenAI2026}.
+
+The coordinate-gradient wrappers organise the regularity hypotheses. In `aer_2_1_weak`, a
+class $1$ representation supplies $Du$, and `coordinate_gradientE` verifies the
+gradient--derivative identity before `aer_2_1_weak_mean` is invoked. In `aer_2_1_mean`, the
+class $2$ hypothesis is first weakened to class $1$. The declaration
+`aer_mean_gradient_class` expresses the coordinate gradient as a finite sum of directional
+derivatives multiplied by constant coordinate vectors, and hence supplies a differential $Dg$
+of the gradient. The proof then applies `aer_trace_implies_weak` and the weak wrapper, so the
+classical mean-value conclusion follows from exactly the same weak inequality rather than
+from a separate monotonicity calculation.

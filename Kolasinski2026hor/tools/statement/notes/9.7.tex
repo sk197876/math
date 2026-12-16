@@ -1,0 +1,105 @@
+%% key: MK2.DecayRestrictedPointBounds :: mk2_9_7_restricted_point_bounds
+%% item: Lemma 9.7
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_7_restricted_point_bounds@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$Q$ (the variables \rc{m}, \rc{l} and \rc{Q} of the source); let $n = d + l$. Suppose
+    $d > 0$, $Q > 0$, $0 < r < \infty$, $0 < \varepsilon < 1/2$, $U \subseteq \R^n$, $\cball 0{4r}
+    \subseteq U$, $V \in \IVar{d}(U)$, $\|\delta V\|(U) = 0$, $T \in \grass{n}{d}$, $p \in
+    \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$ and $\im q^* = T^\perp$. Let
+    $\Theta = \{ z : \density^d(\|V\|,z) = Q \}$ and
+    \begin{displaymath}
+        \tau(V,A) = \textint{A \times \grass{n}{d}}{} \| \project S - \project T \|^2 \ud V(z,S)
+        \quad \text{for $A \subseteq \R^n$} \,.
+    \end{displaymath}
+    Suppose
+    \begin{gather}
+        |q(z)| \le \varepsilon |z| / 4 \quad \text{for $z \in \cball 0{4r} \cap \spt \|V\|$} \,,
+        \\
+        \|V\|(\cball 0s) \le (Q + 1/2) \unitmeasure{d} s^d \,, \quad
+        \tau(V,\cball 0s) \le 2^{-d-1} \varepsilon^2 s^d
+        \quad \text{for $0 < s \le 4r$} \,,
+        \\
+        \|V\|(\cball 0{2s} \without \Theta) \le \tfrac 12 \varepsilon s^d
+        \quad \text{for $0 < s \le r$} \,,
+        \qquad
+        \tau(V,\cball 0{4r}) \le \tfrac{\varepsilon^2}{8d} \unitmeasure{d} (2r)^d \,.
+    \end{gather}
+    Let $V' = V \restrict (\oball 0{4r} \times \grass{n}{d})$ and $\Theta' = \{ z :
+    \density^d(\|V'\|,z) = Q \}$. Then $\|V'\|(\oball 0{4r}) < \infty$,
+    \begin{gather}
+        |q(z)| \le \varepsilon |z| / 4 \quad \text{for $z \in \oball 0{4r} \cap \spt \|V'\|$} \,,
+        \qquad
+        \tau(V',\cball 0s) \le 2^{-d-1} \varepsilon^2 s^d \quad \text{for $0 < s \le 2r$} \,,
+        \\
+        \|V'\|(\cylinder T0sr \without \Theta') \le \varepsilon s^d \quad \text{for $0 < s \le r/8$} \,,
+        \qquad
+        \|V'\|(\cylinder T0ss) \le 2Q \unitmeasure{d} (4s)^d \quad \text{for $0 < s < r/4$} \,,
+    \end{gather}
+    and, for $\|V'\|$~almost all $z \in \cylinder T0rr$,
+    \begin{displaymath}
+        \textint{\oball z{2r} \times \grass{n}{d}}{} | \project S - \project T | \ud V'(x,S) \le
+        \varepsilon \|V'\|(\oball z{2r}) \,, \qquad
+        \unitmeasure{d} t^d \le \|V'\|(\cball zt) \quad \text{for $0 < t < 2r$} \,.
+    \end{displaymath}
+    Here $\IVar{d}(U)$, $\|V\|$, $\|\delta V\|$ and $V \restrict$ are as
+    in~\cite[3.5, 3.1, 4.2]{Allard1972}, $\density^d$ is the density
+    of~\cite[2.10.19]{Federer1969}, $\cylinder T0sh$ is the closed cuboid
+    of~\cite[section~2]{Kolasinski2026hor}, $\| \cdot \|$ is the operator norm and $| \cdot |$ the
+    Euclidean norm on $\Hom(\R^n,\R^n)$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.7]{Kolasinski2026hor} asserts, under the hypotheses of 9.2, the
+    inclusions~(a), the mass bounds (b) and~(d), the null annulus~(c), the density bound~(e) and
+    the uniform tilt bound~(f), all for~$V$. The Rocq statement differs from it in the following
+    respects.
+
+    The theorem assumes only the parts 9.2(4), (5), (7), (8), (9) and~(10) of the hypotheses
+    of 9.2, with the height bound 9.2(7) in the pointwise form $|q(z)| \le \varepsilon |z|/4$;
+    since $\varepsilon < 1/2 < 1 - 2\delta$, the minimum in 9.2(7) equals~$\varepsilon$. The
+    conclusions are stated for the restriction $V'$ of 9.2. They concern sets contained in
+    $\oball 0{4r}$, on which $\|V'\|$ and $\|V\|$ agree, so that they are the corresponding
+    statements for~$V$: (d) only its upper bound, for $0 < s < r/4$ in place of $0 < s < r_0$;
+    (e) for $0 < s \le r/8$ in place of $0 < s < r_0$; (f) with~$\le$ in place of~$<$. The conclusions $\|V'\|(\oball 0{4r}) < \infty$, the height bound for $V'$,
+    the tilt bound for $V'$ and $0 < s \le 2r$, and the lower mass bound $\unitmeasure{d} t^d \le
+    \|V'\|(\cball zt)$ are added; they are used to apply 8.2 to~$V'$. The standing hypothesis $2
+    \le d < n$ is reduced to $d > 0$.
+
+    The remaining parts are formalised by other declarations. Part~(a) is
+    \ref{@mk2_9_7_cylinder_neighbourhood@}, $\cylinder T0rr + \oball 0{2r} \subseteq \oball
+    0{4r}$. The lower bound of (b) and~(d) is \ref{@mk2_9_7_cylinder_mass_lower@}, which passes
+    from $Q \unitmeasure{d} s^d \le \|V\|(\cball 0s)$ to the cuboid; the upper bound of~(b) is
+    9.2(6). The upper bound of~(d) is \ref{@mk2_9_7_cylinder_mass_upper@}: for a~measure~$\mu$
+    over~$\R^n$, $Q > 0$ and $s > 0$, the bound $\mu(\cball 0{4s}) \le (Q + 1/2) \unitmeasure{d}
+    (4s)^d$ of 9.2(5) at the radius~$4s$ implies $\mu(\cylinder T0ss) \le 2Q \unitmeasure{d}
+    (4s)^d$. Part~(e) is \ref{@mk2_9_7_cylinder_density_exception@}: for a~measure~$\mu$ whose
+    support satisfies $|q(z)| \le |z|/4$ for $|z| \le 2r$, a~set~$D$, $0 < s \le r$ and
+    $\varepsilon > 0$, the bound $\mu(\cball 0{2s} \without D) \le \frac 12 \varepsilon s^d$
+    of 9.2(8) implies $\mu(\cylinder T0sr \without D) < \varepsilon s^d$. Part~(c) is
+    \ref{@mk2_9_7_cylinder_annulus_null@}, for a~measure whose support satisfies $|q(z)| \le
+    \frac{1-2\delta}{4} |z|$ for $|z| \le 2r$.
+    `mk2_9_7_cylinder_squared_tilt_upper` is an auxiliary form of the removed
+    part~(g): $\tau(V,\cylinder T0sr) < \varepsilon^2 s^d$ for $0 < s \le r$, from
+    the height bound $|q(z)| \le |z|/4$ for $|z| \le 2r$ and the tilt bound 9.2(10) at
+    radius~$2s$. The manuscript no longer uses that form and instead applies 9.2(10)
+    on an enclosing ball.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The varifold~$V$ is a~function on the subsets of the part of $\R^n \times \grass{n}{d}$
+    lying over~$U$, and $V'$ is its restriction to the part over $\oball 0{4r}$
+    (`allard_local_open_restrict`), a~varifold in $\oball 0{4r}$. The tilt integrals are formed
+    after extending the varifolds by zero to $\R^n \times \grass{n}{d}$. The set~$U$ is not
+    assumed open; the hypothesis $\cball 0{4r} \subseteq U$ is all that is used of it. The
+    set~$\Theta'$ consists of the points at which the density of $\|V'\|$ exists and equals~$Q$.
+
+    The closed cuboids are written with two definitions, `menne_cylinder` with an~extended
+    real height and `mk2_closed_cylinder` with a~real height; for a~finite height they are the
+    same set. The tilt integral with the Euclidean norm in~(f) is `menne_local_tilt`; the
+    squared tilt with the operator norm is `mk2_squared_tilt`. The assertion for $\|V'\|$~almost
+    all~$z$ is `measure_almost_everywhere`: the set of points of $\cylinder T0rr$ where it fails
+    has $\|V'\|$ measure zero.
+\end{miniremark}

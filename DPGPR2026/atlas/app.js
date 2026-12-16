@@ -562,6 +562,179 @@
   };
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); });
 
+  // ------------------------------------------------------------------ article view (only with article.js)
+  // window.ATLAS_ARTICLE = {html, items: {num: [nodes]}, nodeItems: {node: [nums]}}: the manuscript as HTML,
+  // shown in place of the map; a click on a numbered item shows the declarations formalising it.
+  const ART = window.ATLAS_ARTICLE;
+  if (ART) {
+    const art = el('div', 'article'); art.id = 'article'; art.hidden = true; art.innerHTML = ART.html;
+    art.tabIndex = -1; viewport.appendChild(art);
+    art.querySelectorAll('.item').forEach((d) => {
+      if (ART.items[d.dataset.item]) { d.classList.add('mapped'); d.title = 'Show the Rocq declarations of ' + d.dataset.item; }
+    });
+    const btn = el('button', '', 'Article'); btn.id = 'btnView'; btn.title = 'Switch between the map and the article';
+    $('btnIndex').parentElement.prepend(btn);
+    let observer = null;
+    const typeset = (t) => {
+      try { window.katex.render(t.textContent.replace(/^\\\(|\\\)$|^\\\[|\\\]$/g, ''), t, { displayMode: t.classList.contains('display'), leqno: !!ART.leqno, trust: (c) => c.command === '\\href' && /^#/.test(c.url), macros: Object.assign({}, window.ATLAS_MACROS), throwOnError: false, strict: 'ignore' }); }
+      catch (err) { /* leave the source */ }
+    };
+    const setView = (show) => {
+      art.hidden = !show; btn.textContent = show ? 'Map' : 'Article';
+      if (show && !observer) {
+        observer = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { observer.unobserve(e.target); typeset(e.target); } }),
+                                            { root: art, rootMargin: '800px 0px' });
+        art.querySelectorAll('.math').forEach((t) => observer.observe(t));
+      }
+      if (!show) draw();
+    };
+    const showItem = (num) => {
+      setView(true);
+      art.querySelectorAll('.item.active').forEach((x) => x.classList.remove('active'));
+      const d = document.getElementById('item-' + num);
+      if (d) { d.classList.add('active'); d.scrollIntoView({ block: 'start' }); }
+    };
+    btn.onclick = () => setView(art.hidden);
+    art.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) {
+        e.preventDefault();
+        const t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const pd = e.target.closest('.proof[data-proof]');
+      if (pd && !String(window.getSelection())) { showProof(pd.dataset.proof); return; }
+      const d = e.target.closest('.item');
+      if (!d || String(window.getSelection()) || (d.classList.contains('miniremark') && !d.classList.contains('mapped'))) return;
+      const num = d.dataset.item, js = ART.items[num] || [];
+      art.querySelectorAll('.item.active, .proof.active').forEach((x) => x.classList.remove('active')); d.classList.add('active');
+      S.item = num; S.proof = null;
+      if (js.length) select(js.includes(S.sel) ? S.sel : js[0], false);
+      else { S.sel = -1; renderPanel(); }
+    });
+    // ?article opens the article view; ?item=N.M opens it at the item N.M, as a click on that item
+    ART.start = () => {
+      const q = new URLSearchParams(location.search), num = q.get('item'), pid = q.get('proof');
+      if (pid && PRF[pid]) { setView(true); const d = document.getElementById('proof-' + pid); if (d) d.scrollIntoView({ block: 'start' }); showProof(pid); }
+      else if (num && document.getElementById('item-' + num)) {
+        showItem(num); S.item = num; const js = ART.items[num] || [];
+        if (js.length && !js.includes(S.sel)) select(js[0], false); else renderPanel();
+      } else if (q.has('article')) setView(true);
+    };
+    // the proofs: ART.proofs = {id: {item, label, parts}}; a click on a proof shows the Rocq proofs of the
+    // declarations formalising it, from proofs.js (window.ATLAS_PROOFS = {e: entries, x: explanations}),
+    // loaded on the first click. e['n<node>'] = {p: proof, ln}: the proof of a declaration of the atlas;
+    // e['s<k>'] = {n, f, l, ln, k, c, p}: a declaration outside the atlas reached by these proofs (a step),
+    // with its statement and proof. x[id] = {nodes, h}: the explanation of the proof id, and the
+    // declarations whose proofs it explains (without one: the declarations of the item).
+    const PRF = ART.proofs || {};
+    art.querySelectorAll('.proof[data-proof]').forEach((d) => { d.classList.add('mapped'); d.title = 'Show the Rocq proof'; });
+    let loading = null;
+    const loadProofs = () => loading || (loading = new Promise((res, rej) => {
+      if (window.ATLAS_PROOFS) { res(); return; }
+      const sc = document.createElement('script'); sc.src = 'proofs.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+    }));
+    const showProof = (id) => {
+      art.querySelectorAll('.item.active, .proof.active').forEach((x) => x.classList.remove('active'));
+      const d = document.getElementById('proof-' + id); if (d) d.classList.add('active');
+      S.sel = -1; S.path = null; S.cone = null; S.coneKind = ''; S.proof = id; S.pstack = []; S.item = PRF[id].item;
+      renderPanel(); draw();
+      loadProofs().then(() => { if (S.proof === id) renderPanel(); },
+                        () => { if (S.proof === id) { loading = null; content.appendChild(el('p', 'note', 'The file proofs.js could not be loaded.')); } });
+    };
+    const wireSteps = (root) => {
+      const P = window.ATLAS_PROOFS;
+      root.querySelectorAll('a[data-p]').forEach((a) => {
+        const e = P.e[a.dataset.p]; if (e) a.title = e.n + ' — ' + e.f + '.v (a step of a proof)';
+        a.tabIndex = 0; a.setAttribute('role', 'link');
+        const go = () => { S.pstack.push(a.dataset.p); renderPanel(); };
+        a.addEventListener('click', go); a.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
+      });
+    };
+    const srcLine = (l, f, ln) => el('p', 'src', (l >= 0 ? M.dirs[l] : '') + '/theories/' + f + '.v, line ' + ln);
+    const renderProof = () => {
+      const pr = PRF[S.proof], P = window.ATLAS_PROOFS;
+      content.textContent = ''; content.scrollTop = 0;
+      const box = el('div', 'itembox'), h = el('div', 'ithead');
+      h.appendChild(el('span', '', pr.label));
+      const go = el('button', 'more', 'Show in the article');
+      go.onclick = () => { setView(true); const d = document.getElementById('proof-' + S.proof); if (d) d.scrollIntoView({ block: 'start' }); };
+      h.appendChild(go); box.appendChild(h); content.appendChild(box);
+      if (!P) { box.appendChild(el('p', 'note', 'Loading the Rocq proofs …')); return; }
+      const x = P.x[S.proof], js = x ? x.nodes : (ART.items[pr.item] || []);
+      if (!js.length) box.appendChild(el('p', 'note', 'No declaration of this account formalises this item.'));
+      else {
+        box.appendChild(el('p', 'note', js.length === 1 ? 'The Rocq proof of this declaration:' : 'The Rocq proofs of these ' + js.length + ' declarations:'));
+        const ul = el('ul', 'refs');
+        js.forEach((j) => {
+          const li = el('li'); li.appendChild(markOf(N[j])); li.appendChild(el('span', 'nm', N[j].n));
+          li.tabIndex = 0; li.addEventListener('click', () => select(j, art.hidden));
+          li.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') select(j, art.hidden); });
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      if (S.pstack.length) {
+        const e = P.e[S.pstack[S.pstack.length - 1]];
+        const nav = el('div', 'actions'), back = el('button', '', S.pstack.length > 1 ? 'Back to ' + P.e[S.pstack[S.pstack.length - 2]].n : 'Back to the proof');
+        back.onclick = () => { S.pstack.pop(); renderPanel(); }; nav.appendChild(back); content.appendChild(nav);
+        content.appendChild(el('h2', '', e.n));
+        const chips = el('div', 'chips');
+        const c1 = el('span', 'chip'); c1.appendChild(el('span', 'mark ' + e.k)); c1.appendChild(document.createTextNode(KIND[e.k] || e.k)); chips.appendChild(c1);
+        chips.appendChild(el('span', 'chip', 'a step of the proofs, outside the account'));
+        content.appendChild(chips); content.appendChild(srcLine(e.l, e.f, e.ln));
+        content.appendChild(el('h3', '', e.k === 'thm' ? 'Statement' : 'Declaration'));
+        const pre = el('pre', 'code'); pre.innerHTML = e.c; content.appendChild(pre);
+        if (e.p) { content.appendChild(el('h3', '', 'Proof')); const pp = el('pre', 'code'); pp.innerHTML = e.p; content.appendChild(pp); }
+      } else {
+        if (x && x.h) { content.appendChild(el('h3', '', 'Explanation')); const d = el('div', 'expl'); d.innerHTML = x.h; content.appendChild(d); }
+        else content.appendChild(el('p', 'note', 'This proof has no explanation yet.'));
+        js.forEach((j) => {
+          const e = P.e['n' + j], hd = el('h3', 'prfhead'), a = el('a', '', N[j].n); a.dataset.n = j;
+          hd.appendChild(document.createTextNode('Proof of ')); hd.appendChild(a); content.appendChild(hd);
+          if (!e) { content.appendChild(el('p', 'note', 'A definition: it has no proof.')); return; }
+          content.appendChild(srcLine(N[j].l, N[j].f, e.ln));
+          const pre = el('pre', 'code'); pre.innerHTML = e.p; content.appendChild(pre);
+        });
+      }
+      renderMath(content); wireLinks(content); wireSteps(content);
+    };
+    // the item of the manuscript to which the selected declaration belongs, at the top of the inspector
+    const base = renderPanel;
+    renderPanel = function () {
+      if (S.sel >= 0) S.proof = null;
+      if (S.proof) { renderProof(); return; }
+      base();
+      const nums = S.sel >= 0 ? (ART.nodeItems[S.sel] || []) : (S.item && !ART.items[S.item] ? [S.item] : []);
+      nums.slice().reverse().forEach((num) => {
+        const box = el('div', 'itembox'), js = ART.items[num] || [];
+        const h = el('div', 'ithead'); h.appendChild(el('span', '', 'Item ' + num + ' of the manuscript'));
+        const go = el('button', 'more', 'Show in the article'); go.onclick = () => showItem(num); h.appendChild(go);
+        box.appendChild(h);
+        const cov = (ART.covers || {})[num] || {}, mis = (ART.missing || {})[num] || [];
+        if (!js.length) box.appendChild(el('p', 'note', 'No declaration of this account formalises this item.'));
+        else {
+          box.appendChild(el('p', 'note', js.length === 1 ? 'Formalised by this declaration:' : 'Formalised by ' + js.length + ' declarations:'));
+          const ul = el('ul', 'refs');
+          js.forEach((j) => {
+            const li = el('li', j === S.sel ? 'cur' : ''); li.appendChild(markOf(N[j])); li.appendChild(el('span', 'nm', N[j].n));
+            if (cov[j]) { li.classList.add('hascov'); li.appendChild(el('span', 'cov', cov[j])); }
+            li.tabIndex = 0; li.addEventListener('click', () => select(j, art.hidden));
+            li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(j, art.hidden); });
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+        if (mis.length) {
+          box.appendChild(el('p', 'note', 'Not formalised:'));
+          const ul = el('ul', 'miss'); mis.forEach(([part, what]) => ul.appendChild(el('li', '', part + ': ' + what))); box.appendChild(ul);
+        }
+        content.prepend(box);
+      });
+    };
+  }
+
   // ------------------------------------------------------------------ start
   function fromHash() {
     const k = decodeURIComponent(location.hash.slice(1)); const i = byKey.has(k) ? byKey.get(k) : -1;
@@ -610,5 +783,6 @@
   readColors();
   const r0 = viewport.getBoundingClientRect(); S.W = r0.width; S.H = r0.height; S.scale = fitScale(); S.cx = M.w / 2; S.cy = M.h / 2;
   updateCount(); resize(); fromHash();
+  if (ART) ART.start();
   window.__atlas = { S: S, N: N, select: select, fit: fit };
 })();

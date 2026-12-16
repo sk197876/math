@@ -1,0 +1,3875 @@
+
+@@ Federer.NumericalSum :: numerical_sum
+> Definition numerical_sum
+The sum $\textsum{x \in A}{} f(x)$ of a~function with values in the extended real
+numbers~\cite[2.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The index type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (A : set I)
+The set~$A$ is a~subset of~$I$.
+
+> (f : I -> \bar R) :=
+The function~$f$ maps~$I$ into the extended real numbers.
+
+> extended_subtract
+> (nonnegative_sum A (fun x => extended_positive_part (f x)))
+> (nonnegative_sum A (fun x => extended_negative_part (f x))).
+The value is the difference, by `extended_subtract`, of the sums `nonnegative_sum` over~$A$ of the
+positive and the negative parts of~$f$. Both sums are nonnegative; hence the difference is
+undefined, that is \rc{None}, exactly when both sums equal~$\infty$. The theorem
+\rc{numerical\_sum\_defined} of the same file proves this equivalence in Rocq.
+
+@@ ctx Federer.EuclideanCoordinateSplit :: 1
+> Section Splitting.
+The section~\rc{Splitting} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Local Notation E k := (inner_metric_space (@euclidean_inner_productP R k)).
+The abbreviation `E k` stands for~$\R^k$ as a~metric space, with the Euclidean distance, for every
+natural number~$k$.
+
+@@ Federer.EuclideanCoordinateSplit :: euclidean_split
+> Definition euclidean_split
+The identification of~$\R^{n+1}$ with $\R^n \times \R$. The field~`R` and the number~$n$ are
+fixed by the section, and the local notation `E k` is~$\R^k$ regarded as a~metric space by
+`inner_metric_space`.
+
+> (x : E n.+1) : E n * R :=
+For $x \in \R^{n+1}$ the value is a~pair of a~member of~$\R^n$ and a~real number.
+
+> (coordinate_tail x, coordinate_head x).
+The pair consists of the remaining coordinates `coordinate_tail x` and the first coordinate
+`coordinate_head x` of~$x$.
+
+@@ Federer.EuclideanOneCoordinate :: euclidean_one_embed
+> Definition euclidean_one_embed
+The identification of~$\R$ with~$\R^1$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (t : R) :
+The number~$t$ belongs to~`R`.
+
+> inner_metric_space (@euclidean_inner_productP R 1) := [ffun _ => t].
+The value is the member of~$\R^1$, regarded as a~metric space by `inner_metric_space`, whose only
+coordinate is~$t$.
+
+@@ ctx Federer.LinearGroupSealed :: 1
+> Section Interface.
+The section~\rc{Interface} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Local Notation GL := (set_type (linear_group hB hb)).
+The abbreviation `GL` stands for the set `linear_group hB hb` of linear automorphisms of~`V` as
+a~type, formed by `set_type`: a~member consists of a~member of $\Hom(V,V)$ and a~proof that it
+belongs to the set.
+
+@@ Federer.LinearGroupSealed :: LinearGroupOperationsSignature
+> Module Type LinearGroupOperationsSignature.
+> Parameter mul : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b),
+> set_type (linear_group hB hb) -> set_type (linear_group hB hb) -> set_type (linear_group hB hb).
+> Parameter inv : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b),
+> set_type (linear_group hB hb) -> set_type (linear_group hB hb).
+> Parameter unit : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b), set_type (linear_group hB hb).
+> Parameter laws : forall (R : realType) (V : lmodType R) (B : V -> V -> R)
+> (hB : is_inner_product B) n (b : 'I_n -> V) (hb : is_basis b),
+> is_linear_group_structure (@mul R V B hB n b hb) (@inv R V B hB n b hb) (@unit R V B hB n b hb).
+> End LinearGroupOperationsSignature.
+The signature of the sealed module `LinearGroupOperations`, declaring a~multiplication, an
+inversion and a~unit on the type of members of `linear_group`, and the law
+`is_linear_group_structure`.
+
+@@ Federer.LinearGroupSealed :: linear_group_inv
+> Definition linear_group_inv : GL -> GL := @LinearGroupOperations.inv R V B hB n b hb.
+The inversion of the linear group.
+
+@@ ctx Federer.LinearGroupTopology :: 1
+> Section LinearGroup.
+The section~\rc{LinearGroup} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+> Local Notation H := (inner_metric_space (hom_inner_productP hB hB hb)).
+The abbreviation `H` stands for $\Hom(V,V)$ as a~metric space, with the distance $|f - g|$ given by
+the inner product $f \bullet g$ of `hom_inner` for the basis~`b`.
+
+@@ ctx Federer.LinearGroupTopology :: 2
+> Local Notation GL := (set_type linear_group).
+The abbreviation `GL` stands for the set `linear_group` of linear automorphisms of~`V` as a~type,
+formed by `set_type`: a~member consists of a~member of $\Hom(V,V)$ and a~proof that it belongs to
+the set.
+
+@@ Federer.LinearGroupTopology :: hom_identity
+> Definition hom_identity : Hom V V := hom_of_linear (linear_id V).
+The identity map of~$V$ as a~member of `Hom`.
+
+@@ Federer.LinearGroupTopology :: linear_group
+> Definition linear_group : set H := [set f | injective (f : Hom V V)].
+The set of injective members of $\Hom(V,V)$. Since $V$ has the finite basis~`b`, these are the
+linear automorphisms of~$V$.
+
+@@ Federer.LinearGroupTopology :: is_linear_group_structure
+> Record is_linear_group_structure
+The laws of the operations of the linear group. The type `GL` is the local notation for the set
+`linear_group` of automorphisms of~$V$ regarded as a~type, and `set_val` gives the underlying
+member of $\Hom(V,V)$.
+
+> (mul : GL -> GL -> GL)
+The multiplication `mul` is a~binary operation on `GL`.
+
+> (inv : GL -> GL)
+The inversion `inv` is a~function of `GL` into itself.
+
+> (e : GL) : Prop := {
+The unit~$e$ is a~member of `GL`; the record is a~proposition.
+
+> linear_group_mulE : forall a c, set_val (mul a c) = hom_comp (set_val a : Hom V V) (set_val c);
+The first field states that the multiplication is the composition: $\mathrm{mul}(a,c) = a \circ c$.
+
+> linear_group_invE : forall a, hom_comp (set_val (inv a) : Hom V V) (set_val a) = hom_identity;
+The second field states that $a^{-1} \circ a = \id{V}$, where $a^{-1}$ is $\mathrm{inv}(a)$.
+
+> linear_group_unitE : set_val e = hom_identity
+> }.
+The third field states that the unit is the identity map `hom_identity`.
+
+@@ ctx Federer.NormMetric :: 1
+> Section Metric.
+The section~\rc{Metric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variable V : lmodType R.
+The type~`V` is a~vector space over~`R`, a~structure `lmodType` of MathComp.
+
+> Variable N : V -> R.
+The function~`N` maps~`V` into~`R`; it is the norm of~`V`.
+
+> Hypothesis hN : is_real_norm N.
+The proof~`hN` certifies that~`N` is a~norm, in the sense of `is_real_norm`.
+
+> Local Notation M := (real_norm_metric_space hN).
+The abbreviation `M` stands for the type `real_norm_metric_space hN`, which is~`V` under another
+name, with the distance $N(x - y)$.
+
+@@ Federer.NormMetric :: real_norm_metric_space
+> Definition real_norm_metric_space
+The vector space~$V$ regarded as a~metric space with the distance $N(x - y)$ of a~norm~$N$.
+In the account of the anisotropic Michael--Simon inequality it occurs as `real_norm_metric_space hNn`; this type and
+`inner_metric_space hBn` are two names for~$\R^{\adim}$ with the same distance.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (V : lmodType R)
+The type~`V` is a~vector space over~`R`.
+
+> (N : V -> R)
+The function~$N$ assigns a~member of~`R` to every member of~$V$.
+
+> (_ : is_real_norm N) : Type := V.
+The unnamed argument is a~proof that $N$ is a~norm (`is_real_norm`). The type is~$V$ itself.
+
+@@ Federer.PartialFunctionUP :: partial_function
+> Record partial_function
+A~function defined on a~subset of~$X$ with values in~$Y$, given by its graph: a~relation between
+$X$ and~$Y$ together with a~proof that it relates each point to at most one value. Federer's
+functions with $\dmn f \subseteq X$ are rendered in this way; no value is assigned outside the
+domain.
+
+> (X Y : Type) := {
+The types $X$ and~$Y$ contain the arguments and the values; the fields of the record follow.
+
+> partial_function_graph : X -> Y -> Prop;
+The field `partial_function_graph` is the graph, a~relation between $X$ and~$Y$. For a~partial
+function~$f$ the proposition `partial_function_graph f x y` reads $f(x) = y$.
+
+> partial_function_single_valued : forall x y z,
+> partial_function_graph x y -> partial_function_graph x z -> y = z
+> }.
+The field `partial_function_single_valued` states that the graph relates each point to at most
+one value: if $f(x) = y$ and $f(x) = z$, then $y = z$.
+
+@@ Federer.PartialFunctionUP :: partial_function_domain
+> Definition partial_function_domain
+The domain $\dmn f$ of a~partial function~$f$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y) : set X :=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~subset of~$X$.
+
+> [set x | exists y, partial_function_graph f x y].
+The value is the set of points related to some value, that is, the set of the points~$x$ with
+$f(x) = y$ for some~$y$.
+
+@@ Federer.PartialFunctionUP :: partial_function_preimage
+> Definition partial_function_preimage
+The inverse image $f^{-1} [ A ] = \dmn f \cap \{ x : f(x) \in A \}$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (A : set Y) : set X :=
+For a~subset~$A$ of~$Y$ the value is a~subset of~$X$.
+
+> [set x | exists y, partial_function_graph f x y /\ A y].
+The value is the set of the points~$x$ with $f(x) = y$ for some $y \in A$.
+
+@@ Federer.ExtendedRealOrderTopology :: extended_real_line
+> Definition extended_real_line
+The extended real numbers $\{ t : -\infty \le t \le \infty \}$ as a~topological space with the
+order topology.
+
+> (R : realType) : topologicalType :=
+For a~field~`R` of real numbers (`realType`) the value is a~topological space
+(`topologicalType`).
+
+> [the topologicalType of order_topology (\bar R)].
+The value is the topological structure registered on `order_topology (\bar R)`. The type `\bar R`
+is that of MathComp; `order_topology` attaches the topology.
+
+@@ ctx Federer.MetricProductBackground :: 1
+> Section ProductMetric.
+The section~\rc{ProductMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Context (R : realType) (T U : metricType R).
+The command \rc{Context} declares the variables of the section. The type~`R` is a~field of real
+numbers, a~structure `realType` of MathComp. The types $T$ and~$U$ are metric spaces with
+distances in~`R`.
+
+> Local Notation M := (metric_product T U).
+The abbreviation `M` stands for the type `metric_product T U`, the Cartesian product $T \times U$ of
+metric spaces $T$ and~$U$; the section attaches to it the distance
+$\max \{ d(x_1,y_1) , d(x_2,y_2) \}$ between $(x_1,x_2)$ and $(y_1,y_2)$.
+
+@@ Federer.MetricProductBackground :: metric_product
+> Definition metric_product
+The Cartesian product $T \times U$ of two metric spaces as a~type of its own, to which the
+maximum distance is attached below.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T U : metricType R) : Type := (T * U)%type.
+For metric spaces $T$ and~$U$ with distances in~`R` the type is the Cartesian product
+\rc{(T * U)\%type}.
+
+@@ Federer.PartialFunctionBasic :: partial_function_total
+> Definition partial_function_total
+An~everywhere defined function as a~partial function, with the graph $\{ (x,y) : f(x) = y \}$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : X -> Y) : partial_function X Y.
+For a~function~$f$ of~$X$ into~$Y$ the value is a~partial function of~$X$ into~$Y$, constructed
+by the proof script that follows.
+
+> Proof.
+> refine (@Build_partial_function X Y (fun x y => f x = y) _).
+The script gives the constructor `Build_partial_function` the graph which relates $x$ to~$y$ if
+and only if $f(x) = y$; the proof that the graph is single valued is left open.
+
+> by move=> x y z <- <-.
+> Defined.
+The last line of the script proves that the graph is single valued: if $f(x) = y$ and $f(x) =
+z$, then $y = z$. The command \rc{Defined} ends the construction.
+
+@@ ctx Federer.RealMetricBackground :: 1
+> Section RealMetric.
+The section~\rc{RealMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation M := (real_line_metric R).
+The abbreviation `M` stands for the type `real_line_metric R`, which is~`R` under another name; the
+section attaches to it the distance $|x - y|$.
+
+@@ Federer.RealMetricBackground :: real_line_metric
+> Definition real_line_metric
+The real numbers as a~metric space with the distance $|x - y|$.
+
+> (R : realType) : Type := R.
+For a~field~`R` of real numbers (`realType`) the type is `R` itself.
+
+@@ ctx Federer.MetricSubsetBackground :: 1
+> Section SubsetMetric.
+The section~\rc{SubsetMetric} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Context (R : realType) (T : metricType R) (A : set T).
+The command \rc{Context} declares the variables of the section. The type~`R` is a~field of real
+numbers, a~structure `realType` of MathComp. The type~$T$ is a~metric space with distances
+in~`R`, and $A$ is a~subset of~$T$.
+
+> Local Notation M := (metric_subset A).
+The abbreviation `M` stands for the type `metric_subset A` of the members of a~subset~$A$ of
+a~metric space~$T$; the section attaches to it the distance of~$T$.
+
+@@ Federer.MetricSubsetBackground :: metric_subset
+> Definition metric_subset
+A~subset~$A$ of a~metric space as a~type.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : metricType R)
+The type~$T$ is a~metric space with distances in~`R`.
+
+> (A : set T) : Type := set_type A.
+For a~subset~$A$ of~$T$ the type is the type `set_type A` of MathComp, whose members are the
+points of~$A$.
+
+@@ Federer.PartialFunctionPostcomposition :: partial_function_postcompose
+> Definition partial_function_postcompose
+The composition $g \circ f$ of a~partial function~$f$ with an~everywhere defined function~$g$;
+its domain is that of~$f$.
+
+> (X Y Z : Type)
+The types $X$, $Y$ and~$Z$ contain the arguments of~$f$, its values, and the values of~$g$.
+
+> (f : partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (g : Y -> Z) : partial_function X Z.
+For a~function~$g$ of~$Y$ into~$Z$ the value is a~partial function of~$X$ into~$Z$, constructed
+by the proof script that follows.
+
+> Proof.
+> refine (@Build_partial_function X Z (fun x z => exists y,
+> partial_function_graph f x y /\ g y = z) _).
+The script gives the constructor `Build_partial_function` the graph which relates $x$ to~$z$ if
+and only if $f(x) = y$ and $g(y) = z$ for some~$y$; the proof that the graph is single valued is
+left open.
+
+> move=> x z w [y [hy <-]] [v [hv <-]].
+The last two lines of the script prove that the graph is single valued. This line takes
+a~point~$x$ related to $z$ and to~$w$, with points $y$ and~$v$ such that $f(x) = y$, $z = g(y)$,
+$f(x) = v$ and $w = g(v)$.
+
+> by rewrite (partial_function_single_valued hy hv).
+> Defined.
+Since $f$ is single valued, $y = v$, hence $g(y) = g(v)$. The command \rc{Defined} ends the
+construction.
+
+@@ Federer.PositiveRadiusLimits :: positive_radius_values
+> Definition positive_radius_values
+The set $\{ f(r) : 0 < r < e \}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (f : R -> \bar R)
+The function~$f$ assigns an~extended real number to every real number.
+
+> (e : R) :=
+The bound~$e$ is a~real number.
+
+> [set y | exists r : R, (0<r<e)%R /\ y=f r].
+The value is the set of the extended real numbers~$y$ with $y = f(r)$ for some real number~$r$
+with $0 < r < e$; the suffix \rc{\%R} marks the inequalities as read in~`R`.
+
+@@ Federer.PositiveRadiusLimits :: positive_radius_upper_limit
+> Definition positive_radius_upper_limit
+The upper limit $\limsup_{r \to 0+} f(r)$ of a~function~$f$ of~`R` into the extended real
+numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (f : R -> \bar R) :=
+The function~$f$ assigns an~extended real number to every real number.
+
+> extended_real_inf [set b | exists e : R, (0<e)%R /\ b=extended_real_sup (positive_radius_values f e)].
+The value is
+\begin{displaymath}
+    \limsup_{r \to 0+} f(r) = \inf \{ \sup \{ f(r) : 0 < r < e \} : 0 < e < \infty \} \,,
+\end{displaymath}
+with the infimum `extended_real_inf` and the supremum `extended_real_sup` of sets of extended
+real numbers.
+
+@@ Federer.PositiveRadiusLimits :: positive_radius_lower_limit
+> Definition positive_radius_lower_limit
+The lower limit $\liminf_{r \to 0+} f(r)$ of a~function~$f$ of~`R` into the extended real
+numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (f : R -> \bar R) :=
+The function~$f$ assigns an~extended real number to every real number.
+
+> extended_real_sup [set b | exists e : R, (0<e)%R /\ b=extended_real_inf (positive_radius_values f e)].
+The value is
+\begin{displaymath}
+    \liminf_{r \to 0+} f(r) = \sup \{ \inf \{ f(r) : 0 < r < e \} : 0 < e < \infty \} \,,
+\end{displaymath}
+with the supremum `extended_real_sup` and the infimum `extended_real_inf` of sets of extended
+real numbers.
+
+@@ Federer.TopologicalBorel :: open_family_within_whole
+> Lemma open_family_within_whole
+Every open set is a~subset of the whole space; this trivial proof is the argument `hS` of
+`generated_borel_family`.
+
+> (T : topologicalType) :
+The type~$T$ is a~topological space.
+
+> forall A : set T, open A ->
+The lemma concerns every open subset~$A$ of~$T$.
+
+> A `<=` setT.
+The conclusion is $A \subseteq T$; `setT` is the set of all members of~$T$.
+
+@@ Federer.TopologicalBorel :: borel_set
+> Definition borel_set
+The family of Borel sets of a~topological space~\cite[2.2.1]{Federer1969}: the Borel family
+generated by the open sets.
+
+> (T : topologicalType) : set (set T) :=
+For a~topological space~$T$ the value is a~family of subsets of~$T$.
+
+> generated_borel_family (@open_family_within_whole T).
+The value is `generated_borel_family` applied to the proof `open_family_within_whole`; the family
+of the open sets and the whole space~$T$ are read off from the statement of that proof.
+
+@@ Federer.ExtendedRealBounds :: extended_real_sup
+> Definition extended_real_sup
+The supremum of a~set of extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set (\bar R)) :=
+The set~$S$ consists of extended real numbers.
+
+> ExtendedRealBounds.value S.
+The value is the member `value` of the sealed module `ExtendedRealBounds`, applied to~$S$.
+
+@@ Federer.ExtendedRealBounds :: extended_real_inf
+> Definition extended_real_inf
+The infimum of a~set of extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set (\bar R)) :=
+The set~$S$ consists of extended real numbers.
+
+> - extended_real_sup [set y | S (- y)].
+The value is $\inf S = - \sup \{ y : -y \in S \}$, with the supremum `extended_real_sup`.
+
+@@ Federer.MetricClosedBalls :: metric_closed_ball
+> Definition metric_closed_ball
+The closed ball $\cball{c}{r} = \{ x : d(c,x) \le r \}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : metricType R)
+The type~$T$ is a~metric space with distances in~`R`.
+
+> (c : T)
+The centre~$c$ is a~point of~$T$.
+
+> (r : R) : set T := [set x | mdist c x <= r].
+For a~real number~$r$ the value is the set of the points~$x$ of~$T$ with $d(c,x) \le r$, where
+`mdist` is the distance of~$T$.
+
+@@ Federer.ExtendedRealBoundsSealed :: ExtendedRealBoundsSignature
+> Module Type ExtendedRealBoundsSignature.
+The signature of the sealed module `ExtendedRealBounds`. It declares the object `value` and one
+law, which determines `value`.
+
+> Parameter value : forall (R : realType), set (\bar R) -> \bar R.
+The object `value` assigns to every field~`R` of real numbers and every set of extended real
+numbers over~`R` an~extended real number.
+
+> Parameter laws : forall (R : realType) (S : set (\bar R)),
+> is_extended_real_supremum S (@value R S).
+> End ExtendedRealBoundsSignature.
+The law states that, for every set~$S$ of extended real numbers, `value S` satisfies
+`is_extended_real_supremum`. Line~7 closes the signature.
+
+@@ Federer.MetricDiameter :: extended_metric_diameter
+> Definition extended_metric_diameter
+The diameter $\diam A$ of a~subset of a~metric space, as an~extended real number.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (A : set X) := @MetricDiameter.value R X A.
+For a~subset~$A$ of~$X$ the value is the member `value` of the sealed module `MetricDiameter`,
+applied to~$A$.
+
+@@ Federer.ExtendedRealBoundsUP :: is_extended_real_supremum
+> Record is_extended_real_supremum
+The extended real number~$c$ is the least upper bound of the set~$S$ of extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (S : set (\bar R)) c : Prop := {
+The set~$S$ consists of extended real numbers, and the candidate~$c$ is an~extended real number;
+the fields of the record follow.
+
+> extended_real_supremum_upper : forall x, S x -> x <= c;
+The first field states that $c$ is an~upper bound: $x \le c$ for $x \in S$.
+
+> extended_real_supremum_least : forall d, (forall x, S x -> x <= d) -> c <= d
+> }.
+The second field states that $c \le d$ for every upper bound~$d$ of~$S$.
+
+@@ Federer.ExtendedRealPartial :: extended_add
+> Definition extended_add
+The sum of two extended real numbers, undefined (\rc{None}) for $\infty + ( -\infty )$ and $(
+-\infty ) + \infty$.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x y : \bar R) :=
+The summands $x$ and~$y$ are extended real numbers over~`R`.
+
+> if adde_def x y then Some (x + y) else None.
+If `adde_def x y` holds, that is, if the sum is not of one of these two forms, the value is
+\rc{Some (x + y)}; otherwise it is \rc{None}.
+
+@@ Federer.ExtendedRealPartial :: extended_subtract
+> Definition extended_subtract
+The difference $x - y$, undefined when the sum $x + (-y)$ is undefined.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x y : \bar R) :=
+The numbers $x$ and~$y$ are extended real numbers over~`R`.
+
+> extended_add x (- y).
+The value is the partial sum `extended_add` of $x$ and~$-y$.
+
+@@ Federer.ExtendedRealPartial :: extended_positive_part
+> Definition extended_positive_part
+The positive part $\sup \{ x , 0 \}$.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x : \bar R) :=
+The number~$x$ is an~extended real number over~`R`.
+
+> Order.max x 0.
+The value is the larger of $x$ and~$0$.
+
+@@ Federer.ExtendedRealPartial :: extended_negative_part
+> Definition extended_negative_part
+The negative part $\sup \{ -x , 0 \}$.
+
+> (R : realDomainType)
+The ring~`R` is a~totally ordered integral domain (`realDomainType`).
+
+> (x : \bar R) :=
+The number~$x$ is an~extended real number over~`R`.
+
+> extended_positive_part (-x).
+The value is the positive part of~$-x$.
+
+@@ Federer.MetricDiameterSealed :: MetricDiameterSignature
+> Module Type MetricDiameterSignature.
+The signature of the sealed module `MetricDiameter`. It declares the object `value` and one law,
+which determines `value`.
+
+> Parameter value : forall (R : realType) (X : metricType R), set X -> \bar R.
+The object `value` assigns to every field~`R` of real numbers, every metric space~$X$ with
+distances in~`R` and every subset of~$X$ an~extended real number.
+
+> Parameter laws : forall (R : realType) (X : metricType R) (A : set X),
+> is_extended_metric_diameter A (@value R X A).
+> End MetricDiameterSignature.
+The law states that, for every subset~$A$ of~$X$, `value A` satisfies
+`is_extended_metric_diameter`. Line~7 closes the signature.
+
+@@ Federer.CoveringFamilyUP :: metric_set_bounded
+> Definition metric_set_bounded
+The set~$A$ is bounded.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (A : set X) := extended_metric_diameter A < +oo.
+For a~subset~$A$ of~$X$ the proposition reads $\diam A < \infty$, with the diameter
+`extended_metric_diameter`.
+
+@@ Federer.MetricDiameterUP :: is_extended_metric_diameter
+> Record is_extended_metric_diameter
+The extended real number~$d$ is the diameter of~$A$: the least number $0 \le d \le \infty$ with
+$d(x,y) \le d$ for $x, y \in A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (d : \bar R) : Prop := {
+The candidate diameter~$d$ is an~extended real number; the fields of the record follow.
+
+> metric_diameter_nonnegative : 0 <= d;
+The first field states that $0 \le d$.
+
+> metric_diameter_upper : forall x y, A x -> A y -> (mdist x y)%:E <= d;
+The second field states that $d(x,y) \le d$ for $x, y \in A$; \rc{(mdist x y)\%:E} is the
+distance as an~extended real number.
+
+> metric_diameter_least : forall b, 0 <= b ->
+> (forall x y, A x -> A y -> (mdist x y)%:E <= b) -> d <= b
+> }.
+The third field states that $d \le b$ for every extended real number $b \ge 0$ with $d(x,y) \le
+b$ for $x, y \in A$. The diameter of the empty set is therefore~$0$.
+
+@@ Federer.CompactSupportFunctionUP :: real_function_support
+> Definition real_function_support
+The support $\spt f = \Clos \{ x : f(x) \ne 0 \}$ of a~real valued function on a~topological
+space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : topologicalType)
+The type~$X$ is a~topological space.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> closure [set x | f x <> 0].
+The value is the closure of the set $\{ x : f(x) \ne 0 \}$; `closure` is the closure of
+MathComp.
+
+@@ Federer.CompactSupportFunctionUP :: compactly_supported_continuous_functions
+> Definition compactly_supported_continuous_functions
+The set $\ccspace{X}$ of~\cite[2.5.13]{Federer1969}: the continuous functions $f : X \to \R$ with
+compact support.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : topologicalType) : set (X -> R) :=
+For a~topological space~$X$ the value is a~set of functions of~$X$ into~`R`.
+
+> [set f | continuous (f : X -> real_line_metric R) /\ compact (real_function_support f)].
+The function~$f$ belongs to the set if and only if it is continuous and its support
+`real_function_support f` is compact. Continuity refers to the topology of~`X` and to the metric
+space `real_line_metric R` of the real numbers; `continuous` and `compact` are those of MathComp.
+
+@@ Federer.FunctionLatticeUP :: function_nonnegative
+> Definition function_nonnegative
+The function~$f$ is nonnegative.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (f : X -> R) := forall x, 0 <= f x.
+For a~function~$f$ of~$X$ into~`R` the proposition states that $f(x) \ge 0$ for every~$x$.
+
+@@ Federer.FunctionLatticeUP :: positive_function_lattice
+> Definition positive_function_lattice
+The set $L^+ = L \cap \{ f : f \ge 0 \}$ of~\cite[2.5.1]{Federer1969} for a~set~$L$ of real
+valued functions.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R)) :=
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> [set f | L f /\ function_nonnegative f].
+The value is the set of the functions~$f$ with $f \in L$ and $f \ge 0$ in the sense of
+`function_nonnegative`.
+
+@@ Federer.MeasureAlmostUP :: measure_almost_everywhere
+> Definition measure_almost_everywhere
+The proposition `measure_almost_everywhere mu P` states that $\mu$~almost all points belong
+to~$P$~\cite[2.3.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (P : set X) : Prop := mu (~` P) = 0.
+For a~subset~$P$ of~$X$ the proposition states that $\mu ( X \without P ) = 0$. The notation
+\rc{\~{}\`{} P} is the complement of~$P$.
+
+@@ Federer.MeasureAlmostUP :: measure_almost_included
+> Definition measure_almost_included
+The proposition states that $B$ contains $\mu$~almost all of~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A B : set X) : Prop := mu (A `\` B) = 0.
+For subsets $A$ and~$B$ of~$X$ the proposition states that $\mu ( A \without B ) = 0$.
+
+@@ Federer.MeasureIntegralUP :: partial_step_upper_locus
+> Definition partial_step_upper_locus
+The set of points~$x$ at which both partial functions are defined and $u(x) \ge f(x)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (u : partial_function X (real_line_metric R))
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set x | exists y z, partial_function_graph u x y /\ partial_function_graph f x z /\ z <= y%:E].
+The value is the set of the points~$x$ for which there are $y$ and~$z$ with $u(x) = y$, $f(x) =
+z$ and $z \le y$; the notation \rc{y\%:E} is~$y$ as an~extended real number.
+
+@@ Federer.MeasureIntegralUP :: partial_step_lower_locus
+> Definition partial_step_lower_locus
+The set of points~$x$ at which both partial functions are defined and $u(x) \le f(x)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (u : partial_function X (real_line_metric R))
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set x | exists y z, partial_function_graph u x y /\ partial_function_graph f x z /\ y%:E <= z].
+The value is the set of the points~$x$ for which there are $y$ and~$z$ with $u(x) = y$, $f(x) =
+z$ and $y \le z$; the notation \rc{y\%:E} is~$y$ as an~extended real number.
+
+@@ Federer.MeasureIntegralUP :: is_measure_upper_function
+> Definition is_measure_upper_function
+The partial function~$u$ is a~$\mu$~step function, and $u(x) \ge f(x)$ for $\mu$~almost
+all~$x$~\cite[2.4.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R))
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> (u : partial_function X (real_line_metric R)) :=
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> is_measure_step_function mu u /\ measure_almost_everywhere mu (partial_step_upper_locus u f).
+The function~$u$ is a~$\mu$~step function (`is_measure_step_function`), and $\mu$~almost all
+points belong to `partial_step_upper_locus u f`, the set where $u$ and~$f$ are defined and $u(x)
+\ge f(x)$.
+
+@@ Federer.MeasureIntegralUP :: is_measure_lower_function
+> Definition is_measure_lower_function
+The partial function~$u$ is a~$\mu$~step function, and $u(x) \le f(x)$ for $\mu$~almost
+all~$x$~\cite[2.4.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R))
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> (u : partial_function X (real_line_metric R)) :=
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> is_measure_step_function mu u /\ measure_almost_everywhere mu (partial_step_lower_locus u f).
+The function~$u$ is a~$\mu$~step function (`is_measure_step_function`), and $\mu$~almost all
+points belong to `partial_step_lower_locus u f`, the set where $u$ and~$f$ are defined and $u(x)
+\le f(x)$.
+
+@@ Federer.MeasureIntegralUP :: measure_upper_step_values
+> Definition measure_upper_step_values
+The set of the extended real numbers $\mu(u)$ corresponding to all $\mu$~step functions~$u$ with
+$u \ge f$ almost everywhere.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set a | exists u, is_measure_upper_function mu f u /\ is_measure_step_integral mu u a].
+The number~$a$ belongs to the set if and only if $a = \mu(u)$ for some~$u$ satisfying
+`is_measure_upper_function mu f u`, where $\mu(u)$ is the sum of `is_measure_step_integral`.
+
+@@ Federer.MeasureIntegralUP :: measure_lower_step_values
+> Definition measure_lower_step_values
+The set of the extended real numbers $\mu(u)$ corresponding to all $\mu$~step functions~$u$ with
+$u \le f$ almost everywhere.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`.
+
+> [set a | exists u, is_measure_lower_function mu f u /\ is_measure_step_integral mu u a].
+The number~$a$ belongs to the set if and only if $a = \mu(u)$ for some~$u$ satisfying
+`is_measure_lower_function mu f u`, where $\mu(u)$ is the sum of `is_measure_step_integral`.
+
+@@ Federer.MeasureIntegralUP :: is_measure_upper_integral
+> Definition is_measure_upper_integral
+The extended real number~$a$ is the upper integral $\textint{}{*} f \ud \mu$
+of~\cite[2.4.2]{Federer1969}: the greatest lower bound of `measure_upper_step_values`. If that
+set is empty, then $a = \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> (forall b, measure_upper_step_values mu f b -> a <= b) /\
+The number~$a$ is a~lower bound: $a \le b$ for every~$b$ in `measure_upper_step_values mu f`.
+
+> (forall c, (forall b, measure_upper_step_values mu f b -> c <= b) -> c <= a).
+Every lower bound~$c$ of that set satisfies $c \le a$.
+
+@@ Federer.MeasureIntegralUP :: is_measure_lower_integral
+> Definition is_measure_lower_integral
+The extended real number~$a$ is the lower integral $\textint{*}{} f \ud \mu$
+of~\cite[2.4.2]{Federer1969}: the least upper bound of `measure_lower_step_values`. If that set is
+empty, then $a = -\infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> (forall b, measure_lower_step_values mu f b -> b <= a) /\
+The number~$a$ is an~upper bound: $b \le a$ for every~$b$ in `measure_lower_step_values mu f`.
+
+> (forall c, (forall b, measure_lower_step_values mu f b -> b <= c) -> a <= c).
+Every upper bound~$c$ of that set satisfies $a \le c$.
+
+@@ Federer.MeasureIntegralUP :: is_measure_integral
+> Definition is_measure_integral
+The proposition `is_measure_integral mu f a` states that $f$ is a~$\mu$~integrable function with
+$\textint{}{} f \ud \mu = a$ in the sense of~\cite[2.4.2]{Federer1969}. The value~$a$ may be
+$\infty$ or $-\infty$; in the statements of this account it is always of the form \rc{b\%:E}
+with a~real number~$b$, so that $f$ is $\mu$~summable. There is at most one such~$a$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> is_measure_measurable_function mu f /\ is_measure_upper_integral mu f a /\ is_measure_lower_integral mu f a.
+The partial function~$f$ is $\mu$~measurable (`is_measure_measurable_function`), and the upper
+and the lower integral of~$f$ both equal~$a$.
+
+@@ Federer.MeasureUP :: is_measure
+> Record is_measure
+A~measure over a~set in the sense of~\cite[2.1.2]{Federer1969}, that is, an~outer measure defined
+on all subsets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$I$; the fields of the
+record follow.
+
+> measure_nonnegative : forall A, 0 <= mu A;
+The first field states that $\mu(A) \ge 0$ for every~$A$.
+
+> measure_countable_cover : forall (A : set I) (F : set (set I)),
+> countable F -> A `<=` \bigcup_(B in F) B -> mu A <= nonnegative_sum F mu
+> }.
+The second field states that
+\begin{displaymath}
+    \mu(A) \le \textsum{B \in F}{} \mu(B) \quad \text{whenever $F$ is a~countable family of sets
+    and $A \subseteq \tbcup F$} \,.
+\end{displaymath}
+The sum is `nonnegative_sum`. The case $F = \varnothing$ gives $\mu(\varnothing) = 0$, and the
+case of a~family with one member gives monotonicity.
+
+@@ Federer.MeasureUP :: measure_measurable
+> Definition measure_measurable
+The set~$A$ is $\mu$~measurable in the sense of Carath\'eodory~\cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> (A : set I) :=
+The set~$A$ is a~subset of~$I$.
+
+> forall T, mu T = mu (T `&` A) + mu (T `\` A).
+The proposition states that $\mu(T) = \mu ( T \cap A ) + \mu ( T \without A )$ for every
+set~$T$.
+
+@@ Federer.RadonMeasureUP :: is_radon_measure
+> Record is_radon_measure
+A~Radon measure in the sense of~\cite[2.2.5]{Federer1969}. The space is a~locally compact
+Hausdorff space; $\mu(K) < \infty$ for every compact set~$K$; every open set is $\mu$~measurable;
+\begin{gather}
+    \mu(V) = \sup \{ \mu(K) : \text{$K$ is compact, $K \subseteq V$} \} \quad \text{for every
+    open set~$V$} \,, \\
+    \mu(A) = \inf \{ \mu(V) : \text{$V$ is open, $A \subseteq V$} \} \quad \text{for every
+    set~$A$} \,.
+\end{gather}
+The last two fields state the inequalities ``$\le$'' and ``$\ge$'', respectively; the opposite
+inequalities follow from monotonicity. The record does not include `is_measure`; the two
+conditions are assumed side by side where needed.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : topologicalType)
+The type~$T$ is a~topological space.
+
+> (mu : set T -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$T$; the fields of the
+record follow.
+
+> radon_hausdorff : @hausdorff_space T;
+The first field states that $T$ is a~Hausdorff space.
+
+> radon_locally_compact : locally_compact (@setT T);
+The second field states that $T$ is locally compact; `setT` is the set of all points of~$T$.
+
+> radon_compact_finite : forall K, compact K -> mu K < +oo;
+The third field states that $\mu(K) < \infty$ for every compact set~$K$.
+
+> radon_open_measurable : forall V, open V -> measure_measurable mu V;
+The fourth field states that every open set~$V$ is $\mu$~measurable (`measure_measurable`).
+
+> radon_inner_least : forall V, open V -> forall c,
+> (forall K, compact K -> K `<=` V -> mu K <= c) -> mu V <= c;
+The fifth field states, for every open set~$V$, that $\mu(V) \le c$ whenever $c$ bounds $\mu(K)$
+for every compact set $K \subseteq V$; this is the inequality ``$\le$'' of the first equation.
+
+> radon_outer_greatest : forall A c,
+> (forall V, open V -> A `<=` V -> c <= mu V) -> c <= mu A
+> }.
+The sixth field states, for every set~$A$, that $c \le \mu(A)$ whenever $c \le \mu(V)$ for every
+open set $V \supseteq A$; this is the inequality ``$\ge$'' of the second equation.
+
+@@ Federer.SummableRealFunctionUP :: real_total_integrand
+> Definition real_total_integrand
+A~function $f : X \to \R$ regarded as an~integrand.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> partial_real_function_embed (partial_function_total (f : X -> real_line_metric R)).
+The value is the everywhere defined partial function with values in the extended real numbers
+given by~$f$: `partial_function_total` makes~$f$, read as a~map into the metric space
+`real_line_metric R`, a~partial function, and `partial_real_function_embed` passes to the
+extended real numbers.
+
+@@ Federer.MeasurableFunctionUP :: is_measure_measurable_function
+> Record is_measure_measurable_function
+A~$\mu$~measurable function in the sense of~\cite[2.3.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (Y : topologicalType)
+The type~$Y$ is a~topological space.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X Y) : Prop := {
+The partial function~$f$ maps a~subset of~$X$ into the topological space~$Y$; the fields of the
+record follow.
+
+> measurable_function_domain : measure_almost_everywhere mu (partial_function_domain f);
+The first field states that $f$ is defined at $\mu$~almost all points.
+
+> measurable_function_open_preimage : forall U, open U ->
+> measure_measurable mu (partial_function_preimage f U)
+> }.
+The second field states that the inverse image $f^{-1} [ U ]$ of every open set~$U$ is
+$\mu$~measurable.
+
+@@ Federer.MeasurePushforward :: measure_pushforward
+> Definition measure_pushforward
+The image $f_\# \mu$ of~$\mu$ under a~function~$f$ \cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I J : choiceType)
+The types $I$ and~$J$ have choice functions, given by the structure `choiceType` of MathComp.
+
+> (f : I -> J)
+The function~$f$ maps~$I$ into~$J$.
+
+> (mu : set I -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> (B : set J) := mu (f @^-1` B).
+For a~subset~$B$ of~$J$ the value is $(f_\# \mu)(B) = \mu ( f^{-1} [ B ] )$.
+
+@@ Federer.MeasureStepIntegralIdentification :: partial_real_function_embed
+> Definition partial_real_function_embed
+The composition of a~real valued partial function with the injection of the real numbers into
+the extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (u : partial_function X (real_line_metric R)) :=
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> partial_function_postcompose u (fun y => (y%:E : extended_real_line R)).
+The value is `partial_function_postcompose` of~$u$ and the map sending~$y$ to \rc{y\%:E}, which
+is~$y$ as a~member of `extended_real_line R`.
+
+@@ Federer.NonnegativeSum :: nonnegative_sum
+> Definition nonnegative_sum
+The sum $\textsum{x \in A}{} f(x)$ of~\cite[2.1.1]{Federer1969} for a~function~$f$ with values
+in $\{ t : 0 \le t \le \infty \}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The index type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (A : set I)
+The set~$A$ of indices is a~subset of~$I$.
+
+> (f : I -> \bar R) := NonnegativeSum.value A f.
+For a~function~$f$ of~$I$ into the extended real numbers the value is the member `value` of the
+sealed module `NonnegativeSum`, applied to $A$ and~$f$.
+
+@@ Federer.NonnegativeSumSealed :: NonnegativeSumSignature
+> Module Type NonnegativeSumSignature.
+The signature of the sealed module `NonnegativeSum`. It declares the object `value` and one law,
+which determines `value`.
+
+> Parameter value : forall (R : realType) (I : choiceType),
+> set I -> (I -> \bar R) -> \bar R.
+The object `value` assigns to every field~`R` of real numbers, every index type~$I$, every subset
+of~$I$ and every function of~$I$ into the extended real numbers an~extended real number.
+
+> Parameter laws : forall (R : realType) (I : choiceType)
+> (A : set I) (f : I -> \bar R), is_nonnegative_sum A f (@value R I A f).
+> End NonnegativeSumSignature.
+The law states that, for every subset~$A$ of~$I$ and every function~$f$, `value A f` satisfies
+`is_nonnegative_sum A f`. Line~8 closes the signature.
+
+@@ Federer.CaratheodoryLimitUP :: is_caratheodory_limit
+> Record is_caratheodory_limit
+The result of Carath\'eodory's construction~\cite[2.10.1]{Federer1969} from a~family of sets
+$S(j)$ and numbers $\mathrm{cost}(j)$ indexed by $j \in J$: the proposition states that
+\begin{displaymath}
+    \mu(A) = \sup \{ \nu_\delta(A) : 0 < \delta < \infty \} \quad \text{for every set~$A$} \,,
+\end{displaymath}
+where $\nu_\delta$ is the size~$\delta$ approximating measure characterised by
+`is_metric_scale_envelope`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (J : choiceType)
+The index type~$J$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (S : J -> set X)
+The family~$S$ assigns to every index~$j$ a~subset $S(j)$ of~$X$.
+
+> (cost : J -> \bar R)
+The function `cost` assigns to every index~$j$ an~extended real number $\mathrm{cost}(j)$.
+
+> (mu : set X -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the fields of the
+record follow.
+
+> caratheodory_limit_upper : forall A delta nu, 0<delta ->
+> is_metric_scale_envelope S cost delta nu -> nu A<=mu A;
+The first field states that $\mu(A)$ is an~upper bound: $\nu(A) \le \mu(A)$ whenever $0 <
+\delta$ and $\nu$ is the size~$\delta$ approximating measure, that is, `is_metric_scale_envelope
+S cost delta nu` holds.
+
+> caratheodory_limit_least : forall A b,
+> (forall delta nu, 0<delta -> is_metric_scale_envelope S cost delta nu -> nu A<=b) ->
+> mu A<=b
+> }.
+The second field states that $\mu(A)$ is the least upper bound: $\mu(A) \le b$ for every~$b$
+with $\nu(A) \le b$ for all such $\delta$ and~$\nu$.
+
+@@ Federer.GeneratedBorel :: generated_borel_family
+> Definition generated_borel_family
+The Borel family generated by a~family~$S$ of subsets of~$X$~\cite[2.2.1]{Federer1969}.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (X : set I)
+The set~$X$ is a~subset of~$I$.
+
+> (S : set (set I))
+The family~$S$ consists of subsets of~$I$.
+
+> (hS : forall A, S A -> A `<=` X) := GeneratedBorel.value hS.
+The proof `hS` states that every member of~$S$ is a~subset of~$X$. The value is the member
+`value` of the sealed module `GeneratedBorel`, applied to `hS`.
+
+@@ Federer.MeasureRestriction :: measure_restrict
+> Definition measure_restrict
+The restriction $\mu \restrict Y$ of~$\mu$ to~$Y$ \cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> (Y : set I)
+The set~$Y$ is a~subset of~$I$.
+
+> (A : set I) := mu (Y `&` A).
+For a~subset~$A$ of~$I$ the value is $( \mu \restrict Y )(A) = \mu ( Y \cap A )$.
+
+@@ Federer.MeasureStepFunctionUP :: partial_function_range
+> Definition partial_function_range
+The set of values of a~partial function.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (f : partial_function X Y) : set Y :=
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~subset of~$Y$.
+
+> [set y | exists x, partial_function_graph f x y].
+The value is the set of the points~$y$ with $f(x) = y$ for some~$x$.
+
+@@ Federer.MeasureStepFunctionUP :: is_measure_step_integral
+> Definition is_measure_step_integral
+The proposition states that
+\begin{displaymath}
+    z = \textsum{y \in \R}{} y \cdot \mu ( u^{-1} \{ y \} ) \,,
+\end{displaymath}
+where the sum is the numerical sum `numerical_sum` of~\cite[2.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (u : partial_function X (real_line_metric R))
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`.
+
+> (z : \bar R) :=
+The candidate value~$z$ is an~extended real number.
+
+> numerical_sum setT (fun y : R => y%:E * mu (partial_function_preimage u [set y])) = Some z.
+The sum ranges over all real numbers~$y$ (`setT`), and `partial_function_preimage u [set y]` is
+$u^{-1} \{ y \}$. The operation `numerical_sum` returns \rc{None} when the sum is undefined, and
+\rc{Some z} when it has the value~$z$.
+
+@@ Federer.MeasureStepFunctionUP :: is_measure_step_function
+> Record is_measure_step_function
+A~$\mu$~step function in the sense of~\cite[2.4.1]{Federer1969}: a~$\mu$~measurable real valued
+partial function with countable range for which the sum of `is_measure_step_integral` is defined.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (u : partial_function X (real_line_metric R)) : Prop := {
+The partial function~$u$ maps a~subset of~$X$ into the real numbers, regarded as the metric space
+`real_line_metric R`; the fields of the record follow.
+
+> step_function_measurable : is_measure_measurable_function mu u;
+The first field states that $u$ is $\mu$~measurable (`is_measure_measurable_function`).
+
+> step_function_countable_range : countable (partial_function_range u);
+The second field states that the set of values of~$u$ (`partial_function_range`) is countable.
+
+> step_function_sum_defined : exists z, is_measure_step_integral mu u z
+> }.
+The third field states that the sum of `is_measure_step_integral` is defined: it has a~value~$z$.
+
+@@ Federer.NonnegativeSumUP :: is_nonnegative_sum
+> Record is_nonnegative_sum
+The proposition states that $c$ is the least upper bound of the sums $\textsum{x \in B}{} f(x)$
+over all finite subsets~$B$ of~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The index type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (A : set I)
+The set~$A$ of indices is a~subset of~$I$.
+
+> (f : I -> \bar R) c : Prop := {
+The function~$f$ assigns an~extended real number to every index, and the candidate~$c$ is
+an~extended real number; the fields of the record follow.
+
+> nonnegative_sum_finite_upper : forall (B : {fset I}),
+> (forall x, x \in B -> A x) -> (\sum_(x <- B) f x) <= c;
+The first field states that $\textsum{x \in B}{} f(x) \le c$ for every finite subset~$B$ of~$A$.
+The type \rc{\{fset I\}} is the type of finite subsets of~`I`.
+
+> nonnegative_sum_finite_least : forall d,
+> (forall (B : {fset I}), (forall x, x \in B -> A x) ->
+> (\sum_(x <- B) f x) <= d) -> c <= d
+> }.
+The second field states that $c \le d$ for every~$d$ which bounds all these finite sums.
+
+@@ Federer.GeneratedBorelSealed :: GeneratedBorelSignature
+> Module Type GeneratedBorelSignature.
+The signature of the sealed module `GeneratedBorel`. It declares the object `value` and one law,
+which determines `value`.
+
+> Parameter value : forall (I : choiceType) (X : set I) (S : set (set I)),
+> (forall A, S A -> A `<=` X) -> set (set I).
+The object `value` takes a~type~$I$ with a~choice function, a~subset~$X$ of~$I$, a~family~$S$ of
+subsets of~$I$ and a~proof that every member of~$S$ is a~subset of~$X$; it returns a~family of
+subsets of~$I$.
+
+> Parameter laws : forall (I : choiceType) (X : set I) (S : set (set I))
+> (hS : forall A, S A -> A `<=` X),
+> is_generated_borel_family X S (@value I X S hS).
+> End GeneratedBorelSignature.
+The law states that, for these data, `value hS` satisfies `is_generated_borel_family X S`.
+Line~9 closes the signature.
+
+@@ Federer.BorelFamilyUP :: is_borel_family
+> Record is_borel_family
+A~Borel family of subsets of~$X$ in the sense of~\cite[2.2.1]{Federer1969}.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (X : set I)
+The set~$X$ is a~subset of~$I$.
+
+> (F : set (set I)) := {
+The family~$F$ consists of subsets of~$I$; the fields of the record follow.
+
+> borel_family_empty : F set0;
+The first field states that $F$ contains~$\varnothing$, written `set0`.
+
+> borel_family_within : forall A, F A -> A `<=` X;
+The second field states that every member of~$F$ is a~subset of~$X$.
+
+> borel_family_complement : forall A, F A -> F (X `\` A);
+The third field states that $F$ is closed under complements relative to~$X$: $X \without A \in F$
+for $A \in F$.
+
+> borel_family_countable_union : forall G : set (set I),
+> G `<=` F -> countable G -> F (\bigcup_(A in G) A);
+The fourth field states that $F$ is closed under countable unions: $\tbcup G \in F$ for every
+countable family $G \subseteq F$.
+
+> borel_family_countable_intersection : forall G : set (set I),
+> G `<=` F -> countable G -> (exists A, G A) -> F (\bigcap_(A in G) A)
+> }.
+The fifth field states that $F$ is closed under nonempty countable intersections: $\tbcap G \in
+F$ for every nonempty countable family $G \subseteq F$.
+
+@@ Federer.BorelFamilyUP :: is_generated_borel_family
+> Record is_generated_borel_family
+The family~$F$ is the smallest Borel family of subsets of~$X$ containing~$S$.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (X : set I)
+The set~$X$ is a~subset of~$I$.
+
+> (S F : set (set I)) := {
+The families $S$ and~$F$ consist of subsets of~$I$; the fields of the record follow.
+
+> generated_borel_family_laws : is_borel_family X F;
+The first field states that $F$ is a~Borel family of subsets of~$X$ (`is_borel_family`).
+
+> generated_borel_family_contains : S `<=` F;
+The second field states that $S \subseteq F$.
+
+> generated_borel_family_least : forall G, is_borel_family X G -> S `<=` G -> F `<=` G
+> }.
+The third field states that $F \subseteq G$ for every Borel family~$G$ of subsets of~$X$ with $S
+\subseteq G$.
+
+@@ Federer.PointMassMeasure :: point_mass
+> Definition point_mass
+The measure assigning $1$ to the sets containing~$x_0$ and $0$ to the other sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ is the space of the measure.
+
+> (x0 : X)
+The point~$x_0$ is a~member of~$X$.
+
+> (S : set X) : \bar R :=
+For a~subset~$S$ of~$X$ the value is an~extended real number.
+
+> if `[< S x0 >] then 1 else 0.
+The value is~$1$ if $x_0 \in S$, and $0$ otherwise. The notation \rc{\`{}[< P >]} turns
+a~proposition into a~truth value by the excluded middle.
+
+@@ Federer.BorelFunctionUP :: is_borel_function
+> Definition is_borel_function
+A~Borel function between topological spaces~\cite[2.2.14]{Federer1969}.
+
+> (X Y : topologicalType)
+The types $X$ and~$Y$ are topological spaces.
+
+> (f : X -> Y) : Prop :=
+The map~$f$ is a~function of~$X$ into~$Y$.
+
+> forall U : set Y, open U -> borel_set (f @^-1` U).
+The inverse image $f^{-1} [ U ]$ of every open set~$U$ is a~Borel set (`borel_set`).
+
+@@ Federer.ProductMeasureUP :: is_product_measure
+> Record is_product_measure
+The proposition `is_product_measure alpha beta nu` characterises $\nu$ as the largest measure
+over $X \times Y$ satisfying $\nu ( A \times B ) \le \alpha(A) \beta(B)$ whenever $A$ is
+$\alpha$~measurable and $B$ is $\beta$~measurable. In~\cite[2.6.1]{Federer1969} the Cartesian
+product $\alpha \times \beta$ is defined as an~infimum over countable coverings by such
+rectangles; the measure so defined has the stated property.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X Y : choiceType)
+The types $X$ and~$Y$ have choice functions, given by the structure `choiceType` of MathComp.
+
+> (alpha : set X -> \bar R)
+The function~$\alpha$ assigns an~extended real number to every subset of~$X$.
+
+> (beta : set Y -> \bar R)
+The function~$\beta$ assigns an~extended real number to every subset of~$Y$.
+
+> (nu : set (X * Y) -> \bar R) : Prop := {
+The function~$\nu$ assigns an~extended real number to every subset of $X \times Y$; the fields of
+the record follow.
+
+> product_measure_measure_law : is_measure nu;
+The first field states that $\nu$ is a~measure (`is_measure`).
+
+> product_measure_rectangle_bound_law : forall A B,
+> measure_measurable alpha A -> measure_measurable beta B -> nu (A `*` B) <= alpha A * beta B;
+The second field states that $\nu ( A \times B ) \le \alpha(A) \beta(B)$ whenever $A$ is
+$\alpha$~measurable and $B$ is $\beta$~measurable.
+
+> product_measure_greatest_law : forall eta, is_measure eta ->
+> (forall A B, measure_measurable alpha A -> measure_measurable beta B ->
+> eta (A `*` B) <= alpha A * beta B) -> forall S, eta S <= nu S
+> }.
+The third field states that $\eta(S) \le \nu(S)$ for every set~$S$ and every measure~$\eta$ with
+the property of the second field.
+
+@@ Federer.BorelRegularMeasureUP :: is_borel_regular_measure
+> Record is_borel_regular_measure
+A~Borel regular measure in the sense of~\cite[2.2.3]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : topologicalType)
+The type~$T$ is a~topological space.
+
+> (mu : set T -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$T$; the fields of the
+record follow.
+
+> borel_regular_open_measurable : forall U, open U -> measure_measurable mu U;
+The first field states that every open set is $\mu$~measurable.
+
+> borel_regular_cover : forall A, exists B,
+> A `<=` B /\ borel_set B /\ mu A = mu B
+> }.
+The second field states that every set~$A$ is contained in a~Borel set~$B$ with $\mu(A) =
+\mu(B)$.
+
+@@ Federer.HausdorffMeasure :: hausdorff_measure
+> Definition hausdorff_measure
+The Hausdorff measure $\HM^m$ over a~metric space~\cite[2.10.2]{Federer1969} for a~nonnegative
+integer~$m$, as the member `value` of the sealed module `HausdorffMeasure`.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`, a~structure `metricType` of MathComp.
+
+> (m : nat) :=
+The dimension~$m$ is a~natural number. The value is a~function on the subsets of~$X$ with values
+in the extended real numbers; its type is that of the term of line~5.
+
+> @HausdorffMeasure.value R X m.
+The value is the member `value` of `HausdorffMeasure` at `R`, $X$ and~$m$. Its law in
+`HausdorffMeasureSignature` is `is_hausdorff_measure`.
+
+@@ Federer.MetricDensities :: metric_ball_density
+> Definition metric_ball_density
+The ratio $\unitmeasure{m}^{-1} r^{-m} \mu ( \cball{a}{r} )$ of~\cite[2.10.19]{Federer1969}, as
+an~extended real number.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (a : X)
+The centre~$a$ is a~point of~$X$.
+
+> (r : R) : \bar R :=
+The radius~$r$ is a~real number; the value is an~extended real number.
+
+> mu (metric_closed_ball a r)/(euclidean_unit_ball_volume R m*r^+m)%:E.
+The value is the measure of the closed ball `metric_closed_ball a r` divided by the real number
+$\unitmeasure{m} r^m$, regarded as an~extended real number; here `euclidean_unit_ball_volume R m`
+is~$\unitmeasure{m}$.
+
+@@ Federer.MetricDensities :: upper_metric_density
+> Definition upper_metric_density
+The upper density $\density^{*m}(\mu,a)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (a : X) :=
+The point~$a$ belongs to~$X$.
+
+> positive_radius_upper_limit (metric_ball_density m mu a).
+The value is the upper limit `positive_radius_upper_limit` of the ratio `metric_ball_density` as
+$r \to 0+$.
+
+@@ Federer.MetricDensities :: lower_metric_density
+> Definition lower_metric_density
+The lower density $\density^m_*(\mu,a)$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (a : X) :=
+The point~$a$ belongs to~$X$.
+
+> positive_radius_lower_limit (metric_ball_density m mu a).
+The value is the lower limit `positive_radius_lower_limit` of the ratio `metric_ball_density` as
+$r \to 0+$.
+
+@@ Federer.MetricDensities :: metric_density
+> Definition metric_density
+The density $\density^m(\mu,\cdot)$ of~\cite[2.10.19]{Federer1969} as a~partial function with
+values in the extended real numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) : partial_function X (\bar R).
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the value is
+a~partial function of~$X$ into the extended real numbers in the sense of `partial_function`.
+
+> Proof.
+The definition is given by a~script; it is closed with \rc{Defined} on line~10, so that the
+constructed term is the content of the definition.
+
+> refine (@Build_partial_function X (\bar R)
+> (fun x y => upper_metric_density m mu x=y /\ lower_metric_density m mu x=y) _).
+The term after \rc{refine} gives the graph: the pair $(x,y)$ belongs to it if and only if the
+upper and the lower density of~$\mu$ at~$x$ both equal~$y$. The hole \rc{\_} stands for the proof
+that the graph is single valued.
+
+> move=> x y z [hy _] [hz _]; exact: eq_trans (esym hy) hz.
+> Defined.
+The last line proves that the graph is single valued: if $y$ and~$z$ both equal the upper density
+of~$\mu$ at~$x$, then $y = z$.
+
+@@ Federer.RealPower :: real_power
+> Definition real_power
+The power $x^p$ for real numbers $x$ and~$p$. Only $x \ge 0$ is meaningful; for $x < 0$ the laws
+of the logarithm give no information.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (x p : R) :=
+The base~$x$ and the exponent~$p$ are members of~`R`.
+
+> if x == 0 then (p == 0)%:R else
+For $x = 0$ the value is $1$ if $p = 0$ and $0$ otherwise: the term \rc{(p == 0)\%:R} is the truth
+value of $p = 0$ read as the number $1$ or~$0$.
+
+> RealExponential.exponential (p * RealExponential.logarithm x).
+For $x \ne 0$ the value is $\exp ( p \log x )$, with the members `exponential` and `logarithm` of
+the sealed module `RealExponential`.
+
+@@ Federer.HausdorffMeasureSealed :: HausdorffMeasureSignature
+> Module Type HausdorffMeasureSignature.
+The signature of the sealed module `HausdorffMeasure`. It declares four objects, each with a~law.
+Only `value` and its law `is_hausdorff_measure` concern the accounts.
+
+> Parameter value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `value` assigns to a~field~`R` of real numbers, a~metric space~$X$ and a~natural
+number~$m$ a~function on the subsets of~$X$ with values in the extended real numbers, the
+Hausdorff measure~$\HM^m$.
+
+> Parameter closed_value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `closed_value` is the variant of `value` constructed from closed covering sets.
+
+> Parameter open_value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `open_value` is the variant of `value` constructed from open covering sets.
+
+> Parameter spherical_value : forall (R : realType) (X : metricType R), nat -> set X -> \bar R.
+The parameter `spherical_value` is the spherical measure.
+
+> Parameter laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_hausdorff_measure m (@value R X m).
+The law `laws` states that `value` satisfies the characterisation `is_hausdorff_measure`.
+
+> Parameter closed_laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_closed_hausdorff_measure m (@closed_value R X m).
+The law `closed_laws` states that `closed_value` satisfies the characterisation
+`is_closed_hausdorff_measure`.
+
+> Parameter open_laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_open_hausdorff_measure m (@open_value R X m).
+The law `open_laws` states that `open_value` satisfies the characterisation
+`is_open_hausdorff_measure`.
+
+> Parameter spherical_laws : forall (R : realType) (X : metricType R) (m : nat),
+> is_spherical_measure m (@spherical_value R X m).
+> End HausdorffMeasureSignature.
+The law `spherical_laws` states that `spherical_value` satisfies the characterisation
+`is_spherical_measure`. Line~22 closes the signature.
+
+@@ Federer.RealExponentialSealed :: RealExponentialSignature
+> Module Type RealExponentialSignature.
+The signature of the sealed module `RealExponential`.
+
+> Parameter exponential : forall R : realType, R -> R.
+The parameter `exponential` assigns to every field~`R` of real numbers a~function of~`R` into
+itself, the exponential function.
+
+> Parameter logarithm : forall R : realType, R -> R.
+The parameter `logarithm` assigns to every field~`R` of real numbers a~function of~`R` into
+itself, the logarithm.
+
+> Parameter laws : forall R : realType,
+> is_real_exponential_logarithm (@exponential R) (@logarithm R).
+> End RealExponentialSignature.
+The law states that `exponential` and `logarithm` satisfy `is_real_exponential_logarithm`.
+Line~9 closes the signature.
+
+@@ Federer.HausdorffMeasureUP :: nonempty_open_metric_sets
+> Definition nonempty_open_metric_sets
+The type of nonempty open subsets of a~metric space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp, as required of the index types of Carath\'eodory's construction.
+
+> [the choiceType of set_type [set A : set X | open A /\ A !=set0]].
+It is the type `set_type` of the members of the set of all nonempty open sets $A \subseteq
+X$; the notation \rc{[the choiceType of T]} selects the canonical choice structure of
+the type~`T`.
+
+@@ Federer.HausdorffMeasureUP :: is_positive_metric_closed_ball
+> Definition is_positive_metric_closed_ball
+The set~$A$ equals $\cball{a}{r}$ for some point~$a$ and some $0 < r < \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (A : set X) :=
+The set~$A$ is a~subset of~$X$.
+
+> exists a : X, exists r : R, 0<r /\ forall x, A x <-> mdist a x<=r.
+There are $a \in X$ and a~real number $r > 0$ such that $x \in A$ if and only if $d(a,x) \le
+r$, for every $x \in X$; here `mdist` is the distance.
+
+@@ Federer.HausdorffMeasureUP :: positive_closed_metric_balls
+> Definition positive_closed_metric_balls
+The type of closed balls of positive radius.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> [the choiceType of set_type (@is_positive_metric_closed_ball R X)].
+It is the type `set_type` of the members of the set of the subsets of~$X$ satisfying
+`is_positive_metric_closed_ball`, with its canonical choice structure.
+
+@@ Federer.HausdorffMeasureUP :: is_hausdorff_measure
+> Definition is_hausdorff_measure
+The proposition `is_hausdorff_measure m mu` states that $\mu$ results from Carath\'eodory's
+construction (`is_caratheodory_limit`) on the family of all nonempty subsets~$A$ of the space
+with the gauge
+\begin{displaymath}
+    \zeta(A) = \unitmeasure{m} \, 2^{-m} ( \diam A )^m \,,
+\end{displaymath}
+as in~\cite[2.10.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@nonempty_metric_sets R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `nonempty_metric_sets`, and `val` returns the underlying set.
+The gauge is `hausdorff_diameter_cost`.
+
+@@ Federer.HausdorffMeasureUP :: is_closed_hausdorff_measure
+> Definition is_closed_hausdorff_measure
+The same construction with the family of nonempty closed sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@nonempty_closed_metric_sets R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `nonempty_closed_metric_sets`, and `val` returns the underlying
+set; the gauge is `hausdorff_diameter_cost`, as in `is_hausdorff_measure`.
+
+@@ Federer.HausdorffMeasureUP :: is_open_hausdorff_measure
+> Definition is_open_hausdorff_measure
+The same construction with the family of nonempty open sets.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@nonempty_open_metric_sets R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `nonempty_open_metric_sets`, and `val` returns the underlying
+set; the gauge is `hausdorff_diameter_cost`, as in `is_hausdorff_measure`.
+
+@@ Federer.HausdorffMeasureUP :: is_spherical_measure
+> Definition is_spherical_measure
+The same construction with the family of closed balls of positive radius; this is the spherical
+measure $\mathscr{S}^m$ of~\cite[2.10.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> @is_caratheodory_limit R X (@positive_closed_metric_balls R X)
+> (fun A => val A) (fun A => hausdorff_diameter_cost m (val A)) mu.
+The family is indexed by the type `positive_closed_metric_balls`, and `val` returns the
+underlying set; the gauge is `hausdorff_diameter_cost`, as in `is_hausdorff_measure`.
+
+@@ Federer.RealExponentialUP :: is_real_exponential_logarithm
+> Record is_real_exponential_logarithm
+The laws characterising the exponential function~$e$ and the logarithm~$l$. The functional
+equation of line~9 and the inequality $1 + x \le e(x)$ of line~17 determine~$e$; the logarithm is
+determined on the positive numbers.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (e l : R -> R) : Prop := {
+The functions $e$ and~$l$ map~`R` into itself.
+
+> real_exponential_positive : forall x, 0 < e x;
+The first law is $e(x) > 0$ for every~$x$.
+
+> real_exponential_zero : e 0 = 1;
+The second law is $e(0) = 1$.
+
+> real_exponential_add : forall x y, e (x+y) = e x * e y;
+The functional equation $e(x + y) = e(x) e(y)$ holds for all $x$ and~$y$.
+
+> real_exponential_strict_order : forall x y, (e x < e y) = (x < y);
+The function~$e$ is strictly increasing: $e(x) < e(y)$ if and only if $x < y$. The two
+inequalities are compared as truth values.
+
+> real_logarithm_exponential : forall x, l (e x) = x;
+The identity $l(e(x)) = x$ holds for every~$x$.
+
+> real_exponential_logarithm : forall x, 0 < x -> e (l x) = x;
+The identity $e(l(x)) = x$ holds for $x > 0$.
+
+> real_exponential_tangent : forall x, 1+x <= e x;
+The inequality $1 + x \le e(x)$ holds for every~$x$.
+
+> real_exponential_strict_tangent : forall x, x != 0 -> 1+x < e x
+> }.
+The inequality is strict for $x \ne 0$: $1 + x < e(x)$.
+
+@@ ctx Federer.EuclideanBallVolume :: 1
+> Section BallVolume.
+The section~\rc{BallVolume} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation E n := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `E n` stands for~$\R^n$ as a~metric space, with the Euclidean distance, for every
+natural number~$n$.
+
+> Local Notation Leb n := (@euclidean_lebesgue_measure R n).
+The abbreviation `Leb n` stands for the Lebesgue measure~$\LM^n$ over~$\R^n$, given by
+`euclidean_lebesgue_measure`, for every natural number~$n$.
+
+@@ Federer.EuclideanBallVolume :: euclidean_unit_ball_volume
+> Definition euclidean_unit_ball_volume
+The number $\unitmeasure{n} = \LM^n ( \R^n \cap \{ x : |x| < 1 \} )$
+of~\cite[2.7.16]{Federer1969}. The function `fine` maps a~finite extended real number to the
+corresponding real number, and $\infty$ and $-\infty$ to~$0$.
+
+> (n : nat) : R := fine (Leb n [set x : E n | `|x| < 1]).
+The dimension~$n$ is a~natural number and the value is a~member of~`R`. Here `Leb n` is $\LM^n$,
+given by `euclidean_lebesgue_measure`, and `E n` is $\R^n$ with the Euclidean metric.
+
+@@ Federer.HausdorffDiameterCost :: hausdorff_normalisation
+> Definition hausdorff_normalisation
+The number $\unitmeasure{m} \, 2^{-m}$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (m : nat) : R :=
+The dimension~$m$ is a~natural number; the value is a~member of~`R`.
+
+> euclidean_unit_ball_volume R m / (2 : R)^+m.
+The value is the quotient of $\unitmeasure{m}$, given by `euclidean_unit_ball_volume`, by the
+power~$2^m$ in~`R`.
+
+@@ Federer.HausdorffDiameterCost :: hausdorff_power_cost
+> Definition hausdorff_power_cost
+The extended real number $\unitmeasure{m} \, 2^{-m} d^m$ for $0 \le d \le \infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (d : \bar R) : \bar R :=
+The number~$d$ and the value are extended real numbers.
+
+> ((hausdorff_normalisation R m)%:E * d^+m)%E.
+The value is the product of $\unitmeasure{m} \, 2^{-m}$, given by `hausdorff_normalisation` and
+regarded as an~extended real number, and the power $d^m$ in the extended real numbers. For $m =
+0$ the power is~$1$, also when $d = \infty$.
+
+@@ Federer.HausdorffDiameterCost :: hausdorff_diameter_cost
+> Definition hausdorff_diameter_cost
+The gauge $\zeta(A) = \unitmeasure{m} \, 2^{-m} ( \diam A )^m$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (m : nat)
+The dimension~$m$ is a~natural number.
+
+> (A : set X) : \bar R := hausdorff_power_cost m (extended_metric_diameter A).
+For a~subset~$A$ of~$X$ the value is `hausdorff_power_cost` at the diameter $\diam A$, the
+extended real number `extended_metric_diameter A`.
+
+@@ Federer.HausdorffLengthUP :: nonempty_metric_sets
+> Definition nonempty_metric_sets
+The type of nonempty subsets of a~metric space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> [the choiceType of set_type [set A : set X | A !=set0]].
+It is the type `set_type` of the members of the set of all nonempty sets $A \subseteq X$, with
+its canonical choice structure. The notation \rc{A !=set0} states that the set~`A` has a~member.
+
+@@ Federer.HausdorffLengthUP :: nonempty_closed_metric_sets
+> Definition nonempty_closed_metric_sets
+The type of nonempty closed subsets of a~metric space.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) : choiceType :=
+The type~`X` is a~metric space with distances in~`R`. The value is a~type with a~choice function,
+given by the structure `choiceType` of MathComp.
+
+> [the choiceType of set_type [set A : set X | closed A /\ A !=set0]].
+It is the type `set_type` of the members of the set of all nonempty closed sets $A \subseteq
+X$, with its canonical choice structure.
+
+@@ Federer.EuclideanLebesgueDimensions :: euclidean_lebesgue_measure
+> Definition euclidean_lebesgue_measure
+The Lebesgue measure $\LM^n$ over~$\R^n$~\cite[2.6.5]{Federer1969}.
+
+> (R : realType) n :
+The type~`R` is a~field of real numbers, and the dimension~$n$ is a~natural number.
+
+> set (inner_metric_space (@euclidean_inner_productP R n)) -> \bar R :=
+The value is a~function on the subsets of~$\R^n$ with values in the extended real numbers; here
+$\R^n$ carries the metric `inner_metric_space` of the Euclidean inner product.
+
+> match n as k return set (inner_metric_space (@euclidean_inner_productP R k)) -> \bar R with
+The definition is by cases on~$n$; the clause \rc{as k return} states the type of the value in
+each case.
+
+> | 0 => point_mass R 0
+For $n = 0$ it is the unit mass `point_mass` at the only point of~$\R^0$.
+
+> | k.+1 => @positive_euclidean_lebesgue_measure R k
+> end.
+For $n = k + 1$ it is the member of index~$k$ of the sealed family
+`positive_euclidean_lebesgue_measure`.
+
+@@ Federer.MetricScaleEnvelopeUP :: is_metric_scale_envelope
+> Record is_metric_scale_envelope
+The proposition characterises the size~$\delta$ approximating measure
+of~\cite[2.10.1]{Federer1969}:
+\begin{displaymath}
+    \nu(A) = \inf \bigl\{ \textsum{j \in G}{} \mathrm{cost}(j) : \text{$G \subseteq J$ is
+    countable, $\diam S(j) \le \delta$ for $j \in G$, $A \subseteq \tbcup_{j \in G} S(j)$}
+    \bigr\}
+\end{displaymath}
+for every set~$A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~`X` is a~metric space with distances in~`R`.
+
+> (J : choiceType)
+The index type~$J$ is a~type with a~choice function, given by the structure `choiceType` of MathComp.
+
+> (S : J -> set X)
+The family~$S$ assigns a~subset $S(j)$ of~$X$ to every $j \in J$.
+
+> (cost : J -> \bar R)
+The function `cost` assigns an~extended real number $\mathrm{cost}(j)$ to every $j \in J$.
+
+> (delta : \bar R)
+The size~$\delta$ is an~extended real number.
+
+> (nu : set X -> \bar R) : Prop := {
+The function~$\nu$ assigns an~extended real number to every subset of~$X$.
+
+> metric_scale_envelope_lower : forall A G, countable G ->
+> (forall j, G j -> extended_metric_diameter (S j)<=delta) ->
+> A `<=` \bigcup_(j in G) S j -> nu A<=nonnegative_sum G cost;
+The first field states that $\nu(A)$ is a~lower bound: $\nu(A) \le \textsum{j \in G}{}
+\mathrm{cost}(j)$ whenever $A \subseteq X$, $G \subseteq J$ is countable, $\diam S(j) \le \delta$
+for $j \in G$, and $A \subseteq \tbcup_{j \in G} S(j)$. The sum is `nonnegative_sum` over~$G$,
+and the diameter is `extended_metric_diameter`.
+
+> metric_scale_envelope_greatest : forall A b,
+> (forall G, countable G ->
+> (forall j, G j -> extended_metric_diameter (S j)<=delta) ->
+> A `<=` \bigcup_(j in G) S j -> b<=nonnegative_sum G cost) -> b<=nu A
+> }.
+The second field states that $\nu(A)$ is the greatest lower bound: every extended real number~$b$
+that is a~lower bound of these sums satisfies $b \le \nu(A)$.
+
+@@ Federer.EuclideanLebesgue :: positive_euclidean_lebesgue_measure
+> Definition positive_euclidean_lebesgue_measure
+The family of the measures $\LM^{n+1}$, $n = 0, 1, 2, \ldots$, as the member `value` of the
+sealed module `EuclideanLebesgue`.
+
+> (R : realType) := @EuclideanLebesgue.value R.
+The type~`R` is a~field of real numbers; the value is the member `value` of `EuclideanLebesgue`
+at~`R`.
+
+@@ Federer.EuclideanLebesgueSealed :: EuclideanLebesgueSignature
+> Module Type EuclideanLebesgueSignature.
+The signature of the sealed module `EuclideanLebesgue`.
+
+> Parameter value : forall (R : realType) n,
+> set (inner_metric_space (@euclidean_inner_productP R n.+1)) -> \bar R.
+The parameter `value` assigns to a~field~`R` of real numbers and a~natural number~$n$ a~function
+on the subsets of~$\R^{n+1}$ with values in the extended real numbers; here $\R^{n+1}$ carries
+the metric `inner_metric_space` of the Euclidean inner product.
+
+> Parameter laws : forall R : realType, is_euclidean_lebesgue_family (@value R).
+> End EuclideanLebesgueSignature.
+The law states that `value` satisfies `is_euclidean_lebesgue_family`. Line~7 closes the
+signature.
+
+@@ Federer.EuclideanLebesgueUP :: is_euclidean_lebesgue_family
+> Record is_euclidean_lebesgue_family
+The laws characterising the family $\nu_n = \LM^{n+1}$. These laws determine the family by
+induction.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (nu : forall n, set (inner_metric_space (@euclidean_inner_productP R n.+1)) -> \bar R) : Prop := {
+The family~$\nu$ assigns to every natural number~$n$ a~function~$\nu_n$ on the subsets
+of~$\R^{n+1}$ with values in the extended real numbers.
+
+> euclidean_lebesgue_measure_law : forall n, is_measure (@nu n);
+The first law states that each $\nu_n$ is a~measure.
+
+> euclidean_lebesgue_first_law : @nu 0%N =
+> measure_pushforward (@euclidean_one_embed R) (@lebesgue_scalar_measure R);
+The second law states that $\nu_0$ is the image `measure_pushforward` of~$\LM^1$ under the
+identification `euclidean_one_embed` of~$\R$ with~$\R^1$. The term \rc{0\%N} is the natural
+number~$0$.
+
+> euclidean_lebesgue_successor_law : forall n,
+> is_product_measure (@nu n) (@lebesgue_scalar_measure R)
+> (measure_pushforward (@euclidean_split R n.+1) (@nu n.+1))
+> }.
+The third law states that, for every~$n$, the image of $\nu_{n+1}$ under the identification
+`euclidean_split` of $\R^{n+2}$ with $\R^{n+1} \times \R$ is the Cartesian product of $\nu_n$
+and~$\LM^1$ in the sense of `is_product_measure`.
+
+@@ Federer.LebesgueScalarMeasure :: lebesgue_scalar_measure
+> Definition lebesgue_scalar_measure
+The Lebesgue measure $\LM^1$ over~$\R$~\cite[2.5.17]{Federer1969}, as the member `value` of the
+sealed module `LebesgueLine`.
+
+> (R : realType) := @LebesgueLine.value R.
+The type~`R` is a~field of real numbers; the value is the member `value` of `LebesgueLine`
+at~`R`.
+
+@@ Federer.LebesgueLineSealed :: LebesgueLineSignature
+> Module Type LebesgueLineSignature.
+The signature of the sealed module `LebesgueLine`.
+
+> Parameter value : forall R : realType, set R -> \bar R.
+The parameter `value` assigns to every field~`R` of real numbers a~function on the subsets of~`R`
+with values in the extended real numbers.
+
+> Parameter laws : forall R : realType, is_lebesgue_line_measure (@value R).
+> End LebesgueLineSignature.
+The law states that `value` satisfies `is_lebesgue_line_measure`. Line~6 closes the signature.
+
+@@ Federer.LebesgueLineUP :: is_lebesgue_line_measure
+> Record is_lebesgue_line_measure
+The laws characterising~$\LM^1$. A~Borel regular measure with the values of line~9 on intervals
+is unique.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (mu : set R -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~`R`.
+
+> lebesgue_line_measure_law : is_measure mu;
+The first law states that $\mu$ is a~measure.
+
+> lebesgue_line_borel_law : is_borel_regular_measure mu;
+The second law states that $\mu$ is Borel regular.
+
+> lebesgue_line_segment_law : forall a b, a <= b -> mu `[a,b] = (b-a)%:E
+> }.
+The third law states that $\mu ( \{ t : a \le t \le b \} ) = b - a$ whenever $a \le b$; the
+notation \rc{\`{}[a,b]} is the closed interval.
+
+@@ Federer.RealCurveDerivativeUP :: punctured_real_limit
+> Definition punctured_real_limit
+The proposition states that $u(h) \to l$ as $h \to 0$ with $h \ne 0$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (u : R -> R)
+The function~$u$ maps~`R` into itself.
+
+> (l : R) :=
+The limit~$l$ is a~real number.
+
+> forall e : R, 0<e -> exists d : R, 0<d /\
+> forall h : R, 0<`|h|<d -> `|u h-l|<e.
+For every $\varepsilon > 0$ there is $\delta > 0$ such that $| u(h) - l | < \varepsilon$ whenever
+$0 < |h| < \delta$.
+
+@@ Federer.RealCurveDerivativeUP :: has_real_curve_derivative
+> Definition has_real_curve_derivative
+The proposition `has_real_curve_derivative g x v` states that $g'(x) = v$~\cite[2.9.19]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (g : R -> R)
+The function~$g$ maps~`R` into itself.
+
+> (x v : R) :=
+The point~$x$ and the derivative~$v$ are real numbers.
+
+> punctured_real_limit (fun h => (g (x+h)-g x)/h) v.
+The difference quotient satisfies $( g(x + h) - g(x) ) / h \to v$ as $h \to 0$, in the sense of
+`punctured_real_limit`.
+
+@@ Federer.MeasureSubsetIntegral :: is_measure_subset_integral
+> Definition is_measure_subset_integral
+The proposition `is_measure_subset_integral mu A f a` states that $\textint{A}{} f \ud \mu = a$
+in the sense of~\cite[2.4.10]{Federer1969}: the function~$f_A$, equal to~$f$ on~$A$ and to~$0$ on
+$X \without A$, is $\mu$~integrable with integral~$a$. In `has_weak_derivative` it gives
+the integrals over~$U$ with respect to~$\LM^n$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) a :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers, regarded as the
+topological space `extended_real_line R`; the candidate~$a$ is an~extended real number.
+
+> is_measure_integral mu (partial_function_zero_extension (0 : extended_real_line R) A f) a.
+The proposition is `is_measure_integral` for the function~$f_A$, given by
+`partial_function_zero_extension` with the distinguished value~$0$ of `extended_real_line R`.
+
+@@ Federer.PartialZeroExtension :: partial_function_zero_extension
+> Definition partial_function_zero_extension
+The function~$f_A$ of~\cite[2.4.10]{Federer1969}, with $f_A(x) = f(x)$ for $x \in A$ and $f_A(x)
+= 0$ for $x \in X \without A$, as the member `value` of the sealed module `PartialZeroExtension`.
+The value~$0$ is a~distinguished member `zero` of~$Y$. At the points of $A \without \dmn f$ the
+function~$f_A$ is undefined.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (zero : Y)
+The member `zero` of~$Y$ takes the place of~$0$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : partial_function X Y) := PartialZeroExtension.value zero A f.
+The partial function~$f$ maps a~subset of~$X$ into~$Y$. The value is the member `value` of
+`PartialZeroExtension` applied to `zero`, $A$ and~$f$.
+
+@@ Federer.SummableRealFunctionUP :: summable_real_functions
+> Definition summable_real_functions
+The set of the $\mu$~summable functions $f : X \to \R$, one of the examples of lattices of
+functions in~\cite[2.5.1]{Federer1969}. In `locally_integrable` it is formed with the
+measures $\LM^n \restrict K$ for compact sets~$K$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> [set f : X -> R | is_measure_summable mu (real_total_integrand f)].
+The function $f : X \to \R$ belongs to the set if and only if it is $\mu$~summable in the sense
+of `is_measure_summable`, as an~integrand given by `real_total_integrand`.
+
+@@ Federer.MeasureIntegralUP :: is_measure_summable
+> Definition is_measure_summable
+The partial function~$f$ is $\mu$~summable~\cite[2.4.2]{Federer1969}: it is $\mu$~integrable,
+and its integral is a~real number.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) := exists a : R, is_measure_integral mu f a%:E.
+For a~partial function~$f$ of~$X$ into the extended real numbers, regarded as the topological
+space `extended_real_line R`, the proposition states that $\textint{}{} f \ud \mu = a$ in the
+sense of `is_measure_integral` for some real number~$a$. The notation \rc{a\%:E} is~$a$ as
+an~extended real number.
+
+@@ Federer.PartialZeroExtensionSealed :: PartialZeroExtensionSignature
+> Module Type PartialZeroExtensionSignature.
+The signature of the sealed module `PartialZeroExtension`. It declares the object `value` and one
+law. The law prescribes the graph of `value zero A f`, and thus determines `value`.
+
+> Parameter value : forall (X Y : Type), Y -> set X -> partial_function X Y -> partial_function X Y.
+The object `value` assigns a~partial function of~$X$ into~$Y$ to all types $X$ and~$Y$, every
+member `zero` of~$Y$, every subset~$A$ of~$X$ and every partial function~$f$ of~$X$ into~$Y$.
+
+> Parameter laws : forall (X Y : Type) (zero : Y) (A : set X) (f : partial_function X Y),
+> is_partial_function_zero_extension zero A f (@value X Y zero A f).
+> End PartialZeroExtensionSignature.
+The law states that, for all these data, `value zero A f` satisfies
+`is_partial_function_zero_extension zero A f`. The last line closes the signature.
+
+@@ Federer.PartialZeroExtensionUP :: is_partial_function_zero_extension
+> Definition is_partial_function_zero_extension
+The partial function~$g$ is the function~$f_A$ of~\cite[2.4.10]{Federer1969}: it agrees with~$f$
+on~$A$ and equals~$0$ on $X \without A$. At the points of $A \without \dmn f$ it is undefined.
+
+> (X Y : Type)
+The types $X$ and~$Y$ contain the arguments and the values.
+
+> (zero : Y)
+The member `zero` of~$Y$ takes the place of~$0$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f g : partial_function X Y) :=
+The partial functions $f$ and~$g$ map subsets of~$X$ into~$Y$.
+
+> forall x y, partial_function_graph g x y <->
+> (A x /\ partial_function_graph f x y) \/ (~ A x /\ y=zero).
+The proposition states, for every $x \in X$ and every $y \in Y$, that $g(x) = y$ if and only if
+either $x \in A$ and $f(x) = y$, or $x \notin A$ and $y = 0$.
+
+@@ Federer.CenteredBallRelations :: centered_closed_ball_relation
+> Definition centered_closed_ball_relation
+The covering relation $V = \{ (x, \cball{x}{r}) : x \in X, 0 < r < \infty \}$
+of~\cite[2.8.18]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R) :=
+The type~$X$ is a~metric space with distances in~`R`.
+
+> fun (x : X) (S : set X) => exists r : R, 0 < r /\ S = metric_closed_ball x r.
+The pair $(x,S)$ belongs to the relation if $S = \cball{x}{r}$ for some $r > 0$.
+
+@@ Federer.CountingMeasure :: counting_measure
+> Definition counting_measure
+The counting measure~\cite[2.1.2]{Federer1969}, which assigns to a~set the number of its members,
+possibly~$\infty$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType) :
+The index type~$I$ has a~choice function; the value is a~function on the subsets of~$I$:
+
+> set I -> \bar R := @CountingMeasure.value R I.
+the value of the sealed module `CountingMeasure`.
+
+@@ Federer.CoveringFamilyUP :: metric_open_ball
+> Definition metric_open_ball
+The open ball $\oball{a}{r} = \{ x : \dist(a,x) < r \}$ of~\cite[2.8.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (a : X)
+The point~$a$ belongs to~$X$.
+
+> (r : R) : set X := [set x | (mdist a x < r)%R].
+The radius~$r$ is real; the value is the set of the points~$x$ with $\dist(a,x) < r$.
+
+@@ ctx Federer.HomSpaceTopology :: 1
+> Section HomSpace.
+The section~\rc{HomSpace} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Variables V W : lmodType R.
+The types `V` and~`W` are vector spaces over~`R`, structures `lmodType` of MathComp.
+
+> Variable B : V -> V -> R.
+The function~`B` assigns a~member of~`R` to every pair of members of~`V`.
+
+> Variable C : W -> W -> R.
+The function~`C` assigns a~member of~`R` to every pair of members of~`W`.
+
+> Hypothesis hB : is_inner_product B.
+The proof~`hB` certifies that~`B` is an~inner product, in the sense of `is_inner_product`.
+
+> Hypothesis hC : is_inner_product C.
+The proof~`hC` certifies that~`C` is an~inner product, in the sense of `is_inner_product`.
+
+> Variable n : nat.
+The number~$n$ is a~natural number.
+
+> Variable b : 'I_n -> V.
+The family~`b` consists of members of~`V` indexed by `'I_n`, the set of the natural numbers
+below~$n$.
+
+> Hypothesis hb : is_basis b.
+The proof~`hb` certifies that the family~`b` is a~basis, in the sense of `is_basis`.
+
+@@ Federer.HomSpaceTopology :: hom_operator_norm
+> Definition hom_operator_norm
+The operator norm $\|f\| = \sup \{ |f(x)| : |x| \le 1 \}$ of~\cite[1.7.6]{Federer1969}, used
+in~\cite[2.7.16]{Federer1969}.
+
+> (f : Hom V W) : R := linear_operator_norm hB hC hb (hom_as_linear f).
+For $f \in \Hom(V,W)$ the value is the operator norm of~$f$ with respect to the norms of the inner
+products of $V$ and~$W$, by `linear_operator_norm`.
+
+@@ Federer.LipschitzUP :: is_metric_lipschitz_bound
+> Definition is_metric_lipschitz_bound
+The number~$M$ is a~Lipschitz constant of~$f$ on~$X$~\cite[2.2.7]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T U : metricType R)
+The types $T$ and~$U$ are metric spaces with distances in~`R`.
+
+> (X : set T)
+The set~$X$ is a~subset of~$T$.
+
+> (f : T -> U)
+The map~$f$ maps~$T$ into~$U$.
+
+> (M : R) : Prop :=
+The number~$M$ is real; the value is a~proposition:
+
+> 0 <= M /\ forall x y, X x -> X y -> mdist (f x) (f y) <= M * mdist x y.
+$M \ge 0$ and $\dist(f(x),f(y)) \le M \dist(x,y)$ for $x, y \in X$.
+
+@@ Federer.MeasureAlmostUP :: measure_almost_everywhere_on
+> Definition measure_almost_everywhere_on
+The property~$P$ holds at $\mu$~almost all points of~$A$~\cite[2.3.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A P : set X) : Prop := mu (A `\` P) = 0.
+The sets $A$ and~$P$ are subsets of~$X$; the condition is $\mu(A \without P) = 0$.
+
+@@ Federer.MeasureDensity :: measure_with_density
+> Definition measure_with_density
+The measure $\psi(S) = \textint{S}{*} h \ud \mu$ of~\cite[2.4.10]{Federer1969}, the measure with
+density~$h$ with respect to~$\mu$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (h : partial_function X (extended_real_line R)) := MeasureDensity.value mu h.
+The partial function~$h$ maps a~subset of~$X$ into the extended real numbers; the value is that of
+the sealed module `MeasureDensity`.
+
+@@ Federer.MeasureIntegralBounds :: measure_upper_integral
+> Definition measure_upper_integral
+The upper integral $\textint{}{*} f \ud \mu$ of~\cite[2.4.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) := (@MeasureIntegralBounds.value R X mu f).1.
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers; the value is the
+first component of the value of the sealed module `MeasureIntegralBounds`, which gives the upper
+and lower integrals.
+
+@@ Federer.MeasureScaleIntegral :: measure_scale
+> Definition measure_scale
+The measure $c \mu = [ S \mapsto c \, \mu(S) ]$, used in~\cite[2.7.1, 2.7.18]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (c : R)
+The number~$c$ is real.
+
+> (mu : set X -> \bar R) :
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> set X -> \bar R :=
+The value is a~function on the subsets of~$X$:
+
+> fun S => c%:E * mu S.
+the function $[ S \mapsto c \, \mu(S) ]$.
+
+@@ Federer.MeasureSubsetIntegral :: measure_subset_upper_integral
+> Definition measure_subset_upper_integral
+The upper integral $\textint{A}{*} f \ud \mu$ over~$A$, as in~\cite[2.4.10]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : partial_function X (extended_real_line R)) :=
+The partial function~$f$ maps a~subset of~$X$ into the extended real numbers.
+
+> measure_upper_integral mu (partial_function_zero_extension (0 : extended_real_line R) A f).
+The value is the upper integral of the extension of $f|A$ by~$0$.
+
+@@ Federer.MeasureSupport :: measure_support
+> Definition measure_support
+The support $\spt \mu$ of~\cite[2.2.1]{Federer1969}, the complement of the largest open set of
+measure zero.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : topologicalType)
+The type~$T$ is a~topological space.
+
+> (mu : set T -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$T$.
+
+> MeasureSupport.value mu.
+The value is that of the sealed module `MeasureSupport`.
+
+@@ Federer.CountingMeasureSealed :: CountingMeasureSignature
+> Module Type CountingMeasureSignature.
+The signature of the sealed module `CountingMeasure`, \cite[2.1.2]{Federer1969}.
+
+> Parameter value : forall (R : realType) (I : choiceType), set I -> \bar R.
+The parameter `value` assigns a~function on the subsets of~$I$ to every type~$I$ with a~choice
+function.
+
+> Parameter laws : forall (R : realType) (I : choiceType),
+> is_counting_measure (@value R I).
+> End CountingMeasureSignature.
+The parameter `laws` states that this function is the counting measure, by `is_counting_measure`.
+
+@@ Federer.MeasureDensitySealed :: MeasureDensitySignature
+> Module Type MeasureDensitySignature.
+The signature of the sealed module `MeasureDensity`, \cite[2.4.10]{Federer1969}.
+
+> Parameter value : forall (R : realType) (X : choiceType),
+> (set X -> \bar R) -> partial_function X (extended_real_line R) -> set X -> \bar R.
+The parameter `value` assigns a~function on the subsets of~$X$ to every function~$\mu$ on the
+subsets of~$X$ and partial function~$h$ with extended real values.
+
+> Parameter laws : forall (R : realType) (X : choiceType) (mu : set X -> \bar R)
+> (h : partial_function X (extended_real_line R)), is_measure_density mu h (@value R X mu h).
+> End MeasureDensitySignature.
+The parameter `laws` states that this function is $[ S \mapsto \textint{S}{*} h \ud \mu ]$, by
+`is_measure_density`.
+
+@@ Federer.MeasureDerivates :: measure_ratio_function
+> Definition measure_ratio_function
+The quotient $[ S \mapsto \psi(S)/\phi(S) ]$ of~\cite[2.9.1]{Federer1969}, as a~partial function
+on the subsets of~$X$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ is arbitrary.
+
+> (psi phi : set X -> \bar R) : partial_function (set X) (\bar R).
+The functions $\psi$ and~$\phi$ assign extended real numbers to the subsets of~$X$; the value is
+a~partial function of the subsets of~$X$ into the extended real numbers, built by the following
+script.
+
+> Proof.
+The script begins.
+
+> refine (@Build_partial_function (set X) (\bar R)
+> (fun S y => extended_divide (psi S) (phi S)=Some y) _).
+The graph relates~$S$ to $\psi(S)/\phi(S)$ when this quotient is defined by the conventions
+of~\cite[2.1.1]{Federer1969} (`extended_divide`); the quotient is not defined if $\phi(S) = 0$.
+
+> move=> S y z hy hz; rewrite hy in hz; by case: hz.
+> Defined.
+Single valuedness. The definition is closed by \rc{Defined}.
+
+@@ Federer.MeasureDerivates :: measure_derivate
+> Definition measure_derivate
+The derivate $\mathbf{D}(\psi, \phi, V, x)$ of~\cite[2.9.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (psi phi : set X -> \bar R)
+The functions $\psi$ and~$\phi$ assign extended real numbers to the subsets of~$X$.
+
+> (V : X -> set X -> Prop) :=
+The relation~$V$ relates points of~$X$ to subsets of~$X$, a~covering relation; the value is
+a~partial function of~$X$ into the extended real numbers:
+
+> covering_relation_limit V (measure_ratio_function psi phi).
+the limit of $\psi(S)/\phi(S)$ as $S$ shrinks to~$x$ along~$V$, by `covering_relation_limit`; it is
+defined where the upper and lower limits agree.
+
+@@ Federer.MeasureIntegralBoundsSealed :: MeasureIntegralBoundsSignature
+> Module Type MeasureIntegralBoundsSignature.
+The signature of the sealed module `MeasureIntegralBounds`, \cite[2.4.2]{Federer1969}.
+
+> Parameter value : forall (R : realType) (X : choiceType), (set X -> \bar R) ->
+> partial_function X (extended_real_line R) -> \bar R * \bar R.
+The parameter `value` assigns a~pair of extended real numbers to every function~$\mu$ on the subsets
+of~$X$ and partial function~$f$ with extended real values.
+
+> Parameter laws : forall (R : realType) (X : choiceType) (mu : set X -> \bar R)
+> (f : partial_function X (extended_real_line R)),
+> is_measure_upper_integral mu f (@value R X mu f).1 /\ is_measure_lower_integral mu f (@value R X mu f).2.
+> End MeasureIntegralBoundsSignature.
+The parameter `laws` states that the pair consists of the upper integral $\textint{}{*} f \ud \mu$
+and the lower integral $\textint{*}{} f \ud \mu$.
+
+@@ Federer.MeasureSupportSealed :: MeasureSupportSignature
+> Module Type MeasureSupportSignature.
+The signature of the sealed module `MeasureSupport`, \cite[2.2.1]{Federer1969}.
+
+> Parameter value : forall (R : realType) (T : topologicalType), (set T -> \bar R) -> set T.
+The parameter `value` assigns a~subset of~$T$ to every function on the subsets of a~topological
+space~$T$.
+
+> Parameter laws : forall (R : realType) (T : topologicalType) (mu : set T -> \bar R),
+> is_measure_support mu (@value R T mu).
+> End MeasureSupportSignature.
+The parameter `laws` states that this set is the support, by `is_measure_support`.
+
+@@ Federer.PartialFunctionExtensionSealed :: PartialFunctionExtensionSignature
+> Module Type PartialFunctionExtensionSignature.
+The signature of the sealed module `PartialFunctionExtension`, which extends a~partial function to
+a~total one by a~default value.
+
+> Parameter value : forall (X Y : Type), partial_function X Y -> Y -> X -> Y.
+The parameter `value` assigns to a~partial function~$f$ of~$X$ into~$Y$ and a~default $y_0 \in Y$
+a~map of~$X$ into~$Y$.
+
+> Parameter laws : forall (X Y : Type) (f : partial_function X Y) (y0 : Y),
+> is_partial_function_total_extension f (@value X Y f y0).
+> End PartialFunctionExtensionSignature.
+The parameter `laws` states that this map agrees with~$f$ on the domain of~$f$ and equals~$y_0$
+elsewhere, by `is_partial_function_total_extension`.
+
+@@ Federer.CountingMeasureUP :: is_counting_measure
+> Definition is_counting_measure
+The function~$\mu$ is the counting measure~\cite[2.1.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (I : choiceType)
+The type~$I$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set I -> \bar R) :=
+The function~$\mu$ assigns an~extended real number to every subset of~$I$.
+
+> forall A, is_nonnegative_sum A (fun _ => (1 : R)%:E) (mu A).
+For every $A \subseteq I$ the value $\mu(A)$ is the sum $\textsum{a \in A}{} 1$, by
+`is_nonnegative_sum`; so it is the number of members of~$A$, or~$\infty$.
+
+@@ Federer.CoveringRelationLimits :: covering_value_range
+> Definition covering_value_range
+The set $\{ f(S) : (x,S) \in C, \diam S < \varepsilon, S \in \dmn f \}$ of~\cite[2.8.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (C : X -> set X -> Prop)
+The relation~$C$ relates points of~$X$ to subsets of~$X$, a~covering relation.
+
+> (f : partial_function (set X) (\bar R))
+The partial function~$f$ maps a~family of subsets of~$X$ into the extended real numbers.
+
+> (x : X)
+The variable~$x$ is a~member of~$X$.
+
+> (e : R) :=
+The number~$e$ is real.
+
+> [set y | exists S, C x S /\ extended_metric_diameter S < e%:E /\ partial_function_graph f S y].
+The value is the set of the values $f(S)$ for $(x,S) \in C$ with $\diam S < \varepsilon$ and $S$ in the
+domain of~$f$.
+
+@@ Federer.CoveringRelationLimits :: covering_upper_limit
+> Definition covering_upper_limit
+The upper limit $(C) \limsup_{S \to x} f(S)$ of~\cite[2.8.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (C : X -> set X -> Prop)
+The relation~$C$ relates points of~$X$ to subsets of~$X$, a~covering relation.
+
+> (f : partial_function (set X) (\bar R))
+The partial function~$f$ maps a~family of subsets of~$X$ into the extended real numbers.
+
+> (x : X) :=
+The variable~$x$ is a~member of~$X$.
+
+> extended_real_inf [set b | exists e : R, (0 < e)%R /\ b = extended_real_sup (covering_value_range C f x e)].
+The value is $\inf_{\varepsilon > 0} \sup \{ f(S) : (x,S) \in C, \diam S < \varepsilon \}$; the
+supremum of the empty set is~$-\infty$.
+
+@@ Federer.CoveringRelationLimits :: covering_lower_limit
+> Definition covering_lower_limit
+The lower limit $(C) \liminf_{S \to x} f(S)$ of~\cite[2.8.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (C : X -> set X -> Prop)
+The relation~$C$ relates points of~$X$ to subsets of~$X$, a~covering relation.
+
+> (f : partial_function (set X) (\bar R))
+The partial function~$f$ maps a~family of subsets of~$X$ into the extended real numbers.
+
+> (x : X) :=
+The variable~$x$ is a~member of~$X$.
+
+> extended_real_sup [set b | exists e : R, (0 < e)%R /\ b = extended_real_inf (covering_value_range C f x e)].
+The value is $\sup_{\varepsilon > 0} \inf \{ f(S) : (x,S) \in C, \diam S < \varepsilon \}$; the
+infimum of the empty set is~$\infty$.
+
+@@ Federer.CoveringRelationLimits :: covering_relation_limit
+> Definition covering_relation_limit
+The limit $(C) \lim_{S \to x} f(S)$ of~\cite[2.8.16]{Federer1969}, a~partial function of~$x$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (C : X -> set X -> Prop)
+The relation~$C$ relates points of~$X$ to subsets of~$X$, a~covering relation.
+
+> (f : partial_function (set X) (\bar R)) : partial_function X (\bar R).
+For a~partial function~$f$ of a~family of subsets of~$X$ into the extended real numbers the value
+is a~partial function of~$X$ into the extended real numbers, built by the following script.
+
+> Proof.
+The script begins.
+
+> refine (@Build_partial_function X (\bar R) (fun x y =>
+> covering_relation_fine_at C x /\ covering_upper_limit C f x = y /\ covering_lower_limit C f x = y) _).
+The graph relates~$x$ to~$y$ if $C$ is fine at~$x$ and the upper and lower limits at~$x$ both
+equal~$y$.
+
+> by move=> x y z [_ [<- _]] [_ [<- _]].
+> Defined.
+Single valuedness. The definition is closed by \rc{Defined}.
+
+@@ Federer.MeasureDensityUP :: is_measure_density
+> Definition is_measure_density
+The function~$\nu$ is the measure $[ A \mapsto \textint{A}{*} g \ud \mu ]$ of~\cite[2.4.10]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$ has a~choice function, given by the structure `choiceType` of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (g : partial_function X (extended_real_line R))
+The partial function~$g$ maps a~subset of~$X$ into the extended real numbers.
+
+> (nu : set X -> \bar R) := forall A, nu A = measure_subset_upper_integral mu A g.
+The function~$\nu$ assigns an~extended real number to every subset of~$X$, and $\nu(A) =
+\textint{A}{*} g \ud \mu$ for every $A \subseteq X$.
+
+@@ Federer.MeasureSupportUP :: is_measure_support
+> Record is_measure_support
+The set~$S$ is the support $\spt \mu$ of~\cite[2.2.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (T : topologicalType)
+The type~$T$ is a~topological space.
+
+> (mu : set T -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$T$.
+
+> (S : set T) := {
+The set~$S$ is a~subset of~$T$; the record is a~proposition.
+
+> measure_support_closed_law : closed S;
+The set~$S$ is closed,
+
+> measure_support_neighborhood_law : forall x, S x <->
+> forall U, open U -> U x -> mu U <> 0
+> }.
+and a~point~$x$ belongs to~$S$ if and only if $\mu(U) \ne 0$ for every open set~$U$ containing~$x$.
+
+@@ Federer.PartialFunctionExtensionUP :: is_partial_function_total_extension
+> Definition is_partial_function_total_extension
+The map~$h$ extends the partial function~$f$, as in~\cite[2.3.2]{Federer1969}.
+
+> (X Y : Type)
+The types $X$ and~$Y$ are arbitrary.
+
+> (f : partial_function X Y)
+The partial function~$f$ maps a~subset of~$X$ into~$Y$.
+
+> (h : X -> Y) :=
+The map~$h$ maps~$X$ into~$Y$.
+
+> forall x y, partial_function_graph f x y -> h x = y.
+There holds $h(x) = f(x)$ for every~$x$ in the domain of~$f$.
+
+@@ Federer.PartialFunctionSourceRestriction :: partial_function_source_restrict
+> Definition partial_function_source_restrict
+The restriction $f|A$ of a~partial function, with domain $A \cap \dmn f$.
+
+> (X Y : Type)
+The types $X$ and~$Y$ are arbitrary.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : partial_function X Y) : partial_function X Y.
+For a~partial function~$f$ of~$X$ into~$Y$ the value is a~partial function of~$X$ into~$Y$, built by
+the following script.
+
+> Proof.
+The script begins.
+
+> refine (@Build_partial_function X Y (fun x y => A x /\ partial_function_graph f x y) _).
+The graph is $\{ (x,y) : x \in A, (x,y) \in \mathrm{graph} f \}$.
+
+> move=> x y z [_ hy] [_ hz]; exact: partial_function_single_valued hy hz.
+> Defined.
+Single valuedness follows from that of~$f$. The definition is closed by \rc{Defined}.
+
+@@ Federer.CoveringRelationUP :: covering_relation_diameters
+> Definition covering_relation_diameters
+The set $\{ \diam S : (x,S) \in C \}$ in the definition of fineness, \cite[2.8.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (C : X -> set X -> Prop)
+The relation~$C$ relates points of~$X$ to subsets of~$X$, a~covering relation.
+
+> (x : X) :=
+The variable~$x$ is a~member of~$X$.
+
+> [set d | exists S, C x S /\ d = extended_metric_diameter S].
+The value is the set of the diameters of the sets~$S$ with $(x,S) \in C$, by
+`extended_metric_diameter`.
+
+@@ Federer.CoveringRelationUP :: covering_relation_fine_at
+> Definition covering_relation_fine_at
+The covering relation~$C$ is fine at~$x$~\cite[2.8.16]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : metricType R)
+The type~$X$ is a~metric space with distances in~`R`.
+
+> (C : X -> set X -> Prop)
+The relation~$C$ relates points of~$X$ to subsets of~$X$, a~covering relation.
+
+> (x : X) : Prop :=
+The point~$x$ belongs to~$X$; the value is a~proposition:
+
+> extended_real_inf (covering_relation_diameters C x) = 0.
+$\inf \{ \diam S : (x,S) \in C \} = 0$; so the set of such~$S$ is nonempty.
+
+@@ Federer.ExtendedRealConventions :: extended_divide
+> Definition extended_divide
+The quotient $x/y$ of extended real numbers with the conventions of~\cite[2.1.1]{Federer1969}, as
+an~optional value.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (x y : \bar R) :=
+The numbers $x$ and~$y$ are extended real numbers.
+
+> if (y != 0) && ((x \is a fin_num) || (y \is a fin_num))
+If $y \ne 0$ and $x$ or~$y$ is finite,
+
+> then Some (x/y) else None.
+the value is $x/y$, and otherwise there is no value (\rc{None}).
+
+@@ Federer.NormedCurveDerivativeUP :: punctured_norm_limit
+> Definition punctured_norm_limit
+The limit $\lim_{h \to 0, h \ne 0} u(h) = v$ in the norm~$N$, as in the derivative
+of~\cite[2.9.22]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (E : lmodType R)
+The type~$E$ is a~vector space over~`R`.
+
+> (N : E -> R)
+The map~$N$ maps~$E$ into~`R`.
+
+> (u : R -> E)
+The map~$u$ maps~`R` into~$E$.
+
+> (v : E) :=
+The variable~$v$ is a~member of~$E$.
+
+> forall e : R, 0<e -> exists d : R, 0<d /\
+> forall h : R, 0<`|h|<d -> N (u h-v)<e.
+For every $\varepsilon > 0$ there is $\delta > 0$ with $N(u(h) - v) < \varepsilon$ whenever $0 < |h| <
+\delta$.
+
+@@ Federer.DaniellIntegralUP :: lattice_positive_order_interval
+> Definition lattice_positive_order_interval
+The set $L \cap \{ k : 0 \le k \le f \}$ which occurs in the third hypothesis
+of~\cite[2.5.5]{Federer1969} and in the definitions of $\mu^+$ and~$\mu^-$ there; the order $0 \le k
+\le f$ is pointwise.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> [set k | L k /\ function_nonnegative k /\ function_le k f].
+The value is the set of the functions~$k$ with $k \in L$, with $k \ge 0$ in the sense of
+`function_nonnegative`, and with $k \le f$ in the sense of `function_le`.
+
+@@ Federer.DaniellIntegralUP :: is_daniell_integral
+> Record is_daniell_integral
+The functional~$A$ is a~Daniell integral on~$L$~\cite[2.5.6]{Federer1969}: it satisfies the four
+hypotheses which~\cite[2.5.5]{Federer1969} imposes on~$\mu$. The last of them asks for convergence
+of the values, not for increasing convergence.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`. The record does not require $L$ to be a~lattice
+of functions; that is the separate hypothesis `is_function_lattice` wherever it is needed.
+
+> (A : (X -> R) -> R) : Prop := {
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`; the fields of the record
+constrain only its values on~$L$.
+
+> daniell_integral_add : forall f g, L f -> L g ->
+> A (fun x => (f x+g x)%R)=(A f+A g)%R;
+The first field is additivity: $A(f+g) = A(f) + A(g)$ whenever $f, g \in L$.
+
+> daniell_integral_scale : forall c f, (0 <= c)%R -> L f ->
+> A (fun x => (c * f x)%R)=(c * A f)%R;
+The second field is positive homogeneity: $A(cf) = c \, A(f)$ whenever $0 \le c < \infty$ and $f \in
+L$.
+
+> daniell_integral_order_bounded : forall f, L f -> exists b : R,
+> forall k, lattice_positive_order_interval L f k -> (A k <= b)%R;
+The third field is the condition $\sup \{ A(k) : k \in L \text{ and } 0 \le k \le f \} < \infty$ for
+$f \in L$, expressed by a~real upper bound~$b$ of the numbers $A(k)$ corresponding to the
+members~$k$ of `lattice_positive_order_interval L f`. If there is no such~$k$, every~$b$ will do, in
+agreement with $\sup \varnothing = -\infty$.
+
+> daniell_integral_increasing_continuity : forall f g,
+> (forall n, L (f n)) -> L g -> real_functions_increase_to f g ->
+> extended_order_limit (fun n => (A (f n))%:E) (A g)%:E
+> }.
+The fourth field: whenever $f_n \in L$ for every~$n$, $g \in L$, and $f_n \uparrow g$ pointwise as
+$n \uparrow \infty$ in the sense of `real_functions_increase_to`, then $A(f_n) \to A(g)$ as $n \to
+\infty$, by `extended_order_limit` applied to the values read as extended real numbers.
+
+@@ Federer.CharacteristicFunctionSealed :: CharacteristicFunctionSignature
+> Module Type CharacteristicFunctionSignature.
+The signature of the sealed module `CharacteristicFunction`, which supplies the characteristic
+function of a~set~\cite[2.2.14]{Federer1969}. It declares the object `value` and one law, which
+determines `value`.
+
+> Parameter value : forall (R : realType) (X : Type), set X -> X -> R.
+The object `value` assigns to every field~`R` of real numbers, every type~$X$ and every subset
+of~$X$ a~function of~$X$ into~`R`.
+
+> Parameter laws : forall (R : realType) (X : Type) (A : set X),
+> is_characteristic_function A (@value R X A).
+> End CharacteristicFunctionSignature.
+The law states that, for every subset~$A$ of~$X$, `value A` satisfies `is_characteristic_function
+A`: it equals~$1$ on~$A$ and~$0$ on $X \without A$. The last line closes the signature.
+
+@@ Federer.ExtendedRealOrderLimit :: extended_order_limit
+> Definition extended_order_limit
+The sequence~$u$ of extended real numbers converges to~$l$ in the order topology of $\overline{\R} =
+\R \cup \{ \infty, -\infty \}$~\cite[2.1.1]{Federer1969}: it eventually exceeds every number
+below~$l$ and eventually stays below every number above~$l$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (u : nat -> \bar R) l :=
+The sequence~$u$ assigns an~extended real number $u(n)$ to every natural number~$n$, and the
+candidate limit~$l$ is an~extended real number.
+
+> (forall a, a < l -> exists N, forall n, (N <= n)%N -> a < u n) /\
+First, for every extended real number $a < l$ there is~$N$ such that $a < u(n)$ whenever $n \ge N$;
+the suffix \rc{\%N} marks the comparison $N \le n$ of natural numbers.
+
+> (forall b, l < b -> exists N, forall n, (N <= n)%N -> u n < b).
+Second, for every extended real number $b$ with $l < b$ there is~$N$ such that $u(n) < b$ whenever
+$n \ge N$. In case $l = \infty$ the second condition is vacuous, and in case $l = -\infty$ the first
+one is.
+
+@@ Federer.ExtendedRealOrderLimit :: extended_increases_to
+> Definition extended_increases_to
+The relation $u(n) \uparrow l$ as $n \uparrow \infty$ of~\cite[2.1.1]{Federer1969}: the sequence~$u$
+of extended real numbers is nondecreasing with limit~$l$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (u : nat -> \bar R) l :=
+The sequence~$u$ assigns an~extended real number $u(n)$ to every natural number~$n$, and the
+candidate limit~$l$ is an~extended real number.
+
+> (forall n m, (n <= m)%N -> u n <= u m) /\ extended_order_limit u l.
+The sequence is nondecreasing, $u(n) \le u(m)$ whenever $n \le m$, and it converges to~$l$ in the
+sense of `extended_order_limit`.
+
+@@ Federer.FunctionLatticeUP :: function_le
+> Definition function_le
+The pointwise order $f \le g$ of functions of~\cite[2.5.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (f g : X -> R) := forall x, f x <= g x.
+For functions $f$ and~$g$ of~$X$ into~`R` the proposition states that $f(x) \le g(x)$ for every $x
+\in X$.
+
+@@ Federer.FunctionLatticeUP :: is_function_lattice
+> Record is_function_lattice
+The set~$L$ is a~lattice of functions on~$X$ in the sense of~\cite[2.5.1]{Federer1969}: if $0 \le c
+< \infty$ and $f, g \in L$, then $f + g$, $c f$, $\inf \{ f, g \}$ and $\inf \{ f, c \}$ belong
+to~$L$, and so does $g - f$ in case $f \le g$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R)) : Prop := {
+The set~$L$ consists of functions of~$X$ into~`R`; the fields of the record follow.
+
+> function_lattice_add : forall f g, L f -> L g -> L (fun x => f x+g x);
+The first field: $f + g \in L$ whenever $f, g \in L$.
+
+> function_lattice_scale : forall c f, 0 <= c -> L f -> L (fun x => c * f x);
+The second field: $c f \in L$ whenever $0 \le c$ and $f \in L$. The number~$c$ is real, hence
+finite.
+
+> function_lattice_minimum : forall f g, L f -> L g -> L (fun x => Order.min (f x) (g x));
+The third field: $\inf \{ f, g \} = [ x \mapsto \inf \{ f(x), g(x) \} ]$ belongs to~$L$ whenever $f,
+g \in L$; \rc{Order.min} gives the smaller of two real numbers.
+
+> function_lattice_truncation : forall c f, 0 <= c -> L f -> L (fun x => Order.min (f x) c);
+The fourth field: $\inf \{ f, c \} = [ x \mapsto \inf \{ f(x), c \} ]$ belongs to~$L$ whenever $0
+\le c$ and $f \in L$. The constant function with value~$c$ need not belong to~$L$.
+
+> function_lattice_ordered_difference : forall f g, L f -> L g -> function_le f g -> L (fun x => g x-f x)
+> }.
+The fifth field: $g - f \in L$ whenever $f, g \in L$ and $f \le g$ in the sense of `function_le`.
+
+@@ Federer.MonotoneDaniellIntegralUP :: real_functions_increase_to
+> Definition real_functions_increase_to
+The relation $f_n \uparrow g$ as $n \uparrow \infty$ for real valued functions, read pointwise as
+in~\cite[2.5.2]{Federer1969}: for every argument~$x$ the numbers $f_n(x)$ increase to $g(x)$ in the
+sense of~\cite[2.1.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (f : nat -> X -> R)
+The sequence~$f$ consists of functions of~$X$ into~`R`; its member of index~$n$ is written~$f_n$.
+
+> (g : X -> R) :=
+The function~$g$ maps~$X$ into~`R`.
+
+> forall x, extended_increases_to (fun n => (f n x)%:E) (g x)%:E.
+For every $x \in X$ the extended real numbers $f_n(x)$ increase to $g(x)$ in the sense of
+`extended_increases_to`; the real values are read as extended real numbers by \rc{\%:E}.
+
+@@ Federer.MonotoneDaniellIntegralUP :: is_monotone_daniell_integral
+> Record is_monotone_daniell_integral
+The functional~$A$ is a~monotone Daniell integral on~$L$~\cite[2.5.6]{Federer1969}: it satisfies the
+four conditions which~\cite[2.5.2]{Federer1969} imposes on~$\lambda$, namely additivity, positive
+homogeneity, monotonicity and preservation of increasing convergence.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`. That $L$ is a~lattice of functions is the
+separate hypothesis `is_function_lattice` wherever it is needed.
+
+> (A : (X -> R) -> R) : Prop := {
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`; the fields of the record
+constrain only its values on~$L$.
+
+> monotone_daniell_integral_add : forall f g, L f -> L g -> A (fun x => (f x+g x)%R)=(A f+A g)%R;
+The first field: $A(f+g) = A(f) + A(g)$ whenever $f, g \in L$.
+
+> monotone_daniell_integral_scale : forall c f, (0 <= c)%R -> L f -> A (fun x => (c * f x)%R)=(c * A f)%R;
+The second field: $A(cf) = c \, A(f)$ whenever $0 \le c < \infty$ and $f \in L$.
+
+> monotone_daniell_integral_monotone : forall f g, L f -> L g -> function_le f g -> (A f <= A g)%R;
+The third field: $A(f) \le A(g)$ whenever $f, g \in L$ and $f \le g$ in the sense of `function_le`.
+
+> monotone_daniell_integral_increases : forall f g, (forall n, L (f n)) -> L g ->
+> real_functions_increase_to f g -> extended_increases_to (fun n => (A (f n))%:E) (A g)%:E
+> }.
+The fourth field: whenever $f_n \in L$ for every~$n$, $g \in L$, and $f_n \uparrow g$ as $n \uparrow
+\infty$ in the sense of `real_functions_increase_to`, then $A(f_n) \uparrow A(g)$ as $n \uparrow
+\infty$ in the sense of `extended_increases_to`.
+
+@@ Federer.VectorVariationSupremum :: symmetric_functional_absolute_values
+> Definition symmetric_functional_absolute_values
+The set $\{ |A(g)| : g \in L \text{ and } |g| \le f \}$ of the display in~\cite[2.5.6]{Federer1969}.
+If $L$ is a~vector space and $A$ is a~Daniell integral on~$L$, its supremum is $\mu^+(f) + \mu^-(f)$
+for $\mu = A$ and $f \in L^+$, the value at~$f$ of the variation integral $\mu^+ + \mu^-$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> [set v : \bar R | exists g, lattice_symmetric_order_interval L f g /\ v=(`|A g|)%:E].
+The value is the set of the extended real numbers $|A(g)|$ corresponding to the functions~$g$ in
+`lattice_symmetric_order_interval L f`, that is, to $g \in L$ with $|g(x)| \le f(x)$ for every $x
+\in X$.
+
+@@ Federer.CharacteristicFunctionUP :: is_characteristic_function
+> Record is_characteristic_function
+The function~$f$ is the characteristic function of the set~$A$~\cite[2.2.14]{Federer1969}: $f(x) =
+1$ for $x \in A$ and $f(x) = 0$ for $x \in X \without A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments.
+
+> (A : set X)
+The set~$A$ is a~subset of~$X$.
+
+> (f : X -> R) : Prop := {
+The function~$f$ maps~$X$ into~`R`; the fields of the record follow.
+
+> characteristic_on_set : forall x, A x -> f x = 1;
+The first field: $f(x) = 1$ for $x \in A$.
+
+> characteristic_off_set : forall x, ~ A x -> f x = 0
+> }.
+The second field: $f(x) = 0$ for $x \in X \without A$.
+
+@@ Federer.CompactSupportFunctionLattice :: compactly_supported_continuous_functions_lattice
+> Theorem compactly_supported_continuous_functions_lattice
+The set $\ccspace{X}$ of the continuous real valued functions with compact support on a~topological
+space~$X$ is a~lattice of functions in the sense of~\cite[2.5.1]{Federer1969}. It is the set~$L$
+of~\cite[2.5.13]{Federer1969}, where $X$ is a~locally compact Hausdorff space; the lattice property
+holds without these assumptions.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : topologicalType) :
+The type~$X$ is a~topological space, a~structure `topologicalType` of MathComp.
+
+> is_function_lattice (@compactly_supported_continuous_functions R X).
+The set `compactly_supported_continuous_functions` of~$X$ satisfies `is_function_lattice`.
+
+@@ Federer.DaniellVariation :: daniell_positive_variation
+> Definition daniell_positive_variation
+The positive variation~$A^+$ of a~Daniell integral~$A$ on a~lattice~$L$ of functions: the
+function~$\mu^+$ of~\cite[2.5.5]{Federer1969} for $\mu = A$, with $A^+(f) = \sup \{ A(k) : k \in L
+\text{ and } 0 \le k \le f \}$ for $f \in L^+$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (hL : is_function_lattice L)
+The proof~`hL` certifies that~$L$ is a~lattice of functions, in the sense of `is_function_lattice`.
+
+> (hA : is_daniell_integral L A) :=
+The proof~`hA` certifies that~$A$ is a~Daniell integral on~$L$, in the sense of
+`is_daniell_integral`.
+
+> @DaniellVariation.value R X L A hL hA.
+The value is the member `value` of the sealed module `DaniellVariation`, applied to these data:
+a~functional on the functions of~$X$ into~`R`. Its law, restated in
+`daniell_positive_variation_specification`, is the supremum formula on~$L^+$; the values off~$L^+$
+are not specified.
+
+@@ Federer.DaniellVariation :: daniell_positive_variation_specification
+> Lemma daniell_positive_variation_specification
+The positive variation `daniell_positive_variation` satisfies the formula which defines~$\mu^+$
+in~\cite[2.5.5]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (hL : is_function_lattice L)
+The proof~`hL` certifies that~$L$ is a~lattice of functions, in the sense of `is_function_lattice`.
+
+> (hA : is_daniell_integral L A) :
+The proof~`hA` certifies that~$A$ is a~Daniell integral on~$L$, in the sense of
+`is_daniell_integral`.
+
+> is_daniell_positive_variation L A (@daniell_positive_variation R X L A hL hA).
+The conclusion states that, for every $f \in L^+$, the number $A^+(f)$ is the supremum of $\{ A(k) :
+k \in L \text{ and } 0 \le k \le f \}$, by `is_daniell_positive_variation`; in particular this
+supremum is finite.
+
+@@ Federer.DaniellVariationFunctionals :: positive_variation_monotone_daniell
+> Theorem positive_variation_monotone_daniell
+If $A$ is a~Daniell integral on a~lattice~$L$ and $P$ agrees on~$L^+$ with the positive
+variation~$A^+$, then $P$ is a~monotone Daniell integral on~$L^+$. These are the four properties
+of~$\mu^+$ established in the proof of~\cite[2.5.5]{Federer1969}, which then
+applies~\cite[2.5.2]{Federer1969} to~$\mu^+$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A P : (X -> R) -> R) :
+The functionals $A$ and~$P$ assign real numbers to the functions of~$X$ into~`R`.
+
+> is_function_lattice L ->
+The set~$L$ is a~lattice of functions, by `is_function_lattice`.
+
+> is_daniell_integral L A ->
+The functional~$A$ is a~Daniell integral on~$L$, by `is_daniell_integral`.
+
+> is_daniell_positive_variation L A P ->
+For $f \in L^+$ the value $P(f)$ is $\sup \{ A(k) : k \in L \text{ and } 0 \le k \le f \}$, by
+`is_daniell_positive_variation`.
+
+> is_monotone_daniell_integral (positive_function_lattice L) P.
+Then $P$ is a~monotone Daniell integral, in the sense of `is_monotone_daniell_integral`, on the
+lattice~$L^+$ given by `positive_function_lattice`.
+
+@@ Federer.DaniellVariationFunctionals :: negative_variation_monotone_daniell
+> Theorem negative_variation_monotone_daniell
+The same conclusion for the negative variation: if $A$ is a~Daniell integral on a~lattice~$L$ and
+$Q$ agrees on~$L^+$ with~$A^-$, then $Q$ is a~monotone Daniell integral on~$L^+$.
+In~\cite[2.5.5]{Federer1969} this follows from $\mu^- = (-\mu)^+$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A Q : (X -> R) -> R) :
+The functionals $A$ and~$Q$ assign real numbers to the functions of~$X$ into~`R`.
+
+> is_function_lattice L ->
+The set~$L$ is a~lattice of functions, by `is_function_lattice`.
+
+> is_daniell_integral L A ->
+The functional~$A$ is a~Daniell integral on~$L$, by `is_daniell_integral`.
+
+> is_daniell_negative_variation L A Q ->
+For $f \in L^+$ the value $Q(f)$ is $- \inf \{ A(k) : k \in L \text{ and } 0 \le k \le f \}$, in the
+form $Q = (-A)^+$ of `is_daniell_negative_variation`.
+
+> is_monotone_daniell_integral (positive_function_lattice L) Q.
+Then $Q$ is a~monotone Daniell integral, in the sense of `is_monotone_daniell_integral`, on the
+lattice~$L^+$ given by `positive_function_lattice`.
+
+@@ Federer.DaniellVariationFunctionals :: daniell_negative_variation
+> Definition daniell_negative_variation
+The negative variation~$A^-$ of a~Daniell integral~$A$ on a~lattice~$L$ of functions, the
+function~$\mu^-$ of~\cite[2.5.5]{Federer1969} for $\mu = A$. It is defined as the positive variation
+of~$-A$, by the equation $\mu^- = (-\mu)^+$ of the proof of~\cite[2.5.5]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (hL : is_function_lattice L)
+The proof~`hL` certifies that~$L$ is a~lattice of functions, in the sense of `is_function_lattice`.
+
+> (hA : is_daniell_integral L A) :=
+The proof~`hA` certifies that~$A$ is a~Daniell integral on~$L$, in the sense of
+`is_daniell_integral`.
+
+> @daniell_positive_variation R X L (fun f => - A f) hL
+> (@daniell_integral_negate R X L A hL hA).
+The value is `daniell_positive_variation` for the functional $[ f \mapsto -A(f) ]$, which is
+a~Daniell integral on~$L$ by `daniell_integral_negate`.
+
+@@ Federer.DaniellVariationFunctionals :: daniell_negative_variation_specification
+> Lemma daniell_negative_variation_specification
+The negative variation `daniell_negative_variation` satisfies the formula $\mu^-(f) = - \inf \{
+\mu(k) : k \in L \text{ and } 0 \le k \le f \}$ of~\cite[2.5.5]{Federer1969} for $\mu = A$, written
+as a~supremum of the values of~$-A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (hL : is_function_lattice L)
+The proof~`hL` certifies that~$L$ is a~lattice of functions, in the sense of `is_function_lattice`.
+
+> (hA : is_daniell_integral L A) :
+The proof~`hA` certifies that~$A$ is a~Daniell integral on~$L$, in the sense of
+`is_daniell_integral`.
+
+> is_daniell_negative_variation L A (@daniell_negative_variation R X L A hL hA).
+The conclusion states `is_daniell_negative_variation` for this functional: $A^-(f) = \sup \{ -A(k) :
+k \in L \text{ and } 0 \le k \le f \}$ for every $f \in L^+$.
+
+@@ Federer.FunctionLatticeLaws :: positive_function_lattice_laws
+> Theorem positive_function_lattice_laws
+If $L$ is a~lattice of functions on~$X$, so is $L^+ = L \cap \{ f : f \ge 0 \}$, as asserted
+in~\cite[2.5.1]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R)) :
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> is_function_lattice L ->
+The set~$L$ is a~lattice of functions, by `is_function_lattice`.
+
+> is_function_lattice (positive_function_lattice L).
+Then the set~$L^+$ of `positive_function_lattice` is a~lattice of functions.
+
+@@ Federer.MonotoneDaniellRepresentation :: monotone_daniell_measure
+> Definition monotone_daniell_measure
+The measure~$\phi$ of~\cite[2.5.2]{Federer1969} associated with a~monotone Daniell integral~$A$ on
+a~lattice~$L$ of functions on~$X$: a~measure over~$X$ such that $A(f) = \textint{}{} f \ud \phi$ for
+$f \in L$. If $L$ is nonempty, it is the measure constructed in the proof, $\phi(S) = \inf \{
+\lim_{n \to \infty} A(f_n) : \text{the sequence $f$ suits $S$} \}$ for $S \subseteq X$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType`
+of MathComp.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (hL : is_function_lattice L)
+The proof~`hL` certifies that~$L$ is a~lattice of functions, in the sense of `is_function_lattice`.
+
+> (hA : is_monotone_daniell_integral L A) := @DaniellMeasure.value R X L A hL hA.
+The proof~`hA` certifies that~$A$ is a~monotone Daniell integral on~$L$, in the sense of
+`is_monotone_daniell_integral`. The value is the member `value` of the sealed module
+`DaniellMeasure`, applied to these data; its law is `is_monotone_daniell_measure`.
+
+@@ Federer.RealIntegralFunctionalSealed :: RealIntegralFunctionalSignature
+> Module Type RealIntegralFunctionalSignature.
+The signature of the sealed module `RealIntegralFunctional`, which supplies, for a~function~$\mu$ on
+the subsets of~$X$ and a~set~$L$ of $\mu$~summable functions, the map $[ L \ni f \mapsto
+\textint{}{} f \ud \mu ]$ considered in~\cite[2.5.1]{Federer1969}. It declares the object `value`
+and one law.
+
+> Parameter value : forall (R : realType) (X : choiceType) (mu : set X -> \bar R)
+> (L : set (X -> R)), L `<=` summable_real_functions mu -> (X -> R) -> R.
+The object `value` assigns to every field~`R` of real numbers, every type~$X$ with a~choice
+function, every function~$\mu$ on the subsets of~$X$ with values in the extended real numbers, every
+set~$L$ of functions of~$X$ into~`R` and every proof that $L$ is contained in
+`summable_real_functions mu` a~functional on the functions of~$X$ into~`R`.
+
+> Parameter laws : forall (R : realType) (X : choiceType) (mu : set X -> \bar R)
+> (L : set (X -> R)) (hL : L `<=` summable_real_functions mu),
+> is_real_integral_functional mu L (@value R X mu L hL).
+> End RealIntegralFunctionalSignature.
+The law states that this functional satisfies `is_real_integral_functional mu L`: its value at $f
+\in L$ is $\textint{}{} f \ud \mu$. Its values off~$L$ are not specified. The last line closes the
+signature.
+
+@@ Federer.VectorFunctionLattice :: lattice_symmetric_order_interval
+> Definition lattice_symmetric_order_interval
+The set $L \cap \{ g : |g| \le f \}$ over which the supremum in the display
+of~\cite[2.5.6]{Federer1969} is taken; the order is pointwise.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> [set g | L g /\ forall x, `|g x| <= f x].
+The value is the set of the functions~$g$ with $g \in L$ and $|g(x)| \le f(x)$ for every $x \in X$.
+
+@@ Federer.DaniellIntegralNegation :: daniell_integral_negate
+> Theorem daniell_integral_negate
+If $A$ is a~Daniell integral on a~lattice~$L$, so is~$-A$. The proof of~\cite[2.5.5]{Federer1969}
+uses this when it obtains~$\psi^-$ from the equation $\mu^- = (-\mu)^+$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R) :
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> is_function_lattice L ->
+The set~$L$ is a~lattice of functions, by `is_function_lattice`.
+
+> is_daniell_integral L A ->
+The functional~$A$ is a~Daniell integral on~$L$, by `is_daniell_integral`.
+
+> is_daniell_integral L (fun f => (- A f)%R).
+Then the functional $[ f \mapsto -A(f) ]$ is a~Daniell integral on~$L$. The fourth condition of
+`is_daniell_integral` concerns convergence of the values, not increasing convergence, so that it
+passes from~$A$ to~$-A$.
+
+@@ Federer.DaniellMeasureSealed :: DaniellMeasureSignature
+> Module Type DaniellMeasureSignature.
+The signature of the sealed module `DaniellMeasure`, which supplies the measure
+of~\cite[2.5.2]{Federer1969} associated with a~monotone Daniell integral. It declares the object
+`value` and one law.
+
+> Parameter value : forall (R : realType) (X : choiceType) (L : set (X -> R)) (A : (X -> R) -> R),
+> is_function_lattice L -> is_monotone_daniell_integral L A -> set X -> \bar R.
+The object `value` assigns to every field~`R` of real numbers, every type~$X$ with a~choice
+function, every set~$L$ of functions of~$X$ into~`R`, every functional~$A$, and proofs that $L$ is
+a~lattice of functions and that $A$ is a~monotone Daniell integral on~$L$, a~function on the subsets
+of~$X$ with values in the extended real numbers.
+
+> Parameter laws : forall (R : realType) (X : choiceType) (L : set (X -> R)) (A : (X -> R) -> R)
+> (hL : is_function_lattice L) (hA : is_monotone_daniell_integral L A),
+> is_monotone_daniell_measure L A (@value R X L A hL hA).
+> End DaniellMeasureSignature.
+The law states that this function satisfies `is_monotone_daniell_measure L A`: it is a~measure, it
+represents~$A$ on~$L$ by integration, and for nonempty~$L$ it is the infimum over the sequences
+suiting a~set, as in the proof of~\cite[2.5.2]{Federer1969}. The last line closes the signature.
+
+@@ Federer.DaniellSpaceWeakTopology :: daniell_restriction
+> Definition daniell_restriction : ((X -> R) -> R) -> prod_topology (fun _ : L => R) :=
+> fun A f => A (val f).
+The map which sends a~functional~$A$ on the functions of~$X$ into~`R` to its restriction $[ L \ni f
+\mapsto A(f) ]$, a~point of the Cartesian product $\R^L$ of~\cite[2.5.19]{Federer1969}. The
+field~`R`, the type~$X$ and the set~$L$ are fixed by the section; `prod_topology` gives $\R^L$ the
+product topology, and \rc{val f} is the function underlying a~member~$f$ of~$L$ regarded as a~type.
+Federer considers this inclusion only on the set~$L^*$ of Daniell integrals on~$L$; here it is
+defined for all functionals. The weak topology of~\cite[2.5.19]{Federer1969} is the initial topology
+of this map.
+
+@@ Federer.DaniellVariationSealed :: DaniellVariationSignature
+> Module Type DaniellVariationSignature.
+> Parameter value : forall (R : realType) (X : Type)
+> (L : set (X -> R)) (A : (X -> R) -> R),
+> is_function_lattice L -> is_daniell_integral L A -> (X -> R) -> R.
+> Parameter laws : forall (R : realType) (X : Type)
+> (L : set (X -> R)) (A : (X -> R) -> R)
+> (hL : is_function_lattice L) (hA : is_daniell_integral L A),
+> is_daniell_positive_variation L A (@value R X L A hL hA).
+> End DaniellVariationSignature.
+The signature of the sealed module `DaniellVariation`, which supplies the positive variation~$\mu^+$
+of a~Daniell integral~$\mu$~\cite[2.5.5]{Federer1969}. The object `value` assigns to every field~`R`
+of real numbers, every type~$X$, every set~$L$ of functions of~$X$ into~`R`, every functional~$A$,
+and proofs that $L$ is a~lattice of functions and that $A$ is a~Daniell integral on~$L$,
+a~functional on the functions of~$X$ into~`R`. The law states that this functional satisfies
+`is_daniell_positive_variation L A`, the supremum formula for~$\mu^+$ on~$L^+$ with $\mu = A$. The
+last line closes the signature.
+
+@@ Federer.DaniellVariationUP :: daniell_interval_values
+> Definition daniell_interval_values
+The set $\{ A(k) : k \in L \text{ and } 0 \le k \le f \}$ of values of~$A$, read as extended real
+numbers; its supremum is $\mu^+(f)$ in~\cite[2.5.5]{Federer1969} for $\mu = A$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (f : X -> R) :=
+The function~$f$ maps~$X$ into~`R`.
+
+> [set v : \bar R | exists k, lattice_positive_order_interval L f k /\ v=(A k)%:E].
+The value is the set of the extended real numbers $A(k)$ corresponding to the functions~$k$ in
+`lattice_positive_order_interval L f`, that is, to $k \in L$ with $0 \le k \le f$.
+
+@@ Federer.DaniellVariationUP :: is_daniell_positive_variation
+> Definition is_daniell_positive_variation
+The functional~$P$ agrees on~$L^+$ with the positive variation of~$A$, the function~$\mu^+$
+of~\cite[2.5.5]{Federer1969} for $\mu = A$: $P(f) = \sup \{ A(k) : k \in L \text{ and } 0 \le k \le
+f \}$ whenever $f \in L^+$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A P : (X -> R) -> R) :=
+The functionals $A$ and~$P$ assign real numbers to the functions of~$X$ into~`R`.
+
+> forall f, positive_function_lattice L f ->
+> is_extended_real_supremum (daniell_interval_values L A f) (P f)%:E.
+For every $f \in L^+$, given by `positive_function_lattice`, the extended real number $P(f)$ is the
+supremum of the set `daniell_interval_values L A f`, in the sense of `is_extended_real_supremum`.
+Since $P(f)$ is real, the supremum is finite; the values of~$P$ off~$L^+$ are not constrained.
+
+@@ Federer.DaniellVariationUP :: is_daniell_negative_variation
+> Definition is_daniell_negative_variation
+The functional~$Q$ agrees on~$L^+$ with the negative variation of~$A$, the function~$\mu^-$
+of~\cite[2.5.5]{Federer1969} for $\mu = A$, in the form $\mu^- = (-\mu)^+$ used in its proof: $Q(f)
+= \sup \{ -A(k) : k \in L \text{ and } 0 \le k \le f \} = - \inf \{ A(k) : k \in L \text{ and } 0
+\le k \le f \}$ whenever $f \in L^+$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A Q : (X -> R) -> R) :=
+The functionals $A$ and~$Q$ assign real numbers to the functions of~$X$ into~`R`.
+
+> is_daniell_positive_variation L (fun f => (- A f)%R) Q.
+The proposition is `is_daniell_positive_variation` for the functional $[ f \mapsto -A(f) ]$ and~$Q$.
+
+@@ Federer.RealIntegralFunctionalUP :: is_real_integral_functional
+> Definition is_real_integral_functional
+The functional~$A$ is the $\mu$~integral on~$L$, as in~\cite[2.5.1]{Federer1969}: every $f \in L$ is
+$\mu$~summable and $A(f) = \textint{}{} f \ud \mu$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType`
+of MathComp.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$X$.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R) :=
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> forall f, L f -> is_measure_integral mu (real_total_integrand f) (A f)%:E.
+For every $f \in L$ the integrand `real_total_integrand f` has the integral $A(f)$ with respect
+to~$\mu$, in the sense of `is_measure_integral`; since $A(f)$ is real, $f$ is $\mu$~summable.
+
+@@ Federer.DaniellMeasureUP :: is_monotone_daniell_measure
+> Record is_monotone_daniell_measure
+The function~$\mu$ is a~measure over~$X$ which represents~$A$ on~$L$ by integration, as in the
+conclusion of~\cite[2.5.2]{Federer1969}, and, if $L$ is nonempty, it is the measure~$\phi$
+constructed in the proof of~\cite[2.5.2]{Federer1969} from the sequences suiting a~set.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : choiceType)
+The type~$X$, the space of the measure, has a~choice function, given by the structure `choiceType`
+of MathComp.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (mu : set X -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the fields of the record
+follow.
+
+> monotone_daniell_measure_laws : is_measure mu;
+The first field: $\mu$ is a~measure, by `is_measure`.
+
+> monotone_daniell_measure_integral : is_real_integral_functional mu L A;
+The second field: $A(f) = \textint{}{} f \ud \mu$ for $f \in L$, by `is_real_integral_functional`.
+
+> monotone_daniell_measure_cover : (exists f, L f) -> is_daniell_cover_envelope L A mu
+> }.
+The third field: if $L$ has a~member, then $\mu$ satisfies `is_daniell_cover_envelope L A`; that is,
+for every $S \subseteq X$ the number $\mu(S)$ is the infimum of the limits $\lim_{n \to \infty}
+A(f_n)$ corresponding to the sequences~$f$ suiting~$S$.
+
+@@ Federer.DaniellCoverUP :: is_daniell_suiting_sequence
+> Definition is_daniell_suiting_sequence
+The sequence~$f$ suits the set~$S$ in the sense of the proof of~\cite[2.5.2]{Federer1969}: $f_n \in
+L^+$ and $f_n \le f_{n+1}$ for every~$n$, and $\lim_{n \to \infty} f_n(x) \ge 1$ whenever $x \in S$.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (S : set X)
+The set~$S$ is a~subset of~$X$.
+
+> (f : nat -> X -> R) :=
+The sequence~$f$ consists of functions of~$X$ into~`R`; its member of index~$n$ is written~$f_n$.
+
+> (forall n, positive_function_lattice L (f n)) /\
+First, $f_n \in L^+$ for every~$n$, by `positive_function_lattice`.
+
+> (forall n m, (n <= m)%N -> function_le (f n) (f m)) /\
+Second, $f_n \le f_m$ whenever $n \le m$, by `function_le`.
+
+> (forall x, S x -> forall r : R, (r < 1)%R -> exists n, (r < f n x)%R).
+Third, for every $x \in S$ and every real number $r < 1$ there is~$n$ with $r < f_n(x)$. For
+a~nondecreasing sequence this means $\lim_{n \to \infty} f_n(x) \ge 1$; the limit is not named.
+
+@@ Federer.DaniellCoverUP :: is_daniell_sequence_cost
+> Definition is_daniell_sequence_cost
+The extended real number~$c$ equals $\sup \{ A(f_n) : n = 0, 1, 2, \ldots \}$. For a~nondecreasing
+sequence in~$L^+$ and a~monotone Daniell integral~$A$ this is the limit $\lim_{n \to \infty} A(f_n)$
+which occurs in the formula for~$\phi$ in the proof of~\cite[2.5.2]{Federer1969}.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (f : nat -> X -> R)
+The sequence~$f$ consists of functions of~$X$ into~`R`; its member of index~$n$ is written~$f_n$.
+
+> (c : \bar R) :=
+The candidate~$c$ is an~extended real number.
+
+> is_extended_real_supremum [set z | exists n, z=(A (f n))%:E] c.
+The proposition states that $c$ is the supremum of the set of the extended real numbers $A(f_n)$, in
+the sense of `is_extended_real_supremum`.
+
+@@ Federer.DaniellCoverUP :: is_daniell_cover_envelope
+> Record is_daniell_cover_envelope
+The function~$\mu$ is given by the formula for~$\phi$ in the proof of~\cite[2.5.2]{Federer1969}:
+$\mu(S) = \inf \{ \lim_{n \to \infty} A(f_n) : \text{the sequence $f$ suits $S$} \}$ for $S
+\subseteq X$, with $\inf \varnothing = \infty$. That such a~function is a~measure is proved
+separately.
+
+> (R : realType)
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> (X : Type)
+The type~$X$ contains the arguments of the functions.
+
+> (L : set (X -> R))
+The set~$L$ consists of functions of~$X$ into~`R`.
+
+> (A : (X -> R) -> R)
+The functional~$A$ assigns a~real number to every function of~$X$ into~`R`.
+
+> (mu : set X -> \bar R) : Prop := {
+The function~$\mu$ assigns an~extended real number to every subset of~$X$; the fields of the record
+follow.
+
+> daniell_cover_lower : forall S f c, is_daniell_suiting_sequence L S f ->
+> is_daniell_sequence_cost A f c -> mu S <= c;
+The first field: $\mu(S) \le c$ whenever the sequence~$f$ suits~$S$, by
+`is_daniell_suiting_sequence`, and $c$ is the supremum of the values $A(f_n)$, by
+`is_daniell_sequence_cost`.
+
+> daniell_cover_greatest : forall S b,
+> (forall f c, is_daniell_suiting_sequence L S f -> is_daniell_sequence_cost A f c -> b <= c) -> b <= mu S
+> }.
+The second field: $b \le \mu(S)$ for every extended real number~$b$ which does not exceed the
+number~$c$ of any sequence suiting~$S$. With the first field, $\mu(S)$ is the infimum of these
+numbers.
+

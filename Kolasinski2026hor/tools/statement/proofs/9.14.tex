@@ -1,0 +1,19 @@
+%% proof: 9.14
+%% decls: MK2.DecayComparisonExcessAtScale :: mk2_9_14_excesses_of_cutoff_comparison
+The Rocq proof follows the manuscript. The tangent planes of the cutoff graph~$M_s$ above the points
+of $\cball 0{s/2}$ are identified with those of the graph of~$v_s$ in
+`mk2_9_14_tangent_of_cutoff_comparison`.
+
+The first inequality, (2), is `mk2_9_14_comparison_tilt_from_cylinder_base_slope`. The bound of the
+projection gap by the slope of the graph is the formalisation of~\cite[Remark~4.2]{KolRMI} in the
+Kolasinski2017 subproject (`mk2_9_14_tangent_gap_le_slope`). Since only the slope on the base of the
+cylinder enters, the field of projections is extended by a radial retraction onto that base.
+
+The second inequality, (5), is `mk2_9_14_local_height_controls_comparison_tilt`. It applies the
+estimate to the part of~$V$ over a compact set (`mk2_9_14_stationary_local_comparison_cut`) and
+shows that the tilt and height integrals over the cylinders are unchanged. The bound~(3) is
+`mk2_9_14_geometric_tilt_on_half_cylinder`, from~\ref{@mk2_4_9_cylindrical_tilt_height@}, and~(4) is
+`mk2_9_14_tilt_gap_to_distance`, from~\ref{@mk2_5_5_graph_tilt@}. Their combination by integration is
+`mk2_9_14_height_controls_cylinder_graph_tilt`. The third inequality is
+`mk2_9_14_comparison_height_excess`, which uses the point of~$M_s$ on the fibre of~$z$, as in the
+manuscript.

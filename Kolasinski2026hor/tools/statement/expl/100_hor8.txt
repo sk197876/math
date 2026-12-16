@@ -1,0 +1,1756 @@
+
+@@ MK2.Section8BadSetMass :: mk2_8_2_r_euclidean
+> Theorem mk2_8_2_r_euclidean :
+A~form of~\cite[8.2(r)]{Kolasinski2026hor} for a~varifold in~$\R^n$: under the hypotheses
+8.2(l)--(n), with an~arbitrary positive number in place of $\density^m(\|V\|,0)$, the bad set~$B$
+satisfies $\|V\|(B \cap \cball{0}{s}) \le 4 m N \gamma^{-2} \Xi(s)$ for $0 < s < 2r$. The number~$N$
+plays the role of $\besicovitch{n}$. The set in the definition of~$B$ is an~arbitrary set in place
+of $\cylinder{T}{0}{r}{h}$, and the hypothesis $\gamma \le 1$ is added.
+
+> exists N : nat, (0 < N)%N /\
+There is a~positive integer~$N$ such that,
+
+> forall (V : set GB -> \bar R) (T : projection_grassmann R n m)
+> (cylinder : set X) (r s gamma normalization : R),
+> (2 <= m)%N ->
+for every varifold~$V$ in~$\R^n$ (a~measure over $\R^n \times \pgrass{n}{m}$, the bundle `GB`),
+every $T \in \pgrass{n}{m}$, every set `cylinder` and all real numbers $r$, $s$, $\gamma$ and
+`normalization`: if $m \ge 2$,
+
+> 0 < r ->
+$r > 0$,
+
+> 0 < s < 2*r ->
+$0 < s < 2r$,
+
+> 0 < gamma <= 1 ->
+$0 < \gamma \le 1$,
+
+> 0 < normalization ->
+`normalization` is positive,
+
+> is_varifold V ->
+$V$ is a~varifold,
+
+> is_radon_measure (total_first_variation V) ->
+and $\|\delta V\|$ is a~Radon measure; then
+
+> let mu := varifold_weight V in
+> let variation := total_first_variation V in
+> let tilt := mk2_hilbert_tilt T V in
+> let squared_tilt := mk2_squared_tilt T V in
+> (forall t, 0 < t < 4*r ->
+> (1-1/2) * (normalization * t^+m) <= mass mu t /\
+> mass mu t <= (1+1/2) * (normalization * t^+m)) ->
+with $\mu = \|V\|$, $\|\delta V\|$, the tilt measure
+$[ A \mapsto \int_{A \times \pgrass{n}{m}} |S - \project{T}| \ud V ]$ of
+`mk2_hilbert_tilt` and the squared tilt measure of \ref{@mk2_squared_tilt@}: if $\frac12 c
+t^m \le \|V\|(\cball{0}{t}) \le \frac32 c t^m$ for $0 < t < 4r$, where $c$ is `normalization`
+(8.2(n)),
+
+> (forall t, 0 < t < 4*r ->
+> mass variation t < (gamma / K) * real_power (mass mu t) exponent) ->
+if $\|\delta V\|(\cball{0}{t}) < 4^{-m-1} \gamma \|V\|(\cball{0}{t})^{1-1/m}$ for $0 < t < 4r$
+(8.2(l)),
+
+> (forall t, 0 < t < 4*r -> mass tilt t < (gamma / K) * mass mu t) ->
+and if the tilt measure of $\cball{0}{t}$ is less than $4^{-m-1} \gamma \|V\|(\cball{0}{t})$ for
+$0 < t < 4r$ (8.2(m)),
+
+> let W := mk2_closed_cylinder T o (3*s) (3*s) in
+> (mu (menne_approximation_bad_set mu variation tilt m cylinder r gamma `&` Ball o s) <=
+> (4 * m%:R * N%:R / (gamma^+2) *
+> (real_power (fine (variation W)) exponent^-1 + fine (squared_tilt W)))%:E)%E.
+then, with $W = \cylinder{T}{0}{3s}{3s}$, the bad set~$B$ of~\cite[Lemma~5.7]{Menne2012a} formed
+with `cylinder`, $r$ and~$\gamma$ (`menne_approximation_bad_set`) satisfies
+\begin{displaymath}
+\|V\|(B \cap \cball{0}{s}) \le 4 m N \gamma^{-2} \Bigl( \|\delta V\|(W)^{m/(m-1)} + \int_{W \times
+\pgrass{n}{m}} \|S - \project{T}\|^2 \ud V(\xi,S) \Bigr) \,.
+\end{displaymath}
+The values of the measures are taken as real numbers by `fine`.
+
+@@ MK2.Section8GradientBound :: mk2_8_2_cylinder_widen
+> Lemma mk2_8_2_cylinder_widen
+A~step in the proof of~\cite[8.2(t)]{Kolasinski2026hor}: $\cylinder{T}{0}{s}{s} \subseteq
+\cylinder{T}{0}{3s}{3s}$ for $0 \le s$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (s : R) :
+The number~$s$ is real.
+
+> 0 <= s ->
+The hypothesis $0 \le s$.
+
+> menne_cylinder T 0 s s%:E `<=` mk2_closed_cylinder T 0 (3 * s) (3 * s).
+The cylinder $\cylinder{T}{0}{s}{s}$ of~\cite[3.15]{Menne2010}, with height an~extended real
+number, is contained in the closed cylinder $\cylinder{T}{0}{3s}{3s}$
+of~\ref{@mk2_closed_cylinder@}.
+
+@@ ctx MK2.Section8GradientL2 :: 1
+> Section GradientL2.
+The section~\rc{GradientL2} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation Em := (R_n R m).
+The abbreviation `Em` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Ek := (R_n R k).
+The abbreviation `Ek` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation hPm := (@euclidean_inner_productP R m).
+The abbreviation `hPm` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hPk := (@euclidean_inner_productP R k).
+The abbreviation `hPk` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation Xm := (inner_metric_space hPm).
+The abbreviation `Xm` stands for~$\R^m$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation Xk := (inner_metric_space hPk).
+The abbreviation `Xk` stands for~$\R^k$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation Nm := (inner_norm hPm).
+The abbreviation `Nm` stands for the norm of the inner product certified by~`hPm`, given by
+`inner_norm`.
+
+> Local Notation Nk := (inner_norm hPk).
+The abbreviation `Nk` stands for the norm of the inner product certified by~`hPk`, given by
+`inner_norm`.
+
+> Local Notation QQ Q := (menne_multiple_point_space Xk Q).
+The abbreviation `QQ Q` stands for the space $\qspace_Q(\R^k)$ of $Q$~points of~$\R^k$, with the
+distance~$\mathscr{G}$.
+
+> Local Notation HS := (hom_norm hPm hPk (@coordinate_basisP R m)).
+The abbreviation `HS` stands for the norm $|\sigma| = (\sigma \bullet \sigma)^{1/2}$ on
+$\Hom(\R^m,\R^k)$ of the inner product of~\cite[1.7.9]{Federer1969}.
+
+> Local Notation eta := (@menne_multiple_point_average R k _).
+The abbreviation `eta` stands for the average $\boldsymbol{\eta}_Q$ of a~$Q$~point of~$\R^k$.
+
+
+@@ MK2.Section8GradientL2 :: mk2_8_2_g_requirement
+> Definition mk2_8_2_g_requirement
+Hypothesis~8.2(k) of the manuscript, \cite[8.2(k)]{Kolasinski2026hor}: $g : \R^m \to \R^{k}$ is
+a~Lipschitzian extension of $\boldsymbol{\eta}_Q \circ f : X \to \R^k$ with $\Lip g = \Lip
+(\boldsymbol{\eta}_Q \circ f)$. It is stated as: $g$ extends $\boldsymbol{\eta}_Q \circ f$, and every
+Lipschitz constant of $\boldsymbol{\eta}_Q \circ f$ on~$X$ is one of~$g$. This is equivalent, since
+an~extension satisfies $\Lip g \ge \Lip(\boldsymbol{\eta}_Q \circ f)$.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (X0 : set Xm)
+The set `X0` is the set~$X$ of~8.2(i), a~subset of~$\R^m$.
+
+> (f : Em -> QQ Q)
+The map~$f$ assigns to each point of~$\R^m$ a~$Q$~point of~$\R^k$, a~member of
+$\qspace_Q(\R^k)$.
+
+> (g : Em -> Ek) :
+The map~$g$ maps~$\R^m$ into~$\R^k$;
+
+> Prop :=
+the value is a~proposition.
+
+> (forall y, X0 y -> g y = eta (f y)) /\
+The proposition holds if $g(y) = \boldsymbol{\eta}_Q(f(y))$ for $y \in X$, where `eta` is the
+average $\boldsymbol{\eta}_Q$ of a~$Q$~point,
+
+> forall c, 0 <= c ->
+> (forall y z, X0 y -> X0 z -> Nk (eta (f y) - eta (f z)) <= c * Nm (y - z)) ->
+> forall y z, Nk (g y - g z) <= c * Nm (y - z).
+and if for every $c \ge 0$ with $|\boldsymbol{\eta}_Q(f(y)) - \boldsymbol{\eta}_Q(f(z))| \le c |y -
+z|$ for $y, z \in X$ there holds $|g(y) - g(z)| \le c |y - z|$ for all $y, z \in \R^m$.
+
+@@ MK2.Section8GradientL2 :: mk2_8_2_gradient
+> Definition mk2_8_2_gradient
+The function $\uD g$ of~\cite[8.2(t)]{Kolasinski2026hor}: $\uD g(x)$ is the differential of~$g$
+at~$x$ where $g$ is differentiable, and~$0$ elsewhere. For Lipschitzian~$g$ the exceptional set
+has measure zero by~\cite[3.1.6]{Federer1969}.
+
+> (g : Em -> Ek)
+The map~$g$ maps~$\R^m$ into~$\R^k$.
+
+> (x : Em) : Hom Em Ek :=
+For a~point $x \in \R^m$ the value is a~member of $\Hom(\R^m,\R^k)$.
+
+> if pselect (norm_differentiable_at Nm Nk setT g x) is left h then proj1_sig (cid h)
+If $g$ is differentiable at~$x$, the value is the differential of~$g$ at~$x$, chosen by `cid`
+from the proof of differentiability;
+
+> else 0.
+otherwise the value is~$0$.
+
+@@ MK2.Section8GradientL2 :: mk2_8_2_energy_density
+> Definition mk2_8_2_energy_density
+The integrand $|\uD g(x)|^2$ of $\norm{\uD g}{2}{0,s}^2$ in~\cite[8.2(t)]{Kolasinski2026hor}, with
+the Euclidean norm on $\Hom(\R^m,\R^k)$.
+
+> (g : Em -> Ek)
+The map~$g$ maps~$\R^m$ into~$\R^k$.
+
+> (x : Em) : R := HS (mk2_8_2_gradient g x) ^+ 2.
+For $x \in \R^m$ the value is $|\uD g(x)|^2$, with $\uD g$ as in~\ref{@mk2_8_2_gradient@} and the
+norm `HS` of the inner product of~\cite[1.7.9]{Federer1969}.
+
+@@ MK2.Section8GradientL2 :: mk2_8_2_gradientE
+> Lemma mk2_8_2_gradientE
+The function of~\ref{@mk2_8_2_gradient@} gives the differential wherever it exists; the differential
+is unique \cite[3.1.1]{Federer1969}.
+
+> (g : Em -> Ek)
+The map~$g$ maps~$\R^m$ into~$\R^k$.
+
+> (x : Em)
+The point~$x$ belongs to~$\R^m$.
+
+> (D : Hom Em Ek) :
+The map~$D$ is a~member of $\Hom(\R^m,\R^k)$.
+
+> has_norm_differential Nm Nk setT g x D ->
+If $D$ is the differential of~$g$ at~$x$,
+
+> mk2_8_2_gradient g x = D.
+then $\uD g(x) = D$.
+
+@@ MK2.Section8GradientPointwise :: mk2_8_2_pythagoras
+> Lemma mk2_8_2_pythagoras
+A~consequence of~8.2(b) of the manuscript, \cite[8.2(b)]{Kolasinski2026hor}: if $\project{T} = p^*
+\circ p$ and $\perpproject{T} = q^* \circ q$, then $|z|^2 = |p(z)|^2 + |q(z)|^2$ and $|z -
+\project{T}(z)| = |q(z)|$ for $z \in \R^{m+k}$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (z : E) :
+The point~$z$ belongs to $\R^{m+k}$.
+
+> mk2_8_2_projections T p q ->
+If $p$ and~$q$ are adapted to~$T$ as in~\ref{@mk2_8_2_projections@},
+
+> N z ^+ 2 = Nm (p z) ^+ 2 + Nk (q z) ^+ 2 /\ N (z - (set_val T : Hom E E) z) = Nk (q z).
+then $|z|^2 = |p(z)|^2 + |q(z)|^2$ and $|z - \project{T}(z)| = |q(z)|$.
+
+@@ ctx MK2.Section8HoleEstimate :: 1
+> Section HoleEstimate.
+The section~\rc{HoleEstimate} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation Em := (R_n R m).
+The abbreviation `Em` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation hP := (@euclidean_inner_productP R (m + k)).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^{m+k}$ is an~inner product.
+
+> Local Notation X := (inner_metric_space hP).
+The abbreviation `X` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation Xm := (inner_metric_space (@euclidean_inner_productP R m)).
+The abbreviation `Xm` stands for~$\R^m$ as a~metric space with the Euclidean distance.
+
+> Local Notation Xk := (inner_metric_space (@euclidean_inner_productP R k)).
+The abbreviation `Xk` stands for~$\R^k$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation G := (projection_grassmann R (m + k) m).
+The abbreviation~$G$ stands for $\pgrass{m+k}{m}$, the orthogonal projections of $\R^{m+k}$ of
+trace~$m$; they represent the planes of $\grass{m+k}{m}$.
+
+> Local Notation QQ Q := (menne_multiple_point_space Xk Q).
+The abbreviation `QQ Q` stands for the space $\qspace_Q(\R^k)$ of $Q$~points of~$\R^k$, with the
+distance~$\mathscr{G}$.
+
+> Local Notation omega := (euclidean_unit_ball_volume R m).
+The abbreviation `omega` stands for $\unitmeasure{m}$, the volume of the unit ball of~$\R^m$.
+
+
+@@ MK2.Section8HoleEstimate :: mk2_8_2_s_hypotheses
+> Definition mk2_8_2_s_hypotheses
+The additional hypotheses of~8.2(s) of the manuscript, \cite[8.2(s)]{Kolasinski2026hor}: $0 \in X$,
+$f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$, $L \le \delta/2$ and $\|V\|(\cylinder{T}{0}{s}{\delta s})
+\ge (Q - \frac14) \unitmeasure{m} s^m$ for $0 < s \le r/2$.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (L delta r : R)
+The numbers $L$, $\delta$ and~$r$ are real.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ is a~measure over $\R^{m+k}$; it plays the role of~$\|V\|$.
+
+> (X0 : set Xm)
+The set `X0` is a~subset of~$\R^m$; it plays the role of~$X$.
+
+> (f : Em -> QQ Q) : Prop :=
+The map~$f$ assigns to each point of~$\R^m$ a~member of $\qspace_Q(\R^k)$; the value is
+a~proposition.
+
+> [/\ X0 0, f 0 = menne_repeated_point Q (0 : Xk), L <= delta / 2 &
+> forall s, 0 < s <= r / 2 ->
+> (((Q%:R - 1 / 4) * omega * s ^+ m)%:E <= mu (menne_cylinder T 0%R s (delta * s)%:E))%E].
+The proposition holds if $0 \in X$, $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$ (the repeated point
+of~\cite[3.15]{Menne2010}), $L \le \delta/2$, and $(Q - \frac14) \unitmeasure{m} s^m \le
+\mu(\cylinder{T}{0}{s}{\delta s})$ for $0 < s \le r/2$.
+
+@@ MK2.Section8HoleRegions :: mk2_8_2_s_graph_height
+> Theorem mk2_8_2_s_graph_height
+A~step in the proof of~\cite[8.2(s)]{Kolasinski2026hor}: if $f(0) = Q \boldsymbol{[} 0
+\boldsymbol{]}$ and $\Lip f \le L \le \delta/2$, then the values of~$f$ over $\cball{0}{s}$ are
+supported in $\cball{0}{\delta s/2}$.
+
+> (D : set X)
+The set~$D$ is a~subset of~$\R^m$.
+
+> (f : X -> menne_qpoint Y Q)
+The map~$f$ assigns to each point of~$\R^m$ a~$Q$~point of~$\R^k$.
+
+> (L delta s : R) :
+The numbers $L$, $\delta$ and~$s$ are real.
+
+> D 0 ->
+The hypothesis $0 \in D$.
+
+> f 0 = menne_repeated_point Q (0 : Y) ->
+The hypothesis $f(0) = Q \boldsymbol{[} 0 \boldsymbol{]}$.
+
+> 0 <= L ->
+The hypothesis $0 \le L$.
+
+> L <= delta/2 ->
+The hypothesis $L \le \delta/2$.
+
+> 0 <= s ->
+The hypothesis $0 \le s$.
+
+> (forall x y, D x -> D y -> menne_matching_distance (f x) (f y) <= L * mdist x y) ->
+The map $f | D$ is Lipschitzian with constant~$L$ for the distance $\mathscr{G}$ of $Q$~points
+(`menne_matching_distance`).
+
+> forall x y, D x ->
+For $x \in D$
+
+> @metric_closed_ball R X 0 s x ->
+with $|x| \le s$
+
+> menne_qpoint_support (f x) y ->
+and every~$y$ in the support of $f(x)$, that is, every~$y$ of positive multiplicity in~$f(x)$,
+
+> inner_norm N y <= delta*s/2.
+there holds $|y| \le \delta s/2$.
+
+@@ MK2.Section8HoleRegions :: mk2_8_2_s_cylinder_in_ball
+> Theorem mk2_8_2_s_cylinder_in_ball
+A~step in the proof of~\cite[8.2(s)]{Kolasinski2026hor}: $\cylinder{T}{0}{s}{\delta s} \subseteq
+\cball{0}{2s}$ if $\delta \le 1$ and $0 \le s$.
+
+> (T : projection_grassmann R n m)
+The plane~$T$ is a~member of $\pgrass{n}{m}$.
+
+> (delta s : R) :
+The numbers $\delta$ and~$s$ are real.
+
+> delta <= 1 ->
+The hypothesis $\delta \le 1$.
+
+> 0 <= s ->
+The hypothesis $0 \le s$.
+
+> mk2_closed_cylinder T 0 s (delta*s) `<=` @metric_closed_ball R X 0 (2*s).
+The closed cylinder $\cylinder{T}{0}{s}{\delta s}$ is contained in $\cball{0}{2s}$.
+
+@@ ctx MK2.Section8Lemma :: 1
+> Section Lemma82.
+The section~\rc{Lemma82} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation E := (R_n R (m + k)).
+The abbreviation `E` stands for the vector space~$\R^{m+k}$, given by `R_n`.
+
+> Local Notation Em := (R_n R m).
+The abbreviation `Em` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Ek := (R_n R k).
+The abbreviation `Ek` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation P := (@euclidean_inner_product R (m + k)).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^{m+k}$, given by
+`euclidean_inner_product`.
+
+> Local Notation Pm := (@euclidean_inner_product R m).
+The abbreviation `Pm` stands for the inner product of~$\R^m$.
+
+> Local Notation Pk := (@euclidean_inner_product R k).
+The abbreviation `Pk` stands for the inner product of~$\R^k$.
+
+> Local Notation hP := (@euclidean_inner_productP R (m + k)).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^{m+k}$ is an~inner product.
+
+> Local Notation hPm := (@euclidean_inner_productP R m).
+The abbreviation `hPm` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hPk := (@euclidean_inner_productP R k).
+The abbreviation `hPk` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation X := (inner_metric_space hP).
+The abbreviation `X` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation Xm := (inner_metric_space hPm).
+The abbreviation `Xm` stands for~$\R^m$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation Xk := (inner_metric_space hPk).
+The abbreviation `Xk` stands for~$\R^k$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation Nm := (inner_norm hPm).
+The abbreviation `Nm` stands for the norm of the inner product certified by~`hPm`, given by
+`inner_norm`.
+
+> Local Notation Nk := (inner_norm hPk).
+The abbreviation `Nk` stands for the norm of the inner product certified by~`hPk`, given by
+`inner_norm`.
+
+> Local Notation G := (projection_grassmann R (m + k) m).
+The abbreviation~$G$ stands for $\pgrass{m+k}{m}$, the orthogonal projections of $\R^{m+k}$ of
+trace~$m$; they represent the planes of $\grass{m+k}{m}$.
+
+> Local Notation GB := (grassmann_bundle R (m + k) m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^{m+k} \times \pgrass{m+k}{m}$.
+
+> Local Notation pi := (@grassmann_bundle_point R (m + k) m).
+The abbreviation `pi` stands for the projection $[ (\xi,S) \mapsto \xi ]$ of the Grassmann bundle
+onto $\R^{m+k}$.
+
+> Local Notation Loc W := (@metric_subset R GB (pi @^-1` W)).
+The abbreviation `Loc W` stands for the part of the Grassmann bundle above~$W$, that is, $W \times
+\pgrass{m+k}{m}$, as a~metric space.
+
+> Local Notation QQ Q := (menne_multiple_point_space Xk Q).
+The abbreviation `QQ Q` stands for the space $\qspace_Q(\R^k)$ of $Q$~points of~$\R^k$, with the
+distance~$\mathscr{G}$.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R m).
+The abbreviation `Leb` stands for the Lebesgue measure $\mathscr{L}^m$ on~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation Ball := (@metric_closed_ball R X).
+The abbreviation `Ball` stands for the closed balls $\cball{a}{r}$ in~$X$.
+
+> Local Notation exponent := (1 - (m%:R : R)^-1).
+The abbreviation `exponent` stands for the number $1 - 1/m$.
+
+> Local Notation ON := (@euclidean_operator_norm R (m + k) (m + k)).
+The abbreviation `ON` stands for the operator norm on $\Hom(\R^{m+k},\R^{m+k})$.
+
+> Local Notation Hilbert := (hom_norm hP hP (@coordinate_basisP R (m + k))).
+The abbreviation `Hilbert` stands for the norm $|\sigma| = (\sigma \bullet \sigma)^{1/2}$ on
+$\Hom(\R^{m+k},\R^{m+k})$ of the inner product of~\cite[1.7.9]{Federer1969}.
+
+> Local Notation Tan S a := (norm_tangent_cone N S a).
+The abbreviation `Tan S a` stands for the tangent cone $\Tan(S,a)$ of~\cite[3.1.21]{Federer1969}.
+
+
+@@ MK2.Section8Lemma :: mk2_8_2_q_conclusion
+> Definition mk2_8_2_q_conclusion
+Conclusion~8.2(q) of the manuscript, \cite[8.2(q)]{Kolasinski2026hor}: the ball conditions hold
+for $z \in \cball{0}{2r}$ and $2|z| \le \rho < 2r$, and $B \cap \cball{0}{s}$ is the bad set formed
+with $s^* = \min \{s, r\}$ in place of~$r$, intersected with $\cball{0}{s}$, for $0 < s < 2r$.
+
+> (gamma r : R)
+The numbers $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) : Prop :=
+The function~$V$ is a~varifold in~$U$, a~measure over the part of the Grassmann bundle above~$U$;
+the value is a~proposition.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes the weight $\|V\|$, as a~measure over $\R^{m+k}$.
+
+> let variation := @allard_local_total_first_variation R (m + k) m U V in
+The local name `variation` denotes $\|\delta V\|$.
+
+> let tilt := menne_local_tilt T V in
+The local name `tilt` denotes the tilt measure $A \mapsto \int_{A \times \grass{m+k}{m}}
+|\project{S} - \project{T}| \ud V(\xi,S)$ of~\cite[3.15]{Menne2010}.
+
+> let C := menne_cylinder T 0 r h in
+The local name~$C$ denotes the cylinder $\cylinder{T}{0}{r}{h}$.
+
+> (forall (z : X) rho, Ball 0 (2 * r) z -> 0 < rho < 2 * r -> 2 * N z <= rho ->
+> (variation (Ball z rho) <
+> gamma%:E * extended_positive_power (mu (Ball z rho)) exponent)%E /\
+> (tilt (Ball z rho) < gamma%:E * mu (Ball z rho))%E) /\
+For $z \in \cball{0}{2r}$ and $0 < \rho < 2r$ with $2|z| \le \rho$: $\|\delta
+V\|(\cball{z}{\rho}) < \gamma \|V\|(\cball{z}{\rho})^{1-1/m}$ and the tilt measure of
+$\cball{z}{\rho}$ is less than $\gamma \|V\|(\cball{z}{\rho})$.
+
+> forall s, 0 < s < 2 * r ->
+> menne_3_15_bad_set mu variation tilt C r gamma `&` Ball 0 s =
+> menne_3_15_bad_set mu variation tilt C (Num.min s r) gamma `&` Ball 0 s.
+For $0 < s < 2r$ the bad set of~\cite[3.15]{Menne2010} formed with~$C$, $r$ and~$\gamma$ agrees on
+$\cball{0}{s}$ with the bad set formed with~$C$, $\min \{s,r\}$ and~$\gamma$; the radius parameter
+bounds the radii~$\rho$ by $2r$ and $2 \min\{s,r\}$ respectively.
+
+@@ MK2.Section8Lemma :: mk2_8_2_r_conclusion
+> Definition mk2_8_2_r_conclusion
+Conclusion~8.2(r) of the manuscript, \cite[8.2(r)]{Kolasinski2026hor}: $\|V\|(B \cap \cball{0}{s})
+\le 4 m \besicovitch{n} \gamma^{-2} \Xi(s)$ for $0 < s < 2r$, with the integer `Nb` in place of
+$\besicovitch{n}$.
+
+> (Nb : nat)
+The integer `Nb` plays the role of the Besicovitch constant $\besicovitch{m+k}$.
+
+> (gamma r : R)
+The numbers $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) : Prop :=
+The function~$V$ is a~varifold in~$U$; the value is a~proposition.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes $\|V\|$.
+
+> let B := menne_3_15_bad_set mu (@allard_local_total_first_variation R (m + k) m U V)
+> (menne_local_tilt T V) (menne_cylinder T 0 r h) r gamma in
+The local name~$B$ denotes the bad set of~8.2(g), formed with $\cylinder{T}{0}{r}{h}$, $r$
+and~$\gamma$.
+
+> forall s, 0 < s < 2 * r ->
+> (mu (B `&` Ball 0%R s) <= (4 * m%:R * Nb%:R / gamma ^+ 2)%:E * mk2_8_2_Xi T V s)%E.
+For $0 < s < 2r$ there holds $\|V\|(B \cap \cball{0}{s}) \le 4 m N_b \gamma^{-2} \Xi(s)$, with
+$\Xi$ of~\ref{@mk2_8_2_Xi@}.
+
+@@ MK2.Section8Lemma :: mk2_8_2_s_conclusion
+> Definition mk2_8_2_s_conclusion
+Conclusion~8.2(s) of the manuscript, \cite[8.2(s)]{Kolasinski2026hor}, with the integer `Nb` in
+place of $\besicovitch{n}$ and $\Gamma_{\text{Lemma 5.7(7)}}(Q,m) = 3 + 2Q + (12Q+6) 5^m$
+(`menne2012_gamma7`), \cite[Lemma~5.7(7)]{Menne2012a}.
+
+> (Nb Q : nat)
+The integers `Nb` and~$Q$ are natural numbers.
+
+> (L delta gamma r : R)
+The numbers $L$, $\delta$, $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R)
+The function~$V$ is a~varifold in~$U$.
+
+> (f : Em -> QQ Q) : Prop :=
+The map~$f$ assigns to each point of~$\R^m$ a~member of $\qspace_Q(\R^k)$; the value is
+a~proposition.
+
+> let C := menne_cylinder T 0 r h in
+The local name~$C$ denotes $\cylinder{T}{0}{r}{h}$.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes $\|V\|$.
+
+> let B := menne_3_15_bad_set mu (@allard_local_total_first_variation R (m + k) m U V)
+> (menne_local_tilt T V) C r gamma in
+The local name~$B$ denotes the bad set of~8.2(g).
+
+> let A := C `\` B in
+The local name~$A$ denotes $C \without B$ (8.2(h)).
+
+> let X0 := mk2_8_2_X mu p A Q in
+The local name `X0` denotes the set~$X$ of~8.2(i), by~\ref{@mk2_8_2_X@}.
+
+> let pm := (fun z : X => (p z : Xm)) in
+The local name `pm` denotes~$p$ with values in the metric space~$\R^m$.
+
+> mk2_8_2_s_hypotheses L delta r T mu X0 f ->
+If the additional hypotheses of~\ref{@mk2_8_2_s_hypotheses@} hold,
+
+> forall s, 0 < s <= r / 2 ->
+> (Leb (metric_closed_ball (0%R : Xm) s `\` X0) +
+> mu (A `&` menne_cylinder T 0%R s (delta * s)%:E `&`
+> (pm @^-1` (metric_closed_ball (0%R : Xm) s `\` X0))) <=
+> (menne2012_gamma7 R m Q)%:E * mu (B `&` menne_cylinder T 0%R s (delta * s)%:E))%E /\
+> ((menne2012_gamma7 R m Q)%:E * mu (B `&` menne_cylinder T 0%R s (delta * s)%:E) <=
+> (4 * m%:R * Nb%:R / gamma ^+ 2 * menne2012_gamma7 R m Q)%:E *
+> mk2_8_2_Xi T V (2 * s))%E.
+then for $0 < s \le r/2$, with $\Gamma = \Gamma_{\text{Lemma 5.7(7)}}(Q,m)$ and $Z =
+\cylinder{T}{0}{s}{\delta s}$,
+\begin{displaymath}
+\LM^m(\cball{0}{s} \without X) + \|V\|\bigl( A \cap Z \cap p^{-1}[\cball{0}{s} \without X] \bigr)
+\le \Gamma \|V\|(B \cap Z) \le 4 m N_b \gamma^{-2} \Gamma \, \Xi(2s) \,.
+\end{displaymath}
+
+@@ MK2.Section8Lemma :: mk2_8_2_t_conclusion
+> Definition mk2_8_2_t_conclusion
+Conclusion~8.2(t) of the manuscript, \cite[8.2(t)]{Kolasinski2026hor}, for a~given number~$\Gamma$:
+$1 \le \Gamma$ and, under the additional hypotheses of~8.2(s), $\norm{\uD g}{2}{0,s}^2 \le
+\Gamma^2 \Xi(2s)$ for $0 < s \le r/2$. The dependence of~$\Gamma$ is expressed in
+\ref{@mk2_8_2_statement@}.
+
+> (Gamma : R)
+The number~$\Gamma$ is real.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (L delta gamma r : R)
+The numbers $L$, $\delta$, $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R)
+The function~$V$ is a~varifold in~$U$.
+
+> (f : Em -> QQ Q)
+The map~$f$ assigns to each point of~$\R^m$ a~member of $\qspace_Q(\R^k)$.
+
+> (g : Em -> Ek) : Prop :=
+The map~$g$ maps~$\R^m$ into~$\R^k$; the value is a~proposition.
+
+> let C := menne_cylinder T 0 r h in
+The local name~$C$ denotes $\cylinder{T}{0}{r}{h}$.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes $\|V\|$.
+
+> let B := menne_3_15_bad_set mu (@allard_local_total_first_variation R (m + k) m U V)
+> (menne_local_tilt T V) C r gamma in
+The local name~$B$ denotes the bad set of~8.2(g).
+
+> let X0 := mk2_8_2_X mu p (C `\` B) Q in
+The local name `X0` denotes the set~$X$ of~8.2(i) for $A = C \without B$.
+
+> 1 <= Gamma /\
+The number~$\Gamma$ is at least~$1$,
+
+> (mk2_8_2_s_hypotheses L delta r T mu X0 f ->
+> forall s, 0 < s <= r / 2 ->
+> (measure_with_density Leb (real_total_integrand (mk2_8_2_energy_density g))
+> (metric_closed_ball (0%R : Xm) s) <=
+> (Gamma ^+ 2)%:E * mk2_8_2_Xi T V (2 * s))%E).
+and, under the hypotheses of~\ref{@mk2_8_2_s_hypotheses@}, for $0 < s \le r/2$ the integral of
+$|\uD g|^2$ (\ref{@mk2_8_2_energy_density@}) over $\cball{0}{s}$ with respect to~$\LM^m$ is at
+most $\Gamma^2 \Xi(2s)$.
+
+@@ MK2.Section8Lemma :: mk2_8_2_u_conclusion
+> Definition mk2_8_2_u_conclusion
+Conclusion~8.2(u) of the manuscript, \cite[8.2(u)]{Kolasinski2026hor}, for a~given number~$\Gamma$,
+with $p^*$ and~$q^*$ named $j$ and~$l$, and $\project{\Tan(\Sigma,w(x))}$ given by
+\ref{@mk2_plane_projection@}.
+
+> (Gamma gamma r : R)
+The numbers $\Gamma$, $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) : Prop :=
+The function~$V$ is a~varifold in~$U$; the value is a~proposition.
+
+> let M := @allard_local_to_ambient R (m + k) m U V in
+The local name~$M$ denotes~$V$ as a~measure over $\R^{m+k} \times \pgrass{m+k}{m}$.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes $\|V\|$.
+
+> let variation := @allard_local_total_first_variation R (m + k) m U V in
+The local name `variation` denotes $\|\delta V\|$.
+
+> let C := menne_cylinder T 0 r h in
+The local name~$C$ denotes $\cylinder{T}{0}{r}{h}$.
+
+> let B := menne_3_15_bad_set mu variation (menne_local_tilt T V) C r gamma in
+The local name~$B$ denotes the bad set of~8.2(g).
+
+> 1 <= Gamma /\
+The number~$\Gamma$ is at least~$1$,
+
+> forall (s : R) (W : set Em) (u : Em -> Ek) (j : Hom Em E) (l : Hom Ek E),
+> 0 < s < r / 2 -> (forall y, Nm y <= 8 * s -> W y) -> norm_class_one Nm Nk W u ->
+> (forall x y, W x -> W y ->
+> Nk (u x - u y) <= (Num.sqrt (8 * m%:R))^-1 * gamma * Nm (x - y)) ->
+> is_adjoint Pm P (hom_as_linear j) (hom_as_linear p) ->
+> is_adjoint Pk P (hom_as_linear l) (hom_as_linear q) ->
+> let w x := j x + l (u x) in
+> let Sigma := w @` W in
+> let tangent := (fun xi : X => mk2_plane_projection m (Tan Sigma (w (p xi)))) in
+> let C8 := mk2_closed_cylinder T 0 (8 * s) (8 * s) in
+> [/\ forall x, W x ->
+> ON ((set_val T : Hom E E) - mk2_plane_projection m (Tan Sigma (w x))) <
+> (Num.sqrt (8 * m%:R))^-1 * gamma /\
+> Hilbert ((set_val T : Hom E E) - mk2_plane_projection m (Tan Sigma (w x))) < gamma / 2,
+> B `&` Ball 0 (2 * s) `<=`
+> [set z | C z /\ Ball 0 (2 * s) z /\ (0 < upper_metric_density m mu z)%E /\
+> exists rho, 0 < rho <= 4 * s /\
+> (menne_variation_bad_ball mu variation m gamma z rho \/
+> gamma / 2 * fine (mu (Ball z rho)) <
+> fine (mk2_field_hilbert_tilt tangent M (Ball z rho)))] &
+> (mu (B `&` mk2_closed_cylinder T 0%R s s) <=
+> Gamma%:E * (extended_positive_power (variation C8) exponent^-1 +
+> mk2_field_squared_tilt tangent M C8))%E].
+and for every $0 < s < r/2$, every set $W \subseteq \R^m$ containing $\cball{0}{8s}$, every $u : W
+\to \R^k$ of class~$1$ with $|u(x) - u(y)| \le (8m)^{-1/2} \gamma |x - y|$ for $x, y \in W$, and
+$j = p^*$, $l = q^*$ (`is_adjoint`): with $w = j + l \circ u$, $\Sigma = w[W]$, $\tau(\xi) =
+\project{\Tan(\Sigma, w(p(\xi)))}$ and $C_8 = \cylinder{T}{0}{8s}{8s}$, there hold (i) $\|
+\project{T} - \project{\Tan(\Sigma,w(x))} \| < (8m)^{-1/2} \gamma$ and $| \project{T} -
+\project{\Tan(\Sigma,w(x))} | < \gamma/2$ for $x \in W$; (ii) every $z \in B \cap \cball{0}{2s}$
+lies in~$C$, has $\density^{*m}(\|V\|,z) > 0$, and for some $0 < \rho \le 4s$ either $\|\delta
+V\|(\cball{z}{\rho}) > \gamma \|V\|(\cball{z}{\rho})^{1-1/m}$ or $\int_{\cball{z}{\rho} \times
+\grass{m+k}{m}} |\project{S} - \tau(\xi)| \ud V(\xi,S) > \frac12 \gamma \|V\|(\cball{z}{\rho})$;
+(iii) $\|V\|(B \cap \cylinder{T}{0}{s}{s}) \le \Gamma \bigl( \|\delta V\|(C_8)^{m/(m-1)} +
+\int_{C_8 \times \grass{m+k}{m}} \|\project{S} - \tau(\xi)\|^2 \ud V(\xi,S) \bigr)$. Unlike the
+manuscript, the set~$W$ need not be open, and the values in~(ii) are compared as real numbers.
+
+@@ MK2.Section8Lemma :: mk2_8_2_u_of
+> Theorem mk2_8_2_u_of :
+Conclusion~8.2(u) of~\cite[8.2(u)]{Kolasinski2026hor} as a~separate theorem: it needs only
+8.2(a)--(f) without $\gamma \le \varepsilon$, the hypotheses 8.2(l)--(n), and $\gamma \le 1$. The
+number~$\Gamma$ depends only on~$\gamma$ and the dimensions, not on $Q$ or~$L$.
+
+> exists Gamma_u : R ->
+There is a~function `Gamma_u` of~$\gamma$
+
+> R,
+with real values
+
+> forall (Q : nat) (M delta gamma r : R) (h : \bar R) (T : G) (p : Hom E Em) (q : Hom E Ek)
+> (U : set X) (V : set (Loc U) -> \bar R),
+> mk2_8_2_data Q M delta r h T p q V ->
+such that for all $Q$, $M$, $\delta$, $\gamma$, $r$, $h$, $T$, $p$, $q$, $U$ and~$V$ satisfying
+8.2(a)--(f) (\ref{@mk2_8_2_data@}),
+
+> 0 < gamma <= 1 ->
+$0 < \gamma \le 1$,
+
+> mk2_8_2_centred gamma r T V ->
+and 8.2(l)--(n) (\ref{@mk2_8_2_centred@}),
+
+> mk2_8_2_u_conclusion (Gamma_u gamma) gamma r h T p q V.
+the conclusion 8.2(u) holds with $\Gamma = \Gamma_u(\gamma)$.
+
+@@ MK2.Section8Lemma :: mk2_8_2_statement
+> Definition mk2_8_2_statement : Prop :=
+> exists (Nb : nat) (Gamma_t : nat -> R -> R -> R) (Gamma_u : R -> R), (0 < Nb)%N /\
+> forall (Q : nat) (L M delta : R), (0 < Q)%N -> 0 < L -> 1 <= M -> 0 < delta < 1 / 2 ->
+> exists epsilon : R, 0 < epsilon <= 1 /\
+> forall (gamma r : R) (h : \bar R) (T : G) (p : Hom E Em) (q : Hom E Ek) (U : set X)
+> (V : set (Loc U) -> \bar R) (f : Em -> QQ Q) (g : Em -> Ek),
+> 0 < gamma <= epsilon -> mk2_8_2_data Q M delta r h T p q V ->
+> mk2_8_2_centred gamma r T V -> mk2_8_2_height T V ->
+> let C := menne_cylinder T 0 r h in
+> let mu := local_varifold_weight V in
+> let B := menne_3_15_bad_set mu (@allard_local_total_first_variation R (m + k) m U V)
+> (menne_local_tilt T V) C r gamma in
+> let A := C `\` B in
+> let X0 := mk2_8_2_X mu p A Q in
+> mk2_8_2_f_requirement mu p q A f -> mk2_8_2_g_requirement X0 f g ->
+> menne2012_lipschitz_bound X0 f L /\ [/\ mk2_8_2_q_conclusion gamma r h T V,
+> mk2_8_2_r_conclusion Nb gamma r h T V,
+> mk2_8_2_s_conclusion Nb L delta gamma r h T p V f,
+> mk2_8_2_t_conclusion (Gamma_t Q L gamma) L delta gamma r h T p V f g &
+> mk2_8_2_u_conclusion (Gamma_u gamma) gamma r h T p q V].
+The statement of Lemma~8.2 of the manuscript, \cite[8.2]{Kolasinski2026hor}, with $n = m + k$:
+there are a~positive integer $N_b$ (in place of $\besicovitch{n}$) and functions $\Gamma_t(Q,L,\gamma)$
+and $\Gamma_u(\gamma)$ such that for $Q > 0$, $L > 0$, $M \ge 1$ and $0 < \delta < 1/2$ there is $0
+< \varepsilon \le 1$ with the following property. Whenever $0 < \gamma \le \varepsilon$, the
+hypotheses 8.2(a)--(f) hold (\ref{@mk2_8_2_data@}), 8.2(l)--(n) hold (\ref{@mk2_8_2_centred@}),
+8.2(p) holds (\ref{@mk2_8_2_height@}), $C = \cylinder{T}{0}{r}{h}$, $B$ is the bad set of~8.2(g), $A
+= C \without B$, $X$ is the set of~8.2(i), $f$ satisfies~8.2(j) (\ref{@mk2_8_2_f_requirement@}) and
+$g$ satisfies~8.2(k) (\ref{@mk2_8_2_g_requirement@}), then $\Lip (f|X) \le L$ and the conclusions
+8.2(q)--(u) hold. Two differences from the manuscript: $\varepsilon \le 1$ is asserted, and the
+quantity~$\Xi$ of~8.2(o) is a~definition. The conditions $m, n \in \natp$ and $2 \le m < n$ are in
+\ref{@mk2_8_2_data@}.
+
+@@ MK2.Section8Lemma :: mk2_8_2
+> Theorem mk2_8_2 : mk2_8_2_statement.
+Lemma~8.2 of the manuscript, \cite[8.2]{Kolasinski2026hor}: the statement
+\ref{@mk2_8_2_statement@} holds.
+
+@@ ctx MK2.Section8LemmaSetting :: 1
+> Section LemmaSetting.
+The section~\rc{LemmaSetting} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $m$ and~$k$ are
+natural numbers.
+
+> Local Notation E := (R_n R (m + k)).
+The abbreviation `E` stands for the vector space~$\R^{m+k}$, given by `R_n`.
+
+> Local Notation Em := (R_n R m).
+The abbreviation `Em` stands for the vector space~$\R^m$, given by `R_n`.
+
+> Local Notation Ek := (R_n R k).
+The abbreviation `Ek` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation P := (@euclidean_inner_product R (m + k)).
+The abbreviation `P` stands for the Euclidean inner product $x \bullet y$ of~$\R^{m+k}$, given by
+`euclidean_inner_product`.
+
+> Local Notation Pm := (@euclidean_inner_product R m).
+The abbreviation `Pm` stands for the inner product of~$\R^m$.
+
+> Local Notation Pk := (@euclidean_inner_product R k).
+The abbreviation `Pk` stands for the inner product of~$\R^k$.
+
+> Local Notation hP := (@euclidean_inner_productP R (m + k)).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^{m+k}$ is an~inner product.
+
+> Local Notation hPm := (@euclidean_inner_productP R m).
+The abbreviation `hPm` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^m$ is an~inner product.
+
+> Local Notation hPk := (@euclidean_inner_productP R k).
+The abbreviation `hPk` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^k$ is an~inner product.
+
+> Local Notation X := (inner_metric_space hP).
+The abbreviation `X` stands for the vector space of the inner product certified by~`hP`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation Xm := (inner_metric_space hPm).
+The abbreviation `Xm` stands for~$\R^m$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation Xk := (inner_metric_space hPk).
+The abbreviation `Xk` stands for~$\R^k$ regarded as a~metric space with the Euclidean distance,
+given by `inner_metric_space`.
+
+> Local Notation N := (inner_norm hP).
+The abbreviation `N` stands for the norm $|x| = (x \bullet x)^{1/2}$ of the inner product certified
+by~`hP`, given by `inner_norm`.
+
+> Local Notation G := (projection_grassmann R (m + k) m).
+The abbreviation~$G$ stands for $\pgrass{m+k}{m}$, the orthogonal projections of $\R^{m+k}$ of
+trace~$m$; they represent the planes of $\grass{m+k}{m}$.
+
+> Local Notation GB := (grassmann_bundle R (m + k) m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^{m+k} \times \pgrass{m+k}{m}$.
+
+> Local Notation pi := (@grassmann_bundle_point R (m + k) m).
+The abbreviation `pi` stands for the projection $[ (\xi,S) \mapsto \xi ]$ of the Grassmann bundle
+onto $\R^{m+k}$.
+
+> Local Notation Loc W := (@metric_subset R GB (pi @^-1` W)).
+The abbreviation `Loc W` stands for the part of the Grassmann bundle above~$W$, that is, $W \times
+\pgrass{m+k}{m}$, as a~metric space.
+
+> Local Notation QQ Q := (menne_multiple_point_space Xk Q).
+The abbreviation `QQ Q` stands for the space $\qspace_Q(\R^k)$ of $Q$~points of~$\R^k$, with the
+distance~$\mathscr{G}$.
+
+> Local Notation Ball := (@metric_closed_ball R X).
+The abbreviation `Ball` stands for the closed balls $\cball{a}{r}$ in~$X$.
+
+> Local Notation omega := (euclidean_unit_ball_volume R m).
+The abbreviation `omega` stands for $\unitmeasure{m}$, the volume of the unit ball of~$\R^m$.
+
+
+
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_projections
+> Definition mk2_8_2_projections
+Hypothesis~8.2(b) of the manuscript, \cite[8.2(b)]{Kolasinski2026hor}: $p \in \orthproj{m+k}{m}$,
+$\im p^* = T$, $q \in \orthproj{m+k}{k}$, $\im q^* = T^\perp$. The plane~$T$ is represented by
+$\project{T}$, so that $T = \{ z : \project{T}(z) = z \}$ and $T^\perp = \{ z : \project{T}(z) = 0
+\}$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek) : Prop :=
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$; the value is a~proposition.
+
+> exists (j : Hom Em E) (l : Hom Ek E),
+There are linear maps $j : \R^m \to \R^{m+k}$ and $l : \R^k \to \R^{m+k}$ such that
+
+> [/\ is_orthogonal_map Pm P (hom_as_linear j) /\
+> is_adjoint Pm P (hom_as_linear j) (hom_as_linear p),
+> is_orthogonal_map Pk P (hom_as_linear l) /\
+> is_adjoint Pk P (hom_as_linear l) (hom_as_linear q),
+> (forall z, (set_val T : Hom E E) z = z <-> range j z) &
+> (forall z, (set_val T : Hom E E) z = 0 <-> range l z)].
+$j$ is orthogonal (preserves the inner products) and $j = p^*$; $l$ is orthogonal and $l = q^*$;
+$\project{T}(z) = z$ if and only if $z \in \im j$; and $\project{T}(z) = 0$ if and only if $z \in
+\im l$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_U0
+> Definition mk2_8_2_U0
+The set $U_0 = \cylinder{T}{0}{r}{h} + \oball{0}{2r}$ of~8.2(c) of the manuscript,
+\cite[8.2(c)]{Kolasinski2026hor}.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (r : R)
+The number~$r$ is real.
+
+> (h : \bar R) : set X :=
+The height~$h$ is an~extended real number; the value is a~subset of $\R^{m+k}$.
+
+> menne_ball_union (menne_cylinder T 0 r h) (2 * r).
+The union of the open balls $\oball{x}{2r}$ over $x \in \cylinder{T}{0}{r}{h}$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_X
+> Definition mk2_8_2_X
+The set~$X$ of~8.2(i) of the manuscript, \cite[8.2(i)]{Kolasinski2026hor}: the points $x \in
+p[A]$ with $\textsum{z \in A(x)}{} \density^m(\|V\|,z) = Q$ and $\density^m(\|V\|,z) \in \nat$ for $z
+\in A(x)$. The sum is formed with the upper density $\density^{*m}$; by the last condition it equals
+the density at the points of~$A(x)$.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ is a~measure over $\R^{m+k}$, in the role of~$\|V\|$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$.
+
+> (Q : nat) : set Xm :=
+The number~$Q$ is a~natural number; the value is a~subset of~$\R^m$.
+
+> [set x | (exists2 z, A z & p z = x) /\
+> nonnegative_sum (menne2012_fibre p A x) (upper_metric_density m mu) = (Q%:R)%:E /\
+> forall z, menne2012_fibre p A x z -> menne2012_natural_density mu z].
+The set of~$x$ such that $x = p(z)$ for some $z \in A$, the sum of $\density^{*m}(\mu,z)$ over $z \in
+A(x) = A \cap \{ z : p(z) = x \}$ equals~$Q$, and $\density^m(\mu,z)$ exists and is a~natural number
+for every $z \in A(x)$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_f_requirement
+> Definition mk2_8_2_f_requirement
+Hypothesis~8.2(j) of the manuscript, \cite[8.2(j)]{Kolasinski2026hor}: $\density^m(\|V\|,z) =
+\density^0(\|f(x)\|, q(z))$ whenever $x \in X$ and $z \in A(x)$.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ is a~measure over $\R^{m+k}$, in the role of~$\|V\|$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (f : Em -> QQ Q) : Prop :=
+The map~$f$ assigns to each point of~$\R^m$ a~member of $\qspace_Q(\R^k)$; the value is
+a~proposition.
+
+> forall (x : Xm) z, mk2_8_2_X mu p A Q x -> menne2012_fibre p A x z ->
+> partial_function_graph (metric_density m mu) z
+> ((menne_multiplicity (f x) (q z : Xk))%:R)%:E.
+For $x \in X$ and $z \in A(x)$ the density $\density^m(\mu,z)$ exists and equals the multiplicity
+of~$q(z)$ in~$f(x)$, which is $\density^0(\|f(x)\|, q(z))$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_data
+> Definition mk2_8_2_data
+Hypotheses~8.2(a)--(f) of the manuscript, \cite[8.2]{Kolasinski2026hor}, without the condition $\gamma
+\in (0,\varepsilon]$ of~8.2(a).
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (M delta r : R)
+The numbers $M$, $\delta$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) : Prop :=
+The function~$V$ is a~varifold in~$U$; the value is a~proposition.
+
+> let C := menne_cylinder T 0 r h in
+The local name~$C$ denotes $\cylinder{T}{0}{r}{h}$.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes $\|V\|$.
+
+> [/\ [/\ (2 <= m)%N, (0 < k)%N, 0 < r, (0 < h)%E & ((2 * delta * r)%:E < h)%E],
+> mk2_8_2_projections T p q,
+> [/\ open U, mk2_8_2_U0 T r h `<=` U, metric_open_ball (0 : X) (4 * r) `<=` U,
+> is_local_integral_varifold V & menne_locally_bounded_variation V],
+> [/\ (((Q%:R - 1 + delta) * omega * r ^+ m)%:E <= mu C)%E,
+> (mu C <= ((Q%:R + 1 - delta) * omega * r ^+ m)%:E)%E &
+> (mu (menne_cylinder T 0%R r (h + (delta * r)%:E)%E `\`
+> menne_cylinder T 0%R r (h - (2 * delta * r)%:E)%E) <=
+> ((1 - delta) * omega * r ^+ m)%:E)%E] &
+> (mu (mk2_8_2_U0 T r h) <= (M * omega * r ^+ m)%:E)%E].
+The proposition holds if: $2 \le m$, $0 < k$ (that is, $m < n$), $0 < r$, $0 < h$ and $2 \delta r
+< h$ (8.2(a)); $p$ and~$q$ satisfy~8.2(b) (\ref{@mk2_8_2_projections@}); $U$ is open, $U_0
+\subseteq U$, $\oball{0}{4r} \subseteq U$, $V \in \IVar{m}(U)$, and $\|\delta V\|(K) < \infty$ for
+compact $K \subseteq U$, that is, $\|\delta V\|$ is a~Radon measure (8.2(c)); $(Q - 1 + \delta)
+\unitmeasure{m} r^m \le \|V\|(C) \le (Q + 1 - \delta) \unitmeasure{m} r^m$ (8.2(d)); $\|V\|(
+\cylinder{T}{0}{r}{h + \delta r} \without \cylinder{T}{0}{r}{h - 2\delta r}) \le (1 - \delta)
+\unitmeasure{m} r^m$ (8.2(e)); and $\|V\|(U_0) \le M \unitmeasure{m} r^m$ (8.2(f)).
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_centred
+> Definition mk2_8_2_centred
+Hypotheses~8.2(l)--(n) of the manuscript, \cite[8.2]{Kolasinski2026hor}. The quotient in~8.2(n)
+presupposes $0 < \density^m(\|V\|,0) < \infty$; here the density is a~real number~$\theta$ and the
+inequalities are multiplied out.
+
+> (gamma r : R)
+The numbers $\gamma$ and~$r$ are real.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) :
+The function~$V$ is a~varifold in~$U$;
+
+> Prop :=
+the value is a~proposition.
+
+> let mu := local_varifold_weight V in
+The local name~$\mu$ denotes $\|V\|$.
+
+> let c := ((4 : R) ^+ m.+1)^-1 * gamma in
+The local name~$c$ denotes $4^{-m-1} \gamma$.
+
+> [/\ forall rho, 0 < rho < 4 * r ->
+> (@allard_local_total_first_variation R (m + k) m U V (Ball 0%R rho) <
+> c%:E * extended_positive_power (mu (Ball 0%R rho)) (1 - m%:R^-1))%E,
+> forall rho, 0 < rho < 4 * r ->
+> (menne_local_tilt T V (Ball 0%R rho) < c%:E * mu (Ball 0%R rho))%E &
+> exists theta : R, [/\ 0 < theta, partial_function_graph (metric_density m mu) 0 theta%:E &
+> forall rho, 0 < rho < 4 * r ->
+> (((1 - 1 / 2) * (omega * rho ^+ m * theta))%:E <= mu (Ball 0%R rho))%E /\
+> (mu (Ball 0%R rho) <= ((1 + 1 / 2) * (omega * rho ^+ m * theta))%:E)%E]].
+The proposition holds if, for $0 < \rho < 4r$, $\|\delta V\|(\cball{0}{\rho}) < c
+\|V\|(\cball{0}{\rho})^{1-1/m}$ (8.2(l)) and the tilt measure of $\cball{0}{\rho}$ is less than $c
+\|V\|(\cball{0}{\rho})$ (8.2(m)); and if there is $\theta > 0$ with $\density^m(\|V\|,0) = \theta$
+and $\frac12 \unitmeasure{m} \rho^m \theta \le \|V\|(\cball{0}{\rho}) \le \frac32 \unitmeasure{m}
+\rho^m \theta$ for $0 < \rho < 4r$ (8.2(n)).
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_Xi
+> Definition mk2_8_2_Xi
+The quantity $\Xi(s)$ of~8.2(o) of the manuscript, \cite[8.2(o)]{Kolasinski2026hor}: $\Xi(s) =
+\|\delta V\|(\cylinder{T}{0}{3s}{3s})^{m/(m-1)} + \int_{\cylinder{T}{0}{3s}{3s} \times
+\grass{m+k}{m}} \|\project{S} - \project{T}\|^2 \ud V(\xi,S)$. It is defined for every real~$s$,
+not only for $s \in (0,2r)$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R)
+The function~$V$ is a~varifold in~$U$.
+
+> (s : R) : \bar R :=
+The number~$s$ is real; the value is an~extended real number.
+
+> let W := mk2_closed_cylinder T 0%R (3 * s) (3 * s) in
+The local name~$W$ denotes the closed cylinder $\cylinder{T}{0}{3s}{3s}$.
+
+> (extended_positive_power (@allard_local_total_first_variation R (m + k) m U V W)
+> (1 - m%:R^-1)^-1 +
+> mk2_squared_tilt T (@allard_local_to_ambient R (m + k) m U V) W)%E.
+The sum of $\|\delta V\|(W)$ raised to the power $(1 - 1/m)^{-1} = m/(m-1)$ and the measure
+of~$W$ under the squared tilt measure of~\ref{@mk2_squared_tilt@}, with the operator norm.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_height
+> Definition mk2_8_2_height
+Hypothesis~8.2(p) of the manuscript, \cite[8.2(p)]{Kolasinski2026hor}: $\dist(z,T) \le \frac12
+|z|$ for $z \in \spt \|V\|$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) : Prop :=
+The function~$V$ is a~varifold in~$U$; the value is a~proposition.
+
+> forall z : X, measure_support (local_varifold_weight V) z ->
+> N (z - (set_val T : Hom E E) z) <= N z / 2.
+For every $z \in \spt \|V\|$ there holds $|z - \project{T}(z)| \le |z|/2$; here $|z -
+\project{T}(z)| = \dist(z,T)$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_projections_menne
+> Lemma mk2_8_2_projections_menne
+The maps of~8.2(b) satisfy the condition on the projections in~\cite[3.14]{Menne2010}, used in the
+proof of~\cite[8.2]{Kolasinski2026hor}.
+
+> (T : G) p q :
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$, and $p$, $q$ are linear maps of $\R^{m+k}$
+into~$\R^m$ and~$\R^k$.
+
+> mk2_8_2_projections T p q ->
+If $p$ and~$q$ satisfy~8.2(b),
+
+> menne_3_14_projections T p q.
+then they satisfy the hypotheses on the projections of~\cite[3.14]{Menne2010}.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_projections_norms
+> Lemma mk2_8_2_projections_norms
+A~consequence of~8.2(b) of the manuscript, \cite[8.2(b)]{Kolasinski2026hor}: $|\project{T}(z)| =
+|p(z)|$ and $|z - \project{T}(z)| = |q(z)|$ for $z \in \R^{m+k}$.
+
+> (T : G) p q :
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$, and $p$, $q$ are linear maps of $\R^{m+k}$
+into~$\R^m$ and~$\R^k$.
+
+> mk2_8_2_projections T p q ->
+If $p$ and~$q$ satisfy~8.2(b),
+
+> forall z : E, N ((set_val T : Hom E E) z) = Nm (p z) /\
+> N (z - (set_val T : Hom E E) z) = Nk (q z).
+then for every $z \in \R^{m+k}$ there hold $|\project{T}(z)| = |p(z)|$ and $|z - \project{T}(z)| =
+|q(z)|$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_U0_open
+> Lemma mk2_8_2_U0_open
+The set~$U_0$ of~8.2(c) of~\cite[8.2]{Kolasinski2026hor} is open, as a~union of open balls.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (r : R)
+The number~$r$ is real.
+
+> (h : \bar R) :
+The height~$h$ is an~extended real number.
+
+> open (mk2_8_2_U0 T r h).
+The set $U_0$ is open.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_ball_U0
+> Lemma mk2_8_2_ball_U0
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: if $z \in
+\cylinder{T}{0}{r}{h}$ and $\rho < 2r$, then $\cball{z}{\rho} \subseteq U_0$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (r : R)
+The number~$r$ is real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (z : X)
+The point~$z$ belongs to $\R^{m+k}$.
+
+> (rho : R) :
+The radius~$\rho$ is real.
+
+> menne_cylinder T 0 r h z ->
+The hypothesis $z \in \cylinder{T}{0}{r}{h}$.
+
+> rho < 2 * r ->
+The hypothesis $\rho < 2r$.
+
+> Ball z rho `<=` mk2_8_2_U0 T r h.
+The closed ball $\cball{z}{\rho}$ is contained in~$U_0$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_cylinder_U0
+> Lemma mk2_8_2_cylinder_U0
+The inclusion $\cylinder{T}{0}{r}{h} \subseteq U_0$ for $r > 0$, implicit in~8.2(c)
+of~\cite[8.2]{Kolasinski2026hor}.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (r : R)
+The number~$r$ is real.
+
+> (h : \bar R) :
+The height~$h$ is an~extended real number.
+
+> 0 < r ->
+The hypothesis $r > 0$.
+
+> menne_cylinder T 0 r h `<=` mk2_8_2_U0 T r h.
+The cylinder $\cylinder{T}{0}{r}{h}$ is contained in~$U_0$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_restriction_agreement
+> Lemma mk2_8_2_restriction_agreement :
+> [/\ forall S, S `<=` U0 -> weight U0 V' S = weight U V S,
+> forall S, S `<=` U0 -> variation U0 V' S = variation U V S,
+> forall S, S `<=` U0 -> tilt U0 V' S = tilt U V S,
+> forall z, U0 z ->
+> upper_metric_density m (weight U0 V') z = upper_metric_density m (weight U V) z &
+> forall z c, U0 z -> partial_function_graph (metric_density m (weight U0 V')) z c <->
+> partial_function_graph (metric_density m (weight U V)) z c].
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: the varifold $V' = V
+\restrict (U_0 \times \grass{m+k}{m})$ in~$U_0$ has the same weight, total first variation and tilt
+measure as~$V$ on the subsets of~$U_0$ \cite[3.1, 4.2]{Allard1972}, and the same upper densities
+and densities at the points of~$U_0$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_restriction_bad_set
+> Lemma mk2_8_2_restriction_bad_set
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: the bad set~$B$ is
+the same when formed with~$V'$.
+
+> (gamma : R) :
+The number~$\gamma$ is real.
+
+> 0 < r ->
+The hypothesis $r > 0$.
+
+> menne_3_15_bad_set (weight U0 V') (variation U0 V') (tilt U0 V') (menne_cylinder T 0 r h)
+> r gamma =
+The bad set of~\cite[3.15]{Menne2010} formed with the weight, total first variation and tilt measure
+of~$V'$ in~$U_0$, with $\cylinder{T}{0}{r}{h}$, $r$ and~$\gamma$,
+
+> menne_3_15_bad_set (weight U V) (variation U V) (tilt U V) (menne_cylinder T 0 r h) r gamma.
+equals that formed with~$V$ in~$U$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_X_congr
+> Lemma mk2_8_2_X_congr
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: the set~$X$ and the
+requirement 8.2(j) on~$f$ depend only on the densities at the points of~$A$.
+
+> (mu nu : set X -> \bar R)
+The functions $\mu$ and~$\nu$ are measures over $\R^{m+k}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (f : Em -> QQ Q) :
+The map~$f$ assigns to each point of~$\R^m$ a~member of $\qspace_Q(\R^k)$.
+
+> (forall z, A z -> upper_metric_density m mu z = upper_metric_density m nu z) ->
+If $\density^{*m}(\mu,z) = \density^{*m}(\nu,z)$ for $z \in A$,
+
+> (forall z c, A z -> partial_function_graph (metric_density m mu) z c <->
+> partial_function_graph (metric_density m nu) z c) ->
+and $\density^m(\mu,z) = c$ if and only if $\density^m(\nu,z) = c$, for $z \in A$ and every~$c$,
+
+> mk2_8_2_X mu p A Q = mk2_8_2_X nu p A Q /\
+then the sets~$X$ formed with $\mu$ and~$\nu$ agree,
+
+> (mk2_8_2_f_requirement mu p q A f <-> mk2_8_2_f_requirement nu p q A f).
+and $f$ satisfies~8.2(j) for~$\mu$ if and only if it does for~$\nu$.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_X_menne
+> Lemma mk2_8_2_X_menne
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: "In
+\cite[Lemma~5.7]{Menne2012a}, the set~$X_1$ is our~$X$". The reason is $p[A] \subseteq
+\cball{0}{r}$, and $\textsum{z \in A(x)}{} \density^m(\|V\|,z) = Q > 0$ forces $A(x) \neq
+\varnothing$.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ is a~measure over $\R^{m+k}$.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (r : R)
+The number~$r$ is real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (A : set X)
+The set~$A$ is a~subset of $\R^{m+k}$.
+
+> (Q : nat) :
+The number~$Q$ is a~natural number.
+
+> mk2_8_2_projections T p q ->
+If $p$ and~$q$ satisfy~8.2(b),
+
+> A `<=` menne_cylinder T 0 r h ->
+$A \subseteq \cylinder{T}{0}{r}{h}$,
+
+> (0 < Q)%N ->
+and $Q > 0$,
+
+> mk2_8_2_X mu p A Q = menne2012_X1 mu p A r Q.
+then the set~$X$ of~\ref{@mk2_8_2_X@} equals the set~$X_1$ of~\cite[Lemma~5.7]{Menne2012a}.
+
+@@ MK2.Section8LemmaSetting :: mk2_8_2_restricted_hypotheses
+> Lemma mk2_8_2_restricted_hypotheses
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: $V' = V \restrict (U_0
+\times \grass{m+k}{m})$ satisfies the hypotheses of~\cite[Lemma~5.7]{Menne2012a} with $\delta_1 =
+\cdots = \delta_4 = \delta$ and with~$\gamma$ in place of the parameter defining~$B$.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (M delta epsilon gamma r : R)
+The numbers $M$, $\delta$, $\varepsilon$, $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R) :
+The function~$V$ is a~varifold in~$U$.
+
+> mk2_8_2_data Q M delta r h T p q V ->
+If 8.2(a)--(f) hold
+
+> 0 < gamma <= epsilon ->
+and $0 < \gamma \le \varepsilon$,
+
+> menne2012_5_7_hypotheses (m + k) Q M delta delta delta delta epsilon p q
+> (@allard_local_open_restrict R (m + k) m U (mk2_8_2_U0 T r h) V) gamma.
+then the restriction of~$V$ to $U_0 \times \grass{m+k}{m}$ satisfies the hypotheses
+of~\cite[Lemma~5.7]{Menne2012a} with $n = m + k$, $\delta_1 = \cdots = \delta_4 = \delta$, the
+given $\varepsilon$, $p$ and~$q$, and~$\gamma$.
+
+@@ MK2.Section8LipschitzBound :: mk2_8_2_menne_epsilon
+> Definition mk2_8_2_menne_epsilon
+The property of~$\varepsilon$ asserted in~\cite[Lemma~5.7]{Menne2012a} for $n = m + k$, the given
+$Q$, $L$, $M$ and $\delta_1 = \cdots = \delta_4 = \delta$.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (L M delta epsilon : R) : Prop :=
+The numbers $L$, $M$, $\delta$ and~$\varepsilon$ are real; the value is a~proposition.
+
+> 0 < epsilon /\
+The number~$\varepsilon$ is positive,
+
+> forall (r : R) (h : \bar R) (T : G) (p : Hom E Em) (q : Hom E Ek)
+> (V : set (Loc (menne_ball_union (menne_cylinder T 0 r h) (2 * r))) -> \bar R)
+> (gamma : R) (f : Em -> QQ Q),
+> menne2012_5_7_hypotheses (m + k) Q M delta delta delta delta epsilon p q V gamma ->
+> menne2012_f_requirement (local_varifold_weight V) p q
+> (menne_cylinder T 0 r h `\` menne_3_15_bad_set (local_varifold_weight V)
+> (@allard_local_total_first_variation R (m + k) m
+> (menne_ball_union (menne_cylinder T 0 r h) (2 * r)) V)
+> (menne_local_tilt T V) (menne_cylinder T 0 r h) r gamma) r f ->
+> menne2012_5_7_conclusion L delta p q V gamma f.
+and for all $r$, $h$, $T$, $p$, $q$, every varifold~$V$ in $U_0 = \cylinder{T}{0}{r}{h} +
+\oball{0}{2r}$, every~$\gamma$ and every~$f$: if the hypotheses of~\cite[Lemma~5.7]{Menne2012a}
+hold and $f$ satisfies the requirement on~$f$ there for $A = \cylinder{T}{0}{r}{h} \without B$,
+then the conclusions 5.7(1)--(7) hold.
+
+@@ MK2.Section8LipschitzBound :: mk2_8_2_epsilon_choice
+> Lemma mk2_8_2_epsilon_choice
+The choice of~$\varepsilon$ in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}:
+"Choose $\varepsilon \le 1$ by~\cite[Lemma~5.7]{Menne2012a}". The statement of Menne's lemma is
+a~hypothesis.
+
+> (Q : nat)
+The number~$Q$ is a~natural number.
+
+> (L M delta : R) :
+The numbers $L$, $M$ and~$\delta$ are real.
+
+> menne2012_5_7_statement R ->
+If the statement of~\cite[Lemma~5.7]{Menne2012a} holds (`menne2012_5_7_statement`),
+
+> (0 < m + k)%N ->
+$0 < m + k$,
+
+> (0 < Q)%N ->
+$0 < Q$,
+
+> 0 < L ->
+$0 < L$,
+
+> 1 <= M ->
+$1 \le M$,
+
+> 0 < delta <= 1 ->
+and $0 < \delta \le 1$,
+
+> exists2 epsilon, epsilon <= 1 & mk2_8_2_menne_epsilon Q L M delta epsilon.
+then there is $\varepsilon \le 1$ with the property of `mk2_8_2_menne_epsilon`.
+
+@@ MK2.Section8LipschitzBound :: mk2_8_2_menne_conclusion
+> Lemma mk2_8_2_menne_conclusion
+A~step in the proof of the Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}: under 8.2(a)--(f) the
+conclusions of~\cite[Lemma~5.7]{Menne2012a} hold for $V' = V \restrict (U_0 \times \grass{m+k}{m})$,
+and $B$, $X = X_1$ and the densities are those of~$V$.
+
+> (gamma r : R)
+The numbers $\gamma$ and~$r$ are real.
+
+> (h : \bar R)
+The height~$h$ is an~extended real number.
+
+> (T : G)
+The plane~$T$ is a~member of $\pgrass{m+k}{m}$.
+
+> (p : Hom E Em)
+The map~$p$ is a~linear map of $\R^{m+k}$ into~$\R^m$.
+
+> (q : Hom E Ek)
+The map~$q$ is a~linear map of $\R^{m+k}$ into~$\R^k$.
+
+> (U : set X)
+The set~$U$ is a~subset of $\R^{m+k}$.
+
+> (V : set (Loc U) -> \bar R)
+The function~$V$ is a~varifold in~$U$.
+
+> (f : Em -> QQ Q) :
+The map~$f$ assigns to each point of~$\R^m$ a~member of $\qspace_Q(\R^k)$.
+
+> mk2_8_2_data Q M delta r h T p q V ->
+If 8.2(a)--(f) hold
+
+> 0 < gamma <= epsilon ->
+and $0 < \gamma \le \varepsilon$, where $\varepsilon$ has the property
+of `mk2_8_2_menne_epsilon` (a~section hypothesis), then, with
+
+> let C := menne_cylinder T 0 r h in
+$C = \cylinder{T}{0}{r}{h}$,
+
+> let mu := local_varifold_weight V in
+$\mu = \|V\|$,
+
+> let B := menne_3_15_bad_set mu (@allard_local_total_first_variation R (m + k) m U V)
+> (menne_local_tilt T V) C r gamma in
+$B$ the bad set of~8.2(g)
+
+> let A := C `\` B in
+and $A = C \without B$:
+
+> mk2_8_2_f_requirement mu p q A f ->
+if $f$ satisfies~8.2(j),
+
+> let V' := @allard_local_open_restrict R (m + k) m U (mk2_8_2_U0 T r h) V in
+then, with $V'$ the restriction of~$V$ to $U_0 \times \grass{m+k}{m}$,
+
+> [/\ menne2012_5_7_conclusion L delta p q V' gamma f,
+> menne_3_15_bad_set (local_varifold_weight V')
+> (@allard_local_total_first_variation R (m + k) m (mk2_8_2_U0 T r h) V')
+> (menne_local_tilt T V') C r gamma = B,
+> menne2012_X1 (local_varifold_weight V') p A r Q = mk2_8_2_X mu p A Q,
+> forall S, S `<=` mk2_8_2_U0 T r h -> local_varifold_weight V' S = mu S &
+> forall z c, mk2_8_2_U0 T r h z ->
+> partial_function_graph (metric_density m (local_varifold_weight V')) z c <->
+> partial_function_graph (metric_density m mu) z c].
+the conclusions of~\cite[Lemma~5.7]{Menne2012a} hold for $V'$ and~$f$; the bad set formed
+with~$V'$ is~$B$; Menne's set~$X_1$ formed with $\|V'\|$ is the set~$X$ of~8.2(i); $\|V'\|(S) =
+\|V\|(S)$ for $S \subseteq U_0$; and the densities of $\|V'\|$ and $\|V\|$ agree at the points
+of~$U_0$.
+
+@@ MK2.Section8LipschitzBound :: mk2_8_2_lipschitz_of
+> Theorem mk2_8_2_lipschitz_of :
+The Lipschitz bound of~\cite[8.2]{Kolasinski2026hor}, conditional on the statement
+of~\cite[Lemma~5.7]{Menne2012a}: there is $0 < \varepsilon \le 1$ such that, under 8.2(a)--(f)
+and~(j) with $\gamma \in (0,\varepsilon]$, $\Lip (f|X) \le L$.
+
+> menne2012_5_7_statement R ->
+If the statement of~\cite[Lemma~5.7]{Menne2012a} holds,
+
+> forall (Q : nat) (L M delta : R), (0 < Q)%N ->
+then for all $Q > 0$
+
+> 0 < L ->
+and $L > 0$,
+
+> 1 <= M ->
+$M \ge 1$
+
+> 0 < delta < 1 / 2 ->
+and $0 < \delta < 1/2$
+
+> exists epsilon : R, 0 < epsilon <= 1 /\
+there is $0 < \varepsilon \le 1$ such that
+
+> forall (gamma r : R) (h : \bar R) (T : G) (p : Hom E Em) (q : Hom E Ek) (U : set X)
+> (V : set (Loc U) -> \bar R) (f : Em -> QQ Q),
+> 0 < gamma <= epsilon ->
+for all $\gamma$, $r$, $h$, $T$, $p$, $q$, $U$, $V$ and~$f$ with $0 < \gamma \le \varepsilon$,
+
+> mk2_8_2_data Q M delta r h T p q V ->
+satisfying 8.2(a)--(f),
+
+> let C := menne_cylinder T 0 r h in
+> let mu := local_varifold_weight V in
+> let B := menne_3_15_bad_set mu (@allard_local_total_first_variation R (m + k) m U V)
+> (menne_local_tilt T V) C r gamma in
+> let A := C `\` B in
+> mk2_8_2_f_requirement mu p q A f ->
+with $C = \cylinder{T}{0}{r}{h}$, $\mu = \|V\|$, $B$ the bad set of~8.2(g) and $A = C \without B$:
+if $f$ satisfies~8.2(j),
+
+> menne2012_lipschitz_bound (mk2_8_2_X mu p A Q) f L.
+then $\mathscr{G}(f(x),f(y)) \le L |x - y|$ for $x, y \in X$.
+
+@@ ctx MK2.Section8FieldTiltMeasures :: 1
+> Section Section8FieldTiltMeasures.
+The section~\rc{Section8FieldTiltMeasures} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation H := (Hom E E).
+The abbreviation `H` stands for the space $\Hom(E,E)$ of linear maps of~`E` into itself.
+
+> Local Notation P := (@euclidean_inner_productP R n).
+The abbreviation `P` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation basis := (@coordinate_basisP R n).
+The abbreviation `basis` stands for the proof `coordinate_basisP` that the standard basis vectors
+of~$\R^n$ form a~basis.
+
+> Local Notation Q := (hom_inner_productP P P basis).
+The abbreviation `Q` stands for the proof `hom_inner_productP` that the form `hom_inner` on
+$\Hom(\R^n,\R^n)$, the inner product of~\cite[1.7.9]{Federer1969}, is an~inner product.
+
+> Local Notation X := (inner_metric_space P).
+The abbreviation `X` stands for the vector space of the inner product certified by~`P`, regarded
+as a~metric space with the distance $|x - y|$ of that inner product, given by
+`inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for the Grassmann bundle $\R^n \times \pgrass{n}{m}$ of~\cite[3.1]{Allard1972},
+given by `grassmann_bundle`; its points are pairs $(x,S)$ of a~point and an~orthogonal projection
+of trace~$m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,S) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation Hilbert := (inner_norm Q).
+The abbreviation `Hilbert` stands for the norm $|A| = (A \bullet A)^{1/2}$ on $\Hom(\R^n,\R^n)$ of
+the inner product certified by~`Q`.
+
+> Local Notation operator := (@euclidean_operator_norm R n n).
+The abbreviation `operator` stands for the operator norm on $\Hom(\R^n,\R^n)$, given by
+`euclidean_operator_norm`.
+
+> Section Weights.
+The section~\rc{Weights} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable tau : X -> H.
+The map~$\tau$ assigns to each point of~$X$ a~linear map of~$E$ into itself, in the role of the
+field $[ \xi \mapsto \project{\Tan(\Sigma,w(p(\xi)))} ]$.
+
+
+@@ MK2.Section8FieldTiltMeasures :: mk2_field_hilbert_tilt_weight
+> Definition mk2_field_hilbert_tilt_weight
+The integrand $|\project{S} - \project{\Tan(\Sigma,w(p(\xi)))}|$ of~8.2(u)(ii) of the manuscript,
+\cite[8.2(u)]{Kolasinski2026hor}, for a~general field~$\tau$ of linear maps in place of
+$\project{\Tan(\Sigma,w(p(\xi)))}$.
+
+> (z : GB) : R :=
+For a~point $z = (\xi,S)$ of the Grassmann bundle the value is real.
+
+> Hilbert ((set_val z.2 : H) - tau z.1).
+The value is $|S - \tau(\xi)|$, the norm `Hilbert` of the inner product
+of~\cite[1.7.9]{Federer1969}.
+
+@@ MK2.Section8FieldTiltMeasures :: mk2_field_squared_tilt_weight
+> Definition mk2_field_squared_tilt_weight
+The integrand $\|\project{S} - \project{\Tan(\Sigma,w(p(\xi)))}\|^2$ of~8.2(u)(iii) of the
+manuscript, \cite[8.2(u)]{Kolasinski2026hor}, for a~general field~$\tau$.
+
+> (z : GB) : R :=
+For a~point $z = (\xi,S)$ of the Grassmann bundle the value is real.
+
+> operator ((set_val z.2 : H) - tau z.1)^+2.
+The value is $\|S - \tau(\xi)\|^2$, with the operator norm.
+
+@@ MK2.Section8FieldTiltMeasures :: mk2_field_hilbert_tilt
+> Definition mk2_field_hilbert_tilt
+The measure $[ A \mapsto \int_{A \times \grass{n}{m}} |\project{S} - \tau(\xi)| \ud V(\xi,S) ]$ over
+$\R^n$, used in~8.2(u)(ii) of~\cite[8.2(u)]{Kolasinski2026hor}.
+
+> (V : set GB -> \bar R) : set X -> \bar R :=
+The function~$V$ is a~measure over the Grassmann bundle; the value is a~measure over~$\R^n$.
+
+> measure_pushforward pi
+> (measure_with_density V (real_total_integrand mk2_field_hilbert_tilt_weight)).
+The image under the bundle projection $[ (\xi,S) \mapsto \xi ]$ of the measure with density
+\ref{@mk2_field_hilbert_tilt_weight@} with respect to~$V$.
+
+@@ MK2.Section8FieldTiltMeasures :: mk2_field_squared_tilt
+> Definition mk2_field_squared_tilt
+The measure $[ A \mapsto \int_{A \times \grass{n}{m}} \|\project{S} - \tau(\xi)\|^2 \ud V(\xi,S) ]$ over
+$\R^n$, used in~8.2(u)(iii) of~\cite[8.2(u)]{Kolasinski2026hor}.
+
+> (V : set GB -> \bar R) : set X -> \bar R :=
+The function~$V$ is a~measure over the Grassmann bundle; the value is a~measure over~$\R^n$.
+
+> measure_pushforward pi
+> (measure_with_density V (real_total_integrand mk2_field_squared_tilt_weight)).
+The image under the bundle projection of the measure with density
+\ref{@mk2_field_squared_tilt_weight@} with respect to~$V$.
+
+@@ ctx MK2.Section8GraphTangentAngle :: 1
+> Section Section8GraphTangentAngle.
+The section~\rc{Section8GraphTangentAngle} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $n$ and~$m$ are
+natural numbers.
+
+> Local Notation E := (R_n R n).
+The abbreviation `E` stands for the vector space~$\R^n$ of the functions on `'I_n` with values
+in~`R`, given by `R_n`.
+
+> Local Notation H := (Hom E E).
+The abbreviation `H` stands for the space $\Hom(E,E)$ of linear maps of~`E` into itself.
+
+> Local Notation hP := (@euclidean_inner_productP R n).
+The abbreviation `hP` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^n$ is an~inner product.
+
+> Local Notation bP := (@coordinate_basisP R n).
+The abbreviation `bP` stands for the proof `coordinate_basisP` that the standard basis vectors
+of~$\R^n$ form a~basis.
+
+> Local Notation proj := (is_orthogonal_projector hP bP m).
+The abbreviation `proj` stands for the predicate, given by `is_orthogonal_projector`, of the
+orthogonal projections of~$\R^n$ of trace~$m$; such projections represent the members of
+$\grass{n}{m}$.
+
+
+@@ MK2.Section8GraphTangentAngle :: mk2_plane_projection
+> Definition mk2_plane_projection
+The orthogonal projection $\project{P}$ onto an~$m$~dimensional plane~$P$, written
+$\project{\Tan(\Sigma,w(x))}$ in~8.2(u) of the manuscript, \cite[8.2(u)]{Kolasinski2026hor}.
+
+> (A : set E) : H :=
+The set~$A$ is a~subset of~$\R^n$; the value is a~linear map of~$\R^n$ into itself.
+
+> xget 0 [set S : H | proj S /\ forall z, S z = z <-> A z].
+The orthogonal projection of trace~$m$ whose fixed points form the set~$A$, chosen by `xget` when
+such a~projection exists, and~$0$ otherwise.
+

@@ -1,0 +1,276 @@
+
+@@ OpenAI2026aer.RegularityStatement :: aer_is_smooth_minimal_submanifold
+> Definition aer_is_smooth_minimal_submanifold
+The smooth embedded minimal $m$~dimensional submanifolds of~$\R^n$ of the definition of regular
+points that precedes~\cite[Theorem~1.1]{OpenAI2026aer}: a~submanifold of class~$\infty$ whose
+mean curvature vector, the trace of its second fundamental form~\cite[2.5(1)(2)]{Allard1972},
+vanishes at every point. Here $n$ is the dimension of the ambient space and $m$ that of the
+submanifold.
+
+> (S : set X) : Prop :=
+The set~$S$ is a~subset of~$\R^n$; the value is a~proposition.
+
+> @is_euclidean_smooth_submanifold R n m S /\
+The set~$S$ is an~$m$~dimensional submanifold of~$\R^n$ of class~$\infty$, by
+`is_euclidean_smooth_submanifold`, and
+
+> forall x, S x ->
+> exists (b : E -> E -> E) (e : 'I_m -> E),
+> [ /\ @is_local_second_fundamental_form R n S x b,
+> orthonormal_family (@euclidean_inner_product R n) e,
+> @allard_finite_tangent_projector R n m S x = frame_projector hP e &
+> \sum_i b (e i) (e i) = 0 ].
+for every $x \in S$ there are a~map~$b$ of $\R^n \times \R^n$ into~$\R^n$, in curried form, and
+vectors $e_0, \ldots, e_{m-1}$ of~$\R^n$ such that $b$ is the second fundamental form
+$\mathbf{b}(S,x)$ of~\cite[2.5(1)]{Allard1972} (`is_local_second_fundamental_form`), the vectors
+are orthonormal (`orthonormal_family` for the Euclidean inner product), the tangent projector
+$\project{\Tan(S,x)}$ (`allard_finite_tangent_projector`) equals the map $[ w \mapsto
+\textsum{i=0}{m-1} (w \bullet e_i) e_i ]$ given by `frame_projector`, and
+\begin{displaymath}
+    \textsum{i=0}{m-1} b(e_i,e_i) = 0 \,.
+\end{displaymath}
+Thus $e_0, \ldots, e_{m-1}$ is an~orthonormal basis of $\Tan(S,x)$, and the mean curvature
+vector $\mathbf{h}(S,x) = \textsum{i=0}{m-1} \mathbf{b}(S,x)(e_i,e_i)$
+of~\cite[2.5(2)]{Allard1972} is~$0$. The notation \rc{'I\_m} is the index set $\{0, \ldots,
+m-1\}$, and \rc{[ /\textbackslash{} ... \& ... ]} is the conjunction of its members.
+
+@@ OpenAI2026aer.RegularityStatement :: aer_regular_points
+> Definition aer_regular_points : set X :=
+> [set x | U x /\ measure_support weight x /\
+> exists (W S : set X) (q : nat),
+> [ /\ open W /\ W `<=` U, S `<=` W /\ S x,
+> (0 < q)%N, aer_is_smooth_minimal_submanifold S &
+> forall A : set (L U), A `<=` [set z : L U | W (pi (set_val z))] ->
+> V A = ((q%:R : R)%:E * @set_varifold R n m S (set_val @` A))%E ] ].
+The set of the regular points of~$V$, as defined before~\cite[Theorem~1.1]{OpenAI2026aer}. The
+set~$U \subseteq \R^n$ and the function~$V$ on the subsets of $U \times \pgrass{n}{m}$ are
+variables of the section, and `weight` is the weight $\|V\|$, a~measure over~$\R^n$ given by
+`local_varifold_weight`. A~point~$x$ belongs to the set if and only if $x \in U \cap \spt \|V\|$
+(`measure_support`) and there are an~open set $W \subseteq U$, a~set $S \subseteq W$ with $x \in
+S$ which is a~smooth minimal submanifold in the sense of `aer_is_smooth_minimal_submanifold`, and
+a~positive integer~$q$ such that
+\begin{displaymath}
+    V(A) = q \, \mathbf{v}(S)(A) \quad \text{whenever $A \subseteq U \times \pgrass{n}{m}$ and
+    $A \subseteq \{ (y,T) : y \in W \}$} \,,
+\end{displaymath}
+where $\mathbf{v}(S)$ is the varifold `set_varifold` of~\cite[3.5]{Allard1972}, evaluated at~$A$
+regarded as a~subset of $\R^n \times \pgrass{n}{m}$ (the image of~$A$ under `set_val`). Thus the
+restriction of~$V$ to
+$W \times \pgrass{n}{m}$ is $q \, \mathbf{v}(S)$, the varifold written $q|\Sigma|$ with $\Sigma =
+S$ in the manuscript. The definition requires in addition that $x$ lies on~$S$.
+
+@@ OpenAI2026aer.RegularityStatement :: aer_singular_points
+> Definition aer_singular_points : set X :=
+> (U `&` measure_support weight) `\` aer_regular_points.
+The singular set $\operatorname{Sing} V$ defined before~\cite[Theorem~1.1]{OpenAI2026aer}: the
+points of $U \cap \spt \|V\|$ which are not regular in the sense of `aer_regular_points`. The
+weight $\|V\|$ is a~measure over~$\R^n$, so its support may meet $\Bdry U$; the intersection
+with~$U$ gives the support points of the manuscript, which lie in~$U$.
+
+@@ OpenAI2026aer.RegularityStatement :: aer_theorem_1_1_statement
+> Definition aer_theorem_1_1_statement : Prop :=
+> forall (R : realType) (n m : nat)
+> (U : set (inner_metric_space (@euclidean_inner_productP R n)))
+> (V : set (@metric_subset R (grassmann_bundle R n m)
+> ((@grassmann_bundle_point R n m) @^-1` U)) -> \bar R),
+> (0 < m < n)%N -> open U -> is_local_integral_varifold V ->
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+> hausdorff_measure m (@aer_singular_points R n m U V) = 0%E.
+The statement of~\cite[Theorem~1.1]{OpenAI2026aer} as a~proposition. For every field~`R` of real
+numbers (a~structure `realType` of MathComp), all natural numbers $n$ and~$m$ with $0 < m < n$,
+every open set $U \subseteq \R^n$ and every function~$V$ on the subsets of $U \times
+\pgrass{n}{m}$ such that $V \in \IVar{m}(U)$ (`is_local_integral_varifold`) and $\|\delta V\|(U)
+= 0$ (`allard_local_total_first_variation`), the singular set `aer_singular_points` satisfies
+\begin{displaymath}
+    \HM^m ( \operatorname{Sing} V ) = 0 \,,
+\end{displaymath}
+where $\HM^m$ is the Hausdorff measure `hausdorff_measure` over~$\R^n$ with the Euclidean
+distance~\cite[2.10.2]{Federer1969}. The manuscript works in~$\R^{m+n}$ with $m, n \ge 1$; the
+ambient dimension~$n$ of the code is $m+n$ there, and \rc{(0 < m < n)\%N} expresses the same
+condition. The manuscript describes an~integral varifold by a~countably $m$~rectifiable set with
+a~positive integer valued multiplicity and states stationarity by~\cite[(1.1)]{OpenAI2026aer}
+with vector fields of class~$1$ with compact support; the code uses the class $\IVar{m}(U)$
+of~\cite[3.5]{Allard1972} and the total variation of the first variation
+of~\cite[4.2]{Allard1972}.
+
+@@ OpenAI2026aer.RegularityTheorem :: aer_theorem_1_1
+> Theorem aer_theorem_1_1 : OpenAI2026aer.RegularityStatement.aer_theorem_1_1_statement.
+Theorem~1.1 of the manuscript, \cite[Theorem~1.1]{OpenAI2026aer}: the proposition
+`aer_theorem_1_1_statement` holds. Every stationary integral $m$~dimensional varifold in an~open
+subset of~$\R^n$, $0 < m < n$, has a~singular set of $\HM^m$~measure zero. The proof is not
+displayed; it follows the manuscript, through the fits of~\cite[Lemma~7.1]{OpenAI2026aer}, the
+estimate of~\cite[Lemma~7.2]{OpenAI2026aer}, the curved signed estimate
+of~\cite[Theorem~3.1]{OpenAI2026aer} and the argument of~\cite[section~8]{OpenAI2026aer}.
+
+@@ OpenAI2026aer.TypicalCylinder :: aer_initial_chart
+> Definition aer_initial_chart
+The hypotheses on an~initial chart at a~typical point~$a$ of~\cite[(7.1)--(7.4)]{OpenAI2026aer},
+in physical units, before the dilation: the dilations of~$V$ at~$a$ converge to $Q$ times
+a~plane~$T$, and at every small radius~$r$ the cylinder of radius~$r$ about~$a$ lies in~$U$, the
+support in it is flat and separated from its top and bottom, the masses of balls are bounded, and
+the projected multiplicity defect is small at every scale and has density zero at the centre. The
+letters $k$ and~$l$ of the code are the dimension and the codimension, $m$ and~$n$ in the
+manuscript; the ambient dimension is $n = k + l$ in the code. The base radius and the vertical
+radius of the cylinder are both~$r$.
+
+> (a : X n)
+The point~$a$ belongs to~$\R^n$, $n = k + l$.
+
+> (Q : nat)
+The multiplicity~$Q$ is a~natural number.
+
+> (T : G)
+The plane~$T$ belongs to $\pgrass{n}{k}$, the orthogonal projections of~$\R^n$ of rank~$k$
+(`projection_grassmann`).
+
+> (p : Hom (E n) (E k))
+The linear map $p \in \Hom(\R^n,\R^k)$ gives the horizontal coordinates,
+
+> (q : Hom (E n) (E l)) : Prop :=
+and $q \in \Hom(\R^n,\R^l)$ the vertical coordinates; the value is a~proposition.
+
+> (0 < Q)%N /\ menne_3_14_projections T p q /\
+The integer~$Q$ is positive, and $p$ and~$q$ are orthogonal projections adapted to~$T$ in the
+sense of `menne_3_14_projections`: their adjoints $\transpose{p}$ and~$\transpose{q}$ are
+orthogonal injections, $\im \transpose{p} = \im T$ and $p \circ \transpose{q} = 0$. They take the
+roles of the projection~$\pi_0$ and of the vertical component $X_v$ of~$X$
+in~\cite[(7.1), (7.2)]{OpenAI2026aer}.
+
+> @aer_plane_limit R n k U V a T Q /\
+The dilations of~$V$ at~$a$ converge to the plane varifold $Q \, \mathbf{v}(\im T)$, including the
+plane variable, by `aer_plane_limit`; this is the first condition of~\cite[(7.1)]{OpenAI2026aer}.
+
+> forall eta : R, 0 < eta -> exists d, 0 < d /\ forall r, 0 < r <= d ->
+> cylinder a p q r `<=` U /\
+> (forall z, measure_support mu z -> cylinder a p q r z ->
+> N l (q (z-a)) <= r/2 /\ N l (q (z-a)) <= eta * N k (p (z-a))) /\
+> (forall x s, B n a r x -> 0 < s <= r ->
+> (mu (B n x s) <= ((Q%:R+1) * omega * 2^+k * s^+k)%:E)%E) /\
+> (forall s, 0 < s <= r ->
+> (defect a p q Q r (B k 0%R s) <= (eta*s^+k)%:E)%E) /\
+> forall e : R, 0 < e -> exists b, 0 < b /\ forall s, 0 < s <= b ->
+> (defect a p q Q r (B k 0%R s) <= (e*s^+k)%:E)%E.
+For every $\eta > 0$ there is $d > 0$ such that the following holds whenever $0 < r \le d$. Let
+$C_r = \{ z : |p(z-a)| \le r, \ |q(z-a)| \le r \}$ be the cylinder `aer_cylinder`, and let
+$\lambda_r$ be the measure `aer_projected_defect`, the image of $\|V\| \restrict (C_r \without
+E_Q)$ under $[ z \mapsto p(z-a) ]$, where $E_Q = \{ x : \density^k(\|V\|,x) = Q \}$ is
+`aer_density_stratum`; it is the defect measure of~\cite[(7.3)]{OpenAI2026aer}. Then $C_r
+\subseteq U$;
+\begin{displaymath}
+    |q(z-a)| \le r/2 \quad \text{and} \quad |q(z-a)| \le \eta \, |p(z-a)| \quad \text{for $z \in
+    C_r \cap \spt \|V\|$} \,,
+\end{displaymath}
+which separates the support from the top and the bottom of the cylinder and gives the cone
+condition~\cite[(7.2)]{OpenAI2026aer};
+\begin{displaymath}
+    \|V\| ( \cball{x}{s} ) \le (Q+1) \, \unitmeasure{k} \, 2^k s^k \quad \text{for $x \in
+    \cball{a}{r}$ and $0 < s \le r$} \,,
+\end{displaymath}
+the bound on the masses of balls; $\lambda_r ( \cball{0}{s} ) \le \eta \, s^k$ for $0 < s \le r$;
+and for every $\varepsilon > 0$ there is $b > 0$ such that $\lambda_r ( \cball{0}{s} ) \le
+\varepsilon \, s^k$ for $0 < s \le b$. The last two assertions are~\cite[(7.4)]{OpenAI2026aer}.
+The balls `B n` and `B k` are the closed balls of~$\R^n$ and of~$\R^k$, `omega` is
+$\unitmeasure{k}$ (`euclidean_unit_ball_volume`), and `mu` is $\|V\|$.
+
+@@ OpenAI2026aer.TypicalPoints :: aer_density_stratum
+> Definition aer_density_stratum
+The set $E_q = \{ x : \density^k(\|V\|,x) = q \}$ of the points at which the $k$~dimensional
+density of the weight exists and equals~$q$. The set $\R^n \without E_Q$ replaces the set $\{
+\theta \ne Q \}$ of~\cite[(7.1), (7.3)]{OpenAI2026aer} and of the completion of the proof
+of~\cite[Theorem~1.1]{OpenAI2026aer}, since the multiplicity~$\theta$ agrees with the density
+$\|V\|$~almost everywhere. In this module $n$ is the ambient dimension and $k$ the dimension
+of~$V$.
+
+> (q : nat) : set X :=
+For a~natural number~$q$ the value is a~subset of~$\R^n$.
+
+> [set x | partial_function_graph (metric_density k mu) x (q%:R : R)%:E].
+A~point~$x$ belongs to the set if and only if the partial function `metric_density k mu`, the
+density $\density^k(\|V\|,\cdot)$ of~\cite[2.10.19]{Federer1969}, is defined at~$x$ with the
+value~$q$ (`partial_function_graph`); \rc{(q\%:R : R)\%:E} is~$q$ as an~extended real number.
+
+@@ OpenAI2026aer.TypicalPoints :: aer_plane_limit
+> Definition aer_plane_limit
+The convergence of the dilated varifolds at~$a$ to the plane~$T$ with multiplicity~$q$, the first
+condition of~\cite[(7.1)]{OpenAI2026aer}: with the dilation factor $t = 1/r$,
+\begin{displaymath}
+    \lim_{t \to \infty} t^k \textint{}{} \varphi(t(x-a),S) \ud V(x,S) = q
+    \textint{\im T}{} \varphi(x,T) \ud \HM^k x
+\end{displaymath}
+for every continuous function~$\varphi$ with compact support on $\R^n \times \pgrass{n}{k}$. The
+convergence includes the plane variable.
+
+> (a : X)
+The point~$a$ belongs to~$\R^n$.
+
+> (T : GA)
+The plane~$T$ belongs to $\pgrass{n}{k}$.
+
+> (q : nat) : Prop :=
+The multiplicity~$q$ is a~natural number; the value is a~proposition.
+
+> forall phi : GB -> R, KB phi ->
+> (fun t : R => t^+k * radon_value V
+> (fun z : L => phi (t *: ((inc z).1-a), (inc z).2))) @ +oo -->
+> radon_value (aer_plane_varifold T q%:R) phi.
+For every $\varphi \in \ccspace{\R^n \times \pgrass{n}{k}}$
+(`compactly_supported_continuous_functions`), the function $[ t \mapsto t^k \, V(\varphi_t) ]$,
+where $\varphi_t(x,S) = \varphi(t(x-a),S)$ for $(x,S) \in U \times \pgrass{n}{k}$, converges as $t
+\to \infty$ (\rc{@ +oo -->}) to $(q \, \mathbf{v}(\im T))(\varphi)$; here `radon_value` gives the
+integral $\mu(f) = \textint{}{} f \ud \mu$ of~\cite[2.6(2)]{Allard1972}, and
+`aer_plane_varifold T q` is $q \, \mathbf{v}(\im T)$.
+
+@@ OpenAI2026aer.TypicalPoints :: aer_typical_point
+> Definition aer_typical_point
+The typical points: the points of~$U$ at which the hypotheses~\cite[(7.1)]{OpenAI2026aer} of the
+construction of section~7 hold, together with the existence of the approximate tangent plane and
+the decay of the tilt excess. By the completion of the proof
+of~\cite[Theorem~1.1]{OpenAI2026aer}, the hypotheses~\cite[(7.1)]{OpenAI2026aer} hold at
+$\|V\|$~almost every point. In this module $n$ is the ambient dimension and $k$ the dimension
+of~$V$.
+
+> (a : X) : Prop :=
+The point~$a$ belongs to~$\R^n$; the value is a~proposition.
+
+> U a /\ exists (q : nat) (T : GA),
+> (0 < q)%N /\ aer_density_stratum q a /\
+> partial_function_graph (@approximate_tangent_plane R n k mu) a T /\
+> aer_plane_limit a T q /\
+> positive_radius_upper_limit (fun s => (mk2_squared_tilt T
+> (allard_local_to_ambient V) (B a s) / (s^+k)%:E)%E) = 0%E /\
+> forall e : R, 0 < e -> exists d, 0 < d /\ forall s, 0 < s <= d ->
+> (mu (B a s `\` aer_density_stratum q) <= (e*s^+k)%:E)%E.
+The point~$a$ lies in~$U$, and there are a~positive integer~$q$ and $T \in \pgrass{n}{k}$ such
+that $\density^k(\|V\|,a) = q$ (`aer_density_stratum`), $\Tan^k(\|V\|,a) = \im T$
+(`approximate_tangent_plane`), the dilations of~$V$ at~$a$ converge to $q \, \mathbf{v}(\im T)$
+(`aer_plane_limit`),
+\begin{displaymath}
+    \limsup_{s \to 0+} s^{-k} \textint{\cball{a}{s} \times \pgrass{n}{k}}{} \| S - T \|^2 \ud
+    V(x,S) = 0
+\end{displaymath}
+(`positive_radius_upper_limit` and `mk2_squared_tilt`, with the operator norm; `allard_local_to_ambient V`
+is~$V$ as a~measure over $\R^n \times \pgrass{n}{k}$), and $\lim_{s \to 0+} s^{-k} \|V\| (
+\cball{a}{s} \without E_q ) = 0$, written with $\varepsilon$ and~$\delta$. Here `B a s` is the
+closed ball $\cball{a}{s}$ and `mu` is $\|V\|$.
+
+@@ OpenAI2026aer.PlaneTangent :: aer_plane_varifold
+> Definition aer_plane_varifold
+The varifold $d \, \mathbf{v}(\im T)$ of a~plane $T \in \pgrass{n}{k}$ with constant
+multiplicity~$d$; for $d = Q$ it is the varifold $Q|P_0|$ of~\cite[(7.1)]{OpenAI2026aer}. The
+plane~$T$ is a~variable of the section, and the abbreviation `plane` is its image $\{ x : T(x) = x
+\} = \im T$.
+
+> (d : R)
+The multiplicity~$d$ is a~real number.
+
+> (A : set GB) :=
+The set~$A$ is a~subset of $\R^n \times \pgrass{n}{k}$.
+
+> (d%:E * @set_varifold R n k plane A)%E.
+The value is
+\begin{displaymath}
+    d \, \mathbf{v}(\im T)(A) = d \, \HM^k \bigl( \im T \cap \{ x : (x, \Tan^k(\HM^k \restrict
+    \im T, x)) \in A \} \bigr) \,,
+\end{displaymath}
+by `set_varifold`~\cite[3.5]{Allard1972}, computed in the extended real numbers.
+

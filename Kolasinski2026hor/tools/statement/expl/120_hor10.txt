@@ -1,0 +1,1948 @@
+
+@@ ctx MK2.ComparisonDyadicIntegralAtPoint :: 1
+> Section ComparisonDyadicIntegralAtPoint.
+The section~\rc{ComparisonDyadicIntegralAtPoint} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m l k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers
+$m$, $l$ and~$k$ are natural numbers.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation E d := (R_n R d).
+The abbreviation `E d` stands for the vector space~$\R^d$, given by `R_n`.
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation X d := (inner_metric_space (IP d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation N d := (inner_norm (IP d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation hN d := (inner_norm_real_norm (IP d)).
+The abbreviation `hN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation H := (@hausdorff_measure R (X n) m).
+The abbreviation `H` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$, given by
+`hausdorff_measure`.
+
+> Local Notation Z j := (@ContinuousMultilinear.space R j (E m) (E l) (N m) (N l) (hN m) (hN l)).
+The abbreviation `Z j` stands for the space of continuous $j$~linear maps of~$\R^m$ into~$\R^l$
+of~\cite[3.1.11]{Federer1969}, the member `space` of the sealed module `ContinuousMultilinear`,
+for the Euclidean norms. The differentials $\uD^j f(x)$ of maps $f : \R^m \to \R^l$ belong to
+this space.
+
+> Local Notation ev j := (@ContinuousMultilinear.evaluation R j (E m) (E l) (N m) (N l) (hN m) (hN l)).
+The abbreviation `ev j` stands for the evaluation map of `Z j`: for $u \in (\R^m)^j$ it gives
+the linear map $[ z \mapsto z(u_1, \ldots, u_j) ]$ of `Z j` into~$\R^l$.
+
+> Local Notation ZN j := (@ContinuousMultilinear.norm R j (E m) (E l) (N m) (N l) (hN m) (hN l)).
+The abbreviation `ZN j` stands for the norm of `Z j`, the norm $\|\cdot\|$ of $j$~linear maps
+of~\cite[1.10.5]{Federer1969}.
+
+> Variables (T : projection_grassmann R n m) (p : Hom (E n) (E m)) (q : Hom (E n) (E l)).
+The variable~$T$ is a~member of $\pgrass{n}{m}$, the orthogonal projection onto an~$m$~dimensional
+plane; $p \in \Hom(\R^n,\R^m)$ and $q \in \Hom(\R^n,\R^l)$ are linear maps.
+
+> Hypothesis dim : (m <= n)%N.
+The hypothesis `dim` states that $m \le n$.
+
+> Variables (A : set (X n)) (a : X n) (v : nat -> E m -> E l) (r M : R).
+The set~$A$ is a~subset of~$\R^n$, $a$ is a~point of~$\R^n$, $v$ is a~sequence of maps $v_b :
+\R^m \to \R^l$, the comparison maps, and $r$ and~$M$ are real numbers.
+
+> Variable D : nat -> forall j, E m -> Z j.
+The variable~$D$ gives, for every index~$b$ and every order~$j$, a~map of~$\R^m$ into `Z j`; the
+hypotheses below make $D_b^j$ the differential $\uD^j v_b$.
+
+> Local Notation s b := (((2:R)^-1)^+b*r).
+The abbreviation `s b` stands for the radius $s_b = 2^{-b} r$.
+
+> Local Notation U b := (@metric_open_ball R (X m) (0:X m) (2*s b)).
+The abbreviation `U b` stands for the open ball $\oball{0}{2 s_b}$ of~$\R^m$, given by
+`metric_open_ball`.
+
+> Local Notation cut t := (A `&` @metric_closed_ball R (X n) a t).
+The abbreviation `cut t` stands for $A \cap \cball{a}{t}$, the closed ball given by
+`metric_closed_ball`.
+
+> Local Notation centre := (fun z : X n => (z-a : X n)).
+The abbreviation `centre` stands for the translation $[ z \mapsto z - a ]$ of~$\R^n$.
+
+> Local Notation err g := (fun z : X n => N l (q z-g (p z))).
+The abbreviation `err g` stands for the function $[ z \mapsto |q(z) - g(p(z))| ]$ on~$\R^n$, the
+vertical distance of~$z$ from the graph of $g : \R^m \to \R^l$.
+
+> Local Notation exponent := (m+2*k.+1)%N.
+The abbreviation `exponent` stands for $m + 2(k+1)$; the term \rc{k.+1} is $k + 1$.
+
+> Local Notation j := (euclidean_rectangular_adjoint p).
+The abbreviation `j` stands for the adjoint $p^* \in \Hom(\R^m,\R^n)$ of~$p$, given by
+`euclidean_rectangular_adjoint`.
+
+> Local Notation i := (euclidean_rectangular_adjoint q).
+The abbreviation `i` stands for the adjoint $q^* \in \Hom(\R^l,\R^n)$ of~$q$.
+
+> Local Notation graph P := ((fun x : X m => (a+j x+i (P x) : X n)) @` setT).
+The abbreviation `graph P` stands for the set $\{ a + p^*(x) + q^*(P(x)) : x \in \R^m \}$, the
+graph of $P : \R^m \to \R^l$ placed at~$a$.
+
+> Local Notation square h := (real_total_integrand (fun z => (h z)^+2)).
+The abbreviation `square h` stands for the integrand $[ z \mapsto h(z)^2 ]$, by
+`real_total_integrand`.
+
+> Local Notation half_ball := (@metric_open_ball R (X m) (0:X m) (1/2)).
+The abbreviation `half_ball` stands for the open ball $\oball{0}{1/2}$ of~$\R^m$.
+
+> Local Notation Leb := (@euclidean_lebesgue_measure R m).
+The abbreviation `Leb` stands for the Lebesgue measure~$\LM^m$ over~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation top := ((m+k.+1+k).+1)%N.
+The abbreviation `top` stands for the order $m + (k+1) + k + 1 = m + 2(k+1)$.
+
+> Local Notation scaled_map b x := ((s b)^-1 *: (v b.+1 (s b*:x)-v b (s b*:x))).
+The abbreviation `scaled_map b x` stands for $w_b(x) = s_b^{-1} ( v_{b+1}(s_b x) - v_b(s_b x) )$,
+the rescaled difference of two consecutive comparison maps.
+
+> Variable Dw : nat -> forall j, E m -> Z j.
+The variable `Dw` gives, for every index~$b$ and every order~$j$, a~map of~$\R^m$ into `Z j`; the
+hypotheses below make $\mathrm{Dw}_b^j$ the differential $\uD^j w_b$.
+
+
+@@ MK2.ComparisonDyadicIntegralAtPoint :: mk2_10_16_a_of_integral_bounds
+> Theorem mk2_10_16_a_of_integral_bounds :
+Lemma~\cite[10.16(a)]{Kolasinski2026hor} in the variant with~10.16(4) in place of~10.16(2), with
+$d = m$, $\adim = n = m + l$ and $s_i = 2^{-i} r$. The hypotheses on the set~$A$ are local:
+measurability, finite measure near~$a$ and finite upper density at~$a$ replace the hypotheses on
+$A \subseteq U$ of the manuscript, and the condition $m < n$ is not assumed.
+
+> (0 < m)%N ->
+The dimension satisfies $m \ge 1$.
+
+> (0 < k)%N ->
+The order satisfies $k \ge 1$.
+
+> 0 < r <= 1 ->
+The radius satisfies $0 < r \le 1$.
+
+> 0 <= M ->
+The constant satisfies $M \ge 0$.
+
+> mk2_8_2_projections T p q ->
+The maps $p$ and~$q$ are orthogonal projections, $p \in \orthproj{n}{m}$ and $q \in
+\orthproj{n}{l}$, with $\im p^* = T = \ker q$, by `mk2_8_2_projections`.
+
+> measure_measurable H A ->
+The set~$A$ is $\HM^m$~measurable.
+
+> (H (cut r) < +oo)%E ->
+The measure $\HM^m ( A \cap \cball{a}{r} )$ is finite.
+
+> (upper_metric_density m (measure_restrict H A) a < +oo)%E ->
+The upper density satisfies $\density^{*m}(\HM^m \restrict A, a) < \infty$, by
+`upper_metric_density`.
+
+> (exists P1, @santilli_3_8_candidate R n m T dim A a 1 0 P1) ->
+The set~$A$ is approximately differentiable of order~$(1,0)$ at~$a$ with tangent plane~$T$: some
+polynomial~$P_1$ satisfies `santilli_3_8_candidate` for $k = 1$ and $\alpha = 0$.
+
+> (forall b, exists w : R,
+> is_measure_subset_integral H (cut (s b)) (square (fun z => err (v b) (centre z))) w%:E /\ w <= M*(s b)^+exponent) ->
+Condition~10.16(1): for every $b \in \nat$ the integral $w = \textint{A \cap \cball{a}{s_b}}{}
+|q(z-a) - v_b(p(z-a))|^2 \ud \HM^m z$ exists, by `is_measure_subset_integral`, and $w \le M
+s_b^{m + 2(k+1)}$.
+
+> (forall b j, (j <= k.+1)%N -> forall x, U b x ->
+> has_norm_higher_differential (N m) (fun d => ev d) (fun d => ZN d) (U b) (v b) j x (D b j x)) ->
+For every $b$, $j \le k + 1$ and $x \in \oball{0}{2 s_b}$, the value $D_b^j(x)$ is $\uD^j v_b(x)$,
+by `has_norm_higher_differential`.
+
+> (forall b, norm_class_zero (N m) (ZN k.+1) (U b) (D b k.+1)) ->
+For every~$b$ the map $D_b^{k+1}$ is continuous on $\oball{0}{2 s_b}$, by `norm_class_zero`; thus
+$v_b$ is of class~$k+1$ there.
+
+> (forall b j, (j <= top)%N -> forall x, half_ball x ->
+> has_norm_higher_differential (N m) (fun d => ev d) (fun d => ZN d)
+> half_ball (fun y => scaled_map b y) j x (Dw b j x)) ->
+For every $b$, $j \le m + 2(k+1)$ and $x \in \oball{0}{1/2}$, the value $\mathrm{Dw}_b^j(x)$ is
+$\uD^j w_b(x)$, the differential of the restriction of~$w_b$ to $\oball{0}{1/2}$.
+
+> (forall b, norm_class_zero (N m) (ZN top) half_ball (Dw b top)) ->
+For every~$b$ the map $\mathrm{Dw}_b^{m + 2(k+1)}$ is continuous on $\oball{0}{1/2}$; thus $w_b$ is
+of class $m + 2(k+1)$ on $\oball{0}{1/2}$. The manuscript requires this class on $\oball{0}{1}$.
+
+> (forall b, exists L : R,
+> is_measure_subset_integral Leb half_ball (real_total_integrand (fun x => N l (scaled_map b x))) L%:E /\
+> L <= M*(s b)^+(2*k.+1)) ->
+For every~$b$ the integral $\textint{\oball{0}{1/2}}{} |w_b| \ud \LM^m$ exists and is at most $M
+s_b^{2(k+1)}$; this is the first inequality of~10.16(4).
+
+> (forall b x, half_ball x -> ZN top (Dw b top x) <= M) ->
+For every~$b$ and $x \in \oball{0}{1/2}$, $\| \uD^{m + 2(k+1)} w_b(x) \| \le M$; this is the second
+inequality of~10.16(4).
+
+> exists (P : PolynomialFunction (E m) (E l)) (distance : X n -> R),
+> (polynomial_degree P <= k)%N /\ P 0 = 0 /\ has_norm_differential (N m) (N l) setT P 0 0 /\
+> is_metric_set_distance (graph P) distance /\
+> (positive_radius_upper_limit (fun rho : R => (rho^-exponent)%:E *
+> measure_subset_upper_integral H (cut rho) (square distance)) < +oo)%E /\
+> forall alpha, 0 < alpha < 1 ->
+The conclusion: there exist a~polynomial function $P : \R^m \to \R^l$ (`PolynomialFunction`) of
+degree at most~$k$ with $P(0) = 0$ and $\uD P(0) = 0$, and the distance function $[ z \mapsto
+\dist(z,N) ]$ to $N = \{ a + p^*(x) + q^*(P(x)) : x \in \R^m \}$ (`is_metric_set_distance`), such
+that
+\begin{displaymath}
+    \limsup_{\rho \to 0+} \rho^{-m-2(k+1)} \textint{A \cap \cball{a}{\rho}}{*} \dist(z,N)^2 \ud
+    \HM^m z < \infty \,,
+\end{displaymath}
+as in~10.16(3), with the upper integral `measure_subset_upper_integral`; moreover, for every $0 <
+\alpha < 1$,
+
+> exists F, @santilli_3_8_candidate R n m T dim A a k alpha F.
+the set~$A$ is approximately differentiable of order~$(k,\alpha)$ at~$a$ with tangent plane~$T$:
+some polynomial~$F$ of~$T$ into~$T^\perp$ satisfies `santilli_3_8_candidate`.
+
+@@ MK2.ComparisonHolderChartUnion :: mk2_10_8_join_chart_covers
+> Theorem mk2_10_8_join_chart_covers :
+A~step of the proof of~\cite[10.8]{Kolasinski2026hor}: countable covers of countably many pieces
+of~$A$ give one of~$A$.
+
+> measure_almost_included H A (\bigcup_a F a) ->
+If $\HM^k ( A \without \bigcup \{ F_a : a \in J \} ) = 0$
+
+> (forall a, @mk2_has_countable_manifold_cover R n k chart_class (F a)) ->
+and, for every $a \in J$, $\HM^k$ almost all of~$F_a$ is covered by countably many members of
+`chart_class`, by `mk2_has_countable_manifold_cover`,
+
+> @mk2_has_countable_manifold_cover R n k chart_class A.
+then $\HM^k$ almost all of~$A$ is covered by countably many members of `chart_class`.
+
+@@ MK2.ComparisonHolderChartUnion :: mk2_10_8_chart_cover_carries_measure
+> Theorem mk2_10_8_chart_cover_carries_measure
+A~step of the proofs of~\cite[10.8, 10.16(b)]{Kolasinski2026hor}: a~countable cover of~$A$
+carries every measure absolutely continuous with respect to $\HM^k \restrict A$, as in the last
+sentence of~10.16(b), with a~set~$S$ in place of $\spt \mu$.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^n$,
+
+> (S : set X) :
+and $S$ is a~subset of~$\R^n$.
+
+> @mk2_has_countable_manifold_cover R n k chart_class A ->
+If $\HM^k$ almost all of~$A$ is covered by countably many members of `chart_class`,
+
+> is_absolutely_continuous_measure mu (measure_restrict H A) ->
+if $\mu$ is absolutely continuous with respect to $\HM^k \restrict A$, that is, $\mu(B) = 0$
+whenever $(\HM^k \restrict A)(B) = 0$, by `is_absolutely_continuous_measure`,
+
+> H (S `\` A) = 0%E ->
+and if $\HM^k(S \without A) = 0$,
+
+> exists C : set (set X), countable C /\ (forall B, C B -> chart_class B) /\
+> measure_almost_included H A (\bigcup_(B in C) B) /\
+> measure_almost_included H S (\bigcup_(B in C) B) /\
+> measure_almost_everywhere mu (\bigcup_(B in C) B).
+then there is a~countable family~$C$ of members of `chart_class` with
+\begin{displaymath}
+    \HM^k \bigl( A \without \tbcup C \bigr) = 0 \,, \quad
+    \HM^k \bigl( S \without \tbcup C \bigr) = 0 \,, \quad
+    \mu \bigl( \R^n \without \tbcup C \bigr) = 0 \,.
+\end{displaymath}
+
+@@ MK2.ComparisonManuscriptStatements :: mk2_10_12_approximate_differentiability_from_set
+> Definition mk2_10_12_approximate_differentiability_from_set :=
+> @mk2_10_11_approximate_differentiability_from_set.
+Lemma~\cite[10.12]{Kolasinski2026hor} is the declaration
+`mk2_10_11_approximate_differentiability_from_set` of~\ref{@mk2_10_11_approximate_differentiability_from_set@};
+the definition gives it the name of the current numbering of the manuscript.
+
+@@ MK2.ComparisonManuscriptStatements :: mk2_10_16_a_of_differentials
+> Definition mk2_10_16_a_of_differentials := @mk2_10_13_comparison_dyadic_at_point.
+Lemma~\cite[10.16(a)]{Kolasinski2026hor}, with the hypothesis~10.16(2) on the differences of the
+comparison maps, is the declaration `mk2_10_13_comparison_dyadic_at_point`
+of~\ref{@mk2_10_13_comparison_dyadic_at_point@}, named after an~earlier numbering.
+
+@@ MK2.ComparisonManuscriptStatements :: mk2_10_16_b
+> Definition mk2_10_16_b := @mk2_10_13_2.
+Lemma~\cite[10.16(b)]{Kolasinski2026hor}, first sentence, is the declaration `mk2_10_13_2`
+of~\ref{@mk2_10_13_2@}, named after an~earlier numbering.
+
+@@ MK2.ComparisonManuscriptStatements :: mk2_10_16_b_measure
+> Definition mk2_10_16_b_measure := @mk2_10_13_2_measure.
+Lemma~\cite[10.16(b)]{Kolasinski2026hor}, second sentence, is the declaration
+`mk2_10_13_2_measure` of~\ref{@mk2_10_13_2_measure@}, named after an~earlier numbering.
+
+@@ MK2.DecayCarrierApproximation :: mk2_10_7_density_carrier_santilli_models
+> Theorem mk2_10_7_density_carrier_santilli_models k
+Lemma~\cite[10.7]{Kolasinski2026hor}, with $d = m$ and $\adim = n = m + l$: the set~$A$ is
+approximately differentiable of order~$(k,\alpha)$ at $\|V\|$~almost every point of~$A$. The
+Rocq statement asserts the existence of some $m$~dimensional tangent plane; the identification
+$\ap \Tan(A,a) = \Tan^m(\|V\|,a)$ of the manuscript is not part of it.
+
+> (alpha : R) :
+The number $\alpha$ is real; the order~$k$ is a~natural number.
+
+> (2 <= m)%N ->
+The dimension satisfies $m \ge 2$, as in~\cite[9.2(1)]{Kolasinski2026hor}; the case $m = 1$ is
+treated separately in the proof of~10.8.
+
+> (0 < l)%N ->
+The codimension satisfies $l > 0$, that is, $m < n$.
+
+> (0 < k)%N ->
+The order satisfies $k \ge 1$.
+
+> 0 < alpha < 1 ->
+The exponent satisfies $0 < \alpha < 1$.
+
+> open U ->
+The set~$U$ is open.
+
+> is_local_integral_varifold V ->
+The function~$V$ is an~integral varifold, $V \in \IVar{m}(U)$.
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+The varifold~$V$ is stationary: $\|\delta V\|(U) = 0$.
+
+> measure_almost_everywhere_on mu A [set z | @santilli_3_8_at_dimension R n m k alpha A z].
+The conclusion: $\|V\| ( A \without P ) = 0$, by `measure_almost_everywhere_on`, where $P$ is the
+set of the points~$z$ at which $A$ is approximately differentiable of order~$(k,\alpha)$ with
+a~tangent plane of dimension~$m$, by `santilli_3_8_at_dimension`.
+
+@@ MK2.DecayComparisonRawSlope :: mk2_10_7_comparison_raw_slope
+> Theorem mk2_10_7_comparison_raw_slope :
+A~step of the proof of~\cite[10.7]{Kolasinski2026hor}: a~bound on the differential of
+a~comparison map gives a~Lipschitz bound on a~smaller ball.
+
+> 0 < s ->
+If $s > 0$,
+
+> 0 <= L ->
+if $L \ge 0$,
+
+> norm_class_all_orders GX GY U u ->
+if $u$ is of class~$\infty$ on~$U$, by `norm_class_all_orders`,
+
+> (forall x, K (4*s) x -> @euclidean_operator_norm R m l (D x) <= L) ->
+and if $\|\uD u(x)\| \le L$ for $x \in \cball{0}{4s}$, where `euclidean_operator_norm` gives the
+operator norm of $\Hom(\R^m,\R^l)$,
+
+> forall x y, NX x < 3*s/2 ->
+then for all $x$ and~$y$ with $|x| < 3s/2$
+
+> NX y < 3*s/2 ->
+and $|y| < 3s/2$
+
+> NY (u x-u y) <= L*NX (x-y).
+there holds $|u(x) - u(y)| \le L |x - y|$.
+
+@@ ctx MK2.DecayJetCentered :: 1
+> Section DecayJetCentered.
+The section~\rc{DecayJetCentered} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (k l Q J : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and $k$, $l$, $Q$
+and~$J$ are natural numbers: $k + 1$ is the dimension, $l$ the codimension, $Q$ the density and
+$J$ the order of the jets.
+
+> Local Notation m := (k.+1).
+The abbreviation `m` stands for $k + 1$, a~positive dimension.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation X d := (inner_metric_space (IP d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation E d := (R_n R d).
+The abbreviation `E d` stands for the vector space~$\R^d$, given by `R_n`.
+
+> Local Notation N d := (inner_norm (IP d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation GN d := (inner_norm_real_norm (IP d)).
+The abbreviation `GN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation GA := (projection_grassmann R n m).
+The abbreviation `GA` stands for $\pgrass{n}{m}$, the orthogonal projections of~$\R^n$ of
+rank~$m$, given by `projection_grassmann`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for $\R^n \times \pgrass{n}{m}$, the space over which
+$m$~dimensional varifolds in~$\R^n$ are measures, by `grassmann_bundle`.
+
+> Local Notation domain t := ([set x : X m | N m (x-0) < t]).
+The abbreviation `domain t` stands for the open ball $\oball{0}{t}$ of~$\R^m$.
+
+> Local Notation Bm t := (@metric_closed_ball R (X m) (0%R:X m) t).
+The abbreviation `Bm t` stands for the closed ball $\cball{0}{t}$ of~$\R^m$.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,T) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation Loc U := (@metric_subset R GB (pi @^-1` U)).
+The abbreviation `Loc U` stands for the preimage of~$U$ under `pi`, the points of `GB` whose
+first component belongs to~$U$, regarded as a~type by `metric_subset`.
+
+> Local Notation B t := (@metric_closed_ball R (X n) (0%R:X n) t).
+The abbreviation `B t` stands for the closed ball $\cball{0}{t}$ of~$\R^n$.
+
+> Variables (U : set (X n)) (V : set (Loc U) -> \bar R) (T : GA).
+The set~$U$ is a~subset of~$\R^n$, the function~$V$ assigns an~extended real number to every
+subset of $U \times \pgrass{n}{m}$, and $T \in \pgrass{n}{m}$.
+
+> Variables (p : Hom (E n) (E m)) (q : Hom (E n) (E l)).
+The maps $p \in \Hom(\R^n,\R^m)$ and $q \in \Hom(\R^n,\R^l)$ are linear.
+
+> Local Notation mu := (local_varifold_weight V).
+The abbreviation `mu` stands for the weight~$\|V\|$ of~$V$, a~measure over~$\R^n$, given by
+`local_varifold_weight`.
+
+> Local Notation tilt A := (mk2_squared_tilt T (allard_local_to_ambient V) A).
+The abbreviation `tilt A` stands for the tilt measure $\textint{A \times \pgrass{n}{m}}{} \|S -
+T\|^2 \ud V(z,S)$ of the set~$A$ relative to~$T$, given by `mk2_squared_tilt`; here
+`allard_local_to_ambient V` is~$V$ as a~measure over $\R^n \times \pgrass{n}{m}$.
+
+> Local Notation Theta := ([set x : X n | partial_function_graph (metric_density m mu) x (Q%:R:R)%:E]).
+The abbreviation `Theta` stands for the set $\{ x : \density^m(\|V\|,x) = Q \}$; the density is
+the partial function `metric_density`, and \rc{(Q\%:R : R)\%:E} is~$Q$ as an~extended real number.
+
+> Local Notation i := (euclidean_rectangular_adjoint q).
+The abbreviation `i` stands for the adjoint $q^* \in \Hom(\R^l,\R^n)$ of~$q$.
+
+> Local Notation j := (euclidean_rectangular_adjoint p).
+The abbreviation `j` stands for the adjoint $p^* \in \Hom(\R^m,\R^n)$ of~$p$, given by
+`euclidean_rectangular_adjoint`.
+
+> Local Notation graph f := ((fun x : X m => (j x+i (f x) : X n)) @` setT).
+The abbreviation `graph f` stands for the set $\{ p^*(x) + q^*(f(x)) : x \in \R^m \}$, the graph
+of $f : \R^m \to \R^l$ over~$T$.
+
+> Local Notation beta s f := (@mk2_9_8_beta R m l U T (0%R:X n) s V (graph f)).
+The abbreviation `beta s f` stands for the height $\beta(M,T,0,s)$ of~$V$ relative to the graph
+$M$ of~$f$ of~\cite[9.8]{Kolasinski2026hor}, an~extended real number given by `mk2_9_8_beta`.
+
+> Local Notation zeta b := (@mk2_9_25_decay_supremum R b).
+The abbreviation `zeta b` stands for the function $\zeta$ of~\cite[9.25]{Kolasinski2026hor} built
+from a~function~$b$: $\zeta(s) = \sup \{ b(\rho) : 0 < \rho \le s \}$, by
+`mk2_9_25_decay_supremum`.
+
+> Local Notation Z h := (@ContinuousMultilinear.space R h (E m) (E l) (N m) (N l) (GN m) (GN l)).
+The abbreviation `Z h` stands for the space of continuous $h$~linear maps of~$\R^m$ into~$\R^l$
+of~\cite[3.1.11]{Federer1969}, the member `space` of `ContinuousMultilinear`.
+
+> Local Notation ZN h := (@ContinuousMultilinear.norm R h (E m) (E l) (N m) (N l) (GN m) (GN l)).
+The abbreviation `ZN h` stands for the norm of `Z h`.
+
+> Local Notation ev h := (@ContinuousMultilinear.evaluation R h (E m) (E l) (N m) (N l) (GN m) (GN l)).
+The abbreviation `ev h` stands for the evaluation map of `Z h`.
+
+> Local Notation jet v s h := (@regularity_jet R m (E l) _ (IP l) (domain (32*s)) (v (32*s)) h).
+The abbreviation `jet v s h` stands for the differential $\uD^h v_{32 s}$ of the map $v_{32s}$
+on $\oball{0}{32 s}$, given by `regularity_jet`. Thus the comparison map~$v_s$
+of~\cite[10.5]{Kolasinski2026hor} is the member $v_{32 s}$ of the family~$v$ here.
+
+> Local Notation scale h := ((2:R)^+h).
+The abbreviation `scale h` stands for~$2^h$.
+
+
+@@ MK2.DecayJetCentered :: mk2_10_5_with_comparison_geometry
+> Theorem mk2_10_5_with_comparison_geometry
+Lemma~\cite[10.5]{Kolasinski2026hor} at a~point, moved to~$0$, at which the conditions on good
+points of~\cite[9.2, 9.6]{Kolasinski2026hor} hold, together with the properties of the
+comparison graphs from the proof of~9.25 that the later use requires. The map $v_s$ of the
+manuscript is $v_{32 s}$ here (`jet`), and the constants $r_0$, $r_1$, $\Gamma$ are produced by the
+statement.
+
+> (contraction D : R) :
+The numbers~$\kappa$ (\rc{contraction}) and~$D$ are real.
+
+> (2 <= m)%N ->
+The dimension satisfies $m \ge 2$, as in~\cite[9.2(1)]{Kolasinski2026hor}.
+
+> (0 < l)%N ->
+The codimension satisfies $l > 0$.
+
+> (0 < Q)%N ->
+The density satisfies $Q \ge 1$.
+
+> (2 <= J)%N ->
+The order of the jets satisfies $J \ge 2$.
+
+> 0 < contraction < 1 ->
+The contraction factor satisfies $0 < \kappa < 1$.
+
+> 0 < D ->
+The radius satisfies $D > 0$,
+
+> B D `<=` U ->
+and $\cball{0}{D} \subseteq U$.
+
+> open U ->
+The set~$U$ is open.
+
+> is_local_integral_varifold V ->
+The function~$V$ is an~integral varifold, $V \in \IVar{m}(U)$.
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+The varifold~$V$ is stationary: $\|\delta V\|(U) = 0$.
+
+> mk2_8_2_projections T p q ->
+The maps $p$ and~$q$ are orthogonal projections with $\im p^* = T = \ker q$, by
+`mk2_8_2_projections`.
+
+> Theta 0 ->
+The density at the origin is $\density^m(\|V\|,0) = Q$.
+
+> (forall v, measure_approximate_tangent_cone (GN n) mu m (0:X n) v ->
+> (set_val T : Hom (E n) (E n)) v=v) ->
+Every $(\|V\|,m)$~approximate tangent vector~$v$ at~$0$, a~member of $\Tan^m(\|V\|,0)$ given by
+`measure_approximate_tangent_cone`, satisfies $T(v) = v$; that is, $\Tan^m(\|V\|,0) \subseteq \im
+T$.
+
+> positive_radius_upper_limit (fun s => (tilt (B s)/(s^+m)%:E)%E) = 0%E ->
+The tilt excess decays: $\limsup_{s \to 0+} s^{-m} \textint{\cball{0}{s} \times \pgrass{n}{m}}{}
+\|S - T\|^2 \ud V(z,S) = 0$.
+
+> (forall e, 0 < e -> exists d, 0 < d /\ forall s, 0 < s < d -> (mu (B s `\` Theta) <= (e*s^+m)%:E)%E) ->
+For every $\varepsilon > 0$ there is $\delta > 0$ with $\|V\| ( \cball{0}{s} \without \Theta ) \le
+\varepsilon s^m$ whenever $0 < s < \delta$.
+
+> exists (r r0 r1 Gamma : R) (f v : R -> X m -> X l) (chi : X m -> R^o),
+> let b s := fine (beta s (f s)) in
+> let alpha := mk2_10_3_decay_exponent contraction in
+> 0 < r0 /\ r = Num.min 1 (r0/scale 20%N) /\ 0 < r <= 1 /\
+> 0 < r1 <= Num.min (r0/scale 18%N) (r/scale 10%N) /\ 1 <= Gamma /\
+> (forall s, f s = @mk2_9_11_comparison_cutoff R m l s chi (v (32*s))) /\
+> (forall s, 0 < s < r ->
+> norm_class_all_orders (GN m) (GN l) setT (f s) /\
+> @is_euclidean_smooth_submanifold R n m (graph (f s)) /\
+> beta s (f s) \is a fin_num /\
+> norm_class_all_orders (GN m) (GN l) (domain (32*s)) (v (32*s))) /\
+> (exists H, 0 <= H /\ forall s, 0 < s < r -> 0 <= zeta b s <= H*real_power s alpha) /\
+> (exists Lambda, 0 <= Lambda /\ forall s, 0 < s < r ->
+> @mk2_9_13_comparison_geometry R m l T p s (v (32*s)) (f s) (graph (f s)) /\
+> b s <= zeta b s /\
+> forall x y, N m x < 3*s/2 -> N m y < 3*s/2 ->
+> N l (v (32*s) x-v (32*s) y) <= Lambda*N m (x-y)) /\
+> (forall s t h x, 0 < s < r1 -> s <= t <= 2*s -> (h <= J)%N -> Bm (s/2) x ->
+> ZN h (jet v s h x-jet v t h x) <= Gamma*real_power s (1-h%:R)*zeta b (scale 10%N*s)) /\
+> (J%:R <= alpha ->
+> (extended_real_sup [set y : \bar R | exists (s : R) (h : nat) (x : X m), (0 < s < r1)%R /\ (h <= J)%N /\
+> Bm (s/2)%R x /\ y=(ZN h (jet v s h x))%:E] < +oo)%E /\
+> exists (L : forall h, Z h) (P : PolynomialFunction (E m) (E l)),
+> (polynomial_degree P <= J)%N /\
+> (forall x, P x = norm_taylor_value (fun h => ev h) (fun h (_ : E m) => L h) 0 x J) /\
+> forall h, (h <= J)%N ->
+> has_norm_higher_differential (N m) (fun j => ev j) (fun j => ZN j) setT P h 0 (L h) /\
+> (forall s, 0 < s < r1 -> ZN h (jet v s h 0-L h) <= Gamma*real_power s (1+alpha-h%:R)) /\
+> forall e, 0 < e -> exists d, 0 < d /\ forall s, 0 < s < d -> ZN h (jet v s h 0-L h) < e).
+The conclusion provides numbers $r$, $r_0$, $r_1$, $\Gamma$, families $f$ and~$v$ of maps of~$\R^m$
+into~$\R^l$ indexed by the radius, and a~cutoff function~$\chi$ on~$\R^m$, the function
+of~\cite[9.2]{Kolasinski2026hor}. With $b(s) = \beta(\mathrm{graph} f_s,T,0,s)$, read as a~real
+number by `fine`, and $\alpha = \alpha_\kappa = \frac{1}{20} \log_2(1/\kappa)$ of~10.3
+(`mk2_10_3_decay_exponent`), they satisfy:
+\begin{itemize}
+\item $r_0 > 0$, $r = \min \{ 1, 2^{-20} r_0 \}$, $0 < r \le 1$, $0 < r_1 \le \min \{ 2^{-18} r_0,
+  2^{-10} r \}$ and $\Gamma \ge 1$;
+\item $f_s$ is the cutoff $[ x \mapsto \chi(s^{-1} x) v_{32 s}(x) ]$ of $v_{32 s}$ on $\oball{0}{32
+  s}$, extended by~$0$, by `mk2_9_11_comparison_cutoff`;
+\item for $0 < s < r$, the map $f_s$ is of class~$\infty$, its graph is an~$m$~dimensional
+  submanifold of class~$\infty$, $b(s) < \infty$, and $v_{32 s}$ is of class~$\infty$ on
+  $\oball{0}{32 s}$;
+\item there is $H \ge 0$ with $0 \le \zeta(s) \le H s^{\alpha}$ for $0 < s < r$, as
+  in~10.3(1);
+\item there is $\Lambda \ge 0$ such that, for $0 < s < r$, the conditions
+  `mk2_9_13_comparison_geometry` of~9.13 hold for $f_s$, $v_{32 s}$ and the graph of~$f_s$, $b(s) \le
+  \zeta(s)$, and $|v_{32 s}(x) - v_{32 s}(y)| \le \Lambda |x - y|$ for $|x|, |y| < 3s/2$;
+\item the estimate~10.5(1): $\| \uD^h v_{32s}(x) - \uD^h v_{32t}(x) \| \le \Gamma s^{1-h}
+  \zeta(2^{10} s)$ whenever $0 < s < r_1$, $s \le t \le 2s$, $h \le J$ and $|x| \le s/2$;
+\item if $J \le \alpha$, then the supremum `extended_real_sup` of $\| \uD^h v_{32 s}(x) \|$ over
+  $0 < s < r_1$, $h \le J$ and $|x| \le s/2$ is finite, as in~10.5(2), and there are $L_h \in$
+  `Z h` and a~polynomial function $P : \R^m \to \R^l$ of degree at most~$J$ with $P(x) =
+  \textsum{h=0}{J} (h!)^{-1} L_h(x, \ldots, x)$ (`norm_taylor_value`) such that, for $h \le J$,
+  $\uD^h P(0) = L_h$, $\| \uD^h v_{32 s}(0) - L_h \| \le \Gamma s^{1 + \alpha - h}$ for $0 < s <
+  r_1$, as in~10.5(3), and $\uD^h v_{32 s}(0) \to L_h$ as $s \to 0+$.
+\end{itemize}
+The norms are those of `ZN`, and \rc{h\%:R} is~$h$ as a~real number.
+
+@@ MK2.DecayJetCentered :: mk2_10_5_at_centered_good_point
+> Theorem mk2_10_5_at_centered_good_point
+Lemma~\cite[10.5]{Kolasinski2026hor} at a~good point moved to~$0$, as
+in `mk2_10_5_with_comparison_geometry`, without the clauses on the iterated decay and on the
+comparison geometry.
+
+> (contraction D : R) :
+The numbers~$\kappa$ (\rc{contraction}) and~$D$ are real.
+
+> (2 <= m)%N ->
+The dimension satisfies $m \ge 2$.
+
+> (0 < l)%N ->
+The codimension satisfies $l > 0$.
+
+> (0 < Q)%N ->
+The density satisfies $Q \ge 1$.
+
+> (2 <= J)%N ->
+The order of the jets satisfies $J \ge 2$.
+
+> 0 < contraction < 1 ->
+The contraction factor satisfies $0 < \kappa < 1$.
+
+> 0 < D ->
+The radius satisfies $D > 0$,
+
+> B D `<=` U ->
+and $\cball{0}{D} \subseteq U$.
+
+> open U ->
+The set~$U$ is open.
+
+> is_local_integral_varifold V ->
+The function~$V$ is an~integral varifold, $V \in \IVar{m}(U)$.
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+The varifold~$V$ is stationary: $\|\delta V\|(U) = 0$.
+
+> mk2_8_2_projections T p q ->
+The maps $p$ and~$q$ are orthogonal projections with $\im p^* = T = \ker q$.
+
+> Theta 0 ->
+The density at the origin is $\density^m(\|V\|,0) = Q$.
+
+> (forall v, measure_approximate_tangent_cone (GN n) mu m (0:X n) v ->
+> (set_val T : Hom (E n) (E n)) v=v) ->
+The cone $\Tan^m(\|V\|,0)$ is contained in the image of~$T$.
+
+> positive_radius_upper_limit (fun s => (tilt (B s)/(s^+m)%:E)%E) = 0%E ->
+The tilt excess decays: $\limsup_{s \to 0+} s^{-m} \textint{\cball{0}{s} \times \pgrass{n}{m}}{}
+\|S - T\|^2 \ud V(z,S) = 0$.
+
+> (forall e, 0 < e -> exists d, 0 < d /\ forall s, 0 < s < d -> (mu (B s `\` Theta) <= (e*s^+m)%:E)%E) ->
+For every $\varepsilon > 0$ there is $\delta > 0$ with $\|V\| ( \cball{0}{s} \without \Theta ) \le
+\varepsilon s^m$ whenever $0 < s < \delta$.
+
+> exists (r r0 r1 Gamma : R) (f v : R -> X m -> X l) (chi : X m -> R^o),
+> let b s := fine (beta s (f s)) in
+> let alpha := mk2_10_3_decay_exponent contraction in
+> 0 < r0 /\ r = Num.min 1 (r0/scale 20%N) /\ 0 < r <= 1 /\
+> 0 < r1 <= Num.min (r0/scale 18%N) (r/scale 10%N) /\ 1 <= Gamma /\
+> (forall s, f s = @mk2_9_11_comparison_cutoff R m l s chi (v (32*s))) /\
+> (forall s, 0 < s < r ->
+> norm_class_all_orders (GN m) (GN l) setT (f s) /\
+> @is_euclidean_smooth_submanifold R n m (graph (f s)) /\
+> beta s (f s) \is a fin_num /\
+> norm_class_all_orders (GN m) (GN l) (domain (32*s)) (v (32*s))) /\
+> (forall s t h x, 0 < s < r1 -> s <= t <= 2*s -> (h <= J)%N -> Bm (s/2) x ->
+> ZN h (jet v s h x-jet v t h x) <= Gamma*real_power s (1-h%:R)*zeta b (scale 10%N*s)) /\
+> (J%:R <= alpha ->
+> (extended_real_sup [set y : \bar R | exists (s : R) (h : nat) (x : X m), (0 < s < r1)%R /\ (h <= J)%N /\
+> Bm (s/2)%R x /\ y=(ZN h (jet v s h x))%:E] < +oo)%E /\
+> exists (L : forall h, Z h) (P : PolynomialFunction (E m) (E l)),
+> (polynomial_degree P <= J)%N /\
+> (forall x, P x = norm_taylor_value (fun h => ev h) (fun h (_ : E m) => L h) 0 x J) /\
+> forall h, (h <= J)%N ->
+> has_norm_higher_differential (N m) (fun j => ev j) (fun j => ZN j) setT P h 0 (L h) /\
+> (forall s, 0 < s < r1 -> ZN h (jet v s h 0-L h) <= Gamma*real_power s (1+alpha-h%:R)) /\
+> forall e, 0 < e -> exists d, 0 < d /\ forall s, 0 < s < d -> ZN h (jet v s h 0-L h) < e).
+The conclusion is that of `mk2_10_5_with_comparison_geometry` without the bound $\zeta(s)
+\le H s^\alpha$ and without the clause on~$\Lambda$: the constants $r_0$, $r$, $r_1$, $\Gamma$, the
+cutoffs $f_s$ of $v_{32s}$ with their regularity, the estimate~10.5(1) for the differences of the
+jets, and, if $J \le \alpha$, the bound~10.5(2), the polynomial~$P$ with $\uD^h P(0) = L_h$, the
+rate~10.5(3) and the convergence $\uD^h v_{32 s}(0) \to L_h$.
+
+@@ MK2.DecayJetGradientLipschitz :: mk2_10_5_hilbert_gradient_class
+> Lemma mk2_10_5_hilbert_gradient_class j :
+A~step of the proof of~\cite[10.5]{Kolasinski2026hor}: for every natural number~$j$,
+
+> norm_class GX GY U v j.+1 ->
+if $v$ is of class $j + 1$ on~$U$, by `norm_class`,
+
+> norm_class GX (inner_norm_real_norm (@euclidean_hom_inner_productP R m l)) U D j.
+then $\uD v$ is of class~$j$ on~$U$ as a~map into $\Hom(\R^m,\R^l)$ with the norm of the inner
+product of~\cite[1.7.9]{Federer1969}, `euclidean_hom_inner_productP`.
+
+@@ MK2.DecayJetJointRemainder :: mk2_10_5_average_of_jointly_smooth_differential
+> Theorem mk2_10_5_average_of_jointly_smooth_differential :
+A~step of the proof of~\cite[10.5]{Kolasinski2026hor}: differentiation under the integral sign
+for an~average of translates of a~map of class~$1$.
+
+> is_measure mu ->
+If $\mu$ is a~measure
+
+> mu setT=(1:R)%:E ->
+with $\mu(T) = 1$,
+
+> U x ->
+if $x \in U$
+
+> norm_domain_interior NX U x ->
+is an~interior point of~$U$,
+
+> 0 <= C ->
+if $C \ge 0$,
+
+> norm_class hNZ hNY A p 1%N ->
+if $p$ is of class~$1$ on~$A$,
+
+> compact S ->
+if $S$ is compact
+
+> (S : set Z) `<=` A ->
+and $S \subseteq A$,
+
+> (forall h, NZ (J h)=NX h) ->
+if $|J(h)| = |h|$ for $h \in X$,
+
+> measure_almost_everywhere mu [set t | S (centre t) /\ has_norm_differential NZ NY A p (centre t) (L t) /\
+> forall h, DP t h = L t (J h)] ->
+if for $\mu$~almost all~$t$ there hold $\mathrm{centre}(t) \in S$, $L(t) = \uD p(\mathrm{centre}(t))$
+on~$A$, and $\mathrm{DP}(t)(h) = L(t)(J(h))$ for $h \in X$,
+
+> (forall y, U y -> integral (fun t => P y t) (B y)) ->
+if $B(y) = \textint{}{} p(\mathrm{centre}(t) + J(y - x)) \ud \mu(t)$ for $y \in U$,
+
+> (forall h, integral (fun t => DP t h) (DB h)) ->
+if $\mathrm{DB}(h) = \textint{}{} \mathrm{DP}(t)(h) \ud \mu(t)$ for $h \in X$,
+
+> (forall h, measure_almost_everywhere mu [set t | NY (DP t h) <= C*NX h]) ->
+and if, for every $h \in X$, $|\mathrm{DP}(t)(h)| \le C |h|$ for $\mu$~almost all~$t$,
+
+> has_norm_differential NX NY U B x DB.
+then $\mathrm{DB} = \uD B(x)$, the differential of $B$ at~$x$ on~$U$.
+
+@@ MK2.DecayJetSegmentRemainder :: mk2_10_5_hessian_segment_average_differential
+> Theorem mk2_10_5_hessian_segment_average_differential
+A~step of the proof of~\cite[10.5]{Kolasinski2026hor}: differentiation of $B(z) = \textint{0}{1}
+\mathrm{Hess}((1-t) G(z) + t F(z)) \ud \LM^1 t$ at~$x$.
+
+> (C C' : R)
+The numbers $C$ and~$C'$ are real,
+
+> (J : set T)
+$J$ is a~subset of~`T`,
+
+> (D : set W) :
+and $D$ is a~subset of~`W`.
+
+> is_complete_metric_space [the metricType R of T] ->
+If `T` is complete, by `is_complete_metric_space`,
+
+> countable J ->
+and $J$ is countable
+
+> dense J ->
+and dense in~`T`,
+
+> is_complete_metric_space [the metricType R of W] ->
+if `W` is complete,
+
+> countable D ->
+and $D$ is countable
+
+> dense D ->
+and dense in~`W`,
+
+> (forall (L : Hom X Z) h, NZ (L h) <= NH L*NX h) ->
+if $|L(h)| \le \mathrm{NH}(L) |h|$ for $L \in \Hom(X,Z)$ and $h \in X$,
+
+> U x ->
+if $x \in U$,
+
+> 0 <= C' ->
+if $C' \ge 0$,
+
+> has_norm_differential NX NY U F x DF ->
+if $\mathrm{DF} = \uD F(x)$ on~$U$, by `has_norm_differential`,
+
+> has_norm_differential NX NY U G x DG ->
+and $\mathrm{DG} = \uD G(x)$ on~$U$,
+
+> norm_class hNY hNZ A Hess 1%N ->
+if $\mathrm{Hess}$ is of class~$1$ on~$A$,
+
+> compact K ->
+if $K$ is compact
+
+> (K : set Y) `<=` A ->
+and $K \subseteq A$,
+
+> 0 <= C ->
+if $C \ge 0$,
+
+> (forall t, I t -> K (segment t x) /\ has_norm_differential NY NZ A Hess (segment t x) (DH t) /\
+> (forall v, NZ (DH t v) <= C*NY v) /\ NH (DP t) <= C') ->
+if for $t \in I$ the point $(1-t) G(x) + t F(x)$ belongs to~$K$, $\mathrm{DH}(t)$ is the
+differential of $\mathrm{Hess}$ there on~$A$, $|\mathrm{DH}(t)(v)| \le C |v|$ for $v \in Y$, and
+$\mathrm{NH}(\mathrm{DP}(t)) \le C'$,
+
+> is_measure_measurable_function Leb operator_field ->
+if $[ t \mapsto \mathrm{DP}(t) ]$ is $\LM^1$~measurable, by `is_measure_measurable_function`,
+
+> (forall z, U z -> is_measure_vector_integral mu (partial_function_total (fun t : R => (coeff z t : W))) (B z)) ->
+and if $B(z) = \textint{I}{} \mathrm{Hess}((1-t) G(z) + t F(z)) \ud \LM^1 t$ for $z \in U$, by
+`is_measure_vector_integral`,
+
+> exists DB : Hom X Z, is_measure_vector_integral mu operator_field DB /\ NH DB <= C' /\
+> has_norm_differential NX NZ U B x DB.
+then $\mathrm{DB} = \textint{I}{} \mathrm{DP}(t) \ud \LM^1 t$ exists, $\mathrm{NH}(\mathrm{DB}) \le
+C'$, and $\mathrm{DB} = \uD B(x)$ on~$U$.
+
+@@ MK2.DecayJetSmallness :: mk2_10_5_averaged_hessian_scaled_holder
+> Theorem mk2_10_5_averaged_hessian_scaled_holder :
+A~step of the proof of~\cite[10.5]{Kolasinski2026hor}: a~H\"older estimate of exponent~$1/2$ for
+an~average of a~Lipschitz map along segments.
+
+> 0 < s ->
+If $s > 0$,
+
+> 0 <= Lambda ->
+if $\Lambda \ge 0$,
+
+> 0 <= C ->
+if $C \ge 0$,
+
+> 3*(Lambda/8) <= eta ->
+if $3 \Lambda / 8 \le \eta$,
+
+> C*eta <= epsilon ->
+if $C \eta \le \varepsilon$,
+
+> (forall z z', N z <= 1 -> N z' <= 1 -> (op (Hess z-Hess z')%R <= (C*N (z-z'))%:E)%E) ->
+if $\| \mathrm{Hess}(z) - \mathrm{Hess}(z') \| \le C |z - z'|$ whenever $|z| \le 1$ and $|z'| \le 1$,
+
+> (forall x u v, is_measure_subset_integral Leb I (real_total_integrand
+> (fun t => elliptic_form_value (Hess (segment x t)) u v)) (elliptic_form_value (B x) u v)%:E) ->
+and if $B(x)(u,v) = \textint{I}{} \mathrm{Hess}(G(x) + t (F(x) - G(x)))(u,v) \ud \LM^1 t$ for all
+$x$, $u$, $v$, where `elliptic_form_value` evaluates a~symmetric bilinear form at $(u,v)$,
+
+> forall x y, NX x <= 2*s ->
+then for all $x$ and~$y$ with $|x| \le 2s$
+
+> NX y <= 2*s ->
+and $|y| \le 2s$,
+
+> N (F x) <= 1 ->
+with $|F(x)| \le 1$,
+
+> N (F y) <= 1 ->
+$|F(y)| \le 1$,
+
+> N (G x) <= 1 ->
+$|G(x)| \le 1$,
+
+> N (G y) <= 1 ->
+$|G(y)| \le 1$,
+
+> N (F x-F y) <= (Lambda/(32*s))*NX (x-y) ->
+$|F(x) - F(y)| \le \Lambda (32 s)^{-1} |x - y|$
+
+> N (G x-G y) <= (Lambda/(32*s))*NX (x-y) ->
+and $|G(x) - G(y)| \le \Lambda (32 s)^{-1} |x - y|$,
+
+> ((real_power (2*s) (1/2))%:E * op (B x-B y)%R <=
+> (epsilon*real_power (NX (x-y)) (1/2))%:E)%E.
+there holds $(2s)^{1/2} \| B(x) - B(y) \| \le \varepsilon |x - y|^{1/2}$.
+
+@@ ctx MK2.FiniteSupportRectifiability :: 1
+> Section FiniteSupportRectifiability.
+The section~\rc{FiniteSupportRectifiability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation X n := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X n` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB n m := (grassmann_bundle R n m).
+The abbreviation `GB n m` stands for $\R^n \times \pgrass{n}{m}$, the space over which
+$m$~dimensional varifolds in~$\R^n$ are measures, by `grassmann_bundle`.
+
+> Local Notation pi n m := (@grassmann_bundle_point R n m).
+The abbreviation `pi n m` stands for the projection $[ (x,T) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation H n m := (@hausdorff_measure R (X n) m).
+The abbreviation `H n m` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$.
+
+> Local Notation S U V := (measure_support (local_varifold_weight V) `&` U).
+The abbreviation `S U V` stands for $U \cap \spt \|V\|$, where `local_varifold_weight V` is the
+weight~$\|V\|$, a~measure over~$\R^n$, and `measure_support` gives its support.
+
+> Local Notation L n m U := (@metric_subset R (GB n m) (pi n m @^-1` U)).
+The abbreviation `L n m U` stands for the preimage of~$U$ under `pi n m`, the set $U \times
+\pgrass{n}{m}$, regarded as a~type by `metric_subset`.
+
+> Local Notation holder n m k alpha := (fun B => @mk2_is_holder_submanifold R n m B k alpha).
+The abbreviation `holder n m k alpha` stands for the class of $m$~dimensional submanifolds
+of~$\R^n$ of class~$(k,\alpha)$, `mk2_is_holder_submanifold`.
+
+
+
+@@ MK2.FiniteSupportRectifiability :: mk2_support_and_weight_manifold_cover
+> Definition mk2_support_and_weight_manifold_cover n m
+The proposition that countably many members of a~class of submanifolds cover $\HM^m$ almost all
+of $U \cap \spt \|V\|$ and carry~$\|V\|$; the conclusions of~\cite[10.8, 10.14]{Kolasinski2026hor}
+have this form.
+
+> (U : set (X n))
+The set~$U$ is a~subset of~$\R^n$,
+
+> (V : set (L n m U) -> \bar R)
+the function~$V$ assigns an~extended real number to every subset of $U \times \pgrass{n}{m}$,
+
+> (class : set (X n) -> Prop) :=
+and `class` is a~class of subsets of~$\R^n$.
+
+> exists C : set (set (X n)), countable C /\ (forall B, C B -> class B) /\
+> measure_almost_included (H n m) (S U V) (\bigcup_(B in C) B) /\
+> measure_almost_everywhere (local_varifold_weight V) (\bigcup_(B in C) B).
+There exists a~countable family~$C$ of members of the class with $\HM^m ( (U \cap \spt \|V\|)
+\without \bigcup C ) = 0$ and $\|V\| ( \R^n \without \bigcup C ) = 0$.
+
+@@ MK2.FiniteSupportRectifiability :: mk2_10_8_zero_smooth_cover
+> Lemma mk2_10_8_zero_smooth_cover n
+The case $d = 0$ of~\cite[10.8]{Kolasinski2026hor}, with submanifolds of class~$\infty$ and
+without the hypothesis of stationarity.
+
+> (U : set (X n))
+The set~$U$ is a~subset of~$\R^n$,
+
+> (V : set (L n O U) -> \bar R) :
+and $V$ assigns an~extended real number to every subset of $U \times \pgrass{n}{0}$.
+
+> open U ->
+If $U$ is open
+
+> is_local_integral_varifold V ->
+and $V$ is a~$0$~dimensional integral varifold in~$U$,
+
+> @mk2_support_and_weight_manifold_cover n O U V (smooth n O).
+then countably many $0$~dimensional submanifolds of class~$\infty$ cover $\HM^0$ almost all of $U
+\cap \spt \|V\|$ and carry~$\|V\|$, by `mk2_support_and_weight_manifold_cover`.
+
+@@ MK2.FiniteSupportRectifiability :: mk2_10_8_full_smooth_cover
+> Lemma mk2_10_8_full_smooth_cover n
+The case $d = \adim$ of~\cite[10.8]{Kolasinski2026hor}, with submanifolds of class~$\infty$ and
+without the hypothesis of integrality.
+
+> (U : set (X n))
+The set~$U$ is a~subset of~$\R^n$,
+
+> (V : set (L n n U) -> \bar R) :
+and $V$ assigns an~extended real number to every subset of $U \times \pgrass{n}{n}$.
+
+> open U ->
+If $U$ is open,
+
+> allard_local_varifold V ->
+if $V \in \Var{n}(U)$, by `allard_local_varifold`,
+
+> @allard_local_total_first_variation R n n U V U = 0%E ->
+and if $\|\delta V\|(U) = 0$,
+
+> @mk2_support_and_weight_manifold_cover n n U V (smooth n n).
+then countably many $n$~dimensional submanifolds of class~$\infty$ cover $\HM^n$ almost all of $U
+\cap \spt \|V\|$ and carry~$\|V\|$.
+
+@@ MK2.FiniteSupportRectifiability :: mk2_10_8_stationary_integral_finite_rectifiability
+> Theorem mk2_10_8_stationary_integral_finite_rectifiability n m :
+Theorem~\cite[10.8]{Kolasinski2026hor}, with $\adim = n$ and $d = m$. The family that covers the
+support also carries~$\|V\|$, and its members are of class~$(k,\alpha)$; the manuscript asserts
+the second property for class~$k$, which follows.
+
+> (m <= n)%N ->
+The dimensions satisfy $m \le n$.
+
+> forall (U : set (X n)) (V : set (L n m U) -> \bar R),
+> open U ->
+For every subset~$U$ of~$\R^n$ and every~$V$ defined on the subsets of $U \times \pgrass{n}{m}$, if
+$U$ is open,
+
+> is_local_integral_varifold V ->
+if $V \in \IVar{m}(U)$,
+
+> @allard_local_total_first_variation R n m U V U=0%E ->
+and if $\|\delta V\|(U) = 0$,
+
+> forall k (alpha : R), (0 < k)%N ->
+then for every natural number $k \ge 1$
+
+> 0 < alpha < 1 ->
+and every real number $0 < \alpha < 1$,
+
+> @mk2_support_and_weight_manifold_cover n m U V (holder n m k alpha).
+countably many $m$~dimensional submanifolds of class~$(k,\alpha)$ cover $\HM^m$ almost all of $U
+\cap \spt \|V\|$ and carry~$\|V\|$.
+
+@@ MK2.FiniteSupportRectifiability :: mk2_10_8_stationary_integral_countable_finite_class
+> Corollary mk2_10_8_stationary_integral_countable_finite_class n m :
+> (m <= n)%N -> forall (U : set (X n)) (V : set (L n m U) -> \bar R),
+> open U -> is_local_integral_varifold V -> @allard_local_total_first_variation R n m U V U=0%E ->
+> forall k, (0 < k)%N -> exists C : set (set (X n)),
+> countable C /\ (forall B, C B -> @is_euclidean_submanifold R n m k B) /\
+> measure_almost_everywhere (local_varifold_weight V) (\bigcup_(B in C) B).
+The second conclusion of Theorem~\cite[10.8]{Kolasinski2026hor}: if $m \le n$, $U \subseteq \R^n$ is
+open, $V \in \IVar{m}(U)$ and $\|\delta V\|(U) = 0$, then for every $k \ge 1$ there is a~countable
+family~$C$ of $m$~dimensional submanifolds of~$\R^n$ of class~$k$ (`is_euclidean_submanifold`)
+with $\|V\| ( \R^n \without \bigcup C ) = 0$.
+
+@@ MK2.FullDimensionalSupport :: mk2_10_8_full_dimensional_cover_of_locally_constant_weight
+> Theorem mk2_10_8_full_dimensional_cover_of_locally_constant_weight
+A~step of the proof of~\cite[10.8]{Kolasinski2026hor} in the case $d = \adim$: a~measure which
+is locally a~constant multiple of~$\LM^n$ has its support covered by smooth $n$~dimensional
+submanifolds.
+
+> (U : set X)
+The set~$U$ is a~subset of~$\R^n$,
+
+> (mu : set X -> \bar R) :
+and $\mu$ assigns an~extended real number to every subset of~$\R^n$.
+
+> is_measure mu ->
+If $\mu$ is a~measure, by `is_measure`,
+
+> (forall a, U a -> exists (G : set X) (c : R),
+> [ /\ open G, G a, G `<=` U, 0 <= c &
+> forall A, A `<=` G -> mu A = (c%:E * L A)%E ]) ->
+and if every $a \in U$ has an~open neighbourhood $G \subseteq U$ with a~number $c \ge 0$ such that
+$\mu(A) = c \LM^n(A)$ for $A \subseteq G$,
+
+> @mk2_has_countable_manifold_cover R n n (@is_euclidean_smooth_submanifold R n n) (measure_support mu `&` U).
+then $\HM^n$ almost all of $U \cap \spt \mu$ is covered by countably many $n$~dimensional
+submanifolds of~$\R^n$ of class~$\infty$.
+
+@@ MK2.FullDimensionalVariation :: mk2_10_8_full_directional_divergence
+> Theorem mk2_10_8_full_directional_divergence
+A~step of the proof of~\cite[10.8]{Kolasinski2026hor} in the case $d = \adim$: the integrand of
+the first variation for a~vector field $[ x \mapsto a(x) \cdot v ]$.
+
+> (a : E -> Hom E R^o)
+The map~$a$ assigns a~covector $a(x) \in \Hom(\R^n,\R)$ to every $x \in \R^n$,
+
+> (v : E)
+$v$ is a~vector of~$\R^n$,
+
+> (z : grassmann_bundle R n n) :
+and $z = (x,S)$ is a~point of $\R^n \times \pgrass{n}{n}$.
+
+> simplified_first_variation_integrand (fun x => rank_one_map (a x) v) z = a z.1 v.
+The integrand $\uD g(x) \bullet S$ of~\cite[4.1]{Allard1972} for the field with differential
+$a(x) \cdot v$, given by `simplified_first_variation_integrand`, equals $a(x)(v)$; here
+`rank_one_map (a x) v` is the linear map $a(x) \cdot v = [ w \mapsto a(x)(w) v ]$, and \rc{z.1}
+is~$x$. The only member of $\pgrass{n}{n}$ is the identity, and $(a(x) \cdot v) \bullet \id{\R^n}
+= a(x)(v)$.
+
+@@ MK2.OneDimensionalSupport :: mk2_10_8_one_dimensional_straight_arc_cover
+> Theorem mk2_10_8_one_dimensional_straight_arc_cover :
+The case $d = 1$ of~\cite[10.8]{Kolasinski2026hor}, with submanifolds of class~$\infty$.
+
+> open U ->
+If $U$ is open,
+
+> is_local_integral_varifold V ->
+if $V \in \IVar{1}(U)$,
+
+> eta U=0%E ->
+and if $\|\delta V\|(U) = 0$,
+
+> exists C : set (set X),
+> countable C /\ (forall A, C A -> smooth A) /\
+> measure_almost_included (@hausdorff_measure R X 1) S (\bigcup_(A in C) A) /\
+> measure_almost_everywhere mu (\bigcup_(A in C) A).
+then there is a~countable family~$C$ of $1$~dimensional submanifolds of~$\R^n$ of class~$\infty$
+with $\HM^1 ( S \without \bigcup C ) = 0$ and $\|V\| ( \R^n \without \bigcup C ) = 0$.
+
+@@ MK2.SetToFunctionHolderTangent :: mk2_10_12_holder_approximate_differentiability_from_set
+> Theorem mk2_10_12_holder_approximate_differentiability_from_set :
+A~variant of Lemma~\cite[10.12]{Kolasinski2026hor} with $0 < \alpha < 1$ and the stronger
+conclusion that $f$ is approximately differentiable of order~$(k,\alpha)$ at~$x$. The tangent
+plane is the cone $\Tan^m(\HM^m \restrict D, a)$ of~\cite[3.2.16]{Federer1969} in place of $\ap
+\Tan(D,a)$.
+
+> (0 < l)%N ->
+The codimension satisfies $l > 0$.
+
+> 0 < alpha < 1 ->
+The exponent satisfies $0 < \alpha < 1$.
+
+> mk2_8_2_projections S p q ->
+The maps $p$ and~$q$ are orthogonal projections with $\im p^* = S = \ker q$, by
+`mk2_8_2_projections`.
+
+> measure_measurable L A ->
+The set~$A$ is $\LM^m$~measurable,
+
+> measure_measurable H D ->
+the set~$D$ is $\HM^m$~measurable,
+
+> is_measure_measurable_function L (partial_function_total (f : X m -> X l)) ->
+and $f$ is $\LM^m$~measurable, by `is_measure_measurable_function`.
+
+> is_metric_lipschitz_bound A (f : X m -> X l) Lip ->
+The restriction $f|A$ is Lipschitz with $\Lip(f|A) \le \mathrm{Lip}$, by
+`is_metric_lipschitz_bound`.
+
+> A x ->
+The point~$x$ belongs to~$A$.
+
+> F @` A `<=` D ->
+The graph $\{ p^*(y) + q^*(f(y)) : y \in A \}$ is contained in~$D$.
+
+> @santilli_3_8_at_dimension R n m k alpha D a ->
+The set~$D$ is approximately differentiable of order~$(k,\alpha)$ at~$a$ with an~$m$~dimensional
+tangent plane, by `santilli_3_8_at_dimension`; this is the first part of
+condition~10.12(a).
+
+> (forall z, T z -> p z = 0 -> z = 0) ->
+The cone $\Tan^m(\HM^m \restrict D, a)$ meets $\ker p$ only in~$0$; this is the second part of
+condition~10.12(a).
+
+> @santilli_2_3_density_zero R m (~` A) x ->
+Condition~10.12(b): $\density^m(\LM^m \restrict \R^m \without A, x) = 0$.
+
+> @santilli_2_3_approximately_differentiable R m l A f x k alpha.
+The conclusion: $f$ is approximately differentiable of order~$(k,\alpha)$ on~$A$ at~$x$
+in the sense of~\cite[Definition~2.3]{Santilli2019d}.
+
+@@ ctx MK2.SmoothAgreement :: 1
+> Section SmoothAgreement.
+The section~\rc{SmoothAgreement} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (k l : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $k$
+and~$l$ are natural numbers.
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation E := (R_n R k).
+The abbreviation `E` stands for the vector space~$\R^k$, given by `R_n`.
+
+> Local Notation Y := (R_n R l).
+The abbreviation `Y` stands for the vector space~$\R^l$, given by `R_n`.
+
+> Local Notation X := (inner_metric_space (IP k)).
+The abbreviation `X` stands for~$\R^k$ as a~metric space, with the distance of the Euclidean
+inner product.
+
+> Local Notation Z := (inner_metric_space (IP l)).
+The abbreviation `Z` stands for~$\R^l$ as a~metric space, with the distance of the Euclidean
+inner product.
+
+> Local Notation hN d := (inner_norm_real_norm (IP d)).
+The abbreviation `hN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation L := (@euclidean_lebesgue_measure R k).
+The abbreviation `L` stands for the Lebesgue measure~$\LM^k$ over~$\R^k$.
+
+> Variables (A : set X) (f : X -> Z).
+The set~$A$ is a~subset of~$\R^k$, and $f : \R^k \to \R^l$ is a~map.
+
+> Local Notation approximate D r a := (@santilli_2_3_approximately_differentiable R k l D f a r 0).
+The abbreviation `approximate D r a` stands for the proposition that $f$ is approximately
+differentiable of order~$r$ on~$D$ at~$a$, the case $\alpha = 0$
+of~\cite[Definition~2.3]{Santilli2019d}, given by `santilli_2_3_approximately_differentiable`.
+
+
+@@ MK2.SmoothAgreement :: mk2_10_10_countable_smooth_agreement
+> Theorem mk2_10_10_countable_smooth_agreement :
+Lemma~\cite[10.10]{Kolasinski2026hor}, with $d = k$ and $\adim - d = l$.
+
+> (0 < k)%N ->
+The dimension satisfies $k \ge 1$.
+
+> (0 < l)%N ->
+The codimension satisfies $l \ge 1$.
+
+> measure_measurable L A ->
+The set~$A$ is $\LM^k$~measurable.
+
+> is_measure_measurable_function L (partial_function_total f) ->
+The function~$f$ is $\LM^k$~measurable.
+
+> (forall r a, (0 < r)%N -> A a -> approximate A r a) ->
+For every $r \ge 1$ and every $a \in A$, the function~$f$ is approximately differentiable of
+order~$r$ at~$a$.
+
+> exists g : nat ->
+The conclusion provides a~sequence~$g$ of maps; each $g_j$
+
+> E ->
+maps~$\R^k$
+
+> Y,
+> (forall j, norm_class_all_orders (hN k) (hN l) setT (g j)) /\
+> L (A `\` (\bigcup_j [set x : X | g j x = f x])) = 0%E.
+into~$\R^l$, is of class~$\infty$ by `norm_class_all_orders`, and $\LM^k ( A \without \bigcup \{ \{
+x : g_j(x) = f(x) \} : j \in \nat \} ) = 0$.
+
+@@ ctx MK2.SmoothSupportRectifiability :: 1
+> Section SmoothSupportRectifiability.
+The section~\rc{SmoothSupportRectifiability} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation X n := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X n` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB n m := (grassmann_bundle R n m).
+The abbreviation `GB n m` stands for $\R^n \times \pgrass{n}{m}$, the space over which
+$m$~dimensional varifolds in~$\R^n$ are measures, by `grassmann_bundle`.
+
+> Local Notation pi n m := (@grassmann_bundle_point R n m).
+The abbreviation `pi n m` stands for the projection $[ (x,T) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Local Notation L n m U := (@metric_subset R (GB n m) (pi n m @^-1` U)).
+The abbreviation `L n m U` stands for the preimage of~$U$ under `pi n m`, the set $U \times
+\pgrass{n}{m}$, regarded as a~type by `metric_subset`.
+
+> Local Notation smooth n m := (@is_euclidean_smooth_submanifold R n m).
+The abbreviation `smooth n m` stands for the class of $m$~dimensional submanifolds of~$\R^n$ of
+class~$\infty$, `is_euclidean_smooth_submanifold`.
+
+
+@@ MK2.SmoothSupportRectifiability :: mk2_10_14_stationary_integral_smooth_rectifiability
+> Theorem mk2_10_14_stationary_integral_smooth_rectifiability n m :
+Corollary~\cite[10.14]{Kolasinski2026hor}, with $\adim = n$ and $d = m$.
+
+> (m <= n)%N ->
+The dimensions satisfy $m \le n$.
+
+> forall (U : set (X n)) (V : set (L n m U) -> \bar R),
+> open U ->
+For every subset~$U$ of~$\R^n$ and every~$V$ defined on the subsets of $U \times \pgrass{n}{m}$, if
+$U$ is open,
+
+> is_local_integral_varifold V ->
+if $V \in \IVar{m}(U)$,
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+and if $\|\delta V\|(U) = 0$,
+
+> @mk2_support_and_weight_manifold_cover R n m U V (smooth n m).
+then countably many $m$~dimensional submanifolds of class~$\infty$ cover $\HM^m$ almost all of $U
+\cap \spt \|V\|$ and carry~$\|V\|$, by `mk2_support_and_weight_manifold_cover`.
+
+@@ ctx MK2.SupportDensityCarrier :: 1
+> Section SupportDensityCarrier.
+The section~\rc{SupportDensityCarrier} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (n m : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $n$
+and~$m$ are natural numbers.
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation GB := (grassmann_bundle R n m).
+The abbreviation `GB` stands for $\R^n \times \pgrass{n}{m}$, the space over which
+$m$~dimensional varifolds in~$\R^n$ are measures, by `grassmann_bundle`.
+
+> Local Notation pi := (@grassmann_bundle_point R n m).
+The abbreviation `pi` stands for the projection $[ (x,T) \mapsto x ]$ of $\R^n \times
+\pgrass{n}{m}$ onto~$\R^n$, given by `grassmann_bundle_point`.
+
+> Variable U : set X.
+The set~`U` is a~subset of~`X`.
+
+> Variable V : set (@metric_subset R GB (pi @^-1` U)) -> \bar R.
+The function~$V$ assigns an~extended real number to every subset of the preimage of~$U$ under
+`pi`, that is, of $U \times \pgrass{n}{m}$, regarded as a~type by `metric_subset`. A~Radon measure
+of this kind is an~$m$~dimensional varifold in~$U$~\cite[3.1]{Allard1972}.
+
+> Local Notation mu := (local_varifold_weight V).
+The abbreviation `mu` stands for the weight~$\|V\|$ of~$V$, a~measure over~$\R^n$, given by
+`local_varifold_weight`.
+
+> Local Notation integer_density nu x := (exists q : nat, (0 < q)%N /\
+> partial_function_graph (metric_density m nu) x (q%:R)%:E).
+The abbreviation `integer_density nu x` stands for the proposition that the density
+$\density^m(\nu,x)$ exists and is a~positive integer~$q$; \rc{(q\%:R)\%:E} is~$q$ as an~extended
+real number.
+
+
+@@ MK2.SupportDensityCarrier :: mk2_support_density_carrier
+> Definition mk2_support_density_carrier : set X :=
+> (measure_support mu `&` U) `&` [set x | integer_density mu x].
+The set $A = \spt \|V\| \cap U \cap \{ z : \density^m(\|V\|,z) \in \natp \}$
+of~\cite[10.7]{Kolasinski2026hor}.
+
+@@ MK2.SupportDensityCarrier :: mk2_10_7_integral_density_carrier
+> Theorem mk2_10_7_integral_density_carrier :
+A~step of the proof of~\cite[10.7]{Kolasinski2026hor}: the set~$A$ of~10.7 is a~Borel set and
+carries~$\|V\|$ in~$U$.
+
+> open U ->
+If $U$ is open
+
+> is_local_integral_varifold V ->
+and $V \in \IVar{m}(U)$,
+
+> borel_set mk2_support_density_carrier /\
+then $A$ is a~Borel set, by `borel_set`,
+
+> mu (U `\` mk2_support_density_carrier) = 0%E.
+and $\|V\|(U \without A) = 0$.
+
+@@ MK2.SupportDensityMeasure :: mk2_10_7_integral_density_measure_comparison
+> Theorem mk2_10_7_integral_density_measure_comparison :
+A~step of the proofs of~\cite[10.7, 10.14]{Kolasinski2026hor}: comparison of~$\|V\|$ with $\HM^m
+\restrict A$.
+
+> open U ->
+If $U$ is open
+
+> is_local_integral_varifold V ->
+and $V \in \IVar{m}(U)$,
+
+> (forall B : set X, (H (A `&` B) <= mu B)%E) /\
+then $\HM^m(A \cap B) \le \|V\|(B)$ for every $B \subseteq \R^n$,
+
+> is_absolutely_continuous_measure mu (measure_restrict H A).
+and $\|V\|$ is absolutely continuous with respect to $\HM^m \restrict A$.
+
+@@ MK2.SupportDensityRectifiable :: mk2_10_14_integral_density_carrier_rectifiable
+> Theorem mk2_10_14_integral_density_carrier_rectifiable :
+A~step of the proof of~\cite[10.14]{Kolasinski2026hor}: the set~$A$ of~10.7 satisfies a~hypothesis
+of~10.16.
+
+> open U ->
+If $U$ is open
+
+> is_local_integral_varifold V ->
+and $V \in \IVar{m}(U)$,
+
+> rect A.
+then $A$ is countably $(\HM^m,m)$~rectifiable.
+
+@@ MK2.SupportDensityRectifiable :: mk2_10_14_integral_density_carrier_locally_finite
+> Theorem mk2_10_14_integral_density_carrier_locally_finite :
+A~step of the proof of~\cite[10.14]{Kolasinski2026hor}: the set~$A$ of~10.7 has locally finite
+$\HM^m$~measure in~$U$.
+
+> open U ->
+If $U$ is open,
+
+> is_local_integral_varifold V ->
+if $V \in \IVar{m}(U)$,
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+and if $\|\delta V\|(U) = 0$,
+
+> forall K, compact K ->
+then for every compact set~$K$
+
+> K `<=` U ->
+with $K \subseteq U$
+
+> (H (A `&` K) < +oo)%E.
+there holds $\HM^m(A \cap K) < \infty$.
+
+@@ MK2.SupportNullRemainder :: mk2_10_8_support_null_remainder
+> Theorem mk2_10_8_support_null_remainder
+A~step of the proof of~\cite[10.8]{Kolasinski2026hor}: a~set carrying~$\|V\|$ contains $\HM^m$
+almost all of the support, if the density is at least~$1$ on the support.
+
+> (A : set X) :
+The set~$A$ is a~subset of~$\R^n$.
+
+> open U ->
+If $U$ is open,
+
+> allard_local_varifold V ->
+if $V \in \Var{m}(U)$,
+
+> mu (U `\` A) = 0%E ->
+if $\|V\|(U \without A) = 0$,
+
+> (forall z, S z -> exists c : R, 1 <= c /\ partial_function_graph (metric_density m mu) z c%:E) ->
+and if at every $z \in S$ the density $\density^m(\|V\|,z)$ exists and is at least~$1$,
+
+> measure_almost_included H S A.
+then $\HM^m(S \without A) = 0$.
+
+@@ ctx MK2.ComparisonDyadicAtPoint :: 1
+> Section ComparisonDyadicAtPoint.
+The section~\rc{ComparisonDyadicAtPoint} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m l k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers
+$m$, $l$ and~$k$ are natural numbers.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation E d := (R_n R d).
+The abbreviation `E d` stands for the vector space~$\R^d$, given by `R_n`.
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation X d := (inner_metric_space (IP d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation N d := (inner_norm (IP d)).
+The abbreviation `N d` stands for the Euclidean norm $|\cdot|$ of~$\R^d$, the norm `inner_norm`
+of the Euclidean inner product.
+
+> Local Notation hN d := (inner_norm_real_norm (IP d)).
+The abbreviation `hN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation H := (@hausdorff_measure R (X n) m).
+The abbreviation `H` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$, given by
+`hausdorff_measure`.
+
+> Local Notation Z j := (@ContinuousMultilinear.space R j (E m) (E l) (N m) (N l) (hN m) (hN l)).
+The abbreviation `Z j` stands for the space of continuous $j$~linear maps of~$\R^m$ into~$\R^l$
+of~\cite[3.1.11]{Federer1969}, the member `space` of the sealed module `ContinuousMultilinear`,
+for the Euclidean norms. The differentials $\uD^j f(x)$ of maps $f : \R^m \to \R^l$ belong to
+this space.
+
+> Local Notation ev j := (@ContinuousMultilinear.evaluation R j (E m) (E l) (N m) (N l) (hN m) (hN l)).
+The abbreviation `ev j` stands for the evaluation map of `Z j`: for $u \in (\R^m)^j$ it gives
+the linear map $[ z \mapsto z(u_1, \ldots, u_j) ]$ of `Z j` into~$\R^l$.
+
+> Local Notation ZN j := (@ContinuousMultilinear.norm R j (E m) (E l) (N m) (N l) (hN m) (hN l)).
+The abbreviation `ZN j` stands for the norm of `Z j`, the norm $\|\cdot\|$ of $j$~linear maps
+of~\cite[1.10.5]{Federer1969}.
+
+> Variables (T : projection_grassmann R n m) (p : Hom (E n) (E m)) (q : Hom (E n) (E l)).
+The variable~$T$ is a~member of $\pgrass{n}{m}$, the orthogonal projection onto an~$m$~dimensional
+plane; $p \in \Hom(\R^n,\R^m)$ and $q \in \Hom(\R^n,\R^l)$ are linear maps.
+
+> Hypothesis dim : (m <= n)%N.
+The hypothesis `dim` states that $m \le n$.
+
+> Variables (A : set (X n)) (a : X n) (v : nat -> E m -> E l) (r M : R).
+The set~$A$ is a~subset of~$\R^n$, $a$ is a~point of~$\R^n$, $v$ is a~sequence of maps $v_b :
+\R^m \to \R^l$, the comparison maps, and $r$ and~$M$ are real numbers.
+
+> Variable D : nat -> forall j, E m -> Z j.
+The variable~$D$ gives, for every index~$b$ and every order~$j$, a~map of~$\R^m$ into `Z j`; the
+hypotheses below make $D_b^j$ the differential $\uD^j v_b$.
+
+> Local Notation s b := (((2:R)^-1)^+b*r).
+The abbreviation `s b` stands for the radius $s_b = 2^{-b} r$.
+
+> Local Notation U b := (@metric_open_ball R (X m) (0:X m) (2*s b)).
+The abbreviation `U b` stands for the open ball $\oball{0}{2 s_b}$ of~$\R^m$, given by
+`metric_open_ball`.
+
+> Local Notation cut t := (A `&` @metric_closed_ball R (X n) a t).
+The abbreviation `cut t` stands for $A \cap \cball{a}{t}$, the closed ball given by
+`metric_closed_ball`.
+
+> Local Notation centre := (fun z : X n => (z-a : X n)).
+The abbreviation `centre` stands for the translation $[ z \mapsto z - a ]$ of~$\R^n$.
+
+> Local Notation err g := (fun z : X n => N l (q z-g (p z))).
+The abbreviation `err g` stands for the function $[ z \mapsto |q(z) - g(p(z))| ]$ on~$\R^n$, the
+vertical distance of~$z$ from the graph of $g : \R^m \to \R^l$.
+
+> Local Notation exponent := (m+2*k.+1)%N.
+The abbreviation `exponent` stands for $m + 2(k+1)$; the term \rc{k.+1} is $k + 1$.
+
+> Local Notation j := (euclidean_rectangular_adjoint p).
+The abbreviation `j` stands for the adjoint $p^* \in \Hom(\R^m,\R^n)$ of~$p$, given by
+`euclidean_rectangular_adjoint`.
+
+> Local Notation i := (euclidean_rectangular_adjoint q).
+The abbreviation `i` stands for the adjoint $q^* \in \Hom(\R^l,\R^n)$ of~$q$.
+
+> Local Notation graph P := ((fun x : X m => (a+j x+i (P x) : X n)) @` setT).
+The abbreviation `graph P` stands for the set $\{ a + p^*(x) + q^*(P(x)) : x \in \R^m \}$, the
+graph of $P : \R^m \to \R^l$ placed at~$a$.
+
+> Local Notation square h := (real_total_integrand (fun z => (h z)^+2)).
+The abbreviation `square h` stands for the integrand $[ z \mapsto h(z)^2 ]$, by
+`real_total_integrand`.
+
+
+@@ MK2.ComparisonDyadicAtPoint :: mk2_10_13_comparison_dyadic_at_point
+> Theorem mk2_10_13_comparison_dyadic_at_point :
+Lemma~\cite[10.16(a)]{Kolasinski2026hor} with the hypothesis~10.16(2) on the differences of the
+comparison maps, with $d = m$, $\adim = n = m + l$ and $s_i = 2^{-i} r$. As
+in~\ref{@mk2_10_16_a_of_integral_bounds@}, the hypotheses on~$A$ are local.
+
+> (0 < m)%N ->
+The dimension satisfies $m \ge 1$.
+
+> (0 < k)%N ->
+The order satisfies $k \ge 1$.
+
+> 0 < r <= 1 ->
+The radius satisfies $0 < r \le 1$.
+
+> 0 <= M ->
+The constant satisfies $M \ge 0$.
+
+> mk2_8_2_projections T p q ->
+The maps $p$ and~$q$ are orthogonal projections with $\im p^* = T = \ker q$.
+
+> measure_measurable H A ->
+The set~$A$ is $\HM^m$~measurable.
+
+> (H (cut r) < +oo)%E ->
+The measure $\HM^m ( A \cap \cball{a}{r} )$ is finite.
+
+> (upper_metric_density m (measure_restrict H A) a < +oo)%E ->
+The upper density satisfies $\density^{*m}(\HM^m \restrict A, a) < \infty$.
+
+> (exists P1, @santilli_3_8_candidate R n m T dim A a 1 0 P1) ->
+The set~$A$ is approximately differentiable of order~$(1,0)$ at~$a$ with tangent plane~$T$.
+
+> (forall b, exists w : R,
+> is_measure_subset_integral H (cut (s b)) (square (fun z => err (v b) (centre z))) w%:E /\ w <= M*(s b)^+exponent) ->
+Condition~10.16(1): for every $b \in \nat$ the integral $\textint{A \cap \cball{a}{s_b}}{}
+|q(z-a) - v_b(p(z-a))|^2 \ud \HM^m z$ exists and is at most $M s_b^{m + 2(k+1)}$.
+
+> (forall b j, (j <= k.+1)%N -> forall x, U b x ->
+> has_norm_higher_differential (N m) (fun d => ev d) (fun d => ZN d) (U b) (v b) j x (D b j x)) ->
+For every $b$, $j \le k + 1$ and $x \in \oball{0}{2 s_b}$, the value $D_b^j(x)$ is $\uD^j v_b(x)$.
+
+> (forall b, norm_class_zero (N m) (ZN k.+1) (U b) (D b k.+1)) ->
+For every~$b$ the map $D_b^{k+1}$ is continuous on $\oball{0}{2 s_b}$; thus $v_b$ is of class
+$k+1$ there.
+
+> (forall b j, (j <= k.+1)%N -> forall x, N m x <= s b/4 ->
+> (s b)^+j * ZN j (D b.+1 j x-D b j x) <= M*(s b)^+k.+2) ->
+Condition~10.16(2): $s_b^j \| \uD^j v_{b+1}(x) - \uD^j v_b(x) \| \le M s_b^{k+2}$ whenever $b \in
+\nat$, $j \le k + 1$ and $|x| \le s_b/4$.
+
+> exists (P : PolynomialFunction (E m) (E l)) (distance : X n -> R),
+> (polynomial_degree P <= k)%N /\ P 0 = 0 /\ has_norm_differential (N m) (N l) setT P 0 0 /\
+> is_metric_set_distance (graph P) distance /\
+> (positive_radius_upper_limit (fun rho : R => (rho^-exponent)%:E *
+> measure_subset_upper_integral H (cut rho) (square distance)) < +oo)%E /\
+> forall alpha, 0 < alpha < 1 ->
+The conclusion: there exist a~polynomial function $P : \R^m \to \R^l$ of degree at most~$k$ with
+$P(0) = 0$ and $\uD P(0) = 0$, and the distance function $[ z \mapsto \dist(z,N) ]$ to $N = \{ a
++ p^*(x) + q^*(P(x)) : x \in \R^m \}$, such that
+\begin{displaymath}
+    \limsup_{\rho \to 0+} \rho^{-m-2(k+1)} \textint{A \cap \cball{a}{\rho}}{*} \dist(z,N)^2 \ud
+    \HM^m z < \infty \,,
+\end{displaymath}
+as in~10.16(3); moreover, for every $0 < \alpha < 1$,
+
+> exists F, @santilli_3_8_candidate R n m T dim A a k alpha F.
+the set~$A$ is approximately differentiable of order~$(k,\alpha)$ at~$a$ with tangent plane~$T$.
+
+@@ ctx MK2.ComparisonSmoothCover :: 1
+> Section ComparisonSmoothCover.
+The section~\rc{ComparisonSmoothCover} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m l : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers $m$
+and~$l$ are natural numbers.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation X := (inner_metric_space (@euclidean_inner_productP R n)).
+The abbreviation `X` stands for~$\R^n$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation H := (@hausdorff_measure R X m).
+The abbreviation `H` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$, given by
+`hausdorff_measure`.
+
+> Local Notation smooth := (@is_euclidean_smooth_submanifold R n m).
+The abbreviation `smooth` stands for the class of $m$~dimensional submanifolds of~$\R^n$ of
+class~$\infty$, `is_euclidean_smooth_submanifold`.
+
+> Local Notation rect A := (is_countably_measure_m_rectifiable H m A).
+The abbreviation `rect A` stands for the proposition that $A$ is countably
+$(\HM^m,m)$~rectifiable, by `is_countably_measure_m_rectifiable`.
+
+> Local Notation cover A := (@mk2_has_countable_manifold_cover R n m smooth A).
+The abbreviation `cover A` stands for the proposition that $\HM^m$ almost all of~$A$ is covered by
+countably many $m$~dimensional submanifolds of class~$\infty$, by
+`mk2_has_countable_manifold_cover`.
+
+> Local Notation approximate A k := [set z | @santilli_3_8_at_dimension R n m k (1/2) A z].
+The abbreviation `approximate A k` stands for the set of the points at which $A$ is approximately
+differentiable of order~$(k,1/2)$ with an~$m$~dimensional tangent plane.
+
+> Local Notation all_orders A := (forall k, (0 < k)%N -> measure_almost_everywhere_on H A (approximate A k)).
+The abbreviation `all_orders A` stands for the proposition that, for every $k \ge 1$, the set~$A$
+is approximately differentiable of order~$(k,1/2)$ at $\HM^m$~almost every point of~$A$.
+
+> Variables (U A : set X).
+The sets $U$ and~$A$ are subsets of~$\R^n$.
+
+
+@@ MK2.ComparisonSmoothCover :: mk2_10_13_2
+> Theorem mk2_10_13_2 :
+Lemma~\cite[10.16(b)]{Kolasinski2026hor}, first sentence, with $d = m$ and $\adim = n = m + l$.
+
+> (0 < m)%N ->
+The dimension satisfies $m \ge 1$.
+
+> (0 < l)%N ->
+The codimension satisfies $l \ge 1$.
+
+> open U ->
+The set~$U$ is open.
+
+> A `<=` U ->
+The set~$A$ is contained in~$U$,
+
+> measure_measurable H A ->
+is $\HM^m$~measurable,
+
+> rect A ->
+and is countably $(\HM^m,m)$~rectifiable.
+
+> (forall K, compact K -> K `<=` U -> (H (A `&` K) < +oo)%E) ->
+For every compact $K \subseteq U$ there holds $\HM^m(A \cap K) < \infty$.
+
+> all_orders A ->
+For every $k \ge 1$, the set~$A$ is approximately differentiable of order~$(k,1/2)$ with
+an~$m$~dimensional tangent plane at $\HM^m$~almost every point of~$A$.
+
+> cover A.
+The conclusion: $\HM^m$ almost all of~$A$ is covered by countably many $m$~dimensional
+submanifolds of class~$\infty$; that is, $A$ is $(\HM^m,m)$~rectifiable of class~$\infty$.
+
+@@ MK2.ComparisonSmoothCover :: mk2_10_13_2_measure
+> Theorem mk2_10_13_2_measure
+Lemma~\cite[10.16(b)]{Kolasinski2026hor}, second sentence, with a~set~$S$ in place of $\spt \mu$;
+$\mu$ need not be a~Radon measure.
+
+> (mu : set X -> \bar R)
+The function~$\mu$ assigns an~extended real number to every subset of~$\R^n$,
+
+> (S : set X) :
+and $S$ is a~subset of~$\R^n$.
+
+> (0 < m)%N ->
+The dimension satisfies $m \ge 1$.
+
+> (0 < l)%N ->
+The codimension satisfies $l \ge 1$.
+
+> open U ->
+The set~$U$ is open.
+
+> A `<=` U ->
+The set~$A$ is contained in~$U$,
+
+> measure_measurable H A ->
+is $\HM^m$~measurable,
+
+> rect A ->
+and is countably $(\HM^m,m)$~rectifiable.
+
+> (forall K, compact K -> K `<=` U -> (H (A `&` K) < +oo)%E) ->
+For every compact $K \subseteq U$ there holds $\HM^m(A \cap K) < \infty$.
+
+> all_orders A ->
+For every $k \ge 1$, the set~$A$ is approximately differentiable of order~$(k,1/2)$ at
+$\HM^m$~almost every point of~$A$.
+
+> is_absolutely_continuous_measure mu (measure_restrict H A) ->
+The measure~$\mu$ is absolutely continuous with respect to $\HM^m \restrict A$,
+
+> H (S `\` A) = 0%E ->
+and $\HM^m(S \without A) = 0$.
+
+> exists C : set (set X), countable C /\ (forall B, C B -> smooth B) /\
+> measure_almost_included H A (\bigcup_(B in C) B) /\
+> measure_almost_included H S (\bigcup_(B in C) B) /\
+> measure_almost_everywhere mu (\bigcup_(B in C) B).
+The conclusion: there is a~countable family~$C$ of $m$~dimensional submanifolds of
+class~$\infty$ with $\HM^m(A \without \bigcup C) = 0$, $\HM^m(S \without \bigcup C) = 0$ and $\mu(\R^n
+\without \bigcup C) = 0$.
+
+@@ ctx MK2.DecayIteration :: 1
+> Section DecayLogarithmicExponent.
+The section~\rc{DecayLogarithmicExponent} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variable R : realType.
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp.
+
+> Local Notation c := ((2:R)^+20).
+The abbreviation `c` stands for the number $2^{20}$, the ratio of consecutive radii in the
+iteration of~\cite[10.3]{Kolasinski2026hor}.
+
+> Local Notation log := (@RealExponential.logarithm R).
+The abbreviation `log` stands for the natural logarithm on the positive real numbers, the member
+`logarithm` of the sealed module `RealExponential`.
+
+
+
+@@ MK2.DecayIteration :: mk2_10_3_decay_exponent
+> Definition mk2_10_3_decay_exponent
+The exponent $\alpha_\kappa = \frac{1}{20} \log_2(1/\kappa)$ of~\cite[10.3]{Kolasinski2026hor}.
+
+> (kappa : R) := log (kappa^-1)/(20*log 2).
+For a~real number~$\kappa$ the value is $\log(\kappa^{-1}) / (20 \log 2)$.
+
+@@ ctx MK2.SetToFunctionTangent :: 1
+> Section SetToFunctionTangent.
+The section~\rc{SetToFunctionTangent} begins. When it ends, its variables and hypotheses become parameters of the declarations that use them.
+
+> Variables (R : realType) (m l k : nat).
+The type~`R` is a~field of real numbers, a~structure `realType` of MathComp, and the numbers
+$m$, $l$ and~$k$ are natural numbers.
+
+> Local Notation n := (m+l)%N.
+The abbreviation `n` stands for $m + l$, computed in the natural numbers (\rc{\%N}).
+
+> Local Notation IP d := (@euclidean_inner_productP R d).
+The abbreviation `IP d` stands for the proof `euclidean_inner_productP` that the Euclidean inner
+product of~$\R^d$ is an~inner product.
+
+> Local Notation E d := (R_n R d).
+The abbreviation `E d` stands for the vector space~$\R^d$, given by `R_n`.
+
+> Local Notation X d := (inner_metric_space (IP d)).
+The abbreviation `X d` stands for~$\R^d$ as a~metric space, with the distance of the Euclidean
+inner product, by `inner_metric_space`.
+
+> Local Notation hN d := (inner_norm_real_norm (IP d)).
+The abbreviation `hN d` stands for the proof `inner_norm_real_norm` that the Euclidean norm
+of~$\R^d$ is a~norm.
+
+> Local Notation GA := (projection_grassmann R n m).
+The abbreviation `GA` stands for $\pgrass{n}{m}$, the orthogonal projections of~$\R^n$ of
+rank~$m$, given by `projection_grassmann`.
+
+> Local Notation L := (@euclidean_lebesgue_measure R m).
+The abbreviation `L` stands for the Lebesgue measure~$\LM^m$ over~$\R^m$, given by
+`euclidean_lebesgue_measure`.
+
+> Local Notation H := (@hausdorff_measure R (X n) m).
+The abbreviation `H` stands for the Hausdorff measure~$\HM^m$ over~$\R^n$, given by
+`hausdorff_measure`.
+
+> Variables (S : GA) (p : Hom (E n) (E m)) (q : Hom (E n) (E l)).
+The variable~$S$ is a~member of $\pgrass{n}{m}$, and $p \in \Hom(\R^n,\R^m)$ and $q \in
+\Hom(\R^n,\R^l)$ are linear maps.
+
+> Local Notation j := (euclidean_rectangular_adjoint p).
+The abbreviation `j` stands for the adjoint $p^* \in \Hom(\R^m,\R^n)$ of~$p$, given by
+`euclidean_rectangular_adjoint`.
+
+> Local Notation i := (euclidean_rectangular_adjoint q).
+The abbreviation `i` stands for the adjoint $q^* \in \Hom(\R^l,\R^n)$ of~$q$.
+
+> Variables (A : set (X m)) (D : set (X n)) (f : E m -> E l) (x : X m) (Lip alpha : R).
+The set~$A$ is a~subset of~$\R^m$ (the set~$X$ of~\cite[10.12]{Kolasinski2026hor}), $D$ is
+a~subset of~$\R^n$ (the set~$A$ of the manuscript), $f : \R^m \to \R^l$ is a~map, $x \in \R^m$, and
+$\mathrm{Lip}$ (the constant~$L$ of the manuscript) and~$\alpha$ are real numbers.
+
+> Local Notation F := (fun y : X m => (j y+i (f y):X n)).
+The abbreviation `F` stands for the map $[ y \mapsto p^*(y) + q^*(f(y)) ]$ of~$\R^m$ into~$\R^n$.
+
+> Local Notation a := (F x).
+The abbreviation `a` stands for the point $F(x) = p^*(x) + q^*(f(x))$.
+
+> Local Notation T := (measure_approximate_tangent_cone (hN n) (measure_restrict H D) m a).
+The abbreviation `T` stands for the cone $\Tan^m(\HM^m \restrict D, a)$ of approximate tangent
+vectors of~\cite[3.2.16]{Federer1969}, given by `measure_approximate_tangent_cone`.
+
+
+@@ MK2.SetToFunctionTangent :: mk2_10_11_approximate_differentiability_from_set
+> Theorem mk2_10_11_approximate_differentiability_from_set :
+Lemma~\cite[10.12]{Kolasinski2026hor}, named after an~earlier numbering, with $d = m$ and
+$\adim - d = l$. The tangent plane in~10.12(a) is the cone $\Tan^m(\HM^m \restrict D, a)$
+of~\cite[3.2.16]{Federer1969}; the plane of~\cite[Definition~3.8]{Santilli2019d} is only asserted
+to exist.
+
+> (0 < l)%N ->
+The codimension satisfies $l > 0$.
+
+> 0 < alpha <= 1 ->
+The exponent satisfies $0 < \alpha \le 1$.
+
+> mk2_8_2_projections S p q ->
+The maps $p$ and~$q$ are orthogonal projections with $\im p^* = S = \ker q$.
+
+> measure_measurable L A ->
+The set~$A$ is $\LM^m$~measurable,
+
+> measure_measurable H D ->
+the set~$D$ is $\HM^m$~measurable,
+
+> is_measure_measurable_function L (partial_function_total (f : X m -> X l)) ->
+and $f$ is $\LM^m$~measurable.
+
+> is_metric_lipschitz_bound A (f : X m -> X l) Lip ->
+The restriction $f|A$ is Lipschitz with $\Lip(f|A) \le \mathrm{Lip}$.
+
+> A x ->
+The point~$x$ belongs to~$A$.
+
+> F @` A `<=` D ->
+The graph $E = \{ p^*(y) + q^*(f(y)) : y \in A \}$ is contained in~$D$, as in~10.12(1).
+
+> @santilli_3_8_at_dimension R n m k alpha D a ->
+Condition~10.12(a), first part: $D$ is approximately differentiable of order~$(k,\alpha)$ at~$a$
+with an~$m$~dimensional tangent plane.
+
+> (forall z, T z -> p z = 0 -> z = 0) ->
+Condition~10.12(a), second part: $\Tan^m(\HM^m \restrict D, a) \cap \ker p = \{0\}$.
+
+> @santilli_2_3_density_zero R m (~` A) x ->
+Condition~10.12(b): $\density^m(\LM^m \restrict \R^m \without A, x) = 0$.
+
+> @santilli_2_3_approximately_differentiable R m l A f x k 0.
+The conclusion: $f$ is approximately differentiable of order~$k$ on~$A$ at~$x$
+in the sense of~\cite[Definition~2.3]{Santilli2019d}, the case $\alpha = 0$ there.
+
+@@ MK2.DecayApproximateContraction :: mk2_10_7_decay_contraction
+> Definition mk2_10_7_decay_contraction k : R := ((2:R)^+(20 * k.+2)%N)^-1.
+The contraction factor $\kappa = 2^{-20(k+2)}$ of~\cite[10.7]{Kolasinski2026hor}, as the reciprocal
+of the natural power $2^{20(k+2)}$.
+
+@@ MK2.DecayApproximateContraction :: mk2_10_7_decay_contraction_exponent
+> Theorem mk2_10_7_decay_contraction_exponent k :
+> let contraction := mk2_10_7_decay_contraction k in
+> 0 < contraction < 1 /\
+> contraction=real_power 2 (-((20 * k.+2)%N%:R:R)) /\
+> mk2_10_3_decay_exponent contraction=(k.+2%:R:R).
+The assertion of~\cite[10.7]{Kolasinski2026hor} that $\kappa = 2^{-20(k+2)}$ gives $\alpha_\kappa = k +
+2$: with $\kappa$ as in~\ref{@mk2_10_7_decay_contraction@}, $0 < \kappa < 1$, $\kappa$ equals the
+real power $2^{-20(k+2)}$ (`real_power`), and the exponent $\alpha_\kappa = \tfrac1{20} \log_2(1/\kappa)$
+of~\ref{@mk2_10_3_decay_exponent@} equals $k + 2$.
+
+@@ MK2.DecayApproximateDifferentiability :: mk2_10_7_decay_yields_approximate_differentiability
+> Theorem mk2_10_7_decay_yields_approximate_differentiability
+Lemma~10.7 of the manuscript, \cite[10.7]{Kolasinski2026hor}, with $m = d + 1$ in place of the
+dimension~$d$ of the manuscript and $n = m + l$. The statement reads: if $2 \le m < n$, $k \ge 1$,
+$0 < \alpha < 1$, $U$ is open and $V$ is an~integral varifold in~$U$ with $\delta V = 0$, then for
+$\|V\|$~almost every~$a$ we have $a \in A$, $\Tan^m(\|V\|,a) = T$ for some $T \in \pgrass{n}{m}$,
+$\Tan^m(\HM^m \restrict A, a) = \im T$, and $A$ is approximately differentiable of order~$(k,\alpha)$
+at~$a$ in the sense of~\cite[Definition~3.8]{Santilli2019d}, with this~$T$ and some
+polynomial~$P$. Here $A = \spt \|V\| \cap U \cap \{ z : \density^m(\|V\|,z) \in \natp \}$, and
+$\ap\Tan(A,a)$ is $\Tan^m(\HM^m \restrict A, a)$. The hypotheses of~9.25 on $U$ and~$V$ are
+stated explicitly.
+
+> (k : nat)
+The order~$k$ is a~natural number.
+
+> (alpha : R)
+The Hölder exponent~$\alpha$ is real.
+
+> (dim : (m <= n)%N) :
+The proof~`dim` of $m \le n$ is needed to form the conditions of~\cite[Definition~3.8]{Santilli2019d}.
+
+> (2 <= m)%N ->
+The hypothesis $2 \le m$.
+
+> (0 < l)%N ->
+The hypothesis $0 < l$, that is, $m < n$.
+
+> (0 < k)%N ->
+The hypothesis $0 < k$.
+
+> 0 < alpha < 1 ->
+The hypothesis $0 < \alpha < 1$.
+
+> open U ->
+The set~$U$ is open in~$\R^n$.
+
+> is_local_integral_varifold V ->
+The measure~$V$ is an~integral varifold in~$U$, by `is_local_integral_varifold`.
+
+> @allard_local_total_first_variation R n m U V U = 0%E ->
+The first variation vanishes: the total variation $\|\delta V\|(U)$ given by
+`allard_local_total_first_variation` is~$0$, so that $\delta V = 0$.
+
+> measure_almost_everywhere mu [set a | A a /\
+> exists T : GA, partial_function_graph (@approximate_tangent_plane R n m mu) a T /\
+> measure_approximate_tangent_cone (GN n) (measure_restrict H A) m a = plane T /\
+> exists P, @santilli_3_8_candidate R n m T dim A a k alpha P].
+The conclusion holds at $\|V\|$~almost every point~$a$ (`measure_almost_everywhere` with $\mu =
+\|V\|$): $a \in A$, and there is $T \in \pgrass{n}{m}$ such that $\Tan^m(\|V\|,a) = T$ in the sense
+of `approximate_tangent_plane`, the cone $\Tan^m(\HM^m \restrict A, a)$ of
+`measure_approximate_tangent_cone` equals the plane $\im T$, and some polynomial~$P$ satisfies the
+conditions `santilli_3_8_candidate` of~\cite[Definition~3.8]{Santilli2019d} for $T$, $A$, $a$, $k$
+and~$\alpha$.
+
+@@ MK2.DecayIteration :: mk2_10_3_decay_exponent_value
+> Lemma mk2_10_3_decay_exponent_value kappa :
+The identity $\kappa = 2^{-20\alpha_\kappa}$ of~\cite[10.3]{Kolasinski2026hor} and the positivity
+of~$\alpha_\kappa$.
+
+> 0 < kappa < 1 ->
+For $0 < \kappa < 1$,
+
+> let alpha := mk2_10_3_decay_exponent kappa in
+with $\alpha = \alpha_\kappa = \tfrac1{20} \log_2(1/\kappa)$ given by `mk2_10_3_decay_exponent`
+of~\ref{@mk2_10_3_decay_exponent@},
+
+> 0 < alpha /\ real_power c (- alpha) = kappa.
+we have $0 < \alpha$ and $(2^{20})^{-\alpha} = \kappa$, the power taken by `real_power`.
+
+@@ MK2.DecayIteration :: mk2_10_3_iterated_decay_with_supremum
+> Corollary mk2_10_3_iterated_decay_with_supremum
+The estimate~\cite[10.3(1)]{Kolasinski2026hor} and the bound $\beta(M_s,\Tan^m(\|V\|,a),a,s) \le
+\Gamma s^{\alpha_\kappa}$ with $\Gamma = \kappa^{-1} r^{-\alpha_\kappa} \zeta(r)$, for abstract
+functions $\zeta$ and~$\beta$ satisfying the properties supplied by~9.25: a~finite bound, $\beta \le
+\zeta$ and the contraction $\zeta(s) \le \kappa \zeta(2^{20} s)$. The supremum $\zeta(r)$ of the
+manuscript is written~$Z$.
+
+> (zeta beta : R -> R)
+The functions $\zeta$ and~$\beta$ map~$\R$ into~$\R$.
+
+> (r kappa : R) :
+The numbers $r$ and~$\kappa$ are real.
+
+> 0 < r -> 0 < kappa < 1 -> (exists B, forall s, 0 < s < r -> zeta s <= B) ->
+If $0 < r$, $0 < \kappa < 1$, and $\zeta$ is bounded above on $\{ s : 0 < s < r \}$,
+
+> (forall s, 0 < s < r -> 0 <= zeta s) ->
+if $0 \le \zeta(s)$ for $0 < s < r$,
+
+> (forall s, 0 < s < r -> beta s <= zeta s) ->
+if $\beta(s) \le \zeta(s)$ for $0 < s < r$,
+
+> (forall s, 0 < c*s < r -> zeta s <= kappa*zeta (c*s)) ->
+and if $\zeta(s) \le \kappa \zeta(2^{20} s)$ whenever $0 < 2^{20} s < r$,
+
+> let Z := sup [set z : R | exists s, 0 < s < r /\ z = zeta s] in
+then, with $Z = \sup \{ \zeta(s) : 0 < s < r \}$, the supremum `sup` of MathComp,
+
+> let alpha := mk2_10_3_decay_exponent kappa in
+and with $\alpha = \alpha_\kappa$,
+
+> forall s, 0 < s < r ->
+> zeta s <= kappa^-1*real_power (s/r) alpha*Z /\
+> beta s <= (kappa^-1*real_power r (-alpha)*Z)*real_power s alpha.
+for every $s$ with $0 < s < r$,
+\begin{displaymath}
+    \zeta(s) \le \kappa^{-1} (s/r)^{\alpha} Z \quad \text{and} \quad \beta(s) \le \bigl(
+    \kappa^{-1} r^{-\alpha} Z \bigr) s^{\alpha} \,.
+\end{displaymath}
+

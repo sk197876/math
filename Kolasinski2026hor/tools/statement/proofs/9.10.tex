@@ -1,0 +1,22 @@
+%% proof: 9.10
+%% decls: MK2.DecayStationaryApproximation :: mk2_9_10_stationary_approximation
+The Rocq proof follows the manuscript. In~\ref{@mk2_9_10_stationary_approximation@} the numbers
+that the manuscript takes from 9.2, among them the number of families of disjoint balls in place
+of~$\besicovitch{n}$ and the bound for~$\gamma$, are chosen before the varifold. The conditions on
+$\varepsilon$ and~$\gamma$ appear as hypotheses.
+
+The verification of the hypotheses of~\cite[8.2]{Kolasinski2026hor} for the restriction~$V'$ of~$V$
+to $U' = \oball 0{4r_0}$ is `mk2_9_10_restricted_approximation_setup`. It uses
+`mk2_9_10_open_restriction` for~$V'$, \cite[9.7(a)]{Kolasinski2026hor}
+(\ref{@mk2_9_7_cylinder_neighbourhood@}), and `mk2_9_10_centred_conditions` for the tilt
+condition~8.2(m); the latter applies H\"older's inequality as in the manuscript, and
+`mk2_9_10_squared_tilt_threshold` compares the two ranges of radii with the constant~$\Delta_3$. The
+additional hypothesis $\|V'\|(\cylinder T0s{\delta s}) \geq (Q - \tfrac14) \unitmeasure{d} s^d$
+of~8.2(s) is `mk2_9_10_thin_cylinder_mass`, from the height bound 9.2(7) and~9.6(4). The
+application of~\cite[Lemma~5.7]{Menne2012a} to $V_0$ on~$U_0$, with the identification of~$X_1$
+with~$X$ and the measurability of~$X$, is `mk2_9_10_menne_approximation_on_U0`. The Lipschitz bound
+in~(1) and the extension~$g$ come from `mk2_9_10_approximation_from_8_2`.
+
+The estimate~(2) is `mk2_9_10_hole_bound_from_tilt`. As in the manuscript, the
+number~$\Xi(2\rho)$ is bounded by `mk2_9_10_restricted_Xi_bound` through the squared tilt
+on~$\cball 0{12\rho}$ and~9.2(10).

@@ -1,0 +1,22 @@
+%% proof: 9.7
+%% decls: MK2.DecayCylinderBounds :: mk2_9_7_cylinder_neighbourhood, MK2.DecayCylinderBounds :: mk2_9_7_cylinder_mass_lower, MK2.DecayCylinderBounds :: mk2_9_7_cylinder_annulus_null, MK2.DecayCylinderBounds :: mk2_9_7_cylinder_density_exception, MK2.DecayRestrictedPointBounds :: mk2_9_7_restricted_point_bounds
+The parts are separate theorems, and their proofs follow the manuscript. The part~(a) is
+\ref{@mk2_9_7_cylinder_neighbourhood@}. The lower bounds of (b) and~(d),
+\ref{@mk2_9_7_cylinder_mass_lower@}, use $\cball 0s \subseteq \cylinder T0ss$
+and~\cite[9.6(4)]{Kolasinski2026hor} (`mk2_9_7_stationary_ball_cylinder`). The part~(c) is
+\ref{@mk2_9_7_cylinder_annulus_null@}, and the upper bound of~(d),
+\ref{@mk2_9_7_cylinder_mass_upper@}, uses the inclusion of $\cylinder T0ss$ in $\cball 0{4s}$
+(`mk2_9_7_cylinder_fourfold`). The inclusion~(1) is `mk2_9_7_support_cylinder_control`; together
+with 9.2(8) it gives~(e), \ref{@mk2_9_7_cylinder_density_exception@}. The subsidiary
+declaration `mk2_9_7_cylinder_squared_tilt_upper` supplies the auxiliary squared tilt
+bound at one radius. It corresponds to the removed part~(g), which is not needed in
+the manuscript because 9.2(10) is used on an enclosing ball instead.
+
+
+The part~(f) is formalised in~\ref{@mk2_9_7_restricted_point_bounds@} for the restriction~$V'$
+of~$V$ to $\oball 0{4r_0} \times \grass{n}{d}$, which is the varifold used later
+in~\cite[9.10]{Kolasinski2026hor}. The properties of~$V'$ come from `mk2_9_10_open_restriction`.
+The estimate of the first tilt on $\oball z{2r_0}$ by H\"older's inequality, 8.2(3) and~9.2(9) is
+`mk2_9_7_uniform_open_ball_tilt`, and the lower mass bound of the ball is
+`mk2_9_6_support_ball_lower`. The same theorem restates (d) and~(e) for~$V'$, the latter for $0 <
+s \leq r_0/8$.

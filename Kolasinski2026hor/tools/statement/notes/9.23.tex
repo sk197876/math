@@ -1,0 +1,87 @@
+%% key: MK2.DecayMeanComparisonStationaryFamily :: mk2_9_23_stationary_mean_comparison
+%% item: Lemma 9.23
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_9_23_stationary_mean_comparison@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $k$, $l$
+    and~$Q$; let $d = k+1$, $n = d+l$ and $H = \Hom(\R^d,\R^l)$. There exist $\kappa$, $C$,
+    $\Gamma_0$, $\Gamma_j$ for $j \in \nat$, a~function $K : \R \to \R$, and maps $\uD \Phi$,
+    $\uD G : H \to \Hom(H,\R)$ and $\uD^2 G : H \to \bigodot^2 H$ such that the conditions of
+    \ref{@mk2_9_23_common_area_comparison_data@} hold, $\uD G$ and $\uD^2 G$ are the first and second
+    differentials of a~function $G : H \to \R$ of class~$\infty$, $\uD \Phi(z) = \uD G(z)$ for
+    $|z| \le \kappa$, and the following holds. Suppose $2 \le d$, $0 < \varepsilon$, $0 \le
+    \Lambda \le \kappa$, $c_p \le c_*$, $c_* \Lambda \le 2^{-4}$, $0 \le \gamma \le 1$, $\Delta_1
+    \varepsilon \le \Lambda$ and $\Delta_1 \varepsilon \le \gamma (8d)^{-1/2}$, where $c_p$ is the
+    constant of 9.2 and $\Delta_1$ is formed as in 9.2 with $\Gamma_0$, $\Gamma_j$ and~$\Gamma_8$.
+    Suppose $T \in \grass{n}{d}$, $p \in \Hom(\R^n,\R^d)$, $V$ is a~varifold in $U \subseteq
+    \R^n$, $\|\delta V\|(U) = 0$, $\cball 0{2r_0} \subseteq U$, 9.2(10) holds for $0 < \rho \le
+    2r_0$, $f : \R^d \to \qspace_Q(\R^l)$, $g : \R^d \to \R^l$, $g(0) = 0$, $\Lip g \le
+    \Lambda$, the conclusion of 8.2(t) holds with the constant~$\Gamma_8$, and the additional
+    hypotheses of 8.2(s) hold for the set~$X$ of 8.2(i) formed with $\|V\|$, $\cylinder
+    T0{r_0}{r_0}$ and~$\gamma$. Then there exist maps $v_r : \R^d \to \R^l$ and $F_r : \R^d \to
+    H$, corresponding to $r > 0$, such that $v_r$ is a~comparison solution for~$g$ on $\oball 0r$
+    with $F_r$ a~weak differential of~$g$ there, and, whenever $0 < s$, $2^{15} s < r_0$ and
+    $\rho \in \{ s , 2s \}$, with $r = 2^5 \rho$, $b = 2^6 s$ and $a = 2^{12} s$, there exists
+    $S \in \distr{\oball 0b}{\R^l}$ with $L_G(g) = S$ on $\oball 0b$, computed with~$F_a$,
+    $\norm{S}{-1,1}{0,b} < \infty$, and
+    \begin{gather}
+        \norm{F_a - \uD v_r}{2}{0,r} \le 3 \norm{F_a - \uD v_a}{2}{0,b} \,,
+        \\
+        s^{-d-1} \norm{g - v_r}{1}{0,s} \le 64 K(C) \max \{ 1 , 17C \} s^{-d} \bigl(
+        \norm{S}{-1,1}{0,b} + \norm{F_a - \uD v_a}{2}{0,b}^2 \bigr) \,.
+    \end{gather}
+    A~comparison solution for~$g$ on $\oball 0r$ is a~map with the properties of 7.6 formed
+    with $\Gamma_0$, $\Gamma_j$, $\uD \Phi$ and $\uD G$: it is of class~$\infty$, $v_r - g \in
+    \VSobz{1,2}(\oball 0r,\R^l)$, $L_G(v_r) = 0$, and 7.6(2)--(5) hold; this is
+    \ref{@mk2_9_23_comparison_solution_data@}. The conditions of
+    \ref{@mk2_9_23_common_area_comparison_data@} include $0 < \kappa \le 1$, $\| \uD^2 G(z) - \Upsilon
+    \| \le \varepsilon_{6.14}$ with the number of 6.14, $\| \uD^2 G(z) - \uD^2 G(z') \| \le C
+    |z - z'|$, $\uD G(0) = 0$, and $K(C)$ is the constant of 6.14 for coefficients with Lipschitz
+    constant~$C$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[9.23]{Kolasinski2026hor} asserts, under 9.11, the existence of
+    a~number~$C$ depending only on $n$ and~$d$ such that 9.23(1)(2) hold for the fixed maps
+    $v_\rho$ and $v_{2^7s}$ of 9.11 whenever $0 < 2^{15}s < r_0$ and $\rho \in \{ s , 2s \}$.
+    The Rocq statement differs from it in the following respects.
+
+    The integrand~$G$ and the comparison solutions are produced by the statement: $G$ together
+    with the constants, and, for the given~$g$, one family $v_r$ of comparison solutions for
+    which the inequalities hold. The maps are indexed by the radius of their ball, so that $v_r$
+    is $v_{r/2^5}$ of 9.11; $v_{2^5\rho}$ and $v_{2^{12}s}$ are the manuscript's $v_\rho$ and
+    $v_{2^7s}$. The weak differential $F_a$ of~$g$ on $\oball 0{2^{12}s}$ stands for~$\uD g$; the
+    two agree almost everywhere. The constant is explicit, $64 K(C) \max \{ 1 , 17C \}$, with
+    $C$ a~Lipschitz constant of $\uD^2 G$; it depends only on $d$ and~$l$. The conclusion adds
+    that $L_G(g)$ exists as a~distribution on $\oball 0{2^6s}$ with finite negative norm.
+
+    The hypotheses of 9.2 and 9.11 are replaced by those used: stationarity, $\cball 0{2r_0}
+    \subseteq U$, 9.2(10), the conclusion 8.2(t), the hypotheses of 8.2(s), $g(0) = 0$, $\Lip g
+    \le \Lambda$, and the bounds of 9.2 on~$\Lambda$, $c_*$ and $\Delta_1 \varepsilon$. The
+    varifold need not be integral, and $f$ enters only through 8.2(s)(t).
+
+    For given comparison solutions the inequalities are the
+    theorem~\ref{@mk2_9_23_mean_comparison_at_scale@}, with an~explicit constant $64
+    \Gamma(\Lambda) \max \{ 1 , 17\Lambda \}$, the function~$\Gamma$ being chosen first. Its
+    integrand is given by maps $\uD G$ and $\uD^2 G$, the second being the differential of the
+    first, with $\| \uD^2 G(z) - \Upsilon \| \le \varepsilon$ for the number~$\varepsilon$ of 6.14
+    and $\Lip \uD^2 G \le \Lambda$. The map $u = v_\rho$ is any map in $\VSob{1,2}(\oball
+    0{2^5\rho},\R^l)$ with $u - g \in \VSobz{1,2}(\oball 0{2^5\rho},\R^l)$ and $L_G(u) = 0$ which
+    satisfies the inequality $\norm{\uD u - \uD g}{2}{0,2^5\rho} \le 3 \norm{\uD g - \uD
+    z}{2}{0,2^5\rho}$ for every solution~$z$ of $L_G(z) = 0$ in $\VSob{1,2}(\oball
+    0{2^5\rho},\R^l)$. The map $w = v_{2^7s}$ is any map of class~$\infty$ on $\oball 0{2^{12}s}$
+    with $L_G(w) = 0$ and $2^{12}s \|\uD^2 w(z)\| \le \gamma (8d)^{-1/2}$ for $z \in \cball
+    0{2^8s}$, the bound furnished by 9.12. The number $\|L_G(g)\|_{-1,1;0,2^6s}$ is replaced by
+    a~given upper bound.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The order of the quantifiers makes the integrand and the constants independent of $V$,
+    $T$, $p$, $f$, $g$ and the numbers $r_0$, $\Lambda$, $\delta$, $\gamma$, $\varepsilon$,
+    $\Gamma_8$, $c_*$; the family $v_r$ depends on~$g$, and also on the other data, since it is
+    chosen after them. The differentials of $\Phi$ and~$G$ are separate functions. The
+    Lebesgue norms are the real values by \rc{fine} of extended real norms, so an~infinite norm
+    counts as~$0$; the negative norm is an~extended real number, asserted to be finite. The
+    varifold~$V$ is a~function on the subsets of the part of the Grassmann bundle over~$U$.
+\end{miniremark}

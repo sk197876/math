@@ -1,0 +1,82 @@
+%% key: MK2.HeightTiltCorollary :: mk2_4_8_height_to_tilt
+%% item: Corollary 4.8
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_4_8_height_to_tilt@} reads
+    as follows, for every field of real numbers \rc{R} and all natural numbers $n$ and~$m$.
+    Suppose $m \le n$, $M$ is an~$m$~dimensional submanifold of class~$2$ of~$\R^n$, $\tau$
+    and~$\kappa_M$ are as in~\cite[4.2]{Kolasinski2026hor}, $\kappa_M < \infty$, $U$ is as
+    in~\cite[4.4]{Kolasinski2026hor}, $G$ is an~open subset of~$\R^n$ with $G \subseteq U$, $0 < A
+    < \infty$, and $\varphi : \R^n \to \R$ and $\uD \varphi : \R^n \to \Hom(\R^n,\R)$ are
+    functions such that $\varphi|G$ is of class~$\infty$, the
+    closure of $\{ y : \varphi(y) \ne 0 \}$ is compact and contained in~$G$, and $|\varphi(x)|
+    \le 1$, $\uD (\varphi|G)(x) = \uD \varphi(x)$ and $\|\uD \varphi(x)\| \le A$ for $x \in G$.
+    Suppose further
+    \begin{displaymath}
+        \mathbf{h}(M,\npp{M}(x)) = 0 \quad \text{and} \quad \kappa_M \dist(x,M) \le \tfrac12
+        \quad \text{for $x \in G$} \,,
+    \end{displaymath}
+    the first in the sense that $0$ satisfies the conditions of~\cite[2.5(2)]{Allard1972}. Suppose
+    $V$ is a~measure over $\R^n \times \pgrass nm$ in the sense of~\cite[2.1.2]{Federer1969},
+    the Borel sets are $V$~measurable, $V(\{ (x,\sigma) : x \in K \}) < \infty$ whenever $K$ is
+    a~compact subset of~$G$, and
+    \begin{displaymath}
+        \textint{G \times \pgrass nm}{} \uD g(x) \bullet \sigma \ud V(x,\sigma) = 0
+    \end{displaymath}
+    whenever $g : \R^n \to \R^n$ is of class~$\infty$ on~$G$ with $G \cap \Clos \{ y : g(y) \ne 0
+    \}$ compact. Then the integral
+    \begin{displaymath}
+        t = \textint{G \times \pgrass nm}{} \varphi(x)^2 \|\sigma - \tau(\npp{M}(x))\|^2 \ud
+        V(x,\sigma)
+    \end{displaymath}
+    exists and is a~real number, and
+    \begin{displaymath}
+        t^{1/2} \le 2 (2A + n \kappa_M) \bigl( \textint{G}{} \dist(x,M)^2 \ud \|V\|(x)
+        \bigr)^{1/2} \,,
+    \end{displaymath}
+    where the integral on the right exists in the extended real numbers. Here $\pgrass nm$ is
+    the set of orthogonal projections of~$\R^n$ of rank~$m$, $\|V\|$ is the weight
+    of~\cite[3.1]{Allard1972}, $\|\cdot\|$ is the operator norm on $\Hom(\R^n,\R^n)$, and
+    $\bullet$ is the inner product of~\cite[1.7.9]{Federer1969}.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[4.8]{Kolasinski2026hor} assumes, besides the hypotheses
+    of~\cite[4.7]{Kolasinski2026hor}, that $V \in \Var{d}(G)$, $\delta V = 0$,
+    $\mathbf{h}(M,\npp{M}(x)) = 0$ and $\kappa_M \dist(x,M) \le \frac12$ for $x \in G$, and asserts
+    the inequality with $\Gamma = 2(2A + n\kappa_M)$. The Rocq statement differs from it in the
+    following respects.
+
+    The hypothesis $m \le n$ is added; as for~\cite[4.7]{Kolasinski2026hor}, it is redundant,
+    since for $m > n$ the set~$G$ is empty. The dimension~$d$ of the manuscript is~$m$.
+
+    The varifold $V \in \Var{m}(G)$ is a~measure over the whole of $\R^n \times \pgrass nm$,
+    of which only the part over~$G$ enters: the integrands vanish outside $G \times \pgrass nm$.
+    Instead of the Radon property, the statement assumes that the Borel sets are measurable and
+    that the parts over the compact subsets of~$G$ have finite measure. This suffices, since only
+    integrals of Borel functions occur, and on the Borel sets such a~measure agrees with a~Radon
+    measure.
+
+    The stationarity $\delta V = 0$ is the vanishing of the integral for every test field
+    of~\cite[4.2]{Allard1972}, with its differential extended by~$0$ outside~$G$. The conclusion
+    includes the existence of the integral on the left as a~real number; the integral on the right
+    may be~$\infty$, in which case the inequality is trivial.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The integrands are total functions: `mk2_height_tilt_field M G phi` is $|\varphi(x)| \,
+    \|\sigma - \tau(\npp{M}(x))\|$ for $x \in G$ and~$0$ otherwise, and the integrand on the right
+    is the square of $\mathrm{fine}(\dist(x,M))$ for $x \in G$ and~$0$ otherwise; on~$G$ the
+    distance is finite. The integrals are those of~\cite[2.4.2]{Federer1969}
+    (`is_measure_integral`), and the weight is `varifold_weight V`, the image of~$V$ under $[
+    (x,\sigma) \mapsto x ]$.
+
+    The square root of the right side is `extended_positive_power` with exponent~$\frac12$, an
+    extended real number, and the constant $\Gamma = 2(2A + n\kappa_M)$ uses the real number
+    $\mathrm{fine}(\kappa_M)$. The hypothesis $\kappa_M \dist(x,M) \le \frac12$ is an~inequality
+    of extended real numbers. The test fields are given with their differentials
+    (`is_first_variation_test_field`), and the first variation integral is
+    `has_simplified_first_variation_value` applied to the differential extended by~$0$
+    (`mk2_height_extend_differential`).
+\end{miniremark}

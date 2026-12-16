@@ -1,0 +1,75 @@
+%% key: MK2.ComparisonDyadicIntegralAtPoint :: mk2_10_16_a_of_integral_bounds
+%% item: Lemma 10.16
+\begin{miniremark}
+    In the notation of~\cite{Kolasinski2026hor}, the theorem~\ref{@mk2_10_16_a_of_integral_bounds@}
+    reads as follows, for every field of real numbers \rc{R} and all natural numbers $d$, $l$
+    and~$k$ (the variables \rc{m}, \rc{l} and \rc{k} of the source); let $n = d+l$ and $m_0 = d +
+    2(k+1)$. Suppose $0 < d$, $0 < k$, $0 < r \le 1$, $0 \le M$, $T \in \grass{n}{d}$, $p \in
+    \orthproj{n}{d}$, $q \in \orthproj{n}{l}$, $\im p^* = T$, $\im q^* = T^\perp$, $A \subseteq
+    \R^n$ is $\HM^d$~measurable, $a \in \R^n$, $\HM^d(A \cap \cball ar) < \infty$,
+    $\density^{*d}(\HM^d \restrict A, a) < \infty$, and $A$ is approximately differentiable of
+    order~$(1,0)$ at~$a$ with tangent plane~$T$ in the sense
+    of~\cite[Definition~3.8]{Santilli2019d}. Let $s_i = 2^{-i} r$ for $i \in \nat$. Suppose $v_i :
+    \R^d \to \R^l$ is of class~$k+1$ on $\oball 0{2s_i}$, the maps
+    \begin{displaymath}
+        w_i : \R^d \to \R^l \,, \qquad w_i(x) = s_i^{-1} \bigl( v_{i+1}(s_i x) - v_i(s_i x) \bigr)
+        \quad \text{for $x \in \R^d$} \,,
+    \end{displaymath}
+    are of class~$m_0$ on $\oball 0{1/2}$, and, for every $i \in \nat$,
+    \begin{gather}
+        \textint{A \cap \cball a{s_i}}{} |q(z-a) - v_i(p(z-a))|^2 \ud \HM^d z \le M s_i^{m_0} \,,
+        \\
+        \norm{w_i}{1}{0,1/2} \le M s_i^{2(k+1)} \,, \qquad \| \uD^{m_0} w_i(x) \| \le M \quad
+        \text{for $x \in \oball 0{1/2}$} \,,
+    \end{gather}
+    the integrals existing. Then there is a~polynomial function $P : \R^d \to \R^l$ of degree at
+    most~$k$ with $P(0) = 0$ and $\uD P(0) = 0$ such that, with $N = \{ a + p^*(x) + q^*(P(x)) : x
+    \in \R^d \}$,
+    \begin{displaymath}
+        \limsup_{s \to 0+} s^{-m_0} \textint{A \cap \cball as}{*} \dist(z,N)^2 \ud \HM^d z <
+        \infty \,,
+    \end{displaymath}
+    and $A$ is approximately differentiable of order~$(k,\alpha)$ at~$a$ with tangent plane~$T$
+    for every $0 < \alpha < 1$.
+\end{miniremark}
+
+\begin{miniremark}
+    The statement of~\cite[10.16]{Kolasinski2026hor} has two parts. Part~(a) asserts, under
+    10.16(1) and 10.16(2), or 10.16(1) and 10.16(4), the existence of~$P$ with 10.16(3) and the
+    approximate differentiability of order~$(k,\alpha)$; part~(b) asserts the
+    $(\HM^d,d)$~rectifiability of class~$\infty$ of~$A$ and the carrying of a~Radon measure. The
+    Rocq statement formalises the variant of part~(a) with 10.16(4), and differs from it in the
+    following respects.
+
+    The hypotheses on~$A$ are local: $\HM^d$~measurability, $\HM^d(A \cap \cball ar) < \infty$
+    and $\density^{*d}(\HM^d \restrict A, a) < \infty$ replace the hypotheses that $A \subseteq U$
+    is countably rectifiable with $\HM^d(A \cap K) < \infty$ for compact $K \subseteq U$, $\cball
+    ar \subseteq U$ and $a \in A$; the condition $d < n$ is not assumed. The approximate
+    differentiability of order one at~$a$ is that of~\cite[Definition~3.8]{Santilli2019d} with
+    $(k,\alpha) = (1,0)$. The maps $w_i$ are required to be of class~$m_0$ only on $\oball
+    0{1/2}$, not on $\oball 01$. The maps~$v_i$ and the differentials are given on all of~$\R^d$,
+    with the differentials as separate families.
+
+    The variant of part~(a) with 10.16(2) is \ref{@mk2_10_13_comparison_dyadic_at_point@}; it has
+    the same local hypotheses on~$A$. The first sentence of part~(b) is \ref{@mk2_10_13_2@}, with
+    the hypotheses of the manuscript. The second sentence is \ref{@mk2_10_13_2_measure@}, with
+    a~set~$S$ satisfying $\HM^d(S \without A) = 0$ in place of $\spt \mu$, and with $\mu$ any
+    measure absolutely continuous with respect to $\HM^d \restrict A$, not necessarily a~Radon
+    measure on~$U$. The names of these three theorems follow an~earlier numbering of the items.
+\end{miniremark}
+
+\begin{miniremark}
+    The following features of the encoding bear on the meaning of the statement.
+
+    The maps $v_i$ and $w_i$ are total, and their differentials $\uD^j v_i$ for $j \le k+1$ and
+    $\uD^j w_i$ for $j \le m_0$ are separate families of maps into the spaces of continuous
+    $j$~linear maps; hypotheses state that they are the differentials relative to $\oball 0{2s_i}$
+    and $\oball 0{1/2}$, and that the top ones are continuous there. The integrals in the
+    hypotheses are asserted to exist with real values (`is_measure_subset_integral`); the integral
+    in the conclusion is an~upper integral, and the upper limit is an~extended real number.
+
+    The distance $\dist(z,N)$ is given by an~existentially quantified function with the
+    property `is_metric_set_distance`. The approximate differentiability of order~$(k,\alpha)$
+    is `santilli_3_8_candidate` for the fixed plane~$T$, so the tangent plane in the conclusion
+    is~$T$ itself.
+\end{miniremark}
