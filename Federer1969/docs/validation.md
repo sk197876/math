@@ -1037,6 +1037,16 @@ signature check covered all 70 new declarations.
 
 The strict dependency audit took 122.019 s and preserved all 36,121 earlier assumption sets. The combined log contains 36,191 results and uses the three permitted MathComp assumptions. See the [item account](chapter4/4.1.md#item-4-1-34), the [4.1.34 validation report](checkpoints/4.1.34-validation.json).
 
+### Section 4.3 — Slicing
+
+The section covers slicing, oriented tangent cones, flat intersections
+and the Kronecker index. The release includes the forward application in
+4.5.15. The final item, 4.3.11, passed ordinary compilation of its 114
+modules and recursive kernel checking. Its dependency audit checked 199
+new declarations and preserved 38,562 earlier assumption records. The
+audit uses only the project's three permitted MathComp boolp assumptions.
+[Section guide](chapter4/4.3.md), [final validation](checkpoints/4.3.11-validation.json).
+
 ## Chapter 5
 
 ### 5.2.1 — Square norms and Hölder constants

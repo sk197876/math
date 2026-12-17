@@ -116,8 +116,8 @@ condition in 4.1.27, and the local and global component comparisons in 4.1.31.
 | --- | --- |
 | [4.1 Differential forms and currents](chapter4/4.1.md) | 343–394 |
 | [4.2 Deformations and compactness](chapter4/4.2.md) | 395–435 |
-| [4.3 Slicing](chapter4/4.3.md) | 435–440, 443–445 and 457–458, in development |
-| [4.5 Normal currents of dimension n in R^n](chapter4/4.5.md) | 476–479 and 481–482, in development |
+| [4.3 Slicing](chapter4/4.3.md) | 435–463 |
+| [4.5 Normal currents of dimension n in R^n](chapter4/4.5.md) | 476–479, 481–482 and 510–511, in development |
 
 Subsection 4.2 is complete and validated within the scope of the guide.
 It begins with the slicing formulas and first-variation estimates of
@@ -125,14 +125,11 @@ It begins with the slicing formulas and first-variation estimates of
 [Section guide](chapter4/4.2.md), [analytic chains](chapter4/4.2.md#item-4-2-28),
 [holomorphic chains](chapter4/4.2.md#item-4-2-29).
 
-The [4.3 guide](chapter4/4.3.md) begins with item 4.3.1, which is complete and
-validated: the contraction of a flat chain by the pullback of a bounded Baire
-form under a locally Lipschitzian map, and the slices of flat and locally flat
-chains by such a map. It continues with item 4.3.2 (pp. 438–440), the
-properties of the slices, and item 4.3.7 (p. 443), slicing through the graph
-of a locally Lipschitzian map, both complete and validated. Item 4.3.8 (pp.
-444–445), the slices of rectifiable currents, is complete and validated.
-The local flat tangent theorem is complete and validated. [Item 4.3.17](chapter4/4.3.md#item-4-3-17).
+Subsection 4.3 is complete and validated within the scope of the guide.
+It covers flat and integral slices, slicing estimates, oriented tangent
+cones, and flat intersections with the Kronecker index. The unused
+polynomial-root illustrations of 4.3.12 are omitted. [Section guide](chapter4/4.3.md),
+[scope record](chapter4/4.3.md#item-4-3-12).
 
 The relative isoperimetric inequality on open balls is complete and
 validated. [Item 4.5.3](chapter4/4.5.md#item-4-5-3).
@@ -150,6 +147,8 @@ validated for \(n\geq1\). The opening assertions and statements (1)–(13) of
 
 Formalisation of [EilenbergSteenrod1952](bibliography.md#eilenbergsteenrod1952)
 remains a requested prerequisite for later homology results.
+
+Sharp subcritical Sobolev bounds, critical finite powers and a supercritical Hölder representative for compact heights with weak gradient. [4.5.15](chapter4/4.5.md#item-4-5-15).
 
 ## Chapter 5: Applications to the calculus of variations
 

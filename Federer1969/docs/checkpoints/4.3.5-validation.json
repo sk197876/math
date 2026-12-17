@@ -1,0 +1,80 @@
+{
+  "item": "4.3.5",
+  "status": "complete",
+  "scope": "Federer (1969), pp. 441–443. At almost every pair of values for the product of the target Lebesgue measures, the slice by the ordered block map agrees with the iterated slice. A compact Lipschitz neighbourhood retract provides the common flat norm.",
+  "modules_in_dependency_order": [
+    "SliceIteratedProductForm",
+    "SliceIteratedSmoothAlgebra",
+    "SliceIteratedCutoffForms",
+    "SliceIteratedTopTests",
+    "SliceIteratedScalarAverages",
+    "SliceIteratedLinearContraction",
+    "SliceIteratedMetricKernel",
+    "SliceIteratedHorizontalFubini",
+    "SliceIteratedLinearBallContraction",
+    "SliceIteratedGraphContraction",
+    "SliceIteratedFibreDensity",
+    "SliceIteratedFibreDifferentiation",
+    "SliceIteratedLimitAssembly",
+    "SliceIteratedFibreTests",
+    "SliceIteratedHorizontalTest",
+    "SliceIteratedProduct"
+  ],
+  "leaf_modules": [
+    "SliceIteratedProduct"
+  ],
+  "endpoints": [
+    "Federer.SliceIteratedProduct.federer_4_3_5"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 170.457,
+    "theory_modules": 16,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 411.167
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 158.95,
+    "result": {
+      "changed_modules": 16,
+      "affected_modules": 16,
+      "entries": 37653,
+      "old_entries": 37616,
+      "audited": 37,
+      "audited_old": 0,
+      "audited_new": 37,
+      "unresolved_names": 0,
+      "closed": 1,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 16
+    }
+  },
+  "source_sha256": {
+    "theories/SliceIteratedProductForm.v": "2f803a9ff1b0953af0bce934ccc4933d8e11e74b70213bbeba897df074c40259",
+    "theories/SliceIteratedSmoothAlgebra.v": "f91da73c802bfa834a7edf5c479d96cb422f4b9af75de19667b6d78029e06ccc",
+    "theories/SliceIteratedCutoffForms.v": "2142207c4b5e5bd03dbecab23558ee40ee64fd2ce0ce314f89405b5fae06ef1e",
+    "theories/SliceIteratedTopTests.v": "5164ddd9f1a5d3d34064c03ba7052ba17a7038f6f022cdd4ab87f847a98e9990",
+    "theories/SliceIteratedScalarAverages.v": "b093bde01c5291a944fa699a96042210e2f670e5413225a145fc127aa30d0db3",
+    "theories/SliceIteratedLinearContraction.v": "5d003a4563be7927afa61d6e80432f9583515bb7c4bb96b1a2d494f17dd6d6ae",
+    "theories/SliceIteratedMetricKernel.v": "4b860856ff4d14ca3a1eab83a55c00a9902af82681fd1d999cf9f1a06631c3b2",
+    "theories/SliceIteratedHorizontalFubini.v": "35fe40d20ccf1c1d06a2b454f2f3f273f1e2169bb770615b253bdcb98351a03f",
+    "theories/SliceIteratedLinearBallContraction.v": "49b62973c55dfb6a5e3be3c0007bc18033911f4c5d86c3d2320d9cff63cce163",
+    "theories/SliceIteratedGraphContraction.v": "ce53cdec6ff28bfe60a143817993acd69c1290e1fcdd80668d60642b9a9dc859",
+    "theories/SliceIteratedFibreDensity.v": "624dbe9af660f16358f98f93d3b0d4f4b4fc5090bdb6096a968ba8b669eb9952",
+    "theories/SliceIteratedFibreDifferentiation.v": "03715487d03b2e67e25e38a381545973716050afb0e1a7b646a8445d824ee44a",
+    "theories/SliceIteratedLimitAssembly.v": "2ee9ceaa1b0cedc37cb7ba8332c0d7fb4375c8748511f283ae4d6ca262a1e7ce",
+    "theories/SliceIteratedFibreTests.v": "57fe87481f56e3d93c2359b6f69bc516bf59be4439ba3a4159708200ddbbbbab",
+    "theories/SliceIteratedHorizontalTest.v": "c0a57d1d3cef5cb569d8cef6fa08ccd9d9dde8189a0cd74bb83ea781ab101478",
+    "theories/SliceIteratedProduct.v": "dea8289b11ab6c5a155348286e01a66f12c7ef7fe7d10d6ddc6ba76ddc40f6bf"
+  }
+}

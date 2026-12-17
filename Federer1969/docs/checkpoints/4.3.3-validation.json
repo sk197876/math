@@ -1,0 +1,68 @@
+{
+  "item": "4.3.3",
+  "status": "complete",
+  "scope": "Federer (1969), p. 440. The slice of a top-degree flat current by the inclusion is the scalar coefficient times the point current at each Lebesgue point of the coefficient. For a locally Lipschitzian map into the same dimension, the slice is the finite signed sum on almost every fibre. The holomorphic illustration is omitted.",
+  "modules_in_dependency_order": [
+    "SliceTopWeightedMean",
+    "SliceTopLebesguePoints",
+    "SliceTopWeightedField",
+    "SliceTopIdentity",
+    "SliceTopOpenInclusion",
+    "SliceTopComposition",
+    "SliceTopDirac",
+    "SliceTopScalarDensity"
+  ],
+  "leaf_modules": [
+    "SliceTopDirac",
+    "SliceTopScalarDensity"
+  ],
+  "endpoints": [
+    "Federer.SliceTopDirac.federer_4_3_3_inclusion_at",
+    "Federer.SliceTopDirac.federer_4_3_3_inclusion",
+    "Federer.SliceTopDirac.federer_4_3_3",
+    "Federer.SliceTopScalarDensity.slice_top_scalar_density"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 137.603,
+    "theory_modules": 8,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 458.423
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 146.871,
+    "result": {
+      "changed_modules": 8,
+      "affected_modules": 8,
+      "entries": 37616,
+      "old_entries": 37604,
+      "audited": 12,
+      "audited_old": 0,
+      "audited_new": 12,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 8
+    }
+  },
+  "source_sha256": {
+    "theories/SliceTopWeightedMean.v": "58eac006c1af1006ab17a1a9de802aa77a11e55f3c4202fe66386b997d51c18d",
+    "theories/SliceTopLebesguePoints.v": "cf9206f472cff5eddc9a8cf5b9dca8e0fdcccc0e02dbc16c2791f879e46366d2",
+    "theories/SliceTopWeightedField.v": "f300cfea53afef39db4aba8bb898471aeeaa0f7aff649c27660b1df357ee6bbf",
+    "theories/SliceTopIdentity.v": "2374d6e459dd028474406b9a76b5bb9ca63bfd006d800cd6e57110a87138f11e",
+    "theories/SliceTopOpenInclusion.v": "fd560d37a87126a424ede08eedf13f289a3ff1d87704cc3e48a2ceb11ebfadac",
+    "theories/SliceTopComposition.v": "44d275ee8386dba9fb1f5447fb4a5526052854d8fe6c409ec720667fc046911f",
+    "theories/SliceTopDirac.v": "2b433da037981a1764205fb426553ff81606afad7336326c2dd7735efc592e8e",
+    "theories/SliceTopScalarDensity.v": "f3758d70a72e4a02ea34919b44f397fb162c7b394e00ff714b33a464134fb561"
+  }
+}

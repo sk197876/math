@@ -14,6 +14,9 @@ KINDS = [
     ('statement correction (local)', 'Statement correction (local)'),
     ('hypothesis or convention', 'Hypothesis or convention'),
     ('interpretation', 'Interpretation'),
+    ('orientation convention', 'Orientation convention'),
+    ('sign correction', 'Sign correction'),
+    ('omission', 'Omission'),
 ]
 
 

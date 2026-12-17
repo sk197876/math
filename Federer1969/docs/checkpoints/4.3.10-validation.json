@@ -1,0 +1,91 @@
+{
+  "item": "4.3.10",
+  "status": "complete",
+  "scope": "Federer (1969), pp. 447–448. Slices at every level of an open target and the exact Hölder estimate under the variation growth hypothesis.",
+  "modules_in_dependency_order": [
+    "SliceHolderBallGeometry",
+    "SliceHolderMidpointBalls",
+    "SliceHolderFlatLimits",
+    "SliceHolderTranslation",
+    "SliceHolderConvolution",
+    "SliceHolderSubsetArithmetic",
+    "SliceHolderTimeIntegral",
+    "SliceHolderContractionIntegral",
+    "SliceHolderNormalVariation",
+    "SliceHolderAffineIntegral",
+    "SliceHolderTranslationTime",
+    "SliceHolderAveragedMass",
+    "SliceHolderBallNormalization",
+    "SliceHolderTranslatedBall",
+    "SliceHolderConstantAverage",
+    "SliceHolderExtension",
+    "SliceHolderMovingBallFubini",
+    "SliceHolderAveragedTime",
+    "SliceHolderTranslatedEstimate",
+    "SliceHolderBallEstimate",
+    "SliceHolderTheorem"
+  ],
+  "leaf_modules": [
+    "SliceHolderTheorem"
+  ],
+  "endpoints": [
+    "Federer.SliceHolderBallEstimate.slice_holder_ball_estimate",
+    "Federer.SliceHolderTheorem.federer_4_3_10"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 343.202,
+    "theory_modules": 21,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 480.672
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 142.009,
+    "result": {
+      "changed_modules": 21,
+      "affected_modules": 21,
+      "entries": 37866,
+      "old_entries": 37829,
+      "audited": 37,
+      "audited_old": 0,
+      "audited_new": 37,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 21
+    }
+  },
+  "source_sha256": {
+    "theories/SliceHolderBallGeometry.v": "54b9d4367a4b8d30d11a70ca4b3846c02a78d31c88f5ba47417456dd0cf371b1",
+    "theories/SliceHolderMidpointBalls.v": "f258db82ad8a95868a695b32c53525089c36e1f0562cf170ad76268a128d45fc",
+    "theories/SliceHolderFlatLimits.v": "b34e8773d1aedb4ec646a4cf7754a3892679c0b9dc3f3557c52e1a11b98a55ca",
+    "theories/SliceHolderTranslation.v": "621baee1c4bc30074e277d61c798f5eac51ea68c0adba8fdc1683614fdfb3b9a",
+    "theories/SliceHolderConvolution.v": "cd1bb49d7ad85ebd74d326fa27b2539e6463d9184480bc45f33070fbf98953cc",
+    "theories/SliceHolderSubsetArithmetic.v": "d6024e8dcf5f0268aa5c68eff0106dcd073478a0194490f2c75b86adbae6d25b",
+    "theories/SliceHolderTimeIntegral.v": "4545239c98baebf5b4acc34e38f2c75473bdfb9b1940c2a6d3494ea297d3ec17",
+    "theories/SliceHolderContractionIntegral.v": "c9f1be65a9354f9d1db40657320e179be6635fb816998972de0d0c4225d04434",
+    "theories/SliceHolderNormalVariation.v": "cae6066be604e292ce88a96af97ac86d37eb222566af024263a3b45e69895761",
+    "theories/SliceHolderAffineIntegral.v": "e7eb4321ee37dc064de3d79132dc6d359ec4f54da79de85f9d805056f088277b",
+    "theories/SliceHolderTranslationTime.v": "5bc5e2b25b28cd5d8b924fb9cca7d623e2fa9cc1987cdd4f29fd5d3f281b77bf",
+    "theories/SliceHolderAveragedMass.v": "b08e6cd3e825791dc873b5c914f3181abbd4bef936b6a8383b229bc77c3b078b",
+    "theories/SliceHolderBallNormalization.v": "412f887f4cecd2845d150caa93361487fa760084a8891ca523feff2b2e3c9a76",
+    "theories/SliceHolderTranslatedBall.v": "b4e39b80e666780b88a1614abd8189ac6c3bb7973a888e3b7e664890396fbd9a",
+    "theories/SliceHolderConstantAverage.v": "f7be60bd2cd0e0ecb895e48659f294cf5c480087ed7f62ef4437971d063227f3",
+    "theories/SliceHolderExtension.v": "bbb2a13d83647c30cf373ed93123ec73e28215a25019551b927bcd1e51385c29",
+    "theories/SliceHolderMovingBallFubini.v": "ab6e2e0c088311ca32b529be5f2354e2dc767f6afb8b91f4cae0c5a1f2d3b879",
+    "theories/SliceHolderAveragedTime.v": "9c5ceb2c554d297fca0398abad72196dc81ab6c239c2f1f9a7e5dc906a059a73",
+    "theories/SliceHolderTranslatedEstimate.v": "694fade0e177e167191ac45882542fd2725f426a0fce1ff74d0819afc398e9af",
+    "theories/SliceHolderBallEstimate.v": "6035ebc7a70316168495b8c808a1b8436d1755cecbb90bc8e115541f84bb109f",
+    "theories/SliceHolderTheorem.v": "f0fbf8e25f01128fd0a5378b6e1f762e704f824f271b04a42517815bb9cf5e8c"
+  }
+}

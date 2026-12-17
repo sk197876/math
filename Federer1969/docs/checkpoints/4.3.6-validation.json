@@ -1,0 +1,77 @@
+{
+  "item": "4.3.6",
+  "status": "complete",
+  "scope": "Federer (1969), p. 443. Almost-everywhere membership of slices in the integral, rectifiable, and integral-flat classes and the upper-integral estimate for the integral flat gauge.",
+  "modules_in_dependency_order": [
+    "SliceIntegralScalarBase",
+    "SliceIntegralFubini",
+    "SliceIntegralClassBorel",
+    "SliceIntegralOpenClasses",
+    "SliceIntegralInductionStep",
+    "SliceIntegralOpenTransfer",
+    "SliceIntegralMassApproximation",
+    "SliceIntegralFlatPairs",
+    "SliceIntegralFlatSize",
+    "SliceIntegralRectifiableByMass",
+    "SliceEmptyTarget",
+    "SliceIntegralScalarEndpoint",
+    "SliceIntegralAmbientInduction",
+    "SliceIntegralClasses"
+  ],
+  "leaf_modules": [
+    "SliceIntegralClasses"
+  ],
+  "endpoints": [
+    "Federer.SliceIntegralClasses.federer_4_3_6_integral_flat_bound",
+    "Federer.SliceIntegralClasses.federer_4_3_6"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 171.614,
+    "theory_modules": 14,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 621.513
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 352.502,
+    "result": {
+      "changed_modules": 14,
+      "affected_modules": 14,
+      "entries": 37829,
+      "old_entries": 37806,
+      "audited": 23,
+      "audited_old": 0,
+      "audited_new": 23,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 14
+    }
+  },
+  "source_sha256": {
+    "theories/SliceIntegralScalarBase.v": "1e23f001e9a309bb23782261db7eba706b1f1805634caef26234301d2505d64a",
+    "theories/SliceIntegralFubini.v": "7d74bfed61613817f4dead6cd32b1c0a3516fb217494c30249d8c7adbb7f5506",
+    "theories/SliceIntegralClassBorel.v": "0b76598df9a272ab28928b83547f1e19d27f20e867d6a6b6b1220f9bf228be35",
+    "theories/SliceIntegralOpenClasses.v": "a2da85588c37fe9b23f7ddccd9a8b187a3cc6b4aa7903c0f13de415ad4a69cf1",
+    "theories/SliceIntegralInductionStep.v": "b36f843b0ee278434f5f46ff3609ae5ed628d1b2a35efe6d4c3120e48a8eacef",
+    "theories/SliceIntegralOpenTransfer.v": "da86a0a9db6b5cd44f06279589818a6ed96f8473c1495992b4c025ffc036c9a8",
+    "theories/SliceIntegralMassApproximation.v": "e54e35dd48336f74d996b462fcc761502d11f8128a3f4d60c6ae4b3db4bc81d5",
+    "theories/SliceIntegralFlatPairs.v": "d9ff3495acbb1bd9b7857f737c318805814250f0b4c91ba3f6300e415e921428",
+    "theories/SliceIntegralFlatSize.v": "4e8294a68e1064ff6abf7f4e4d17746ae1aba5042fd8e388f134f16212760ac2",
+    "theories/SliceIntegralRectifiableByMass.v": "176939de39ca51f9997688f95ee7aad9788550db6adcb872039b02689f9997b6",
+    "theories/SliceEmptyTarget.v": "4baa9cfd8d2e9a7d9b938ac4023d27020599f4c0fdc7b1e5292521fd4ee4edb1",
+    "theories/SliceIntegralScalarEndpoint.v": "ccd807fa3cd2f1a6ad43f7ebeac6416b77f973758a76bc288a510ae8885260b1",
+    "theories/SliceIntegralAmbientInduction.v": "5f73e416458f6bcc8c55b8289e8cce0baa856e0ab7849bce3d753baecf195726",
+    "theories/SliceIntegralClasses.v": "77458393b5c4a946464761d572a23f01fdb99a658d863ad729f8ee01568790d9"
+  }
+}

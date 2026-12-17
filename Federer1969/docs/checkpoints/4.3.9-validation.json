@@ -1,0 +1,95 @@
+{
+  "item": "4.3.9",
+  "status": "complete",
+  "scope": "Federer (1969), pp. 445–446. The time homotopy identity for compact flat currents, both smooth-homotopy variation bounds for a bounded Baire top form, and the affine endpoint flat-norm estimate over a Borel set.",
+  "modules_in_dependency_order": [
+    "SliceTimeDegreeTransport",
+    "SliceTimeProducts",
+    "SliceTimeEndpointBounds",
+    "SliceTimeEndpointNorm",
+    "SliceTimeDensityBound",
+    "SliceTimePairing",
+    "SliceTimeTestVariation",
+    "SliceTimeBaireContraction",
+    "SliceTimeAffineBounds",
+    "SliceTimeDensity",
+    "SliceTimeFormula",
+    "SliceTimeProductMeasures",
+    "SliceTimeProjectionLimits",
+    "SliceTimeWeightIntegration",
+    "SliceTimeComass",
+    "SliceTimeProjectedAction",
+    "SliceTimeAffineMeasure",
+    "SliceTimeTransverseAction",
+    "SliceTimeVariation",
+    "SliceTimeAffineBall",
+    "SliceTimeAffineSliceMass",
+    "SliceTimeAffineEstimate"
+  ],
+  "leaf_modules": [
+    "SliceTimeAffineEstimate"
+  ],
+  "endpoints": [
+    "Federer.SliceTimeFormula.federer_4_3_9_1",
+    "Federer.SliceTimeVariation.federer_4_3_9_2",
+    "Federer.SliceTimeAffineEstimate.federer_4_3_9_3",
+    "Federer.SliceTimeAffineEstimate.federer_4_3_9_3_iterated"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 255.444,
+    "theory_modules": 22,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 440.923
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 389.801,
+    "result": {
+      "changed_modules": 22,
+      "affected_modules": 22,
+      "entries": 37724,
+      "old_entries": 37653,
+      "audited": 71,
+      "audited_old": 0,
+      "audited_new": 71,
+      "unresolved_names": 0,
+      "closed": 1,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 22
+    }
+  },
+  "source_sha256": {
+    "theories/SliceTimeDegreeTransport.v": "c5ace6557d6d4ce6accb3c18a9568e5ea72d4da20abbd94b9904966ecd866691",
+    "theories/SliceTimeProducts.v": "7467fa21d76cca418c717eda05dc06c8c8b43db1bad604e37d8f896e6f9f9a8d",
+    "theories/SliceTimeEndpointBounds.v": "46b51ee3be14a05a15ba5404b8709375be7293a38657a81b8415c93647498bc5",
+    "theories/SliceTimeEndpointNorm.v": "14f60c53c5fabb78dba3457c56b170dc113a9befe0d6c4a0c0c8e3a5f4b5782c",
+    "theories/SliceTimeDensityBound.v": "32ff1d02df03f70fce41220fafe9ea32918d4bb1b9300f6d617433ab71c0e30d",
+    "theories/SliceTimePairing.v": "ce0a596c9d7203d9f676a09092f4a9346095f8fab4a546b493d097a0468f061a",
+    "theories/SliceTimeTestVariation.v": "1f4a413c318d4f610c867a73c144a6fd4a0b583c5b2a00bd5a24df5dedb4134d",
+    "theories/SliceTimeBaireContraction.v": "bae6912142ded22b35975e9c4892c3a4e7ef4b81a9b5323336e1cab8f888e37a",
+    "theories/SliceTimeAffineBounds.v": "feb2b3ce3ee50e51bbe6875a2cabb4acd4b62f41d1d7f323bdd156786de45c04",
+    "theories/SliceTimeDensity.v": "f33ab0f1927059b228f8d541084abc3a9ffa563ac80f9768acc4b75fab23075f",
+    "theories/SliceTimeFormula.v": "8209f842c2b15159d8bf7e6afba9f2fbaf9ca98318af04a3a630a937e3561083",
+    "theories/SliceTimeProductMeasures.v": "15e09883e0ae60f0bcd30fe7f18fb90a433c2703477861bb0df2707d138d5b16",
+    "theories/SliceTimeProjectionLimits.v": "2dd47cbdd8320db0c61f8aa37207331b1742df957b4a3609b61caad670868590",
+    "theories/SliceTimeWeightIntegration.v": "199a2e3e4d4f51f9fc77a0f6d575fb5f4d130a8c165354646571511b2f770e50",
+    "theories/SliceTimeComass.v": "833a2fb442bba0339d6964bc31ac3150f8d7eb339d1236bb4410cd98ae77e2b2",
+    "theories/SliceTimeProjectedAction.v": "fb66d9b3e07ef2075d4f89a3fa1a224076f3c285f336940b39d1e5dd7b0de1e7",
+    "theories/SliceTimeAffineMeasure.v": "0bacd2749a70f9b0d176c29a10adc5b7fd325a54403eaa7c9351d602a4e0e12a",
+    "theories/SliceTimeTransverseAction.v": "2f1f82108118a721805b1dca26a25c0a4b766677f70652750d9f2b6ca7f0cedd",
+    "theories/SliceTimeVariation.v": "d63f3f42a09e465415d2b83db84234d71ab67c5e7581988f1966576047feb23b",
+    "theories/SliceTimeAffineBall.v": "763292837c22ef9bb0d29e39e80efad76c532fd1f68a239c8bdf6af6ef2b0a09",
+    "theories/SliceTimeAffineSliceMass.v": "017a62b560123b24e63079e5a6709ee221b0b385b479245e9160ed99521dd150",
+    "theories/SliceTimeAffineEstimate.v": "06d24d9cd4c65547e2ab44cc093c545864119445b4e15477990f8ce20001fb7b"
+  }
+}

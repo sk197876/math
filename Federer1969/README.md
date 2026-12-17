@@ -14,7 +14,7 @@ homogeneous polynomial majorants, including their complex analytic
 extensions and the required covering and dimension corrections.
 The original real auxiliary compact-union assertion of 3.4.8(5) also has a
 validated supplement for arbitrary proper ideals.
-All 34 items of §4.1 are complete.
+Sections 4.1–4.3 are complete within the documented scope.
 
 The [geometric measure theory atlas](https://sk197876.github.io/math/atlas/) maps the Federer library. The [anisotropic Michael–Simon atlas](https://sk197876.github.io/math/DPGPR2026/atlas/) and the [H-system atlas](https://sk197876.github.io/math/Kolasinski2026hsys/atlas/) show which Federer declarations the two theorems use.
 
@@ -68,6 +68,13 @@ flat and rectifiable currents, Hodge duality, and Lie brackets. It records
 source corrections and the hypotheses under which each conclusion holds.
 The [section release](docs/checkpoints/4.1.34-validation.json) includes the
 whole-library kernel check and the dependency audit for the final item.
+
+Section 4.2 covers deformation and compactness. Section 4.3 covers flat
+and integral slices, oriented tangent cones, and flat intersections with
+the Kronecker index. The Sobolev and Hölder estimates cited in 4.3.11 are
+proved in 4.5.15. [Deformations and compactness](docs/chapter4/4.2.md),
+[slicing](docs/chapter4/4.3.md),
+[Sobolev powers and Hölder representatives](docs/chapter4/4.5.md#item-4-5-15).
 
 Chapter 5 includes [§§5.2.1–5.2.7](docs/chapter5/5.2.md#item-5-2-1).
 

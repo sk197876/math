@@ -127,13 +127,11 @@ the last line of p.~429, and the two misprints on p.~429. The example in
 $\R^6$ on p.~426 and the example of a M\"obius band on p.~432 are
 intentionally omitted at the user's request. The rest of 4.2.25 and of
 4.2.26 and items 4.2.28 and 4.2.29 are not reviewed.
-In Section~4.3 it covers item 4.3.1, including the slices
-$\langle T,f,y\rangle$ (pp.~435--437), item 4.3.2
-(pp.~438--440) and item 4.3.7 (p.~443), with no misprint found in
-4.3.2 or 4.3.7, and item 4.3.8 (pp.~444--445), the statement with the
-proofs of its three conclusions, all of which are formalised; one
-misprint was found there, in the proof of (3). The rest of
-Section~4.3 is not reviewed.
+In Section~4.3 (pp.~435--463) it records the degree misprint in 4.3.1,
+the exterior product misprint in 4.3.8(3), the integral membership
+correction in 4.3.11, and the boundary support correction in 4.3.19.
+The section guide gives the proved statements and the scope of omitted
+illustrations.
 In Section~4.5 it covers item 4.5.8 (pp.~481--482), the statement and
 its proof, and the opening assertions and conclusions (1), (2), (4)
 and (6)--(11) of 4.5.9 (pp.~482, 486--489). The mixed-coordinate test
@@ -689,6 +687,24 @@ from the published erratum, whose entry for line 16 changes only
 $\mathbf F_{m,K}(\R^n)$ to $\mathbf F_{m-1,K}(\R^n)$.\newline
 \rocq{current_slice_plus_difference_flat_bound},
 \rocq{current_slice_plus_flat_length_bound}}
+\entry{4.3.11, p.~449, transverse slice}{For the real class-one weight
+$\alpha$ of p.~448, the displayed formula asserts
+$\langle R\llcorner\alpha,f,z\rangle\in\mathbf I_{m-n}(U)$.}
+{Let $U=\R$, $m=n=1$, $R=[-1,1]$ with positive orientation, $f(x)=x$ and
+$z=0$. Choose a smooth $\alpha$ supported in $(-1/2,1/2)$ with
+$\alpha(0)=1/2$. The support of $\alpha$ is disjoint from
+$\spt\partial R=\{-1,1\}$, and the prescribed-level slice gives
+\[
+ \langle R\llcorner\alpha,f,0\rangle(\psi)
+ =\lim_{r\downarrow0}\frac{1}{2r}\int_{-r}^r\alpha(x)\psi(x)\,dx
+ =\tfrac12\psi(0),\qquad \psi\in\mathscr D^0(\R).
+\]
+By 4.2.5, p.~402, an integral zero-current has integer atom weights.
+The displayed transverse formula with real weights holds as a flat current.
+The integral conclusion holds if $\alpha$ takes integer values on
+$f^{-1}\{z\}\cap\spt\alpha\cap\spt R$. This correction is absent from the
+published erratum.\newline
+\rocq{federer_4_3_11_transverse}, \rocq{federer_4_3_11_transverse_integral}}
 \end{errors}
 
 \subsection{Chapter 5}
@@ -1266,6 +1282,18 @@ vectors $v_1,\ldots,v_{m-n}$ spanning $\ker\operatorname{ap}Df(x)$. The
 printed product has $2n-m$ factors. This correction is absent from the
 published erratum. Conclusion (3) of 4.3.8 is formalised as
 \rocq{federer_4_3_8_3} (for $m>n$) and \rocq{federer_4_3_8_3_scaled}.}
+\entry{4.3.19, p.~460, proof}{The sentence beginning ``Moreover'' uses
+$U\cap\spt\partial C=\varnothing$ to show $\partial C=0$.}
+{Read $U\cap\spt\partial T=\varnothing$, the holomorphic-chain hypothesis
+of 4.2.29, p.~434. Let $\rho_r(x)=rx$ and $\tau_{-b}(x)=x-b$ for
+$b\in U$. The dilations of the germ of $\partial T$ are zero on each
+fixed compact set for sufficiently large $r$. Boundary continuity in
+4.3.16, p.~456, gives
+\[
+ \partial C=\lim_{r\to\infty}(\rho_r\circ\tau_{-b})_\#\partial T=0.
+\]
+This correction is absent from the published erratum.\newline
+\rocq{federer_4_3_19}}
 \entry{4.5.9, p.~487, mixed-coordinate test equation}{The factor
 $(-1)^{n-1}$ in the final line of the equation.}
 {Read $(-1)^n$. Moving $Df$ past the $n-1$ base covectors contributes

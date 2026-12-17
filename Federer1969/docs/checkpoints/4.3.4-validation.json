@@ -1,0 +1,84 @@
+{
+  "item": "4.3.4",
+  "status": "complete",
+  "scope": "Federer (1969), pp. 440–441. The scalar contraction identity and centred slices, their one-sided descriptions, flat length and continuity at levels of zero variation.",
+  "modules_in_dependency_order": [
+    "SliceScalarTrapezoidMap",
+    "SliceScalarBoundarySign",
+    "SliceScalarTrapezoidLimit",
+    "SliceScalarTrapezoidAction",
+    "SliceScalarTrapezoidBoundary",
+    "SliceScalarHalfBalls",
+    "SliceScalarReflection",
+    "SliceScalarBallTrapezoid",
+    "SliceScalarBallMean",
+    "SliceScalarRelative",
+    "SliceScalarLength",
+    "SliceScalarTheorem",
+    "SliceScalarDerivativeAction",
+    "SliceScalarLipschitzIdentity",
+    "SliceScalarDerivativeField",
+    "SliceScalarLipschitzBoundary"
+  ],
+  "leaf_modules": [
+    "SliceScalarLipschitzBoundary"
+  ],
+  "endpoints": [
+    "Federer.SliceScalarBallMean.federer_4_3_4_flat_mean_exists",
+    "Federer.SliceScalarBallMean.federer_4_3_4_flat_mean",
+    "Federer.SliceScalarTheorem.federer_4_3_4",
+    "Federer.SliceScalarTheorem.federer_4_3_4_mean",
+    "Federer.SliceScalarLipschitzBoundary.federer_4_3_4_lipschitz_boundary"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 119.494,
+    "theory_modules": 16,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 404.439
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 273.321,
+    "result": {
+      "changed_modules": 16,
+      "affected_modules": 16,
+      "entries": 37806,
+      "old_entries": 37752,
+      "audited": 54,
+      "audited_old": 0,
+      "audited_new": 54,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 16
+    }
+  },
+  "source_sha256": {
+    "theories/SliceScalarTrapezoidMap.v": "a8bde823c9698d3a3f3c75a99e392222c2e647542a1c5da2b59f70fe3d21d996",
+    "theories/SliceScalarBoundarySign.v": "21c7c4cc6917f44192115568a6c71a4a1beb6e86f5b755f7c304b5a2e97d0246",
+    "theories/SliceScalarTrapezoidLimit.v": "3c05aee3be5510e30513222dadc18c9aea345ddfdd700ca0c890c7dabaa3c758",
+    "theories/SliceScalarTrapezoidAction.v": "05edec87fb2fe0fd7e79df0fdf5f773a456fb812ab8459998580e338a17dd459",
+    "theories/SliceScalarTrapezoidBoundary.v": "eb3b65ce4d199dfc4d300e572c85238ac23b8ab20c7e331da819cbb22d9d6178",
+    "theories/SliceScalarHalfBalls.v": "0ab88881e2cb91f536e6dbf52e9678142dc6bdd0a45b42b9451dfc8a407f4978",
+    "theories/SliceScalarReflection.v": "e7dd2c8f380cb76044ecfdbe5b92ab1daf41b0568bd9dee940f079fccff9fe65",
+    "theories/SliceScalarBallTrapezoid.v": "3d9bd4146440829e2d9ef125807f6c28549942b75090c403d30f0dfd93d81859",
+    "theories/SliceScalarBallMean.v": "646a2ef7541b141dacd32f5506d12ac41573aacc903b563f58e454ed77940e20",
+    "theories/SliceScalarRelative.v": "1c94a92d952397d89ad16385352656eae4f7a60d35005d254b22cbecd51db817",
+    "theories/SliceScalarLength.v": "fd5b3c56edbb08495890210285724a11b2f78d09a17b1b50c2afd8958c4546d6",
+    "theories/SliceScalarTheorem.v": "a530b1db4c19d6577c027f1b60ba9dbf4daaedd8c32de10e48fbfe06c34e59be",
+    "theories/SliceScalarDerivativeAction.v": "2ef72e4f68e486ed88789ed4824b06453db577880a9d2256ef5b8975ac010f20",
+    "theories/SliceScalarLipschitzIdentity.v": "b211b746151ef1d630ed238f98c704f099857484e8cbbd6b94a4a614c4c2302f",
+    "theories/SliceScalarDerivativeField.v": "ebf4d28fa507a1b630e57d98dbdd1c8fb0b47b3149a316a275b89900f5d3ed4b",
+    "theories/SliceScalarLipschitzBoundary.v": "9dfdf2731e6c6062c3d5d0bf98f0ae0119b1cdd892c6fc51cc075e6ef452079f"
+  }
+}

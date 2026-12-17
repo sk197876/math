@@ -1,0 +1,68 @@
+{
+  "item": "4.3.19",
+  "status": "complete",
+  "scope": "Federer (1969), p. 460. Holomorphic oriented tangent cones.",
+  "modules_in_dependency_order": [
+    "AnalyticChainBallCutOnOpen",
+    "AnalyticChainCompactExtension",
+    "HolomorphicTangentRealCoordinates",
+    "LocallyRectifiableCurrentOpenGerm",
+    "HolomorphicChainAnalyticBallGerm",
+    "CurrentTangentBoundaryVanishing",
+    "HolomorphicTangentSupportMajorant",
+    "HolomorphicTangentFromAnalytic",
+    "HolomorphicCurrentTangentCone"
+  ],
+  "leaf_modules": [
+    "HolomorphicCurrentTangentCone"
+  ],
+  "endpoints": [
+    "Federer.HolomorphicCurrentTangentCone.is_holomorphic_oriented_cone",
+    "Federer.HolomorphicCurrentTangentCone.federer_4_3_19"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 137.639,
+    "theory_modules": 9,
+    "recompiled_theory_modules": 9,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 899.371
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 343.906,
+    "result": {
+      "changed_modules": 9,
+      "affected_modules": 9,
+      "entries": 38562,
+      "old_entries": 38549,
+      "audited": 13,
+      "audited_old": 0,
+      "audited_new": 13,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 9
+    }
+  },
+  "source_sha256": {
+    "theories/AnalyticChainBallCutOnOpen.v": "b2ab39250da5ff7085e8182415fabaaa29d84559b5c2aa111bc15cecfcb65085",
+    "theories/AnalyticChainCompactExtension.v": "b54211fd55d630cdb516969793e789ce7b3c50df77b1777437554e4b7dd977d9",
+    "theories/HolomorphicTangentRealCoordinates.v": "11b449540dd38abe9eceda2e2ca5fba720cc58577cf696a70290d2ffa84e24eb",
+    "theories/LocallyRectifiableCurrentOpenGerm.v": "faa580f714e9dc70fd94c5b4bcd3fcb30885b85a4e2f3be61abc5e0759e251a5",
+    "theories/HolomorphicChainAnalyticBallGerm.v": "a60cc9637b5118d38da040b433af35df6957b6594bd42fe4609d53dc265d8eb6",
+    "theories/CurrentTangentBoundaryVanishing.v": "74335f6d4367ce5a8a1c253820325fc2c845a4166c580e97c211efe6283870be",
+    "theories/HolomorphicTangentSupportMajorant.v": "57a85b61919a8e2356736b846348e30b1d48bcfec2f41438c7dc9ae0a5b8b95b",
+    "theories/HolomorphicTangentFromAnalytic.v": "33750fa700cf44726a4787bfc89b16a2d18e7c5ebae34762d9761cc8aee798cd",
+    "theories/HolomorphicCurrentTangentCone.v": "09be72cbdc966b0a5ba71821eff1ff21400d3142fb01b098bc82fb353ccc72a7"
+  }
+}

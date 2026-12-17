@@ -110,6 +110,21 @@ check: all
 	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SlicePropertiesFlatEndpoint
 	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SlicePropertiesImageSlice
 	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SlicePropertiesDegreeCurrents
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceTopDirac Federer.SliceTopScalarDensity
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceIteratedProduct
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceTimeAffineEstimate
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceManifoldChartAgreement Federer.SliceManifoldTarget
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceScalarLipschitzBoundary
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceIntegralClasses
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceHolderTheorem
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.CurrentCylinderIntegral Federer.CurrentCylinderSliceRepresentation Federer.CurrentCylinderZeroSection
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.CurrentConeRadialIntegralEndpoint Federer.CurrentConeIntegralCriterion Federer.CurrentConeRadialExtension
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.CurrentTangentConeSupport Federer.CurrentTangentCylinder Federer.CurrentTangentFullLimit Federer.CurrentTangentProperDifferentiable Federer.CurrentTangentGoodScales Federer.CurrentTangentLimitGermTransfer
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.CurrentIntersectionLinearity Federer.CurrentIntersectionSwapEndpoint Federer.CurrentIntersectionTranslation Federer.CurrentIntersectionBoundaryLaw Federer.CurrentIntersectionBoundaryExistence Federer.CurrentIntersectionSmoothForm Federer.CurrentKroneckerIntegrality Federer.CurrentKroneckerIntersectionTotal
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SubgraphMorreyWeakConsequences Federer.SubgraphMorreyOneDimensionalTheorem Federer.SubgraphCriticalExample
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.AnalyticCurrentTangentCone
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.HolomorphicCurrentTangentCone
+	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.SliceIntegralTimeIntegral Federer.SliceTransverseTheorem Federer.SliceTransverseZero Federer.SliceTransverseIntegralCutOpen Federer.SliceTransverseIntegralCutZeroOpen
 	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.FlatChainsModNuSupportEqual
 	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.FlatChainsModNuSliceLimit
 	umask $(BUILD_UMASK); cd "$(BUILD_DIR)" && $(COQCHK) -silent $(LOADPATH) Federer.FlatChainsModNuSliceMassIntegral

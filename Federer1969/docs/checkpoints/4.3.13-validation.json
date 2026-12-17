@@ -1,0 +1,77 @@
+{
+  "item": "4.3.13",
+  "status": "complete",
+  "scope": "Federer (1969), pp. 451–452. Slices with values in an oriented class-one submanifold, the normalized target form, comparison on chart overlaps and the integrated identity with Hausdorff measure and the pushed top-degree density.",
+  "modules_in_dependency_order": [
+    "SliceManifoldBorel",
+    "SliceManifoldCharts",
+    "SliceManifoldCoordinateChange",
+    "SliceManifoldImageSum",
+    "SliceManifoldLocalisation",
+    "SliceManifoldVolumeForm",
+    "SliceManifoldChartDensity",
+    "SliceManifoldChartSource",
+    "SliceManifoldChartTransition",
+    "SliceManifoldPairing",
+    "SliceManifoldChartSlice",
+    "SliceManifoldChartAgreement",
+    "SliceManifoldTarget"
+  ],
+  "leaf_modules": [
+    "SliceManifoldChartAgreement",
+    "SliceManifoldTarget"
+  ],
+  "endpoints": [
+    "Federer.SliceManifoldVolumeForm.slice_manifold_normalised_volume_form",
+    "Federer.SliceManifoldChartAgreement.slice_manifold_chart_agreement",
+    "Federer.SliceManifoldTarget.federer_4_3_13"
+  ],
+  "registered_compilation": {
+    "status": "passed",
+    "seconds": 148.166,
+    "theory_modules": 13,
+    "warnings": "none"
+  },
+  "kernel": {
+    "status": "passed",
+    "seconds": 412.626
+  },
+  "dependency_audit": {
+    "status": "passed",
+    "seconds": 152.195,
+    "result": {
+      "changed_modules": 13,
+      "affected_modules": 13,
+      "entries": 37752,
+      "old_entries": 37724,
+      "audited": 28,
+      "audited_old": 0,
+      "audited_new": 28,
+      "unresolved_names": 0,
+      "closed": 0,
+      "assumptions": [
+        "boolp.constructive_indefinite_description",
+        "boolp.functional_extensionality_dep",
+        "boolp.propositional_extensionality"
+      ],
+      "errors": [],
+      "targeted_imports": true,
+      "imported_query_modules": 13
+    }
+  },
+  "source_sha256": {
+    "theories/SliceManifoldBorel.v": "0a93aeb9c84e9aafabac962d386f3e9bc227c367505d143e5f7ca2583458955b",
+    "theories/SliceManifoldCharts.v": "cb3ec873cfc5a7ef99dfb0a1809ccb0a11eb612caf983dcf251d1b4ac03cdf68",
+    "theories/SliceManifoldCoordinateChange.v": "d6a337281c7e9f7db48f1bb019de686bbae0b77dc6e51dafae40d26fe694a5b3",
+    "theories/SliceManifoldImageSum.v": "66345dfcdce3bd28626d03afe92bc3bab812ae7aff27de85bc954a37f66830ea",
+    "theories/SliceManifoldLocalisation.v": "5ee0e7aad7915021af940e8837f957836429c6e8ad1c67e07f6e69b8ce3416b5",
+    "theories/SliceManifoldVolumeForm.v": "cefedc6d9d57e3bdc14368797a6c21ccb2279ed76b24246224f691ad2a3d9721",
+    "theories/SliceManifoldChartDensity.v": "6e8e2e3d66afd91671d20d8793d426ee9b09dfb3999d8616f3c8cc9c000d587c",
+    "theories/SliceManifoldChartSource.v": "5974913121d9874bc8feddfb6ef61a04afc273e6e113dc05b7c0bb8d1f20bc59",
+    "theories/SliceManifoldChartTransition.v": "b4e8070d6e5036b53df031099fe288354e151d89ef678b6492c5a8411e283b5a",
+    "theories/SliceManifoldPairing.v": "03a9f0334a32cee0761074b2271b4ec98063be3e97865f29506fda588a112801",
+    "theories/SliceManifoldChartSlice.v": "44f93cf09531637932c9ebfc41ee73dc194ec5595ca8943c390873d83fdbfef0",
+    "theories/SliceManifoldChartAgreement.v": "a739d16ef603fcf022cd196374f8fd61053bbb14f6eaf48f54b870206c5234ba",
+    "theories/SliceManifoldTarget.v": "09c644403fb764dc117726cb8c7baff0d1b95042ca18d62a89d7f12593fab684"
+  }
+}
